@@ -1,0 +1,223 @@
+.container {
+  max-width: 880px;
+  margin: 0 auto;
+  padding: 24px 16px 64px;
+}
+
+.note {
+  margin-top: 12px;
+  font-size: 0.9rem;
+  line-height: 1.8;
+  color: #555;
+}
+
+.searchLabel {
+  display: block;
+  margin-top: 24px;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.searchInput {
+  display: block;
+  width: 100%;
+  margin-top: 6px;
+  padding: 10px 12px;
+  font-size: 1rem;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  background: #fff;
+}
+
+.empty {
+  margin-top: 24px;
+  color: #666;
+}
+
+.group {
+  margin-top: 32px;
+}
+
+.groupTitle {
+  font-size: 1.05rem;
+  font-weight: 700;
+  border-bottom: 2px solid #d9e8d9;
+  padding-bottom: 6px;
+}
+
+.cardList {
+  list-style: none;
+  margin: 12px 0 0;
+  padding: 0;
+  display: grid;
+  gap: 10px;
+}
+
+.card {
+  border: 1px solid #e2e2e2;
+  border-radius: 10px;
+  background: #fff;
+}
+
+.cardLink {
+  display: block;
+  padding: 12px 14px;
+  text-decoration: none;
+  color: inherit;
+}
+
+.cardLink:hover {
+  background: #f4f8f4;
+}
+
+.cardName {
+  display: block;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.cardExcerpt {
+  display: block;
+  margin-top: 4px;
+  font-size: 0.85rem;
+  line-height: 1.6;
+  color: #666;
+  overflow-wrap: anywhere;
+}
+
+.breadcrumb {
+  font-size: 0.85rem;
+  color: #666;
+  overflow-wrap: anywhere;
+}
+
+.breadcrumb a {
+  color: #2f6b2f;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.pageTitle {
+  margin-top: 12px;
+  overflow-wrap: anywhere;
+}
+
+.source {
+  margin-top: 8px;
+  font-size: 0.85rem;
+}
+
+.source a {
+  color: #2f6b2f;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.back {
+  margin-top: 40px;
+  font-size: 0.9rem;
+}
+
+.back a {
+  color: #2f6b2f;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* ---- extracted wiki body ---- */
+
+.body {
+  margin-top: 24px;
+  font-size: 0.95rem;
+  line-height: 1.9;
+  overflow-wrap: anywhere;
+}
+
+.body h1,
+.body h2,
+.body h3,
+.body h4,
+.body h5 {
+  line-height: 1.4;
+  margin: 1.4em 0 0.6em;
+}
+
+.body h2 {
+  font-size: 1.3rem;
+  border-bottom: 1px solid #ddd;
+  padding-bottom: 4px;
+}
+
+.body h3 {
+  font-size: 1.1rem;
+}
+
+.body h4,
+.body h5 {
+  font-size: 1rem;
+}
+
+.body p {
+  margin: 0.6em 0;
+}
+
+.body ul,
+.body ol {
+  padding-left: 1.4em;
+  margin: 0.6em 0;
+}
+
+.body a {
+  color: #2f6b2f;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.body img {
+  max-width: 100%;
+  height: auto;
+}
+
+.body table {
+  display: block;
+  max-width: 100%;
+  overflow-x: auto;
+  border-collapse: collapse;
+  margin: 1em 0;
+  font-size: 0.85rem;
+  line-height: 1.6;
+}
+
+.body th,
+.body td {
+  border: 1px solid #ccc;
+  padding: 4px 8px;
+  text-align: left;
+  vertical-align: top;
+}
+
+.body th {
+  background: #f0f4f0;
+}
+
+.body pre {
+  overflow-x: auto;
+  background: #f6f6f6;
+  padding: 12px;
+  border-radius: 8px;
+  font-size: 0.8rem;
+  line-height: 1.6;
+}
+
+.body blockquote {
+  margin: 1em 0;
+  padding-left: 12px;
+  border-left: 3px solid #ccc;
+  color: #555;
+}
+
+.body hr {
+  border: none;
+  border-top: 1px solid #ddd;
+  margin: 1.5em 0;
+}
