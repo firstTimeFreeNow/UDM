@@ -48,7 +48,7 @@ export default async function TaleWikiPage({ params }: Props) {
   return (
     <main className={styles.container}>
       <nav className={styles.breadcrumb} aria-label="パンくず">
-        <Link href="/talewiki">TaleWiki サンプル</Link>
+        <Link href="/talewiki/">TaleWiki サンプル</Link>
         <span aria-hidden="true"> / </span>
         <span>{page.name}</span>
       </nav>
@@ -63,7 +63,7 @@ export default async function TaleWikiPage({ params }: Props) {
         dangerouslySetInnerHTML={{ __html: page.bodyHtml }}
       />
       <p className={styles.back}>
-        <Link href="/talewiki">← サンプル一覧へ戻る</Link>
+        <Link href="/talewiki/">← サンプル一覧へ戻る</Link>
       </p>
     </main>
   );

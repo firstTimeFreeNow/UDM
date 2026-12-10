@@ -56,7 +56,7 @@ export default function SearchList({ pages }: { pages: SamplePageSummary[] }) {
               {list.map((p) => (
                 <li key={p.name} className={styles.card}>
                   <Link
-                    href={`/talewiki/${p.slug.map(encodeURIComponent).join("/")}`}
+                    href={`/talewiki/${p.slug.map(encodeURIComponent).join("/")}/`}
                     className={styles.cardLink}
                   >
                     <span className={styles.cardName}>{p.name}</span>
