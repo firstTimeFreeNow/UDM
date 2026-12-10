@@ -7,7 +7,7 @@ import styles from "../talewiki.module.css";
 import {
   articleHref,
   fetchIndex,
-  fetchShard,
+  fetchPageBody,
   type TaleWikiPageBody,
   type TaleWikiPageMeta,
 } from "../types";
@@ -46,16 +46,7 @@ export default function ArticleView() {
             });
           return;
         }
-        const shard = await fetchShard(meta.shard);
-        const body = shard.pages[meta.id];
-        if (!body) {
-          if (!cancelled)
-            setState({
-              status: "error",
-              message: "このページの本文データが見つかりませんでした。",
-            });
-          return;
-        }
+        const body = await fetchPageBody(meta);
         if (!cancelled)
           setState({ status: "ready", meta, body, snapshot: index.snapshot });
       } catch (e) {

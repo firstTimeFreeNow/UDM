@@ -13,7 +13,10 @@ export type TaleWikiPageMeta = {
   reach: string | null;
   headings: string[];
   excerpt: string;
-  shard: number;
+  /** プレーンなシャードファイルの番号（bundle と排他） */
+  shard?: number;
+  /** gzip+base64 バンドルファイルの番号（shard と排他） */
+  bundle?: number;
 };
 
 export type TaleWikiIndex = {
@@ -57,6 +60,10 @@ export const INDEX_URL = "/UDM/talewiki-data/index.json";
 
 export function shardUrl(shard: number): string {
   return `/UDM/talewiki-data/shards/shard-${String(shard).padStart(3, "0")}.json`;
+}
+
+export function bundleUrl(bundle: number): string {
+  return `/UDM/talewiki-data/bundles/bundle-${String(bundle).padStart(3, "0")}.txt`;
 }
 
 export function articleHref(id: string): string {
@@ -107,4 +114,34 @@ export async function fetchShard(shard: number): Promise<TaleWikiShard> {
   const res = await fetch(shardUrl(shard));
   if (!res.ok) throw new Error(`shard-${shard} の読み込みに失敗しました (${res.status})`);
   return (await res.json()) as TaleWikiShard;
+}
+
+const bundleCache = new Map<number, Promise<TaleWikiShard>>();
+
+/** バンドルは base64(gzip(JSON)) のテキスト。展開してシャードと同じ形で返す */
+export function fetchBundle(bundle: number): Promise<TaleWikiShard> {
+  const cached = bundleCache.get(bundle);
+  if (cached) return cached;
+  const promise = (async () => {
+    const res = await fetch(bundleUrl(bundle));
+    if (!res.ok) throw new Error(`bundle-${bundle} の読み込みに失敗しました (${res.status})`);
+    const b64 = (await res.text()).trim();
+    const binary = atob(b64);
+    const bytes = new Uint8Array(binary.length);
+    for (let i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i);
+    const stream = new Blob([bytes]).stream().pipeThrough(new DecompressionStream("gzip"));
+    const text = await new Response(stream).text();
+    return JSON.parse(text) as TaleWikiShard;
+  })();
+  bundleCache.set(bundle, promise);
+  return promise;
+}
+
+/** ページのメタ情報から本文データを取得する（shard / bundle の振り分け） */
+export async function fetchPageBody(meta: TaleWikiPageMeta): Promise<TaleWikiPageBody> {
+  const data =
+    meta.bundle !== undefined ? await fetchBundle(meta.bundle) : await fetchShard(meta.shard ?? 0);
+  const body = data.pages[meta.id];
+  if (!body) throw new Error("本文データが見つかりませんでした");
+  return body;
 }
