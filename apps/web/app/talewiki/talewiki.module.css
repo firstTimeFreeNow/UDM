@@ -4,6 +4,11 @@
   padding: 24px 16px 64px;
 }
 
+.hero {
+  text-align: center;
+  margin-top: 24px;
+}
+
 .note {
   margin-top: 12px;
   font-size: 0.9rem;
@@ -11,38 +16,169 @@
   color: #555;
 }
 
+.snapshotNote {
+  margin-top: 12px;
+  font-size: 0.85rem;
+  line-height: 1.7;
+  color: #777;
+}
+
+/* ---- search ---- */
+
+.searchForm {
+  margin-top: 32px;
+  text-align: center;
+}
+
 .searchLabel {
   display: block;
-  margin-top: 24px;
-  font-size: 0.85rem;
+  font-size: 0.9rem;
   font-weight: 600;
 }
 
-.searchInput {
+.searchInputLarge {
   display: block;
   width: 100%;
-  margin-top: 6px;
-  padding: 10px 12px;
-  font-size: 1rem;
+  max-width: 640px;
+  margin: 10px auto 0;
+  padding: 14px 16px;
+  font-size: 1.1rem;
+  border: 1px solid #bbb;
+  border-radius: 10px;
+  background: #fff;
+}
+
+.searchInputLarge:focus {
+  outline: 2px solid #2f6b2f;
+  outline-offset: 1px;
+  border-color: #2f6b2f;
+}
+
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: end;
+  margin-top: 20px;
+}
+
+.filterItem {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #444;
+}
+
+.filterItem select {
+  padding: 8px 10px;
+  font-size: 0.9rem;
   border: 1px solid #ccc;
   border-radius: 8px;
   background: #fff;
 }
 
+.clearButton {
+  padding: 8px 12px;
+  font-size: 0.85rem;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  background: #f6f6f6;
+  cursor: pointer;
+}
+
+.clearButton:hover {
+  background: #ececec;
+}
+
+/* ---- category tree ---- */
+
+.tree {
+  margin-top: 28px;
+  border: 1px solid #e2e2e2;
+  border-radius: 10px;
+  padding: 14px 16px;
+  background: #fbfdfb;
+}
+
+.treeTitle {
+  font-size: 0.95rem;
+  font-weight: 700;
+  margin: 0;
+}
+
+.treeList {
+  list-style: none;
+  margin: 10px 0 0;
+  padding: 0;
+  display: grid;
+  gap: 4px;
+}
+
+.treeSubList {
+  list-style: none;
+  margin: 2px 0 6px;
+  padding: 0 0 0 18px;
+  display: grid;
+  gap: 2px;
+}
+
+.treeButton,
+.treeButtonActive,
+.treeSubButton,
+.treeSubButtonActive {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 8px;
+  padding: 5px 10px;
+  border: none;
+  border-radius: 6px;
+  background: transparent;
+  font-size: 0.95rem;
+  color: #2f6b2f;
+  cursor: pointer;
+  text-align: left;
+}
+
+.treeSubButton,
+.treeSubButtonActive {
+  font-size: 0.88rem;
+}
+
+.treeButton:hover,
+.treeSubButton:hover {
+  background: #eef5ee;
+}
+
+.treeButtonActive,
+.treeSubButtonActive {
+  background: #2f6b2f;
+  color: #fff;
+  font-weight: 700;
+}
+
+.treeCount {
+  font-size: 0.75rem;
+  color: #888;
+}
+
+.treeButtonActive .treeCount,
+.treeSubButtonActive .treeCount {
+  color: #d8e8d8;
+}
+
+/* ---- results ---- */
+
+.resultCount {
+  margin-top: 28px;
+  font-size: 0.9rem;
+  color: #555;
+}
+
 .empty {
   margin-top: 24px;
   color: #666;
-}
-
-.group {
-  margin-top: 32px;
-}
-
-.groupTitle {
-  font-size: 1.05rem;
-  font-weight: 700;
-  border-bottom: 2px solid #d9e8d9;
-  padding-bottom: 6px;
 }
 
 .cardList {
@@ -76,14 +212,92 @@
   overflow-wrap: anywhere;
 }
 
+.cardMeta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 10px;
+  align-items: center;
+  margin-top: 6px;
+  font-size: 0.78rem;
+  color: #666;
+}
+
 .cardExcerpt {
   display: block;
-  margin-top: 4px;
+  margin-top: 6px;
   font-size: 0.85rem;
   line-height: 1.6;
   color: #666;
   overflow-wrap: anywhere;
 }
+
+/* ---- badges ---- */
+
+.badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.badgeFresh,
+.badgeReach,
+.badgeMeta {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 1.6;
+}
+
+.badgeFresh {
+  background: #e3efe3;
+  color: #2f6b2f;
+}
+
+.badgeReach {
+  background: #e8ecf5;
+  color: #33507a;
+}
+
+.badgeMeta {
+  background: #f0f0f0;
+  color: #555;
+}
+
+/* ---- legend ---- */
+
+.legend {
+  margin-top: 40px;
+  border-top: 2px solid #d9e8d9;
+  padding-top: 16px;
+}
+
+.legendTitle {
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.legendList {
+  margin: 12px 0 0;
+  display: grid;
+  gap: 10px;
+}
+
+.legendList dt {
+  font-weight: 700;
+  font-size: 0.9rem;
+}
+
+.legendList dd {
+  margin: 2px 0 0;
+  font-size: 0.85rem;
+  line-height: 1.7;
+  color: #555;
+}
+
+/* ---- article ---- */
 
 .breadcrumb {
   font-size: 0.85rem;
@@ -102,8 +316,19 @@
   overflow-wrap: anywhere;
 }
 
+.notice {
+  margin-top: 16px;
+  padding: 10px 12px;
+  border: 1px solid #e4d9a8;
+  border-radius: 8px;
+  background: #fdf8e3;
+  font-size: 0.88rem;
+  line-height: 1.7;
+  color: #5c5320;
+}
+
 .source {
-  margin-top: 8px;
+  margin-top: 12px;
   font-size: 0.85rem;
 }
 
@@ -111,6 +336,34 @@
   color: #2f6b2f;
   text-decoration: underline;
   text-underline-offset: 3px;
+}
+
+.related {
+  margin-top: 40px;
+  border-top: 2px solid #d9e8d9;
+  padding-top: 16px;
+}
+
+.relatedTitle {
+  font-size: 1.05rem;
+  font-weight: 700;
+}
+
+.relatedList {
+  margin: 10px 0 0;
+  padding-left: 1.2em;
+  line-height: 1.9;
+}
+
+.relatedList a {
+  color: #2f6b2f;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.relatedRelation {
+  font-size: 0.85rem;
+  color: #777;
 }
 
 .back {
