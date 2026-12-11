@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import styles from "../talewiki.module.css";
 import {
   articleHref,
@@ -24,6 +24,38 @@ export default function ArticleView() {
   const searchParams = useSearchParams();
   const id = searchParams.get("p");
   const [state, setState] = useState<State>({ status: "loading" });
+  const bodyRef = useRef<HTMLDivElement>(null);
+
+  // 補完データの鮮度処理：期限切れ観測（観測日+365日）を除去し、
+  // 価格観測に鮮度ラベル（30日超「やや古い」、90日超「古い観測」）を付ける
+  useEffect(() => {
+    if (state.status !== "ready" || !bodyRef.current) return;
+    const root = bodyRef.current;
+    const today = new Date();
+    today.setHours(0, 0, 0, 0);
+    root.querySelectorAll<HTMLElement>("[data-expires]").forEach((el) => {
+      const expires = new Date(`${el.dataset.expires}T00:00:00`);
+      if (!Number.isNaN(expires.getTime()) && today > expires) el.remove();
+    });
+    root
+      .querySelectorAll<HTMLElement>(".tw-supplement-reality")
+      .forEach((section) => {
+        if (!section.querySelector(".tw-observation")) section.remove();
+      });
+    root
+      .querySelectorAll<HTMLElement>(".tw-observation-price[data-observed]")
+      .forEach((el) => {
+        const observed = new Date(`${el.dataset.observed}T00:00:00`);
+        if (Number.isNaN(observed.getTime())) return;
+        const days = Math.floor(
+          (today.getTime() - observed.getTime()) / 86_400_000,
+        );
+        const label =
+          days > 90 ? "古い観測" : days > 30 ? "やや古い" : "直近の観測";
+        const span = el.querySelector(".tw-price-staleness");
+        if (span) span.textContent = `（${label}）`;
+      });
+  }, [state]);
 
   useEffect(() => {
     let cancelled = false;
@@ -139,6 +171,7 @@ export default function ArticleView() {
       ) : null}
 
       <div
+        ref={bodyRef}
         className={styles.body}
         dangerouslySetInnerHTML={{ __html: body.bodyHtml }}
       />

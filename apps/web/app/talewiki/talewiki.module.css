@@ -767,3 +767,135 @@
 .body :global(.tw-c-navy) { color: #1f3a6e; }
 .body :global(.tw-c-teal) { color: #177e7a; }
 .body :global(.tw-c-magenta) { color: #c2189b; }
+
+/* 補完データ（ボス攻略／計算式／現行の実情）: 原データと視覚的に区別する */
+.body :global(.tw-supplement) {
+  margin-top: 28px;
+  border: 1px solid #d9c9a8;
+  border-left: 5px solid #c49a3f;
+  border-radius: 12px;
+  background: #fffdf6;
+  padding: 16px 18px;
+}
+.body :global(.tw-supplement-formulas) {
+  border-color: #b9cbe4;
+  border-left-color: #4a6fa5;
+  background: #f7faff;
+}
+.body :global(.tw-supplement-reality) {
+  border-color: #c4d8c4;
+  border-left-color: #4d8a4d;
+  background: #f8fcf8;
+}
+.body :global(.tw-supplement-title) {
+  margin: 0 0 8px;
+  font-size: 1.1rem;
+}
+.body :global(.tw-supplement-note) {
+  color: #666;
+  font-size: 0.85rem;
+  margin: 0 0 12px;
+  line-height: 1.7;
+}
+.body :global(.tw-supplement-subtitle) {
+  margin: 14px 0 6px;
+  font-size: 0.98rem;
+}
+.body :global(.tw-supplement-list) {
+  margin: 0;
+  padding-left: 1.4em;
+  line-height: 1.75;
+}
+.body :global(.tw-supplement-list p) { margin: 0 0 4px; }
+.body :global(.tw-supplement-source) {
+  color: #777;
+  font-size: 0.8rem;
+  margin: 2px 0 8px;
+}
+.body :global(.tw-supplement-verify) {
+  display: inline-block;
+  margin-left: 8px;
+  padding: 0 8px;
+  border-radius: 999px;
+  background: #f7e3e3;
+  color: #a02c2c;
+  font-size: 0.72rem;
+  font-weight: 700;
+  line-height: 1.7;
+}
+.body :global(.tw-formula) {
+  border-top: 1px dashed #b9cbe4;
+  padding: 8px 0 4px;
+}
+.body :global(.tw-formula-label) {
+  font-weight: 700;
+  font-size: 0.85rem;
+  color: #40608a;
+  margin: 6px 0 4px;
+}
+.body :global(.tw-formula-body) {
+  background: #eef3fa;
+  border-radius: 8px;
+  padding: 10px 12px;
+  overflow-x: auto;
+  font-size: 0.88rem;
+  line-height: 1.65;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.body :global(.tw-formula-vars) {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.88rem;
+  margin: 8px 0;
+}
+.body :global(.tw-formula-vars th),
+.body :global(.tw-formula-vars td) {
+  border-bottom: 1px solid #dde6f2;
+  padding: 4px 8px;
+  text-align: left;
+  vertical-align: top;
+}
+.body :global(.tw-formula-vars th) {
+  width: 120px;
+  font-family: monospace;
+  white-space: nowrap;
+}
+.body :global(.tw-formula-notes) {
+  margin: 6px 0;
+  padding-left: 1.4em;
+  font-size: 0.88rem;
+  line-height: 1.7;
+  color: #444;
+}
+.body :global(.tw-formula-original summary) {
+  cursor: pointer;
+  font-size: 0.85rem;
+  color: #40608a;
+}
+.body :global(.tw-observation) {
+  border-top: 1px dashed #c4d8c4;
+  padding: 6px 0 2px;
+  line-height: 1.75;
+}
+.body :global(.tw-observation p) { margin: 0 0 4px; }
+.body :global(.tw-observation-price) {
+  font-weight: 700;
+  color: #2f6b2f;
+}
+.body :global(.tw-price-staleness) {
+  font-weight: 400;
+  color: #8a6d1a;
+  font-size: 0.82rem;
+}
+.body :global(.tw-price-summary ul) {
+  margin: 0 0 10px;
+  padding-left: 1.4em;
+  line-height: 1.75;
+  font-size: 0.9rem;
+}
+.body :global(.tw-observation-expired) {
+  color: #a02c2c;
+  font-weight: 700;
+  font-size: 0.88rem;
+}
