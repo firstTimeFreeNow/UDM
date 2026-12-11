@@ -474,3 +474,164 @@
   border-top: 1px solid #ddd;
   margin: 1.5em 0;
 }
+
+/* 表示再編（モンスター・NPC）: 生成HTML内の tw- クラス */
+.body :global(.tw-card-list) {
+  display: grid;
+  gap: 16px;
+  margin: 1em 0;
+}
+
+.body :global(.tw-card) {
+  border: 1px solid #d8e2d8;
+  border-radius: 12px;
+  padding: 14px 16px;
+  background: #fbfdfb;
+}
+
+.body :global(.tw-card-header) {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 10px;
+}
+
+.body :global(.tw-card-title) {
+  margin: 0;
+  font-size: 1.15rem;
+}
+
+.body :global(.tw-lv-badge) {
+  background: #2f6b2f;
+  color: #fff;
+  border-radius: 999px;
+  padding: 1px 10px;
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.body :global(.tw-card-main) {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+  align-items: flex-start;
+}
+
+.body :global(.tw-card-image) {
+  flex: 0 1 auto;
+}
+
+.body :global(.tw-card-image img) {
+  border-radius: 8px;
+}
+
+.body :global(.tw-summary) {
+  margin: 0;
+  flex: 1 1 260px;
+  display: grid;
+  gap: 6px;
+}
+
+.body :global(.tw-summary-row) {
+  display: grid;
+  grid-template-columns: 88px 1fr;
+  gap: 10px;
+  border-bottom: 1px dashed #e0e7e0;
+  padding-bottom: 5px;
+}
+
+.body :global(.tw-summary-row dt) {
+  font-weight: 700;
+  color: #406040;
+  font-size: 0.85rem;
+}
+
+.body :global(.tw-summary-row dd) {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.body :global(.tw-card-section) {
+  margin-top: 14px;
+}
+
+.body :global(.tw-section-title) {
+  margin: 0 0 6px;
+  font-size: 0.95rem;
+  color: #2f6b2f;
+  border-left: 4px solid #2f6b2f;
+  padding-left: 8px;
+}
+
+.body :global(.tw-rich) {
+  line-height: 1.75;
+  overflow-wrap: anywhere;
+}
+
+.body :global(.tw-legend) {
+  margin: 1em 0;
+}
+
+.body :global(.tw-link-index) {
+  margin: 1em 0;
+}
+
+.body :global(.tw-link-index-title) {
+  font-weight: 700;
+  margin: 0 0 6px;
+}
+
+.body :global(.tw-link-list) {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.body :global(.tw-npc-summary) {
+  border: 1px solid #d8e2d8;
+  border-radius: 12px;
+  padding: 12px 16px;
+  background: #fbfdfb;
+  margin: 1em 0;
+}
+
+.body :global(.tw-npc-tiers) {
+  display: grid;
+  gap: 14px;
+  margin: 1em 0;
+}
+
+.body :global(.tw-npc-tier) {
+  border: 1px solid #e3e9e3;
+  border-radius: 12px;
+  padding: 12px 16px;
+}
+
+.body :global(.tw-tier-table) {
+  display: table;
+  width: 100%;
+  margin: 0;
+}
+
+.body :global(.tw-tier-table th) {
+  width: 88px;
+  white-space: nowrap;
+}
+
+.body :global(.tw-unconfirmed) {
+  color: #8a6d1a;
+}
+
+.body :global(.tw-no-record) {
+  color: #777;
+  margin: 0;
+}
+
+.body :global(.tw-tier-extra) {
+  margin: 8px 0 0;
+  line-height: 1.75;
+}
