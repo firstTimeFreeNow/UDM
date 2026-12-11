@@ -8,7 +8,6 @@ import {
   articleHref,
   comparePages,
   fetchIndex,
-  freshnessScore,
   type TaleWikiIndex,
   type TaleWikiPageMeta,
 } from "./types";
@@ -46,20 +45,6 @@ function buildTree(pages: TaleWikiPageMeta[]): CategoryNode[] {
   }));
 }
 
-function uniqueValues(
-  pages: TaleWikiPageMeta[],
-  pick: (p: TaleWikiPageMeta) => string | null,
-  sort?: (a: string, b: string) => number,
-): string[] {
-  const set = new Set<string>();
-  for (const p of pages) {
-    const v = pick(p);
-    if (v) set.add(v);
-  }
-  const values = [...set];
-  return sort ? values.sort(sort) : values.sort((a, b) => a.localeCompare(b, "ja"));
-}
-
 function matchesQuery(page: TaleWikiPageMeta, terms: string[]): boolean {
   if (terms.length === 0) return true;
   const haystack = [page.name, page.title, page.region ?? "", page.excerpt, ...page.headings]
@@ -74,10 +59,8 @@ export default function SearchExplorer() {
   const [query, setQuery] = useState("");
   const [category, setCategory] = useState<string | null>(null);
   const [subcategory, setSubcategory] = useState<string | null>(null);
-  const [region, setRegion] = useState("");
-  const [lvBand, setLvBand] = useState("");
-  const [freshness, setFreshness] = useState("");
-  const [reach, setReach] = useState("");
+  const [sidebarOpen, setSidebarOpen] = useState(false);
+  const [expandedCategory, setExpandedCategory] = useState<string | null>(null);
 
   useEffect(() => {
     let cancelled = false;
@@ -96,14 +79,6 @@ export default function SearchExplorer() {
 
   const pages = useMemo(() => index?.pages ?? [], [index]);
   const tree = useMemo(() => buildTree(pages), [pages]);
-  const regions = useMemo(() => uniqueValues(pages, (p) => p.region), [pages]);
-  const lvBands = useMemo(() => uniqueValues(pages, (p) => p.lvBand), [pages]);
-  const freshnessValues = useMemo(
-    () =>
-      uniqueValues(pages, (p) => p.freshness, (a, b) => freshnessScore(a) - freshnessScore(b)),
-    [pages],
-  );
-  const reachValues = useMemo(() => uniqueValues(pages, (p) => p.reach), [pages]);
 
   const results = useMemo(() => {
     const terms = query
@@ -115,14 +90,9 @@ export default function SearchExplorer() {
       (p) =>
         matchesQuery(p, terms) &&
         (!category || p.category === category) &&
-        (!subcategory || p.subcategory === subcategory) &&
-        (!region || p.region === region) &&
-        (!lvBand || p.lvBand === lvBand) &&
-        (!freshness || p.freshness === freshness) &&
-        (!reach || p.reach === reach),
+        (!subcategory || p.subcategory === subcategory),
     );
     if (terms.length === 0) return filtered.sort(comparePages);
-    // 検索時はタイトル完全一致・前方一致を上位に出す（アイテム実体の発見性のため）
     const joined = terms.join(" ");
     const rank = (p: TaleWikiPageMeta) => {
       const title = p.title.toLowerCase();
@@ -131,24 +101,28 @@ export default function SearchExplorer() {
       return 2;
     };
     return filtered.sort((a, b) => rank(a) - rank(b) || comparePages(a, b));
-  }, [pages, query, category, subcategory, region, lvBand, freshness, reach]);
+  }, [pages, query, category, subcategory]);
+
+  const closeSidebarOnMobile = () => {
+    if (window.matchMedia("(max-width: 860px)").matches) {
+      setSidebarOpen(false);
+    }
+  };
 
   const selectCategory = (c: string | null, sub: string | null = null) => {
     setCategory(c);
     setSubcategory(sub);
+    if (c) setExpandedCategory(c);
+    closeSidebarOnMobile();
   };
 
-  const clearFilters = () => {
+  const clearSelection = () => {
     setQuery("");
-    selectCategory(null);
-    setRegion("");
-    setLvBand("");
-    setFreshness("");
-    setReach("");
+    setCategory(null);
+    setSubcategory(null);
   };
 
-  const hasFilters =
-    query || category || region || lvBand || freshness || reach;
+  const hasSelection = Boolean(query || category);
 
   return (
     <div>
@@ -165,171 +139,181 @@ export default function SearchExplorer() {
           type="search"
           value={query}
           onChange={(e) => setQuery(e.target.value)}
-          placeholder="キーワードを入力（空白区切りでAND検索）"
+          placeholder="モンスター名、アイテム名、場所名などを入力"
           className={styles.searchInputLarge}
         />
       </form>
 
-      <div className={styles.filters} aria-label="タグで絞り込み">
-        <label className={styles.filterItem}>
-          地域
-          <select value={region} onChange={(e) => setRegion(e.target.value)}>
-            <option value="">すべて</option>
-            {regions.map((v) => (
-              <option key={v} value={v}>
-                {v}
-              </option>
-            ))}
-          </select>
-        </label>
-        <label className={styles.filterItem}>
-          Lv帯
-          <select value={lvBand} onChange={(e) => setLvBand(e.target.value)}>
-            <option value="">すべて</option>
-            {lvBands.map((v) => (
-              <option key={v} value={v}>
-                {v}
-              </option>
-            ))}
-          </select>
-        </label>
-        <label className={styles.filterItem}>
-          鮮度
-          <select value={freshness} onChange={(e) => setFreshness(e.target.value)}>
-            <option value="">すべて</option>
-            {freshnessValues.map((v) => (
-              <option key={v} value={v}>
-                {v}
-              </option>
-            ))}
-          </select>
-        </label>
-        <label className={styles.filterItem}>
-          実用度
-          <select value={reach} onChange={(e) => setReach(e.target.value)}>
-            <option value="">すべて</option>
-            {reachValues.map((v) => (
-              <option key={v} value={v}>
-                {v}
-              </option>
-            ))}
-          </select>
-        </label>
-        {hasFilters ? (
-          <button type="button" className={styles.clearButton} onClick={clearFilters}>
-            絞り込みを解除
+      <div className={styles.explorerToolbar}>
+        <button
+          type="button"
+          className={styles.categoryToggle}
+          aria-expanded={sidebarOpen}
+          aria-controls="talewiki-category-sidebar"
+          onClick={() => setSidebarOpen((open) => !open)}
+        >
+          {sidebarOpen ? "カテゴリを閉じる" : "カテゴリから探す"}
+        </button>
+        {category ? (
+          <span className={styles.currentCategory}>
+            {category}
+            {subcategory ? ` / ${subcategory}` : ""}
+          </span>
+        ) : null}
+        {hasSelection ? (
+          <button type="button" className={styles.clearButton} onClick={clearSelection}>
+            検索・カテゴリを解除
           </button>
         ) : null}
       </div>
 
-      <nav className={styles.tree} aria-label="カテゴリツリー">
-        <h2 className={styles.treeTitle}>カテゴリから探す</h2>
-        <p className={styles.treeNote}>
-          アイテム実体・個体（集約）は関係情報から自動生成されたページです。
-        </p>
-        <ul className={styles.treeList}>
-          <li>
+      <div className={sidebarOpen ? styles.explorerLayoutOpen : styles.explorerLayout}>
+        {sidebarOpen ? (
+          <>
             <button
               type="button"
-              className={
-                category === null ? styles.treeButtonActive : styles.treeButton
-              }
-              onClick={() => selectCategory(null)}
+              className={styles.sidebarBackdrop}
+              aria-label="カテゴリを閉じる"
+              onClick={() => setSidebarOpen(false)}
+            />
+            <nav
+              id="talewiki-category-sidebar"
+              className={styles.sidebar}
+              aria-label="カテゴリ"
             >
-              すべて
-              {index ? <span className={styles.treeCount}>{pages.length}</span> : null}
-            </button>
-          </li>
-          {tree.map((node) => (
-            <li key={node.category}>
-              <button
-                type="button"
-                className={
-                  category === node.category && subcategory === null
-                    ? styles.treeButtonActive
-                    : styles.treeButton
-                }
-                onClick={() => selectCategory(node.category)}
-              >
-                {node.category}
-                <span className={styles.treeCount}>{node.count}</span>
-              </button>
-              {node.subcategories.length > 0 ? (
-                <ul className={styles.treeSubList}>
-                  {node.subcategories.map((sub) => (
-                    <li key={sub.name}>
-                      <button
-                        type="button"
-                        className={
-                          category === node.category && subcategory === sub.name
-                            ? styles.treeSubButtonActive
-                            : styles.treeSubButton
-                        }
-                        onClick={() => selectCategory(node.category, sub.name)}
-                      >
-                        {sub.name}
-                        <span className={styles.treeCount}>{sub.count}</span>
-                      </button>
+              <div className={styles.sidebarHeader}>
+                <h2 className={styles.treeTitle}>カテゴリ</h2>
+                <button
+                  type="button"
+                  className={styles.sidebarClose}
+                  onClick={() => setSidebarOpen(false)}
+                >
+                  閉じる
+                </button>
+              </div>
+              <ul className={styles.treeList}>
+                <li>
+                  <button
+                    type="button"
+                    className={
+                      category === null ? styles.treeButtonActive : styles.treeButton
+                    }
+                    onClick={() => selectCategory(null)}
+                  >
+                    <span>すべて</span>
+                    {index ? <span className={styles.treeCount}>{pages.length}</span> : null}
+                  </button>
+                </li>
+                {tree.map((node) => {
+                  const expanded = expandedCategory === node.category;
+                  return (
+                    <li key={node.category} className={styles.treeNode}>
+                      <div className={styles.treeCategoryRow}>
+                        <button
+                          type="button"
+                          className={
+                            category === node.category && subcategory === null
+                              ? styles.treeButtonActive
+                              : styles.treeButton
+                          }
+                          onClick={() => selectCategory(node.category)}
+                        >
+                          <span>{node.category}</span>
+                          <span className={styles.treeCount}>{node.count}</span>
+                        </button>
+                        {node.subcategories.length > 0 ? (
+                          <button
+                            type="button"
+                            className={styles.treeExpandButton}
+                            aria-expanded={expanded}
+                            aria-label={`${node.category}の分類を${expanded ? "閉じる" : "開く"}`}
+                            onClick={() =>
+                              setExpandedCategory(expanded ? null : node.category)
+                            }
+                          >
+                            {expanded ? "−" : "+"}
+                          </button>
+                        ) : null}
+                      </div>
+                      {expanded && node.subcategories.length > 0 ? (
+                        <ul className={styles.treeSubList}>
+                          {node.subcategories.map((sub) => (
+                            <li key={sub.name}>
+                              <button
+                                type="button"
+                                className={
+                                  category === node.category && subcategory === sub.name
+                                    ? styles.treeSubButtonActive
+                                    : styles.treeSubButton
+                                }
+                                onClick={() => selectCategory(node.category, sub.name)}
+                              >
+                                <span>{sub.name}</span>
+                                <span className={styles.treeCount}>{sub.count}</span>
+                              </button>
+                            </li>
+                          ))}
+                        </ul>
+                      ) : null}
+                    </li>
+                  );
+                })}
+              </ul>
+            </nav>
+          </>
+        ) : null}
+
+        <section className={styles.results} aria-label="検索結果">
+          {loadError ? (
+            <p className={styles.empty}>
+              データを読み込めませんでした。{loadError}
+            </p>
+          ) : !index ? (
+            <p className={styles.empty}>読み込み中…</p>
+          ) : (
+            <>
+              <p className={styles.resultCount}>
+                {results.length}件
+                {results.length > RESULT_LIMIT
+                  ? `（鮮度順に上位${RESULT_LIMIT}件を表示しています）`
+                  : ""}
+                {category
+                  ? ` — ${category}${subcategory ? ` / ${subcategory}` : ""}`
+                  : ""}
+              </p>
+              {results.length === 0 ? (
+                <p className={styles.empty}>一致するページがありません。</p>
+              ) : (
+                <ul className={styles.cardList}>
+                  {results.slice(0, RESULT_LIMIT).map((p) => (
+                    <li key={p.id} className={styles.card}>
+                      <Link href={articleHref(p.id)} className={styles.cardLink}>
+                        <span className={styles.cardName}>{p.title}</span>
+                        <span className={styles.cardMeta}>
+                          {p.category ? (
+                            <span>
+                              {p.category}
+                              {p.subcategory ? ` / ${p.subcategory}` : ""}
+                            </span>
+                          ) : null}
+                          <span className={styles.badgeFresh}>{p.freshness}</span>
+                          {p.reach ? (
+                            <span className={styles.badgeReach}>{p.reach}</span>
+                          ) : null}
+                          {p.region ? <span>{p.region}</span> : null}
+                        </span>
+                        {p.excerpt ? (
+                          <span className={styles.cardExcerpt}>{p.excerpt}</span>
+                        ) : null}
+                      </Link>
                     </li>
                   ))}
                 </ul>
-              ) : null}
-            </li>
-          ))}
-        </ul>
-      </nav>
-
-      <section aria-label="検索結果">
-        {loadError ? (
-          <p className={styles.empty}>
-            データを読み込めませんでした。{loadError}
-          </p>
-        ) : !index ? (
-          <p className={styles.empty}>読み込み中…</p>
-        ) : (
-          <>
-            <p className={styles.resultCount}>
-              {results.length}件
-              {results.length > RESULT_LIMIT
-                ? `（鮮度順に上位${RESULT_LIMIT}件を表示しています）`
-                : ""}
-              {category
-                ? ` — ${category}${subcategory ? ` / ${subcategory}` : ""}`
-                : ""}
-            </p>
-            {results.length === 0 ? (
-              <p className={styles.empty}>一致するページがありません。</p>
-            ) : (
-              <ul className={styles.cardList}>
-                {results.slice(0, RESULT_LIMIT).map((p) => (
-                  <li key={p.id} className={styles.card}>
-                    <Link href={articleHref(p.id)} className={styles.cardLink}>
-                      <span className={styles.cardName}>{p.title}</span>
-                      <span className={styles.cardMeta}>
-                        {p.category ? (
-                          <span>
-                            {p.category}
-                            {p.subcategory ? ` / ${p.subcategory}` : ""}
-                          </span>
-                        ) : null}
-                        <span className={styles.badgeFresh}>{p.freshness}</span>
-                        {p.reach ? (
-                          <span className={styles.badgeReach}>{p.reach}</span>
-                        ) : null}
-                        {p.region ? <span>{p.region}</span> : null}
-                        {p.lvBand ? <span>Lv帯: {p.lvBand}</span> : null}
-                      </span>
-                      {p.excerpt ? (
-                        <span className={styles.cardExcerpt}>{p.excerpt}</span>
-                      ) : null}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            )}
-          </>
-        )}
-      </section>
+              )}
+            </>
+          )}
+        </section>
+      </div>
     </div>
   );
 }

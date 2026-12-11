@@ -15,7 +15,7 @@ export type TaleWikiPageMeta = {
   excerpt: string;
   /** gzip+base64 バンドルファイルの番号 */
   bundle?: number;
-  /** 生成された実体ページの種別（"item" | "monster"）。通常ページは未設定 */
+  /** 生成ページの種別（"item" | "monster"）。通常ページは未設定 */
   entity?: string;
 };
 
@@ -93,7 +93,7 @@ export function freshnessScore(freshness: string): number {
   }
 }
 
-/** 結果一覧の並び順：鮮度スコア昇順、同スコア内は通常ページを実体ページより先に、名前順 */
+/** 結果一覧の並び順：鮮度スコア昇順、同スコア内は通常ページを生成ページより先に、名前順 */
 export function comparePages(a: TaleWikiPageMeta, b: TaleWikiPageMeta): number {
   const diff = freshnessScore(a.freshness) - freshnessScore(b.freshness);
   if (diff !== 0) return diff;
