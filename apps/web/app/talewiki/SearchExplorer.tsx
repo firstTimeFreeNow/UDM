@@ -302,8 +302,10 @@ export default function SearchExplorer() {
                           ) : null}
                           {p.region ? <span>{p.region}</span> : null}
                         </span>
-                        {p.excerpt ? (
-                          <span className={styles.cardExcerpt}>{p.excerpt}</span>
+                        {p.description || p.excerpt ? (
+                          <span className={styles.cardExcerpt}>
+                            {p.description || p.excerpt}
+                          </span>
                         ) : null}
                       </Link>
                     </li>

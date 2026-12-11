@@ -134,7 +134,7 @@ export default function ArticleView() {
           </>
         ) : null}
         <span aria-hidden="true"> &gt; </span>
-        <span>{meta.name}</span>
+        <span>{meta.title}</span>
       </nav>
 
       <h1 className={styles.pageTitle}>{meta.title}</h1>

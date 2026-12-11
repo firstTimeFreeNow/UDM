@@ -3,8 +3,12 @@
 
 export type TaleWikiPageMeta = {
   id: string;
+  /** 元ページ名（フルパス）。検索用に保持し、表示には使わない */
   name: string;
+  /** Prefix除去済みの表示タイトル */
   title: string;
+  /** 一覧カード用サマリ */
+  description?: string;
   category: string | null;
   subcategory: string | null;
   region: string | null;
