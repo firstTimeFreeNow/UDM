@@ -111,18 +111,26 @@ export default function SearchExplorer() {
       .split(/[\s　]+/)
       .map((t) => t.trim())
       .filter(Boolean);
-    return pages
-      .filter(
-        (p) =>
-          matchesQuery(p, terms) &&
-          (!category || p.category === category) &&
-          (!subcategory || p.subcategory === subcategory) &&
-          (!region || p.region === region) &&
-          (!lvBand || p.lvBand === lvBand) &&
-          (!freshness || p.freshness === freshness) &&
-          (!reach || p.reach === reach),
-      )
-      .sort(comparePages);
+    const filtered = pages.filter(
+      (p) =>
+        matchesQuery(p, terms) &&
+        (!category || p.category === category) &&
+        (!subcategory || p.subcategory === subcategory) &&
+        (!region || p.region === region) &&
+        (!lvBand || p.lvBand === lvBand) &&
+        (!freshness || p.freshness === freshness) &&
+        (!reach || p.reach === reach),
+    );
+    if (terms.length === 0) return filtered.sort(comparePages);
+    // 検索時はタイトル完全一致・前方一致を上位に出す（アイテム実体の発見性のため）
+    const joined = terms.join(" ");
+    const rank = (p: TaleWikiPageMeta) => {
+      const title = p.title.toLowerCase();
+      if (title === joined) return 0;
+      if (title.startsWith(joined)) return 1;
+      return 2;
+    };
+    return filtered.sort((a, b) => rank(a) - rank(b) || comparePages(a, b));
   }, [pages, query, category, subcategory, region, lvBand, freshness, reach]);
 
   const selectCategory = (c: string | null, sub: string | null = null) => {
@@ -216,6 +224,9 @@ export default function SearchExplorer() {
 
       <nav className={styles.tree} aria-label="カテゴリツリー">
         <h2 className={styles.treeTitle}>カテゴリから探す</h2>
+        <p className={styles.treeNote}>
+          アイテム実体・個体（集約）は関係情報から自動生成されたページです。
+        </p>
         <ul className={styles.treeList}>
           <li>
             <button

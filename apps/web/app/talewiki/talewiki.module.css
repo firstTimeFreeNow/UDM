@@ -242,7 +242,8 @@
 
 .badgeFresh,
 .badgeReach,
-.badgeMeta {
+.badgeMeta,
+.badgeEntity {
   display: inline-block;
   padding: 2px 8px;
   border-radius: 999px;
@@ -264,6 +265,17 @@
 .badgeMeta {
   background: #f0f0f0;
   color: #555;
+}
+
+.badgeEntity {
+  background: #f5e8d8;
+  color: #7a4d1a;
+}
+
+.treeNote {
+  font-size: 0.8rem;
+  color: #666;
+  margin: 4px 0 8px;
 }
 
 /* ---- legend ---- */
@@ -635,3 +647,123 @@
   margin: 8px 0 0;
   line-height: 1.75;
 }
+
+/* 関係付け構造化: ドロップ区分・実体ページ・逆引き */
+.body :global(.tw-drop-group-title) {
+  margin: 10px 0 4px;
+  font-size: 0.88rem;
+  color: #406040;
+}
+
+.body :global(.tw-drop-list) {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 3px;
+}
+
+.body :global(.tw-drop-item) {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.body :global(.tw-rarity-badge) {
+  display: inline-block;
+  min-width: 3.2em;
+  text-align: center;
+  padding: 0 6px;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  line-height: 1.7;
+}
+
+.body :global(.tw-rarity-badge.tw-rarity-通常) {
+  background: #eef0ee;
+  color: #444;
+}
+
+.body :global(.tw-rarity-badge.tw-rarity-低確率) {
+  background: #e3efe3;
+  color: #2f6b2f;
+}
+
+.body :global(.tw-rarity-badge.tw-rarity-レア) {
+  background: #f7e3e3;
+  color: #a02c2c;
+}
+
+.body :global(.tw-rarity-badge.tw-rarity-不確定) {
+  background: #ececec;
+  color: #888;
+}
+
+.body :global(.tw-drop-context),
+.body :global(.tw-reverse-meta) {
+  color: #777;
+  font-size: 0.82rem;
+}
+
+.body :global(.tw-drop-note) {
+  color: #666;
+  font-size: 0.9rem;
+}
+
+.body :global(.tw-entity-note) {
+  background: #fdf6ec;
+  border: 1px solid #ecd9bd;
+  border-radius: 10px;
+  padding: 10px 14px;
+  font-size: 0.88rem;
+  line-height: 1.7;
+}
+
+.body :global(.tw-occurrence-title) {
+  margin: 12px 0 6px;
+  font-size: 0.95rem;
+}
+
+.body :global(.tw-reverse-list) {
+  margin: 0;
+  padding-left: 1.4em;
+  line-height: 1.8;
+}
+
+.body :global(.tw-reverse-more) {
+  color: #777;
+  font-size: 0.85rem;
+}
+
+.body :global(.tw-card-source) {
+  color: #777;
+  font-size: 0.82rem;
+  margin: -4px 0 8px;
+}
+
+.body :global(.tw-aggregated),
+.body :global(.tw-place-reverse) {
+  margin-top: 28px;
+  border-top: 2px solid #d9e8d9;
+  padding-top: 16px;
+  display: grid;
+  gap: 16px;
+}
+
+/* 元データの文字色（ドロップ区分等の意味を保持） */
+.body :global(.tw-c-red) { color: #c02727; }
+.body :global(.tw-c-green) { color: #2e7d32; }
+.body :global(.tw-c-blue) { color: #2456a6; }
+.body :global(.tw-c-gray) { color: #8a8a8a; }
+.body :global(.tw-c-black) { color: inherit; }
+.body :global(.tw-c-lightgray) { color: #9a8a5a; }
+.body :global(.tw-c-purple) { color: #7b3fa0; }
+.body :global(.tw-c-royalblue) { color: #2b50c8; }
+.body :global(.tw-c-pink) { color: #c24d7e; }
+.body :global(.tw-c-orange) { color: #d2691e; }
+.body :global(.tw-c-brown) { color: #8b5a2b; }
+.body :global(.tw-c-navy) { color: #1f3a6e; }
+.body :global(.tw-c-teal) { color: #177e7a; }
+.body :global(.tw-c-magenta) { color: #c2189b; }

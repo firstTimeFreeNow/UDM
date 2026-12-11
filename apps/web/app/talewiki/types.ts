@@ -13,10 +13,10 @@ export type TaleWikiPageMeta = {
   reach: string | null;
   headings: string[];
   excerpt: string;
-  /** プレーンなシャードファイルの番号（bundle と排他） */
-  shard?: number;
-  /** gzip+base64 バンドルファイルの番号（shard と排他） */
+  /** gzip+base64 バンドルファイルの番号 */
   bundle?: number;
+  /** 生成された実体ページの種別（"item" | "monster"）。通常ページは未設定 */
+  entity?: string;
 };
 
 export type TaleWikiIndex = {
@@ -56,11 +56,7 @@ export const TALEWIKI_CATEGORIES = [
   "旧情報（資料）",
 ] as const;
 
-export const INDEX_URL = "/UDM/talewiki-data/index.json";
-
-export function shardUrl(shard: number): string {
-  return `/UDM/talewiki-data/shards/shard-${String(shard).padStart(3, "0")}.json`;
-}
+export const INDEX_URL = "/UDM/talewiki-data/index.txt";
 
 export function bundleUrl(bundle: number): string {
   return `/UDM/talewiki-data/bundles/bundle-${String(bundle).padStart(3, "0")}.txt`;
@@ -97,50 +93,54 @@ export function freshnessScore(freshness: string): number {
   }
 }
 
-/** 結果一覧の並び順：鮮度スコア昇順、同スコア内は名前順 */
+/** 結果一覧の並び順：鮮度スコア昇順、同スコア内は通常ページを実体ページより先に、名前順 */
 export function comparePages(a: TaleWikiPageMeta, b: TaleWikiPageMeta): number {
   const diff = freshnessScore(a.freshness) - freshnessScore(b.freshness);
   if (diff !== 0) return diff;
+  const entityDiff = (a.entity ? 1 : 0) - (b.entity ? 1 : 0);
+  if (entityDiff !== 0) return entityDiff;
   return a.name.localeCompare(b.name, "ja");
 }
 
-export async function fetchIndex(): Promise<TaleWikiIndex> {
-  const res = await fetch(INDEX_URL);
-  if (!res.ok) throw new Error(`index.json の読み込みに失敗しました (${res.status})`);
-  return (await res.json()) as TaleWikiIndex;
+/** gzip+base64 テキストを展開して JSON として読む */
+async function fetchGzipJson<T>(url: string, label: string): Promise<T> {
+  const res = await fetch(url);
+  if (!res.ok) throw new Error(`${label} の読み込みに失敗しました (${res.status})`);
+  const b64 = (await res.text()).trim();
+  const binary = atob(b64);
+  const bytes = new Uint8Array(binary.length);
+  for (let i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i);
+  const stream = new Blob([bytes]).stream().pipeThrough(new DecompressionStream("gzip"));
+  const text = await new Response(stream).text();
+  return JSON.parse(text) as T;
 }
 
-export async function fetchShard(shard: number): Promise<TaleWikiShard> {
-  const res = await fetch(shardUrl(shard));
-  if (!res.ok) throw new Error(`shard-${shard} の読み込みに失敗しました (${res.status})`);
-  return (await res.json()) as TaleWikiShard;
+let indexCache: Promise<TaleWikiIndex> | null = null;
+
+export function fetchIndex(): Promise<TaleWikiIndex> {
+  if (!indexCache) {
+    indexCache = fetchGzipJson<TaleWikiIndex>(INDEX_URL, "index.txt");
+  }
+  return indexCache;
 }
 
 const bundleCache = new Map<number, Promise<TaleWikiShard>>();
 
-/** バンドルは base64(gzip(JSON)) のテキスト。展開してシャードと同じ形で返す */
+/** バンドルは base64(gzip(JSON)) のテキスト */
 export function fetchBundle(bundle: number): Promise<TaleWikiShard> {
   const cached = bundleCache.get(bundle);
   if (cached) return cached;
-  const promise = (async () => {
-    const res = await fetch(bundleUrl(bundle));
-    if (!res.ok) throw new Error(`bundle-${bundle} の読み込みに失敗しました (${res.status})`);
-    const b64 = (await res.text()).trim();
-    const binary = atob(b64);
-    const bytes = new Uint8Array(binary.length);
-    for (let i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i);
-    const stream = new Blob([bytes]).stream().pipeThrough(new DecompressionStream("gzip"));
-    const text = await new Response(stream).text();
-    return JSON.parse(text) as TaleWikiShard;
-  })();
+  const promise = fetchGzipJson<TaleWikiShard>(
+    bundleUrl(bundle),
+    `bundle-${bundle}`,
+  );
   bundleCache.set(bundle, promise);
   return promise;
 }
 
-/** ページのメタ情報から本文データを取得する（shard / bundle の振り分け） */
+/** ページのメタ情報から本文データを取得する */
 export async function fetchPageBody(meta: TaleWikiPageMeta): Promise<TaleWikiPageBody> {
-  const data =
-    meta.bundle !== undefined ? await fetchBundle(meta.bundle) : await fetchShard(meta.shard ?? 0);
+  const data = await fetchBundle(meta.bundle ?? 0);
   const body = data.pages[meta.id];
   if (!body) throw new Error("本文データが見つかりませんでした");
   return body;

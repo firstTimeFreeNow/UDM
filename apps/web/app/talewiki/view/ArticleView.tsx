@@ -108,6 +108,11 @@ export default function ArticleView() {
       <h1 className={styles.pageTitle}>{meta.title}</h1>
 
       <p className={styles.badges}>
+        {meta.entity ? (
+          <span className={styles.badgeEntity}>
+            {meta.entity === "item" ? "アイテム実体（生成）" : "モンスター実体（生成）"}
+          </span>
+        ) : null}
         <span className={styles.badgeFresh}>{meta.freshness}</span>
         {meta.reach ? <span className={styles.badgeReach}>{meta.reach}</span> : null}
         {meta.region ? <span className={styles.badgeMeta}>{meta.region}</span> : null}
