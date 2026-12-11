@@ -1079,3 +1079,10 @@
   font-weight: 700;
   font-size: 0.88rem;
 }
+.body :global(.tw-editorial-summary) {
+  border-left: 4px solid #2856ae;
+  background: #eef3fb;
+  padding: 10px 14px;
+  margin: 0 0 16px;
+  line-height: 1.8;
+}
