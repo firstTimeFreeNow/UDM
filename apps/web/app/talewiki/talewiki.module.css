@@ -1,48 +1,374 @@
-.container {
-  max-width: 880px;
+/* TaleWiki: afetiria-extra の質感（グレー地＋白シェル、青基調）に寄せる */
+.page {
+  min-height: 100dvh;
+  padding: 24px;
+  background: #f4f5f7;
+  font-family: var(--tw-font), "Noto Sans JP", sans-serif;
+}
+
+.shell {
+  --tw-blue: #2856ae;
+  --tw-border: #e1e5eb;
+  --tw-ink: #202b3a;
+  --tw-muted: #606b7b;
+  --tw-ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  max-width: 1120px;
   margin: 0 auto;
-  padding: 24px 16px 64px;
+  color: var(--tw-ink);
+  background: #fff;
+  border: 1px solid var(--tw-border);
+  border-radius: 12px;
+  font-size: 14px;
+  line-height: 1.65;
+  letter-spacing: 0.01em;
+  font-synthesis: none;
+}
+
+.shell *,
+.shell *::before,
+.shell *::after {
+  box-sizing: border-box;
+}
+
+.shell button,
+.shell input {
+  font: inherit;
+  color: inherit;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.shell :is(button, a, input, summary):focus-visible {
+  outline: 3px solid #81a9ed;
+  outline-offset: 3px;
+}
+
+.container {
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 28px 40px 48px;
+}
+
+.hero {
+  text-align: center;
+  margin-top: 8px;
+}
+
+.hero h1 {
+  margin: 0;
+  font-size: 28px;
+  font-weight: 650;
+  letter-spacing: 0.02em;
 }
 
 .note {
-  margin-top: 12px;
-  font-size: 0.9rem;
+  margin: 12px auto 0;
+  max-width: 680px;
+  font-size: 0.92rem;
   line-height: 1.8;
-  color: #555;
+  color: var(--tw-muted);
+}
+
+.snapshotNote {
+  margin-top: 10px;
+  font-size: 0.84rem;
+  line-height: 1.7;
+  color: var(--tw-muted);
+}
+
+/* ---- search ---- */
+
+.searchForm {
+  margin-top: 28px;
+  text-align: center;
 }
 
 .searchLabel {
   display: block;
-  margin-top: 24px;
-  font-size: 0.85rem;
+  font-size: 0.9rem;
   font-weight: 600;
 }
 
-.searchInput {
+.searchInputLarge {
   display: block;
   width: 100%;
-  margin-top: 6px;
-  padding: 10px 12px;
-  font-size: 1rem;
-  border: 1px solid #ccc;
+  max-width: 680px;
+  min-height: 48px;
+  margin: 10px auto 0;
+  padding: 12px 16px;
+  font-size: 1.05rem;
+  border: 1px solid #cdd4df;
   border-radius: 8px;
   background: #fff;
+  transition: border-color 120ms var(--tw-ease), box-shadow 120ms var(--tw-ease);
+}
+
+.searchInputLarge:hover {
+  border-color: #aab7cb;
+}
+
+.searchInputLarge:focus {
+  outline: none;
+  border-color: var(--tw-blue);
+  box-shadow: 0 0 0 3px rgb(40 86 174 / 16%);
+}
+
+.explorerToolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 14px;
+  margin-top: 24px;
+  padding: 12px 0;
+  border-block: 1px solid var(--tw-border);
+}
+
+.categoryToggle,
+.clearButton,
+.sidebarClose {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 38px;
+  padding: 7px 14px;
+  border: 1px solid #cdd4df;
+  border-radius: 6px;
+  background: #fff;
+  font-weight: 550;
+  cursor: pointer;
+  transition: background 100ms var(--tw-ease), border-color 100ms var(--tw-ease),
+    color 100ms var(--tw-ease), transform 80ms var(--tw-ease);
+}
+
+.categoryToggle {
+  border-color: var(--tw-blue);
+  color: var(--tw-blue);
+}
+
+.categoryToggle:hover,
+.clearButton:hover,
+.sidebarClose:hover {
+  background: #f4f6f9;
+  border-color: #aab7cb;
+}
+
+.categoryToggle:active,
+.clearButton:active,
+.sidebarClose:active {
+  transform: scale(0.98);
+}
+
+.currentCategory {
+  color: var(--tw-muted);
+  font-size: 0.88rem;
+}
+
+/* ---- category sidebar ---- */
+
+.explorerLayout {
+  display: block;
+}
+
+.explorerLayoutOpen {
+  display: grid;
+  grid-template-columns: 280px minmax(0, 1fr);
+  gap: 28px;
+  align-items: start;
+}
+
+.sidebarBackdrop {
+  display: none;
+}
+
+.sidebar {
+  position: sticky;
+  top: 20px;
+  max-height: calc(100dvh - 40px);
+  overflow-y: auto;
+  margin-top: 24px;
+  border: 1px solid var(--tw-border);
+  border-radius: 10px;
+  padding: 14px;
+  background: #fbfcfe;
+}
+
+.sidebarHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--tw-border);
+}
+
+.treeTitle {
+  font-size: 0.95rem;
+  font-weight: 650;
+  margin: 0;
+}
+
+.sidebarClose {
+  min-height: 32px;
+  padding: 4px 10px;
+  font-size: 0.82rem;
+}
+
+.treeList {
+  list-style: none;
+  margin: 8px 0 0;
+  padding: 0;
+  display: grid;
+  gap: 2px;
+}
+
+.treeNode {
+  border-bottom: 1px solid #edf0f4;
+  padding-bottom: 2px;
+}
+
+.treeCategoryRow {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 34px;
+  align-items: center;
+  gap: 2px;
+}
+
+.treeSubList {
+  list-style: none;
+  margin: 2px 0 8px;
+  padding: 0 0 0 16px;
+  display: grid;
+  gap: 1px;
+}
+
+.treeButton,
+.treeButtonActive,
+.treeSubButton,
+.treeSubButtonActive {
+  display: flex;
+  width: 100%;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 7px 9px;
+  border: none;
+  border-radius: 6px;
+  background: transparent;
+  font-size: 0.92rem;
+  color: var(--tw-ink);
+  cursor: pointer;
+  text-align: left;
+}
+
+.treeSubButton,
+.treeSubButtonActive {
+  font-size: 0.86rem;
+  color: var(--tw-muted);
+}
+
+.treeButton:hover,
+.treeSubButton:hover {
+  background: #eef3fb;
+  color: var(--tw-blue);
+}
+
+.treeButtonActive,
+.treeSubButtonActive {
+  background: var(--tw-blue);
+  color: #fff;
+  font-weight: 650;
+}
+
+.treeExpandButton {
+  width: 32px;
+  height: 32px;
+  border: none;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--tw-muted);
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+.treeExpandButton:hover {
+  background: #eef3fb;
+  color: var(--tw-blue);
+}
+
+.treeCount {
+  flex: 0 0 auto;
+  font-size: 0.74rem;
+  color: #8a94a3;
+  font-variant-numeric: tabular-nums;
+}
+
+.treeButtonActive .treeCount,
+.treeSubButtonActive .treeCount {
+  color: #dbe7f8;
+}
+
+.results {
+  min-width: 0;
+}
+
+@media (max-width: 860px) {
+  .page {
+    padding: 0;
+  }
+
+  .shell {
+    border: none;
+    border-radius: 0;
+    min-height: 100dvh;
+  }
+
+  .container {
+    padding: 24px 18px 40px;
+  }
+
+  .explorerLayoutOpen {
+    display: block;
+  }
+
+  .sidebarBackdrop {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 39;
+    width: 100%;
+    height: 100%;
+    border: none;
+    background: rgb(32 43 58 / 42%);
+    cursor: pointer;
+  }
+
+  .sidebar {
+    position: fixed;
+    z-index: 40;
+    top: 0;
+    left: 0;
+    width: min(86vw, 340px);
+    height: 100dvh;
+    max-height: none;
+    margin: 0;
+    border: none;
+    border-right: 1px solid var(--tw-border);
+    border-radius: 0;
+    background: #fff;
+    box-shadow: 12px 0 32px rgb(32 43 58 / 18%);
+  }
+}
+
+/* ---- results ---- */
+
+.resultCount {
+  margin-top: 28px;
+  font-size: 0.9rem;
+  color: #4c5868;
 }
 
 .empty {
   margin-top: 24px;
-  color: #666;
-}
-
-.group {
-  margin-top: 32px;
-}
-
-.groupTitle {
-  font-size: 1.05rem;
-  font-weight: 700;
-  border-bottom: 2px solid #d9e8d9;
-  padding-bottom: 6px;
+  color: #606b7b;
 }
 
 .cardList {
@@ -54,7 +380,7 @@
 }
 
 .card {
-  border: 1px solid #e2e2e2;
+  border: 1px solid #e1e5eb;
   border-radius: 10px;
   background: #fff;
 }
@@ -67,7 +393,7 @@
 }
 
 .cardLink:hover {
-  background: #f4f8f4;
+  background: #f4f7fc;
 }
 
 .cardName {
@@ -76,23 +402,103 @@
   overflow-wrap: anywhere;
 }
 
+.cardMeta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 10px;
+  align-items: center;
+  margin-top: 6px;
+  font-size: 0.78rem;
+  color: #606b7b;
+}
+
 .cardExcerpt {
   display: block;
-  margin-top: 4px;
+  margin-top: 6px;
   font-size: 0.85rem;
   line-height: 1.6;
-  color: #666;
+  color: #606b7b;
   overflow-wrap: anywhere;
 }
 
+/* ---- badges ---- */
+
+.badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.badgeFresh,
+.badgeReach,
+.badgeMeta {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 1.6;
+}
+
+.badgeFresh {
+  background: #e7eef9;
+  color: #2856ae;
+}
+
+.badgeReach {
+  background: #e8ecf5;
+  color: #33507a;
+}
+
+.badgeMeta {
+  background: #f0f0f0;
+  color: #4c5868;
+}
+
+
+
+/* ---- legend ---- */
+
+.legend {
+  margin-top: 40px;
+  border-top: 2px solid #dbe3ef;
+  padding-top: 16px;
+}
+
+.legendTitle {
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.legendList {
+  margin: 12px 0 0;
+  display: grid;
+  gap: 10px;
+}
+
+.legendList dt {
+  font-weight: 700;
+  font-size: 0.9rem;
+}
+
+.legendList dd {
+  margin: 2px 0 0;
+  font-size: 0.85rem;
+  line-height: 1.7;
+  color: #4c5868;
+}
+
+/* ---- article ---- */
+
 .breadcrumb {
   font-size: 0.85rem;
-  color: #666;
+  color: #606b7b;
   overflow-wrap: anywhere;
 }
 
 .breadcrumb a {
-  color: #2f6b2f;
+  color: #2856ae;
   text-decoration: underline;
   text-underline-offset: 3px;
 }
@@ -102,15 +508,54 @@
   overflow-wrap: anywhere;
 }
 
+.notice {
+  margin-top: 16px;
+  padding: 10px 12px;
+  border: 1px solid #e4d9a8;
+  border-radius: 8px;
+  background: #fdf8e3;
+  font-size: 0.88rem;
+  line-height: 1.7;
+  color: #5c5320;
+}
+
 .source {
-  margin-top: 8px;
+  margin-top: 12px;
   font-size: 0.85rem;
 }
 
 .source a {
-  color: #2f6b2f;
+  color: #2856ae;
   text-decoration: underline;
   text-underline-offset: 3px;
+}
+
+.related {
+  margin-top: 40px;
+  border-top: 2px solid #dbe3ef;
+  padding-top: 16px;
+}
+
+.relatedTitle {
+  font-size: 1.05rem;
+  font-weight: 700;
+}
+
+.relatedList {
+  margin: 10px 0 0;
+  padding-left: 1.2em;
+  line-height: 1.9;
+}
+
+.relatedList a {
+  color: #2856ae;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.relatedRelation {
+  font-size: 0.85rem;
+  color: #6f7a89;
 }
 
 .back {
@@ -119,7 +564,7 @@
 }
 
 .back a {
-  color: #2f6b2f;
+  color: #2856ae;
   text-decoration: underline;
   text-underline-offset: 3px;
 }
@@ -168,7 +613,7 @@
 }
 
 .body a {
-  color: #2f6b2f;
+  color: #2856ae;
   text-decoration: underline;
   text-underline-offset: 3px;
 }
@@ -197,7 +642,7 @@
 }
 
 .body th {
-  background: #f0f4f0;
+  background: #eef3fb;
 }
 
 .body pre {
@@ -213,11 +658,431 @@
   margin: 1em 0;
   padding-left: 12px;
   border-left: 3px solid #ccc;
-  color: #555;
+  color: #4c5868;
 }
 
 .body hr {
   border: none;
   border-top: 1px solid #ddd;
   margin: 1.5em 0;
+}
+
+/* 表示再編（モンスター・NPC）: 生成HTML内の tw- クラス */
+.body :global(.tw-card-list) {
+  display: grid;
+  gap: 16px;
+  margin: 1em 0;
+}
+
+.body :global(.tw-card) {
+  border: 1px solid #dbe3ef;
+  border-radius: 12px;
+  padding: 14px 16px;
+  background: #fbfcfe;
+}
+
+.body :global(.tw-card-header) {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 10px;
+}
+
+.body :global(.tw-card-title) {
+  margin: 0;
+  font-size: 1.15rem;
+}
+
+.body :global(.tw-lv-badge) {
+  background: #2856ae;
+  color: #fff;
+  border-radius: 999px;
+  padding: 1px 10px;
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.body :global(.tw-card-main) {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+  align-items: flex-start;
+}
+
+.body :global(.tw-card-image) {
+  flex: 0 1 auto;
+}
+
+.body :global(.tw-card-image img) {
+  border-radius: 8px;
+}
+
+.body :global(.tw-summary) {
+  margin: 0;
+  flex: 1 1 260px;
+  display: grid;
+  gap: 6px;
+}
+
+.body :global(.tw-summary-row) {
+  display: grid;
+  grid-template-columns: 88px 1fr;
+  gap: 10px;
+  border-bottom: 1px dashed #e1e5eb;
+  padding-bottom: 5px;
+}
+
+.body :global(.tw-summary-row dt) {
+  font-weight: 700;
+  color: #2856ae;
+  font-size: 0.85rem;
+}
+
+.body :global(.tw-summary-row dd) {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.body :global(.tw-card-section) {
+  margin-top: 14px;
+}
+
+.body :global(.tw-section-title) {
+  margin: 0 0 6px;
+  font-size: 0.95rem;
+  color: #2856ae;
+  border-left: 4px solid #2856ae;
+  padding-left: 8px;
+}
+
+.body :global(.tw-rich) {
+  line-height: 1.75;
+  overflow-wrap: anywhere;
+}
+
+.body :global(.tw-legend) {
+  margin: 1em 0;
+}
+
+.body :global(.tw-link-index) {
+  margin: 1em 0;
+}
+
+.body :global(.tw-link-index-title) {
+  font-weight: 700;
+  margin: 0 0 6px;
+}
+
+.body :global(.tw-link-list) {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.body :global(.tw-npc-summary) {
+  border: 1px solid #dbe3ef;
+  border-radius: 12px;
+  padding: 12px 16px;
+  background: #fbfcfe;
+  margin: 1em 0;
+}
+
+.body :global(.tw-npc-tiers) {
+  display: grid;
+  gap: 14px;
+  margin: 1em 0;
+}
+
+.body :global(.tw-npc-tier) {
+  border: 1px solid #e1e5eb;
+  border-radius: 12px;
+  padding: 12px 16px;
+}
+
+.body :global(.tw-tier-table) {
+  display: table;
+  width: 100%;
+  margin: 0;
+}
+
+.body :global(.tw-tier-table th) {
+  width: 88px;
+  white-space: nowrap;
+}
+
+.body :global(.tw-unconfirmed) {
+  color: #8a6d1a;
+}
+
+.body :global(.tw-no-record) {
+  color: #6f7a89;
+  margin: 0;
+}
+
+.body :global(.tw-tier-extra) {
+  margin: 8px 0 0;
+  line-height: 1.75;
+}
+
+/* 関係付け構造化: ドロップ区分・実体ページ・逆引き */
+.body :global(.tw-drop-group-title) {
+  margin: 10px 0 4px;
+  font-size: 0.88rem;
+  color: #2856ae;
+}
+
+.body :global(.tw-drop-list) {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 3px;
+}
+
+.body :global(.tw-drop-item) {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.body :global(.tw-rarity-badge) {
+  display: inline-block;
+  min-width: 3.2em;
+  text-align: center;
+  padding: 0 6px;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  line-height: 1.7;
+}
+
+.body :global(.tw-rarity-badge.tw-rarity-通常) {
+  background: #eef0ee;
+  color: #344154;
+}
+
+.body :global(.tw-rarity-badge.tw-rarity-低確率) {
+  background: #e7eef9;
+  color: #2856ae;
+}
+
+.body :global(.tw-rarity-badge.tw-rarity-レア) {
+  background: #f7e3e3;
+  color: #a02c2c;
+}
+
+.body :global(.tw-rarity-badge.tw-rarity-不確定) {
+  background: #ececec;
+  color: #888;
+}
+
+.body :global(.tw-drop-context),
+.body :global(.tw-reverse-meta) {
+  color: #6f7a89;
+  font-size: 0.82rem;
+}
+
+.body :global(.tw-drop-note) {
+  color: #606b7b;
+  font-size: 0.9rem;
+}
+
+.body :global(.tw-entity-note) {
+  background: #fdf6ec;
+  border: 1px solid #ecd9bd;
+  border-radius: 10px;
+  padding: 10px 14px;
+  font-size: 0.88rem;
+  line-height: 1.7;
+}
+
+.body :global(.tw-occurrence-title) {
+  margin: 12px 0 6px;
+  font-size: 0.95rem;
+}
+
+.body :global(.tw-reverse-list) {
+  margin: 0;
+  padding-left: 1.4em;
+  line-height: 1.8;
+}
+
+.body :global(.tw-reverse-more) {
+  color: #6f7a89;
+  font-size: 0.85rem;
+}
+
+.body :global(.tw-card-source) {
+  color: #6f7a89;
+  font-size: 0.82rem;
+  margin: -4px 0 8px;
+}
+
+.body :global(.tw-aggregated),
+.body :global(.tw-place-reverse) {
+  margin-top: 28px;
+  border-top: 2px solid #dbe3ef;
+  padding-top: 16px;
+  display: grid;
+  gap: 16px;
+}
+
+/* 元データの文字色（ドロップ区分等の意味を保持） */
+.body :global(.tw-c-red) { color: #c02727; }
+.body :global(.tw-c-green) { color: #2e7d32; }
+.body :global(.tw-c-blue) { color: #2456a6; }
+.body :global(.tw-c-gray) { color: #8a8a8a; }
+.body :global(.tw-c-black) { color: inherit; }
+.body :global(.tw-c-lightgray) { color: #9a8a5a; }
+.body :global(.tw-c-purple) { color: #7b3fa0; }
+.body :global(.tw-c-royalblue) { color: #2b50c8; }
+.body :global(.tw-c-pink) { color: #c24d7e; }
+.body :global(.tw-c-orange) { color: #d2691e; }
+.body :global(.tw-c-brown) { color: #8b5a2b; }
+.body :global(.tw-c-navy) { color: #1f3a6e; }
+.body :global(.tw-c-teal) { color: #177e7a; }
+.body :global(.tw-c-magenta) { color: #c2189b; }
+
+/* 補完データ（ボス攻略／計算式／現行の実情）: 原データと視覚的に区別する */
+.body :global(.tw-supplement) {
+  margin-top: 28px;
+  border: 1px solid #d9c9a8;
+  border-left: 5px solid #c49a3f;
+  border-radius: 12px;
+  background: #fffdf6;
+  padding: 16px 18px;
+}
+.body :global(.tw-supplement-formulas) {
+  border-color: #b9cbe4;
+  border-left-color: #4a6fa5;
+  background: #f7faff;
+}
+.body :global(.tw-supplement-reality) {
+  border-color: #c9d8ec;
+  border-left-color: #2856ae;
+  background: #f7faff;
+}
+.body :global(.tw-supplement-title) {
+  margin: 0 0 8px;
+  font-size: 1.1rem;
+}
+.body :global(.tw-supplement-note) {
+  color: #606b7b;
+  font-size: 0.85rem;
+  margin: 0 0 12px;
+  line-height: 1.7;
+}
+.body :global(.tw-supplement-subtitle) {
+  margin: 14px 0 6px;
+  font-size: 0.98rem;
+}
+.body :global(.tw-supplement-list) {
+  margin: 0;
+  padding-left: 1.4em;
+  line-height: 1.75;
+}
+.body :global(.tw-supplement-list p) { margin: 0 0 4px; }
+.body :global(.tw-supplement-source) {
+  color: #6f7a89;
+  font-size: 0.8rem;
+  margin: 2px 0 8px;
+}
+.body :global(.tw-supplement-verify) {
+  display: inline-block;
+  margin-left: 8px;
+  padding: 0 8px;
+  border-radius: 999px;
+  background: #f7e3e3;
+  color: #a02c2c;
+  font-size: 0.72rem;
+  font-weight: 700;
+  line-height: 1.7;
+}
+.body :global(.tw-formula) {
+  border-top: 1px dashed #b9cbe4;
+  padding: 8px 0 4px;
+}
+.body :global(.tw-formula-label) {
+  font-weight: 700;
+  font-size: 0.85rem;
+  color: #40608a;
+  margin: 6px 0 4px;
+}
+.body :global(.tw-formula-body) {
+  background: #eef3fa;
+  border-radius: 8px;
+  padding: 10px 12px;
+  overflow-x: auto;
+  font-size: 0.88rem;
+  line-height: 1.65;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.body :global(.tw-formula-vars) {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.88rem;
+  margin: 8px 0;
+}
+.body :global(.tw-formula-vars th),
+.body :global(.tw-formula-vars td) {
+  border-bottom: 1px solid #dde6f2;
+  padding: 4px 8px;
+  text-align: left;
+  vertical-align: top;
+}
+.body :global(.tw-formula-vars th) {
+  width: 120px;
+  font-family: monospace;
+  white-space: nowrap;
+}
+.body :global(.tw-formula-notes) {
+  margin: 6px 0;
+  padding-left: 1.4em;
+  font-size: 0.88rem;
+  line-height: 1.7;
+  color: #344154;
+}
+.body :global(.tw-formula-original summary) {
+  cursor: pointer;
+  font-size: 0.85rem;
+  color: #40608a;
+}
+.body :global(.tw-observation) {
+  border-top: 1px dashed #c9d8ec;
+  padding: 6px 0 2px;
+  line-height: 1.75;
+}
+.body :global(.tw-observation p) { margin: 0 0 4px; }
+.body :global(.tw-observation-price) {
+  font-weight: 700;
+  color: #2856ae;
+}
+.body :global(.tw-price-staleness) {
+  font-weight: 400;
+  color: #8a6d1a;
+  font-size: 0.82rem;
+}
+.body :global(.tw-price-summary ul) {
+  margin: 0 0 10px;
+  padding-left: 1.4em;
+  line-height: 1.75;
+  font-size: 0.9rem;
+}
+.body :global(.tw-observation-expired) {
+  color: #a02c2c;
+  font-weight: 700;
+  font-size: 0.88rem;
+}
+.body :global(.tw-editorial-summary) {
+  border-left: 4px solid #2856ae;
+  background: #eef3fb;
+  padding: 10px 14px;
+  margin: 0 0 16px;
+  line-height: 1.8;
 }
