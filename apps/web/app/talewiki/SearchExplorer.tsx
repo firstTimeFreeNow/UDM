@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
+import RagSearch from "./RagSearch";
 import styles from "./talewiki.module.css";
 import {
   TALEWIKI_CATEGORIES,
@@ -126,6 +127,8 @@ export default function SearchExplorer() {
 
   return (
     <div>
+      <RagSearch pages={pages} />
+
       <form
         className={styles.searchForm}
         onSubmit={(e) => e.preventDefault()}
@@ -302,9 +305,9 @@ export default function SearchExplorer() {
                           ) : null}
                           {p.region ? <span>{p.region}</span> : null}
                         </span>
-                        {p.description || p.excerpt ? (
+                        {p.description ? (
                           <span className={styles.cardExcerpt}>
-                            {p.description || p.excerpt}
+                            {p.description}
                           </span>
                         ) : null}
                       </Link>

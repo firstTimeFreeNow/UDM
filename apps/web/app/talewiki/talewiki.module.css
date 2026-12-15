@@ -1086,3 +1086,244 @@
   margin: 0 0 16px;
   line-height: 1.8;
 }
+
+/* ---- RAG検索（Gemini BYOK） ---- */
+
+.rag {
+  margin-top: 28px;
+  text-align: center;
+}
+
+.ragForm {
+  text-align: center;
+}
+
+.ragInputRow {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  max-width: 720px;
+  margin: 10px auto 0;
+}
+
+.ragInput {
+  flex: 1;
+  min-width: 0;
+  min-height: 48px;
+  padding: 12px 16px;
+  font-size: 1.05rem;
+  border: 1px solid #cdd4df;
+  border-radius: 8px;
+  background: #fff;
+  transition: border-color 120ms var(--tw-ease), box-shadow 120ms var(--tw-ease);
+}
+
+.ragInput:hover {
+  border-color: #aab7cb;
+}
+
+.ragInput:focus {
+  outline: none;
+  border-color: var(--tw-blue);
+  box-shadow: 0 0 0 3px rgb(40 86 174 / 16%);
+}
+
+.ragAskButton {
+  flex: none;
+  min-height: 48px;
+  padding: 10px 20px;
+  border: 1px solid var(--tw-blue);
+  border-radius: 8px;
+  background: var(--tw-blue);
+  color: #fff;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 100ms var(--tw-ease), transform 80ms var(--tw-ease);
+}
+
+.ragAskButton:hover:not(:disabled) {
+  background: #1f468f;
+}
+
+.ragAskButton:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
+.ragAskButton:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+
+.ragNote {
+  margin: 10px auto 0;
+  max-width: 680px;
+  font-size: 0.85rem;
+  line-height: 1.7;
+  color: var(--tw-muted);
+}
+
+.ragSettingsToggle {
+  margin-left: 10px;
+  padding: 2px 8px;
+  border: 1px solid #cdd4df;
+  border-radius: 6px;
+  background: #fff;
+  color: var(--tw-blue);
+  font-size: 0.85rem;
+  font-weight: 550;
+  cursor: pointer;
+}
+
+.ragSettingsToggle:hover {
+  background: #f4f6f9;
+}
+
+.ragSettings {
+  max-width: 720px;
+  margin: 16px auto 0;
+  padding: 16px 20px;
+  border: 1px solid var(--tw-border);
+  border-radius: 10px;
+  background: #f8fafc;
+  text-align: left;
+}
+
+.ragSettingsNote {
+  margin: 0 0 12px;
+  font-size: 0.85rem;
+  line-height: 1.7;
+  color: var(--tw-muted);
+}
+
+.ragSettingsLabel {
+  display: block;
+  margin-top: 14px;
+  font-size: 0.88rem;
+  font-weight: 600;
+}
+
+.ragSettings .ragInputRow {
+  margin-left: 0;
+  margin-right: 0;
+  justify-content: flex-start;
+}
+
+.ragSettings .ragInput {
+  min-height: 42px;
+  font-size: 0.95rem;
+}
+
+.ragSettings .ragAskButton {
+  min-height: 42px;
+}
+
+.ragModelSelect {
+  margin-top: 8px;
+  min-height: 42px;
+  padding: 8px 12px;
+  border: 1px solid #cdd4df;
+  border-radius: 8px;
+  background: #fff;
+  font: inherit;
+}
+
+.ragError {
+  max-width: 720px;
+  margin: 16px auto 0;
+  padding: 12px 16px;
+  border: 1px solid #e3b7b7;
+  border-radius: 8px;
+  background: #fdf1f1;
+  color: #8a2a2a;
+  font-size: 0.9rem;
+  line-height: 1.7;
+  text-align: left;
+}
+
+.ragAnswer {
+  max-width: 760px;
+  margin: 20px auto 0;
+  padding: 18px 22px;
+  border: 1px solid #c9d8ec;
+  border-radius: 10px;
+  background: #fbfdff;
+  text-align: left;
+  line-height: 1.85;
+}
+
+.ragAnswerQuestion {
+  margin: 0 0 10px;
+  font-weight: 650;
+}
+
+.ragAnswerPara {
+  margin: 0 0 10px;
+}
+
+.ragAnswerItem {
+  margin: 0 0 6px 1.4em;
+  list-style: disc;
+}
+
+.ragCite {
+  color: var(--tw-blue);
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.ragCite:hover {
+  text-decoration: underline;
+}
+
+.ragSourcesTitle {
+  margin: 16px 0 8px;
+  font-size: 0.95rem;
+  font-weight: 650;
+}
+
+.ragSourceList {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ragSourceItem {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 10px;
+  padding: 6px 0;
+  border-top: 1px solid var(--tw-border);
+  font-size: 0.9rem;
+}
+
+.ragSourceNo {
+  color: var(--tw-muted);
+  font-weight: 600;
+}
+
+.ragSourceLink {
+  color: var(--tw-blue);
+  font-weight: 550;
+  text-decoration: none;
+}
+
+.ragSourceLink:hover {
+  text-decoration: underline;
+}
+
+.ragSourceCategory {
+  color: var(--tw-muted);
+  font-size: 0.85rem;
+}
+
+@media (max-width: 640px) {
+  .ragInputRow {
+    flex-direction: column;
+  }
+
+  .ragAskButton {
+    width: 100%;
+  }
+}
