@@ -11,11 +11,10 @@ import {
 
 export const RAG_KEY_STORAGE = "talewiki-gemini-api-key";
 export const RAG_MODEL_STORAGE = "talewiki-gemini-model";
-export const DEFAULT_MODEL = "gemini-2.5-flash";
+export const DEFAULT_MODEL = "gemini-3.5-flash-lite";
 export const MODEL_OPTIONS = [
-  { value: "gemini-2.5-flash", label: "gemini-2.5-flash（推奨・無料ティア）"},
-  { value: "gemini-2.5-flash-lite", label: "gemini-2.5-flash-lite（軽量）"},
-  { value: "gemini-2.5-pro", label: "gemini-2.5-pro（高性能・無料枠は少なめ）"},
+  { value: "gemini-3.5-flash-lite", label: "gemini-3.5-flash-lite（推奨・無料ティア）"},
+  { value: "gemini-3.8-flash", label: "gemini-3.8-flash（高性能・無料枠は少なめ）"},
 ] as const;
 
 const HISTORY_URL = "/UDM/talewiki-data/history.txt";
@@ -27,9 +26,17 @@ export type RagSettings = { apiKey: string; model: string};
 
 export function loadSettings(): RagSettings {
   if (typeof window === "undefined") return { apiKey: "", model: DEFAULT_MODEL};
+  const storedModel = window.localStorage.getItem(RAG_MODEL_STORAGE);
+  // 提供終了した旧モデル（gemini-2.5-* 等）が保存されていたら新デフォルトへ移行する
+  const model = MODEL_OPTIONS.some((option) => option.value === storedModel)
+    ? (storedModel as string)
+    : DEFAULT_MODEL;
+  if (storedModel && storedModel !== model) {
+    window.localStorage.setItem(RAG_MODEL_STORAGE, model);
+  }
   return {
     apiKey: window.localStorage.getItem(RAG_KEY_STORAGE)?? "",
-    model: window.localStorage.getItem(RAG_MODEL_STORAGE) || DEFAULT_MODEL,
+    model,
   };
 }
 
