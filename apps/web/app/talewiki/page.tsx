@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import BffExplorer from "./bff/BffExplorer";
+import { isBffEnabled } from "./bff/client";
 import SearchExplorer from "./SearchExplorer";
 import styles from "./talewiki.module.css";
 
@@ -9,6 +11,48 @@ export const metadata: Metadata = {
 };
 
 export default function TaleWikiIndexPage() {
+  // 機能フラグOFFでは従来どおり Git同梱データ＋BYOK の表示にする。
+  if (!isBffEnabled()) {
+    return <LegacyTaleWikiIndexPage />;
+  }
+  return (
+    <main className={styles.container}>
+      <header className={styles.hero}>
+        <h1>TaleWiki</h1>
+        <p className={styles.note}>
+          テイルズウィーバーの知識を、検索と質問で探せる個人用ビューアです。
+          掲載するのは現在の仕様に沿った最新情報だけです。
+        </p>
+      </header>
+
+      <BffExplorer />
+
+      <section className={styles.legend} aria-label="鮮度と実用度の説明">
+        <h2 className={styles.legendTitle}>鮮度・実用度の見方</h2>
+        <dl className={styles.legendList}>
+          <div>
+            <dt>現行</dt>
+            <dd>現在の仕様に沿ってそのまま使える情報です。</dd>
+          </div>
+          <div>
+            <dt>準現行</dt>
+            <dd>大きな仕様変更の影響は受けていないと考えられる情報です。一部古い可能性があります。</dd>
+          </div>
+          <div>
+            <dt>時期不明</dt>
+            <dd>情報の時期が特定できないものです。</dd>
+          </div>
+          <div>
+            <dt>実用度（主流層／最上位層／汎用）</dt>
+            <dd>その情報が主にどの層に向けたものかを示します。主流層＝多くのプレイヤーの到達範囲、最上位層＝エンドコンテンツ層、汎用＝層を問わない情報です。</dd>
+          </div>
+        </dl>
+      </section>
+    </main>
+  );
+}
+
+function LegacyTaleWikiIndexPage() {
   return (
     <main className={styles.container}>
       <header className={styles.hero}>
