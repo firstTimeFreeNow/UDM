@@ -863,6 +863,237 @@
           }
         ]
       }
+    },
+    "/v1/talewiki/search": {
+      "get": {
+        "operationId": "talewikiSearch",
+        "x-udm-action": "talewiki.search",
+        "summary": "Search TaleWiki knowledge entities (public)",
+        "parameters": [
+          {
+            "name": "q",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 200
+            }
+          },
+          {
+            "name": "type",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "$ref": "#/components/schemas/TalewikiEntityType"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 50,
+              "default": 20
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TalewikiSearchResponse"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Failure",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/talewiki/views/{type}/{slug}": {
+      "get": {
+        "operationId": "talewikiView",
+        "x-udm-action": "talewiki.view",
+        "summary": "Get a TaleWiki knowledge view (public)",
+        "parameters": [
+          {
+            "name": "type",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "$ref": "#/components/schemas/TalewikiEntityType"
+            }
+          },
+          {
+            "name": "slug",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 200
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TalewikiViewResponse"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Failure",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/talewiki/ask": {
+      "post": {
+        "operationId": "talewikiAsk",
+        "x-udm-action": "talewiki.ask",
+        "summary": "Ask a question over TaleWiki knowledge (Google login required, SSE)",
+        "security": [
+          {
+            "firebaseToken": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TalewikiAskRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Server-Sent Events stream; each event data payload is a TalewikiAskEvent JSON object",
+            "content": {
+              "text/event-stream": {
+                "schema": {
+                  "$ref": "#/components/schemas/TalewikiAskEvent"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Failure",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/talewiki/me/usage": {
+      "get": {
+        "operationId": "talewikiUsage",
+        "x-udm-action": "talewiki.usage",
+        "summary": "Get the signed-in user's TaleWiki ask usage for today",
+        "security": [
+          {
+            "firebaseToken": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TalewikiUsageResponse"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Failure",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/talewiki/feedback": {
+      "post": {
+        "operationId": "talewikiFeedback",
+        "x-udm-action": "talewiki.feedback",
+        "summary": "Submit feedback on a TaleWiki answer",
+        "security": [
+          {
+            "firebaseToken": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TalewikiFeedbackRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TalewikiFeedbackResponse"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Failure",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
     }
   },
   "components": {
@@ -1248,7 +1479,11 @@
           "INTERNAL_ERROR",
           "UPSTREAM_UNAVAILABLE",
           "NOT_FOUND",
-          "INVALID_RESPONSE"
+          "INVALID_RESPONSE",
+          "RATE_LIMITED",
+          "DAILY_LIMIT_EXCEEDED",
+          "GLOBAL_LIMIT_EXCEEDED",
+          "QUESTION_DISABLED"
         ]
       },
       "Error": {
@@ -1796,6 +2031,712 @@
           },
           "data": {
             "$ref": "#/components/schemas/LinkList"
+          },
+          "meta": {
+            "$ref": "#/components/schemas/Meta"
+          }
+        },
+        "required": [
+          "version",
+          "requestId",
+          "ok",
+          "data"
+        ]
+      },
+      "TalewikiEntityType": {
+        "type": "string",
+        "enum": [
+          "item",
+          "monster",
+          "npc",
+          "place",
+          "content",
+          "system",
+          "skill",
+          "quest",
+          "recipe",
+          "character"
+        ]
+      },
+      "TalewikiFreshness": {
+        "type": "string",
+        "enum": [
+          "current",
+          "near_current",
+          "unknown",
+          "old",
+          "archive"
+        ]
+      },
+      "TalewikiReach": {
+        "type": "string",
+        "enum": [
+          "mainstream",
+          "top",
+          "general",
+          "archive"
+        ]
+      },
+      "TalewikiEntityRef": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Stable key, e.g. skill:chogo"
+          },
+          "type": {
+            "$ref": "#/components/schemas/TalewikiEntityType"
+          },
+          "slug": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "summary": {
+            "type": "string"
+          },
+          "freshness": {
+            "$ref": "#/components/schemas/TalewikiFreshness"
+          },
+          "reach": {
+            "$ref": "#/components/schemas/TalewikiReach"
+          },
+          "categories": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "id",
+          "type",
+          "slug",
+          "title",
+          "summary",
+          "freshness",
+          "reach",
+          "categories"
+        ]
+      },
+      "TalewikiSearchResult": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "type": {
+            "$ref": "#/components/schemas/TalewikiEntityType"
+          },
+          "slug": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "summary": {
+            "type": "string"
+          },
+          "freshness": {
+            "$ref": "#/components/schemas/TalewikiFreshness"
+          },
+          "reach": {
+            "$ref": "#/components/schemas/TalewikiReach"
+          },
+          "categories": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "matchedBy": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "exact_name",
+                "alias",
+                "partial_name",
+                "full_text",
+                "relation",
+                "embedding"
+              ]
+            }
+          }
+        },
+        "required": [
+          "id",
+          "type",
+          "slug",
+          "title",
+          "summary",
+          "freshness",
+          "reach",
+          "categories",
+          "matchedBy"
+        ]
+      },
+      "TalewikiCategoryCount": {
+        "type": "object",
+        "properties": {
+          "path": {
+            "type": "string"
+          },
+          "count": {
+            "type": "integer",
+            "minimum": 0
+          }
+        },
+        "required": [
+          "path",
+          "count"
+        ]
+      },
+      "TalewikiSearchData": {
+        "type": "object",
+        "properties": {
+          "datasetVersion": {
+            "type": "string"
+          },
+          "query": {
+            "type": "string"
+          },
+          "results": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/TalewikiSearchResult"
+            }
+          },
+          "categories": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/TalewikiCategoryCount"
+            }
+          }
+        },
+        "required": [
+          "datasetVersion",
+          "query",
+          "results",
+          "categories"
+        ]
+      },
+      "TalewikiSearchResponse": {
+        "type": "object",
+        "properties": {
+          "version": {
+            "type": "integer",
+            "enum": [
+              1
+            ]
+          },
+          "requestId": {
+            "type": "string"
+          },
+          "ok": {
+            "type": "boolean",
+            "enum": [
+              true
+            ]
+          },
+          "data": {
+            "$ref": "#/components/schemas/TalewikiSearchData"
+          },
+          "meta": {
+            "$ref": "#/components/schemas/Meta"
+          }
+        },
+        "required": [
+          "version",
+          "requestId",
+          "ok",
+          "data"
+        ]
+      },
+      "TalewikiDocumentBlock": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string",
+            "enum": [
+              "paragraph",
+              "list",
+              "table",
+              "entity_ref",
+              "note"
+            ]
+          },
+          "text": {
+            "type": "string"
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "rows": {
+            "type": "array",
+            "items": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          "entityId": {
+            "type": "string",
+            "description": "Stable key of a referenced entity"
+          },
+          "entityIds": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "sourceIds": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "type"
+        ],
+        "description": "Structured view block. Only the fields relevant to type are present; HTML is never returned."
+      },
+      "TalewikiDocumentSection": {
+        "type": "object",
+        "properties": {
+          "heading": {
+            "type": "string"
+          },
+          "blocks": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/TalewikiDocumentBlock"
+            },
+            "minItems": 1
+          }
+        },
+        "required": [
+          "heading",
+          "blocks"
+        ]
+      },
+      "TalewikiDocument": {
+        "type": "object",
+        "properties": {
+          "schemaVersion": {
+            "type": "integer",
+            "enum": [
+              1
+            ]
+          },
+          "sections": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/TalewikiDocumentSection"
+            }
+          }
+        },
+        "required": [
+          "schemaVersion",
+          "sections"
+        ]
+      },
+      "TalewikiSource": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "sourceType": {
+            "type": "string",
+            "enum": [
+              "talewiki",
+              "official",
+              "community",
+              "observation",
+              "generated"
+            ]
+          },
+          "title": {
+            "type": "string"
+          },
+          "url": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "required": [
+          "id",
+          "sourceType",
+          "title"
+        ]
+      },
+      "TalewikiViewData": {
+        "type": "object",
+        "properties": {
+          "datasetVersion": {
+            "type": "string"
+          },
+          "entity": {
+            "$ref": "#/components/schemas/TalewikiEntityRef"
+          },
+          "document": {
+            "$ref": "#/components/schemas/TalewikiDocument"
+          },
+          "related": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/TalewikiEntityRef"
+            }
+          },
+          "sources": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/TalewikiSource"
+            }
+          }
+        },
+        "required": [
+          "datasetVersion",
+          "entity",
+          "document",
+          "related",
+          "sources"
+        ]
+      },
+      "TalewikiViewResponse": {
+        "type": "object",
+        "properties": {
+          "version": {
+            "type": "integer",
+            "enum": [
+              1
+            ]
+          },
+          "requestId": {
+            "type": "string"
+          },
+          "ok": {
+            "type": "boolean",
+            "enum": [
+              true
+            ]
+          },
+          "data": {
+            "$ref": "#/components/schemas/TalewikiViewData"
+          },
+          "meta": {
+            "$ref": "#/components/schemas/Meta"
+          }
+        },
+        "required": [
+          "version",
+          "requestId",
+          "ok",
+          "data"
+        ]
+      },
+      "TalewikiAskHistoryItem": {
+        "type": "object",
+        "properties": {
+          "role": {
+            "type": "string",
+            "enum": [
+              "user",
+              "assistant"
+            ]
+          },
+          "text": {
+            "type": "string",
+            "maxLength": 4000
+          }
+        },
+        "required": [
+          "role",
+          "text"
+        ]
+      },
+      "TalewikiAskRequest": {
+        "type": "object",
+        "properties": {
+          "question": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 1000
+          },
+          "history": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/TalewikiAskHistoryItem"
+            },
+            "maxItems": 6
+          },
+          "inputs": {
+            "type": "object",
+            "additionalProperties": true,
+            "description": "Values for previously requested missing inputs, keyed by input id"
+          }
+        },
+        "required": [
+          "question"
+        ]
+      },
+      "TalewikiMissingInput": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "label": {
+            "type": "string"
+          },
+          "inputType": {
+            "type": "string",
+            "enum": [
+              "number",
+              "text",
+              "select"
+            ]
+          },
+          "unit": {
+            "type": "string",
+            "nullable": true
+          },
+          "options": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "id",
+          "label",
+          "inputType"
+        ]
+      },
+      "TalewikiAskEvent": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string",
+            "enum": [
+              "status",
+              "sources",
+              "answer_delta",
+              "missing_inputs",
+              "done",
+              "error"
+            ]
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "searching",
+              "selecting",
+              "generating"
+            ]
+          },
+          "sources": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/TalewikiEntityRef"
+            }
+          },
+          "text": {
+            "type": "string"
+          },
+          "missingInputs": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/TalewikiMissingInput"
+            }
+          },
+          "datasetVersion": {
+            "type": "string"
+          },
+          "model": {
+            "type": "string"
+          },
+          "remainingToday": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "errorCode": {
+            "$ref": "#/components/schemas/ErrorCode"
+          },
+          "message": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "type"
+        ],
+        "description": "One SSE event payload. Fields present depend on type: status->status, sources->sources, answer_delta->text, missing_inputs->missingInputs, done->datasetVersion/model/remainingToday, error->errorCode/message."
+      },
+      "TalewikiUsageData": {
+        "type": "object",
+        "properties": {
+          "role": {
+            "type": "string",
+            "enum": [
+              "user",
+              "trusted",
+              "admin"
+            ]
+          },
+          "usageDate": {
+            "type": "string",
+            "format": "date",
+            "description": "Asia/Tokyo date"
+          },
+          "askCount": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "dailyLimit": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "remainingToday": {
+            "type": "integer",
+            "minimum": 0
+          }
+        },
+        "required": [
+          "role",
+          "usageDate",
+          "askCount",
+          "dailyLimit",
+          "remainingToday"
+        ]
+      },
+      "TalewikiUsageResponse": {
+        "type": "object",
+        "properties": {
+          "version": {
+            "type": "integer",
+            "enum": [
+              1
+            ]
+          },
+          "requestId": {
+            "type": "string"
+          },
+          "ok": {
+            "type": "boolean",
+            "enum": [
+              true
+            ]
+          },
+          "data": {
+            "$ref": "#/components/schemas/TalewikiUsageData"
+          },
+          "meta": {
+            "$ref": "#/components/schemas/Meta"
+          }
+        },
+        "required": [
+          "version",
+          "requestId",
+          "ok",
+          "data"
+        ]
+      },
+      "TalewikiFeedbackRequest": {
+        "type": "object",
+        "properties": {
+          "rating": {
+            "type": "string",
+            "enum": [
+              "good",
+              "bad"
+            ]
+          },
+          "category": {
+            "type": "string",
+            "enum": [
+              "missing",
+              "wrong",
+              "old",
+              "citation",
+              "other"
+            ],
+            "nullable": true
+          },
+          "comment": {
+            "type": "string",
+            "maxLength": 2000,
+            "nullable": true
+          },
+          "candidateEntityIds": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "maxItems": 32
+          },
+          "datasetVersion": {
+            "type": "string",
+            "maxLength": 128
+          },
+          "includedQuestion": {
+            "type": "string",
+            "maxLength": 1000,
+            "nullable": true,
+            "description": "Only sent when the user explicitly chooses to attach it"
+          },
+          "includedAnswer": {
+            "type": "string",
+            "maxLength": 20000,
+            "nullable": true,
+            "description": "Only sent when the user explicitly chooses to attach it"
+          }
+        },
+        "required": [
+          "rating"
+        ]
+      },
+      "TalewikiFeedbackData": {
+        "type": "object",
+        "properties": {
+          "accepted": {
+            "type": "boolean",
+            "enum": [
+              true
+            ]
+          }
+        },
+        "required": [
+          "accepted"
+        ]
+      },
+      "TalewikiFeedbackResponse": {
+        "type": "object",
+        "properties": {
+          "version": {
+            "type": "integer",
+            "enum": [
+              1
+            ]
+          },
+          "requestId": {
+            "type": "string"
+          },
+          "ok": {
+            "type": "boolean",
+            "enum": [
+              true
+            ]
+          },
+          "data": {
+            "$ref": "#/components/schemas/TalewikiFeedbackData"
           },
           "meta": {
             "$ref": "#/components/schemas/Meta"
