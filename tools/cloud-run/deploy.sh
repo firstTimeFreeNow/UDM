@@ -13,6 +13,20 @@ if u.scheme!='https' or u.netloc!='script.google.com' or not re.fullmatch(r'/mac
 for origin in os.environ.get('UDM_ALLOWED_ORIGINS','').split(','):
  u=urllib.parse.urlsplit(origin)
  if u.scheme!='https' or not u.netloc or u.username or u.path or u.query or u.fragment:sys.exit('Invalid UDM_ALLOWED_ORIGINS')
+# Optional TaleWiki module: non-secret settings pass through the env file;
+# the database URL and Gemini key are Secret Manager references only and
+# must never be provided as plain environment variables here.
+optional={'UDM_TALEWIKI_ENABLED':r'true|false','UDM_TALEWIKI_QUESTION_ENABLED':r'true|false',
+ 'UDM_TALEWIKI_GEMINI_MODEL':r'[A-Za-z0-9][A-Za-z0-9._-]{0,127}',
+ 'UDM_TALEWIKI_EMBEDDING_MODEL':r'[A-Za-z0-9][A-Za-z0-9._-]{0,127}',
+ 'UDM_TALEWIKI_GLOBAL_DAILY_LIMIT':r'[0-9]{1,6}','UDM_TALEWIKI_USER_DAILY_LIMIT':r'[0-9]{1,6}',
+ 'UDM_TALEWIKI_TRUSTED_DAILY_LIMIT':r'[0-9]{1,6}','UDM_TALEWIKI_ADMIN_DAILY_LIMIT':r'[0-9]{1,6}',
+ 'UDM_TALEWIKI_SEARCH_RATE_PER_MINUTE':r'[0-9]{1,6}','UDM_TALEWIKI_ASK_RATE_PER_MINUTE':r'[0-9]{1,4}',
+ 'UDM_TALEWIKI_DATABASE_SECRET':r'[a-z0-9][a-z0-9_-]{0,254}',
+ 'UDM_TALEWIKI_GEMINI_SECRET':r'[a-z0-9][a-z0-9_-]{0,254}'}
+for name,pattern in optional.items():
+ value=os.environ.get(name,'')
+ if value and not re.fullmatch(pattern,value):sys.exit('Invalid '+name)
 PY
 UDM_DEPLOY_ROOT=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/../.." && pwd)
 UDM_IMAGE="${UDM_BFF_REGION}-docker.pkg.dev/${GOOGLE_CLOUD_PROJECT}/udm-bff/bff:${GITHUB_SHA}"
@@ -22,7 +36,12 @@ chmod 700 "$UDM_DEPLOY_TEMP"
 python3 - "$UDM_DEPLOY_TEMP/env.json" <<'PY'
 import json,os,sys
 with open(sys.argv[1],'w',opener=lambda path,flags:os.open(path,flags,0o600)) as out:
- json.dump({name:os.environ[name] for name in ['UDM_FIREBASE_PROJECT_ID','UDM_ALLOWED_ORIGINS','AF_EXEC_URL']},out)
+ names=['UDM_FIREBASE_PROJECT_ID','UDM_ALLOWED_ORIGINS','AF_EXEC_URL',
+  'UDM_TALEWIKI_ENABLED','UDM_TALEWIKI_QUESTION_ENABLED','UDM_TALEWIKI_GEMINI_MODEL',
+  'UDM_TALEWIKI_EMBEDDING_MODEL','UDM_TALEWIKI_GLOBAL_DAILY_LIMIT','UDM_TALEWIKI_USER_DAILY_LIMIT',
+  'UDM_TALEWIKI_TRUSTED_DAILY_LIMIT','UDM_TALEWIKI_ADMIN_DAILY_LIMIT',
+  'UDM_TALEWIKI_SEARCH_RATE_PER_MINUTE','UDM_TALEWIKI_ASK_RATE_PER_MINUTE']
+ json.dump({name:os.environ[name] for name in names if os.environ.get(name)},out)
 PY
 gcloud auth configure-docker "${UDM_BFF_REGION}-docker.pkg.dev" --quiet
 docker build --file "$UDM_DEPLOY_ROOT/apps/bff/Dockerfile" --tag "$UDM_IMAGE" "$UDM_DEPLOY_ROOT"
@@ -31,10 +50,17 @@ UDM_SECRET_VERSION=$(printf '%s' "$UDM_BFF_SHARED_SECRET" | gcloud secrets versi
 unset UDM_BFF_SHARED_SECRET
 UDM_SECRET_VERSION=${UDM_SECRET_VERSION##*/}
 [[ "$UDM_SECRET_VERSION" =~ ^[0-9]+$ ]] || { echo 'Secret version was not confirmed.' >&2; exit 1; }
+UDM_SET_SECRETS="UDM_BFF_SHARED_SECRET=udm-bff-shared-secret:${UDM_SECRET_VERSION}"
+if [[ "${UDM_TALEWIKI_ENABLED:-false}" == "true" ]]; then
+ # Pre-created Secret Manager secrets; the runtime service account needs
+ # roles/secretmanager.secretAccessor on both. Values never enter env.
+ UDM_SET_SECRETS+=",UDM_TALEWIKI_DATABASE_URL=${UDM_TALEWIKI_DATABASE_SECRET:-udm-talewiki-database-url}:latest"
+ UDM_SET_SECRETS+=",UDM_TALEWIKI_GEMINI_API_KEY=${UDM_TALEWIKI_GEMINI_SECRET:-udm-talewiki-gemini-api-key}:latest"
+fi
 gcloud run deploy udm-bff \
  --project "$GOOGLE_CLOUD_PROJECT" --region "$UDM_BFF_REGION" --image "$UDM_IMAGE" \
  --service-account "$UDM_BFF_RUNTIME_SERVICE_ACCOUNT" --env-vars-file "$UDM_DEPLOY_TEMP/env.json" \
- --set-secrets "UDM_BFF_SHARED_SECRET=udm-bff-shared-secret:${UDM_SECRET_VERSION}" \
+ --set-secrets "$UDM_SET_SECRETS" \
  --allow-unauthenticated --ingress all --min 0 --max 1 --max-instances 1 \
  --cpu 1 --memory 256Mi --concurrency 40 --timeout 60 --cpu-throttling --no-cpu-boost --port 8080 --quiet
 # Retain the two latest versions. Disabled versions are also billed, so destroy older ones.
