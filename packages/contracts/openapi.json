@@ -867,7 +867,6 @@
     "/v1/talewiki/search": {
       "get": {
         "operationId": "talewikiSearch",
-        "x-udm-action": "talewiki.search",
         "summary": "Search TaleWiki knowledge entities (public)",
         "parameters": [
           {
@@ -927,7 +926,6 @@
     "/v1/talewiki/views/{type}/{slug}": {
       "get": {
         "operationId": "talewikiView",
-        "x-udm-action": "talewiki.view",
         "summary": "Get a TaleWiki knowledge view (public)",
         "parameters": [
           {
@@ -976,7 +974,6 @@
     "/v1/talewiki/ask": {
       "post": {
         "operationId": "talewikiAsk",
-        "x-udm-action": "talewiki.ask",
         "summary": "Ask a question over TaleWiki knowledge (Google login required, SSE)",
         "security": [
           {
@@ -1020,7 +1017,6 @@
     "/v1/talewiki/me/usage": {
       "get": {
         "operationId": "talewikiUsage",
-        "x-udm-action": "talewiki.usage",
         "summary": "Get the signed-in user's TaleWiki ask usage for today",
         "security": [
           {
@@ -1054,7 +1050,6 @@
     "/v1/talewiki/feedback": {
       "post": {
         "operationId": "talewikiFeedback",
-        "x-udm-action": "talewiki.feedback",
         "summary": "Submit feedback on a TaleWiki answer",
         "security": [
           {
