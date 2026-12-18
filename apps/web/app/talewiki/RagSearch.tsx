@@ -13,6 +13,8 @@ import {
   loadSettings,
   saveSettings,
   type RagAnswer,
+  type RagMissingInput,
+  type RagTurn,
 } from "./rag";
 
 /** 回答文中の [n] 出典番号を記事リンクへ変換し、**太字** を描画する */
@@ -28,6 +30,25 @@ function renderAnswer(text: string, answer: RagAnswer): ReactNode {
       const cite = part.match(/^\[(\d+)\]$/);
       if (cite) {
         const source = answer.sources[Number(cite[1]) - 1];
+        if (source && source.page.source === "knowledge") {
+          // 知識ビューは記事ページを持たないため、出典URLがあればそちらへ
+          return source.page.sourceUrl ? (
+            <a
+              key={pi}
+              href={source.page.sourceUrl}
+              className={styles.ragCite}
+              title={`${source.page.title}（知識ビュー）`}
+              target="_blank"
+              rel="noreferrer"
+            >
+              [{cite[1]}]
+            </a>
+          ) : (
+            <span key={pi} className={styles.ragCite} title={`${source.page.title}（知識ビュー）`}>
+              [{cite[1]}]
+            </span>
+          );
+        }
         if (source) {
           return (
             <Link
@@ -59,6 +80,12 @@ function renderAnswer(text: string, answer: RagAnswer): ReactNode {
   });
 }
 
+type ChatTurn = {
+  question: string;
+  answer: RagAnswer;
+  inputs?: Record<string, string>;
+};
+
 export default function RagSearch({ pages }: { pages: TaleWikiPageMeta[] }) {
   const [question, setQuestion] = useState("");
   const [apiKey, setApiKey] = useState("");
@@ -67,9 +94,10 @@ export default function RagSearch({ pages }: { pages: TaleWikiPageMeta[] }) {
   const [settingsOpen, setSettingsOpen] = useState(false);
   const [keyInput, setKeyInput] = useState("");
   const [busy, setBusy] = useState(false);
-  const [answer, setAnswer] = useState<RagAnswer | null>(null);
+  const [turns, setTurns] = useState<ChatTurn[]>([]);
   const [error, setError] = useState<string | null>(null);
-  const [askedQuestion, setAskedQuestion] = useState("");
+  // 不足入力フォームの値（項目id → 入力値）。最新の回答に対してだけ使う
+  const [formValues, setFormValues] = useState<Record<string, string>>({});
 
   useEffect(() => {
     const settings = loadSettings();
@@ -100,9 +128,18 @@ export default function RagSearch({ pages }: { pages: TaleWikiPageMeta[] }) {
     saveSettings({ apiKey, model: next });
   };
 
-  const onAsk = async (e: React.FormEvent) => {
-    e.preventDefault();
-    const q = question.trim();
+  const toRagTurns = (chatTurns: ChatTurn[]): RagTurn[] =>
+    chatTurns.map((turn) => ({
+      question: turn.question,
+      answerText: turn.answer.text,
+      inputs: turn.inputs,
+    }));
+
+  /** 質問を送信する。inputsがある場合は不足入力フォームからの続きとして扱う */
+  const submitQuestion = async (
+    q: string,
+    inputs?: Record<string, string>,
+  ) => {
     if (!q || busy) return;
     if (!apiKey) {
       setSettingsOpen(true);
@@ -113,11 +150,13 @@ export default function RagSearch({ pages }: { pages: TaleWikiPageMeta[] }) {
     }
     setBusy(true);
     setError(null);
-    setAnswer(null);
-    setAskedQuestion(q);
     try {
-      const result = await askRag(pages, q, { apiKey, model });
-      setAnswer(result);
+      const result = await askRag(pages, q, { apiKey, model }, {
+        turns: toRagTurns(turns),
+        inputs,
+      });
+      setTurns((prev) => [...prev, { question: q, answer: result, inputs }]);
+      setFormValues({});
     } catch (err) {
       setError(
         err instanceof RagError
@@ -129,11 +168,53 @@ export default function RagSearch({ pages }: { pages: TaleWikiPageMeta[] }) {
     }
   };
 
+  const onAsk = async (e: React.FormEvent) => {
+    e.preventDefault();
+    const q = question.trim();
+    if (!q) return;
+    setQuestion("");
+    await submitQuestion(q);
+  };
+
+  /** 不足入力フォームの送信。入力値を文脈として続きを計算させる */
+  const onSubmitMissingInputs = async (
+    e: React.FormEvent,
+    missingInputs: RagMissingInput[],
+  ) => {
+    e.preventDefault();
+    const inputs: Record<string, string> = {};
+    for (const field of missingInputs) {
+      const value = (formValues[field.id] ?? "").trim();
+      if (value) inputs[field.label] = value;
+    }
+    if (Object.keys(inputs).length === 0) return;
+    const summary = Object.entries(inputs)
+      .map(([label, value]) => `${label}=${value}`)
+      .join("、");
+    await submitQuestion(
+      `不足項目を入力しました（${summary}）。この値を使って続きを計算・回答してください。`,
+      inputs,
+    );
+  };
+
+  const onResetChat = () => {
+    setTurns([]);
+    setFormValues({});
+    setError(null);
+    setQuestion("");
+  };
+
+  const latestTurn = turns[turns.length - 1];
+  const missingInputs = latestTurn?.answer.missingInputs ?? [];
+  const requiredFilled = missingInputs
+    .filter((field) => field.required)
+    .every((field) => (formValues[field.id] ?? "").trim().length > 0);
+
   return (
     <section className={styles.rag} aria-label="AI検索（RAG）">
       <form className={styles.ragForm} onSubmit={onAsk}>
         <label className={styles.searchLabel} htmlFor="talewiki-rag-question">
-          質問する（AI回答）
+          {turns.length > 0 ? "続きを質問する（AI回答）" : "質問する（AI回答）"}
         </label>
         <div className={styles.ragInputRow}>
           <input
@@ -141,7 +222,11 @@ export default function RagSearch({ pages }: { pages: TaleWikiPageMeta[] }) {
             type="text"
             value={question}
             onChange={(e) => setQuestion(e.target.value)}
-            placeholder="例：アビス装備を揃えるには何から始める？"
+            placeholder={
+              turns.length > 0
+                ? "例：それで討伐戦だとどれくらい？"
+                : "例：アビス装備を揃えるには何から始める？"
+            }
             className={styles.ragInput}
           />
           <button
@@ -149,12 +234,12 @@ export default function RagSearch({ pages }: { pages: TaleWikiPageMeta[] }) {
             className={styles.ragAskButton}
             disabled={busy || !question.trim()}
           >
-            {busy ? "回答生成中…" : "質問する"}
+            {busy ? "回答生成中…" : turns.length > 0 ? "送信" : "質問する"}
           </button>
         </div>
         <p className={styles.ragNote}>
           {keySaved
-            ? "関連ページを根拠にGeminiが文章で回答し、出典を表示します。"
+            ? "関連ページを根拠にGeminiが文章で回答し、出典を表示します。不足する入力がある場合はフォームで聞きます。"
             : "Gemini APIキーを設定すると、関連ページを根拠に文章で回答します。キーなしでも下のキーワード検索は使えます。"}
           <button
             type="button"
@@ -164,6 +249,16 @@ export default function RagSearch({ pages }: { pages: TaleWikiPageMeta[] }) {
           >
             {settingsOpen ? "APIキー設定を閉じる" : "APIキー設定"}
           </button>
+          {turns.length > 0 ? (
+            <button
+              type="button"
+              className={styles.ragSettingsToggle}
+              onClick={onResetChat}
+              disabled={busy}
+            >
+              会話をリセット
+            </button>
+          ) : null}
         </p>
       </form>
 
@@ -233,20 +328,38 @@ export default function RagSearch({ pages }: { pages: TaleWikiPageMeta[] }) {
         </p>
       ) : null}
 
-      {busy ? <p className={styles.empty}>関連ページを探して回答を生成しています…</p> : null}
-
-      {answer ? (
-        <div className={styles.ragAnswer}>
-          <p className={styles.ragAnswerQuestion}>Q. {askedQuestion}</p>
-          <div>{renderAnswer(answer.text, answer)}</div>
+      {turns.map((turn, turnIndex) => (
+        <div key={turnIndex} className={styles.ragAnswer}>
+          <p className={styles.ragAnswerQuestion}>Q. {turn.question}</p>
+          <div>{renderAnswer(turn.answer.text, turn.answer)}</div>
           <h3 className={styles.ragSourcesTitle}>出典</h3>
           <ol className={styles.ragSourceList}>
-            {answer.sources.map((source, i) => (
+            {turn.answer.sources.map((source, i) => (
               <li key={source.page.id} className={styles.ragSourceItem}>
                 <span className={styles.ragSourceNo}>[{i + 1}]</span>
-                <Link href={articleHref(source.page.id)} className={styles.ragSourceLink}>
-                  {source.page.title}
-                </Link>
+                {source.page.source === "knowledge" ? (
+                  source.page.sourceUrl ? (
+                    <a
+                      href={source.page.sourceUrl}
+                      className={styles.ragSourceLink}
+                      target="_blank"
+                      rel="noreferrer"
+                    >
+                      {source.page.title}
+                    </a>
+                  ) : (
+                    <span className={styles.ragSourceLink}>{source.page.title}</span>
+                  )
+                ) : (
+                  <Link href={articleHref(source.page.id)} className={styles.ragSourceLink}>
+                    {source.page.title}
+                  </Link>
+                )}
+                <span className={styles.badgeFresh}>
+                  {source.page.source === "knowledge"
+                    ? `知識ビュー${source.page.kind ? `（${source.page.kind}）` : ""}`
+                    : "記事"}
+                </span>
                 <span className={styles.badgeFresh}>{source.page.freshness}</span>
                 {source.page.reach ? (
                   <span className={styles.badgeReach}>{source.page.reach}</span>
@@ -261,6 +374,71 @@ export default function RagSearch({ pages }: { pages: TaleWikiPageMeta[] }) {
             ))}
           </ol>
         </div>
+      ))}
+
+      {busy ? <p className={styles.empty}>関連ページを探して回答を生成しています…</p> : null}
+
+      {!busy && missingInputs.length > 0 ? (
+        <form
+          className={styles.ragMissingForm}
+          onSubmit={(e) => onSubmitMissingInputs(e, missingInputs)}
+        >
+          <p className={styles.ragMissingTitle}>
+            続きの計算・回答に必要な入力
+          </p>
+          {missingInputs.map((field) => (
+            <label
+              key={field.id}
+              className={styles.ragMissingLabel}
+              htmlFor={`talewiki-rag-missing-${field.id}`}
+            >
+              {field.label}
+              {field.required ? "（必須）" : ""}
+              {field.type === "select" && field.options ? (
+                <select
+                  id={`talewiki-rag-missing-${field.id}`}
+                  className={styles.ragMissingInput}
+                  value={formValues[field.id] ?? ""}
+                  onChange={(e) =>
+                    setFormValues((prev) => ({
+                      ...prev,
+                      [field.id]: e.target.value,
+                    }))
+                  }
+                >
+                  <option value="">選択してください</option>
+                  {field.options.map((option) => (
+                    <option key={option} value={option}>
+                      {option}
+                    </option>
+                  ))}
+                </select>
+              ) : (
+                <input
+                  id={`talewiki-rag-missing-${field.id}`}
+                  type={field.type === "number" ? "number" : "text"}
+                  inputMode={field.type === "number" ? "numeric" : undefined}
+                  className={styles.ragMissingInput}
+                  value={formValues[field.id] ?? ""}
+                  placeholder={field.placeholder}
+                  onChange={(e) =>
+                    setFormValues((prev) => ({
+                      ...prev,
+                      [field.id]: e.target.value,
+                    }))
+                  }
+                />
+              )}
+            </label>
+          ))}
+          <button
+            type="submit"
+            className={styles.ragAskButton}
+            disabled={busy || !requiredFilled}
+          >
+            入力して続きを計算
+          </button>
+        </form>
       ) : null}
     </section>
   );

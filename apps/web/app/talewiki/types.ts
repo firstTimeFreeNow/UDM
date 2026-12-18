@@ -21,6 +21,12 @@ export type TaleWikiPageMeta = {
   bundle?: number;
   /** 生成ページの種別（"item" | "monster"）。通常ページは未設定 */
   entity?: string;
+  /** データ源。"knowledge" は知識ビュー（体系化済み）、未設定は本番記事 */
+  source?: "article" | "knowledge";
+  /** 知識ビューの種別（キャラクター／コンテンツ／アイテム／レシピ等） */
+  kind?: string;
+  /** 知識ビューの出典URL（公式・Tale Wiki等） */
+  sourceUrl?: string;
 };
 
 export type TaleWikiIndex = {
@@ -61,9 +67,14 @@ export const TALEWIKI_CATEGORIES = [
 ] as const;
 
 export const INDEX_URL = "/UDM/talewiki-data/index.txt";
+export const KNOWLEDGE_INDEX_URL = "/UDM/talewiki-data/knowledge-index.txt";
 
 export function bundleUrl(bundle: number): string {
   return `/UDM/talewiki-data/bundles/bundle-${String(bundle).padStart(3, "0")}.txt`;
+}
+
+export function knowledgeBundleUrl(bundle: number): string {
+  return `/UDM/talewiki-data/knowledge/bundle-${String(bundle).padStart(3, "0")}.txt`;
 }
 
 export function articleHref(id: string): string {
@@ -148,4 +159,30 @@ export async function fetchPageBody(meta: TaleWikiPageMeta): Promise<TaleWikiPag
   const body = data.pages[meta.id];
   if (!body) throw new Error("本文データが見つかりませんでした");
   return body;
+}
+
+let knowledgeIndexCache: Promise<TaleWikiIndex> | null = null;
+
+/** 知識ビュー索引（RAG用）。取得できない環境では空索引として扱う */
+export function fetchKnowledgeIndex(): Promise<TaleWikiIndex> {
+  if (!knowledgeIndexCache) {
+    knowledgeIndexCache = fetchGzipJson<TaleWikiIndex>(
+      KNOWLEDGE_INDEX_URL,
+      "knowledge-index.txt",
+    ).catch(() => ({ snapshot: "", count: 0, pages: [] }));
+  }
+  return knowledgeIndexCache;
+}
+
+const knowledgeBundleCache = new Map<number, Promise<TaleWikiShard>>();
+
+export function fetchKnowledgeBundle(bundle: number): Promise<TaleWikiShard> {
+  const cached = knowledgeBundleCache.get(bundle);
+  if (cached) return cached;
+  const promise = fetchGzipJson<TaleWikiShard>(
+    knowledgeBundleUrl(bundle),
+    `knowledge/bundle-${bundle}`,
+  );
+  knowledgeBundleCache.set(bundle, promise);
+  return promise;
 }

@@ -1327,3 +1327,46 @@
     width: 100%;
   }
 }
+
+/* 不足入力フォーム（RAGチャット） */
+.ragMissingForm {
+  max-width: 760px;
+  margin: 16px auto 0;
+  padding: 16px 22px;
+  border: 1px solid #c9d8ec;
+  border-radius: 10px;
+  background: #f8fafc;
+  text-align: left;
+}
+
+.ragMissingTitle {
+  margin: 0 0 10px;
+  font-weight: 650;
+}
+
+.ragMissingLabel {
+  display: block;
+  margin: 0 0 12px;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.ragMissingInput {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  min-height: 42px;
+  margin-top: 6px;
+  padding: 8px 12px;
+  border: 1px solid #cdd4df;
+  border-radius: 8px;
+  background: #fff;
+  font: inherit;
+  font-weight: 400;
+}
+
+.ragMissingInput:focus {
+  outline: none;
+  border-color: var(--tw-blue);
+  box-shadow: 0 0 0 3px rgb(40 86 174 / 16%);
+}
