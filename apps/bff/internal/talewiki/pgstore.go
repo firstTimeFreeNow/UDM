@@ -1,0 +1,755 @@
+package talewiki
+
+import (
+	"context"
+	"encoding/json"
+	"math"
+	"sort"
+	"strconv"
+	"strings"
+	"time"
+	"unicode/utf8"
+
+	"github.com/jackc/pgx/v5"
+	"github.com/jackc/pgx/v5/pgxpool"
+)
+
+// PGStore reads knowledge from talewiki_active and maintains per-user
+// state in app. The connection is expected to be a pooled reader URL
+// (e.g. Neon pooled endpoint) whose role can read talewiki_active and
+// update app tables only.
+type PGStore struct{ pool *pgxpool.Pool }
+
+func NewPGStore(ctx context.Context, databaseURL string) (*PGStore, error) {
+	cfg, err := pgxpool.ParseConfig(databaseURL)
+	if err != nil {
+		return nil, fail("UPSTREAM_UNAVAILABLE")
+	}
+	cfg.MaxConns = 4
+	cfg.MinConns = 0
+	cfg.MaxConnLifetime = 30 * time.Minute
+	cfg.MaxConnIdleTime = 5 * time.Minute
+	// No startup RuntimeParams: the URL is expected to be a pooled
+	// (PgBouncer transaction-mode) endpoint. Per-query context timeouts
+	// bound every statement instead.
+	pool, err := pgxpool.NewWithConfig(ctx, cfg)
+	if err != nil {
+		return nil, fail("UPSTREAM_UNAVAILABLE")
+	}
+	return &PGStore{pool: pool}, nil
+}
+
+func (s *PGStore) Close() { s.pool.Close() }
+
+// queryTerms derives the full normalized text plus up to 8 normalized
+// terms split on whitespace and punctuation.
+func queryTerms(raw string) (full string, terms []string) {
+	full = Normalize(raw)
+	seen := map[string]bool{}
+	add := func(t string) {
+		if t == "" || seen[t] || len(terms) >= 8 {
+			return
+		}
+		seen[t] = true
+		terms = append(terms, t)
+	}
+	for _, field := range strings.FieldsFunc(raw, func(r rune) bool {
+		return r == ' ' || r == '　' || r == '、' || r == '。' || r == '?' || r == '？' ||
+			r == '!' || r == '！' || r == '/' || r == '・' || r == ',' || r == '，'
+	}) {
+		if t := Normalize(field); utf8.RuneCountInString(t) >= 2 {
+			add(t)
+		}
+	}
+	if len(terms) == 0 && full != "" {
+		add(full)
+	}
+	return full, terms
+}
+
+func likePatterns(terms []string) []string {
+	out := make([]string, len(terms))
+	for i, t := range terms {
+		r := strings.NewReplacer(`\`, `\\`, `%`, `\%`, `_`, `\_`)
+		out[i] = "%" + r.Replace(t) + "%"
+	}
+	return out
+}
+
+const visibleEntity = `e.visibility IN ('public','search_only')
+	AND ($5 OR (e.freshness NOT IN ('old','archive') AND e.reach <> 'archive'))`
+
+// rankingSQL is the single-CTE ranking query shared by search and ask
+// candidate selection: exact name/alias (including a name mentioned inside
+// a longer question) > partial/trigram > chunk text > relation expansion,
+// with freshness/reach adjustments. $1 terms, $2 LIKE patterns, $3 type
+// filter (” = any), $4 limit, $5 includeOld, $6 full normalized text,
+// $7 embedding literal or NULL, $8 embedding model.
+func rankingSQL(trigram, embedding bool) string {
+	branches := []string{
+		`SELECT e.id, 100::float8, 'exact_name' FROM talewiki_active.entities e
+		 WHERE ` + visibleEntity + ` AND e.normalized_name = ANY($1)`,
+		`SELECT e.id, 90::float8, 'exact_name' FROM talewiki_active.entities e
+		 WHERE ` + visibleEntity + ` AND char_length(e.normalized_name) >= 2
+		   AND $6 LIKE '%' || e.normalized_name || '%'`,
+		`SELECT e.id, 95::float8, 'alias' FROM talewiki_active.entities e
+		 JOIN talewiki_active.entity_aliases a ON a.entity_id = e.id
+		 WHERE ` + visibleEntity + ` AND a.normalized_alias = ANY($1)
+		   AND ($5 OR a.alias_type <> 'old_name')`,
+		`SELECT e.id, 85::float8, 'alias' FROM talewiki_active.entities e
+		 JOIN talewiki_active.entity_aliases a ON a.entity_id = e.id
+		 WHERE ` + visibleEntity + ` AND char_length(a.normalized_alias) >= 2
+		   AND $6 LIKE '%' || a.normalized_alias || '%'
+		   AND ($5 OR a.alias_type <> 'old_name')`,
+		`SELECT e.id, 70::float8, 'partial_name' FROM talewiki_active.entities e
+		 WHERE ` + visibleEntity + ` AND e.normalized_name LIKE ANY($2) ESCAPE '\'`,
+		`SELECT e.id, 65::float8, 'alias' FROM talewiki_active.entities e
+		 JOIN talewiki_active.entity_aliases a ON a.entity_id = e.id
+		 WHERE ` + visibleEntity + ` AND a.normalized_alias LIKE ANY($2) ESCAPE '\'
+		   AND ($5 OR a.alias_type <> 'old_name')`,
+		`SELECT e.id, (30 + CASE WHEN c.kind = 'summary' THEN 5 ELSE 0 END)::float8, 'full_text'
+		 FROM talewiki_active.chunks c
+		 JOIN talewiki_active.entities e ON e.id = c.entity_id
+		 WHERE ` + visibleEntity + ` AND c.search_text LIKE ANY($2) ESCAPE '\'
+		   AND ($5 OR (c.freshness NOT IN ('old','archive') AND c.kind <> 'history'))`,
+	}
+	if trigram {
+		branches = append(branches,
+			`SELECT e.id, 40 + 20 * similarity(e.normalized_name, t), 'partial_name'
+			 FROM talewiki_active.entities e, unnest($1) AS t
+			 WHERE `+visibleEntity+` AND similarity(e.normalized_name, t) > 0.35`,
+			`SELECT e.id, 35 + 20 * similarity(a.normalized_alias, t), 'alias'
+			 FROM talewiki_active.entities e
+			 JOIN talewiki_active.entity_aliases a ON a.entity_id = e.id, unnest($1) AS t
+			 WHERE `+visibleEntity+` AND similarity(a.normalized_alias, t) > 0.35
+			   AND ($5 OR a.alias_type <> 'old_name')`,
+		)
+	}
+	if embedding {
+		branches = append(branches,
+			`SELECT e.id, 55 * (1 - (emb.embedding <=> $7::public.vector)), 'embedding'
+			 FROM talewiki_active.entity_embeddings emb
+			 JOIN talewiki_active.entities e ON e.id = emb.entity_id
+			 WHERE `+visibleEntity+` AND emb.model = $8 AND emb.dimensions = 768
+			   AND (emb.embedding <=> $7::public.vector) < 0.65`,
+		)
+	}
+	return `
+WITH matched AS (
+` + strings.Join(branches, "\nUNION ALL\n") + `
+), seeds AS (
+	SELECT id, max(score) AS score FROM matched GROUP BY id HAVING max(score) >= 60
+), expanded AS (
+	SELECT * FROM matched
+	UNION ALL
+	SELECT other.id, least(s.score * 0.55, 45), 'relation'
+	FROM seeds s
+	JOIN talewiki_active.relations r
+	  ON r.from_entity_id = s.id OR r.to_entity_id = s.id
+	JOIN talewiki_active.entities other
+	  ON other.id = CASE WHEN r.from_entity_id = s.id THEN r.to_entity_id ELSE r.from_entity_id END
+	WHERE other.visibility IN ('public','search_only')
+	  AND ($5 OR (other.freshness NOT IN ('old','archive') AND other.reach <> 'archive'
+	              AND r.freshness NOT IN ('old','archive')))
+), agg AS (
+	SELECT id, max(score) AS base, array_agg(DISTINCT matched_by) AS matched_by
+	FROM expanded GROUP BY id
+), ranked AS (
+	SELECT e.id, e.stable_key, e.type, e.slug, e.name, coalesce(e.summary,'') AS summary,
+	       e.freshness, e.reach, a.matched_by,
+	       a.base
+	         + CASE e.freshness WHEN 'current' THEN 5 WHEN 'near_current' THEN 2 ELSE 0 END
+	         + CASE e.reach WHEN 'mainstream' THEN 3 WHEN 'top' THEN 2 ELSE 0 END AS score,
+	       coalesce((SELECT array_agg(category_path ORDER BY sort_order, category_path)
+	                 FROM talewiki_active.entity_categories WHERE entity_id = e.id), '{}') AS categories
+	FROM agg a JOIN talewiki_active.entities e ON e.id = a.id
+	WHERE $3 = '' OR e.type = $3
+), category_counts AS (
+	SELECT coalesce(json_agg(json_build_object('path', path, 'count', n) ORDER BY n DESC, path), '[]'::json) AS doc
+	FROM (
+		SELECT ec.category_path AS path, count(DISTINCT ec.entity_id) AS n
+		FROM agg a
+		JOIN talewiki_active.entities e ON e.id = a.id AND ($3 = '' OR e.type = $3)
+		JOIN talewiki_active.entity_categories ec ON ec.entity_id = e.id
+		GROUP BY ec.category_path ORDER BY n DESC, ec.category_path LIMIT 20
+	) c
+)
+SELECT coalesce((SELECT version FROM talewiki_active.dataset_meta LIMIT 1), ''),
+       (SELECT doc FROM category_counts),
+       coalesce(r.id, 0), coalesce(r.stable_key,''), coalesce(r.type,''), coalesce(r.slug,''),
+       coalesce(r.name,''), coalesce(r.summary,''), coalesce(r.freshness,''), coalesce(r.reach,''),
+       coalesce(r.matched_by, '{}'), coalesce(r.categories, '{}')
+FROM (SELECT 1) AS one
+LEFT JOIN (SELECT * FROM ranked ORDER BY score DESC, name LIMIT $4) r ON true
+ORDER BY r.score DESC NULLS LAST, r.name`
+}
+
+type rankedRow struct {
+	version    string
+	categories []CategoryCount
+	result     SearchResult
+	numericID  int64
+}
+
+var matchedPriority = map[string]int{
+	"exact_name": 0, "alias": 1, "partial_name": 2,
+	"full_text": 3, "embedding": 4, "relation": 5,
+}
+
+func (s *PGStore) ranked(ctx context.Context, raw, typeFilter string, limit int, includeOld bool, embedding []float32, embeddingModel string) ([]rankedRow, string, []CategoryCount, error) {
+	full, terms := queryTerms(raw)
+	var embArg any
+	if len(embedding) == 768 {
+		embArg = vectorLiteral(embedding)
+	}
+	args := []any{terms, likePatterns(terms), typeFilter, limit, includeOld, full, embArg, embeddingModel}
+	// Full query first; if pg_trgm/pgvector are unavailable the retry
+	// without those branches still serves keyword/relation results.
+	attempts := [][2]bool{{true, embArg != nil}, {false, false}}
+	var lastErr error
+	for _, a := range attempts {
+		rows, err := s.pool.Query(ctx, rankingSQL(a[0], a[1]), args...)
+		if err == nil {
+			out, version, cats, scanErr := scanRanked(rows)
+			if scanErr == nil {
+				return out, version, cats, nil
+			}
+			lastErr = scanErr
+		} else {
+			lastErr = err
+		}
+		if ctx.Err() != nil {
+			break
+		}
+	}
+	_ = lastErr // never surfaced: it may embed query text
+	return nil, "", nil, fail("UPSTREAM_UNAVAILABLE")
+}
+
+func scanRanked(rows pgx.Rows) ([]rankedRow, string, []CategoryCount, error) {
+	defer rows.Close()
+	var out []rankedRow
+	version := ""
+	cats := []CategoryCount{}
+	for rows.Next() {
+		var r rankedRow
+		var catsJSON []byte
+		if err := rows.Scan(&r.version, &catsJSON, &r.numericID, &r.result.ID, &r.result.Type,
+			&r.result.Slug, &r.result.Title, &r.result.Summary, &r.result.Freshness,
+			&r.result.Reach, &r.result.MatchedBy, &r.result.Categories); err != nil {
+			return nil, "", nil, err
+		}
+		version = r.version
+		if len(catsJSON) > 0 {
+			_ = json.Unmarshal(catsJSON, &cats)
+		}
+		if r.result.ID == "" {
+			continue
+		}
+		if r.result.Categories == nil {
+			r.result.Categories = []string{}
+		}
+		sort.SliceStable(r.result.MatchedBy, func(i, j int) bool {
+			return matchedPriority[r.result.MatchedBy[i]] < matchedPriority[r.result.MatchedBy[j]]
+		})
+		out = append(out, r)
+	}
+	return out, version, cats, rows.Err()
+}
+
+func vectorLiteral(v []float32) string {
+	var b strings.Builder
+	b.WriteByte('[')
+	for i, x := range v {
+		if i > 0 {
+			b.WriteByte(',')
+		}
+		if math.IsNaN(float64(x)) || math.IsInf(float64(x), 0) {
+			x = 0
+		}
+		b.WriteString(strconv.FormatFloat(float64(x), 'g', -1, 32))
+	}
+	b.WriteByte(']')
+	return b.String()
+}
+
+func (s *PGStore) Search(ctx context.Context, rawQuery, typeFilter string, limit int, includeOld bool) (*SearchData, error) {
+	ctx, cancel := context.WithTimeout(ctx, 8*time.Second)
+	defer cancel()
+	rows, version, cats, err := s.ranked(ctx, rawQuery, typeFilter, limit, includeOld, nil, "")
+	if err != nil {
+		return nil, err
+	}
+	data := &SearchData{DatasetVersion: version, Query: rawQuery, Results: []SearchResult{}, Categories: cats}
+	for _, r := range rows {
+		data.Results = append(data.Results, r.result)
+	}
+	return data, nil
+}
+
+func (s *PGStore) View(ctx context.Context, entityType, slug string) (*ViewData, error) {
+	ctx, cancel := context.WithTimeout(ctx, 8*time.Second)
+	defer cancel()
+	const q = `
+SELECT coalesce((SELECT version FROM talewiki_active.dataset_meta LIMIT 1), ''),
+       e.stable_key, e.type, e.slug, e.name, coalesce(e.summary,''), e.freshness, e.reach,
+       coalesce(e.description,''),
+       coalesce((SELECT array_agg(category_path ORDER BY sort_order, category_path)
+                 FROM talewiki_active.entity_categories WHERE entity_id = e.id), '{}'),
+       vp.document,
+       coalesce((SELECT json_agg(rel ORDER BY rel->>'title') FROM (
+           SELECT jsonb_build_object(
+               'id', other.stable_key, 'type', other.type, 'slug', other.slug,
+               'title', other.name, 'summary', coalesce(other.summary,''),
+               'freshness', other.freshness, 'reach', other.reach,
+               'categories', coalesce((SELECT json_agg(category_path ORDER BY sort_order, category_path)
+                   FROM talewiki_active.entity_categories WHERE entity_id = other.id), '[]'::json)
+           ) AS rel
+           FROM talewiki_active.relations r
+           JOIN talewiki_active.entities other
+             ON other.id = CASE WHEN r.from_entity_id = e.id THEN r.to_entity_id ELSE r.from_entity_id END
+           WHERE (r.from_entity_id = e.id OR r.to_entity_id = e.id)
+             AND r.freshness NOT IN ('old','archive')
+             AND other.visibility IN ('public','search_only')
+             AND other.freshness NOT IN ('old','archive')
+           LIMIT 50
+       ) rels), '[]'::json),
+       coalesce((SELECT json_agg(src ORDER BY src->>'title') FROM (
+           SELECT DISTINCT jsonb_build_object(
+               'id', s.source_key, 'sourceType', s.source_type,
+               'title', s.title, 'url', s.url) AS src
+           FROM talewiki_active.sources s
+           WHERE s.id = e.primary_source_id
+              OR s.id IN (SELECT source_id FROM talewiki_active.chunks WHERE entity_id = e.id)
+              OR s.id IN (SELECT source_id FROM talewiki_active.relations
+                          WHERE from_entity_id = e.id OR to_entity_id = e.id)
+           LIMIT 50
+       ) srcs), '[]'::json)
+FROM talewiki_active.entities e
+LEFT JOIN talewiki_active.view_projections vp ON vp.entity_id = e.id
+WHERE e.type = $1 AND e.slug = $2 AND e.visibility IN ('public','search_only')`
+	var v ViewData
+	var description string
+	var document []byte
+	var relatedJSON, sourcesJSON []byte
+	err := s.pool.QueryRow(ctx, q, entityType, slug).Scan(
+		&v.DatasetVersion, &v.Entity.ID, &v.Entity.Type, &v.Entity.Slug, &v.Entity.Title,
+		&v.Entity.Summary, &v.Entity.Freshness, &v.Entity.Reach, &description,
+		&v.Entity.Categories, &document, &relatedJSON, &sourcesJSON)
+	if err == pgx.ErrNoRows {
+		return nil, nil
+	}
+	if err != nil {
+		return nil, fail("UPSTREAM_UNAVAILABLE")
+	}
+	if v.Entity.Categories == nil {
+		v.Entity.Categories = []string{}
+	}
+	v.Related = []EntityRef{}
+	v.Sources = []Source{}
+	_ = json.Unmarshal(relatedJSON, &v.Related)
+	_ = json.Unmarshal(sourcesJSON, &v.Sources)
+	for i := range v.Related {
+		if v.Related[i].Categories == nil {
+			v.Related[i].Categories = []string{}
+		}
+	}
+	if len(document) > 0 && string(document) != "null" {
+		v.Document = document
+	} else {
+		sections := []any{}
+		if strings.TrimSpace(description) != "" {
+			sections = append(sections, map[string]any{
+				"heading": "概要",
+				"blocks":  []any{map[string]any{"type": "paragraph", "text": description}},
+			})
+		}
+		v.Document, _ = json.Marshal(map[string]any{"schemaVersion": 1, "sections": sections})
+	}
+	return &v, nil
+}
+
+func (s *PGStore) Candidates(ctx context.Context, rawQuestion string, embedding []float32, embeddingModel string, includeOld bool, limit int) ([]Candidate, string, error) {
+	ctx, cancel := context.WithTimeout(ctx, 10*time.Second)
+	defer cancel()
+	rows, version, _, err := s.ranked(ctx, rawQuestion, "", limit, includeOld, embedding, embeddingModel)
+	if err != nil {
+		return nil, "", err
+	}
+	candidates := make([]Candidate, 0, len(rows))
+	ids := make([]int64, 0, len(rows))
+	byID := map[int64]*Candidate{}
+	for _, r := range rows {
+		candidates = append(candidates, Candidate{EntityRef: r.result.EntityRef, NumericID: r.numericID})
+		ids = append(ids, r.numericID)
+	}
+	for i := range candidates {
+		byID[candidates[i].NumericID] = &candidates[i]
+	}
+	if len(ids) == 0 {
+		return candidates, version, nil
+	}
+	if err := s.loadChunks(ctx, ids, includeOld, byID); err != nil {
+		return nil, "", err
+	}
+	if err := s.loadRelations(ctx, ids, includeOld, byID); err != nil {
+		return nil, "", err
+	}
+	if err := s.loadSources(ctx, ids, byID); err != nil {
+		return nil, "", err
+	}
+	return candidates, version, nil
+}
+
+func (s *PGStore) loadChunks(ctx context.Context, ids []int64, includeOld bool, byID map[int64]*Candidate) error {
+	const q = `
+SELECT entity_id, coalesce(section_path,''), kind, coalesce(title,''), body, freshness, reach
+FROM (
+	SELECT c.*, row_number() OVER (PARTITION BY c.entity_id ORDER BY c.sort_order, c.id) AS rn
+	FROM talewiki_active.chunks c
+	WHERE c.entity_id = ANY($1)
+	  AND ($2 OR (c.freshness NOT IN ('old','archive') AND c.kind <> 'history'))
+) ranked WHERE rn <= 6 ORDER BY entity_id, rn`
+	rows, err := s.pool.Query(ctx, q, ids, includeOld)
+	if err != nil {
+		return fail("UPSTREAM_UNAVAILABLE")
+	}
+	defer rows.Close()
+	for rows.Next() {
+		var id int64
+		var c Chunk
+		if err := rows.Scan(&id, &c.SectionPath, &c.Kind, &c.Title, &c.Body, &c.Freshness, &c.Reach); err != nil {
+			return fail("UPSTREAM_UNAVAILABLE")
+		}
+		if cand := byID[id]; cand != nil {
+			cand.Chunks = append(cand.Chunks, c)
+		}
+	}
+	if rows.Err() != nil {
+		return fail("UPSTREAM_UNAVAILABLE")
+	}
+	return nil
+}
+
+func (s *PGStore) loadRelations(ctx context.Context, ids []int64, includeOld bool, byID map[int64]*Candidate) error {
+	const q = `
+SELECT entity_id, kind, direction, other_key, other_type, other_slug, other_name,
+       coalesce(quantity_text,''), conditions, freshness
+FROM (
+	SELECT base_id AS entity_id, kind, direction, other_key, other_type, other_slug,
+	       other_name, quantity_text, conditions, freshness,
+	       row_number() OVER (PARTITION BY base_id ORDER BY kind, other_name) AS rn
+	FROM (
+		SELECT r.from_entity_id AS base_id, r.kind, 'out' AS direction,
+		       o.stable_key AS other_key, o.type AS other_type, o.slug AS other_slug,
+		       o.name AS other_name, r.quantity_text, r.conditions, r.freshness
+		FROM talewiki_active.relations r
+		JOIN talewiki_active.entities o ON o.id = r.to_entity_id
+		WHERE r.from_entity_id = ANY($1)
+		  AND o.visibility IN ('public','search_only')
+		  AND ($2 OR (r.freshness NOT IN ('old','archive') AND o.freshness NOT IN ('old','archive')))
+		UNION ALL
+		SELECT r.to_entity_id, r.kind, 'in',
+		       o.stable_key, o.type, o.slug, o.name, r.quantity_text, r.conditions, r.freshness
+		FROM talewiki_active.relations r
+		JOIN talewiki_active.entities o ON o.id = r.from_entity_id
+		WHERE r.to_entity_id = ANY($1)
+		  AND o.visibility IN ('public','search_only')
+		  AND ($2 OR (r.freshness NOT IN ('old','archive') AND o.freshness NOT IN ('old','archive')))
+	) both
+) ranked WHERE rn <= 20 ORDER BY entity_id, rn`
+	rows, err := s.pool.Query(ctx, q, ids, includeOld)
+	if err != nil {
+		return fail("UPSTREAM_UNAVAILABLE")
+	}
+	defer rows.Close()
+	for rows.Next() {
+		var id int64
+		var rel Relation
+		var conditions []byte
+		if err := rows.Scan(&id, &rel.Kind, &rel.Direction, &rel.OtherID, &rel.OtherType,
+			&rel.OtherSlug, &rel.OtherTitle, &rel.QuantityText, &conditions, &rel.Freshness); err != nil {
+			return fail("UPSTREAM_UNAVAILABLE")
+		}
+		if len(conditions) > 0 && string(conditions) != "null" && string(conditions) != "{}" {
+			rel.Conditions = conditions
+		}
+		if cand := byID[id]; cand != nil {
+			cand.Relations = append(cand.Relations, rel)
+		}
+	}
+	if rows.Err() != nil {
+		return fail("UPSTREAM_UNAVAILABLE")
+	}
+	return nil
+}
+
+func (s *PGStore) loadSources(ctx context.Context, ids []int64, byID map[int64]*Candidate) error {
+	const q = `
+SELECT entity_id, source_key, source_type, title, url FROM (
+	SELECT e.id AS entity_id, s.source_key, s.source_type, s.title, s.url
+	FROM talewiki_active.entities e
+	JOIN talewiki_active.sources s ON s.id = e.primary_source_id
+	WHERE e.id = ANY($1)
+	UNION
+	SELECT c.entity_id, s.source_key, s.source_type, s.title, s.url
+	FROM talewiki_active.chunks c
+	JOIN talewiki_active.sources s ON s.id = c.source_id
+	WHERE c.entity_id = ANY($1)
+	UNION
+	SELECT r.from_entity_id, s.source_key, s.source_type, s.title, s.url
+	FROM talewiki_active.relations r
+	JOIN talewiki_active.sources s ON s.id = r.source_id
+	WHERE r.from_entity_id = ANY($1)
+	UNION
+	SELECT r.to_entity_id, s.source_key, s.source_type, s.title, s.url
+	FROM talewiki_active.relations r
+	JOIN talewiki_active.sources s ON s.id = r.source_id
+	WHERE r.to_entity_id = ANY($1)
+) all_sources ORDER BY entity_id, title`
+	rows, err := s.pool.Query(ctx, q, ids)
+	if err != nil {
+		return fail("UPSTREAM_UNAVAILABLE")
+	}
+	defer rows.Close()
+	for rows.Next() {
+		var id int64
+		var src Source
+		if err := rows.Scan(&id, &src.ID, &src.SourceType, &src.Title, &src.URL); err != nil {
+			return fail("UPSTREAM_UNAVAILABLE")
+		}
+		if cand := byID[id]; cand != nil && len(cand.Sources) < 10 {
+			cand.Sources = append(cand.Sources, src)
+		}
+	}
+	if rows.Err() != nil {
+		return fail("UPSTREAM_UNAVAILABLE")
+	}
+	return nil
+}
+
+const todayTokyo = `(now() AT TIME ZONE 'Asia/Tokyo')::date`
+
+type querier interface {
+	Query(ctx context.Context, sql string, args ...any) (pgx.Rows, error)
+}
+
+// loadAppConfig applies app.app_config runtime switches over the
+// environment defaults. Unknown or malformed values are ignored so a bad
+// config row cannot widen limits beyond validation bounds.
+func loadAppConfig(ctx context.Context, q querier, limits Limits) (Limits, bool, error) {
+	rows, err := q.Query(ctx, `SELECT key, value FROM app.app_config
+		WHERE key IN ('ask_enabled', 'global_daily_limit', 'daily_limits')`)
+	if err != nil {
+		return limits, false, fail("UPSTREAM_UNAVAILABLE")
+	}
+	defer rows.Close()
+	askEnabled := true
+	for rows.Next() {
+		var key string
+		var value []byte
+		if err := rows.Scan(&key, &value); err != nil {
+			return limits, false, fail("UPSTREAM_UNAVAILABLE")
+		}
+		switch key {
+		case "ask_enabled":
+			var flag bool
+			if json.Unmarshal(value, &flag) == nil {
+				askEnabled = flag
+			}
+		case "global_daily_limit":
+			var n int
+			if json.Unmarshal(value, &n) == nil && n >= 1 && n <= 100000 {
+				limits.GlobalDaily = n
+			}
+		case "daily_limits":
+			var daily struct {
+				User    *int `json:"user"`
+				Trusted *int `json:"trusted"`
+				Admin   *int `json:"admin"`
+			}
+			if json.Unmarshal(value, &daily) == nil {
+				if daily.User != nil && *daily.User >= 1 && *daily.User <= 100000 {
+					limits.UserDaily = *daily.User
+				}
+				if daily.Trusted != nil && *daily.Trusted >= 1 && *daily.Trusted <= 100000 {
+					limits.TrustedDaily = *daily.Trusted
+				}
+				if daily.Admin != nil && *daily.Admin >= 0 && *daily.Admin <= 100000 {
+					limits.AdminDaily = *daily.Admin
+				}
+			}
+		}
+	}
+	if rows.Err() != nil {
+		return limits, false, fail("UPSTREAM_UNAVAILABLE")
+	}
+	return limits, askEnabled, nil
+}
+
+func usageFrom(role string, date time.Time, askCount, userLimit, globalCount, globalLimit int) *Usage {
+	remaining := globalLimit - globalCount
+	reportedLimit := userLimit
+	if userLimit > 0 {
+		if r := userLimit - askCount; r < remaining {
+			remaining = r
+		}
+	} else {
+		reportedLimit = globalLimit
+	}
+	if remaining < 0 {
+		remaining = 0
+	}
+	return &Usage{
+		UsageData: UsageData{
+			Role: role, UsageDate: date.Format("2006-01-02"), AskCount: askCount,
+			DailyLimit: reportedLimit, RemainingToday: remaining,
+		},
+		GlobalAskCount: globalCount, GlobalLimit: globalLimit,
+	}
+}
+
+func (s *PGStore) ReserveAsk(ctx context.Context, uid string, limits Limits) (*Usage, error) {
+	ctx, cancel := context.WithTimeout(ctx, 5*time.Second)
+	defer cancel()
+	tx, err := s.pool.Begin(ctx)
+	if err != nil {
+		return nil, fail("UPSTREAM_UNAVAILABLE")
+	}
+	defer tx.Rollback(ctx)
+
+	// app_config runtime switches override the environment defaults:
+	// ask_enabled (kill switch), global_daily_limit, daily_limits.
+	var askEnabled bool
+	limits, askEnabled, err = loadAppConfig(ctx, tx, limits)
+	if err != nil {
+		return nil, err
+	}
+	if !askEnabled {
+		return nil, fail("QUESTION_DISABLED")
+	}
+
+	if _, err := tx.Exec(ctx, `INSERT INTO app.users (firebase_uid) VALUES ($1) ON CONFLICT (firebase_uid) DO NOTHING`, uid); err != nil {
+		return nil, fail("UPSTREAM_UNAVAILABLE")
+	}
+	var role, status string
+	var override *int
+	if err := tx.QueryRow(ctx, `SELECT role, status, daily_limit FROM app.users WHERE firebase_uid = $1 FOR UPDATE`, uid).
+		Scan(&role, &status, &override); err != nil {
+		return nil, fail("UPSTREAM_UNAVAILABLE")
+	}
+	if status != "active" {
+		return nil, fail("QUESTION_DISABLED")
+	}
+	userLimit := limits.forRole(role, override)
+
+	if _, err := tx.Exec(ctx, `UPDATE app.users SET last_seen_at = now() WHERE firebase_uid = $1`, uid); err != nil {
+		return nil, fail("UPSTREAM_UNAVAILABLE")
+	}
+	if _, err := tx.Exec(ctx, `INSERT INTO app.usage_daily (firebase_uid, usage_date) VALUES ($1, `+todayTokyo+`)
+		ON CONFLICT (firebase_uid, usage_date) DO NOTHING`, uid); err != nil {
+		return nil, fail("UPSTREAM_UNAVAILABLE")
+	}
+	if _, err := tx.Exec(ctx, `INSERT INTO app.usage_global_daily (usage_date) VALUES (`+todayTokyo+`)
+		ON CONFLICT (usage_date) DO NOTHING`); err != nil {
+		return nil, fail("UPSTREAM_UNAVAILABLE")
+	}
+	var globalCount int
+	var date time.Time
+	err = tx.QueryRow(ctx, `UPDATE app.usage_global_daily SET ask_count = ask_count + 1
+		WHERE usage_date = `+todayTokyo+` AND ask_count < $1
+		RETURNING usage_date, ask_count`, limits.GlobalDaily).Scan(&date, &globalCount)
+	if err == pgx.ErrNoRows {
+		return nil, fail("GLOBAL_LIMIT_EXCEEDED")
+	}
+	if err != nil {
+		return nil, fail("UPSTREAM_UNAVAILABLE")
+	}
+	var askCount int
+	err = tx.QueryRow(ctx, `UPDATE app.usage_daily SET ask_count = ask_count + 1
+		WHERE firebase_uid = $1 AND usage_date = `+todayTokyo+` AND ($2 = 0 OR ask_count < $2)
+		RETURNING ask_count`, uid, userLimit).Scan(&askCount)
+	if err == pgx.ErrNoRows {
+		return nil, fail("DAILY_LIMIT_EXCEEDED")
+	}
+	if err != nil {
+		return nil, fail("UPSTREAM_UNAVAILABLE")
+	}
+	if err := tx.Commit(ctx); err != nil {
+		return nil, fail("UPSTREAM_UNAVAILABLE")
+	}
+	return usageFrom(role, date, askCount, userLimit, globalCount, limits.GlobalDaily), nil
+}
+
+func (s *PGStore) Usage(ctx context.Context, uid string, limits Limits) (*Usage, error) {
+	ctx, cancel := context.WithTimeout(ctx, 5*time.Second)
+	defer cancel()
+	limits, _, err := loadAppConfig(ctx, s.pool, limits)
+	if err != nil {
+		return nil, err
+	}
+	var role string
+	var override *int
+	var date time.Time
+	var askCount, globalCount int
+	err = s.pool.QueryRow(ctx, `
+SELECT coalesce(u.role, 'user'), u.daily_limit, `+todayTokyo+`,
+       coalesce(d.ask_count, 0), coalesce(g.ask_count, 0)
+FROM (SELECT 1) one
+LEFT JOIN app.users u ON u.firebase_uid = $1
+LEFT JOIN app.usage_daily d ON d.firebase_uid = $1 AND d.usage_date = `+todayTokyo+`
+LEFT JOIN app.usage_global_daily g ON g.usage_date = `+todayTokyo, uid).
+		Scan(&role, &override, &date, &askCount, &globalCount)
+	if err != nil {
+		return nil, fail("UPSTREAM_UNAVAILABLE")
+	}
+	return usageFrom(role, date, askCount, limits.forRole(role, override), globalCount, limits.GlobalDaily), nil
+}
+
+func (s *PGStore) RecordTokens(ctx context.Context, uid string, inputTokens, outputTokens int) error {
+	ctx, cancel := context.WithTimeout(ctx, 5*time.Second)
+	defer cancel()
+	if _, err := s.pool.Exec(ctx, `INSERT INTO app.usage_daily (firebase_uid, usage_date, input_tokens, output_tokens)
+		VALUES ($1, `+todayTokyo+`, $2, $3)
+		ON CONFLICT (firebase_uid, usage_date) DO UPDATE
+		SET input_tokens = app.usage_daily.input_tokens + EXCLUDED.input_tokens,
+		    output_tokens = app.usage_daily.output_tokens + EXCLUDED.output_tokens`,
+		uid, inputTokens, outputTokens); err != nil {
+		return fail("UPSTREAM_UNAVAILABLE")
+	}
+	if _, err := s.pool.Exec(ctx, `INSERT INTO app.usage_global_daily (usage_date, input_tokens, output_tokens)
+		VALUES (`+todayTokyo+`, $1, $2)
+		ON CONFLICT (usage_date) DO UPDATE
+		SET input_tokens = app.usage_global_daily.input_tokens + EXCLUDED.input_tokens,
+		    output_tokens = app.usage_global_daily.output_tokens + EXCLUDED.output_tokens`,
+		inputTokens, outputTokens); err != nil {
+		return fail("UPSTREAM_UNAVAILABLE")
+	}
+	return nil
+}
+
+func (s *PGStore) SaveFeedback(ctx context.Context, uid string, fb Feedback) error {
+	ctx, cancel := context.WithTimeout(ctx, 5*time.Second)
+	defer cancel()
+	if _, err := s.pool.Exec(ctx, `INSERT INTO app.users (firebase_uid) VALUES ($1)
+		ON CONFLICT (firebase_uid) DO NOTHING`, uid); err != nil {
+		return fail("UPSTREAM_UNAVAILABLE")
+	}
+	candidates := fb.CandidateEntityIDs
+	if candidates == nil {
+		candidates = []string{}
+	}
+	_, err := s.pool.Exec(ctx, `
+INSERT INTO app.ask_feedback
+	(firebase_uid, rating, category, comment, candidate_entity_ids, candidate_entity_keys,
+	 dataset_version, model, included_question, included_answer)
+VALUES ($1, $2, $3, $4,
+	coalesce((SELECT array_agg(id) FROM talewiki_active.entities WHERE stable_key = ANY($5)), '{}'),
+	$5, nullif($6, ''), nullif($7, ''), $8, $9)`,
+		uid, fb.Rating, fb.Category, fb.Comment, candidates,
+		fb.DatasetVersion, fb.Model, fb.IncludedQuestion, fb.IncludedAnswer)
+	if err != nil {
+		return fail("UPSTREAM_UNAVAILABLE")
+	}
+	return nil
+}

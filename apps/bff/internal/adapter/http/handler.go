@@ -17,10 +17,11 @@ import (
 
 type Verifier func(context.Context, string) (string, error)
 type APIHandler struct {
-	mux     http.Handler
-	origins []string
-	service *application.Service
-	verify  Verifier
+	mux      http.Handler
+	origins  []string
+	service  *application.Service
+	verify   Verifier
+	talewiki http.Handler
 }
 
 func New(origins []string, service *application.Service, verify Verifier) *APIHandler {
@@ -28,6 +29,14 @@ func New(origins []string, service *application.Service, verify Verifier) *APIHa
 	mux := http.NewServeMux()
 	h.mux = HandlerWithOptions(h, StdHTTPServerOptions{BaseRouter: mux, ErrorHandlerFunc: h.routeError})
 	mux.HandleFunc("/", h.handleHTTP)
+	return h
+}
+
+// WithTaleWiki mounts the TaleWiki module under /v1/talewiki/. The module
+// handler owns its own auth, caching and SSE responses; CORS and origin
+// checks stay with this handler.
+func (h *APIHandler) WithTaleWiki(handler http.Handler) *APIHandler {
+	h.talewiki = handler
 	return h
 }
 func route(method string, u *url.URL, body map[string]any) (application.Operation, error) {
@@ -63,7 +72,40 @@ func (h *APIHandler) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 		h.handleHTTP(w, r)
 		return
 	}
+	if h.talewiki != nil && (r.URL.Path == "/v1/talewiki" || strings.HasPrefix(r.URL.Path, "/v1/talewiki/")) {
+		h.serveTaleWiki(w, r)
+		return
+	}
 	h.mux.ServeHTTP(w, r)
+}
+
+// serveTaleWiki applies the same origin allowlist as handleHTTP, then
+// delegates. TaleWiki responses carry their own cache headers, so the
+// private/no-store default of handleHTTP is not applied here.
+func (h *APIHandler) serveTaleWiki(w http.ResponseWriter, r *http.Request) {
+	if origin := r.Header.Get("Origin"); origin != "" {
+		allowed := false
+		for _, value := range h.origins {
+			if value == origin {
+				allowed = true
+			}
+		}
+		if !allowed {
+			w.Header().Set("Content-Type", "application/json")
+			w.Header().Set("Cache-Control", "private, no-store")
+			w.Header().Set("Vary", "Origin")
+			w.Header().Set("X-Content-Type-Options", "nosniff")
+			w.WriteHeader(http.StatusForbidden)
+			id := r.Header.Get("X-Request-Id")
+			if !requestIDPattern.MatchString(id) {
+				id = domain.NewID()
+			}
+			_ = json.NewEncoder(w).Encode(map[string]any{"version": 1, "requestId": id, "ok": false, "error": map[string]any{"code": "FORBIDDEN", "outcomeUnknown": false}})
+			return
+		}
+		w.Header().Set("Access-Control-Allow-Origin", origin)
+	}
+	h.talewiki.ServeHTTP(w, r)
 }
 func (h *APIHandler) routeError(w http.ResponseWriter, r *http.Request, err error) {
 	// The existing boundary handles malformed queries and preserves the JSON error envelope.
