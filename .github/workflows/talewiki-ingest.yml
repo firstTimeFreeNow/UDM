@@ -1,0 +1,75 @@
+name: Ingest TaleWiki snapshot
+
+# Manual-only: loads a knowledge snapshot into Neon staging, validates it,
+# generates entity embeddings, then swaps it in as talewiki_active.
+# See docs/talewiki-redesign.md. Required secrets (names only):
+#   NEON_DATABASE_URL_DIRECT, GEMINI_API_KEY
+# snapshot_url must be an https:// URL of a .tar.gz/.zip snapshot archive
+# (e.g. a signed object-storage URL). gs:// URLs additionally need gcloud
+# auth: enable Workload Identity Federation variables
+# (GCP_WORKLOAD_IDENTITY_PROVIDER, GCP_DEPLOY_SERVICE_ACCOUNT), add
+# `id-token: write` to permissions, and add google-github-actions/auth +
+# setup-gcloud steps before the ingest step.
+on:
+  workflow_dispatch:
+    inputs:
+      snapshot_url:
+        description: Snapshot archive URL (https://...tar.gz)
+        required: true
+        type: string
+      dataset_version:
+        description: Expected dataset version (must match the snapshot manifest)
+        required: true
+        type: string
+      allow_missing_embeddings:
+        description: Publish without embeddings (fixtures only)
+        required: false
+        default: false
+        type: boolean
+
+permissions:
+  contents: read
+
+concurrency:
+  group: talewiki-ingest
+  cancel-in-progress: false
+
+jobs:
+  ingest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Install PostgreSQL client
+        run: |
+          if ! command -v psql >/dev/null; then
+            sudo apt-get update
+            sudo apt-get install -y --no-install-recommends postgresql-client
+          fi
+          psql --version
+      - name: Validate inputs
+        env:
+          SNAPSHOT_URL: ${{ inputs.snapshot_url }}
+          DATASET_VERSION: ${{ inputs.dataset_version }}
+        run: |
+          case "$SNAPSHOT_URL" in
+            https://*|gs://*) ;;
+            *) echo "snapshot_url must start with https:// or gs://" >&2; exit 1 ;;
+          esac
+          test -n "$DATASET_VERSION"
+      - name: Ingest snapshot into Neon
+        env:
+          SNAPSHOT_URL: ${{ inputs.snapshot_url }}
+          DATASET_VERSION: ${{ inputs.dataset_version }}
+          ALLOW_MISSING_EMBEDDINGS: ${{ inputs.allow_missing_embeddings }}
+          NEON_DATABASE_URL_DIRECT: ${{ secrets.NEON_DATABASE_URL_DIRECT }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_EMBEDDING_MODEL: ${{ vars.GEMINI_EMBEDDING_MODEL }}
+        run: |
+          args=(--snapshot-url "$SNAPSHOT_URL" --dataset-version "$DATASET_VERSION")
+          if [ "$ALLOW_MISSING_EMBEDDINGS" = "true" ]; then
+            args+=(--allow-missing-embeddings)
+          fi
+          python3 tools/talewiki/ingest.py "${args[@]}"
