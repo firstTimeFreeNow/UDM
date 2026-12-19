@@ -1,10 +1,13 @@
 package talewiki
 
 import (
+	"bytes"
 	"context"
 	"encoding/json"
 	"errors"
 	"fmt"
+	"io"
+	"log"
 	"net/http"
 	"net/http/httptest"
 	"strings"
@@ -424,5 +427,37 @@ func TestGeminiClientAgainstFakeServer(t *testing.T) {
 	}
 	if sawKey != "fixture-key" {
 		t.Fatal("api key header not sent")
+	}
+}
+
+func TestGeminiEmbedErrorLogsRedactedDetail(t *testing.T) {
+	var payload map[string]any
+	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		raw, _ := io.ReadAll(r.Body)
+		_ = json.Unmarshal(raw, &payload)
+		w.WriteHeader(http.StatusNotFound)
+		fmt.Fprint(w, `{"error":{"code":404,"message":"model is not found for fixture-key","status":"NOT_FOUND"}}`)
+	}))
+	defer server.Close()
+	var logs bytes.Buffer
+	previous := log.Writer()
+	log.SetOutput(&logs)
+	defer log.SetOutput(previous)
+	client := NewGeminiClient("fixture-key", "gemini-3.5-flash-lite", "gemini-embedding-001", server.Client())
+	client.baseURL = server.URL
+	if _, err := client.Embed(context.Background(), "調合"); err == nil ||
+		err.Error() != "UPSTREAM_UNAVAILABLE" {
+		t.Fatalf("embed error: %v", err)
+	}
+	if !strings.Contains(logs.String(), "HTTP 404") ||
+		!strings.Contains(logs.String(), "NOT_FOUND") ||
+		!strings.Contains(logs.String(), "model is not found") ||
+		strings.Contains(logs.String(), "fixture-key") {
+		t.Fatalf("log detail not redacted: %q", logs.String())
+	}
+	config, ok := payload["embedContentConfig"].(map[string]any)
+	if !ok || config["taskType"] != "RETRIEVAL_QUERY" ||
+		config["outputDimensionality"] != float64(768) {
+		t.Fatalf("embed payload config: %#v", payload)
 	}
 }

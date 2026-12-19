@@ -12,6 +12,10 @@ Environment (never printed):
   NEON_DATABASE_URL_DIRECT  direct (non-pooled) PostgreSQL connection string
   GEMINI_API_KEY            required unless --allow-missing-embeddings
   GEMINI_EMBEDDING_MODEL    optional, default gemini-embedding-001
+  GEMINI_EMBEDDING_BATCH_SIZE
+                            optional, texts per request (default 50)
+  GEMINI_EMBEDDING_BATCH_INTERVAL_SECONDS
+                            optional, pause between batches (default 1)
   PSQL_BIN                  optional psql executable override (tests)
 """
 
@@ -40,6 +44,16 @@ from talewiki_snapshot import (  # noqa: E402
 
 HERE = Path(__file__).resolve().parent
 DEFAULT_EMBEDDING_MODEL = "gemini-embedding-001"
+# Each text in a batchEmbedContents call counts as one request against
+# the Gemini quota (free tier: 100 RPM / 30,000 TPM / 1,000 RPD for
+# gemini-embedding-001). 50 texts per batch with a short pause keeps a
+# paid-tier ingest fast, and 429 responses are retried with a long
+# backoff so a free-tier key degrades to waiting instead of failing.
+DEFAULT_EMBEDDING_BATCH_SIZE = 50
+DEFAULT_EMBEDDING_BATCH_INTERVAL_SECONDS = 1.0
+EMBEDDING_MAX_ATTEMPTS = 6
+EMBEDDING_RETRY_BASE_SECONDS = 60.0
+EMBEDDING_RETRY_MAX_SECONDS = 300.0
 GEMINI_API_BASE = "https://generativelanguage.googleapis.com/v1beta"
 
 
@@ -47,11 +61,14 @@ class IngestError(RuntimeError):
     pass
 
 
-def redact(text: str) -> str:
+def redact(text: str, *extra_values: str) -> str:
     for name in ("NEON_DATABASE_URL_DIRECT", "GEMINI_API_KEY"):
         value = os.environ.get(name)
         if value:
             text = text.replace(value, f"<{name}>")
+    for value in extra_values:
+        if value:
+            text = text.replace(value, "<GEMINI_API_KEY>")
     return text
 
 
@@ -115,12 +132,95 @@ def fetch_snapshot(snapshot_url: str, workdir: Path) -> Path:
 
 # --- embeddings ---------------------------------------------------------------
 
+
+def resolve_embedding_model(value: str | None) -> str:
+    """Fall back to the default when the model setting is empty.
+
+    GitHub Actions expands an unset variable to an empty string, so an
+    empty environment value must not become a model-less request URL.
+    """
+    return (value or "").strip() or DEFAULT_EMBEDDING_MODEL
+
+
+def _gemini_http_error(exc: urllib.error.HTTPError,
+                       api_key: str) -> tuple[str, float | None]:
+    """Return (error detail, retry hint) without leaking the API key."""
+    try:
+        raw = exc.read(8192).decode("utf-8", errors="replace").strip()
+    except OSError:
+        raw = ""
+    detail = raw
+    try:
+        parsed = json.loads(raw)
+        error = parsed.get("error") if isinstance(parsed, dict) else None
+        if isinstance(error, dict):
+            parts = [str(error.get("status") or "").strip(),
+                     str(error.get("message") or "").strip()]
+            detail = ": ".join(part for part in parts if part) or raw
+    except ValueError:
+        pass
+    detail = redact(detail, api_key)[:1000]
+    message = f"HTTP {exc.code} {exc.reason}" + (
+        f": {detail}" if detail else "")
+    return message, _retry_after_seconds(exc, raw)
+
+
+def _embedding_batch_size() -> int:
+    raw = (os.environ.get("GEMINI_EMBEDDING_BATCH_SIZE") or "").strip()
+    if not raw:
+        return DEFAULT_EMBEDDING_BATCH_SIZE
+    try:
+        return max(1, min(100, int(raw)))
+    except ValueError:
+        return DEFAULT_EMBEDDING_BATCH_SIZE
+
+
+def _embedding_batch_interval() -> float:
+    raw = (os.environ.get(
+        "GEMINI_EMBEDDING_BATCH_INTERVAL_SECONDS") or "").strip()
+    if not raw:
+        return DEFAULT_EMBEDDING_BATCH_INTERVAL_SECONDS
+    try:
+        return max(0.0, min(300.0, float(raw)))
+    except ValueError:
+        return DEFAULT_EMBEDDING_BATCH_INTERVAL_SECONDS
+
+
+def _retry_after_seconds(exc: urllib.error.HTTPError,
+                         body: str) -> float | None:
+    """Honor Retry-After / retryDelay hints from a 429 response."""
+    header = exc.headers.get("Retry-After") if exc.headers else None
+    if header:
+        try:
+            return max(0.0, float(header))
+        except ValueError:
+            pass
+    try:
+        parsed = json.loads(body)
+        details = parsed.get("error", {}).get("details", [])
+        for detail in details if isinstance(details, list) else []:
+            delay = str(detail.get("retryDelay") or "")
+            if delay.endswith("s"):
+                return max(0.0, float(delay[:-1]))
+    except (ValueError, AttributeError):
+        pass
+    return None
+
+
+def _embed_retry_delay(attempt: int, hinted: float | None) -> float:
+    backoff = min(EMBEDDING_RETRY_MAX_SECONDS,
+                  EMBEDDING_RETRY_BASE_SECONDS * (2 ** attempt))
+    return max(backoff, hinted or 0.0)
+
+
 def _embed_batch(texts, api_key, model):
     payload = {"requests": [{
         "model": f"models/{model}",
         "content": {"parts": [{"text": text}]},
-        "taskType": "RETRIEVAL_DOCUMENT",
-        "outputDimensionality": EMBEDDING_DIMENSIONS,
+        "embedContentConfig": {
+            "taskType": "RETRIEVAL_DOCUMENT",
+            "outputDimensionality": EMBEDDING_DIMENSIONS,
+        },
     } for text in texts]}
     request = urllib.request.Request(
         f"{GEMINI_API_BASE}/models/{model}:batchEmbedContents",
@@ -129,29 +229,43 @@ def _embed_batch(texts, api_key, model):
                  "x-goog-api-key": api_key},
         method="POST")
     last_error = None
-    for attempt in range(4):
+    for attempt in range(EMBEDDING_MAX_ATTEMPTS):
+        hinted = None
+        rate_limited = False
         try:
             with urllib.request.urlopen(request, timeout=120) as response:
                 body = json.loads(response.read().decode("utf-8"))
             return [item["values"] for item in body["embeddings"]]
         except urllib.error.HTTPError as exc:
-            last_error = exc
-            if exc.code not in (429, 500, 502, 503) or attempt == 3:
+            last_error, hinted = _gemini_http_error(exc, api_key)
+            if exc.code not in (429, 500, 502, 503) or \
+                    attempt == EMBEDDING_MAX_ATTEMPTS - 1:
                 break
+            rate_limited = exc.code == 429
+            if not rate_limited:
+                hinted = None
         except (urllib.error.URLError, OSError, KeyError, ValueError) as exc:
             last_error = exc
-            if attempt == 3:
+            if attempt == EMBEDDING_MAX_ATTEMPTS - 1:
                 break
-        time.sleep(2 ** attempt * 5)
-    raise IngestError(f"Gemini embedding request failed: {redact(str(last_error))}")
+        if rate_limited:
+            time.sleep(_embed_retry_delay(attempt, hinted))
+        else:
+            time.sleep(min(60.0, 5.0 * (2 ** attempt)))
+    raise IngestError(
+        f"Gemini embedding request failed: {redact(str(last_error), api_key)}")
 
 
 def fetch_embeddings(entities, api_key, model):
     """Return {stable_key: [768 floats]} for public entities."""
     public = [e for e in entities if e["visibility"] == "public"]
     embeddings = {}
-    for start in range(0, len(public), 100):
-        batch = public[start:start + 100]
+    batch_size = _embedding_batch_size()
+    interval = _embedding_batch_interval()
+    for start in range(0, len(public), batch_size):
+        if start and interval:
+            time.sleep(interval)
+        batch = public[start:start + batch_size]
         texts = [f"{e['name']}\n{e['summary']}" for e in batch]
         vectors = _embed_batch(texts, api_key, model)
         if len(vectors) != len(batch):
@@ -429,8 +543,8 @@ def swap_active():
 def ingest(snapshot_url, dataset_version=None, allow_missing_embeddings=False,
            dry_run=False, embedding_model=None, max_schema_mb=900,
            migrations_dir=HERE / "migrations", workdir=None) -> dict:
-    embedding_model = embedding_model or os.environ.get(
-        "GEMINI_EMBEDDING_MODEL", DEFAULT_EMBEDDING_MODEL)
+    embedding_model = resolve_embedding_model(
+        embedding_model or os.environ.get("GEMINI_EMBEDDING_MODEL"))
     with tempfile.TemporaryDirectory(prefix="talewiki-ingest-") as tmp:
         work = Path(workdir) if workdir else Path(tmp)
         work.mkdir(parents=True, exist_ok=True)
