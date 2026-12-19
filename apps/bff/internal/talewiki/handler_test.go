@@ -461,3 +461,38 @@ func TestGeminiEmbedErrorLogsRedactedDetail(t *testing.T) {
 		t.Fatalf("embed payload config: %#v", payload)
 	}
 }
+
+func TestGeminiEmbedTruncatesOversizedVector(t *testing.T) {
+	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		values := make([]float32, 3072)
+		values[0], values[1] = 3, 4
+		for i := 768; i < len(values); i++ {
+			values[i] = 100
+		}
+		_ = json.NewEncoder(w).Encode(map[string]any{
+			"embedding": map[string]any{"values": values}})
+	}))
+	defer server.Close()
+	client := NewGeminiClient("fixture-key", "gemini-3.5-flash-lite", "gemini-embedding-001", server.Client())
+	client.baseURL = server.URL
+	emb, err := client.Embed(context.Background(), "調合")
+	if err != nil || len(emb) != 768 {
+		t.Fatalf("embed: %v len=%d", err, len(emb))
+	}
+	if emb[0] < 0.59 || emb[0] > 0.61 || emb[1] < 0.79 || emb[1] > 0.81 {
+		t.Fatalf("truncated vector not renormalized: %v %v", emb[0], emb[1])
+	}
+}
+
+func TestGeminiEmbedRejectsUndersizedVector(t *testing.T) {
+	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		_ = json.NewEncoder(w).Encode(map[string]any{
+			"embedding": map[string]any{"values": make([]float32, 100)}})
+	}))
+	defer server.Close()
+	client := NewGeminiClient("fixture-key", "gemini-3.5-flash-lite", "gemini-embedding-001", server.Client())
+	client.baseURL = server.URL
+	if _, err := client.Embed(context.Background(), "調合"); err == nil {
+		t.Fatal("undersized embedding accepted")
+	}
+}
