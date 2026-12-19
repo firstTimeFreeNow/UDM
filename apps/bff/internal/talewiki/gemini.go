@@ -7,6 +7,7 @@ import (
 	"encoding/json"
 	"io"
 	"log"
+	"math"
 	"net/http"
 	"strings"
 	"time"
@@ -109,6 +110,10 @@ func (g *GeminiClient) Embed(ctx context.Context, text string) ([]float32, error
 	resp, err := g.post(ctx, "/models/"+g.embeddingModel+":embedContent", map[string]any{
 		"model":                "models/" + g.embeddingModel,
 		"content":              map[string]any{"parts": []any{map[string]any{"text": text}}},
+		// Both spellings: the API has ignored embedContentConfig alone
+		// and returned the model's full 3072 dimensions.
+		"taskType":             "RETRIEVAL_QUERY",
+		"outputDimensionality": 768,
 		"embedContentConfig": map[string]any{
 			"taskType":             "RETRIEVAL_QUERY",
 			"outputDimensionality": 768,
@@ -123,11 +128,26 @@ func (g *GeminiClient) Embed(ctx context.Context, text string) ([]float32, error
 			Values []float32 `json:"values"`
 		} `json:"embedding"`
 	}
-	if json.NewDecoder(io.LimitReader(resp.Body, 1<<20)).Decode(&out) != nil ||
-		len(out.Embedding.Values) != 768 {
+	if json.NewDecoder(io.LimitReader(resp.Body, 4<<20)).Decode(&out) != nil ||
+		len(out.Embedding.Values) < 768 {
 		return nil, fail("UPSTREAM_UNAVAILABLE")
 	}
-	return out.Embedding.Values, nil
+	// Matryoshka truncation, matching ingest: the API may ignore the
+	// requested output dimensionality. Keep the trained prefix and
+	// renormalize so query and document vectors stay comparable.
+	values := out.Embedding.Values[:768]
+	var norm float64
+	for _, v := range values {
+		norm += float64(v) * float64(v)
+	}
+	norm = math.Sqrt(norm)
+	if norm == 0 {
+		return nil, fail("UPSTREAM_UNAVAILABLE")
+	}
+	for i := range values {
+		values[i] = float32(float64(values[i]) / norm)
+	}
+	return values, nil
 }
 
 type geminiChunk struct {

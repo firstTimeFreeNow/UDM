@@ -218,6 +218,10 @@ def _embed_batch(texts, api_key, model):
     payload = {"requests": [{
         "model": f"models/{model}",
         "content": {"parts": [{"text": text}]},
+        # Both spellings: the API has ignored embedContentConfig alone
+        # and returned the model's full 3072 dimensions.
+        "taskType": "RETRIEVAL_DOCUMENT",
+        "outputDimensionality": EMBEDDING_DIMENSIONS,
         "embedContentConfig": {
             "taskType": "RETRIEVAL_DOCUMENT",
             "outputDimensionality": EMBEDDING_DIMENSIONS,
@@ -272,10 +276,15 @@ def fetch_embeddings(entities, api_key, model):
         if len(vectors) != len(batch):
             raise IngestError("Gemini returned an unexpected embedding count")
         for entity, vector in zip(batch, vectors):
-            if len(vector) != EMBEDDING_DIMENSIONS:
+            if len(vector) < EMBEDDING_DIMENSIONS:
                 raise IngestError(
                     f"embedding for {entity['stable_key']} has "
-                    f"{len(vector)} dimensions, expected {EMBEDDING_DIMENSIONS}")
+                    f"{len(vector)} dimensions, expected at least "
+                    f"{EMBEDDING_DIMENSIONS}")
+            # Matryoshka truncation: the API may ignore the requested
+            # output dimensionality and return the full vector. The
+            # leading dimensions are the trained prefix; renormalize.
+            vector = vector[:EMBEDDING_DIMENSIONS]
             norm = math.sqrt(sum(v * v for v in vector)) or 1.0
             embeddings[entity["stable_key"]] = [v / norm for v in vector]
     return embeddings
