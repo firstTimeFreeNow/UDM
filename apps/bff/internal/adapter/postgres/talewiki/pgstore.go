@@ -1,4 +1,4 @@
-package talewiki
+package postgres
 
 import (
 	"context"
@@ -9,6 +9,9 @@ import (
 	"strings"
 	"time"
 	"unicode/utf8"
+
+	usecase "github.com/firstTimeFreeNow/UDM/apps/bff/internal/application/talewiki"
+	knowledge "github.com/firstTimeFreeNow/UDM/apps/bff/internal/domain/talewiki"
 
 	"github.com/jackc/pgx/v5"
 	"github.com/jackc/pgx/v5/pgxpool"
@@ -23,7 +26,7 @@ type PGStore struct{ pool *pgxpool.Pool }
 func NewPGStore(ctx context.Context, databaseURL string) (*PGStore, error) {
 	cfg, err := pgxpool.ParseConfig(databaseURL)
 	if err != nil {
-		return nil, fail("UPSTREAM_UNAVAILABLE")
+		return nil, knowledge.Fail("UPSTREAM_UNAVAILABLE")
 	}
 	cfg.MaxConns = 4
 	cfg.MinConns = 0
@@ -34,7 +37,7 @@ func NewPGStore(ctx context.Context, databaseURL string) (*PGStore, error) {
 	// bound every statement instead.
 	pool, err := pgxpool.NewWithConfig(ctx, cfg)
 	if err != nil {
-		return nil, fail("UPSTREAM_UNAVAILABLE")
+		return nil, knowledge.Fail("UPSTREAM_UNAVAILABLE")
 	}
 	return &PGStore{pool: pool}, nil
 }
@@ -44,7 +47,7 @@ func (s *PGStore) Close() { s.pool.Close() }
 // queryTerms derives the full normalized text plus up to 8 normalized
 // terms split on whitespace and punctuation.
 func queryTerms(raw string) (full string, terms []string) {
-	full = Normalize(raw)
+	full = knowledge.Normalize(raw)
 	seen := map[string]bool{}
 	add := func(t string) {
 		if t == "" || seen[t] || len(terms) >= 8 {
@@ -57,7 +60,7 @@ func queryTerms(raw string) (full string, terms []string) {
 		return r == ' ' || r == '　' || r == '、' || r == '。' || r == '?' || r == '？' ||
 			r == '!' || r == '！' || r == '/' || r == '・' || r == ',' || r == '，'
 	}) {
-		if t := Normalize(field); utf8.RuneCountInString(t) >= 2 {
+		if t := knowledge.Normalize(field); utf8.RuneCountInString(t) >= 2 {
 			add(t)
 		}
 	}
@@ -186,8 +189,8 @@ ORDER BY r.score DESC NULLS LAST, r.name`
 
 type rankedRow struct {
 	version    string
-	categories []CategoryCount
-	result     SearchResult
+	categories []knowledge.CategoryCount
+	result     knowledge.SearchResult
 	numericID  int64
 }
 
@@ -196,7 +199,7 @@ var matchedPriority = map[string]int{
 	"full_text": 3, "embedding": 4, "relation": 5,
 }
 
-func (s *PGStore) ranked(ctx context.Context, raw, typeFilter string, limit int, includeOld bool, embedding []float32, embeddingModel string) ([]rankedRow, string, []CategoryCount, error) {
+func (s *PGStore) ranked(ctx context.Context, raw, typeFilter string, limit int, includeOld bool, embedding []float32, embeddingModel string) ([]rankedRow, string, []knowledge.CategoryCount, error) {
 	full, terms := queryTerms(raw)
 	var embArg any
 	if len(embedding) == 768 {
@@ -223,14 +226,14 @@ func (s *PGStore) ranked(ctx context.Context, raw, typeFilter string, limit int,
 		}
 	}
 	_ = lastErr // never surfaced: it may embed query text
-	return nil, "", nil, fail("UPSTREAM_UNAVAILABLE")
+	return nil, "", nil, knowledge.Fail("UPSTREAM_UNAVAILABLE")
 }
 
-func scanRanked(rows pgx.Rows) ([]rankedRow, string, []CategoryCount, error) {
+func scanRanked(rows pgx.Rows) ([]rankedRow, string, []knowledge.CategoryCount, error) {
 	defer rows.Close()
 	var out []rankedRow
 	version := ""
-	cats := []CategoryCount{}
+	cats := []knowledge.CategoryCount{}
 	for rows.Next() {
 		var r rankedRow
 		var catsJSON []byte
@@ -273,21 +276,21 @@ func vectorLiteral(v []float32) string {
 	return b.String()
 }
 
-func (s *PGStore) Search(ctx context.Context, rawQuery, typeFilter string, limit int, includeOld bool) (*SearchData, error) {
+func (s *PGStore) Search(ctx context.Context, rawQuery, typeFilter string, limit int, includeOld bool) (*knowledge.SearchData, error) {
 	ctx, cancel := context.WithTimeout(ctx, 8*time.Second)
 	defer cancel()
 	rows, version, cats, err := s.ranked(ctx, rawQuery, typeFilter, limit, includeOld, nil, "")
 	if err != nil {
 		return nil, err
 	}
-	data := &SearchData{DatasetVersion: version, Query: rawQuery, Results: []SearchResult{}, Categories: cats}
+	data := &knowledge.SearchData{DatasetVersion: version, Query: rawQuery, Results: []knowledge.SearchResult{}, Categories: cats}
 	for _, r := range rows {
 		data.Results = append(data.Results, r.result)
 	}
 	return data, nil
 }
 
-func (s *PGStore) View(ctx context.Context, entityType, slug string) (*ViewData, error) {
+func (s *PGStore) View(ctx context.Context, entityType, slug string) (*knowledge.ViewData, error) {
 	ctx, cancel := context.WithTimeout(ctx, 8*time.Second)
 	defer cancel()
 	const q = `
@@ -328,7 +331,7 @@ SELECT coalesce((SELECT version FROM talewiki_active.dataset_meta LIMIT 1), ''),
 FROM talewiki_active.entities e
 LEFT JOIN talewiki_active.view_projections vp ON vp.entity_id = e.id
 WHERE e.type = $1 AND e.slug = $2 AND e.visibility IN ('public','search_only')`
-	var v ViewData
+	var v knowledge.ViewData
 	var description string
 	var document []byte
 	var relatedJSON, sourcesJSON []byte
@@ -340,13 +343,13 @@ WHERE e.type = $1 AND e.slug = $2 AND e.visibility IN ('public','search_only')`
 		return nil, nil
 	}
 	if err != nil {
-		return nil, fail("UPSTREAM_UNAVAILABLE")
+		return nil, knowledge.Fail("UPSTREAM_UNAVAILABLE")
 	}
 	if v.Entity.Categories == nil {
 		v.Entity.Categories = []string{}
 	}
-	v.Related = []EntityRef{}
-	v.Sources = []Source{}
+	v.Related = []knowledge.EntityRef{}
+	v.Sources = []knowledge.Source{}
 	_ = json.Unmarshal(relatedJSON, &v.Related)
 	_ = json.Unmarshal(sourcesJSON, &v.Sources)
 	for i := range v.Related {
@@ -369,18 +372,18 @@ WHERE e.type = $1 AND e.slug = $2 AND e.visibility IN ('public','search_only')`
 	return &v, nil
 }
 
-func (s *PGStore) Candidates(ctx context.Context, rawQuestion string, embedding []float32, embeddingModel string, includeOld bool, limit int) ([]Candidate, string, error) {
+func (s *PGStore) Candidates(ctx context.Context, rawQuestion string, embedding []float32, embeddingModel string, includeOld bool, limit int) ([]knowledge.Candidate, string, error) {
 	ctx, cancel := context.WithTimeout(ctx, 10*time.Second)
 	defer cancel()
 	rows, version, _, err := s.ranked(ctx, rawQuestion, "", limit, includeOld, embedding, embeddingModel)
 	if err != nil {
 		return nil, "", err
 	}
-	candidates := make([]Candidate, 0, len(rows))
+	candidates := make([]knowledge.Candidate, 0, len(rows))
 	ids := make([]int64, 0, len(rows))
-	byID := map[int64]*Candidate{}
+	byID := map[int64]*knowledge.Candidate{}
 	for _, r := range rows {
-		candidates = append(candidates, Candidate{EntityRef: r.result.EntityRef, NumericID: r.numericID})
+		candidates = append(candidates, knowledge.Candidate{EntityRef: r.result.EntityRef, NumericID: r.numericID})
 		ids = append(ids, r.numericID)
 	}
 	for i := range candidates {
@@ -401,7 +404,7 @@ func (s *PGStore) Candidates(ctx context.Context, rawQuestion string, embedding 
 	return candidates, version, nil
 }
 
-func (s *PGStore) loadChunks(ctx context.Context, ids []int64, includeOld bool, byID map[int64]*Candidate) error {
+func (s *PGStore) loadChunks(ctx context.Context, ids []int64, includeOld bool, byID map[int64]*knowledge.Candidate) error {
 	const q = `
 SELECT entity_id, coalesce(section_path,''), kind, coalesce(title,''), body, freshness, reach
 FROM (
@@ -412,26 +415,26 @@ FROM (
 ) ranked WHERE rn <= 6 ORDER BY entity_id, rn`
 	rows, err := s.pool.Query(ctx, q, ids, includeOld)
 	if err != nil {
-		return fail("UPSTREAM_UNAVAILABLE")
+		return knowledge.Fail("UPSTREAM_UNAVAILABLE")
 	}
 	defer rows.Close()
 	for rows.Next() {
 		var id int64
-		var c Chunk
+		var c knowledge.Chunk
 		if err := rows.Scan(&id, &c.SectionPath, &c.Kind, &c.Title, &c.Body, &c.Freshness, &c.Reach); err != nil {
-			return fail("UPSTREAM_UNAVAILABLE")
+			return knowledge.Fail("UPSTREAM_UNAVAILABLE")
 		}
 		if cand := byID[id]; cand != nil {
 			cand.Chunks = append(cand.Chunks, c)
 		}
 	}
 	if rows.Err() != nil {
-		return fail("UPSTREAM_UNAVAILABLE")
+		return knowledge.Fail("UPSTREAM_UNAVAILABLE")
 	}
 	return nil
 }
 
-func (s *PGStore) loadRelations(ctx context.Context, ids []int64, includeOld bool, byID map[int64]*Candidate) error {
+func (s *PGStore) loadRelations(ctx context.Context, ids []int64, includeOld bool, byID map[int64]*knowledge.Candidate) error {
 	const q = `
 SELECT entity_id, kind, direction, other_key, other_type, other_slug, other_name,
        coalesce(quantity_text,''), conditions, freshness
@@ -460,16 +463,16 @@ FROM (
 ) ranked WHERE rn <= 20 ORDER BY entity_id, rn`
 	rows, err := s.pool.Query(ctx, q, ids, includeOld)
 	if err != nil {
-		return fail("UPSTREAM_UNAVAILABLE")
+		return knowledge.Fail("UPSTREAM_UNAVAILABLE")
 	}
 	defer rows.Close()
 	for rows.Next() {
 		var id int64
-		var rel Relation
+		var rel knowledge.Relation
 		var conditions []byte
 		if err := rows.Scan(&id, &rel.Kind, &rel.Direction, &rel.OtherID, &rel.OtherType,
 			&rel.OtherSlug, &rel.OtherTitle, &rel.QuantityText, &conditions, &rel.Freshness); err != nil {
-			return fail("UPSTREAM_UNAVAILABLE")
+			return knowledge.Fail("UPSTREAM_UNAVAILABLE")
 		}
 		if len(conditions) > 0 && string(conditions) != "null" && string(conditions) != "{}" {
 			rel.Conditions = conditions
@@ -479,12 +482,12 @@ FROM (
 		}
 	}
 	if rows.Err() != nil {
-		return fail("UPSTREAM_UNAVAILABLE")
+		return knowledge.Fail("UPSTREAM_UNAVAILABLE")
 	}
 	return nil
 }
 
-func (s *PGStore) loadSources(ctx context.Context, ids []int64, byID map[int64]*Candidate) error {
+func (s *PGStore) loadSources(ctx context.Context, ids []int64, byID map[int64]*knowledge.Candidate) error {
 	const q = `
 SELECT entity_id, source_key, source_type, title, url FROM (
 	SELECT e.id AS entity_id, s.source_key, s.source_type, s.title, s.url
@@ -509,21 +512,21 @@ SELECT entity_id, source_key, source_type, title, url FROM (
 ) all_sources ORDER BY entity_id, title`
 	rows, err := s.pool.Query(ctx, q, ids)
 	if err != nil {
-		return fail("UPSTREAM_UNAVAILABLE")
+		return knowledge.Fail("UPSTREAM_UNAVAILABLE")
 	}
 	defer rows.Close()
 	for rows.Next() {
 		var id int64
-		var src Source
+		var src knowledge.Source
 		if err := rows.Scan(&id, &src.ID, &src.SourceType, &src.Title, &src.URL); err != nil {
-			return fail("UPSTREAM_UNAVAILABLE")
+			return knowledge.Fail("UPSTREAM_UNAVAILABLE")
 		}
 		if cand := byID[id]; cand != nil && len(cand.Sources) < 10 {
 			cand.Sources = append(cand.Sources, src)
 		}
 	}
 	if rows.Err() != nil {
-		return fail("UPSTREAM_UNAVAILABLE")
+		return knowledge.Fail("UPSTREAM_UNAVAILABLE")
 	}
 	return nil
 }
@@ -537,11 +540,11 @@ type querier interface {
 // loadAppConfig applies app.app_config runtime switches over the
 // environment defaults. Unknown or malformed values are ignored so a bad
 // config row cannot widen limits beyond validation bounds.
-func loadAppConfig(ctx context.Context, q querier, limits Limits) (Limits, bool, error) {
+func loadAppConfig(ctx context.Context, q querier, limits knowledge.Limits) (knowledge.Limits, bool, error) {
 	rows, err := q.Query(ctx, `SELECT key, value FROM app.app_config
 		WHERE key IN ('ask_enabled', 'global_daily_limit', 'daily_limits')`)
 	if err != nil {
-		return limits, false, fail("UPSTREAM_UNAVAILABLE")
+		return limits, false, knowledge.Fail("UPSTREAM_UNAVAILABLE")
 	}
 	defer rows.Close()
 	askEnabled := true
@@ -549,7 +552,7 @@ func loadAppConfig(ctx context.Context, q querier, limits Limits) (Limits, bool,
 		var key string
 		var value []byte
 		if err := rows.Scan(&key, &value); err != nil {
-			return limits, false, fail("UPSTREAM_UNAVAILABLE")
+			return limits, false, knowledge.Fail("UPSTREAM_UNAVAILABLE")
 		}
 		switch key {
 		case "ask_enabled":
@@ -582,12 +585,12 @@ func loadAppConfig(ctx context.Context, q querier, limits Limits) (Limits, bool,
 		}
 	}
 	if rows.Err() != nil {
-		return limits, false, fail("UPSTREAM_UNAVAILABLE")
+		return limits, false, knowledge.Fail("UPSTREAM_UNAVAILABLE")
 	}
 	return limits, askEnabled, nil
 }
 
-func usageFrom(role string, date time.Time, askCount, userLimit, globalCount, globalLimit int) *Usage {
+func usageFrom(role string, date time.Time, askCount, userLimit, globalCount, globalLimit int) *knowledge.Usage {
 	remaining := globalLimit - globalCount
 	reportedLimit := userLimit
 	if userLimit > 0 {
@@ -600,8 +603,8 @@ func usageFrom(role string, date time.Time, askCount, userLimit, globalCount, gl
 	if remaining < 0 {
 		remaining = 0
 	}
-	return &Usage{
-		UsageData: UsageData{
+	return &knowledge.Usage{
+		UsageData: knowledge.UsageData{
 			Role: role, UsageDate: date.Format("2006-01-02"), AskCount: askCount,
 			DailyLimit: reportedLimit, RemainingToday: remaining,
 		},
@@ -609,12 +612,12 @@ func usageFrom(role string, date time.Time, askCount, userLimit, globalCount, gl
 	}
 }
 
-func (s *PGStore) ReserveAsk(ctx context.Context, uid string, limits Limits) (*Usage, error) {
+func (s *PGStore) ReserveAsk(ctx context.Context, uid string, limits knowledge.Limits) (*knowledge.Usage, error) {
 	ctx, cancel := context.WithTimeout(ctx, 5*time.Second)
 	defer cancel()
 	tx, err := s.pool.Begin(ctx)
 	if err != nil {
-		return nil, fail("UPSTREAM_UNAVAILABLE")
+		return nil, knowledge.Fail("UPSTREAM_UNAVAILABLE")
 	}
 	defer tx.Rollback(ctx)
 
@@ -626,33 +629,33 @@ func (s *PGStore) ReserveAsk(ctx context.Context, uid string, limits Limits) (*U
 		return nil, err
 	}
 	if !askEnabled {
-		return nil, fail("QUESTION_DISABLED")
+		return nil, knowledge.Fail("QUESTION_DISABLED")
 	}
 
 	if _, err := tx.Exec(ctx, `INSERT INTO app.users (firebase_uid) VALUES ($1) ON CONFLICT (firebase_uid) DO NOTHING`, uid); err != nil {
-		return nil, fail("UPSTREAM_UNAVAILABLE")
+		return nil, knowledge.Fail("UPSTREAM_UNAVAILABLE")
 	}
 	var role, status string
 	var override *int
 	if err := tx.QueryRow(ctx, `SELECT role, status, daily_limit FROM app.users WHERE firebase_uid = $1 FOR UPDATE`, uid).
 		Scan(&role, &status, &override); err != nil {
-		return nil, fail("UPSTREAM_UNAVAILABLE")
+		return nil, knowledge.Fail("UPSTREAM_UNAVAILABLE")
 	}
 	if status != "active" {
-		return nil, fail("QUESTION_DISABLED")
+		return nil, knowledge.Fail("QUESTION_DISABLED")
 	}
-	userLimit := limits.forRole(role, override)
+	userLimit := limits.ForRole(role, override)
 
 	if _, err := tx.Exec(ctx, `UPDATE app.users SET last_seen_at = now() WHERE firebase_uid = $1`, uid); err != nil {
-		return nil, fail("UPSTREAM_UNAVAILABLE")
+		return nil, knowledge.Fail("UPSTREAM_UNAVAILABLE")
 	}
 	if _, err := tx.Exec(ctx, `INSERT INTO app.usage_daily (firebase_uid, usage_date) VALUES ($1, `+todayTokyo+`)
 		ON CONFLICT (firebase_uid, usage_date) DO NOTHING`, uid); err != nil {
-		return nil, fail("UPSTREAM_UNAVAILABLE")
+		return nil, knowledge.Fail("UPSTREAM_UNAVAILABLE")
 	}
 	if _, err := tx.Exec(ctx, `INSERT INTO app.usage_global_daily (usage_date) VALUES (`+todayTokyo+`)
 		ON CONFLICT (usage_date) DO NOTHING`); err != nil {
-		return nil, fail("UPSTREAM_UNAVAILABLE")
+		return nil, knowledge.Fail("UPSTREAM_UNAVAILABLE")
 	}
 	var globalCount int
 	var date time.Time
@@ -660,28 +663,28 @@ func (s *PGStore) ReserveAsk(ctx context.Context, uid string, limits Limits) (*U
 		WHERE usage_date = `+todayTokyo+` AND ask_count < $1
 		RETURNING usage_date, ask_count`, limits.GlobalDaily).Scan(&date, &globalCount)
 	if err == pgx.ErrNoRows {
-		return nil, fail("GLOBAL_LIMIT_EXCEEDED")
+		return nil, knowledge.Fail("GLOBAL_LIMIT_EXCEEDED")
 	}
 	if err != nil {
-		return nil, fail("UPSTREAM_UNAVAILABLE")
+		return nil, knowledge.Fail("UPSTREAM_UNAVAILABLE")
 	}
 	var askCount int
 	err = tx.QueryRow(ctx, `UPDATE app.usage_daily SET ask_count = ask_count + 1
 		WHERE firebase_uid = $1 AND usage_date = `+todayTokyo+` AND ($2 = 0 OR ask_count < $2)
 		RETURNING ask_count`, uid, userLimit).Scan(&askCount)
 	if err == pgx.ErrNoRows {
-		return nil, fail("DAILY_LIMIT_EXCEEDED")
+		return nil, knowledge.Fail("DAILY_LIMIT_EXCEEDED")
 	}
 	if err != nil {
-		return nil, fail("UPSTREAM_UNAVAILABLE")
+		return nil, knowledge.Fail("UPSTREAM_UNAVAILABLE")
 	}
 	if err := tx.Commit(ctx); err != nil {
-		return nil, fail("UPSTREAM_UNAVAILABLE")
+		return nil, knowledge.Fail("UPSTREAM_UNAVAILABLE")
 	}
 	return usageFrom(role, date, askCount, userLimit, globalCount, limits.GlobalDaily), nil
 }
 
-func (s *PGStore) Usage(ctx context.Context, uid string, limits Limits) (*Usage, error) {
+func (s *PGStore) Usage(ctx context.Context, uid string, limits knowledge.Limits) (*knowledge.Usage, error) {
 	ctx, cancel := context.WithTimeout(ctx, 5*time.Second)
 	defer cancel()
 	limits, _, err := loadAppConfig(ctx, s.pool, limits)
@@ -701,9 +704,9 @@ LEFT JOIN app.usage_daily d ON d.firebase_uid = $1 AND d.usage_date = `+todayTok
 LEFT JOIN app.usage_global_daily g ON g.usage_date = `+todayTokyo, uid).
 		Scan(&role, &override, &date, &askCount, &globalCount)
 	if err != nil {
-		return nil, fail("UPSTREAM_UNAVAILABLE")
+		return nil, knowledge.Fail("UPSTREAM_UNAVAILABLE")
 	}
-	return usageFrom(role, date, askCount, limits.forRole(role, override), globalCount, limits.GlobalDaily), nil
+	return usageFrom(role, date, askCount, limits.ForRole(role, override), globalCount, limits.GlobalDaily), nil
 }
 
 func (s *PGStore) RecordTokens(ctx context.Context, uid string, inputTokens, outputTokens int) error {
@@ -715,7 +718,7 @@ func (s *PGStore) RecordTokens(ctx context.Context, uid string, inputTokens, out
 		SET input_tokens = app.usage_daily.input_tokens + EXCLUDED.input_tokens,
 		    output_tokens = app.usage_daily.output_tokens + EXCLUDED.output_tokens`,
 		uid, inputTokens, outputTokens); err != nil {
-		return fail("UPSTREAM_UNAVAILABLE")
+		return knowledge.Fail("UPSTREAM_UNAVAILABLE")
 	}
 	if _, err := s.pool.Exec(ctx, `INSERT INTO app.usage_global_daily (usage_date, input_tokens, output_tokens)
 		VALUES (`+todayTokyo+`, $1, $2)
@@ -723,17 +726,17 @@ func (s *PGStore) RecordTokens(ctx context.Context, uid string, inputTokens, out
 		SET input_tokens = app.usage_global_daily.input_tokens + EXCLUDED.input_tokens,
 		    output_tokens = app.usage_global_daily.output_tokens + EXCLUDED.output_tokens`,
 		inputTokens, outputTokens); err != nil {
-		return fail("UPSTREAM_UNAVAILABLE")
+		return knowledge.Fail("UPSTREAM_UNAVAILABLE")
 	}
 	return nil
 }
 
-func (s *PGStore) SaveFeedback(ctx context.Context, uid string, fb Feedback) error {
+func (s *PGStore) SaveFeedback(ctx context.Context, uid string, fb knowledge.Feedback) error {
 	ctx, cancel := context.WithTimeout(ctx, 5*time.Second)
 	defer cancel()
 	if _, err := s.pool.Exec(ctx, `INSERT INTO app.users (firebase_uid) VALUES ($1)
 		ON CONFLICT (firebase_uid) DO NOTHING`, uid); err != nil {
-		return fail("UPSTREAM_UNAVAILABLE")
+		return knowledge.Fail("UPSTREAM_UNAVAILABLE")
 	}
 	candidates := fb.CandidateEntityIDs
 	if candidates == nil {
@@ -749,7 +752,9 @@ VALUES ($1, $2, $3, $4,
 		uid, fb.Rating, fb.Category, fb.Comment, candidates,
 		fb.DatasetVersion, fb.Model, fb.IncludedQuestion, fb.IncludedAnswer)
 	if err != nil {
-		return fail("UPSTREAM_UNAVAILABLE")
+		return knowledge.Fail("UPSTREAM_UNAVAILABLE")
 	}
 	return nil
 }
+
+var _ usecase.Store = (*PGStore)(nil)

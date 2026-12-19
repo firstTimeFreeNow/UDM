@@ -4,8 +4,6 @@ import (
 	"context"
 	"encoding/json"
 	"errors"
-	"github.com/firstTimeFreeNow/UDM/apps/bff/internal/application"
-	"github.com/firstTimeFreeNow/UDM/apps/bff/internal/domain"
 	"io"
 	"net/http"
 	"net/url"
@@ -13,6 +11,11 @@ import (
 	"strconv"
 	"strings"
 	"time"
+
+	talewikihttp "github.com/firstTimeFreeNow/UDM/apps/bff/internal/adapter/http/talewiki"
+	"github.com/firstTimeFreeNow/UDM/apps/bff/internal/application"
+	talewikiapp "github.com/firstTimeFreeNow/UDM/apps/bff/internal/application/talewiki"
+	"github.com/firstTimeFreeNow/UDM/apps/bff/internal/domain"
 )
 
 type Verifier func(context.Context, string) (string, error)
@@ -21,24 +24,22 @@ type APIHandler struct {
 	origins  []string
 	service  *application.Service
 	verify   Verifier
-	talewiki http.Handler
+	talewiki *talewikihttp.Handler
 }
 
-func New(origins []string, service *application.Service, verify Verifier) *APIHandler {
+func New(origins []string, service *application.Service, verify Verifier, taleWiki ...*talewikihttp.Handler) *APIHandler {
 	h := &APIHandler{origins: append([]string{}, origins...), service: service, verify: verify}
+	if len(taleWiki) > 0 && taleWiki[0] != nil {
+		h.talewiki = taleWiki[0]
+	} else {
+		h.talewiki = talewikihttp.New(talewikiapp.New(talewikiapp.Options{}, nil, nil, nil))
+	}
 	mux := http.NewServeMux()
 	h.mux = HandlerWithOptions(h, StdHTTPServerOptions{BaseRouter: mux, ErrorHandlerFunc: h.routeError})
 	mux.HandleFunc("/", h.handleHTTP)
 	return h
 }
 
-// WithTaleWiki mounts the TaleWiki module under /v1/talewiki/. The module
-// handler owns its own auth, caching and SSE responses; CORS and origin
-// checks stay with this handler.
-func (h *APIHandler) WithTaleWiki(handler http.Handler) *APIHandler {
-	h.talewiki = handler
-	return h
-}
 func route(method string, u *url.URL, body map[string]any) (application.Operation, error) {
 	entry, ok := operationCatalog[method+" "+strings.TrimSuffix(u.Path, "/")]
 	op := application.Operation{Action: entry.Action, Payload: body}
@@ -72,17 +73,14 @@ func (h *APIHandler) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 		h.handleHTTP(w, r)
 		return
 	}
-	if h.talewiki != nil && (r.URL.Path == "/v1/talewiki" || strings.HasPrefix(r.URL.Path, "/v1/talewiki/")) {
-		h.serveTaleWiki(w, r)
-		return
-	}
+
 	h.mux.ServeHTTP(w, r)
 }
 
 // serveTaleWiki applies the same origin allowlist as handleHTTP, then
-// delegates. TaleWiki responses carry their own cache headers, so the
+// invokes the generated route's endpoint. TaleWiki responses carry their own cache headers, so the
 // private/no-store default of handleHTTP is not applied here.
-func (h *APIHandler) serveTaleWiki(w http.ResponseWriter, r *http.Request) {
+func (h *APIHandler) serveTaleWiki(w http.ResponseWriter, r *http.Request, next http.HandlerFunc) {
 	if origin := r.Header.Get("Origin"); origin != "" {
 		allowed := false
 		for _, value := range h.origins {
@@ -105,9 +103,14 @@ func (h *APIHandler) serveTaleWiki(w http.ResponseWriter, r *http.Request) {
 		}
 		w.Header().Set("Access-Control-Allow-Origin", origin)
 	}
-	h.talewiki.ServeHTTP(w, r)
+	next(w, r)
 }
 func (h *APIHandler) routeError(w http.ResponseWriter, r *http.Request, err error) {
+	// Generated TaleWiki binding errors retain the module's JSON envelope and CORS.
+	if strings.HasPrefix(r.URL.Path, "/v1/talewiki/") {
+		h.serveTaleWiki(w, r, h.talewiki.InvalidRequest)
+		return
+	}
 	// The existing boundary handles malformed queries and preserves the JSON error envelope.
 	h.handleHTTP(w, r)
 }

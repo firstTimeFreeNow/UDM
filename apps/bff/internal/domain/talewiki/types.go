@@ -1,14 +1,6 @@
-// Package talewiki implements the TaleWiki knowledge search, view, ask,
-// usage and feedback endpoints of the BFF.
-//
-// Knowledge data lives in the talewiki_active PostgreSQL schema and
-// per-user state in the app schema (see the redesign DB schema document).
-// Question text, history and answers are never stored or logged; only
-// usage counts and token estimates are persisted.
 package talewiki
 
 import (
-	"context"
 	"encoding/json"
 	"errors"
 	"strings"
@@ -23,9 +15,9 @@ type Error struct{ Code string }
 
 func (e *Error) Error() string { return e.Code }
 
-func fail(code string) *Error { return &Error{Code: code} }
+func Fail(code string) *Error { return &Error{Code: code} }
 
-func codeOf(err error) string {
+func CodeOf(err error) string {
 	var e *Error
 	if errors.As(err, &e) {
 		return e.Code
@@ -138,24 +130,6 @@ type Feedback struct {
 	IncludedAnswer     *string
 }
 
-// Store abstracts the PostgreSQL access so handlers can be tested with a
-// fake. Implementations must not log question or answer text.
-type Store interface {
-	Search(ctx context.Context, rawQuery, typeFilter string, limit int, includeOld bool) (*SearchData, error)
-	View(ctx context.Context, entityType, slug string) (*ViewData, error)
-	// Candidates returns ranked entities with chunks, relations and sources
-	// for one question. embedding may be nil (keyword/relation only).
-	Candidates(ctx context.Context, rawQuestion string, embedding []float32, embeddingModel string, includeOld bool, limit int) ([]Candidate, string, error)
-	// ReserveAsk atomically ensures the user row exists and consumes one
-	// ask from both the per-user and global daily counters, or fails with
-	// DAILY_LIMIT_EXCEEDED / GLOBAL_LIMIT_EXCEEDED / QUESTION_DISABLED
-	// (disabled user or app_config kill switch).
-	ReserveAsk(ctx context.Context, uid string, limits Limits) (*Usage, error)
-	Usage(ctx context.Context, uid string, limits Limits) (*Usage, error)
-	RecordTokens(ctx context.Context, uid string, inputTokens, outputTokens int) error
-	SaveFeedback(ctx context.Context, uid string, fb Feedback) error
-}
-
 type Limits struct {
 	UserDaily    int
 	TrustedDaily int
@@ -163,7 +137,7 @@ type Limits struct {
 	GlobalDaily  int
 }
 
-func (l Limits) forRole(role string, override *int) int {
+func (l Limits) ForRole(role string, override *int) int {
 	if override != nil {
 		return *override
 	}
@@ -205,4 +179,19 @@ func WantsHistory(text string) bool {
 		}
 	}
 	return false
+}
+
+// MissingInput is one field the client should ask the user for before the
+// question can be answered completely.
+type MissingInput struct {
+	ID        string   `json:"id"`
+	Label     string   `json:"label"`
+	InputType string   `json:"inputType"`
+	Unit      *string  `json:"unit,omitempty"`
+	Options   []string `json:"options,omitempty"`
+}
+
+type HistoryItem struct {
+	Role string `json:"role"`
+	Text string `json:"text"`
 }
