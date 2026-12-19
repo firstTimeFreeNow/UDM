@@ -22,8 +22,25 @@ test("bffBaseUrl accepts https origin and dev loopback only", () => {
   assert.equal(bffBaseUrl("https://example.run.app/path", false), null);
   assert.equal(bffBaseUrl("http://127.0.0.1:8080", false), null);
   assert.equal(bffBaseUrl("http://127.0.0.1:8080", true), "http://127.0.0.1:8080");
-  assert.equal(bffBaseUrl(undefined, true), null);
+  assert.equal(bffBaseUrl("", true), null);
   assert.equal(bffBaseUrl("not a url", true), null);
+});
+
+test("bffBaseUrl defaults to the configured environment and handles missing configuration", (t) => {
+  const previous = process.env.NEXT_PUBLIC_UDM_API_URL;
+  t.after(() => {
+    if (previous === undefined) delete process.env.NEXT_PUBLIC_UDM_API_URL;
+    else process.env.NEXT_PUBLIC_UDM_API_URL = previous;
+  });
+
+  delete process.env.NEXT_PUBLIC_UDM_API_URL;
+  assert.equal(bffBaseUrl(undefined, true), null);
+
+  process.env.NEXT_PUBLIC_UDM_API_URL = "https://bff.fixture.example";
+  assert.equal(bffBaseUrl(undefined, false), "https://bff.fixture.example");
+  assert.equal(bffBaseUrl(), "https://bff.fixture.example");
+  assert.equal(bffBaseUrl("", false), null);
+  assert.equal(bffBaseUrl("https://override.fixture.example", false), "https://override.fixture.example");
 });
 
 test("unwrapEnvelope returns data and throws mapped code on ok:false", () => {
