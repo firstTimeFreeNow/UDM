@@ -59,3 +59,63 @@ func TestPGStoreIntegration(t *testing.T) {
 		t.Fatal(err)
 	}
 }
+
+// Exercise every SQL branch against PostgreSQL, including the extension-free
+// fallback. Parsing and bind errors cannot be caught by Go-only unit tests.
+func TestRankingSQLIntegration(t *testing.T) {
+	url := os.Getenv("UDM_TALEWIKI_TEST_DATABASE_URL")
+	if url == "" {
+		t.Skip("UDM_TALEWIKI_TEST_DATABASE_URL not set")
+	}
+	ctx, cancel := context.WithTimeout(context.Background(), 15*time.Second)
+	defer cancel()
+	store, err := NewPGStore(ctx, url)
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer store.Close()
+	vector := make([]float32, 768)
+	vector[0] = 1
+	for _, tc := range []struct {
+		name               string
+		trigram, embedding bool
+	}{
+		{"keyword", false, false},
+		{"trigram", true, false},
+		{"embedding", false, true},
+		{"trigram_and_embedding", true, true},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			args := []any{[]string{"調合スキル"}, []string{"%調合スキル%"}, "", 20, false, "調合スキル"}
+			if tc.embedding {
+				args = append(args, vectorLiteral(vector), "fixture-model")
+			}
+			rows, err := store.pool.Query(ctx, rankingSQL(tc.trigram, tc.embedding), args...)
+			if err != nil {
+				t.Fatal(err)
+			}
+			results, version, _, err := scanRanked(rows)
+			if err != nil {
+				t.Fatal(err)
+			}
+			if version == "" || len(results) == 0 || results[0].result.Title != "調合スキル" {
+				t.Fatalf("ranking: version=%q results=%+v", version, results)
+			}
+		})
+	}
+	t.Run("no_matches", func(t *testing.T) {
+		result, err := store.Search(ctx, "missing%_\\fixture", "", 20, false)
+		if err != nil {
+			t.Fatal(err)
+		}
+		if len(result.Results) != 0 {
+			t.Fatalf("unexpected matches: %+v", result.Results)
+		}
+	})
+	t.Run("candidates_with_embedding", func(t *testing.T) {
+		candidates, _, err := store.Candidates(ctx, "調合スキルの上げ方", vector, "fixture-model", false, 8)
+		if err != nil || len(candidates) == 0 {
+			t.Fatalf("candidates: %v count=%d", err, len(candidates))
+		}
+	})
+}

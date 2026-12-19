@@ -105,15 +105,15 @@ func rankingSQL(trigram, embedding bool) string {
 		   AND $6 LIKE '%' || a.normalized_alias || '%'
 		   AND ($5 OR a.alias_type <> 'old_name')`,
 		`SELECT e.id, 70::float8, 'partial_name' FROM talewiki_active.entities e
-		 WHERE ` + visibleEntity + ` AND e.normalized_name LIKE ANY($2) ESCAPE '\'`,
+		 WHERE ` + visibleEntity + ` AND e.normalized_name LIKE ANY($2)`,
 		`SELECT e.id, 65::float8, 'alias' FROM talewiki_active.entities e
 		 JOIN talewiki_active.entity_aliases a ON a.entity_id = e.id
-		 WHERE ` + visibleEntity + ` AND a.normalized_alias LIKE ANY($2) ESCAPE '\'
+		 WHERE ` + visibleEntity + ` AND a.normalized_alias LIKE ANY($2)
 		   AND ($5 OR a.alias_type <> 'old_name')`,
 		`SELECT e.id, (30 + CASE WHEN c.kind = 'summary' THEN 5 ELSE 0 END)::float8, 'full_text'
 		 FROM talewiki_active.chunks c
 		 JOIN talewiki_active.entities e ON e.id = c.entity_id
-		 WHERE ` + visibleEntity + ` AND c.search_text LIKE ANY($2) ESCAPE '\'
+		 WHERE ` + visibleEntity + ` AND c.search_text LIKE ANY($2)
 		   AND ($5 OR (c.freshness NOT IN ('old','archive') AND c.kind <> 'history'))`,
 	}
 	if trigram {
@@ -138,7 +138,7 @@ func rankingSQL(trigram, embedding bool) string {
 		)
 	}
 	return `
-WITH matched AS (
+WITH matched(id, score, matched_by) AS (
 ` + strings.Join(branches, "\nUNION ALL\n") + `
 ), seeds AS (
 	SELECT id, max(score) AS score FROM matched GROUP BY id HAVING max(score) >= 60
@@ -211,7 +211,11 @@ func (s *PGStore) ranked(ctx context.Context, raw, typeFilter string, limit int,
 	attempts := [][2]bool{{true, embArg != nil}, {false, false}}
 	var lastErr error
 	for _, a := range attempts {
-		rows, err := s.pool.Query(ctx, rankingSQL(a[0], a[1]), args...)
+		queryArgs := args[:6]
+		if a[1] {
+			queryArgs = args
+		}
+		rows, err := s.pool.Query(ctx, rankingSQL(a[0], a[1]), queryArgs...)
 		if err == nil {
 			out, version, cats, scanErr := scanRanked(rows)
 			if scanErr == nil {
@@ -459,7 +463,7 @@ FROM (
 		WHERE r.to_entity_id = ANY($1)
 		  AND o.visibility IN ('public','search_only')
 		  AND ($2 OR (r.freshness NOT IN ('old','archive') AND o.freshness NOT IN ('old','archive')))
-	) both
+	) relation_rows
 ) ranked WHERE rn <= 20 ORDER BY entity_id, rn`
 	rows, err := s.pool.Query(ctx, q, ids, includeOld)
 	if err != nil {
