@@ -29,12 +29,12 @@ class DeploymentTest(unittest.TestCase):
    base=Path(tmp);log=base/'calls'
    for name in ['docker','gcloud']:
     p=base/name;p.write_text(FAKE);p.chmod(0o700)
-   env={**os.environ,'PATH':str(base)+os.pathsep+os.environ['PATH'],'MOCK_LOG':str(log),'GOOGLE_CLOUD_PROJECT':'fixture-project','UDM_FIREBASE_PROJECT_ID':'fixture-project','UDM_BFF_REGION':'asia-northeast1','UDM_BFF_RUNTIME_SERVICE_ACCOUNT':'runtime@fixture-project.iam.gserviceaccount.com','UDM_BFF_SHARED_SECRET':'b'*64,'UDM_ALLOWED_ORIGINS':'https://site.example','AF_EXEC_URL':'https://script.google.com/macros/s/fixture/exec','GITHUB_SHA':'a'*40,**(changes or {})}
+   env={**os.environ,'PATH':str(base)+os.pathsep+os.environ['PATH'],'MOCK_LOG':str(log),'GOOGLE_CLOUD_PROJECT':'fixture-project','UDM_FIREBASE_PROJECT_ID':'fixture-project','UDM_BFF_REGION':'asia-northeast1','UDM_BFF_RUNTIME_SERVICE_ACCOUNT':'runtime@fixture-project.iam.gserviceaccount.com','UDM_BFF_SHARED_SECRET':'b'*64,'UDM_ALLOWED_ORIGINS':'https://site.example','AF_EXEC_URL':'https://script.google.com/macros/s/fixture/exec','GITHUB_SHA':'a'*40,'UDM_BFF_RELEASE_VERSION':'1.2.3',**(changes or {})}
    result=subprocess.run(['bash',str(ROOT/'tools/cloud-run/deploy.sh')],cwd=base,env=env,text=True,capture_output=True)
    calls=[json.loads(line) for line in log.read_text().splitlines()] if log.exists() else []
    return result,calls
  def test_invalid_config_stops_before_cloud_calls(self):
-  for changes in [{'UDM_BFF_SHARED_SECRET':'short'},{'AF_EXEC_URL':'https://other.invalid/exec'},{'GITHUB_SHA':'main;echo bad'},{'UDM_BFF_RUNTIME_SERVICE_ACCOUNT':'other@other-project.iam.gserviceaccount.com'}]:
+  for changes in [{'UDM_BFF_RELEASE_VERSION':''},{'UDM_BFF_RELEASE_VERSION':'1.2.3;echo bad'},{'UDM_BFF_SHARED_SECRET':'short'},{'AF_EXEC_URL':'https://other.invalid/exec'},{'GITHUB_SHA':'main;echo bad'},{'UDM_BFF_RUNTIME_SERVICE_ACCOUNT':'other@other-project.iam.gserviceaccount.com'}]:
    with self.subTest(changes=changes):
     result,calls=self.invoke(changes);self.assertNotEqual(result.returncode,0);self.assertEqual(calls,[])
  def test_deploy_pins_secret_restricts_instances_and_cleans_temp_config(self):
@@ -42,6 +42,8 @@ class DeploymentTest(unittest.TestCase):
   deploy=next(c for c in calls if c['args'][:2]==['run','deploy'])
   self.assertEqual(deploy['envMode'],0o600);self.assertFalse(Path(deploy['envFile']).exists())
   self.assertNotIn('UDM_BFF_SHARED_SECRET',deploy['env']);self.assertIn('UDM_BFF_SHARED_SECRET=udm-bff-shared-secret:7',deploy['args'])
+  image=deploy['args'][deploy['args'].index('--image')+1]
+  self.assertTrue(image.endswith(':v1.2.3-'+ 'a'*40))
   for flag,value in [('--min','0'),('--max','1'),('--max-instances','1')]:self.assertEqual(deploy['args'][deploy['args'].index(flag)+1],value)
   listing=next(c for c in calls if c['args'][:3]==['secrets','versions','list'])
   self.assertIn('--filter=state!=DESTROYED',listing['args'])
@@ -68,5 +70,15 @@ class DeploymentTest(unittest.TestCase):
   for changes in [{'UDM_TALEWIKI_ENABLED':'yes'},{'UDM_TALEWIKI_GEMINI_MODEL':'../evil'},{'UDM_TALEWIKI_DATABASE_SECRET':'Bad Name'}]:
    with self.subTest(changes=changes):
     result,calls=self.invoke(changes);self.assertNotEqual(result.returncode,0);self.assertEqual(calls,[])
+
+ def test_hotfix_image_tag_identifies_release_and_commit(self):
+  result,calls=self.invoke({'UDM_BFF_RELEASE_VERSION':'1.2.3-hotfix.2'})
+  self.assertEqual(result.returncode,0,result.stderr)
+  image='asia-northeast1-docker.pkg.dev/fixture-project/udm-bff/bff:v1.2.3-hotfix.2-'+'a'*40
+  build=next(c for c in calls if c['command']=='docker' and c['args'][0]=='build')
+  self.assertEqual(build['args'][build['args'].index('--tag')+1],image)
+  self.assertTrue(any(c['command']=='docker' and c['args']==['push',image] for c in calls))
+  deploy=next(c for c in calls if c['args'][:2]==['run','deploy'])
+  self.assertEqual(deploy['args'][deploy['args'].index('--image')+1],image)
 
 if __name__=='__main__':unittest.main()

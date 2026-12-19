@@ -17,9 +17,12 @@ jobs:
     if: >-
       github.event.pull_request.merged == true &&
       github.event.pull_request.head.repo.full_name == github.repository &&
-      startsWith(github.event.pull_request.head.ref, 'release/v')
+      (startsWith(github.event.pull_request.head.ref, 'release/front/v') ||
+       startsWith(github.event.pull_request.head.ref, 'release/backend/v') ||
+       startsWith(github.event.pull_request.head.ref, 'release/apps-script/v'))
     runs-on: ubuntu-latest
     outputs:
+      service: ${{ steps.release.outputs.service }}
       version: ${{ steps.release.outputs.version }}
       sha: ${{ steps.release.outputs.sha }}
     steps:
@@ -60,12 +63,14 @@ jobs:
       - name: Publish GitHub release
         env:
           GH_TOKEN: ${{ github.token }}
+          RELEASE_SERVICE: ${{ needs.validate.outputs.service }}
           RELEASE_VERSION: ${{ needs.validate.outputs.version }}
           RELEASE_SHA: ${{ needs.validate.outputs.sha }}
-        run: node .build/.github/scripts/release.js publish "$RELEASE_VERSION" "$RELEASE_SHA"
+        run: node .build/.github/scripts/release.js publish "$RELEASE_VERSION" "$RELEASE_SHA" "$RELEASE_SERVICE"
       - name: Dispatch deployment on published tag
         env:
           GH_TOKEN: ${{ github.token }}
+          RELEASE_SERVICE: ${{ needs.validate.outputs.service }}
           RELEASE_VERSION: ${{ needs.validate.outputs.version }}
           RELEASE_SHA: ${{ needs.validate.outputs.sha }}
-        run: node .build/.github/scripts/release.js dispatch "$RELEASE_VERSION" "$RELEASE_SHA"
+        run: node .build/.github/scripts/release.js dispatch "$RELEASE_VERSION" "$RELEASE_SHA" "$RELEASE_SERVICE"

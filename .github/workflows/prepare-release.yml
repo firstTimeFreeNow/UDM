@@ -3,6 +3,18 @@ name: Create release PR
 on:
   workflow_dispatch:
     inputs:
+      front:
+        description: Front (GitHub Pages)
+        type: boolean
+        default: false
+      backend:
+        description: Backend (Cloud Run)
+        type: boolean
+        default: false
+      apps_script:
+        description: Apps Script
+        type: boolean
+        default: false
       release_type:
         description: Release type
         required: true
@@ -39,14 +51,17 @@ jobs:
       - uses: pnpm/action-setup@v6
       - run: pnpm install --frozen-lockfile
       - run: pnpm run compile
-      - name: Create release PR
+      - name: Create selected release PRs
         id: release
         env:
           GH_TOKEN: ${{ github.token }}
           RELEASE_TYPE: ${{ inputs.release_type }}
-        run: node .build/.github/scripts/release.js prepare "$RELEASE_TYPE"
-      - name: Show release PR
-        env:
-          PR_URL: ${{ steps.release.outputs.url }}
+          RELEASE_FRONT: ${{ inputs.front }}
+          RELEASE_BACKEND: ${{ inputs.backend }}
+          RELEASE_APPS_SCRIPT: ${{ inputs.apps_script }}
         run: |
-          printf 'Release PR: %s\n' "$PR_URL" >> "$GITHUB_STEP_SUMMARY"
+          services=()
+          if [ "$RELEASE_FRONT" = "true" ]; then services+=(front); fi
+          if [ "$RELEASE_BACKEND" = "true" ]; then services+=(backend); fi
+          if [ "$RELEASE_APPS_SCRIPT" = "true" ]; then services+=(apps-script); fi
+          node .build/.github/scripts/release.js prepare "$RELEASE_TYPE" "${services[@]}"

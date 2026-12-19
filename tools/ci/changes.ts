@@ -12,11 +12,11 @@ export function affectedTargets(paths: string[]): Targets {
     if (/^(apps\/web\/|tests\/planner|tests\/bff\/|tools\/afetiria\/|tools\/auth-probe\/)/.test(path)) targets.web = true;
     if (/^(\.dockerignore$|apps\/bff\/|tools\/cloud-run\/|tests\/cloud-run\/|\.github\/workflows\/bff\.yml)/.test(path)) targets.bff = true;
     if (/^(apps\/apps-script\/|tools\/apps-script\/|tests\/apps-script\/|tests\/sheets-transport\/|tools\/sheets-transport\/|tests\/helpers\/|\.github\/workflows\/apps-script\.yml)/.test(path)) targets.apps_script = true;
-    if (/^(\.github\/scripts\/|\.github\/workflows\/|RELEASE$|tests\/ci\/)/.test(path)) targets.tooling = true;
+    if (/^(\.github\/scripts\/|\.github\/workflows\/|apps\/(web|bff|apps-script)\/RELEASE$|tests\/ci\/)/.test(path)) targets.tooling = true;
     // Shared browser/Apps Script signing fixtures and transport helpers cross boundaries.
     if (/^(tests\/helpers\/|tests\/bff\/signature-parity|apps\/web\/lib\/sheets-transport\/)/.test(path)) { targets.bff = true; targets.apps_script = true; targets.web = true; }
     // New code outside the known components must never silently skip validation.
-    const known = /^(apps\/(web|bff|apps-script)\/|packages\/contracts\/|tools\/|tests\/(planner|bff\/|apps-script\/|sheets-transport\/|helpers\/|contracts\/|ci\/|cloud-run\/)|\.github\/|RELEASE$|\.dockerignore$)/.test(path);
+    const known = /^(apps\/(web|bff|apps-script)\/|packages\/contracts\/|tools\/|tests\/(planner|bff\/|apps-script\/|sheets-transport\/|helpers\/|contracts\/|ci\/|cloud-run\/)|\.github\/|\.dockerignore$)/.test(path);
     if (!known && /(?:\.(?:ts|tsx|js|mjs|gs|go|json|ya?ml|sh|py)$|(?:^|\/)Dockerfile$)/.test(path)) all();
     // Every maintained tool is type-checked even when no product component is affected.
     if (/^tools\//.test(path)) targets.tooling = true;
