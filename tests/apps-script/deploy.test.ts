@@ -117,6 +117,7 @@ test('invalid config is rejected before calling Google', () => {
     { ...env, AF_DEPLOYMENT_ID: '' },
     { ...env, CLASPRC_JSON: 'no' },
     { ...env, GITHUB_SHA: 'bad;command' },
+    { ...env, AF_RELEASE_VERSION: 'v1.2.3' },
   ]) {
     assert.throws(() => deploymentConfig(entry, 'deploy'));
   }
@@ -210,4 +211,10 @@ test('missing split service files stop deployment before any Google call', async
   } finally {
     await rm(temporary, { recursive: true, force: true });
   }
+});
+
+test('published Apps Script version description identifies release version and commit', () => {
+  const sha = 'a'.repeat(40);
+  const config = deploymentConfig({ ...env, GITHUB_SHA: sha, AF_RELEASE_VERSION: '1.2.3-hotfix.1' }, 'deploy');
+  assert.equal(config.description, `UDM afetiria apps-script/v1.2.3-hotfix.1 ${sha}`);
 });

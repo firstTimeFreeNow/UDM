@@ -3,7 +3,7 @@ set -euo pipefail
 # All configuration enters through environment variables, never shell evaluation.
 python3 - <<'PY'
 import os,re,sys,urllib.parse
-patterns={'GOOGLE_CLOUD_PROJECT':r'[a-z][a-z0-9-]{4,28}[a-z0-9]', 'UDM_FIREBASE_PROJECT_ID':r'[a-z][a-z0-9-]{4,28}[a-z0-9]', 'UDM_BFF_REGION':r'[a-z]+-[a-z]+[0-9]', 'UDM_BFF_SHARED_SECRET':r'[a-f0-9]{64}', 'GITHUB_SHA':r'[a-f0-9]{40}'}
+patterns={'GOOGLE_CLOUD_PROJECT':r'[a-z][a-z0-9-]{4,28}[a-z0-9]', 'UDM_FIREBASE_PROJECT_ID':r'[a-z][a-z0-9-]{4,28}[a-z0-9]', 'UDM_BFF_REGION':r'[a-z]+-[a-z]+[0-9]', 'UDM_BFF_SHARED_SECRET':r'[a-f0-9]{64}', 'GITHUB_SHA':r'[a-f0-9]{40}','UDM_BFF_RELEASE_VERSION':r'(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)(-hotfix\.[1-9][0-9]*)?'}
 for name,pattern in patterns.items():
  if not re.fullmatch(pattern,os.environ.get(name,'')):sys.exit('Missing or invalid setting: '+name)
 project=os.environ['GOOGLE_CLOUD_PROJECT']
@@ -29,7 +29,7 @@ for name,pattern in optional.items():
  if value and not re.fullmatch(pattern,value):sys.exit('Invalid '+name)
 PY
 UDM_DEPLOY_ROOT=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/../.." && pwd)
-UDM_IMAGE="${UDM_BFF_REGION}-docker.pkg.dev/${GOOGLE_CLOUD_PROJECT}/udm-bff/bff:${GITHUB_SHA}"
+UDM_IMAGE="${UDM_BFF_REGION}-docker.pkg.dev/${GOOGLE_CLOUD_PROJECT}/udm-bff/bff:v${UDM_BFF_RELEASE_VERSION}-${GITHUB_SHA}"
 UDM_DEPLOY_TEMP=$(mktemp -d)
 trap 'rm -rf -- "$UDM_DEPLOY_TEMP"' EXIT
 chmod 700 "$UDM_DEPLOY_TEMP"

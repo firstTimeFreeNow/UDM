@@ -107,7 +107,9 @@ export function deploymentConfig(env, mode) {
   if (!credentials || typeof credentials !== 'object' || Array.isArray(credentials)) throw Error('CLASPRC_JSONが不正です。');
   const sha = env.GITHUB_SHA || 'local';
   if (!/^(?:[a-f0-9]{40,64}|local)$/.test(sha)) throw Error('コミットIDが不正です。');
-  return { scriptId, deploymentId, credentials, description: `UDM afetiria ${sha}` };
+  const version = env.AF_RELEASE_VERSION;
+  if (version !== undefined && !/^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)(?:-hotfix\.[1-9]\d*)?$/.test(version)) throw Error('リリースバージョンが不正です。');
+  return { scriptId, deploymentId, credentials, description: `UDM afetiria ${version ? `apps-script/v${version} ` : ''}${sha}` };
 }
 
 async function runClasp(args) {

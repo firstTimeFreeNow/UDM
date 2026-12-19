@@ -25,3 +25,9 @@ test('new uncategorized source and root container configuration cannot bypass CI
   assert.deepEqual(affectedTargets(['tests/new-feature.test.ts']),{web:true,bff:true,apps_script:true,tooling:true});
   assert.equal(affectedTargets(['.dockerignore']).bff,true);
 });
+
+test('service versions run their component checks and release tooling checks', () => {
+  assert.deepEqual(affectedTargets(['apps/web/RELEASE']), {...none, web:true, tooling:true});
+  assert.deepEqual(affectedTargets(['apps/bff/RELEASE']), {...none, bff:true, tooling:true});
+  assert.deepEqual(affectedTargets(['apps/apps-script/RELEASE']), {...none, apps_script:true, tooling:true});
+});
