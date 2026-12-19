@@ -402,6 +402,7 @@ func TestGeminiClientAgainstFakeServer(t *testing.T) {
 		switch {
 		case strings.HasSuffix(r.URL.Path, ":embedContent"):
 			values := make([]float32, 768)
+			values[0] = 1
 			_ = json.NewEncoder(w).Encode(map[string]any{
 				"embedding": map[string]any{"values": values}})
 		case strings.HasSuffix(r.URL.Path, ":streamGenerateContent"):
