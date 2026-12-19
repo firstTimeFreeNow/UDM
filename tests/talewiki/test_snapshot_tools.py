@@ -8,6 +8,7 @@ import sys
 import tempfile
 import unittest
 from pathlib import Path
+from unittest import mock
 
 ROOT = Path(__file__).resolve().parents[2]
 TOOLS = ROOT / "tools" / "talewiki"
@@ -150,6 +151,75 @@ if "json_build_object" in sql:
 
 
 class IngestTest(unittest.TestCase):
+    def test_psql_uses_remote_parameters_without_credentials_in_argv(self):
+        url = ("postgresql://owner%40example:p%40ss%3Aword%2F%25%20"
+               "@ep-fixture.invalid:5433/neon%20db"
+               "?sslmode=require&channel_binding=require&connect_timeout=12"
+               "&application_name=talewiki&options=-c%20statement_timeout%3D5000")
+        with mock.patch.dict(os.environ, {"NEON_DATABASE_URL_DIRECT": url,
+                                         "PSQL_BIN": "/fixture/psql"}, clear=True), \
+                mock.patch.object(ingest_module.subprocess, "run") as run:
+            run.return_value = subprocess.CompletedProcess([], 0, "ok\n", "")
+            self.assertEqual(ingest_module.run_psql("SELECT 1", tuples_only=True),
+                             "ok\n")
+        args = run.call_args.args[0]
+        env = run.call_args.kwargs["env"]
+        self.assertEqual(env["PGHOST"], "ep-fixture.invalid")
+        self.assertEqual(env["PGPORT"], "5433")
+        self.assertEqual(env["PGDATABASE"], "neon db")
+        self.assertEqual(env["PGUSER"], "owner@example")
+        self.assertEqual(env["PGPASSWORD"], "p@ss:word/% ")
+        self.assertEqual(env["PGSSLMODE"], "require")
+        self.assertEqual(env["PGCHANNELBINDING"], "require")
+        self.assertEqual(env["PGCONNECT_TIMEOUT"], "12")
+        self.assertEqual(env["PGAPPNAME"], "talewiki")
+        self.assertEqual(env["PGOPTIONS"], "-c statement_timeout=5000")
+        self.assertNotIn(url, args)
+        self.assertNotIn(env["PGPASSWORD"], " ".join(args))
+        self.assertIn("-At", args)
+        self.assertEqual(run.call_args.kwargs["input"], "SELECT 1")
+
+    def test_psql_uri_defaults_ipv6_and_query_overrides(self):
+        with mock.patch.dict(os.environ, {}, clear=True):
+            env = ingest_module.psql_environment(
+                "postgres://[::1]/neondb?host=ep-other.invalid&port=5434")
+            self.assertEqual(env["PGHOST"], "ep-other.invalid")
+            self.assertEqual(env["PGPORT"], "5434")
+            env = ingest_module.psql_environment("postgres://[::1]/neondb")
+            self.assertEqual(env["PGHOST"], "::1")
+            self.assertEqual(env["PGPORT"], "5432")
+
+    def test_psql_invalid_uri_fails_before_process_without_leaking(self):
+        for url in ("", "https://owner:secret@fixture.invalid/db",
+                    "postgres://owner:secret@/db",
+                    "postgres://owner:secret@fixture.invalid",
+                    "postgres://owner:secret@fixture.invalid:bad/db",
+                    "postgres://owner:secret@fixture.invalid/db?unknown=secret",
+                    "postgres://owner:secret@fixture.invalid/db?host=",
+                    "postgres://owner:secret@fixture.invalid/db?password=%00"):
+            with self.subTest(url=url), \
+                    mock.patch.dict(os.environ, {"NEON_DATABASE_URL_DIRECT": url,
+                                                 "PSQL_BIN": "/fixture/psql"}, clear=True), \
+                    mock.patch.object(ingest_module.subprocess, "run") as run:
+                with self.assertRaises(ingest_module.IngestError) as raised:
+                    ingest_module.run_psql("SELECT 1")
+                run.assert_not_called()
+                self.assertNotIn("secret", str(raised.exception))
+                self.assertNotIn("fixture.invalid", str(raised.exception))
+
+    def test_psql_error_redacts_decoded_password(self):
+        url = "postgresql://owner:p%40ssword@fixture.invalid/neondb?sslmode=require"
+        with mock.patch.dict(os.environ, {"NEON_DATABASE_URL_DIRECT": url,
+                                         "PSQL_BIN": "/fixture/psql"}, clear=True), \
+                mock.patch.object(ingest_module.subprocess, "run") as run:
+            run.return_value = subprocess.CompletedProcess(
+                [], 1, "", f"connection failed: {url}; password=p@ssword")
+            with self.assertRaises(ingest_module.IngestError) as raised:
+                ingest_module.run_psql("SELECT 1")
+        self.assertIn("psql failed", str(raised.exception))
+        self.assertNotIn(url, str(raised.exception))
+        self.assertNotIn("p@ssword", str(raised.exception))
+
     def run_ingest(self, args, env_extra=None):
         env = {**os.environ}
         env.pop("GEMINI_API_KEY", None)
