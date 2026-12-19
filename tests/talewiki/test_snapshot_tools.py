@@ -327,6 +327,8 @@ class IngestTest(unittest.TestCase):
             "/models/gemini-embedding-001:batchEmbedContents"))
         request = captured["payload"]["requests"][0]
         self.assertEqual(request["model"], "models/gemini-embedding-001")
+        self.assertEqual(request["taskType"], "RETRIEVAL_DOCUMENT")
+        self.assertEqual(request["outputDimensionality"], 768)
         self.assertEqual(request["embedContentConfig"], {
             "taskType": "RETRIEVAL_DOCUMENT",
             "outputDimensionality": 768,
@@ -394,6 +396,36 @@ class IngestTest(unittest.TestCase):
         self.assertEqual(sizes, [50, 50, 20])
         self.assertEqual(sleeps, [1.0, 1.0])
         self.assertEqual(len(result), 120)
+
+    def test_fetch_embeddings_truncates_oversized_vectors(self):
+        entities = [{"stable_key": "character:アナイス", "name": "アナイス",
+                     "summary": "s", "visibility": "public"}]
+
+        def fake_batch(texts, api_key, model):
+            # API ignored outputDimensionality and returned 3072 dims.
+            return [[3.0, 4.0] + [0.0] * 766 + [100.0] * (3072 - 768)]
+
+        with mock.patch.object(ingest_module, "_embed_batch", fake_batch), \
+                mock.patch.dict(os.environ, {}, clear=True):
+            result = ingest_module.fetch_embeddings(
+                entities, "fixture-key", "gemini-embedding-001")
+        vector = result["character:アナイス"]
+        self.assertEqual(len(vector), 768)
+        self.assertAlmostEqual(vector[0], 0.6)
+        self.assertAlmostEqual(vector[1], 0.8)
+
+    def test_fetch_embeddings_rejects_undersized_vectors(self):
+        entities = [{"stable_key": "item:1", "name": "n",
+                     "summary": "s", "visibility": "public"}]
+
+        def fake_batch(texts, api_key, model):
+            return [[0.1] * 100 for _ in texts]
+
+        with mock.patch.object(ingest_module, "_embed_batch", fake_batch), \
+                mock.patch.dict(os.environ, {}, clear=True):
+            with self.assertRaises(ingest_module.IngestError):
+                ingest_module.fetch_embeddings(
+                    entities, "fixture-key", "gemini-embedding-001")
 
     def test_copy_payload_escapes_text(self):
         _, records = load_snapshot(FIXTURE)
