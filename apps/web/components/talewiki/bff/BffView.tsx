@@ -7,10 +7,10 @@ import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { useCallback, useEffect, useState } from "react";
 import styles from "../talewiki.module.css";
-import { BffError, fetchTalewikiView } from "./client";
+import { BffError, fetchTalewikiView } from "../../../lib/talewiki/bff/client";
 import DocumentRenderer, { EntityBadges, EntityLink } from "./DocumentRenderer";
-import type { BffViewResponse } from "./types";
-import { categoryLabel, typeLabel } from "./types";
+import type { BffViewResponse } from "../../../lib/talewiki/bff/types";
+import { categoryLabel, typeLabel } from "../../../lib/talewiki/bff/types";
 
 type State =
   | { status: "loading" }

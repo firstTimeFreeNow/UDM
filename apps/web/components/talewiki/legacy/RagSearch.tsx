@@ -2,8 +2,8 @@
 
 import Link from "next/link";
 import { useEffect, useState, type ReactNode } from "react";
-import styles from "./talewiki.module.css";
-import { articleHref, type TaleWikiPageMeta } from "./types";
+import styles from "../talewiki.module.css";
+import { articleHref, type TaleWikiPageMeta } from "../../../lib/talewiki/types";
 import {
   DEFAULT_MODEL,
   MODEL_OPTIONS,
@@ -15,7 +15,7 @@ import {
   type RagAnswer,
   type RagMissingInput,
   type RagTurn,
-} from "./rag";
+} from "../../../lib/talewiki/rag";
 
 /** 回答文中の [n] 出典番号を記事リンクへ変換し、**太字** を描画する */
 function renderAnswer(text: string, answer: RagAnswer): ReactNode {

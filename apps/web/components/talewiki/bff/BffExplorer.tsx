@@ -7,11 +7,11 @@
 import Link from "next/link";
 import { useCallback, useMemo, useRef, useState, type FormEvent } from "react";
 import styles from "../talewiki.module.css";
-import { BffError, searchTalewiki } from "./client";
+import { BffError, searchTalewiki } from "../../../lib/talewiki/bff/client";
 import BffAsk from "./BffAsk";
 import { EntityBadges } from "./DocumentRenderer";
-import type { BffCategoryCount, BffSearchResult } from "./types";
-import { categoryLabel, categoryType, typeLabel, viewHref } from "./types";
+import type { BffCategoryCount, BffSearchResult } from "../../../lib/talewiki/bff/types";
+import { categoryLabel, categoryType, typeLabel, viewHref } from "../../../lib/talewiki/bff/types";
 
 const EXAMPLE_QUERIES = ["調合スキル", "アビス装備", "討伐戦"];
 

@@ -21,16 +21,16 @@ import {
   fetchTalewikiUsage,
   postTalewikiFeedback,
   trimHistory,
-} from "./client";
+} from "../../../lib/talewiki/bff/client";
 import { EntityBadges } from "./DocumentRenderer";
 import type {
   BffAskSource,
   BffFeedbackCategory,
   BffMissingInput,
   BffUsage,
-} from "./types";
-import { viewHref } from "./types";
-import { useTalewikiAuth } from "./useTalewikiAuth";
+} from "../../../lib/talewiki/bff/types";
+import { viewHref } from "../../../lib/talewiki/bff/types";
+import { useTalewikiAuth } from "../../../lib/talewiki/bff/useTalewikiAuth";
 
 type Turn = {
   question: string;

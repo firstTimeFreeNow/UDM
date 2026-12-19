@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 import RagSearch from "./RagSearch";
-import styles from "./talewiki.module.css";
+import styles from "../talewiki.module.css";
 import {
   TALEWIKI_CATEGORIES,
   articleHref,
@@ -11,7 +11,7 @@ import {
   fetchIndex,
   type TaleWikiIndex,
   type TaleWikiPageMeta,
-} from "./types";
+} from "../../../lib/talewiki/types";
 
 const RESULT_LIMIT = 100;
 
