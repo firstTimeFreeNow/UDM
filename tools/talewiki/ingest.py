@@ -36,6 +36,7 @@ import urllib.error
 import urllib.request
 import zipfile
 from pathlib import Path
+from urllib.parse import parse_qsl, unquote, urlsplit
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from talewiki_snapshot import (  # noqa: E402
@@ -399,6 +400,51 @@ def build_copy_payloads(records, embeddings, embedding_model):
 
 # --- psql ---------------------------------------------------------------------
 
+PSQL_QUERY_ENV = {
+    "host": "PGHOST", "hostaddr": "PGHOSTADDR", "port": "PGPORT",
+    "dbname": "PGDATABASE", "user": "PGUSER", "password": "PGPASSWORD",
+    "sslmode": "PGSSLMODE", "channel_binding": "PGCHANNELBINDING",
+    "connect_timeout": "PGCONNECT_TIMEOUT", "application_name": "PGAPPNAME",
+    "options": "PGOPTIONS", "target_session_attrs": "PGTARGETSESSIONATTRS",
+    "sslcert": "PGSSLCERT", "sslkey": "PGSSLKEY", "sslrootcert": "PGSSLROOTCERT",
+    "sslcrl": "PGSSLCRL", "sslcrldir": "PGSSLCRLDIR",
+}
+
+
+def psql_environment(database_url: str) -> dict:
+    """Expand a PostgreSQL URI into libpq's environment, never process args."""
+    try:
+        url = urlsplit(database_url)
+        if url.scheme not in ("postgres", "postgresql") or url.fragment:
+            raise ValueError("invalid PostgreSQL URI")
+        if not url.hostname or not url.path[1:]:
+            raise ValueError("host and database are required")
+        params = {
+            "PGHOST": unquote(url.hostname, errors="strict"),
+            "PGPORT": str(url.port or 5432),
+            "PGDATABASE": unquote(url.path[1:], errors="strict"),
+        }
+        if url.username is not None:
+            params["PGUSER"] = unquote(url.username, errors="strict")
+        if url.password is not None:
+            params["PGPASSWORD"] = unquote(url.password, errors="strict")
+        query = parse_qsl(url.query, keep_blank_values=True,
+                          strict_parsing=True, errors="strict") if url.query else []
+        for key, value in query:
+            if key not in PSQL_QUERY_ENV:
+                raise ValueError("unsupported connection parameter")
+            params[PSQL_QUERY_ENV[key]] = value
+        if not params["PGHOST"] or not params["PGDATABASE"]:
+            raise ValueError("host and database are required")
+        if any("\0" in value for value in params.values()):
+            raise ValueError("invalid connection parameter")
+    except (ValueError, UnicodeError):
+        # Parsing errors may contain credentials; report no URL fragments.
+        raise IngestError("NEON_DATABASE_URL_DIRECT must be a valid PostgreSQL "
+                          "URI with a host, database, and supported parameters") from None
+    return {**os.environ, **params}
+
+
 def run_psql(sql: str, *, tuples_only=False) -> str:
     database_url = os.environ.get("NEON_DATABASE_URL_DIRECT")
     if not database_url:
@@ -409,13 +455,16 @@ def run_psql(sql: str, *, tuples_only=False) -> str:
     args = [psql, "-X", "-v", "ON_ERROR_STOP=1", "-q"]
     if tuples_only:
         args += ["-At"]
-    # The connection string travels via the environment (libpq accepts a URI
-    # in PGDATABASE), never via argv or logs.
-    env = {**os.environ, "PGDATABASE": database_url}
+    # PGDATABASE is a database name, not an expandable connection URI.
+    # Keep credentials out of argv and preserve TLS options in libpq's env.
+    env = psql_environment(database_url)
     result = subprocess.run(args, input=sql, capture_output=True, text=True,
                             env=env)
     if result.returncode != 0:
-        raise IngestError("psql failed: " + redact(result.stderr.strip()[-1000:]))
+        detail = redact(result.stderr.strip())
+        if env.get("PGPASSWORD"):
+            detail = detail.replace(env["PGPASSWORD"], "<PGPASSWORD>")
+        raise IngestError("psql failed: " + detail[-1000:])
     return result.stdout
 
 
