@@ -65,6 +65,7 @@ jobs:
           NEXT_PUBLIC_FIREBASE_VAPID_KEY: ${{ vars.NEXT_PUBLIC_FIREBASE_VAPID_KEY }}
           NEXT_PUBLIC_UDM_API_URL: ${{ vars.NEXT_PUBLIC_UDM_API_URL }}
           NEXT_PUBLIC_AF_API_URL: ${{ vars.NEXT_PUBLIC_AF_API_URL }}
+          NEXT_PUBLIC_TALEWIKI_BFF_ENABLED: ${{ vars.NEXT_PUBLIC_TALEWIKI_BFF_ENABLED || 'false' }}
 
   bff:
     needs: changes
