@@ -14,6 +14,19 @@ func TestLoadTaleWikiDefaults(t *testing.T) {
 	}
 }
 
+func TestLoadTaleWikiEmptyModelsUseDefaults(t *testing.T) {
+	cfg, ok := LoadTaleWiki(func(k string) string {
+		return map[string]string{
+			"UDM_TALEWIKI_GEMINI_MODEL":    "   ",
+			"UDM_TALEWIKI_EMBEDDING_MODEL": "",
+		}[k]
+	})
+	if !ok || cfg.GeminiModel != "gemini-3.5-flash-lite" ||
+		cfg.EmbeddingModel != "gemini-embedding-001" {
+		t.Fatalf("empty models should use defaults: %+v ok=%v", cfg, ok)
+	}
+}
+
 func TestLoadTaleWikiInvalid(t *testing.T) {
 	for name, env := range map[string]map[string]string{
 		"bool":  {"UDM_TALEWIKI_ENABLED": "yes"},

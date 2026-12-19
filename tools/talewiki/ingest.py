@@ -47,11 +47,14 @@ class IngestError(RuntimeError):
     pass
 
 
-def redact(text: str) -> str:
+def redact(text: str, *extra_values: str) -> str:
     for name in ("NEON_DATABASE_URL_DIRECT", "GEMINI_API_KEY"):
         value = os.environ.get(name)
         if value:
             text = text.replace(value, f"<{name}>")
+    for value in extra_values:
+        if value:
+            text = text.replace(value, "<GEMINI_API_KEY>")
     return text
 
 
@@ -115,12 +118,44 @@ def fetch_snapshot(snapshot_url: str, workdir: Path) -> Path:
 
 # --- embeddings ---------------------------------------------------------------
 
+
+def resolve_embedding_model(value: str | None) -> str:
+    """Fall back to the default when the model setting is empty.
+
+    GitHub Actions expands an unset variable to an empty string, so an
+    empty environment value must not become a model-less request URL.
+    """
+    return (value or "").strip() or DEFAULT_EMBEDDING_MODEL
+
+
+def _gemini_http_error(exc: urllib.error.HTTPError, api_key: str) -> str:
+    """Return the Gemini error detail without leaking the API key."""
+    try:
+        raw = exc.read(8192).decode("utf-8", errors="replace").strip()
+    except OSError:
+        raw = ""
+    detail = raw
+    try:
+        parsed = json.loads(raw)
+        error = parsed.get("error") if isinstance(parsed, dict) else None
+        if isinstance(error, dict):
+            parts = [str(error.get("status") or "").strip(),
+                     str(error.get("message") or "").strip()]
+            detail = ": ".join(part for part in parts if part) or raw
+    except ValueError:
+        pass
+    detail = redact(detail, api_key)[:1000]
+    return f"HTTP {exc.code} {exc.reason}" + (f": {detail}" if detail else "")
+
+
 def _embed_batch(texts, api_key, model):
     payload = {"requests": [{
         "model": f"models/{model}",
         "content": {"parts": [{"text": text}]},
-        "taskType": "RETRIEVAL_DOCUMENT",
-        "outputDimensionality": EMBEDDING_DIMENSIONS,
+        "embedContentConfig": {
+            "taskType": "RETRIEVAL_DOCUMENT",
+            "outputDimensionality": EMBEDDING_DIMENSIONS,
+        },
     } for text in texts]}
     request = urllib.request.Request(
         f"{GEMINI_API_BASE}/models/{model}:batchEmbedContents",
@@ -135,7 +170,7 @@ def _embed_batch(texts, api_key, model):
                 body = json.loads(response.read().decode("utf-8"))
             return [item["values"] for item in body["embeddings"]]
         except urllib.error.HTTPError as exc:
-            last_error = exc
+            last_error = _gemini_http_error(exc, api_key)
             if exc.code not in (429, 500, 502, 503) or attempt == 3:
                 break
         except (urllib.error.URLError, OSError, KeyError, ValueError) as exc:
@@ -143,7 +178,8 @@ def _embed_batch(texts, api_key, model):
             if attempt == 3:
                 break
         time.sleep(2 ** attempt * 5)
-    raise IngestError(f"Gemini embedding request failed: {redact(str(last_error))}")
+    raise IngestError(
+        f"Gemini embedding request failed: {redact(str(last_error), api_key)}")
 
 
 def fetch_embeddings(entities, api_key, model):
@@ -429,8 +465,8 @@ def swap_active():
 def ingest(snapshot_url, dataset_version=None, allow_missing_embeddings=False,
            dry_run=False, embedding_model=None, max_schema_mb=900,
            migrations_dir=HERE / "migrations", workdir=None) -> dict:
-    embedding_model = embedding_model or os.environ.get(
-        "GEMINI_EMBEDDING_MODEL", DEFAULT_EMBEDDING_MODEL)
+    embedding_model = resolve_embedding_model(
+        embedding_model or os.environ.get("GEMINI_EMBEDDING_MODEL"))
     with tempfile.TemporaryDirectory(prefix="talewiki-ingest-") as tmp:
         work = Path(workdir) if workdir else Path(tmp)
         work.mkdir(parents=True, exist_ok=True)

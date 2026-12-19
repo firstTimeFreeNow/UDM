@@ -1,4 +1,5 @@
 import base64
+import io
 import gzip
 import json
 import os
@@ -7,6 +8,8 @@ import subprocess
 import sys
 import tempfile
 import unittest
+import urllib.error
+from unittest import mock
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -207,6 +210,57 @@ class IngestTest(unittest.TestCase):
             # The swap happens after staging validation.
             self.assertLess(sql.index("json_build_object"),
                             sql.index("RENAME TO talewiki_active"))
+
+    def test_empty_embedding_model_falls_back_to_default(self):
+        for value in (None, "", "   "):
+            self.assertEqual(
+                ingest_module.resolve_embedding_model(value),
+                "gemini-embedding-001")
+        self.assertEqual(
+            ingest_module.resolve_embedding_model(" custom-model "),
+            "custom-model")
+        result = self.run_ingest(
+            ["--snapshot-url", str(FIXTURE),
+             "--dataset-version", "fixture-1", "--dry-run"],
+            {"GEMINI_API_KEY": "fixture-key",
+             "GEMINI_EMBEDDING_MODEL": "   "})
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertEqual(json.loads(result.stdout)["embedding_model"],
+                         "gemini-embedding-001")
+
+    def test_embedding_http_error_includes_redacted_detail(self):
+        body = json.dumps({"error": {
+            "code": 404,
+            "message": "models/gemini-embedding-001 is not found for fixture-key",
+            "status": "NOT_FOUND",
+        }}).encode()
+        captured = {}
+
+        def fake_urlopen(request, timeout):
+            captured["url"] = request.full_url
+            captured["payload"] = json.loads(request.data.decode())
+            raise urllib.error.HTTPError(
+                request.full_url, 404, "Not Found", {},
+                io.BytesIO(body))
+
+        with mock.patch.object(ingest_module.urllib.request, "urlopen",
+                               fake_urlopen):
+            with self.assertRaises(ingest_module.IngestError) as raised:
+                ingest_module._embed_batch(
+                    ["調合スキル"], "fixture-key", "gemini-embedding-001")
+        message = str(raised.exception)
+        self.assertIn("HTTP 404", message)
+        self.assertIn("NOT_FOUND", message)
+        self.assertIn("is not found", message)
+        self.assertNotIn("fixture-key", message)
+        self.assertTrue(captured["url"].endswith(
+            "/models/gemini-embedding-001:batchEmbedContents"))
+        request = captured["payload"]["requests"][0]
+        self.assertEqual(request["model"], "models/gemini-embedding-001")
+        self.assertEqual(request["embedContentConfig"], {
+            "taskType": "RETRIEVAL_DOCUMENT",
+            "outputDimensionality": 768,
+        })
 
     def test_copy_payload_escapes_text(self):
         _, records = load_snapshot(FIXTURE)

@@ -6,6 +6,7 @@ import (
 	"context"
 	"encoding/json"
 	"io"
+	"log"
 	"net/http"
 	"strings"
 	"time"
@@ -62,11 +63,43 @@ func (g *GeminiClient) post(ctx context.Context, path string, body any) (*http.R
 		return nil, fail("UPSTREAM_UNAVAILABLE")
 	}
 	if resp.StatusCode != http.StatusOK {
-		io.Copy(io.Discard, io.LimitReader(resp.Body, 64*1024))
+		raw, _ := io.ReadAll(io.LimitReader(resp.Body, 8192))
 		resp.Body.Close()
+		// Keep the upstream detail in server logs only; callers still get
+		// the opaque contract error. Never log the API key.
+		log.Printf("Gemini request failed: HTTP %d: %s",
+			resp.StatusCode, geminiErrorDetail(raw, g.apiKey))
 		return nil, fail("UPSTREAM_UNAVAILABLE")
 	}
 	return resp, nil
+}
+
+func geminiErrorDetail(raw []byte, apiKey string) string {
+	detail := strings.TrimSpace(string(raw))
+	var parsed struct {
+		Error struct {
+			Status  string `json:"status"`
+			Message string `json:"message"`
+		} `json:"error"`
+	}
+	if json.Unmarshal(raw, &parsed) == nil &&
+		(parsed.Error.Status != "" || parsed.Error.Message != "") {
+		parts := make([]string, 0, 2)
+		if parsed.Error.Status != "" {
+			parts = append(parts, parsed.Error.Status)
+		}
+		if parsed.Error.Message != "" {
+			parts = append(parts, parsed.Error.Message)
+		}
+		detail = strings.Join(parts, ": ")
+	}
+	if apiKey != "" {
+		detail = strings.ReplaceAll(detail, apiKey, "<GEMINI_API_KEY>")
+	}
+	if len(detail) > 1000 {
+		detail = detail[:1000]
+	}
+	return detail
 }
 
 // Embed returns a 768-dimension question embedding.
@@ -76,8 +109,10 @@ func (g *GeminiClient) Embed(ctx context.Context, text string) ([]float32, error
 	resp, err := g.post(ctx, "/models/"+g.embeddingModel+":embedContent", map[string]any{
 		"model":                "models/" + g.embeddingModel,
 		"content":              map[string]any{"parts": []any{map[string]any{"text": text}}},
-		"taskType":             "RETRIEVAL_QUERY",
-		"outputDimensionality": 768,
+		"embedContentConfig": map[string]any{
+			"taskType":             "RETRIEVAL_QUERY",
+			"outputDimensionality": 768,
+		},
 	})
 	if err != nil {
 		return nil, err
