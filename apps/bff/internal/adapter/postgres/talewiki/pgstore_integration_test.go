@@ -1,10 +1,12 @@
-package talewiki
+package postgres
 
 import (
 	"context"
 	"os"
 	"testing"
 	"time"
+
+	knowledge "github.com/firstTimeFreeNow/UDM/apps/bff/internal/domain/talewiki"
 )
 
 // Opt-in integration test against a real PostgreSQL with the talewiki
@@ -39,7 +41,7 @@ func TestPGStoreIntegration(t *testing.T) {
 		t.Fatalf("candidates: %v %d", err, len(candidates))
 	}
 	uid := "integration-" + time.Now().Format("20060102150405")
-	limits := Limits{UserDaily: 20, TrustedDaily: 100, GlobalDaily: 300}
+	limits := knowledge.Limits{UserDaily: 20, TrustedDaily: 100, GlobalDaily: 300}
 	usage, err := store.ReserveAsk(ctx, uid, limits)
 	if err != nil || usage.AskCount != 1 {
 		t.Fatalf("reserve: %v %+v", err, usage)
@@ -50,7 +52,7 @@ func TestPGStoreIntegration(t *testing.T) {
 	if _, err := store.Usage(ctx, uid, limits); err != nil {
 		t.Fatal(err)
 	}
-	if err := store.SaveFeedback(ctx, uid, Feedback{
+	if err := store.SaveFeedback(ctx, uid, knowledge.Feedback{
 		Rating: "good", CandidateEntityIDs: []string{top.ID},
 		DatasetVersion: search.DatasetVersion, Model: "test",
 	}); err != nil {

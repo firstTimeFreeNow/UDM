@@ -6,9 +6,9 @@
 // - フラグOFFでは常に従来表示
 
 import { useSearchParams } from "next/navigation";
-import ArticleView from "../view/ArticleView";
+import ArticleView from "../legacy/ArticleView";
 import BffView from "./BffView";
-import { isBffEnabled } from "./client";
+import { isBffEnabled } from "../../../lib/talewiki/bff/client";
 
 export default function ViewRouter() {
   const searchParams = useSearchParams();

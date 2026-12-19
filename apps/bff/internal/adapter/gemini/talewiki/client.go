@@ -1,4 +1,4 @@
-package talewiki
+package gemini
 
 import (
 	"bufio"
@@ -11,24 +11,12 @@ import (
 	"net/http"
 	"strings"
 	"time"
+
+	usecase "github.com/firstTimeFreeNow/UDM/apps/bff/internal/application/talewiki"
+	knowledge "github.com/firstTimeFreeNow/UDM/apps/bff/internal/domain/talewiki"
 )
 
 const defaultGeminiBaseURL = "https://generativelanguage.googleapis.com/v1beta"
-
-// Generator abstracts Gemini so handlers can be tested with a fake or an
-// httptest server. Implementations must never log the API key, question or
-// answer text.
-type Generator interface {
-	Embed(ctx context.Context, text string) ([]float32, error)
-	// Generate streams answer text through onDelta and returns token
-	// estimates (0 when the API does not report usage).
-	Generate(ctx context.Context, system string, history []HistoryItem, prompt string, onDelta func(string) error) (inputTokens, outputTokens int, err error)
-}
-
-type HistoryItem struct {
-	Role string `json:"role"`
-	Text string `json:"text"`
-}
 
 type GeminiClient struct {
 	apiKey         string
@@ -51,17 +39,17 @@ func NewGeminiClient(apiKey, model, embeddingModel string, client *http.Client) 
 func (g *GeminiClient) post(ctx context.Context, path string, body any) (*http.Response, error) {
 	raw, err := json.Marshal(body)
 	if err != nil {
-		return nil, fail("UPSTREAM_UNAVAILABLE")
+		return nil, knowledge.Fail("UPSTREAM_UNAVAILABLE")
 	}
 	req, err := http.NewRequestWithContext(ctx, http.MethodPost, g.baseURL+path, bytes.NewReader(raw))
 	if err != nil {
-		return nil, fail("UPSTREAM_UNAVAILABLE")
+		return nil, knowledge.Fail("UPSTREAM_UNAVAILABLE")
 	}
 	req.Header.Set("Content-Type", "application/json")
 	req.Header.Set("x-goog-api-key", g.apiKey)
 	resp, err := g.client.Do(req)
 	if err != nil {
-		return nil, fail("UPSTREAM_UNAVAILABLE")
+		return nil, knowledge.Fail("UPSTREAM_UNAVAILABLE")
 	}
 	if resp.StatusCode != http.StatusOK {
 		raw, _ := io.ReadAll(io.LimitReader(resp.Body, 8192))
@@ -70,7 +58,7 @@ func (g *GeminiClient) post(ctx context.Context, path string, body any) (*http.R
 		// the opaque contract error. Never log the API key.
 		log.Printf("Gemini request failed: HTTP %d: %s",
 			resp.StatusCode, geminiErrorDetail(raw, g.apiKey))
-		return nil, fail("UPSTREAM_UNAVAILABLE")
+		return nil, knowledge.Fail("UPSTREAM_UNAVAILABLE")
 	}
 	return resp, nil
 }
@@ -108,8 +96,8 @@ func (g *GeminiClient) Embed(ctx context.Context, text string) ([]float32, error
 	ctx, cancel := context.WithTimeout(ctx, 10*time.Second)
 	defer cancel()
 	resp, err := g.post(ctx, "/models/"+g.embeddingModel+":embedContent", map[string]any{
-		"model":                "models/" + g.embeddingModel,
-		"content":              map[string]any{"parts": []any{map[string]any{"text": text}}},
+		"model":   "models/" + g.embeddingModel,
+		"content": map[string]any{"parts": []any{map[string]any{"text": text}}},
 		// Both spellings: the API has ignored embedContentConfig alone
 		// and returned the model's full 3072 dimensions.
 		"taskType":             "RETRIEVAL_QUERY",
@@ -130,7 +118,7 @@ func (g *GeminiClient) Embed(ctx context.Context, text string) ([]float32, error
 	}
 	if json.NewDecoder(io.LimitReader(resp.Body, 4<<20)).Decode(&out) != nil ||
 		len(out.Embedding.Values) < 768 {
-		return nil, fail("UPSTREAM_UNAVAILABLE")
+		return nil, knowledge.Fail("UPSTREAM_UNAVAILABLE")
 	}
 	// Matryoshka truncation, matching ingest: the API may ignore the
 	// requested output dimensionality. Keep the trained prefix and
@@ -142,7 +130,7 @@ func (g *GeminiClient) Embed(ctx context.Context, text string) ([]float32, error
 	}
 	norm = math.Sqrt(norm)
 	if norm == 0 {
-		return nil, fail("UPSTREAM_UNAVAILABLE")
+		return nil, knowledge.Fail("UPSTREAM_UNAVAILABLE")
 	}
 	for i := range values {
 		values[i] = float32(float64(values[i]) / norm)
@@ -167,7 +155,7 @@ type geminiChunk struct {
 // Generate streams via streamGenerateContent (SSE). If the upstream does
 // not stream, the same parser still delivers the single payload as one
 // delta.
-func (g *GeminiClient) Generate(ctx context.Context, system string, history []HistoryItem, prompt string, onDelta func(string) error) (int, int, error) {
+func (g *GeminiClient) Generate(ctx context.Context, system string, history []knowledge.HistoryItem, prompt string, onDelta func(string) error) (int, int, error) {
 	ctx, cancel := context.WithTimeout(ctx, 50*time.Second)
 	defer cancel()
 	contents := make([]any, 0, len(history)+1)
@@ -231,7 +219,9 @@ func (g *GeminiClient) Generate(ctx context.Context, system string, history []Hi
 		}
 	}
 	if scanner.Err() != nil || !delivered {
-		return inputTokens, outputTokens, fail("UPSTREAM_UNAVAILABLE")
+		return inputTokens, outputTokens, knowledge.Fail("UPSTREAM_UNAVAILABLE")
 	}
 	return inputTokens, outputTokens, nil
 }
+
+var _ usecase.Generator = (*GeminiClient)(nil)

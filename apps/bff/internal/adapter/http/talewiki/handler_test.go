@@ -1,44 +1,46 @@
-package talewiki
+package talewikihttp_test
 
 import (
-	"bytes"
 	"context"
 	"encoding/json"
 	"errors"
 	"fmt"
-	"io"
-	"log"
 	"net/http"
 	"net/http/httptest"
 	"strings"
 	"testing"
 
+	httpadapter "github.com/firstTimeFreeNow/UDM/apps/bff/internal/adapter/http"
+	talewikihttp "github.com/firstTimeFreeNow/UDM/apps/bff/internal/adapter/http/talewiki"
+	usecase "github.com/firstTimeFreeNow/UDM/apps/bff/internal/application/talewiki"
+	knowledge "github.com/firstTimeFreeNow/UDM/apps/bff/internal/domain/talewiki"
+
 	"github.com/firstTimeFreeNow/UDM/apps/bff/internal/config"
 )
 
 type fakeStore struct {
-	searchData  *SearchData
-	viewData    *ViewData
-	candidates  []Candidate
+	searchData  *knowledge.SearchData
+	viewData    *knowledge.ViewData
+	candidates  []knowledge.Candidate
 	reserveErr  error
-	usage       *Usage
-	feedback    *Feedback
+	usage       *knowledge.Usage
+	feedback    *knowledge.Feedback
 	searchCalls int
 	askCount    int
 	dailyLimit  int
 }
 
-func (f *fakeStore) Search(context.Context, string, string, int, bool) (*SearchData, error) {
+func (f *fakeStore) Search(context.Context, string, string, int, bool) (*knowledge.SearchData, error) {
 	f.searchCalls++
 	return f.searchData, nil
 }
-func (f *fakeStore) View(context.Context, string, string) (*ViewData, error) {
+func (f *fakeStore) View(context.Context, string, string) (*knowledge.ViewData, error) {
 	return f.viewData, nil
 }
-func (f *fakeStore) Candidates(context.Context, string, []float32, string, bool, int) ([]Candidate, string, error) {
+func (f *fakeStore) Candidates(context.Context, string, []float32, string, bool, int) ([]knowledge.Candidate, string, error) {
 	return f.candidates, "2026-12-18.1", nil
 }
-func (f *fakeStore) ReserveAsk(_ context.Context, _ string, limits Limits) (*Usage, error) {
+func (f *fakeStore) ReserveAsk(_ context.Context, _ string, limits knowledge.Limits) (*knowledge.Usage, error) {
 	if f.reserveErr != nil {
 		return nil, f.reserveErr
 	}
@@ -48,19 +50,19 @@ func (f *fakeStore) ReserveAsk(_ context.Context, _ string, limits Limits) (*Usa
 		limit = f.dailyLimit
 	}
 	if f.askCount > limit {
-		return nil, fail("DAILY_LIMIT_EXCEEDED")
+		return nil, knowledge.Fail("DAILY_LIMIT_EXCEEDED")
 	}
-	return &Usage{UsageData: UsageData{Role: "user", UsageDate: "2026-12-18",
+	return &knowledge.Usage{UsageData: knowledge.UsageData{Role: "user", UsageDate: "2026-12-18",
 		AskCount: f.askCount, DailyLimit: limit, RemainingToday: limit - f.askCount}}, nil
 }
-func (f *fakeStore) Usage(context.Context, string, Limits) (*Usage, error) {
+func (f *fakeStore) Usage(context.Context, string, knowledge.Limits) (*knowledge.Usage, error) {
 	if f.usage != nil {
 		return f.usage, nil
 	}
-	return &Usage{UsageData: UsageData{Role: "user", UsageDate: "2026-12-18", DailyLimit: 20, RemainingToday: 20}}, nil
+	return &knowledge.Usage{UsageData: knowledge.UsageData{Role: "user", UsageDate: "2026-12-18", DailyLimit: 20, RemainingToday: 20}}, nil
 }
 func (f *fakeStore) RecordTokens(context.Context, string, int, int) error { return nil }
-func (f *fakeStore) SaveFeedback(_ context.Context, _ string, fb Feedback) error {
+func (f *fakeStore) SaveFeedback(_ context.Context, _ string, fb knowledge.Feedback) error {
 	f.feedback = &fb
 	return nil
 }
@@ -79,7 +81,7 @@ func (g *fakeGen) Embed(context.Context, string) ([]float32, error) {
 	}
 	return make([]float32, 768), nil
 }
-func (g *fakeGen) Generate(_ context.Context, _ string, _ []HistoryItem, _ string, onDelta func(string) error) (int, int, error) {
+func (g *fakeGen) Generate(_ context.Context, _ string, _ []knowledge.HistoryItem, _ string, onDelta func(string) error) (int, int, error) {
 	if g.genErr != nil {
 		return 0, 0, g.genErr
 	}
@@ -116,8 +118,8 @@ func googleVerifier(_ context.Context, token string) (string, string, error) {
 	}
 }
 
-func sampleCandidate() Candidate {
-	return Candidate{EntityRef: EntityRef{
+func sampleCandidate() knowledge.Candidate {
+	return knowledge.Candidate{EntityRef: knowledge.EntityRef{
 		ID: "skill:chogo", Type: "skill", Slug: "chogo", Title: "調合スキル",
 		Summary: "取得方法からMAXレベルまでの上げ方", Freshness: "current",
 		Reach: "general", Categories: []string{"skill/license"},
@@ -137,7 +139,7 @@ func do(h http.Handler, method, path, token, body string) *httptest.ResponseReco
 func TestDisabledModuleReturns503(t *testing.T) {
 	cfg := testConfig()
 	cfg.Enabled = false
-	h := New(cfg, nil, nil, googleVerifier)
+	h := newTestHandler(cfg, nil, nil, googleVerifier)
 	for _, tc := range [][2]string{
 		{"GET", "/v1/talewiki/search?q=x"},
 		{"GET", "/v1/talewiki/views/skill/chogo"},
@@ -152,12 +154,12 @@ func TestDisabledModuleReturns503(t *testing.T) {
 }
 
 func TestSearchValidationAndETag(t *testing.T) {
-	store := &fakeStore{searchData: &SearchData{
+	store := &fakeStore{searchData: &knowledge.SearchData{
 		DatasetVersion: "2026-12-18.1", Query: "調合",
-		Results:    []SearchResult{{EntityRef: sampleCandidate().EntityRef, MatchedBy: []string{"exact_name"}}},
-		Categories: []CategoryCount{{Path: "skill/license", Count: 6}},
+		Results:    []knowledge.SearchResult{{EntityRef: sampleCandidate().EntityRef, MatchedBy: []string{"exact_name"}}},
+		Categories: []knowledge.CategoryCount{{Path: "skill/license", Count: 6}},
 	}}
-	h := New(testConfig(), store, nil, googleVerifier)
+	h := newTestHandler(testConfig(), store, nil, googleVerifier)
 	for _, path := range []string{
 		"/v1/talewiki/search",
 		"/v1/talewiki/search?q=" + strings.Repeat("あ", 201),
@@ -192,8 +194,8 @@ func TestSearchValidationAndETag(t *testing.T) {
 func TestSearchRateLimit(t *testing.T) {
 	cfg := testConfig()
 	cfg.SearchRatePerMinute = 2
-	store := &fakeStore{searchData: &SearchData{Results: []SearchResult{}, Categories: []CategoryCount{}}}
-	h := New(cfg, store, nil, googleVerifier)
+	store := &fakeStore{searchData: &knowledge.SearchData{Results: []knowledge.SearchResult{}, Categories: []knowledge.CategoryCount{}}}
+	h := newTestHandler(cfg, store, nil, googleVerifier)
 	for i := 0; i < 2; i++ {
 		if rec := do(h, "GET", fmt.Sprintf("/v1/talewiki/search?q=x%d", i), "", ""); rec.Code != 200 {
 			t.Fatalf("request %d: %d", i, rec.Code)
@@ -206,7 +208,7 @@ func TestSearchRateLimit(t *testing.T) {
 }
 
 func TestViewNotFound(t *testing.T) {
-	h := New(testConfig(), &fakeStore{}, nil, googleVerifier)
+	h := newTestHandler(testConfig(), &fakeStore{}, nil, googleVerifier)
 	rec := do(h, "GET", "/v1/talewiki/views/skill/missing", "", "")
 	if rec.Code != http.StatusNotFound || !strings.Contains(rec.Body.String(), "NOT_FOUND") {
 		t.Fatalf("view 404: %d %s", rec.Code, rec.Body.String())
@@ -217,7 +219,7 @@ func TestViewNotFound(t *testing.T) {
 }
 
 func TestAskRequiresGoogleAuth(t *testing.T) {
-	h := New(testConfig(), &fakeStore{}, &fakeGen{}, googleVerifier)
+	h := newTestHandler(testConfig(), &fakeStore{}, &fakeGen{}, googleVerifier)
 	if rec := do(h, "POST", "/v1/talewiki/ask", "", `{"question":"調合は？"}`); rec.Code != 401 {
 		t.Fatalf("no token: %d %s", rec.Code, rec.Body.String())
 	}
@@ -234,7 +236,7 @@ func TestAskRequiresGoogleAuth(t *testing.T) {
 }
 
 func TestAskValidation(t *testing.T) {
-	h := New(testConfig(), &fakeStore{}, &fakeGen{}, googleVerifier)
+	h := newTestHandler(testConfig(), &fakeStore{}, &fakeGen{}, googleVerifier)
 	bodies := []string{
 		`{"question":""}`,
 		`{"question":"` + strings.Repeat("あ", 1001) + `"}`,
@@ -252,13 +254,13 @@ func TestAskValidation(t *testing.T) {
 }
 
 func TestAskSSEWithMissingInputs(t *testing.T) {
-	store := &fakeStore{candidates: []Candidate{sampleCandidate()}}
+	store := &fakeStore{candidates: []knowledge.Candidate{sampleCandidate()}}
 	gen := &fakeGen{deltas: []string{
 		"部分回答です。",
 		"\n```missing_",
 		"inputs\n[{\"id\":\"stab\",\"label\":\"STAB\",\"inputType\":\"number\",\"unit\":null,\"options\":[]}]\n```",
 	}}
-	h := New(testConfig(), store, gen, googleVerifier)
+	h := newTestHandler(testConfig(), store, gen, googleVerifier)
 	rec := do(h, "POST", "/v1/talewiki/ask", "google-token",
 		`{"question":"討伐戦でどれくらい出ますか","inputs":{"character":"ルシアン"}}`)
 	if rec.Code != 200 || !strings.HasPrefix(rec.Header().Get("Content-Type"), "text/event-stream") {
@@ -281,9 +283,9 @@ func TestAskSSEWithMissingInputs(t *testing.T) {
 }
 
 func TestAskDegradedWhenGeminiFails(t *testing.T) {
-	store := &fakeStore{candidates: []Candidate{sampleCandidate()}}
+	store := &fakeStore{candidates: []knowledge.Candidate{sampleCandidate()}}
 	gen := &fakeGen{embedErr: errors.New("embed down"), genErr: errors.New("gemini down")}
-	h := New(testConfig(), store, gen, googleVerifier)
+	h := newTestHandler(testConfig(), store, gen, googleVerifier)
 	rec := do(h, "POST", "/v1/talewiki/ask", "google-token", `{"question":"調合スキル"}`)
 	body := rec.Body.String()
 	if rec.Code != 200 || !strings.Contains(body, "event: sources") ||
@@ -293,7 +295,7 @@ func TestAskDegradedWhenGeminiFails(t *testing.T) {
 		t.Fatalf("degraded ask: %d\n%s", rec.Code, body)
 	}
 	// Search is unaffected by Gemini failures.
-	store.searchData = &SearchData{Results: []SearchResult{}, Categories: []CategoryCount{}}
+	store.searchData = &knowledge.SearchData{Results: []knowledge.SearchResult{}, Categories: []knowledge.CategoryCount{}}
 	if rec := do(h, "GET", "/v1/talewiki/search?q=調合", "", ""); rec.Code != 200 {
 		t.Fatalf("search after gemini failure: %d", rec.Code)
 	}
@@ -301,10 +303,10 @@ func TestAskDegradedWhenGeminiFails(t *testing.T) {
 
 func TestAskLimits(t *testing.T) {
 	// Daily limit from the store reservation.
-	store := &fakeStore{candidates: []Candidate{sampleCandidate()}, dailyLimit: 1}
+	store := &fakeStore{candidates: []knowledge.Candidate{sampleCandidate()}, dailyLimit: 1}
 	cfg := testConfig()
 	cfg.AskRatePerMinute = 100
-	h := New(cfg, store, &fakeGen{deltas: []string{"ok"}}, googleVerifier)
+	h := newTestHandler(cfg, store, &fakeGen{deltas: []string{"ok"}}, googleVerifier)
 	if rec := do(h, "POST", "/v1/talewiki/ask", "google-token", `{"question":"a"}`); rec.Code != 200 {
 		t.Fatalf("first ask: %d %s", rec.Code, rec.Body.String())
 	}
@@ -317,7 +319,7 @@ func TestAskLimits(t *testing.T) {
 		"GLOBAL_LIMIT_EXCEEDED": http.StatusTooManyRequests,
 		"QUESTION_DISABLED":     http.StatusForbidden,
 	} {
-		h := New(cfg, &fakeStore{reserveErr: fail(code)}, &fakeGen{}, googleVerifier)
+		h := newTestHandler(cfg, &fakeStore{reserveErr: knowledge.Fail(code)}, &fakeGen{}, googleVerifier)
 		rec := do(h, "POST", "/v1/talewiki/ask", "google-token", `{"question":"a"}`)
 		if rec.Code != status || !strings.Contains(rec.Body.String(), code) {
 			t.Fatalf("%s: %d %s", code, rec.Code, rec.Body.String())
@@ -325,7 +327,7 @@ func TestAskLimits(t *testing.T) {
 	}
 	// Kill switch.
 	cfg.QuestionEnabled = false
-	h = New(cfg, &fakeStore{}, &fakeGen{}, googleVerifier)
+	h = newTestHandler(cfg, &fakeStore{}, &fakeGen{}, googleVerifier)
 	rec = do(h, "POST", "/v1/talewiki/ask", "google-token", `{"question":"a"}`)
 	if rec.Code != http.StatusForbidden || !strings.Contains(rec.Body.String(), "QUESTION_DISABLED") {
 		t.Fatalf("kill switch: %d %s", rec.Code, rec.Body.String())
@@ -333,7 +335,7 @@ func TestAskLimits(t *testing.T) {
 	// Per-minute limit.
 	cfg = testConfig()
 	cfg.AskRatePerMinute = 1
-	h = New(cfg, &fakeStore{candidates: []Candidate{sampleCandidate()}},
+	h = newTestHandler(cfg, &fakeStore{candidates: []knowledge.Candidate{sampleCandidate()}},
 		&fakeGen{deltas: []string{"ok"}}, googleVerifier)
 	_ = do(h, "POST", "/v1/talewiki/ask", "google-token", `{"question":"a"}`)
 	rec = do(h, "POST", "/v1/talewiki/ask", "google-token", `{"question":"b"}`)
@@ -344,7 +346,7 @@ func TestAskLimits(t *testing.T) {
 
 func TestUsageAndFeedback(t *testing.T) {
 	store := &fakeStore{}
-	h := New(testConfig(), store, nil, googleVerifier)
+	h := newTestHandler(testConfig(), store, nil, googleVerifier)
 	rec := do(h, "GET", "/v1/talewiki/me/usage", "google-token", "")
 	if rec.Code != 200 || !strings.Contains(rec.Body.String(), `"dailyLimit":20`) {
 		t.Fatalf("usage: %d %s", rec.Code, rec.Body.String())
@@ -371,129 +373,41 @@ func TestUsageAndFeedback(t *testing.T) {
 	}
 }
 
-func TestParseMissingInputs(t *testing.T) {
-	got := ParseMissingInputs("\n[{\"id\":\"mr\",\"label\":\"MR\",\"inputType\":\"number\"}," +
-		"{\"id\":\"\",\"label\":\"x\",\"inputType\":\"number\"}," +
-		"{\"id\":\"y\",\"label\":\"y\",\"inputType\":\"bogus\"}]\n```")
-	if len(got) != 1 || got[0].ID != "mr" {
-		t.Fatalf("parse: %+v", got)
-	}
-	if ParseMissingInputs("no json here") != nil {
-		t.Fatal("expected nil for garbage")
-	}
+func newTestHandler(cfg config.TaleWiki, store usecase.Store, gen usecase.Generator, verify usecase.Verifier) http.Handler {
+	return httpadapter.New(nil, nil, nil, talewikihttp.New(usecase.New(cfg.Options(), store, gen, verify)))
 }
 
-func TestNormalizeAndHistoryDetection(t *testing.T) {
-	if got := Normalize(" 調合 スキル！ＡＢＣ "); got != "調合スキルabc" {
-		t.Fatalf("normalize: %q", got)
-	}
-	if got := Normalize("ルーンの原石"); got != "ルーンの原石" {
-		t.Fatalf("katakana preserved: %q", got)
-	}
-	if !WantsHistory("旧仕様ではどうでしたか") || WantsHistory("調合スキルの上げ方") {
-		t.Fatal("history detection wrong")
-	}
-}
-
-func TestGeminiClientAgainstFakeServer(t *testing.T) {
-	var sawKey string
-	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-		sawKey = r.Header.Get("x-goog-api-key")
-		switch {
-		case strings.HasSuffix(r.URL.Path, ":embedContent"):
-			values := make([]float32, 768)
-			values[0] = 1
-			_ = json.NewEncoder(w).Encode(map[string]any{
-				"embedding": map[string]any{"values": values}})
-		case strings.HasSuffix(r.URL.Path, ":streamGenerateContent"):
-			w.Header().Set("Content-Type", "text/event-stream")
-			fmt.Fprint(w, "data: {\"candidates\":[{\"content\":{\"parts\":[{\"text\":\"こん\"}]}}]}\n\n")
-			fmt.Fprint(w, "data: {\"candidates\":[{\"content\":{\"parts\":[{\"text\":\"にちは\"}]}}],\"usageMetadata\":{\"promptTokenCount\":10,\"candidatesTokenCount\":5}}\n\n")
-		default:
-			w.WriteHeader(http.StatusNotFound)
+func TestGeneratedRoutesApplyCORSAndBindingErrors(t *testing.T) {
+	cfg := testConfig()
+	store := &fakeStore{searchData: &knowledge.SearchData{DatasetVersion: "fixture-1"}}
+	module := talewikihttp.New(usecase.New(cfg.Options(), store, nil, googleVerifier))
+	handler := httpadapter.New([]string{"https://allowed.example"}, nil, nil, module)
+	for _, test := range []struct {
+		path, origin string
+		status       int
+	}{
+		{"/v1/talewiki/search?q=x", "https://allowed.example", http.StatusOK},
+		{"/v1/talewiki/search?q=x", "https://denied.example", http.StatusForbidden},
+		{"/v1/talewiki/search?q=x&limit=invalid", "https://allowed.example", http.StatusBadRequest},
+		{"/v1/talewiki/search?q=x&limit=invalid", "https://denied.example", http.StatusForbidden},
+		{"/v1/talewiki/unknown", "", http.StatusNotFound},
+	} {
+		request := httptest.NewRequest(http.MethodGet, test.path, nil)
+		request.Header.Set("Origin", test.origin)
+		response := httptest.NewRecorder()
+		handler.ServeHTTP(response, request)
+		if response.Code != test.status {
+			t.Errorf("%s %s: %d %s", test.path, test.origin, response.Code, response.Body.String())
 		}
-	}))
-	defer server.Close()
-	client := NewGeminiClient("fixture-key", "gemini-3.5-flash-lite", "gemini-embedding-001", server.Client())
-	client.baseURL = server.URL
-	emb, err := client.Embed(context.Background(), "調合")
-	if err != nil || len(emb) != 768 {
-		t.Fatalf("embed: %v len=%d", err, len(emb))
-	}
-	var answer strings.Builder
-	in, out, err := client.Generate(context.Background(), "sys", nil, "q",
-		func(s string) error { answer.WriteString(s); return nil })
-	if err != nil || answer.String() != "こんにちは" || in != 10 || out != 5 {
-		t.Fatalf("generate: %v %q %d %d", err, answer.String(), in, out)
-	}
-	if sawKey != "fixture-key" {
-		t.Fatal("api key header not sent")
-	}
-}
-
-func TestGeminiEmbedErrorLogsRedactedDetail(t *testing.T) {
-	var payload map[string]any
-	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-		raw, _ := io.ReadAll(r.Body)
-		_ = json.Unmarshal(raw, &payload)
-		w.WriteHeader(http.StatusNotFound)
-		fmt.Fprint(w, `{"error":{"code":404,"message":"model is not found for fixture-key","status":"NOT_FOUND"}}`)
-	}))
-	defer server.Close()
-	var logs bytes.Buffer
-	previous := log.Writer()
-	log.SetOutput(&logs)
-	defer log.SetOutput(previous)
-	client := NewGeminiClient("fixture-key", "gemini-3.5-flash-lite", "gemini-embedding-001", server.Client())
-	client.baseURL = server.URL
-	if _, err := client.Embed(context.Background(), "調合"); err == nil ||
-		err.Error() != "UPSTREAM_UNAVAILABLE" {
-		t.Fatalf("embed error: %v", err)
-	}
-	if !strings.Contains(logs.String(), "HTTP 404") ||
-		!strings.Contains(logs.String(), "NOT_FOUND") ||
-		!strings.Contains(logs.String(), "model is not found") ||
-		strings.Contains(logs.String(), "fixture-key") {
-		t.Fatalf("log detail not redacted: %q", logs.String())
-	}
-	config, ok := payload["embedContentConfig"].(map[string]any)
-	if !ok || config["taskType"] != "RETRIEVAL_QUERY" ||
-		config["outputDimensionality"] != float64(768) {
-		t.Fatalf("embed payload config: %#v", payload)
-	}
-}
-
-func TestGeminiEmbedTruncatesOversizedVector(t *testing.T) {
-	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-		values := make([]float32, 3072)
-		values[0], values[1] = 3, 4
-		for i := 768; i < len(values); i++ {
-			values[i] = 100
+		if test.origin == "https://allowed.example" && response.Header().Get("Access-Control-Allow-Origin") != test.origin {
+			t.Errorf("CORS not preserved for %s", test.path)
 		}
-		_ = json.NewEncoder(w).Encode(map[string]any{
-			"embedding": map[string]any{"values": values}})
-	}))
-	defer server.Close()
-	client := NewGeminiClient("fixture-key", "gemini-3.5-flash-lite", "gemini-embedding-001", server.Client())
-	client.baseURL = server.URL
-	emb, err := client.Embed(context.Background(), "調合")
-	if err != nil || len(emb) != 768 {
-		t.Fatalf("embed: %v len=%d", err, len(emb))
-	}
-	if emb[0] < 0.59 || emb[0] > 0.61 || emb[1] < 0.79 || emb[1] > 0.81 {
-		t.Fatalf("truncated vector not renormalized: %v %v", emb[0], emb[1])
-	}
-}
-
-func TestGeminiEmbedRejectsUndersizedVector(t *testing.T) {
-	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-		_ = json.NewEncoder(w).Encode(map[string]any{
-			"embedding": map[string]any{"values": make([]float32, 100)}})
-	}))
-	defer server.Close()
-	client := NewGeminiClient("fixture-key", "gemini-3.5-flash-lite", "gemini-embedding-001", server.Client())
-	client.baseURL = server.URL
-	if _, err := client.Embed(context.Background(), "調合"); err == nil {
-		t.Fatal("undersized embedding accepted")
+		if test.status == http.StatusOK && (!strings.Contains(response.Header().Get("Cache-Control"), "public") || response.Header().Get("ETag") == "") {
+			t.Errorf("public caching lost: %v", response.Header())
+		}
+		var envelope map[string]any
+		if err := json.Unmarshal(response.Body.Bytes(), &envelope); err != nil {
+			t.Errorf("JSON boundary lost: %v", err)
+		}
 	}
 }

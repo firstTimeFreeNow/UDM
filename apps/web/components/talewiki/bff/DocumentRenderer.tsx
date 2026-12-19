@@ -12,8 +12,8 @@ import type {
   BffInline,
   BffSection,
   BffSource,
-} from "./types";
-import { freshnessLabel, reachLabel, typeLabel, viewHref } from "./types";
+} from "../../../lib/talewiki/bff/types";
+import { freshnessLabel, reachLabel, typeLabel, viewHref } from "../../../lib/talewiki/bff/types";
 
 export function EntityBadges({ entity }: { entity: BffEntityRef }) {
   const type = typeLabel(entity.type);

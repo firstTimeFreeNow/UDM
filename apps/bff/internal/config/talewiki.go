@@ -4,6 +4,9 @@ import (
 	"regexp"
 	"strconv"
 	"strings"
+
+	usecase "github.com/firstTimeFreeNow/UDM/apps/bff/internal/application/talewiki"
+	knowledge "github.com/firstTimeFreeNow/UDM/apps/bff/internal/domain/talewiki"
 )
 
 // TaleWiki holds the optional TaleWiki module configuration. The module is
@@ -93,3 +96,12 @@ func LoadTaleWiki(getenv func(string) string) (TaleWiki, bool) {
 
 // Active reports whether the module can serve requests at all.
 func (c TaleWiki) Active() bool { return c.Enabled && c.DatabaseURL != "" }
+
+// Options excludes database credentials and API keys from application policy.
+func (c TaleWiki) Options() usecase.Options {
+	return usecase.Options{
+		Enabled: c.Active(), QuestionEnabled: c.QuestionEnabled, GeminiModel: c.GeminiModel, EmbeddingModel: c.EmbeddingModel,
+		Limits:              knowledge.Limits{UserDaily: c.UserDailyLimit, TrustedDaily: c.TrustedDailyLimit, AdminDaily: c.AdminDailyLimit, GlobalDaily: c.GlobalDailyLimit},
+		SearchRatePerMinute: c.SearchRatePerMinute, AskRatePerMinute: c.AskRatePerMinute,
+	}
+}

@@ -68,9 +68,9 @@ func main() {
 			// and query/header parameters as a <Operation>Params struct.
 			var args []string
 			hasParamsStruct := false
-			for _, p := range op.Parameters {
+			for i, p := range op.Parameters {
 				if p.In == "path" {
-					args = append(args, "_ "+p.goType())
+					args = append(args, fmt.Sprintf("p%d %s", i, p.goType()))
 				} else {
 					hasParamsStruct = true
 				}
@@ -82,7 +82,13 @@ func main() {
 			if len(args) > 0 {
 				params = ", " + strings.Join(args, ", ")
 			}
-			methods = append(methods, fmt.Sprintf("func (h *APIHandler) %s(w http.ResponseWriter, r *http.Request%s) { h.handleHTTP(w,r) }", name, params))
+			body := "h.handleHTTP(w,r)"
+			// Route TaleWiki through the same generated ServerInterface as every other API.
+			endpoints := map[string]string{"talewikiSearch": "Search(w,r)", "talewikiView": "View(w,r,string(p0),p1)", "talewikiAsk": "Ask(w,r)", "talewikiUsage": "Usage(w,r)", "talewikiFeedback": "Feedback(w,r)"}
+			if endpoint, ok := endpoints[op.OperationID]; ok {
+				body = "h.serveTaleWiki(w,r,func(w http.ResponseWriter,r *http.Request){h.talewiki." + endpoint + "})"
+			}
+			methods = append(methods, fmt.Sprintf("func (h *APIHandler) %s(w http.ResponseWriter, r *http.Request%s) { %s }", name, params, body))
 		}
 	}
 	sort.Strings(routes)

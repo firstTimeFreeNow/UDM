@@ -5,17 +5,9 @@ import (
 	"fmt"
 	"strings"
 	"unicode/utf8"
-)
 
-// MissingInput is one field the client should ask the user for before the
-// question can be answered completely.
-type MissingInput struct {
-	ID        string   `json:"id"`
-	Label     string   `json:"label"`
-	InputType string   `json:"inputType"`
-	Unit      *string  `json:"unit,omitempty"`
-	Options   []string `json:"options,omitempty"`
-}
+	knowledge "github.com/firstTimeFreeNow/UDM/apps/bff/internal/domain/talewiki"
+)
 
 const missingInputsFence = "```missing_inputs"
 
@@ -43,7 +35,7 @@ func truncateRunes(s string, max int) string {
 // BuildPrompt renders candidates as structured context (type, freshness,
 // reach, headings, relations, sources) followed by the question and any
 // user-supplied input values.
-func BuildPrompt(question string, inputs map[string]any, candidates []Candidate, includeOld bool) string {
+func BuildPrompt(question string, inputs map[string]any, candidates []knowledge.Candidate, includeOld bool) string {
 	var b strings.Builder
 	b.WriteString("知識コンテキスト:\n")
 	if includeOld {
@@ -145,7 +137,7 @@ func (f *deltaFilter) Write(text string) error {
 }
 
 // Finish flushes held-back text and returns parsed missing inputs, if any.
-func (f *deltaFilter) Finish() ([]MissingInput, error) {
+func (f *deltaFilter) Finish() ([]knowledge.MissingInput, error) {
 	if !f.inFence {
 		if f.pending != "" {
 			if err := f.emit(f.pending); err != nil {
@@ -160,7 +152,7 @@ func (f *deltaFilter) Finish() ([]MissingInput, error) {
 
 // ParseMissingInputs extracts the JSON array inside a missing_inputs fence
 // body, validating ids and input types. Invalid entries are dropped.
-func ParseMissingInputs(body string) []MissingInput {
+func ParseMissingInputs(body string) []knowledge.MissingInput {
 	body = strings.TrimSpace(body)
 	if idx := strings.Index(body, "```"); idx >= 0 {
 		body = strings.TrimSpace(body[:idx])
@@ -170,11 +162,11 @@ func ParseMissingInputs(body string) []MissingInput {
 	if start < 0 || end <= start {
 		return nil
 	}
-	var raw []MissingInput
+	var raw []knowledge.MissingInput
 	if json.Unmarshal([]byte(body[start:end+1]), &raw) != nil {
 		return nil
 	}
-	out := make([]MissingInput, 0, len(raw))
+	out := make([]knowledge.MissingInput, 0, len(raw))
 	for _, item := range raw {
 		item.ID = strings.TrimSpace(item.ID)
 		item.Label = truncateRunes(strings.TrimSpace(item.Label), 100)

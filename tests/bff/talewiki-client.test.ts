@@ -1,5 +1,5 @@
 // BFFクライアントの純粋ロジックのテスト。
-// 実行: node --test apps/web/app/talewiki/bff/client.test.ts
+// 実行: node --test tests/bff/talewiki-client.test.ts
 import assert from "node:assert/strict";
 import test from "node:test";
 import {
@@ -14,8 +14,8 @@ import {
   toAskEvent,
   trimHistory,
   unwrapEnvelope,
-} from "./client.ts";
-import { categoryLabel, displayTitle, freshnessLabel, reachLabel } from "./types.ts";
+} from "../../apps/web/lib/talewiki/bff/client.ts";
+import { categoryLabel, displayTitle, freshnessLabel, reachLabel } from "../../apps/web/lib/talewiki/bff/types.ts";
 
 test("bffBaseUrl accepts https origin and dev loopback only", () => {
   assert.equal(bffBaseUrl("https://example.run.app", false), "https://example.run.app");

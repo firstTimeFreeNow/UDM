@@ -10,7 +10,7 @@ import {
   fetchPageBody,
   type TaleWikiPageBody,
   type TaleWikiPageMeta,
-} from "../types";
+} from "../../../lib/talewiki/types";
 
 const ID_PATTERN = /^[0-9a-f]{24}$/;
 
