@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
-import ArticleView from "./ArticleView";
+import ViewRouter from "../bff/ViewRouter";
 import styles from "../talewiki.module.css";
 
 export const metadata: Metadata = {
@@ -18,7 +18,7 @@ export default function TaleWikiViewPage() {
         </main>
       }
     >
-      <ArticleView />
+      <ViewRouter />
     </Suspense>
   );
 }

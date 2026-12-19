@@ -1,0 +1,517 @@
+#!/usr/bin/env python3
+"""Ingest a TaleWiki snapshot into Neon PostgreSQL.
+
+Flow: fetch snapshot (https archive, gs:// archive via gcloud, or a local
+directory/archive) -> verify manifest hashes and validate -> generate
+entity-summary embeddings with Gemini -> load talewiki_staging via psql
+COPY -> validate counts/capacity in the database -> atomically rename
+staging to talewiki_active. Any failure before the swap leaves the current
+talewiki_active untouched.
+
+Environment (never printed):
+  NEON_DATABASE_URL_DIRECT  direct (non-pooled) PostgreSQL connection string
+  GEMINI_API_KEY            required unless --allow-missing-embeddings
+  GEMINI_EMBEDDING_MODEL    optional, default gemini-embedding-001
+  PSQL_BIN                  optional psql executable override (tests)
+"""
+
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+import math
+import os
+import shutil
+import subprocess
+import sys
+import tarfile
+import tempfile
+import time
+import urllib.error
+import urllib.request
+import zipfile
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from talewiki_snapshot import (  # noqa: E402
+    EMBEDDING_DIMENSIONS, content_hash, load_snapshot, validate_snapshot,
+)
+
+HERE = Path(__file__).resolve().parent
+DEFAULT_EMBEDDING_MODEL = "gemini-embedding-001"
+GEMINI_API_BASE = "https://generativelanguage.googleapis.com/v1beta"
+
+
+class IngestError(RuntimeError):
+    pass
+
+
+def redact(text: str) -> str:
+    for name in ("NEON_DATABASE_URL_DIRECT", "GEMINI_API_KEY"):
+        value = os.environ.get(name)
+        if value:
+            text = text.replace(value, f"<{name}>")
+    return text
+
+
+# --- snapshot fetching --------------------------------------------------------
+
+def _extract_archive(archive: Path, destination: Path) -> Path:
+    destination.mkdir(parents=True, exist_ok=True)
+    if zipfile.is_zipfile(archive):
+        with zipfile.ZipFile(archive) as bundle:
+            for member in bundle.infolist():
+                target = (destination / member.filename).resolve()
+                if not str(target).startswith(str(destination.resolve())):
+                    raise IngestError(f"unsafe path in archive: {member.filename}")
+            bundle.extractall(destination)
+    else:
+        with tarfile.open(archive) as bundle:
+            bundle.extractall(destination, filter="data")
+    if (destination / "manifest.json").exists():
+        return destination
+    children = [p for p in destination.iterdir() if p.is_dir()]
+    if len(children) == 1 and (children[0] / "manifest.json").exists():
+        return children[0]
+    raise IngestError("archive does not contain manifest.json at its root")
+
+
+def fetch_snapshot(snapshot_url: str, workdir: Path) -> Path:
+    """Return a local snapshot directory for a URL or local path."""
+    local = Path(snapshot_url)
+    if local.is_dir():
+        return local
+    if local.is_file():
+        return _extract_archive(local, workdir / "snapshot")
+    archive = workdir / "snapshot.archive"
+    if snapshot_url.startswith("https://"):
+        request = urllib.request.Request(
+            snapshot_url, headers={"User-Agent": "talewiki-ingest"})
+        try:
+            with urllib.request.urlopen(request, timeout=300) as response, \
+                    open(archive, "wb") as out:
+                shutil.copyfileobj(response, out)
+        except (urllib.error.URLError, OSError) as exc:
+            raise IngestError(f"snapshot download failed: {exc}") from exc
+    elif snapshot_url.startswith("gs://"):
+        gcloud = shutil.which("gcloud")
+        if not gcloud:
+            raise IngestError(
+                "gs:// snapshots need the gcloud CLI, which is not installed; "
+                "use an https:// URL or install gcloud")
+        result = subprocess.run(
+            [gcloud, "storage", "cp", snapshot_url, str(archive)],
+            capture_output=True, text=True)
+        if result.returncode != 0:
+            raise IngestError("gcloud storage cp failed: "
+                              + redact(result.stderr.strip()[-500:]))
+    else:
+        raise IngestError(
+            "snapshot must be an https:// archive URL, a gs:// archive URL, "
+            "or a local snapshot directory/archive path")
+    return _extract_archive(archive, workdir / "snapshot")
+
+
+# --- embeddings ---------------------------------------------------------------
+
+def _embed_batch(texts, api_key, model):
+    payload = {"requests": [{
+        "model": f"models/{model}",
+        "content": {"parts": [{"text": text}]},
+        "taskType": "RETRIEVAL_DOCUMENT",
+        "outputDimensionality": EMBEDDING_DIMENSIONS,
+    } for text in texts]}
+    request = urllib.request.Request(
+        f"{GEMINI_API_BASE}/models/{model}:batchEmbedContents",
+        data=json.dumps(payload).encode("utf-8"),
+        headers={"Content-Type": "application/json",
+                 "x-goog-api-key": api_key},
+        method="POST")
+    last_error = None
+    for attempt in range(4):
+        try:
+            with urllib.request.urlopen(request, timeout=120) as response:
+                body = json.loads(response.read().decode("utf-8"))
+            return [item["values"] for item in body["embeddings"]]
+        except urllib.error.HTTPError as exc:
+            last_error = exc
+            if exc.code not in (429, 500, 502, 503) or attempt == 3:
+                break
+        except (urllib.error.URLError, OSError, KeyError, ValueError) as exc:
+            last_error = exc
+            if attempt == 3:
+                break
+        time.sleep(2 ** attempt * 5)
+    raise IngestError(f"Gemini embedding request failed: {redact(str(last_error))}")
+
+
+def fetch_embeddings(entities, api_key, model):
+    """Return {stable_key: [768 floats]} for public entities."""
+    public = [e for e in entities if e["visibility"] == "public"]
+    embeddings = {}
+    for start in range(0, len(public), 100):
+        batch = public[start:start + 100]
+        texts = [f"{e['name']}\n{e['summary']}" for e in batch]
+        vectors = _embed_batch(texts, api_key, model)
+        if len(vectors) != len(batch):
+            raise IngestError("Gemini returned an unexpected embedding count")
+        for entity, vector in zip(batch, vectors):
+            if len(vector) != EMBEDDING_DIMENSIONS:
+                raise IngestError(
+                    f"embedding for {entity['stable_key']} has "
+                    f"{len(vector)} dimensions, expected {EMBEDDING_DIMENSIONS}")
+            norm = math.sqrt(sum(v * v for v in vector)) or 1.0
+            embeddings[entity["stable_key"]] = [v / norm for v in vector]
+    return embeddings
+
+
+# --- COPY payload -------------------------------------------------------------
+
+def _copy_escape(value) -> str:
+    if value is None:
+        return r"\N"
+    if isinstance(value, bool):
+        text = "true" if value else "false"
+    elif isinstance(value, (dict, list)):
+        text = json.dumps(value, ensure_ascii=False)
+    else:
+        text = str(value)
+    return (text.replace("\\", "\\\\").replace("\t", "\\t")
+            .replace("\n", "\\n").replace("\r", "\\r"))
+
+
+def _copy_text(rows) -> str:
+    return "".join("\t".join(_copy_escape(value) for value in row) + "\n"
+                   for row in rows)
+
+
+def build_copy_payloads(records, embeddings, embedding_model):
+    """Map snapshot records to {table: (columns, COPY text)} with numeric ids."""
+    sources = records["sources.jsonl"]
+    entities = records["entities.jsonl"]
+    source_id = {row["source_key"]: i + 1 for i, row in enumerate(sources)}
+    entity_id = {row["stable_key"]: i + 1 for i, row in enumerate(entities)}
+    variant_id = {}
+    variant_rows = []
+    for i, row in enumerate(records["variants.jsonl"]):
+        variant_id[(row["entity_key"], row["variant_key"])] = i + 1
+        variant_rows.append([i + 1, entity_id[row["entity_key"]],
+                             row["variant_key"], row["name"], row["reach"],
+                             row["freshness"], row.get("attributes") or {}])
+
+    def variant_ref(row):
+        if row.get("variant_key") is None:
+            return None
+        return variant_id[(row["entity_key"], row["variant_key"])]
+
+    summary_by_key = {row["stable_key"]: row.get("summary") or ""
+                      for row in entities}
+    payloads = {
+        "sources": (
+            "id, source_key, source_type, title, url, retrieved_at, "
+            "published_at, content_hash, snapshot_uri, metadata",
+            [[source_id[r["source_key"]], r["source_key"], r["source_type"],
+              r["title"], r.get("url"), r.get("retrieved_at"),
+              r.get("published_at"), r.get("content_hash"),
+              r.get("snapshot_uri"), r.get("metadata") or {}] for r in sources]),
+        "entities": (
+            "id, stable_key, type, name, normalized_name, slug, summary, "
+            "description, freshness, reach, visibility, attributes, "
+            "primary_source_id, content_hash, updated_at",
+            [[entity_id[r["stable_key"]], r["stable_key"], r["type"], r["name"],
+              r["normalized_name"], r["slug"], r.get("summary") or "",
+              r.get("description") or "", r["freshness"], r["reach"],
+              r["visibility"], r.get("attributes") or {},
+              source_id.get(r.get("primary_source_key")),
+              r["content_hash"], r.get("updated_at")] for r in entities]),
+        "entity_aliases": (
+            "entity_id, alias, normalized_alias, alias_type",
+            [[entity_id[r["entity_key"]], r["alias"], r["normalized_alias"],
+              r["alias_type"]] for r in records["aliases.jsonl"]]),
+        "entity_categories": (
+            "entity_id, category_path, sort_order",
+            [[entity_id[r["entity_key"]], r["category_path"],
+              r.get("sort_order") or 0] for r in records["categories.jsonl"]]),
+        "entity_variants": (
+            "id, entity_id, variant_key, name, reach, freshness, attributes",
+            variant_rows),
+        "relations": (
+            "id, from_entity_id, to_entity_id, kind, quantity, quantity_text, "
+            "conditions, freshness, valid_from, valid_until, source_id, "
+            "natural_key_hash, content_hash",
+            [[i + 1, entity_id[r["from_key"]], entity_id[r["to_key"]],
+              r["kind"], r.get("quantity"), r.get("quantity_text"),
+              r.get("conditions") or {}, r["freshness"], r.get("valid_from"),
+              r.get("valid_until"), source_id[r["source_key"]],
+              r["natural_key_hash"], r["content_hash"]]
+             for i, r in enumerate(records["relations.jsonl"])]),
+        "facts": (
+            "id, entity_id, variant_id, predicate, value, value_text, "
+            "value_number, unit, freshness, valid_from, valid_until, "
+            "observed_at, expires_at, source_id, natural_key_hash, content_hash",
+            [[i + 1, entity_id[r["entity_key"]], variant_ref(r),
+              r["predicate"], r.get("value"), r.get("value_text") or "",
+              r.get("value_number"), r.get("unit"), r["freshness"],
+              r.get("valid_from"), r.get("valid_until"), r.get("observed_at"),
+              r.get("expires_at"), source_id[r["source_key"]],
+              r["natural_key_hash"], r["content_hash"]]
+             for i, r in enumerate(records["facts.jsonl"])]),
+        "chunks": (
+            "id, entity_id, variant_id, section_path, kind, title, body, "
+            "search_text, freshness, reach, source_id, content_hash, sort_order",
+            [[i + 1, entity_id[r["entity_key"]], variant_ref(r),
+              r.get("section_path") or "", r["kind"], r.get("title") or "",
+              r["body"], r["search_text"], r["freshness"], r["reach"],
+              source_id[r["source_key"]], r["content_hash"],
+              r.get("sort_order") or 0]
+             for i, r in enumerate(records["chunks.jsonl"])]),
+        "view_projections": (
+            "entity_id, schema_version, document, content_hash",
+            [[entity_id[r["entity_key"]], r["schema_version"], r["document"],
+              r["content_hash"]] for r in records["views.jsonl"]]),
+        "entity_embeddings": (
+            "entity_id, model, dimensions, embedding, content_hash",
+            # content_hash covers the embedded summary text, so a changed
+            # summary is detectable for re-embedding.
+            [[entity_id[key], embedding_model, EMBEDDING_DIMENSIONS,
+              "[" + ",".join(f"{v:.8g}" for v in vector) + "]",
+              content_hash(summary_by_key[key])]
+             for key, vector in sorted(embeddings.items())]),
+    }
+    return {table: (columns, _copy_text(rows))
+            for table, (columns, rows) in payloads.items()}
+
+
+# --- psql ---------------------------------------------------------------------
+
+def run_psql(sql: str, *, tuples_only=False) -> str:
+    database_url = os.environ.get("NEON_DATABASE_URL_DIRECT")
+    if not database_url:
+        raise IngestError("NEON_DATABASE_URL_DIRECT is not set")
+    psql = os.environ.get("PSQL_BIN") or shutil.which("psql")
+    if not psql:
+        raise IngestError("psql is not installed")
+    args = [psql, "-X", "-v", "ON_ERROR_STOP=1", "-q"]
+    if tuples_only:
+        args += ["-At"]
+    # The connection string travels via the environment (libpq accepts a URI
+    # in PGDATABASE), never via argv or logs.
+    env = {**os.environ, "PGDATABASE": database_url}
+    result = subprocess.run(args, input=sql, capture_output=True, text=True,
+                            env=env)
+    if result.returncode != 0:
+        raise IngestError("psql failed: " + redact(result.stderr.strip()[-1000:]))
+    return result.stdout
+
+
+def sql_literal(value) -> str:
+    if value is None:
+        return "NULL"
+    return "'" + str(value).replace("'", "''") + "'"
+
+
+def load_staging(records, manifest, snapshot_uri, embeddings, embedding_model,
+                 migrations_dir: Path, workdir: Path):
+    for name in ("0001_extensions_and_app.sql", "0002_knowledge_schema.sql"):
+        run_psql((migrations_dir / name).read_text(encoding="utf-8"))
+    run_psql(
+        "DROP SCHEMA IF EXISTS talewiki_staging CASCADE;\n"
+        "SELECT talewiki_admin.create_knowledge_schema('talewiki_staging');\n")
+
+    payloads = build_copy_payloads(records, embeddings, embedding_model)
+    script = ["BEGIN;"]
+    for table, (columns, text) in payloads.items():
+        path = workdir / f"copy-{table}.tsv"
+        path.write_text(text, encoding="utf-8")
+        script.append(
+            f"\\copy talewiki_staging.{table} ({columns}) "
+            f"FROM '{path}' WITH (FORMAT text)")
+    counts = manifest["counts"]
+    manifest_hash = hashlib.sha256(
+        json.dumps(manifest, ensure_ascii=False, sort_keys=True)
+        .encode("utf-8")).hexdigest()
+    script.append(
+        "INSERT INTO talewiki_staging.dataset_meta (id, version, "
+        "source_snapshot_uri, manifest_hash, generated_at, entity_count, "
+        "relation_count, fact_count, chunk_count, embedding_model, "
+        "embedding_dimensions) VALUES (1, "
+        + ", ".join([
+            sql_literal(manifest["dataset_version"]),
+            sql_literal(snapshot_uri),
+            sql_literal(manifest_hash),
+            sql_literal(manifest.get("generated_at")) + "::timestamptz"
+            if manifest.get("generated_at") else "NULL",
+            str(counts["entities"]), str(counts["relations"]),
+            str(counts["facts"]), str(counts["chunks"]),
+            sql_literal(embedding_model),
+            str(EMBEDDING_DIMENSIONS) if embedding_model else "NULL",
+        ]) + ");")
+    for table in ("sources", "entities", "entity_variants", "relations",
+                  "facts", "chunks"):
+        script.append(
+            f"SELECT setval(pg_get_serial_sequence("
+            f"'talewiki_staging.{table}', 'id'), "
+            f"COALESCE((SELECT MAX(id) FROM talewiki_staging.{table}), 1));")
+    script.append("COMMIT;")
+    script.append("ANALYZE talewiki_staging.entities;")
+    script.append("ANALYZE talewiki_staging.chunks;")
+    script.append("ANALYZE talewiki_staging.relations;")
+    run_psql("\n".join(script) + "\n")
+
+
+def validate_staging(manifest, expected_embeddings, max_schema_mb):
+    query = """
+    SELECT json_build_object(
+      'entities', (SELECT count(*) FROM talewiki_staging.entities),
+      'relations', (SELECT count(*) FROM talewiki_staging.relations),
+      'facts', (SELECT count(*) FROM talewiki_staging.facts),
+      'chunks', (SELECT count(*) FROM talewiki_staging.chunks),
+      'views', (SELECT count(*) FROM talewiki_staging.view_projections),
+      'embeddings', (SELECT count(*) FROM talewiki_staging.entity_embeddings),
+      'public_old', (SELECT count(*) FROM talewiki_staging.entities
+                     WHERE visibility = 'public'
+                       AND freshness IN ('old', 'archive')),
+      'schema_bytes', (SELECT COALESCE(sum(pg_total_relation_size(c.oid)), 0)
+                       FROM pg_class c
+                       JOIN pg_namespace n ON n.oid = c.relnamespace
+                       WHERE n.nspname = 'talewiki_staging'
+                         AND c.relkind IN ('r', 'i', 'm'))
+    );
+    """
+    output = run_psql(query, tuples_only=True).strip()
+    try:
+        stats = json.loads(output.splitlines()[-1])
+    except (ValueError, IndexError) as exc:
+        raise IngestError(f"unexpected staging validation output: {output[:200]}") from exc
+    counts = manifest["counts"]
+    for key in ("entities", "relations", "facts", "chunks", "views"):
+        if stats.get(key) != counts[key]:
+            raise IngestError(
+                f"staging {key} count {stats.get(key)} != manifest {counts[key]}")
+    if stats.get("embeddings") != expected_embeddings:
+        raise IngestError(
+            f"staging embedding count {stats.get('embeddings')} "
+            f"!= expected {expected_embeddings}")
+    if stats.get("public_old"):
+        raise IngestError("staging contains public old/archive entities")
+    schema_mb = (stats.get("schema_bytes") or 0) / (1024 * 1024)
+    if schema_mb > max_schema_mb:
+        raise IngestError(
+            f"staging schema is {schema_mb:.0f}MB, over the {max_schema_mb}MB "
+            "limit; active dataset left unchanged")
+    stats["schema_mb"] = round(schema_mb, 1)
+    stats["schema_size_warning"] = schema_mb > 350
+    return stats
+
+
+def swap_active():
+    run_psql("""
+    BEGIN;
+    SET LOCAL lock_timeout = '30s';
+    DROP SCHEMA IF EXISTS talewiki_old CASCADE;
+    DO $$
+    BEGIN
+        IF EXISTS (SELECT 1 FROM pg_namespace WHERE nspname = 'talewiki_active') THEN
+            ALTER SCHEMA talewiki_active RENAME TO talewiki_old;
+        END IF;
+    END
+    $$;
+    ALTER SCHEMA talewiki_staging RENAME TO talewiki_active;
+    SELECT talewiki_admin.grant_reader('talewiki_active');
+    COMMIT;
+    DROP SCHEMA IF EXISTS talewiki_old CASCADE;
+    """)
+
+
+# --- main ---------------------------------------------------------------------
+
+def ingest(snapshot_url, dataset_version=None, allow_missing_embeddings=False,
+           dry_run=False, embedding_model=None, max_schema_mb=900,
+           migrations_dir=HERE / "migrations", workdir=None) -> dict:
+    embedding_model = embedding_model or os.environ.get(
+        "GEMINI_EMBEDDING_MODEL", DEFAULT_EMBEDDING_MODEL)
+    with tempfile.TemporaryDirectory(prefix="talewiki-ingest-") as tmp:
+        work = Path(workdir) if workdir else Path(tmp)
+        work.mkdir(parents=True, exist_ok=True)
+        snapshot_dir = fetch_snapshot(snapshot_url, work)
+        report = validate_snapshot(snapshot_dir)
+        if not report["ok"]:
+            raise IngestError("snapshot validation failed: "
+                              + "; ".join(report["errors"][:10]))
+        manifest, records = load_snapshot(snapshot_dir)
+        if dataset_version and dataset_version != manifest["dataset_version"]:
+            raise IngestError(
+                f"dataset_version {dataset_version!r} does not match the "
+                f"snapshot manifest {manifest['dataset_version']!r}")
+        public_count = sum(1 for e in records["entities.jsonl"]
+                           if e["visibility"] == "public")
+        api_key = os.environ.get("GEMINI_API_KEY")
+        if dry_run:
+            return {
+                "dry_run": True,
+                "dataset_version": manifest["dataset_version"],
+                "counts": manifest["counts"],
+                "public_entities": public_count,
+                "embeddings": "would generate" if api_key else
+                              ("skipped (allowed)" if allow_missing_embeddings
+                               else "missing GEMINI_API_KEY"),
+                "embedding_model": embedding_model if api_key else None,
+                "warnings": report["warnings"],
+            }
+        if api_key:
+            embeddings = fetch_embeddings(
+                records["entities.jsonl"], api_key, embedding_model)
+            used_model = embedding_model
+        elif allow_missing_embeddings:
+            embeddings, used_model = {}, None
+        else:
+            raise IngestError(
+                "GEMINI_API_KEY is not set; refusing to publish a dataset "
+                "without embeddings (pass --allow-missing-embeddings only "
+                "for fixtures)")
+        load_staging(records, manifest, snapshot_url, embeddings, used_model,
+                     Path(migrations_dir), work)
+        stats = validate_staging(manifest, len(embeddings), max_schema_mb)
+        swap_active()
+        return {
+            "dry_run": False,
+            "dataset_version": manifest["dataset_version"],
+            "counts": manifest["counts"],
+            "embeddings": len(embeddings),
+            "embedding_model": used_model,
+            "staging": stats,
+            "warnings": report["warnings"],
+        }
+
+
+def main(argv=None):
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--snapshot-url", required=True,
+                        help="https:// or gs:// archive URL, or local path")
+    parser.add_argument("--dataset-version",
+                        help="expected dataset version; must match the manifest")
+    parser.add_argument("--allow-missing-embeddings", action="store_true",
+                        help="publish without embeddings (fixtures only)")
+    parser.add_argument("--dry-run", action="store_true",
+                        help="fetch and validate only; no database or API calls")
+    parser.add_argument("--embedding-model",
+                        help="default: $GEMINI_EMBEDDING_MODEL or "
+                             + DEFAULT_EMBEDDING_MODEL)
+    parser.add_argument("--max-schema-mb", type=int, default=900)
+    args = parser.parse_args(argv)
+    try:
+        result = ingest(
+            args.snapshot_url, args.dataset_version,
+            args.allow_missing_embeddings, args.dry_run,
+            args.embedding_model, args.max_schema_mb)
+    except IngestError as exc:
+        print(json.dumps({"ok": False, "error": redact(str(exc))},
+                         ensure_ascii=False), file=sys.stderr)
+        return 1
+    print(json.dumps({"ok": True, **result}, ensure_ascii=False, indent=2))
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

@@ -1,0 +1,83 @@
+name: Ingest TaleWiki snapshot
+
+# Manual-only: loads a knowledge snapshot into Neon staging, validates it,
+# generates entity embeddings, then swaps it in as talewiki_active.
+# See docs/talewiki-redesign.md. Required secrets (names only):
+#   NEON_DATABASE_URL_DIRECT, GEMINI_API_KEY
+# snapshot_url accepts https:// or gs:// URLs of .tar.gz/.zip snapshot archives.
+# Google Cloud authentication uses Workload Identity Federation via
+# GCP_WORKLOAD_IDENTITY_PROVIDER and GCP_DEPLOY_SERVICE_ACCOUNT, with
+# NEXT_PUBLIC_FIREBASE_PROJECT_ID selecting the project. The ingest job grants
+# id-token: write and configures gcloud before downloading gs:// snapshots.
+on:
+  workflow_dispatch:
+    inputs:
+      snapshot_url:
+        description: Snapshot archive URL (https://...tar.gz)
+        required: true
+        type: string
+      dataset_version:
+        description: Expected dataset version (must match the snapshot manifest)
+        required: true
+        type: string
+      allow_missing_embeddings:
+        description: Publish without embeddings (fixtures only)
+        required: false
+        default: false
+        type: boolean
+
+permissions:
+  contents: read
+
+concurrency:
+  group: talewiki-ingest
+  cancel-in-progress: false
+
+jobs:
+  ingest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Install PostgreSQL client
+        run: |
+          if ! command -v psql >/dev/null; then
+            sudo apt-get update
+            sudo apt-get install -y --no-install-recommends postgresql-client
+          fi
+          psql --version
+      - name: Validate inputs
+        env:
+          SNAPSHOT_URL: ${{ inputs.snapshot_url }}
+          DATASET_VERSION: ${{ inputs.dataset_version }}
+        run: |
+          case "$SNAPSHOT_URL" in
+            https://*|gs://*) ;;
+            *) echo "snapshot_url must start with https:// or gs://" >&2; exit 1 ;;
+          esac
+          test -n "$DATASET_VERSION"
+      - uses: google-github-actions/auth@v3
+        with:
+          workload_identity_provider: ${{ vars.GCP_WORKLOAD_IDENTITY_PROVIDER }}
+          service_account: ${{ vars.GCP_DEPLOY_SERVICE_ACCOUNT }}
+          project_id: ${{ vars.NEXT_PUBLIC_FIREBASE_PROJECT_ID }}
+      - uses: google-github-actions/setup-gcloud@v3
+      - name: Ingest snapshot into Neon
+        env:
+          SNAPSHOT_URL: ${{ inputs.snapshot_url }}
+          DATASET_VERSION: ${{ inputs.dataset_version }}
+          ALLOW_MISSING_EMBEDDINGS: ${{ inputs.allow_missing_embeddings }}
+          NEON_DATABASE_URL_DIRECT: ${{ secrets.NEON_DATABASE_URL_DIRECT }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_EMBEDDING_MODEL: ${{ vars.GEMINI_EMBEDDING_MODEL }}
+        run: |
+          args=(--snapshot-url "$SNAPSHOT_URL" --dataset-version "$DATASET_VERSION")
+          if [ "$ALLOW_MISSING_EMBEDDINGS" = "true" ]; then
+            args+=(--allow-missing-embeddings)
+          fi
+          python3 tools/talewiki/ingest.py "${args[@]}"

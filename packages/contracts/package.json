@@ -6,6 +6,7 @@
     "./afetiria": "./src/afetiria.ts",
     "./shared-links": "./src/shared-links.ts",
     "./routes": "./src/routes.ts",
-    "./models": "./src/models.ts"
+    "./models": "./src/models.ts",
+    "./talewiki": "./src/talewiki.ts"
   }
 }

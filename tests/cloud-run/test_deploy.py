@@ -53,4 +53,20 @@ class DeploymentTest(unittest.TestCase):
   deploys=[c for c in calls if c['args'][:2]==['run','deploy']];self.assertEqual(len(deploys),1)
   self.assertFalse(Path(deploys[0]['envFile']).exists());self.assertFalse(any(c['args'][:3]==['secrets','versions','destroy'] for c in calls))
 
+ def test_talewiki_enabled_wires_secret_references_not_values(self):
+  result,calls=self.invoke({'UDM_TALEWIKI_ENABLED':'true','UDM_TALEWIKI_GLOBAL_DAILY_LIMIT':'300','UDM_TALEWIKI_GEMINI_MODEL':'gemini-3.5-flash-lite'})
+  self.assertEqual(result.returncode,0,result.stderr)
+  deploy=next(c for c in calls if c['args'][:2]==['run','deploy'])
+  secrets=deploy['args'][deploy['args'].index('--set-secrets')+1]
+  self.assertIn('UDM_TALEWIKI_DATABASE_URL=udm-talewiki-database-url:latest',secrets)
+  self.assertIn('UDM_TALEWIKI_GEMINI_API_KEY=udm-talewiki-gemini-api-key:latest',secrets)
+  self.assertEqual(deploy['env']['UDM_TALEWIKI_ENABLED'],'true')
+  self.assertEqual(deploy['env']['UDM_TALEWIKI_GLOBAL_DAILY_LIMIT'],'300')
+  self.assertNotIn('UDM_TALEWIKI_DATABASE_URL',deploy['env'])
+  self.assertNotIn('UDM_TALEWIKI_GEMINI_API_KEY',deploy['env'])
+ def test_talewiki_invalid_config_stops_before_cloud_calls(self):
+  for changes in [{'UDM_TALEWIKI_ENABLED':'yes'},{'UDM_TALEWIKI_GEMINI_MODEL':'../evil'},{'UDM_TALEWIKI_DATABASE_SECRET':'Bad Name'}]:
+   with self.subTest(changes=changes):
+    result,calls=self.invoke(changes);self.assertNotEqual(result.returncode,0);self.assertEqual(calls,[])
+
 if __name__=='__main__':unittest.main()

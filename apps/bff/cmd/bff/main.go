@@ -9,6 +9,7 @@ import (
 	httpadapter "github.com/firstTimeFreeNow/UDM/apps/bff/internal/adapter/http"
 	"github.com/firstTimeFreeNow/UDM/apps/bff/internal/application"
 	"github.com/firstTimeFreeNow/UDM/apps/bff/internal/config"
+	"github.com/firstTimeFreeNow/UDM/apps/bff/internal/talewiki"
 	"log"
 	"net"
 	"net/http"
@@ -36,7 +37,9 @@ func main() {
 		return nil
 	}}
 	service := application.New(appsscript.New(cfg, client), cache.New(), time.Now)
-	handler := httpadapter.New(cfg.Origins, service, firebase.New(cfg.Project, client, time.Now).Verify)
+	verifier := firebase.New(cfg.Project, client, time.Now)
+	handler := httpadapter.New(cfg.Origins, service, verifier.Verify)
+	handler.WithTaleWiki(taleWikiHandler(verifier))
 	port := os.Getenv("PORT")
 	if port == "" {
 		port = "8080"
@@ -54,4 +57,33 @@ func main() {
 	if e := server.ListenAndServe(); e != nil && e != http.ErrServerClosed {
 		log.Fatal("BFF server stopped unexpectedly")
 	}
+}
+
+// taleWikiHandler builds the optional TaleWiki module. When it is disabled
+// or misconfigured the module answers 503 and the rest of the BFF keeps
+// working. Configuration values are never logged.
+func taleWikiHandler(verifier interface {
+	VerifyWithProvider(context.Context, string) (string, string, error)
+}) http.Handler {
+	cfg, ok := config.LoadTaleWiki(os.Getenv)
+	if !ok {
+		log.Print("TaleWiki configuration is invalid; module disabled")
+		cfg.Enabled = false
+		return talewiki.New(cfg, nil, nil, verifier.VerifyWithProvider)
+	}
+	if !cfg.Active() {
+		return talewiki.New(cfg, nil, nil, verifier.VerifyWithProvider)
+	}
+	store, err := talewiki.NewPGStore(context.Background(), cfg.DatabaseURL)
+	if err != nil {
+		log.Print("TaleWiki database configuration is invalid; module disabled")
+		cfg.Enabled = false
+		return talewiki.New(cfg, nil, nil, verifier.VerifyWithProvider)
+	}
+	var gen talewiki.Generator
+	if cfg.GeminiAPIKey != "" {
+		gen = talewiki.NewGeminiClient(cfg.GeminiAPIKey, cfg.GeminiModel, cfg.EmbeddingModel,
+			&http.Client{Timeout: 55 * time.Second})
+	}
+	return talewiki.New(cfg, store, gen, verifier.VerifyWithProvider)
 }

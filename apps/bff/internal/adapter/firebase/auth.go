@@ -84,28 +84,36 @@ func (v *tokenVerifier) key(ctx context.Context, kid string) (*rsa.PublicKey, er
 
 // Follows Firebase's RS256 ID-token verification requirements; no client claim grants a role.
 func (v *tokenVerifier) Verify(ctx context.Context, token string) (string, error) {
+	uid, _, err := v.VerifyWithProvider(ctx, token)
+	return uid, err
+}
+
+// VerifyWithProvider additionally returns the firebase.sign_in_provider
+// claim (e.g. "google.com"), or "" when the claim is absent. The provider
+// is only meaningful after the signature check below succeeds.
+func (v *tokenVerifier) VerifyWithProvider(ctx context.Context, token string) (string, string, error) {
 	deny := domain.Failure("AUTH_REQUIRED")
 	if len(token) == 0 || len(token) > 16000 {
-		return "", deny
+		return "", "", deny
 	}
 	parts := strings.Split(token, ".")
 	if len(parts) != 3 {
-		return "", deny
+		return "", "", deny
 	}
 	headerBytes, e := base64.RawURLEncoding.DecodeString(parts[0])
 	if e != nil {
-		return "", deny
+		return "", "", deny
 	}
 	var h struct {
 		Alg string `json:"alg"`
 		Kid string `json:"kid"`
 	}
 	if json.Unmarshal(headerBytes, &h) != nil || h.Alg != "RS256" || h.Kid == "" || len(h.Kid) > 256 {
-		return "", deny
+		return "", "", deny
 	}
 	raw, e := base64.RawURLEncoding.DecodeString(parts[1])
 	if e != nil {
-		return "", deny
+		return "", "", deny
 	}
 	var claims struct {
 		Audience string `json:"aud"`
@@ -114,27 +122,30 @@ func (v *tokenVerifier) Verify(ctx context.Context, token string) (string, error
 		Expires  *int64 `json:"exp"`
 		Issued   *int64 `json:"iat"`
 		AuthTime *int64 `json:"auth_time"`
+		Firebase struct {
+			SignInProvider string `json:"sign_in_provider"`
+		} `json:"firebase"`
 	}
 	if json.Unmarshal(raw, &claims) != nil || claims.Audience != v.project || claims.Issuer != "https://securetoken.google.com/"+v.project || claims.Subject == "" || len(claims.Subject) > 128 || claims.Expires == nil || claims.Issued == nil || claims.AuthTime == nil {
-		return "", deny
+		return "", "", deny
 	}
 	now := v.now().Unix()
 	if *claims.Expires <= now-5 || *claims.Issued > now+5 || *claims.Issued <= 0 || *claims.AuthTime > now+5 || *claims.AuthTime <= 0 || *claims.Expires <= *claims.Issued {
-		return "", deny
+		return "", "", deny
 	}
 	key, e := v.key(ctx, h.Kid)
 	if e != nil {
-		return "", deny
+		return "", "", deny
 	}
 	signature, e := base64.RawURLEncoding.DecodeString(parts[2])
 	if e != nil {
-		return "", deny
+		return "", "", deny
 	}
 	hash := sha256.Sum256([]byte(parts[0] + "." + parts[1]))
 	if rsa.VerifyPKCS1v15(key, crypto.SHA256, hash[:], signature) != nil {
-		return "", deny
+		return "", "", deny
 	}
-	return claims.Subject, nil
+	return claims.Subject, claims.Firebase.SignInProvider, nil
 }
 
 func New(project string, client *http.Client, now func() time.Time) *tokenVerifier {

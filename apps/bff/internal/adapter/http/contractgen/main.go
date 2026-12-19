@@ -10,15 +10,50 @@ import (
 	"strings"
 )
 
+type parameter struct {
+	Name   string `json:"name"`
+	In     string `json:"in"`
+	Schema struct {
+		Ref    string `json:"$ref"`
+		Type   string `json:"type"`
+		Format string `json:"format"`
+	} `json:"schema"`
+}
+
+// goType mirrors the types oapi-codegen uses for path parameters in the
+// generated ServerInterface.
+func (p parameter) goType() string {
+	if p.Schema.Ref != "" {
+		parts := strings.Split(p.Schema.Ref, "/")
+		return parts[len(parts)-1]
+	}
+	switch p.Schema.Type {
+	case "integer":
+		if p.Schema.Format == "int64" {
+			return "int64"
+		}
+		return "int"
+	case "number":
+		if p.Schema.Format == "float" {
+			return "float32"
+		}
+		return "float64"
+	case "boolean":
+		return "bool"
+	default:
+		return "string"
+	}
+}
+
 func main() {
 	raw, err := os.ReadFile(os.Args[1])
 	must(err)
 	var spec struct {
 		Paths map[string]map[string]struct {
-			OperationID string `json:"operationId"`
-			Action      string `json:"x-udm-action"`
-			View        string `json:"x-udm-view"`
-			Parameters  []any  `json:"parameters"`
+			OperationID string      `json:"operationId"`
+			Action      string      `json:"x-udm-action"`
+			View        string      `json:"x-udm-view"`
+			Parameters  []parameter `json:"parameters"`
 		} `json:"paths"`
 	}
 	must(json.Unmarshal(raw, &spec))
@@ -29,9 +64,23 @@ func main() {
 				routes = append(routes, fmt.Sprintf("%q: {Action: %q, View: %q},", strings.ToUpper(method)+" "+path, op.Action, op.View))
 			}
 			name := strings.ToUpper(op.OperationID[:1]) + op.OperationID[1:]
+			// oapi-codegen passes path parameters as individual arguments
+			// and query/header parameters as a <Operation>Params struct.
+			var args []string
+			hasParamsStruct := false
+			for _, p := range op.Parameters {
+				if p.In == "path" {
+					args = append(args, "_ "+p.goType())
+				} else {
+					hasParamsStruct = true
+				}
+			}
+			if hasParamsStruct {
+				args = append(args, "_ "+name+"Params")
+			}
 			params := ""
-			if len(op.Parameters) > 0 {
-				params = ", _ " + name + "Params"
+			if len(args) > 0 {
+				params = ", " + strings.Join(args, ", ")
 			}
 			methods = append(methods, fmt.Sprintf("func (h *APIHandler) %s(w http.ResponseWriter, r *http.Request%s) { h.handleHTTP(w,r) }", name, params))
 		}
