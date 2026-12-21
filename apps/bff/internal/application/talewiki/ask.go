@@ -71,11 +71,15 @@ func (s *Service) PrepareAsk(ctx context.Context, uid string, req AskRequest) (*
 		// Embedding failure degrades to keyword/relation candidates.
 		embedding, _ = s.gen.Embed(ctx, req.Question)
 	}
-	candidates, datasetVersion, err := s.store.Candidates(
-		ctx, req.Question, embedding, s.cfg.EmbeddingModel, includeOld, 8)
+	// Fetch more than the context budget so SelectCandidates can drop
+	// weak and relation-only candidates instead of filling all eight
+	// slots with whatever ranked eighth.
+	ranked, datasetVersion, err := s.store.Candidates(
+		ctx, req.Question, embedding, s.cfg.EmbeddingModel, includeOld, 12)
 	if err != nil {
 		return nil, err
 	}
+	candidates := SelectCandidates(ranked, 8)
 
 	prepared = true
 	return &AskSession{service: s, uid: uid, request: req, candidates: candidates, datasetVersion: datasetVersion, usage: usage, includeOld: includeOld, release: release}, nil

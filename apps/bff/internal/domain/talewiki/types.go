@@ -114,6 +114,13 @@ type Relation struct {
 type Candidate struct {
 	EntityRef
 	NumericID int64
+	// Score is the ranking score that ordered this candidate (higher is
+	// more relevant) and MatchedBy names the signals that produced it:
+	// exact_name, alias, partial_name, similar_name, full_text,
+	// embedding or relation. Both are internal ranking metadata; they
+	// are not part of the client contract.
+	Score     float64
+	MatchedBy []string
 	Chunks    []Chunk
 	Relations []Relation
 	Sources   []Source
