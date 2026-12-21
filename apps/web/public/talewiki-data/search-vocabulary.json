@@ -32,6 +32,31 @@
    "observed": "2026-04-01",
    "url": "http://talesweaver.nexon.co.jp/notice/event.aspx?no=154955"
   },
+  "O4": {
+   "name": "公式 特別宝箱「ミネの財宝ボックス」（ユキダルマン族の特製ポーション／イルミネーション祭りのドリンク）",
+   "observed": "2026-04-01",
+   "url": "https://talesweaver.nexon.co.jp/notice/notice.aspx?no=154961"
+  },
+  "O5": {
+   "name": "公式 水曜特別定期コンテンツ「水曜日の異変」（守護者のためのポーション）",
+   "observed": "2017-06-21",
+   "url": "https://talesweaver.nexon.co.jp/notice/notice.aspx?no=148833"
+  },
+  "O6": {
+   "name": "公式 ランダム型宝箱アイテム（アビリティマジックルーレット）",
+   "observed": "2026-12-02",
+   "url": "https://talesweaver.nexon.co.jp/itemshop/random02.aspx"
+  },
+  "O7": {
+   "name": "公式質問掲示板 熊アナイスでのバーニング（アクィ使用例）",
+   "observed": "2026-09-20",
+   "url": "https://talesweaver.nexon.co.jp/community/qa/detail.aspx?no=10506"
+  },
+  "O8": {
+   "name": "公式 開発者ノート レリックの拡張と新規レリック強化システム",
+   "observed": "2025-08-13",
+   "url": "http://talesweaver.nexon.co.jp/notice/newest.aspx?no=154814&p=16"
+  },
   "P1": {
    "name": "PixelWatch指示（2026-12-22）",
    "observed": "2026-12-22",
@@ -52,6 +77,11 @@
    "observed": "2025-12-27",
    "url": "https://jbbs.shitaraba.net/bbs/read.cgi/game/30348/1640146679/682-726"
   },
+  "S3": {
+   "name": "したらば テイルズ総合雑談スレ Part34（アクィ／オグ使用例）",
+   "observed": "2026-12-22",
+   "url": "https://jbbs.shitaraba.net/bbs/read.cgi/game/30348/1783683432/93-143"
+  },
   "V1": {
    "name": "VIP Wiki 装備基準表",
    "observed": "2026-12-21",
@@ -66,6 +96,16 @@
    "name": "VIP Wiki テシスコア",
    "observed": "2026-12-21",
    "url": "https://erumisutoburvip.swiki.jp/index.php?cmd=backup&page=%E3%83%86%E3%82%B7%E3%82%B9%E3%82%B3%E3%82%A2&age=8&action=visualdiff"
+  },
+  "V4": {
+   "name": "VIP Wiki アナイス（魔法人形型／破壊精霊型／守護精霊型）",
+   "observed": "2026-12-22",
+   "url": "http://wikiwiki.jp/misutoburvip/%E3%82%A2%E3%83%8A%E3%82%A4%E3%82%B9"
+  },
+  "V5": {
+   "name": "VIP Wiki 装備基準表（上限255／上限600）",
+   "observed": "2026-12-22",
+   "url": "https://erumisutoburvip.swiki.jp/index.php?cmd=backup&page=%E8%A3%85%E5%82%99%E5%9F%BA%E6%BA%96%E8%A1%A8&age=18&action=visualdiff"
   }
  },
  "vocabulary": [
@@ -90,11 +130,10 @@
   },
   {
    "confidence": "multi",
-   "expansion": "ハード難易度（ステータス表記ではHack、ユーザーの呼称）",
+   "expansion": "ハード難易度",
    "sources": [
     "N2",
-    "O1",
-    "P1"
+    "O1"
    ],
    "term": "H"
   },
@@ -398,99 +437,56 @@
   },
   {
    "confidence": "single",
-   "expansion": "異界の峡谷防衛戦（略称は懲役）",
+   "expansion": "異界の峡谷防衛戦（略称は懲役。正式表記は峡谷）",
    "sources": [
     "P1"
    ],
    "term": "渓谷"
   },
   {
-   "confidence": "single",
+   "confidence": "multi",
    "expansion": "イルミネーション祭りのドリンク",
    "sources": [
-    "P1"
+    "P1",
+    "O4"
    ],
    "term": "イルミ"
   },
   {
-   "confidence": "single",
-   "expansion": "ユキダルマンポーション、もしくはNPCのユキダルマン",
+   "confidence": "multi",
+   "expansion": "ユキダルマン族の特製ポーション、もしくはNPCユキダルマン族の長",
    "sources": [
-    "P1"
+    "P1",
+    "O4"
    ],
    "term": "雪だるま"
   },
   {
-   "confidence": "single",
-   "expansion": "水曜日にイベントでもらえる守護者のためのポーション",
+   "confidence": "multi",
+   "expansion": "守護者のためのポーション（水曜日の異変の報酬）",
    "sources": [
-    "P1"
+    "P1",
+    "O5"
    ],
    "term": "水P"
   },
   {
-   "confidence": "single",
+   "confidence": "multi",
    "expansion": "アビリティマジックルーレット",
    "sources": [
-    "P1"
+    "P1",
+    "O6"
    ],
    "term": "アビマジ"
   },
   {
-   "confidence": "single",
-   "expansion": "アビス地下要塞でコアボックスを集める行為",
+   "confidence": "multi",
+   "expansion": "アークロン地下要塞での雑魚狩り（アビスコアボックス等を集める行為）",
    "sources": [
-    "P1"
+    "P1",
+    "N2"
    ],
    "term": "地下労働"
-  },
-  {
-   "confidence": "single",
-   "expansion": "Stab（ステータス表記、ユーザーの呼称）",
-   "sources": [
-    "P1"
-   ],
-   "term": "S"
-  },
-  {
-   "confidence": "single",
-   "expansion": "Int（ステータス表記、ユーザーの呼称）",
-   "sources": [
-    "P1"
-   ],
-   "term": "I"
-  },
-  {
-   "confidence": "single",
-   "expansion": "MR（ステータス表記、ユーザーの呼称）",
-   "sources": [
-    "P1"
-   ],
-   "term": "M"
-  },
-  {
-   "confidence": "single",
-   "expansion": "Def（ステータス表記、ユーザーの呼称）",
-   "sources": [
-    "P1"
-   ],
-   "term": "F"
-  },
-  {
-   "confidence": "single",
-   "expansion": "Dex（ステータス表記、ユーザーの呼称）",
-   "sources": [
-    "P1"
-   ],
-   "term": "X"
-  },
-  {
-   "confidence": "single",
-   "expansion": "Agi（ステータス表記、ユーザーの呼称）",
-   "sources": [
-    "P1"
-   ],
-   "term": "A"
   },
   {
    "confidence": "single",
@@ -515,44 +511,82 @@
     "P1"
    ],
    "term": "XA"
+  },
+  {
+   "confidence": "multi",
+   "expansion": "エオニス・ラピス／ルイナ・ラピス／ジェネロ・ラピス（文脈で異なる）",
+   "sources": [
+    "O1",
+    "N1"
+   ],
+   "term": "ラピス"
+  },
+  {
+   "confidence": "multi",
+   "expansion": "エクリプスボス討伐戦等の討伐系コンテンツ（文脈で異なる）",
+   "sources": [
+    "B1",
+    "S2"
+   ],
+   "term": "討伐"
+  },
+  {
+   "confidence": "multi",
+   "expansion": "アクィルス装備",
+   "sources": [
+    "O7",
+    "S3"
+   ],
+   "term": "アクィ"
+  },
+  {
+   "confidence": "single",
+   "expansion": "インクリ上限255の装備（部位により異なる）",
+   "sources": [
+    "V5"
+   ],
+   "term": "上限255"
+  },
+  {
+   "confidence": "single",
+   "expansion": "インクリ上限600の装備（主にエフェクト）",
+   "sources": [
+    "V5"
+   ],
+   "term": "上限600"
+  },
+  {
+   "confidence": "multi",
+   "expansion": "リンゴの島／リンゴの島のボス（文脈で異なる）",
+   "sources": [
+    "N1",
+    "S3"
+   ],
+   "term": "リンゴ"
+  },
+  {
+   "confidence": "multi",
+   "expansion": "プラバ防衛戦／プラバ前哨基地（文脈で異なる）",
+   "sources": [
+    "O1",
+    "N2"
+   ],
+   "term": "プラバ"
+  },
+  {
+   "confidence": "multi",
+   "expansion": "神鳥のレリック／ルナリアレリック／太陽のレリック／古代レリックの聖域（文脈で異なる）",
+   "sources": [
+    "O8",
+    "N2"
+   ],
+   "term": "レリック"
   }
  ],
  "held": [
   {
-   "reason": "エオニス・ラピス／ルイナ・ラピスの双方を指し得る",
-   "term": "ラピス"
-  },
-  {
-   "reason": "エクリプスボス討伐戦／別動隊討伐等、意味が割れる",
-   "term": "討伐"
-  },
-  {
-   "reason": "単一出典（アクィルス装備と推定）",
-   "term": "アクィ"
-  },
-  {
-   "reason": "単一出典（オーグメントと推定）",
-   "term": "オグ"
-  },
-  {
-   "reason": "対応実体が部位ごとに異なる",
-   "term": "上限255／上限600"
-  },
-  {
-   "reason": "リンゴの島／リンゴボス、意味が割れる",
-   "term": "リンゴ"
-  },
-  {
-   "reason": "プラバ防衛戦／プラバ前哨基地、意味が割れる",
-   "term": "プラバ"
-  },
-  {
-   "reason": "単独では対応先が割れる",
-   "term": "レリック"
-  },
-  {
-   "reason": "単一出典（ロアミニと推定）",
-   "term": "ロア"
+   "reason": "単独では一般語・難易度表記等と衝突するため登録しない。複合表記SHIM/FXA/XAのみ登録。H単独はハード難易度",
+   "term": "単文字ステータス表記（S/I/M/F/X/A単独）"
   }
  ]
 }
