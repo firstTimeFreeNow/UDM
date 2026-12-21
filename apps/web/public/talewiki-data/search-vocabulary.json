@@ -1,0 +1,471 @@
+{
+ "generatedAt": "2026-12-21",
+ "note": "単一実体に紐づかない略語・概念語。検索・質問の語抽出で expansion へ展開する。",
+ "sources": {
+  "B1": {
+   "name": "ブログ zのこと",
+   "observed": "2026-10-03",
+   "url": "https://zchan.doorblog.jp/archives/2026-10-03.html"
+  },
+  "N1": {
+   "name": "note 復帰記事",
+   "observed": "2026-12-21",
+   "url": "https://note.com/kkzk_sosyage/n/n8db0dfb23b0d"
+  },
+  "N2": {
+   "name": "note 初心者・復帰者さん向け雑記",
+   "observed": "2026-09-11",
+   "url": "https://note.com/mimei_tw/n/nf8a5100430ee"
+  },
+  "O1": {
+   "name": "公式 2026-06-17アップデート",
+   "observed": "2026-06-17",
+   "url": "https://talesweaver.nexon.co.jp/notice/newest.aspx?no=155031"
+  },
+  "O2": {
+   "name": "公式 2026-09-02アップデート",
+   "observed": "2026-09-02",
+   "url": "http://talesweaver.nexon.co.jp/notice/update.aspx?no=155082"
+  },
+  "O3": {
+   "name": "公式 22周年イベント",
+   "observed": "2026-04-01",
+   "url": "http://talesweaver.nexon.co.jp/notice/event.aspx?no=154955"
+  },
+  "S1": {
+   "name": "したらば テイルズ総合雑談スレ Part33",
+   "observed": "2026-12-21",
+   "url": "https://jbbs.shitaraba.net/bbs/read.cgi/game/30348/1759567223/466-n"
+  },
+  "S2": {
+   "name": "したらば イベント関連スレ part138",
+   "observed": "2025-12-27",
+   "url": "https://jbbs.shitaraba.net/bbs/read.cgi/game/30348/1640146679/682-726"
+  },
+  "V1": {
+   "name": "VIP Wiki 装備基準表",
+   "observed": "2026-12-21",
+   "url": "https://erumisutoburvip.swiki.jp/index.php?cmd=backup&page=%E8%A3%85%E5%82%99%E5%9F%BA%E6%BA%96%E8%A1%A8&age=18&action=visualdiff"
+  },
+  "V2": {
+   "name": "VIP Wiki 金策",
+   "observed": "2026-12-21",
+   "url": "https://erumisutoburvip.swiki.jp/index.php?cmd=backup&page=%E9%87%91%E7%AD%96&age=13&action=visualdiff"
+  },
+  "V3": {
+   "name": "VIP Wiki テシスコア",
+   "observed": "2026-12-21",
+   "url": "https://erumisutoburvip.swiki.jp/index.php?cmd=backup&page=%E3%83%86%E3%82%B7%E3%82%B9%E3%82%B3%E3%82%A2&age=8&action=visualdiff"
+  }
+ },
+ "vocabulary": [
+  {
+   "confidence": "multi",
+   "expansion": "テイルズウィーバー",
+   "sources": [
+    "N1",
+    "N2",
+    "S1"
+   ],
+   "term": "TW"
+  },
+  {
+   "confidence": "multi",
+   "expansion": "ノーマル難易度",
+   "sources": [
+    "N2",
+    "S2"
+   ],
+   "term": "N"
+  },
+  {
+   "confidence": "multi",
+   "expansion": "ハード難易度",
+   "sources": [
+    "N2",
+    "O1"
+   ],
+   "term": "H"
+  },
+  {
+   "confidence": "multi",
+   "expansion": "EXモード",
+   "sources": [
+    "V3",
+    "N2",
+    "O1"
+   ],
+   "term": "EX"
+  },
+  {
+   "confidence": "multi",
+   "expansion": "コアボックス",
+   "sources": [
+    "V3",
+    "N2"
+   ],
+   "term": "コアボ"
+  },
+  {
+   "confidence": "multi",
+   "expansion": "テシスコアダンジョン",
+   "sources": [
+    "V3",
+    "N2"
+   ],
+   "term": "コアダン"
+  },
+  {
+   "confidence": "multi",
+   "expansion": "テシスコアダンジョン",
+   "sources": [
+    "V3",
+    "N2"
+   ],
+   "term": "コアダンジョン"
+  },
+  {
+   "confidence": "multi",
+   "expansion": "コアの粉（テシスコア文脈）",
+   "sources": [
+    "V3",
+    "N2"
+   ],
+   "term": "粉"
+  },
+  {
+   "confidence": "multi",
+   "expansion": "コアの結晶（テシスコア文脈）",
+   "sources": [
+    "V3",
+    "N2"
+   ],
+   "term": "結晶"
+  },
+  {
+   "confidence": "multi",
+   "expansion": "マーキュリアルテシスコア",
+   "sources": [
+    "N2",
+    "O1"
+   ],
+   "term": "マキュコア"
+  },
+  {
+   "confidence": "multi",
+   "expansion": "オルリー防衛戦",
+   "sources": [
+    "S1",
+    "O1"
+   ],
+   "term": "オルリー"
+  },
+  {
+   "confidence": "multi",
+   "expansion": "ELSO",
+   "sources": [
+    "B1",
+    "N2",
+    "O1"
+   ],
+   "term": "エルソ"
+  },
+  {
+   "confidence": "multi",
+   "expansion": "NEXONポイント",
+   "sources": [
+    "V2",
+    "N1"
+   ],
+   "term": "NP"
+  },
+  {
+   "confidence": "multi",
+   "expansion": "オープンマーケット",
+   "sources": [
+    "V1",
+    "S1",
+    "N1"
+   ],
+   "term": "OM"
+  },
+  {
+   "confidence": "multi",
+   "expansion": "インクリース系強化",
+   "sources": [
+    "S1",
+    "V1",
+    "O3"
+   ],
+   "term": "インクリ"
+  },
+  {
+   "confidence": "multi",
+   "expansion": "エフェクト装備",
+   "sources": [
+    "S1",
+    "V1"
+   ],
+   "term": "エフェ"
+  },
+  {
+   "confidence": "multi",
+   "expansion": "プシーキーAF",
+   "sources": [
+    "N2",
+    "V1"
+   ],
+   "term": "プシAF"
+  },
+  {
+   "confidence": "multi",
+   "expansion": "アカドラトアーティファクト系",
+   "sources": [
+    "V1",
+    "V2"
+   ],
+   "term": "アカドAF"
+  },
+  {
+   "confidence": "multi",
+   "expansion": "コラボレーションアーティファクト",
+   "sources": [
+    "V1",
+    "N2"
+   ],
+   "term": "コラボAF"
+  },
+  {
+   "confidence": "multi",
+   "expansion": "インファーナル装備",
+   "sources": [
+    "V1",
+    "N2",
+    "S1"
+   ],
+   "term": "インファ"
+  },
+  {
+   "confidence": "single",
+   "expansion": "エンキリア装備",
+   "sources": [
+    "N2"
+   ],
+   "term": "エンキ"
+  },
+  {
+   "confidence": "multi",
+   "expansion": "配布装備（主にインファーナル／真エンキリア）",
+   "sources": [
+    "V1",
+    "N2"
+   ],
+   "term": "配布"
+  },
+  {
+   "confidence": "multi",
+   "expansion": "コラボレーション装備",
+   "sources": [
+    "V1",
+    "N2"
+   ],
+   "term": "コラボ"
+  },
+  {
+   "confidence": "multi",
+   "expansion": "共通スキル",
+   "sources": [
+    "N1",
+    "N2"
+   ],
+   "term": "共通"
+  },
+  {
+   "confidence": "multi",
+   "expansion": "改・共通スキル",
+   "sources": [
+    "N2",
+    "V2"
+   ],
+   "term": "改共通"
+  },
+  {
+   "confidence": "multi",
+   "expansion": "改・覚醒の秘薬",
+   "sources": [
+    "V2",
+    "N2"
+   ],
+   "term": "改覚醒"
+  },
+  {
+   "confidence": "multi",
+   "expansion": "改・信頼の薬",
+   "sources": [
+    "V2",
+    "N2"
+   ],
+   "term": "改信頼"
+  },
+  {
+   "confidence": "multi",
+   "expansion": "ハッピーアワー",
+   "sources": [
+    "S1",
+    "O3"
+   ],
+   "term": "ハピアワ"
+  },
+  {
+   "confidence": "multi",
+   "expansion": "バーニングラッシュ",
+   "sources": [
+    "S1",
+    "N2"
+   ],
+   "term": "バーニング"
+  },
+  {
+   "confidence": "multi",
+   "expansion": "エルフィンタサーバー",
+   "sources": [
+    "S1",
+    "N2"
+   ],
+   "term": "エル鯖"
+  },
+  {
+   "confidence": "multi",
+   "expansion": "エルフィンタサーバー",
+   "sources": [
+    "S1",
+    "N2"
+   ],
+   "term": "エル"
+  },
+  {
+   "confidence": "single",
+   "expansion": "ローゼンバーグサーバー",
+   "sources": [
+    "S1"
+   ],
+   "term": "ロゼ"
+  },
+  {
+   "confidence": "multi",
+   "expansion": "アバター宝箱",
+   "sources": [
+    "S1",
+    "N2"
+   ],
+   "term": "アバ箱"
+  },
+  {
+   "confidence": "multi",
+   "expansion": "クリティカル",
+   "sources": [
+    "S1",
+    "N2"
+   ],
+   "term": "クリ"
+  }
+ ],
+ "held": [
+  {
+   "reason": "エオニス・ラピス／ルイナ・ラピスの双方を指し得る",
+   "term": "ラピス"
+  },
+  {
+   "reason": "エクリプスボス討伐戦／別動隊討伐等、意味が割れる",
+   "term": "討伐"
+  },
+  {
+   "reason": "単一出典（アクィルス装備と推定）",
+   "term": "アクィ"
+  },
+  {
+   "reason": "単一出典（オーグメントと推定）",
+   "term": "オグ"
+  },
+  {
+   "reason": "正式アイテム名を特定できず",
+   "term": "ビアヌ"
+  },
+  {
+   "reason": "対応実体が部位ごとに異なる",
+   "term": "上限255／上限600"
+  },
+  {
+   "reason": "リンゴの島／リンゴボス、意味が割れる",
+   "term": "リンゴ"
+  },
+  {
+   "reason": "プラバ防衛戦／プラバ前哨基地、意味が割れる",
+   "term": "プラバ"
+  },
+  {
+   "reason": "直近1年以内の単独使用を確認できず",
+   "term": "スフォ"
+  },
+  {
+   "reason": "異界の峡谷防衛戦／峡谷狩り場、意味が割れる",
+   "term": "峡谷"
+  },
+  {
+   "reason": "略称使用は未確認",
+   "term": "空虚"
+  },
+  {
+   "reason": "単独では対応先が割れる",
+   "term": "レリック"
+  },
+  {
+   "reason": "破壊型アナイスの略称確認が弱い",
+   "term": "破壊"
+  },
+  {
+   "reason": "単一出典",
+   "term": "熊"
+  },
+  {
+   "reason": "単一出典、正式名との対応未確認",
+   "term": "顎"
+  },
+  {
+   "reason": "単一出典（ロアミニと推定）",
+   "term": "ロア"
+  },
+  {
+   "reason": "直近確認不足（イソレットと推定）",
+   "term": "イソ"
+  },
+  {
+   "reason": "単一出典",
+   "term": "水P"
+  },
+  {
+   "reason": "単一出典",
+   "term": "イルミ"
+  },
+  {
+   "reason": "単一出典",
+   "term": "雪だるま"
+  },
+  {
+   "reason": "単一出典",
+   "term": "地下労働"
+  },
+  {
+   "reason": "正式名未特定",
+   "term": "アビマジ"
+  },
+  {
+   "reason": "単文字ステータス表記、対応を公式で一意に確認できず",
+   "term": "S／H／I／M／F／X／A"
+  },
+  {
+   "reason": "複合表記、展開形の公式裏取り不足",
+   "term": "SHIM／FXA／XA"
+  }
+ ]
+}
