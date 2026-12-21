@@ -96,3 +96,17 @@ func TestBuildPromptCapsRelationsAndSources(t *testing.T) {
 		t.Fatalf("sources not capped: %d", got)
 	}
 }
+
+func TestSystemPromptAsksForNaturalAnswer(t *testing.T) {
+	for _, want := range []string{
+		"結論", "出典一覧", "ロードマップ", "略語", "自然に聞き返す",
+		"代用せず", "無いと明言", "missing_inputs",
+		"出典番号", "現場の声", "実際のゲームでは", "本家韓国では",
+		"断定の強さ", "1NP＝1円", "10,000NP＝500億SEED", "週間SEED上限",
+		"外部取引価格は物差しに使わない",
+	} {
+		if !strings.Contains(systemPrompt, want) {
+			t.Fatalf("system prompt missing %q", want)
+		}
+	}
+}

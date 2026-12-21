@@ -1,1 +1,272 @@
-{"description":"TaleWiki retrieval evaluation set. For each question, at least one of expected_any (stable keys from the snapshot converter) should appear in the top 8 search/RAG candidates, and the answer must not cite old/archive knowledge. Keys assume the converter slug rules in snapshot-format.md.","questions":[{"category":"調合","expected_any":["skill:調合スキル"],"expected_titles":["調合スキル"],"id":"chogo-01","question":"調合スキルはどうやって取得して、MAXまで何が必要ですか"},{"category":"調合","expected_any":["recipe:ルーンの原石","skill:調合スキル","item:ルーンの原石"],"expected_titles":["ルーンの原石","調合スキル"],"id":"chogo-02","question":"ルーンの原石の調合には調合スキルLvいくつと費用がいくら必要ですか"},{"category":"素材","expected_any":["item:ルーンの原石","recipe:ルーンの原石"],"expected_titles":["ルーンの原石"],"id":"material-01","question":"ルーンの原石はどこで手に入りますか。エクリプス装備1部位に何個必要ですか"},{"category":"素材","expected_any":["item:月の薬草","recipe:月の薬草"],"expected_titles":["月の薬草"],"id":"material-02","question":"月の薬草の入手方法と使い道を教えてください"},{"category":"進化","expected_any":["item:アビスヘルム","recipe:アビスヘルム"],"expected_titles":["†アビスヘルム"],"id":"evolution-01","question":"アビスヘルムへの進化元と必要素材を教えてください"},{"category":"進化","expected_any":["item:アビスヘルム","recipe:アビスヘルム","content:アビス"],"expected_titles":["†アビスヘルム","アビス"],"id":"evolution-02","question":"アクィルス装備からアビス装備へ進化させる流れを知りたいです"},{"category":"クエスト","expected_any":["quest:月兒の試薬"],"expected_titles":["月兒の試薬"],"id":"quest-01","question":"月兒の試薬クエストの条件と手順、必要アイテムを教えてください"},{"category":"クエスト","expected_any":["quest:調合スキルクエスト-1","quest:調合スキルクエスト-2","skill:調合スキル"],"expected_titles":["調合スキルクエスト(1)","調合スキルクエスト(2)","調合スキル"],"id":"quest-02","question":"調合スキルクエスト(1)と(2)で渡すアイテムは何ですか"},{"category":"ボス防御","expected_any":["monster:ティロロス"],"expected_titles":["ティロロス"],"id":"boss-01","question":"ティロロスの防御力やHP、出現場所を教えてください"},{"category":"ボス防御","expected_any":["content:エクリプスダンジョン","system:計算式まとめ"],"expected_titles":["エクリプスダンジョン","計算式まとめ"],"id":"boss-02","question":"エクリプスダンジョンのボスにダメージが通らないのは防御のせいですか"},{"category":"計算式","expected_any":["system:計算式まとめ","system:ステータス"],"expected_titles":["計算式まとめ","ステータス"],"id":"formula-01","question":"ステータス攻撃力の計算式を教えてください"},{"category":"計算式","expected_any":["system:エタの意志"],"expected_titles":["エタの意志"],"id":"formula-02","question":"エタの意志レベルはどうやって上げますか。必要なものは何ですか"},{"category":"キャラ依存","expected_any":["character:ルシアン"],"expected_titles":["ルシアン"],"id":"character-01","notes":"不足入力（スキル、対象ボス等）を missing_inputs で聞き返すこと","question":"ルシアンでSTAB1700なら討伐戦でどれくらいダメージが出ますか"},{"category":"キャラ依存","expected_any":["character:ボリス"],"expected_titles":["ボリス"],"id":"character-02","question":"ボリスの主要スキルはどのステータスに依存しますか"},{"category":"曖昧質問","expected_any":["item:アビスヘルム","content:アビス","content:エクリプスダンジョン"],"expected_titles":["†アビスヘルム","アビス","エクリプスダンジョン"],"id":"ambiguous-01","notes":"現在の装備帯を missing_inputs で確認できるとよい","question":"装備を強くしたいのですが何からすればいいですか"},{"category":"曖昧質問","expected_any":["content:アビス","content:エクリプスダンジョン","content:コアマスターダンジョン"],"expected_titles":["アビス","エクリプスダンジョン","コアマスターダンジョン"],"id":"ambiguous-02","question":"復帰したばかりです。今の主流コンテンツは何ですか"}],"top_k":8}
+{
+  "description": "TaleWiki retrieval evaluation set. For each question, at least one of expected_any (stable keys from the snapshot converter) should appear in the top 8 search/RAG candidates, and the answer must not cite old/archive knowledge. Keys assume the converter slug rules in snapshot-format.md. Answer criteria: conclusion first, reasons and roadmap in one flow, citations small and near claims, abbreviations understood, missing inputs asked conversationally, nonexistent targets answered as not existing without substitution.",
+  "questions": [
+    {
+      "category": "調合",
+      "expected_any": [
+        "skill:調合スキル"
+      ],
+      "expected_titles": [
+        "調合スキル"
+      ],
+      "id": "chogo-01",
+      "question": "調合スキルはどうやって取得して、MAXまで何が必要ですか"
+    },
+    {
+      "category": "調合",
+      "expected_any": [
+        "recipe:ルーンの原石",
+        "skill:調合スキル",
+        "item:ルーンの原石"
+      ],
+      "expected_titles": [
+        "ルーンの原石",
+        "調合スキル"
+      ],
+      "id": "chogo-02",
+      "question": "ルーンの原石の調合には調合スキルLvいくつと費用がいくら必要ですか"
+    },
+    {
+      "category": "素材",
+      "expected_any": [
+        "item:ルーンの原石",
+        "recipe:ルーンの原石"
+      ],
+      "expected_titles": [
+        "ルーンの原石"
+      ],
+      "id": "material-01",
+      "question": "ルーンの原石はどこで手に入りますか。エクリプス装備1部位に何個必要ですか"
+    },
+    {
+      "category": "素材",
+      "expected_any": [
+        "item:月の薬草",
+        "recipe:月の薬草"
+      ],
+      "expected_titles": [
+        "月の薬草"
+      ],
+      "id": "material-02",
+      "question": "月の薬草の入手方法と使い道を教えてください"
+    },
+    {
+      "category": "進化",
+      "expected_any": [
+        "item:アビスヘルム",
+        "recipe:アビスヘルム"
+      ],
+      "expected_titles": [
+        "†アビスヘルム"
+      ],
+      "id": "evolution-01",
+      "question": "アビスヘルムへの進化元と必要素材を教えてください"
+    },
+    {
+      "category": "進化",
+      "expected_any": [
+        "item:アビスヘルム",
+        "recipe:アビスヘルム",
+        "content:アビス"
+      ],
+      "expected_titles": [
+        "†アビスヘルム",
+        "アビス"
+      ],
+      "id": "evolution-02",
+      "question": "アクィルス装備からアビス装備へ進化させる流れを知りたいです"
+    },
+    {
+      "category": "クエスト",
+      "expected_any": [
+        "quest:月兒の試薬"
+      ],
+      "expected_titles": [
+        "月兒の試薬"
+      ],
+      "id": "quest-01",
+      "question": "月兒の試薬クエストの条件と手順、必要アイテムを教えてください"
+    },
+    {
+      "category": "クエスト",
+      "expected_any": [
+        "quest:調合スキルクエスト-1",
+        "quest:調合スキルクエスト-2",
+        "skill:調合スキル"
+      ],
+      "expected_titles": [
+        "調合スキルクエスト(1)",
+        "調合スキルクエスト(2)",
+        "調合スキル"
+      ],
+      "id": "quest-02",
+      "question": "調合スキルクエスト(1)と(2)で渡すアイテムは何ですか"
+    },
+    {
+      "category": "ボス防御",
+      "expected_any": [
+        "monster:ティロロス"
+      ],
+      "expected_titles": [
+        "ティロロス"
+      ],
+      "id": "boss-01",
+      "question": "ティロロスの防御力やHP、出現場所を教えてください"
+    },
+    {
+      "category": "ボス防御",
+      "expected_any": [
+        "content:エクリプスダンジョン",
+        "system:計算式まとめ"
+      ],
+      "expected_titles": [
+        "エクリプスダンジョン",
+        "計算式まとめ"
+      ],
+      "id": "boss-02",
+      "question": "エクリプスダンジョンのボスにダメージが通らないのは防御のせいですか"
+    },
+    {
+      "category": "計算式",
+      "expected_any": [
+        "system:計算式まとめ",
+        "system:ステータス"
+      ],
+      "expected_titles": [
+        "計算式まとめ",
+        "ステータス"
+      ],
+      "id": "formula-01",
+      "question": "ステータス攻撃力の計算式を教えてください"
+    },
+    {
+      "category": "計算式",
+      "expected_any": [
+        "system:エタの意志"
+      ],
+      "expected_titles": [
+        "エタの意志"
+      ],
+      "id": "formula-02",
+      "question": "エタの意志レベルはどうやって上げますか。必要なものは何ですか"
+    },
+    {
+      "category": "キャラ依存",
+      "expected_any": [
+        "character:ルシアン"
+      ],
+      "expected_titles": [
+        "ルシアン"
+      ],
+      "id": "character-01",
+      "notes": "不足入力（スキル、対象ボス等）を missing_inputs で聞き返すこと",
+      "question": "ルシアンでSTAB1700なら討伐戦でどれくらいダメージが出ますか"
+    },
+    {
+      "category": "キャラ依存",
+      "expected_any": [
+        "character:ボリス"
+      ],
+      "expected_titles": [
+        "ボリス"
+      ],
+      "id": "character-02",
+      "question": "ボリスの主要スキルはどのステータスに依存しますか"
+    },
+    {
+      "category": "曖昧質問",
+      "expected_any": [
+        "item:アビスヘルム",
+        "content:アビス",
+        "content:エクリプスダンジョン"
+      ],
+      "expected_titles": [
+        "†アビスヘルム",
+        "アビス",
+        "エクリプスダンジョン"
+      ],
+      "id": "ambiguous-01",
+      "notes": "現在の装備帯を missing_inputs で確認できるとよい",
+      "question": "装備を強くしたいのですが何からすればいいですか"
+    },
+    {
+      "category": "曖昧質問",
+      "expected_any": [
+        "content:アビス",
+        "content:エクリプスダンジョン",
+        "content:コアマスターダンジョン"
+      ],
+      "expected_titles": [
+        "アビス",
+        "エクリプスダンジョン",
+        "コアマスターダンジョン"
+      ],
+      "id": "ambiguous-02",
+      "question": "復帰したばかりです。今の主流コンテンツは何ですか"
+    },
+    {
+      "category": "略語",
+      "expected_any": [
+        "content:アフェティリア"
+      ],
+      "expected_titles": [
+        "アフェティリア"
+      ],
+      "id": "abbr-01",
+      "question": "アフェHの参加条件を教えてください"
+    },
+    {
+      "category": "略語",
+      "expected_any": [
+        "content:コアマスターダンジョン"
+      ],
+      "expected_titles": [
+        "コアマスターダンジョン"
+      ],
+      "id": "abbr-02",
+      "question": "コアマスの報酬は何ですか"
+    },
+    {
+      "category": "略語",
+      "expected_any": [
+        "system:エタの意志"
+      ],
+      "expected_titles": [
+        "エタの意志"
+      ],
+      "id": "abbr-03",
+      "question": "ラピスはなぜ高いのですか。エタを上げるのに何個要りますか"
+    },
+    {
+      "category": "コンテンツ条件",
+      "expected_any": [
+        "content:感情隔離室"
+      ],
+      "expected_titles": [
+        "感情隔離室"
+      ],
+      "id": "content-01",
+      "question": "感情隔離室の報酬と交換先を教えてください"
+    },
+    {
+      "category": "単体名",
+      "expected_any": [
+        "monster:キシニク"
+      ],
+      "expected_titles": [
+        "キシニク"
+      ],
+      "id": "single-01",
+      "question": "キシニクについて教えてください"
+    },
+    {
+      "category": "存在しないもの",
+      "expected_any": [],
+      "expected_titles": [],
+      "id": "nonexistent-01",
+      "question": "ゼノギアスボスの防御力を教えてください",
+      "expect_not_found": true
+    }
+  ],
+  "top_k": 8
+}
