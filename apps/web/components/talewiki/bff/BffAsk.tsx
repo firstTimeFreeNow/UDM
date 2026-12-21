@@ -24,7 +24,6 @@ import {
 } from "../../../lib/talewiki/bff/client";
 import { EntityBadges } from "./DocumentRenderer";
 import type {
-  BffAskSource,
   BffFeedbackCategory,
   BffUsage,
 } from "../../../lib/talewiki/bff/types";
@@ -50,45 +49,17 @@ const FEEDBACK_CATEGORIES: { value: BffFeedbackCategory; label: string }[] = [
   { value: "other", label: "その他" },
 ];
 
-/** 回答文中の [n] 出典番号をリンクへ変換し、**太字** を描画する */
-function renderAnswer(text: string, sources: BffAskSource[]): ReactNode {
+/** 回答文中の [n] / [Sn] 出典番号は表示せず、**太字** を描画する。知識ビューへのリンクは回答末尾に小さく添える。 */
+function renderAnswer(text: string): ReactNode {
   return text.split("\n").map((line, lineIndex) => {
     const trimmed = line.trim();
     if (!trimmed) return null;
     const isBullet = /^[-・*]\s+/.test(trimmed);
     const content = isBullet ? trimmed.replace(/^[-・*]\s+/, "") : trimmed;
-    const parts = content.split(/(\[\d+\]|\*\*[^*]+\*\*)/g).filter(Boolean);
+    const parts = content.split(/(\[S?\d+\]|\*\*[^*]+\*\*)/g).filter(Boolean);
     const nodes = parts.map((part, partIndex) => {
-      const cite = part.match(/^\[(\d+)\]$/);
-      if (cite) {
-        const source = sources[Number(cite[1]) - 1];
-        if (source?.type && source.slug) {
-          return (
-            <Link
-              key={partIndex}
-              href={viewHref(source.type, source.slug)}
-              className={styles.ragCite}
-              title={source.title}
-            >
-              [{cite[1]}]
-            </Link>
-          );
-        }
-        if (source?.url) {
-          return (
-            <a
-              key={partIndex}
-              href={source.url}
-              className={styles.ragCite}
-              title={source.title}
-              target="_blank"
-              rel="noreferrer"
-            >
-              [{cite[1]}]
-            </a>
-          );
-        }
-        return <span key={partIndex}>{part}</span>;
+      if (/^\[S?\d+\]$/.test(part)) {
+        return null;
       }
       if (part.startsWith("**") && part.endsWith("**")) {
         return <strong key={partIndex}>{part.slice(2, -2)}</strong>;
@@ -396,10 +367,10 @@ export default function BffAsk({ initialTurns = [], onTurnsChange, visible = tru
               <div className={styles.chatAssistant}><span className={styles.chatRole}>TaleWiki</span>
                 {turn.degraded && turn.sources.length > 0 ? (
                   <p className={styles.notice}>
-                    回答文を作れなかったため、関連するページだけを表示しています。下の出典から確認してください。
+                    回答文を作れなかったため、関連する知識ビューだけを表示しています。下のリンクから確認してください。
                   </p>
                 ) : null}
-                {turn.answerText ? <div>{renderAnswer(turn.answerText, turn.sources)}</div> : null}
+                {turn.answerText ? <div>{renderAnswer(turn.answerText)}</div> : null}
                 {turn.error ? (
                   <p className={styles.ragError} role="alert">
                     {turn.error}
@@ -407,11 +378,10 @@ export default function BffAsk({ initialTurns = [], onTurnsChange, visible = tru
                 ) : null}
                 {turn.sources.length > 0 ? (
                   <>
-                    <h3 className={styles.ragSourcesTitle}>出典</h3>
+                    <h3 className={styles.ragSourcesTitle}>関連する知識ビュー</h3>
                     <ol className={styles.ragSourceList}>
-                      {turn.sources.map((source, sourceIndex) => (
+                      {turn.sources.map((source) => (
                         <li key={source.id} className={styles.ragSourceItem}>
-                          <span className={styles.ragSourceNo}>[{sourceIndex + 1}]</span>
                           {source.type && source.slug ? (
                             <Link
                               href={viewHref(source.type, source.slug)}
@@ -432,11 +402,6 @@ export default function BffAsk({ initialTurns = [], onTurnsChange, visible = tru
                             <span className={styles.ragSourceLink}>{source.title}</span>
                           )}
                           <EntityBadges entity={source} />
-                          {source.summary ? (
-                            <span className={styles.ragSourceCategory}>
-                              {source.summary}
-                            </span>
-                          ) : null}
                         </li>
                       ))}
                     </ol>
