@@ -4,6 +4,7 @@ import (
 	"context"
 	"encoding/json"
 	"errors"
+	"github.com/firstTimeFreeNow/UDM/apps/bff/internal/observability"
 	"io"
 	"net/http"
 	"net/url"
@@ -81,6 +82,13 @@ func (h *APIHandler) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 // invokes the generated route's endpoint. TaleWiki responses carry their own cache headers, so the
 // private/no-store default of handleHTTP is not applied here.
 func (h *APIHandler) serveTaleWiki(w http.ResponseWriter, r *http.Request, next http.HandlerFunc) {
+	id := r.Header.Get("X-Request-Id")
+	if !requestIDPattern.MatchString(id) {
+		id = domain.NewID()
+	}
+	r.Header.Set("X-Request-Id", id)
+	r = r.WithContext(observability.WithRequestID(r.Context(), id))
+
 	if origin := r.Header.Get("Origin"); origin != "" {
 		allowed := false
 		for _, value := range h.origins {

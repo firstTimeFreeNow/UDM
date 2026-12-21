@@ -70,6 +70,7 @@ const ERROR_MESSAGES: Record<string, string> = {
   QUESTION_DISABLED: "質問機能は現在停止中です。検索と閲覧はそのまま使えます。",
   NOT_FOUND: "指定されたページは見つかりませんでした。",
   INVALID_REQUEST: "入力内容を確認してください。",
+  DATABASE_ERROR: "サーバーのデータベース処理に失敗しました。時間をおいてもう一度お試しください。",
   UPSTREAM_UNAVAILABLE:
     "サーバーに接続できませんでした。時間をおいてもう一度お試しください。検索と閲覧も使えない場合は、しばらく待ってから再読み込みしてください。",
   CONFIG_REQUIRED:
@@ -83,13 +84,43 @@ export function errorMessageForCode(code: string): string {
   return ERROR_MESSAGES[code] ?? ERROR_MESSAGES.INVALID_RESPONSE;
 }
 
+type ErrorSource = "frontend" | "bff" | "database" | "network";
+type ErrorDetails = { requestId?: string; status?: number; source?: ErrorSource };
+
 export class BffError extends Error {
-  code: string;
-  constructor(code: string) {
+  readonly code: string;
+  readonly source: ErrorSource;
+  readonly requestId?: string;
+  readonly status?: number;
+
+  constructor(code: string, details: ErrorDetails = {}) {
     super(errorMessageForCode(code));
     this.name = "BffError";
     this.code = code;
+    this.source = code === "DATABASE_ERROR" ? "database"
+      : details.source ?? (code === "NETWORK_ERROR" ? "network" : "frontend");
+    this.requestId = safeRequestId(details.requestId);
+    this.status = details.status;
+    // Only safe metadata and JS call sites: never response bodies, tokens,
+    // question text or a raw fetch error (which may contain request data).
+    if (!details.status || details.status >= 500 || code === "DATABASE_ERROR" || code === "UPSTREAM_UNAVAILABLE") {
+      console.error("TaleWiki request failed", {
+        component: this.source, code, requestId: this.requestId,
+        httpStatus: this.status, stack: this.stack,
+      });
+    }
   }
+}
+
+function safeRequestId(value: unknown): string | undefined {
+  return typeof value === "string" && /^[A-Za-z0-9_-]{8,80}$/.test(value) ? value : undefined;
+}
+
+function responseError(body: unknown, status: number, fallbackId?: string): BffError {
+  const requestId = isRecord(body) ? safeRequestId(body.requestId) : undefined;
+  return new BffError(errorCodeFromBody(body, status), {
+    requestId: requestId ?? fallbackId, status, source: "bff",
+  });
 }
 
 function codeForStatus(status: number): string {
@@ -716,10 +747,10 @@ export function trimHistory(
 type FetchImpl = typeof fetch;
 
 /** 既存BFFの応答エンベロープ {version, requestId, ok, data} を展開する */
-export function unwrapEnvelope(body: unknown, status: number): unknown {
+export function unwrapEnvelope(body: unknown, status: number, requestId?: string): unknown {
   if (isRecord(body) && typeof body.ok === "boolean") {
-    if (!body.ok) throw new BffError(errorCodeFromBody(body, status));
-    if (!("data" in body)) throw new BffError("INVALID_RESPONSE");
+    if (!body.ok) throw responseError(body, status, requestId);
+    if (!("data" in body)) throw new BffError("INVALID_RESPONSE", { requestId: safeRequestId(body.requestId) ?? requestId, status, source: "bff" });
     return body.data;
   }
   return body;
@@ -732,6 +763,7 @@ async function requestJson(
 ): Promise<unknown> {
   const base = bffBaseUrl();
   if (!base) throw new BffError("CONFIG_REQUIRED");
+  const requestId = crypto.randomUUID();
   let response: Response;
   try {
     response = await fetchImpl(`${base}${path}`, {
@@ -739,16 +771,16 @@ async function requestJson(
       mode: "cors",
       credentials: "omit",
       cache: "no-store",
-      headers: { "X-Request-Id": crypto.randomUUID(), ...init.headers },
+      headers: { "X-Request-Id": requestId, ...init.headers },
     });
   } catch (error) {
     if (error instanceof DOMException && error.name === "AbortError") throw error;
-    throw new BffError("NETWORK_ERROR");
+    throw new BffError("NETWORK_ERROR", { requestId });
   }
   const body: unknown = await response.json().catch(() => null);
-  if (!response.ok) throw new BffError(errorCodeFromBody(body, response.status));
-  if (body === null) throw new BffError("INVALID_RESPONSE");
-  return unwrapEnvelope(body, response.status);
+  if (!response.ok) throw responseError(body, response.status, requestId);
+  if (body === null) throw new BffError("INVALID_RESPONSE", { requestId, status: response.status, source: "bff" });
+  return unwrapEnvelope(body, response.status, requestId);
 }
 
 export async function searchTalewiki(
@@ -804,6 +836,7 @@ export async function postTalewikiFeedback(
   });
   const base = bffBaseUrl();
   if (!base) throw new BffError("CONFIG_REQUIRED");
+  const requestId = crypto.randomUUID();
   let response: Response;
   try {
     response = await (options.fetchImpl ?? fetch)(`${base}/v1/talewiki/feedback`, {
@@ -813,7 +846,7 @@ export async function postTalewikiFeedback(
       cache: "no-store",
       headers: {
         "Content-Type": "application/json",
-        "X-Request-Id": crypto.randomUUID(),
+        "X-Request-Id": requestId,
         Authorization: `Bearer ${idToken}`,
       },
       body: JSON.stringify({
@@ -836,11 +869,11 @@ export async function postTalewikiFeedback(
       }),
     });
   } catch {
-    throw new BffError("NETWORK_ERROR");
+    throw new BffError("NETWORK_ERROR", { requestId });
   }
   if (!response.ok) {
     const body: unknown = await response.json().catch(() => null);
-    throw new BffError(errorCodeFromBody(body, response.status));
+    throw responseError(body, response.status, requestId);
   }
 }
 
@@ -866,6 +899,7 @@ export async function askTalewiki(
   const idToken = await getIdToken().catch(() => {
     throw new BffError("AUTH_REQUIRED");
   });
+  const requestId = crypto.randomUUID();
   let response: Response;
   try {
     response = await (options.fetchImpl ?? fetch)(`${base}/v1/talewiki/ask`, {
@@ -876,7 +910,7 @@ export async function askTalewiki(
       headers: {
         "Content-Type": "application/json",
         Accept: "text/event-stream",
-        "X-Request-Id": crypto.randomUUID(),
+        "X-Request-Id": requestId,
         Authorization: `Bearer ${idToken}`,
       },
       body: JSON.stringify({
@@ -890,13 +924,13 @@ export async function askTalewiki(
     });
   } catch (error) {
     if (error instanceof DOMException && error.name === "AbortError") throw error;
-    throw new BffError("NETWORK_ERROR");
+    throw new BffError("NETWORK_ERROR", { requestId });
   }
   if (!response.ok) {
     const body: unknown = await response.json().catch(() => null);
-    throw new BffError(errorCodeFromBody(body, response.status));
+    throw responseError(body, response.status, requestId);
   }
-  if (!response.body) throw new BffError("INVALID_RESPONSE");
+  if (!response.body) throw new BffError("INVALID_RESPONSE", { requestId, status: response.status, source: "bff" });
 
   const reader = response.body.getReader();
   const decoder = new TextDecoder();
@@ -906,14 +940,27 @@ export async function askTalewiki(
     buffer = rest;
     for (const { event, data } of events) {
       const askEvent = toAskEvent(event, data);
+      if (askEvent?.type === "error") {
+        new BffError(askEvent.code, { requestId, source: "bff" });
+      }
       if (askEvent) onEvent(askEvent);
     }
   };
-  for (;;) {
-    const { done, value } = await reader.read();
-    if (done) break;
-    dispatch(buffer + decoder.decode(value, { stream: true }));
+  try {
+    for (;;) {
+      let chunk: ReadableStreamReadResult<Uint8Array>;
+      try {
+        chunk = await reader.read();
+      } catch (error) {
+        if (error instanceof DOMException && error.name === "AbortError") throw error;
+        throw new BffError("NETWORK_ERROR", { requestId });
+      }
+      if (chunk.done) break;
+      dispatch(buffer + decoder.decode(chunk.value, { stream: true }));
+    }
+    const tail = buffer + decoder.decode();
+    if (tail.trim()) dispatch(`${tail}\n\n`);
+  } finally {
+    reader.releaseLock();
   }
-  const tail = buffer + decoder.decode();
-  if (tail.trim()) dispatch(`${tail}\n\n`);
 }

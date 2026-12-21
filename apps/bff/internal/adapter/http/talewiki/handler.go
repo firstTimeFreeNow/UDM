@@ -5,7 +5,9 @@ import (
 	"encoding/hex"
 	"encoding/json"
 	"fmt"
+	"github.com/firstTimeFreeNow/UDM/apps/bff/internal/observability"
 	"io"
+	"log/slog"
 	"net"
 	"net/http"
 	"regexp"
@@ -56,6 +58,7 @@ var errorStatus = map[string]int{
 	"NOT_FOUND":             http.StatusNotFound,
 	"INVALID_REQUEST":       http.StatusBadRequest,
 	"UPSTREAM_UNAVAILABLE":  http.StatusServiceUnavailable,
+	"DATABASE_ERROR":        http.StatusServiceUnavailable,
 }
 
 func (h *Handler) fail(w http.ResponseWriter, r *http.Request, code string) {
@@ -64,11 +67,26 @@ func (h *Handler) fail(w http.ResponseWriter, r *http.Request, code string) {
 		status = http.StatusServiceUnavailable
 		code = "UPSTREAM_UNAVAILABLE"
 	}
+
+	id := requestID(r)
+	component := "bff"
+	if code == "DATABASE_ERROR" {
+		component = "database"
+	}
+	level := slog.LevelWarn
+	if status >= 500 {
+		level = slog.LevelError
+	}
+	slog.Log(r.Context(), level, "TaleWiki request failed", "component", component,
+		"code", code, "requestId", id, "httpStatus", status, "method", r.Method, "route", r.Pattern)
+	if status >= 500 && code != "DATABASE_ERROR" {
+		observability.Failure(r.Context(), "bff", "http.response", code, "")
+	}
 	w.Header().Set("Content-Type", "application/json")
 	w.Header().Set("Cache-Control", "private, no-store")
 	w.WriteHeader(status)
 	_ = json.NewEncoder(w).Encode(map[string]any{
-		"version": 1, "requestId": requestID(r), "ok": false,
+		"version": 1, "requestId": id, "ok": false,
 		"error": map[string]any{"code": code, "outcomeUnknown": false},
 	})
 }
@@ -308,6 +326,10 @@ func (h *Handler) Ask(w http.ResponseWriter, r *http.Request) {
 	w.Header().Set("X-Accel-Buffering", "no")
 	w.WriteHeader(http.StatusOK)
 	send := func(ev usecase.Event) error {
+		if ev.Type == "error" {
+			observability.Failure(r.Context(), "bff", "ask.stream", ev.ErrorCode, "")
+		}
+
 		raw, err := json.Marshal(ev)
 		if err != nil {
 			return err

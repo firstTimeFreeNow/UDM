@@ -4,6 +4,7 @@ import (
 	"context"
 	"errors"
 	"log"
+	"log/slog"
 	"net"
 	"net/http"
 	"os"
@@ -25,6 +26,14 @@ import (
 )
 
 func main() {
+	slog.SetDefault(slog.New(slog.NewJSONHandler(os.Stdout, &slog.HandlerOptions{
+		ReplaceAttr: func(groups []string, attr slog.Attr) slog.Attr {
+			if len(groups) == 0 && attr.Key == slog.LevelKey {
+				attr.Key = "severity"
+			}
+			return attr
+		},
+	})))
 	cfg := config.Config{Project: os.Getenv("UDM_FIREBASE_PROJECT_ID"), SharedSecret: os.Getenv("UDM_BFF_SHARED_SECRET"), UpstreamURL: os.Getenv("AF_EXEC_URL")}
 	for _, origin := range strings.Split(os.Getenv("UDM_ALLOWED_ORIGINS"), ",") {
 		if v := strings.TrimSpace(origin); v != "" {

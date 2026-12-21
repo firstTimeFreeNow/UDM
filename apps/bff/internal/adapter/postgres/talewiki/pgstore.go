@@ -3,6 +3,9 @@ package postgres
 import (
 	"context"
 	"encoding/json"
+	"errors"
+	"github.com/firstTimeFreeNow/UDM/apps/bff/internal/observability"
+	"github.com/jackc/pgx/v5/pgconn"
 	"math"
 	"sort"
 	"strconv"
@@ -25,7 +28,7 @@ type PGStore struct{ pool *pgxpool.Pool }
 func NewPGStore(ctx context.Context, databaseURL string) (*PGStore, error) {
 	cfg, err := pgxpool.ParseConfig(databaseURL)
 	if err != nil {
-		return nil, knowledge.Fail("UPSTREAM_UNAVAILABLE")
+		return nil, databaseError(ctx, "NewPGStore", err)
 	}
 	cfg.MaxConns = 4
 	cfg.MinConns = 0
@@ -36,7 +39,7 @@ func NewPGStore(ctx context.Context, databaseURL string) (*PGStore, error) {
 	// bound every statement instead.
 	pool, err := pgxpool.NewWithConfig(ctx, cfg)
 	if err != nil {
-		return nil, knowledge.Fail("UPSTREAM_UNAVAILABLE")
+		return nil, databaseError(ctx, "NewPGStore", err)
 	}
 	return &PGStore{pool: pool}, nil
 }
@@ -64,7 +67,7 @@ func (s *PGStore) loadVocabulary(ctx context.Context) []knowledge.VocabularyEntr
 		}
 		out = append(out, entry)
 	}
-	if rows.Err() != nil {
+	if err := rows.Err(); err != nil {
 		return nil
 	}
 	return out
@@ -91,7 +94,7 @@ const visibleEntity = `e.visibility IN ('public','search_only')
 
 // rankingSQL is the single-CTE ranking query shared by search and ask
 // candidate selection. $1 terms (first term is the core mention), $2
-// LIKE patterns aligned with $1, $3 type filter ('' = any), $4 limit,
+// LIKE patterns aligned with $1, $3 type filter (” = any), $4 limit,
 // $5 includeOld, $6 full normalized text, $7 minimum score, $8
 // embedding literal or NULL, $9 embedding model.
 //
@@ -126,15 +129,15 @@ func rankingSQL(trigram, embedding bool) string {
 		 WHERE ` + visibleEntity + ` AND char_length(a.normalized_alias) >= 3
 		   AND $6 LIKE '%' || a.normalized_alias || '%'
 		   AND ($5 OR a.alias_type <> 'old_name')`,
-		`SELECT e.id, 58 + 22 * char_length($1[1])::float8
+		`SELECT e.id, 58 + 22 * char_length(($1::text[])[1])::float8
 		   / greatest(char_length(e.normalized_name), 1), 'partial_name'
 		 FROM talewiki_active.entities e
-		 WHERE ` + visibleEntity + ` AND e.normalized_name LIKE $2[1]`,
-		`SELECT e.id, 54 + 20 * char_length($1[1])::float8
+		 WHERE ` + visibleEntity + ` AND e.normalized_name LIKE ($2::text[])[1]`,
+		`SELECT e.id, 54 + 20 * char_length(($1::text[])[1])::float8
 		   / greatest(char_length(a.normalized_alias), 1), 'alias'
 		 FROM talewiki_active.entities e
 		 JOIN talewiki_active.entity_aliases a ON a.entity_id = e.id
-		 WHERE ` + visibleEntity + ` AND a.normalized_alias LIKE $2[1]
+		 WHERE ` + visibleEntity + ` AND a.normalized_alias LIKE ($2::text[])[1]
 		   AND ($5 OR a.alias_type <> 'old_name')`,
 		`SELECT e.id, (36 + least(18, 5 * (count(DISTINCT t) - 1))
 		   + CASE WHEN bool_or(c.kind = 'summary') THEN 4 ELSE 0 END)::float8, 'full_text'
@@ -146,13 +149,13 @@ func rankingSQL(trigram, embedding bool) string {
 	}
 	if trigram {
 		branches = append(branches,
-			`SELECT e.id, 28 + 32 * similarity(e.normalized_name, $1[1]), 'similar_name'
+			`SELECT e.id, 28 + 32 * similarity(e.normalized_name, ($1::text[])[1]), 'similar_name'
 			 FROM talewiki_active.entities e
-			 WHERE `+visibleEntity+` AND similarity(e.normalized_name, $1[1]) > 0.4`,
-			`SELECT e.id, 26 + 30 * similarity(a.normalized_alias, $1[1]), 'similar_name'
+			 WHERE `+visibleEntity+` AND similarity(e.normalized_name, ($1::text[])[1]) > 0.4`,
+			`SELECT e.id, 26 + 30 * similarity(a.normalized_alias, ($1::text[])[1]), 'similar_name'
 			 FROM talewiki_active.entities e
 			 JOIN talewiki_active.entity_aliases a ON a.entity_id = e.id
-			 WHERE `+visibleEntity+` AND similarity(a.normalized_alias, $1[1]) > 0.4
+			 WHERE `+visibleEntity+` AND similarity(a.normalized_alias, ($1::text[])[1]) > 0.4
 			   AND ($5 OR a.alias_type <> 'old_name')`,
 		)
 	}
@@ -265,8 +268,8 @@ func (s *PGStore) ranked(ctx context.Context, raw, typeFilter string, limit int,
 			break
 		}
 	}
-	_ = lastErr // never surfaced: it may embed query text
-	return nil, "", nil, terms, knowledge.Fail("UPSTREAM_UNAVAILABLE")
+	// Record only the final failure; extension fallbacks may succeed.
+	return nil, "", nil, terms, databaseError(ctx, "ranked", lastErr)
 }
 
 func scanRanked(rows pgx.Rows) ([]rankedRow, string, []knowledge.CategoryCount, error) {
@@ -383,7 +386,7 @@ WHERE e.type = $1 AND e.slug = $2 AND e.visibility IN ('public','search_only')`
 		return nil, nil
 	}
 	if err != nil {
-		return nil, knowledge.Fail("UPSTREAM_UNAVAILABLE")
+		return nil, databaseError(ctx, "View", err)
 	}
 	if v.Entity.Categories == nil {
 		v.Entity.Categories = []string{}
@@ -459,21 +462,21 @@ FROM (
 ) ranked WHERE rn <= 8 ORDER BY entity_id, rn`
 	rows, err := s.pool.Query(ctx, q, ids, includeOld, patterns)
 	if err != nil {
-		return knowledge.Fail("UPSTREAM_UNAVAILABLE")
+		return databaseError(ctx, "loadChunks", err)
 	}
 	defer rows.Close()
 	for rows.Next() {
 		var id int64
 		var c knowledge.Chunk
 		if err := rows.Scan(&id, &c.SectionPath, &c.Kind, &c.Title, &c.Body, &c.Freshness, &c.Reach); err != nil {
-			return knowledge.Fail("UPSTREAM_UNAVAILABLE")
+			return databaseError(ctx, "loadChunks", err)
 		}
 		if cand := byID[id]; cand != nil {
 			cand.Chunks = append(cand.Chunks, c)
 		}
 	}
-	if rows.Err() != nil {
-		return knowledge.Fail("UPSTREAM_UNAVAILABLE")
+	if err := rows.Err(); err != nil {
+		return databaseError(ctx, "loadChunks", err)
 	}
 	return nil
 }
@@ -507,7 +510,7 @@ FROM (
 ) ranked WHERE rn <= 20 ORDER BY entity_id, rn`
 	rows, err := s.pool.Query(ctx, q, ids, includeOld)
 	if err != nil {
-		return knowledge.Fail("UPSTREAM_UNAVAILABLE")
+		return databaseError(ctx, "loadRelations", err)
 	}
 	defer rows.Close()
 	for rows.Next() {
@@ -516,7 +519,7 @@ FROM (
 		var conditions []byte
 		if err := rows.Scan(&id, &rel.Kind, &rel.Direction, &rel.OtherID, &rel.OtherType,
 			&rel.OtherSlug, &rel.OtherTitle, &rel.QuantityText, &conditions, &rel.Freshness); err != nil {
-			return knowledge.Fail("UPSTREAM_UNAVAILABLE")
+			return databaseError(ctx, "loadRelations", err)
 		}
 		if len(conditions) > 0 && string(conditions) != "null" && string(conditions) != "{}" {
 			rel.Conditions = conditions
@@ -525,8 +528,8 @@ FROM (
 			cand.Relations = append(cand.Relations, rel)
 		}
 	}
-	if rows.Err() != nil {
-		return knowledge.Fail("UPSTREAM_UNAVAILABLE")
+	if err := rows.Err(); err != nil {
+		return databaseError(ctx, "loadRelations", err)
 	}
 	return nil
 }
@@ -556,21 +559,21 @@ SELECT entity_id, source_key, source_type, title, url FROM (
 ) all_sources ORDER BY entity_id, title`
 	rows, err := s.pool.Query(ctx, q, ids)
 	if err != nil {
-		return knowledge.Fail("UPSTREAM_UNAVAILABLE")
+		return databaseError(ctx, "loadSources", err)
 	}
 	defer rows.Close()
 	for rows.Next() {
 		var id int64
 		var src knowledge.Source
 		if err := rows.Scan(&id, &src.ID, &src.SourceType, &src.Title, &src.URL); err != nil {
-			return knowledge.Fail("UPSTREAM_UNAVAILABLE")
+			return databaseError(ctx, "loadSources", err)
 		}
 		if cand := byID[id]; cand != nil && len(cand.Sources) < 10 {
 			cand.Sources = append(cand.Sources, src)
 		}
 	}
-	if rows.Err() != nil {
-		return knowledge.Fail("UPSTREAM_UNAVAILABLE")
+	if err := rows.Err(); err != nil {
+		return databaseError(ctx, "loadSources", err)
 	}
 	return nil
 }
@@ -588,7 +591,7 @@ func loadAppConfig(ctx context.Context, q querier, limits knowledge.Limits) (kno
 	rows, err := q.Query(ctx, `SELECT key, value FROM app.app_config
 		WHERE key IN ('ask_enabled', 'global_daily_limit', 'daily_limits')`)
 	if err != nil {
-		return limits, false, knowledge.Fail("UPSTREAM_UNAVAILABLE")
+		return limits, false, databaseError(ctx, "loadAppConfig", err)
 	}
 	defer rows.Close()
 	askEnabled := true
@@ -596,7 +599,7 @@ func loadAppConfig(ctx context.Context, q querier, limits knowledge.Limits) (kno
 		var key string
 		var value []byte
 		if err := rows.Scan(&key, &value); err != nil {
-			return limits, false, knowledge.Fail("UPSTREAM_UNAVAILABLE")
+			return limits, false, databaseError(ctx, "loadAppConfig", err)
 		}
 		switch key {
 		case "ask_enabled":
@@ -628,8 +631,8 @@ func loadAppConfig(ctx context.Context, q querier, limits knowledge.Limits) (kno
 			}
 		}
 	}
-	if rows.Err() != nil {
-		return limits, false, knowledge.Fail("UPSTREAM_UNAVAILABLE")
+	if err := rows.Err(); err != nil {
+		return limits, false, databaseError(ctx, "loadAppConfig", err)
 	}
 	return limits, askEnabled, nil
 }
@@ -661,7 +664,7 @@ func (s *PGStore) ReserveAsk(ctx context.Context, uid string, limits knowledge.L
 	defer cancel()
 	tx, err := s.pool.Begin(ctx)
 	if err != nil {
-		return nil, knowledge.Fail("UPSTREAM_UNAVAILABLE")
+		return nil, databaseError(ctx, "ReserveAsk", err)
 	}
 	defer tx.Rollback(ctx)
 
@@ -677,13 +680,13 @@ func (s *PGStore) ReserveAsk(ctx context.Context, uid string, limits knowledge.L
 	}
 
 	if _, err := tx.Exec(ctx, `INSERT INTO app.users (firebase_uid) VALUES ($1) ON CONFLICT (firebase_uid) DO NOTHING`, uid); err != nil {
-		return nil, knowledge.Fail("UPSTREAM_UNAVAILABLE")
+		return nil, databaseError(ctx, "ReserveAsk", err)
 	}
 	var role, status string
 	var override *int
 	if err := tx.QueryRow(ctx, `SELECT role, status, daily_limit FROM app.users WHERE firebase_uid = $1 FOR UPDATE`, uid).
 		Scan(&role, &status, &override); err != nil {
-		return nil, knowledge.Fail("UPSTREAM_UNAVAILABLE")
+		return nil, databaseError(ctx, "ReserveAsk", err)
 	}
 	if status != "active" {
 		return nil, knowledge.Fail("QUESTION_DISABLED")
@@ -691,15 +694,15 @@ func (s *PGStore) ReserveAsk(ctx context.Context, uid string, limits knowledge.L
 	userLimit := limits.ForRole(role, override)
 
 	if _, err := tx.Exec(ctx, `UPDATE app.users SET last_seen_at = now() WHERE firebase_uid = $1`, uid); err != nil {
-		return nil, knowledge.Fail("UPSTREAM_UNAVAILABLE")
+		return nil, databaseError(ctx, "ReserveAsk", err)
 	}
 	if _, err := tx.Exec(ctx, `INSERT INTO app.usage_daily (firebase_uid, usage_date) VALUES ($1, `+todayTokyo+`)
 		ON CONFLICT (firebase_uid, usage_date) DO NOTHING`, uid); err != nil {
-		return nil, knowledge.Fail("UPSTREAM_UNAVAILABLE")
+		return nil, databaseError(ctx, "ReserveAsk", err)
 	}
 	if _, err := tx.Exec(ctx, `INSERT INTO app.usage_global_daily (usage_date) VALUES (`+todayTokyo+`)
 		ON CONFLICT (usage_date) DO NOTHING`); err != nil {
-		return nil, knowledge.Fail("UPSTREAM_UNAVAILABLE")
+		return nil, databaseError(ctx, "ReserveAsk", err)
 	}
 	var globalCount int
 	var date time.Time
@@ -710,7 +713,7 @@ func (s *PGStore) ReserveAsk(ctx context.Context, uid string, limits knowledge.L
 		return nil, knowledge.Fail("GLOBAL_LIMIT_EXCEEDED")
 	}
 	if err != nil {
-		return nil, knowledge.Fail("UPSTREAM_UNAVAILABLE")
+		return nil, databaseError(ctx, "ReserveAsk", err)
 	}
 	var askCount int
 	err = tx.QueryRow(ctx, `UPDATE app.usage_daily SET ask_count = ask_count + 1
@@ -720,10 +723,10 @@ func (s *PGStore) ReserveAsk(ctx context.Context, uid string, limits knowledge.L
 		return nil, knowledge.Fail("DAILY_LIMIT_EXCEEDED")
 	}
 	if err != nil {
-		return nil, knowledge.Fail("UPSTREAM_UNAVAILABLE")
+		return nil, databaseError(ctx, "ReserveAsk", err)
 	}
 	if err := tx.Commit(ctx); err != nil {
-		return nil, knowledge.Fail("UPSTREAM_UNAVAILABLE")
+		return nil, databaseError(ctx, "ReserveAsk", err)
 	}
 	return usageFrom(role, date, askCount, userLimit, globalCount, limits.GlobalDaily), nil
 }
@@ -748,7 +751,7 @@ LEFT JOIN app.usage_daily d ON d.firebase_uid = $1 AND d.usage_date = `+todayTok
 LEFT JOIN app.usage_global_daily g ON g.usage_date = `+todayTokyo, uid).
 		Scan(&role, &override, &date, &askCount, &globalCount)
 	if err != nil {
-		return nil, knowledge.Fail("UPSTREAM_UNAVAILABLE")
+		return nil, databaseError(ctx, "Usage", err)
 	}
 	return usageFrom(role, date, askCount, limits.ForRole(role, override), globalCount, limits.GlobalDaily), nil
 }
@@ -762,7 +765,7 @@ func (s *PGStore) RecordTokens(ctx context.Context, uid string, inputTokens, out
 		SET input_tokens = app.usage_daily.input_tokens + EXCLUDED.input_tokens,
 		    output_tokens = app.usage_daily.output_tokens + EXCLUDED.output_tokens`,
 		uid, inputTokens, outputTokens); err != nil {
-		return knowledge.Fail("UPSTREAM_UNAVAILABLE")
+		return databaseError(ctx, "RecordTokens", err)
 	}
 	if _, err := s.pool.Exec(ctx, `INSERT INTO app.usage_global_daily (usage_date, input_tokens, output_tokens)
 		VALUES (`+todayTokyo+`, $1, $2)
@@ -770,7 +773,7 @@ func (s *PGStore) RecordTokens(ctx context.Context, uid string, inputTokens, out
 		SET input_tokens = app.usage_global_daily.input_tokens + EXCLUDED.input_tokens,
 		    output_tokens = app.usage_global_daily.output_tokens + EXCLUDED.output_tokens`,
 		inputTokens, outputTokens); err != nil {
-		return knowledge.Fail("UPSTREAM_UNAVAILABLE")
+		return databaseError(ctx, "RecordTokens", err)
 	}
 	return nil
 }
@@ -780,7 +783,7 @@ func (s *PGStore) SaveFeedback(ctx context.Context, uid string, fb knowledge.Fee
 	defer cancel()
 	if _, err := s.pool.Exec(ctx, `INSERT INTO app.users (firebase_uid) VALUES ($1)
 		ON CONFLICT (firebase_uid) DO NOTHING`, uid); err != nil {
-		return knowledge.Fail("UPSTREAM_UNAVAILABLE")
+		return databaseError(ctx, "SaveFeedback", err)
 	}
 	candidates := fb.CandidateEntityIDs
 	if candidates == nil {
@@ -796,9 +799,21 @@ VALUES ($1, $2, $3, $4,
 		uid, fb.Rating, fb.Category, fb.Comment, candidates,
 		fb.DatasetVersion, fb.Model, fb.IncludedQuestion, fb.IncludedAnswer)
 	if err != nil {
-		return knowledge.Fail("UPSTREAM_UNAVAILABLE")
+		return databaseError(ctx, "SaveFeedback", err)
 	}
 	return nil
 }
 
 var _ usecase.Store = (*PGStore)(nil)
+
+// databaseError deliberately discards driver messages: they may contain SQL,
+// credentials or user input. SQLSTATE and the captured stack remain searchable.
+func databaseError(ctx context.Context, operation string, err error) error {
+	state := ""
+	var pgErr *pgconn.PgError
+	if errors.As(err, &pgErr) {
+		state = pgErr.Code
+	}
+	observability.Failure(ctx, "database", operation, "DATABASE_ERROR", state)
+	return knowledge.Fail("DATABASE_ERROR")
+}

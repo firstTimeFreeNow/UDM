@@ -3,6 +3,10 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import {
+  BffError,
+  searchTalewiki,
+  askTalewiki,
+  postTalewikiFeedback,
   bffBaseUrl,
   errorCodeFromBody,
   errorMessageForCode,
@@ -224,4 +228,96 @@ test("history is trimmed to the last 3 rounds", () => {
 test("displayTitle strips ascii prefixes only", () => {
   assert.equal(displayTitle("Dungeon/アガドラト"), "アガドラト");
   assert.equal(displayTitle("アビス/エクリプス"), "アビス/エクリプス");
+});
+
+
+test("database, BFF and transport failures preserve safe correlation and JS stack", async (t) => {
+  const previous = process.env.NEXT_PUBLIC_UDM_API_URL;
+  process.env.NEXT_PUBLIC_UDM_API_URL = "https://bff.fixture.example";
+  t.after(() => {
+    if (previous === undefined) delete process.env.NEXT_PUBLIC_UDM_API_URL;
+    else process.env.NEXT_PUBLIC_UDM_API_URL = previous;
+  });
+  const entries: unknown[][] = [];
+  t.mock.method(console, "error", (...args: unknown[]) => entries.push(args));
+  for (const [code, source] of [["DATABASE_ERROR", "database"], ["UPSTREAM_UNAVAILABLE", "bff"]]) {
+    await assert.rejects(searchTalewiki("private query", { fetchImpl: async (_url, init) => {
+      assert.match(String((init?.headers as Record<string, string>)["X-Request-Id"]), /^[a-f0-9-]{36}$/);
+      return new Response(JSON.stringify({ok: false, requestId: "server-trace-123", error: {code}}), {status: 503});
+    }}), (error: unknown) => {
+      assert.ok(error instanceof BffError);
+      assert.equal(error.source, source);
+      assert.equal(error.requestId, "server-trace-123");
+      assert.equal(error.status, 503);
+      assert.match(error.stack ?? "", /requestJson/);
+      return true;
+    });
+  }
+  let outgoing = "";
+  await assert.rejects(searchTalewiki("private query", {fetchImpl: async (_url, init) => {
+    outgoing = (init?.headers as Record<string, string>)["X-Request-Id"];
+    throw new Error("credential-secret");
+  }}), (error: unknown) => {
+    assert.ok(error instanceof BffError);
+    assert.equal(error.source, "network");
+    assert.equal(error.requestId, outgoing);
+    return true;
+  });
+  await assert.rejects(searchTalewiki("private query", {fetchImpl: async () => new Response("private upstream body", {status: 503})}), (error: unknown) => {
+    assert.ok(error instanceof BffError);
+    assert.equal(error.source, "bff");
+    assert.ok(error.requestId);
+    return true;
+  });
+  const diagnosticText = JSON.stringify(entries);
+  assert.match(diagnosticText, /server-trace-123/);
+  assert.doesNotMatch(diagnosticText, /private query|private upstream body|credential-secret/);
+});
+
+test("SSE errors and interrupted streams retain the outgoing request ID", async (t) => {
+  const previous = process.env.NEXT_PUBLIC_UDM_API_URL;
+  process.env.NEXT_PUBLIC_UDM_API_URL = "https://bff.fixture.example";
+  t.after(() => {
+    if (previous === undefined) delete process.env.NEXT_PUBLIC_UDM_API_URL;
+    else process.env.NEXT_PUBLIC_UDM_API_URL = previous;
+  });
+  const entries: unknown[][] = [];
+  t.mock.method(console, "error", (...args: unknown[]) => entries.push(args));
+  let requestId = "";
+  const events: unknown[] = [];
+  await askTalewiki({question: "private question", history: []}, async () => "secret-token", event => events.push(event), {
+    fetchImpl: async (_url, init) => {
+      requestId = (init?.headers as Record<string, string>)["X-Request-Id"];
+      return new Response('event: error\ndata: {"type":"error","errorCode":"UPSTREAM_UNAVAILABLE"}\n\n');
+    },
+  });
+  assert.equal(events.length, 1);
+  assert.match(JSON.stringify(entries), new RegExp(requestId));
+  assert.doesNotMatch(JSON.stringify(entries), /private question|secret-token/);
+  await assert.rejects(askTalewiki({question: "q", history: []}, async () => "secret-token", () => {}, {
+    fetchImpl: async () => new Response(new ReadableStream({start(controller) { controller.error(new Error("private stream body")); }})),
+  }), (error: unknown) => {
+    assert.ok(error instanceof BffError);
+    assert.equal(error.source, "network");
+    assert.ok(error.requestId);
+    return true;
+  });
+});
+
+test("feedback errors preserve DATABASE_ERROR and the server request ID", async (t) => {
+  const previous = process.env.NEXT_PUBLIC_UDM_API_URL;
+  process.env.NEXT_PUBLIC_UDM_API_URL = "https://bff.fixture.example";
+  t.after(() => {
+    if (previous === undefined) delete process.env.NEXT_PUBLIC_UDM_API_URL;
+    else process.env.NEXT_PUBLIC_UDM_API_URL = previous;
+  });
+  t.mock.method(console, "error", () => {});
+  await assert.rejects(postTalewikiFeedback({rating: "good", candidateEntityIds: []}, async () => "token", {
+    fetchImpl: async () => new Response(JSON.stringify({ok: false, requestId: "feedback-trace-123", error: {code: "DATABASE_ERROR"}}), {status: 503}),
+  }), (error: unknown) => {
+    assert.ok(error instanceof BffError);
+    assert.equal(error.source, "database");
+    assert.equal(error.requestId, "feedback-trace-123");
+    return true;
+  });
 });
