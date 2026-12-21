@@ -43,10 +43,38 @@ func NewPGStore(ctx context.Context, databaseURL string) (*PGStore, error) {
 
 func (s *PGStore) Close() { s.pool.Close() }
 
-// queryTerms is the store-side entry to the domain term extraction:
-// the first term is the core mention, the rest are supporting terms.
-func queryTerms(raw string) (full string, terms []string) {
-	return knowledge.QueryTerms(raw)
+// loadVocabulary reads the whole search-vocabulary table (tens of
+// rows) for query-term expansion. Any failure degrades to no
+// expansion instead of failing the search: a dataset ingested before
+// search_vocabulary existed has no such table, and the BFF may deploy
+// before the next ingest. A real database failure still surfaces from
+// the ranking query itself.
+func (s *PGStore) loadVocabulary(ctx context.Context) []knowledge.VocabularyEntry {
+	rows, err := s.pool.Query(ctx,
+		`SELECT normalized_term, expansion FROM talewiki_active.search_vocabulary`)
+	if err != nil {
+		return nil
+	}
+	defer rows.Close()
+	var out []knowledge.VocabularyEntry
+	for rows.Next() {
+		var entry knowledge.VocabularyEntry
+		if err := rows.Scan(&entry.Term, &entry.Expansion); err != nil {
+			return nil
+		}
+		out = append(out, entry)
+	}
+	if rows.Err() != nil {
+		return nil
+	}
+	return out
+}
+
+// queryTerms is the store-side entry to the domain term extraction
+// with search-vocabulary expansion: the first term is the core
+// mention, the rest are supporting terms.
+func (s *PGStore) queryTerms(ctx context.Context, raw string) (full string, terms []string) {
+	return knowledge.ExpandQueryTerms(raw, s.loadVocabulary(ctx))
 }
 
 func likePatterns(terms []string) []string {
@@ -205,8 +233,10 @@ var matchedPriority = map[string]int{
 	"full_text": 3, "similar_name": 4, "embedding": 5, "relation": 6,
 }
 
-func (s *PGStore) ranked(ctx context.Context, raw, typeFilter string, limit int, includeOld bool, minScore float64, embedding []float32, embeddingModel string) ([]rankedRow, string, []knowledge.CategoryCount, error) {
-	full, terms := queryTerms(raw)
+// ranked also returns the expanded terms so Candidates can reuse them
+// for chunk matching instead of re-extracting unexpanded terms.
+func (s *PGStore) ranked(ctx context.Context, raw, typeFilter string, limit int, includeOld bool, minScore float64, embedding []float32, embeddingModel string) ([]rankedRow, string, []knowledge.CategoryCount, []string, error) {
+	full, terms := s.queryTerms(ctx, raw)
 	var embArg any
 	if len(embedding) == 768 {
 		embArg = vectorLiteral(embedding)
@@ -225,7 +255,7 @@ func (s *PGStore) ranked(ctx context.Context, raw, typeFilter string, limit int,
 		if err == nil {
 			out, version, cats, scanErr := scanRanked(rows)
 			if scanErr == nil {
-				return out, version, cats, nil
+				return out, version, cats, terms, nil
 			}
 			lastErr = scanErr
 		} else {
@@ -236,7 +266,7 @@ func (s *PGStore) ranked(ctx context.Context, raw, typeFilter string, limit int,
 		}
 	}
 	_ = lastErr // never surfaced: it may embed query text
-	return nil, "", nil, knowledge.Fail("UPSTREAM_UNAVAILABLE")
+	return nil, "", nil, terms, knowledge.Fail("UPSTREAM_UNAVAILABLE")
 }
 
 func scanRanked(rows pgx.Rows) ([]rankedRow, string, []knowledge.CategoryCount, error) {
@@ -289,7 +319,7 @@ func vectorLiteral(v []float32) string {
 func (s *PGStore) Search(ctx context.Context, rawQuery, typeFilter string, limit int, includeOld bool) (*knowledge.SearchData, error) {
 	ctx, cancel := context.WithTimeout(ctx, 8*time.Second)
 	defer cancel()
-	rows, version, cats, err := s.ranked(ctx, rawQuery, typeFilter, limit, includeOld, 36, nil, "")
+	rows, version, cats, _, err := s.ranked(ctx, rawQuery, typeFilter, limit, includeOld, 36, nil, "")
 	if err != nil {
 		return nil, err
 	}
@@ -385,7 +415,7 @@ WHERE e.type = $1 AND e.slug = $2 AND e.visibility IN ('public','search_only')`
 func (s *PGStore) Candidates(ctx context.Context, rawQuestion string, embedding []float32, embeddingModel string, includeOld bool, limit int) ([]knowledge.Candidate, string, error) {
 	ctx, cancel := context.WithTimeout(ctx, 10*time.Second)
 	defer cancel()
-	rows, version, _, err := s.ranked(ctx, rawQuestion, "", limit, includeOld, 30, embedding, embeddingModel)
+	rows, version, _, terms, err := s.ranked(ctx, rawQuestion, "", limit, includeOld, 30, embedding, embeddingModel)
 	if err != nil {
 		return nil, "", err
 	}
@@ -402,7 +432,6 @@ func (s *PGStore) Candidates(ctx context.Context, rawQuestion string, embedding 
 	if len(ids) == 0 {
 		return candidates, version, nil
 	}
-	_, terms := queryTerms(rawQuestion)
 	if err := s.loadChunks(ctx, ids, includeOld, likePatterns(terms), byID); err != nil {
 		return nil, "", err
 	}

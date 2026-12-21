@@ -1,0 +1,2 @@
+{"confidence": "multi", "expansion": "ハード難易度", "normalized_term": "h", "source_keys": ["official:fixture"], "term": "H"}
+{"confidence": "single", "expansion": "コアボックス", "normalized_term": "コアボ", "source_keys": ["generated:fixture"], "term": "コアボ"}

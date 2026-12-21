@@ -21,13 +21,15 @@ Run from the repository root; write the snapshot outside Git:
 ```sh
 python3 tools/talewiki/convert_packed.py \
   --out /tmp/talewiki-snapshot --archive /tmp/talewiki-snapshot.tar.gz
-# optional: --include-article-index adds thin search_only/archive entities
+# optional: --vocabulary <search-vocabulary.json> embeds search vocabulary
+#           --include-article-index adds thin search_only/archive entities
 #           --dataset-version 2026-11-04.1 (default: <packed date>.1)
 python3 tools/talewiki/validate_snapshot.py /tmp/talewiki-snapshot
 ```
 
 The converter emits entities/views/chunks/relations/aliases/categories/
-sources from the knowledge views. Facts and variants are emitted empty
+sources from the knowledge views, plus vocabulary (empty unless
+`--vocabulary` is given). Facts and variants are emitted empty
 because the packed HTML has no structured fact/variant data yet; relations
 are generic `related` links extracted from internal view links.
 

@@ -8,7 +8,8 @@
     "relations": 3,
     "sources": 2,
     "variants": 1,
-    "views": 3
+    "views": 3,
+    "vocabulary": 2
   },
   "dataset_version": "fixture-1",
   "embedding": {
@@ -59,6 +60,11 @@
       "bytes": 1205,
       "count": 3,
       "sha256": "0e75d3473ad2947802d1c24470ed5cc68389e8c85d3032150536da588295dc17"
+    },
+    "vocabulary.jsonl": {
+      "bytes": 284,
+      "count": 2,
+      "sha256": "ba5de08f136be7f76023aac7e9d93cf33626fa627d94e62a64ed88801bb86dc7"
     }
   },
   "format_version": 1,
