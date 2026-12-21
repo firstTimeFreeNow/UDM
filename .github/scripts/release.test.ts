@@ -249,3 +249,17 @@ test('a failed selected service is reported while remaining selected PRs can be 
   assert.equal(m.writes().filter(c => c.path === '/pulls').length, 1);
   assert.equal(m.writes().find(c => c.path === '/pulls').body.head, 'release/backend/v1.2.4');
 });
+
+test('snapshot release starts at 0.0.0 and dispatches the versioned commit on main', async () => {
+  const routes = {
+    'GET /git/ref/heads/main': { object: { sha: 'base' } },
+    'GET /contents/tools/talewiki/RELEASE?ref=base': file('0.0.0'),
+    'GET /pulls?state=open&base=main&per_page=100&page=1': [],
+    'POST /git/refs': {}, 'PUT /contents/tools/talewiki/RELEASE': {},
+    'POST /pulls': { html_url: 'snapshot-pr' },
+  };
+  const m = mock(routes);
+  assert.deepEqual(await prepareSelectedReleases(m.api, REPO, 'patch', ['snapshot']), { snapshot: 'snapshot-pr' });
+  assert.equal(m.writes()[0].body.ref, 'refs/heads/release/snapshot/v0.0.1');
+  assert.equal(Buffer.from(m.writes()[1].body.content, 'base64').toString(), '0.0.1\n');
+});

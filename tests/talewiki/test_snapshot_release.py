@@ -1,0 +1,236 @@
+"""Release automation tests: local fixtures and mocked cloud/DB/API only."""
+import base64
+import copy
+import gzip
+import json
+import os
+from pathlib import Path
+import shutil
+import subprocess
+import sys
+import tempfile
+import unittest
+from unittest import mock
+
+ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT / "tools/talewiki"))
+import ingest
+import release_snapshot as release
+from talewiki_snapshot import load_snapshot, snapshot_fingerprint
+
+FIXTURE = ROOT / "tools/talewiki/fixtures/mini-snapshot"
+SHA = "a" * 40
+TAG = "snapshot/v0.0.1"
+
+
+class ReleaseTest(unittest.TestCase):
+    def test_context_and_invalid_release_inputs(self):
+        self.assertEqual(release.release_context(TAG, SHA)["snapshot_url"],
+                         "gs://udm-talewiki-snapshots/snapshots/0.0.1/talewiki-snapshot.tar.gz")
+        self.assertEqual(release.release_context("snapshot/v1.2.3-hotfix.1", SHA)["dataset_version"], "1.2.3-hotfix.1")
+        for tag, sha in [("backend/v1.2.3", SHA), ("snapshot/v01.2.3", SHA), (TAG, "main")]:
+            with self.assertRaises(ingest.IngestError):
+                release.release_context(tag, sha)
+
+    def test_generation_includes_vocabulary_and_release_metadata_without_cloud(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            work = Path(tmp)
+            data = work / "data"
+            (data / "knowledge").mkdir(parents=True)
+            def packed(path, payload):
+                path.write_bytes(base64.b64encode(gzip.compress(json.dumps(payload, ensure_ascii=False).encode())))
+            packed(data / "knowledge-index.txt", {"snapshot": "2026-11-04", "pages": [
+                {"id": "fixture", "title": "調合スキル", "kind": "ライセンススキル", "freshness": "現行", "description": "説明"}]})
+            packed(data / "knowledge/bundle-000.txt", {"pages": {
+                "fixture": {"bodyHtml": "<h1>調合スキル</h1><p>説明</p>"}}})
+            (data / "search-vocabulary.json").write_text(json.dumps({
+                "sources": {"fixture": {"name": "Fixture", "url": "https://example.test"}},
+                "vocabulary": [{"term": "EX", "expansion": "EXモード", "confidence": "multi", "sources": ["fixture"]}]}))
+            archive, manifest = release.generate(work, release.release_context(TAG, SHA), data)
+            self.assertTrue(archive.is_file())
+            self.assertEqual(manifest["dataset_version"], "0.0.1")
+            self.assertEqual(manifest["release"], {"tag": TAG, "sha": SHA})
+            self.assertEqual(manifest["counts"]["vocabulary"], 1)
+            report = ingest.ingest(str(archive), dataset_version="0.0.1", dry_run=True)
+            self.assertEqual(report["counts"]["vocabulary"], 1)
+
+    def test_cloud_upload_uses_creation_precondition(self):
+        with mock.patch.object(release.subprocess, "run") as run:
+            release.cloud_copy("local", "gs://fixture/object", create=True)
+        self.assertEqual(run.call_args.args[0],
+                         ["gcloud", "storage", "cp", "--if-generation-match=0", "local", "gs://fixture/object"])
+
+    def test_fingerprint_ignores_release_and_time_but_detects_vocabulary(self):
+        manifest, _ = load_snapshot(FIXTURE)
+        changed = copy.deepcopy(manifest)
+        changed.update(dataset_version="other", generated_at="tomorrow", release={"sha": SHA})
+        self.assertEqual(snapshot_fingerprint(manifest), snapshot_fingerprint(changed))
+        changed["files"]["vocabulary.jsonl"] = {"sha256": "different", "count": 1}
+        self.assertNotEqual(snapshot_fingerprint(manifest), snapshot_fingerprint(changed))
+
+    def test_existing_archive_reused_only_when_release_and_content_match(self):
+        manifest, _ = load_snapshot(FIXTURE)
+        manifest.update(dataset_version="0.0.1", release={"tag": TAG, "sha": SHA})
+        for different in (False, True):
+            old = copy.deepcopy(manifest)
+            if different:
+                old["release"]["sha"] = "b" * 40
+            with tempfile.TemporaryDirectory() as tmp, \
+                    mock.patch.object(release, "generate", return_value=(Path(tmp)/"archive", manifest)), \
+                    mock.patch.object(release, "cloud_copy", return_value=subprocess.CompletedProcess([], 1)), \
+                    mock.patch.object(release, "fetch_snapshot", return_value=Path(tmp)), \
+                    mock.patch.object(release, "checked_manifest", return_value=old):
+                if different:
+                    with self.assertRaisesRegex(ingest.IngestError, "refusing to overwrite"):
+                        release.prepare(TAG, SHA, Path(tmp), FIXTURE)
+                else:
+                    self.assertEqual(release.prepare(TAG, SHA, Path(tmp), FIXTURE)["dataset_version"], "0.0.1")
+
+    def test_successful_applied_or_unchanged_record_tracks_active_version(self):
+        for skipped in (False, True):
+            with tempfile.TemporaryDirectory() as tmp:
+                work = Path(tmp)
+                result = {"ok": True, "dry_run": False, "skipped": skipped,
+                          "dataset_version": "0.0.1", "active_dataset_version": "old" if skipped else "0.0.1",
+                          "active_snapshot_url": "gs://udm-talewiki-snapshots/snapshots/old/archive",
+                          "content_hash": "digest", "embedding_model": "gemini-embedding-001"}
+                path = work / "result.json"
+                path.write_text(json.dumps(result))
+                with mock.patch.object(release, "cloud_copy", return_value=subprocess.CompletedProcess([], 0)) as upload:
+                    receipt = release.record(TAG, SHA, path, work)
+                self.assertEqual(receipt["outcome"], "unchanged" if skipped else "applied")
+                self.assertEqual(receipt["active_dataset_version"], result["active_dataset_version"])
+                self.assertTrue(upload.call_args.kwargs["create"])
+
+    def test_failed_or_dry_run_ingest_never_records_success(self):
+        for result in [{"ok": False}, {"ok": True, "dry_run": True}, {"ok": True, "dry_run": False, "dataset_version": "other"}]:
+            with tempfile.TemporaryDirectory() as tmp, mock.patch.object(release, "cloud_copy") as upload:
+                path = Path(tmp) / "result.json"
+                path.write_text(json.dumps(result))
+                with self.assertRaises(ingest.IngestError):
+                    release.record(TAG, SHA, path, Path(tmp))
+                upload.assert_not_called()
+
+    def test_existing_receipt_is_verified_and_never_overwritten(self):
+        for mismatch in (False, True):
+            with tempfile.TemporaryDirectory() as tmp:
+                work = Path(tmp)
+                result = {"ok": True, "dry_run": False, "skipped": True,
+                          "dataset_version": "0.0.1", "active_dataset_version": "old",
+                          "active_snapshot_url": "gs://udm-talewiki-snapshots/snapshots/old/archive",
+                          "content_hash": "digest", "embedding_model": "gemini-embedding-001"}
+                path = work / "result.json"; path.write_text(json.dumps(result))
+                def cloud(source, destination, create=False):
+                    if create: return subprocess.CompletedProcess([], 1)
+                    existing = {**release.release_context(TAG, SHA), "content_hash": "wrong" if mismatch else "digest"}
+                    Path(destination).write_text(json.dumps(existing))
+                    return subprocess.CompletedProcess([], 0)
+                with mock.patch.object(release, "cloud_copy", side_effect=cloud):
+                    if mismatch:
+                        with self.assertRaisesRegex(ingest.IngestError, "refusing to overwrite"):
+                            release.record(TAG, SHA, path, work)
+                    else:
+                        release.record(TAG, SHA, path, work)
+
+    def test_upload_failure_before_ingest_is_not_treated_as_success(self):
+        with tempfile.TemporaryDirectory() as tmp, \
+                mock.patch.object(release, "generate", return_value=(Path(tmp)/"archive", {})), \
+                mock.patch.object(release, "cloud_copy", return_value=subprocess.CompletedProcess([], 1)), \
+                mock.patch.object(release, "fetch_snapshot", side_effect=ingest.IngestError("not uploaded")):
+            with self.assertRaisesRegex(ingest.IngestError, "not uploaded"):
+                release.prepare(TAG, SHA, Path(tmp), FIXTURE)
+
+
+class UnchangedIngestTest(unittest.TestCase):
+    def setUp(self):
+        self.temp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.temp.cleanup)
+        self.current = Path(self.temp.name) / "current"
+        self.previous = Path(self.temp.name) / "previous"
+        shutil.copytree(FIXTURE, self.current)
+        shutil.copytree(FIXTURE, self.previous)
+        previous_manifest = json.loads((self.previous / "manifest.json").read_text())
+        previous_manifest["dataset_version"] = "previous"
+        (self.previous / "manifest.json").write_text(json.dumps(previous_manifest))
+        self.manifest, self.records = load_snapshot(self.current)
+        self.public = sum(e["visibility"] == "public" for e in self.records["entities.jsonl"])
+        self.active = {"version": "previous", "source_snapshot_uri": "gs://udm-talewiki-snapshots/snapshots/previous/archive",
+                       "embedding_model": "gemini-embedding-001", "embedding_dimensions": 768, "embeddings": self.public}
+
+    def invoke(self, active, changed=False, validation_failure=False):
+        if changed:
+            manifest = json.loads((self.previous / "manifest.json").read_text())
+            # A different file identity must trigger a full import. Validation
+            # of the old archive is independently mocked for this branch.
+            manifest["files"]["entities.jsonl"]["sha256"] = "other"
+            (self.previous / "manifest.json").write_text(json.dumps(manifest))
+        def fetch(url, workdir):
+            return self.current if url == "incoming" else self.previous
+        with mock.patch.dict(os.environ, {"GEMINI_API_KEY": "fixture-key"}), \
+                mock.patch.object(ingest, "fetch_snapshot", side_effect=fetch), \
+                mock.patch.object(ingest, "validate_snapshot", return_value={"ok": True, "warnings": []}), \
+                mock.patch.object(ingest, "active_snapshot_metadata", return_value=active), \
+                mock.patch.object(ingest, "fetch_embeddings", return_value={}) as embed, \
+                mock.patch.object(ingest, "load_staging") as load, \
+                mock.patch.object(ingest, "validate_staging", side_effect=ingest.IngestError("bad staging") if validation_failure else None, return_value={}) as validate, \
+                mock.patch.object(ingest, "swap_active") as swap:
+            if validation_failure:
+                with self.assertRaisesRegex(ingest.IngestError, "bad staging"):
+                    ingest.ingest("incoming", skip_unchanged=True)
+                swap.assert_not_called()
+                return
+            result = ingest.ingest("incoming", skip_unchanged=True)
+            return result, embed.call_count, load.call_count, swap.call_count
+
+    def test_identical_content_and_model_make_no_api_or_db_writes(self):
+        result, embed, load, swap = self.invoke(self.active)
+        self.assertTrue(result["skipped"])
+        self.assertEqual(result["active_dataset_version"], "previous")
+        self.assertEqual((embed, load, swap), (0, 0, 0))
+
+    def test_changed_content_runs_full_embedding_and_validation_before_swap(self):
+        result, embed, load, swap = self.invoke(self.active, changed=True)
+        self.assertFalse(result["skipped"])
+        self.assertEqual((embed, load, swap), (1, 1, 1))
+
+    def test_missing_active_or_changed_model_dimensions_or_count_never_skip(self):
+        for active in [None, {**self.active, "embedding_model": "new-model"},
+                       {**self.active, "embedding_dimensions": 3072}, {**self.active, "embeddings": 0}]:
+            result, embed, load, swap = self.invoke(active)
+            self.assertFalse(result["skipped"])
+            self.assertEqual((embed, load, swap), (1, 1, 1))
+
+    def test_staging_validation_failure_never_swaps_active(self):
+        self.invoke(None, validation_failure=True)
+
+    def test_embedding_failure_never_creates_staging_or_swaps_active(self):
+        with mock.patch.dict(os.environ, {"GEMINI_API_KEY": "fixture-key"}), \
+                mock.patch.object(ingest, "fetch_embeddings", side_effect=ingest.IngestError("API failed")), \
+                mock.patch.object(ingest, "load_staging") as load, \
+                mock.patch.object(ingest, "swap_active") as swap:
+            with self.assertRaisesRegex(ingest.IngestError, "API failed"):
+                ingest.ingest(str(FIXTURE))
+            load.assert_not_called()
+            swap.assert_not_called()
+
+    def test_manual_signed_https_url_is_not_echoed_in_success_output(self):
+        with mock.patch.dict(os.environ, {"GEMINI_API_KEY": ""}), \
+                mock.patch.object(ingest, "fetch_snapshot", return_value=FIXTURE), \
+                mock.patch.object(ingest, "load_staging"), \
+                mock.patch.object(ingest, "validate_staging", return_value={}), \
+                mock.patch.object(ingest, "swap_active"):
+            result = ingest.ingest("https://example.test/archive?token=private-token", allow_missing_embeddings=True)
+        self.assertIsNone(result["active_snapshot_url"])
+        self.assertNotIn("private-token", json.dumps(result))
+
+    def test_dry_run_never_reads_db_or_generates_embeddings(self):
+        with mock.patch.object(ingest, "active_snapshot_metadata") as db, \
+                mock.patch.object(ingest, "fetch_embeddings") as api:
+            result = ingest.ingest(str(FIXTURE), dry_run=True, skip_unchanged=True)
+        self.assertTrue(result["dry_run"])
+        db.assert_not_called()
+        api.assert_not_called()
+
+
+if __name__ == "__main__":
+    unittest.main()

@@ -1,0 +1,68 @@
+name: Release TaleWiki snapshot
+
+# Explicit dispatch after publication follows the other service releases.
+# Keep the workflow on main for the existing WIF ref condition; checkout
+# and ingestion use only the verified release commit.
+on:
+  workflow_dispatch:
+    inputs:
+      release_tag:
+        description: Published snapshot/v* release tag
+        required: true
+        type: string
+      release_sha:
+        description: Exact commit SHA of the published release
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: snapshot-release
+  cancel-in-progress: false
+
+jobs:
+  validate:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    outputs:
+      tag: ${{ steps.release.outputs.tag }}
+      version: ${{ steps.release.outputs.version }}
+      sha: ${{ steps.release.outputs.sha }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '24'
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm run compile
+      - name: Validate published snapshot release
+        id: release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_TAG: ${{ inputs.release_tag }}
+          RELEASE_SHA: ${{ inputs.release_sha }}
+        run: node .build/.github/scripts/release.js validate-deployment "refs/tags/$RELEASE_TAG" "$RELEASE_SHA" snapshot
+
+  ingest:
+    needs: validate
+    permissions:
+      contents: read
+      id-token: write
+    uses: ./.github/workflows/talewiki-ingest.yml
+    with:
+      snapshot_url: gs://udm-talewiki-snapshots/snapshots/${{ needs.validate.outputs.version }}/talewiki-snapshot.tar.gz
+      dataset_version: ${{ needs.validate.outputs.version }}
+      release_tag: ${{ needs.validate.outputs.tag }}
+      release_sha: ${{ needs.validate.outputs.sha }}
+      generate_snapshot: true
+      skip_unchanged: true
+      allow_missing_embeddings: false
+    secrets:
+      NEON_DATABASE_URL_DIRECT: ${{ secrets.NEON_DATABASE_URL_DIRECT }}
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}

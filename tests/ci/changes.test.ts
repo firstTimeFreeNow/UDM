@@ -31,3 +31,9 @@ test('service versions run their component checks and release tooling checks', (
   assert.deepEqual(affectedTargets(['apps/bff/RELEASE']), {...none, bff:true, tooling:true});
   assert.deepEqual(affectedTargets(['apps/apps-script/RELEASE']), {...none, apps_script:true, tooling:true});
 });
+
+test('snapshot versions, generation and ingestion tests run tooling checks', () => {
+  for (const path of ['tools/talewiki/RELEASE', 'tools/talewiki/ingest.py', 'tests/talewiki/test_snapshot_release.py']) {
+    assert.deepEqual(affectedTargets([path]), {...none, tooling:true});
+  }
+});

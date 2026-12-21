@@ -15,6 +15,10 @@ on:
         description: Apps Script
         type: boolean
         default: false
+      snapshot:
+        description: TaleWiki snapshot (Cloud Storage / Neon)
+        type: boolean
+        default: false
       release_type:
         description: Release type
         required: true
@@ -59,9 +63,11 @@ jobs:
           RELEASE_FRONT: ${{ inputs.front }}
           RELEASE_BACKEND: ${{ inputs.backend }}
           RELEASE_APPS_SCRIPT: ${{ inputs.apps_script }}
+          RELEASE_SNAPSHOT: ${{ inputs.snapshot }}
         run: |
           services=()
           if [ "$RELEASE_FRONT" = "true" ]; then services+=(front); fi
           if [ "$RELEASE_BACKEND" = "true" ]; then services+=(backend); fi
           if [ "$RELEASE_APPS_SCRIPT" = "true" ]; then services+=(apps-script); fi
+          if [ "$RELEASE_SNAPSHOT" = "true" ]; then services+=(snapshot); fi
           node .build/.github/scripts/release.js prepare "$RELEASE_TYPE" "${services[@]}"
