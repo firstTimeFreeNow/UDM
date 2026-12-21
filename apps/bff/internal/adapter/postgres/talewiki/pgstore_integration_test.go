@@ -3,8 +3,11 @@ package postgres
 import (
 	"context"
 	"os"
+	"strings"
 	"testing"
 	"time"
+
+	usecase "github.com/firstTimeFreeNow/UDM/apps/bff/internal/application/talewiki"
 
 	knowledge "github.com/firstTimeFreeNow/UDM/apps/bff/internal/domain/talewiki"
 )
@@ -86,7 +89,7 @@ func TestRankingSQLIntegration(t *testing.T) {
 		{"trigram_and_embedding", true, true},
 	} {
 		t.Run(tc.name, func(t *testing.T) {
-			args := []any{[]string{"調合スキル"}, []string{"%調合スキル%"}, "", 20, false, "調合スキル"}
+			args := []any{[]string{"調合スキル"}, []string{"%調合スキル%"}, "", 20, false, "調合スキル", 0.0}
 			if tc.embedding {
 				args = append(args, vectorLiteral(vector), "fixture-model")
 			}
@@ -118,4 +121,69 @@ func TestRankingSQLIntegration(t *testing.T) {
 			t.Fatalf("candidates: %v count=%d", err, len(candidates))
 		}
 	})
+}
+
+// Representative-question evaluation against a real snapshot: the
+// expected entity must survive candidate selection into the top eight,
+// and relation-only neighbours must not flood the context. This is
+// the part of the evaluation that cannot run without a database.
+func TestCandidateEvaluationIntegration(t *testing.T) {
+	url := os.Getenv("UDM_TALEWIKI_TEST_DATABASE_URL")
+	if url == "" {
+		t.Skip("UDM_TALEWIKI_TEST_DATABASE_URL not set")
+	}
+	ctx, cancel := context.WithTimeout(context.Background(), 60*time.Second)
+	defer cancel()
+	store, err := NewPGStore(ctx, url)
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer store.Close()
+	for _, tc := range []struct {
+		question string
+		wantAny  []string // title substring expected in the kept top eight
+	}{
+		{"討伐戦って？", []string{"討伐戦"}},
+		{"調合スキルの上げ方を教えて", []string{"調合"}},
+		{"素材の入手方法は？", []string{"素材", "入手"}},
+		{"進化に必要な素材", []string{"進化", "素材"}},
+		{"クエストの報酬は？", []string{"クエスト", "報酬"}},
+		{"ボス防御力の計算式を教えて", []string{"防御", "計算", "ダメージ"}},
+		{"キャラの依存ステータスとは", []string{"ステータス", "依存"}},
+		{"ダメージ計算式について", []string{"計算", "ダメージ"}},
+		// No エートス entity is known to exist; only the weak-only
+		// cap is asserted, via the relation/weak checks below.
+		{"エートスについて教えて", nil},
+	} {
+		t.Run(tc.question, func(t *testing.T) {
+			ranked, _, err := store.Candidates(ctx, tc.question, nil, "", false, 12)
+			if err != nil {
+				t.Fatal(err)
+			}
+			kept := usecase.SelectCandidates(ranked, 8)
+			titles := make([]string, 0, len(kept))
+			relationOnly := 0
+			for _, c := range kept {
+				titles = append(titles, c.Title)
+				if len(c.MatchedBy) == 1 && c.MatchedBy[0] == "relation" {
+					relationOnly++
+				}
+			}
+			t.Logf("kept: %v", titles)
+			if relationOnly > 2 {
+				t.Fatalf("relation-only candidates flooded context: %v", titles)
+			}
+			if tc.wantAny == nil {
+				return
+			}
+			for _, title := range titles {
+				for _, want := range tc.wantAny {
+					if strings.Contains(title, want) {
+						return
+					}
+				}
+			}
+			t.Fatalf("expected title containing %v in top eight, kept %v", tc.wantAny, titles)
+		})
+	}
 }

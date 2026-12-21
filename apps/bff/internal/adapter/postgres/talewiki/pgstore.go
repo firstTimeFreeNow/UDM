@@ -8,7 +8,6 @@ import (
 	"strconv"
 	"strings"
 	"time"
-	"unicode/utf8"
 
 	usecase "github.com/firstTimeFreeNow/UDM/apps/bff/internal/application/talewiki"
 	knowledge "github.com/firstTimeFreeNow/UDM/apps/bff/internal/domain/talewiki"
@@ -44,30 +43,10 @@ func NewPGStore(ctx context.Context, databaseURL string) (*PGStore, error) {
 
 func (s *PGStore) Close() { s.pool.Close() }
 
-// queryTerms derives the full normalized text plus up to 8 normalized
-// terms split on whitespace and punctuation.
+// queryTerms is the store-side entry to the domain term extraction:
+// the first term is the core mention, the rest are supporting terms.
 func queryTerms(raw string) (full string, terms []string) {
-	full = knowledge.Normalize(raw)
-	seen := map[string]bool{}
-	add := func(t string) {
-		if t == "" || seen[t] || len(terms) >= 8 {
-			return
-		}
-		seen[t] = true
-		terms = append(terms, t)
-	}
-	for _, field := range strings.FieldsFunc(raw, func(r rune) bool {
-		return r == ' ' || r == '　' || r == '、' || r == '。' || r == '?' || r == '？' ||
-			r == '!' || r == '！' || r == '/' || r == '・' || r == ',' || r == '，'
-	}) {
-		if t := knowledge.Normalize(field); utf8.RuneCountInString(t) >= 2 {
-			add(t)
-		}
-	}
-	if len(terms) == 0 && full != "" {
-		add(full)
-	}
-	return full, terms
+	return knowledge.QueryTerms(raw)
 }
 
 func likePatterns(terms []string) []string {
@@ -83,69 +62,90 @@ const visibleEntity = `e.visibility IN ('public','search_only')
 	AND ($5 OR (e.freshness NOT IN ('old','archive') AND e.reach <> 'archive'))`
 
 // rankingSQL is the single-CTE ranking query shared by search and ask
-// candidate selection: exact name/alias (including a name mentioned inside
-// a longer question) > partial/trigram > chunk text > relation expansion,
-// with freshness/reach adjustments. $1 terms, $2 LIKE patterns, $3 type
-// filter (” = any), $4 limit, $5 includeOld, $6 full normalized text,
-// $7 embedding literal or NULL, $8 embedding model.
+// candidate selection. $1 terms (first term is the core mention), $2
+// LIKE patterns aligned with $1, $3 type filter ('' = any), $4 limit,
+// $5 includeOld, $6 full normalized text, $7 minimum score, $8
+// embedding literal or NULL, $9 embedding model.
+//
+// Weights, highest first: exact name/alias mention, entity name
+// mentioned inside a longer question (scaled by how much of the
+// question the name covers), partial name/alias of the core term
+// (scaled by coverage so shorter, more central names win), chunk-text
+// matches (scaled by how many distinct terms the entity's text
+// covers), name similarity, embedding similarity, and finally
+// relation expansion from strong seeds only. Relation scores are
+// capped well below direct evidence so neighbours of a match cannot
+// outrank entities that match the question themselves. An entity
+// matching several signal kinds accumulates a capped bonus over its
+// best single signal instead of taking the maximum only.
 func rankingSQL(trigram, embedding bool) string {
 	branches := []string{
 		`SELECT e.id, 100::float8, 'exact_name' FROM talewiki_active.entities e
 		 WHERE ` + visibleEntity + ` AND e.normalized_name = ANY($1)`,
-		`SELECT e.id, 90::float8, 'exact_name' FROM talewiki_active.entities e
-		 WHERE ` + visibleEntity + ` AND char_length(e.normalized_name) >= 2
+		`SELECT e.id, 64 + 32 * char_length(e.normalized_name)::float8
+		   / greatest(char_length($6), char_length(e.normalized_name)), 'exact_name'
+		 FROM talewiki_active.entities e
+		 WHERE ` + visibleEntity + ` AND char_length(e.normalized_name) >= 3
 		   AND $6 LIKE '%' || e.normalized_name || '%'`,
 		`SELECT e.id, 95::float8, 'alias' FROM talewiki_active.entities e
 		 JOIN talewiki_active.entity_aliases a ON a.entity_id = e.id
 		 WHERE ` + visibleEntity + ` AND a.normalized_alias = ANY($1)
 		   AND ($5 OR a.alias_type <> 'old_name')`,
-		`SELECT e.id, 85::float8, 'alias' FROM talewiki_active.entities e
+		`SELECT e.id, 60 + 30 * char_length(a.normalized_alias)::float8
+		   / greatest(char_length($6), char_length(a.normalized_alias)), 'alias'
+		 FROM talewiki_active.entities e
 		 JOIN talewiki_active.entity_aliases a ON a.entity_id = e.id
-		 WHERE ` + visibleEntity + ` AND char_length(a.normalized_alias) >= 2
+		 WHERE ` + visibleEntity + ` AND char_length(a.normalized_alias) >= 3
 		   AND $6 LIKE '%' || a.normalized_alias || '%'
 		   AND ($5 OR a.alias_type <> 'old_name')`,
-		`SELECT e.id, 70::float8, 'partial_name' FROM talewiki_active.entities e
-		 WHERE ` + visibleEntity + ` AND e.normalized_name LIKE ANY($2)`,
-		`SELECT e.id, 65::float8, 'alias' FROM talewiki_active.entities e
+		`SELECT e.id, 58 + 22 * char_length($1[1])::float8
+		   / greatest(char_length(e.normalized_name), 1), 'partial_name'
+		 FROM talewiki_active.entities e
+		 WHERE ` + visibleEntity + ` AND e.normalized_name LIKE $2[1]`,
+		`SELECT e.id, 54 + 20 * char_length($1[1])::float8
+		   / greatest(char_length(a.normalized_alias), 1), 'alias'
+		 FROM talewiki_active.entities e
 		 JOIN talewiki_active.entity_aliases a ON a.entity_id = e.id
-		 WHERE ` + visibleEntity + ` AND a.normalized_alias LIKE ANY($2)
+		 WHERE ` + visibleEntity + ` AND a.normalized_alias LIKE $2[1]
 		   AND ($5 OR a.alias_type <> 'old_name')`,
-		`SELECT e.id, (30 + CASE WHEN c.kind = 'summary' THEN 5 ELSE 0 END)::float8, 'full_text'
+		`SELECT e.id, (36 + least(18, 5 * (count(DISTINCT t) - 1))
+		   + CASE WHEN bool_or(c.kind = 'summary') THEN 4 ELSE 0 END)::float8, 'full_text'
 		 FROM talewiki_active.chunks c
-		 JOIN talewiki_active.entities e ON e.id = c.entity_id
-		 WHERE ` + visibleEntity + ` AND c.search_text LIKE ANY($2)
-		   AND ($5 OR (c.freshness NOT IN ('old','archive') AND c.kind <> 'history'))`,
+		 JOIN talewiki_active.entities e ON e.id = c.entity_id, unnest($1) AS t
+		 WHERE ` + visibleEntity + ` AND c.search_text LIKE '%' || t || '%'
+		   AND ($5 OR (c.freshness NOT IN ('old','archive') AND c.kind <> 'history'))
+		 GROUP BY e.id`,
 	}
 	if trigram {
 		branches = append(branches,
-			`SELECT e.id, 40 + 20 * similarity(e.normalized_name, t), 'partial_name'
-			 FROM talewiki_active.entities e, unnest($1) AS t
-			 WHERE `+visibleEntity+` AND similarity(e.normalized_name, t) > 0.35`,
-			`SELECT e.id, 35 + 20 * similarity(a.normalized_alias, t), 'alias'
+			`SELECT e.id, 28 + 32 * similarity(e.normalized_name, $1[1]), 'similar_name'
 			 FROM talewiki_active.entities e
-			 JOIN talewiki_active.entity_aliases a ON a.entity_id = e.id, unnest($1) AS t
-			 WHERE `+visibleEntity+` AND similarity(a.normalized_alias, t) > 0.35
+			 WHERE `+visibleEntity+` AND similarity(e.normalized_name, $1[1]) > 0.4`,
+			`SELECT e.id, 26 + 30 * similarity(a.normalized_alias, $1[1]), 'similar_name'
+			 FROM talewiki_active.entities e
+			 JOIN talewiki_active.entity_aliases a ON a.entity_id = e.id
+			 WHERE `+visibleEntity+` AND similarity(a.normalized_alias, $1[1]) > 0.4
 			   AND ($5 OR a.alias_type <> 'old_name')`,
 		)
 	}
 	if embedding {
 		branches = append(branches,
-			`SELECT e.id, 55 * (1 - (emb.embedding <=> $7::public.vector)), 'embedding'
+			`SELECT e.id, 62 * (1 - (emb.embedding <=> $8::public.vector)), 'embedding'
 			 FROM talewiki_active.entity_embeddings emb
 			 JOIN talewiki_active.entities e ON e.id = emb.entity_id
-			 WHERE `+visibleEntity+` AND emb.model = $8 AND emb.dimensions = 768
-			   AND (emb.embedding <=> $7::public.vector) < 0.65`,
+			 WHERE `+visibleEntity+` AND emb.model = $9 AND emb.dimensions = 768
+			   AND (emb.embedding <=> $8::public.vector) < 0.55`,
 		)
 	}
 	return `
 WITH matched(id, score, matched_by) AS (
 ` + strings.Join(branches, "\nUNION ALL\n") + `
 ), seeds AS (
-	SELECT id, max(score) AS score FROM matched GROUP BY id HAVING max(score) >= 60
+	SELECT id, max(score) AS score FROM matched GROUP BY id HAVING max(score) >= 70
 ), expanded AS (
 	SELECT * FROM matched
 	UNION ALL
-	SELECT other.id, least(s.score * 0.55, 45), 'relation'
+	SELECT other.id, least(s.score * 0.32, 26), 'relation'
 	FROM seeds s
 	JOIN talewiki_active.relations r
 	  ON r.from_entity_id = s.id OR r.to_entity_id = s.id
@@ -154,9 +154,14 @@ WITH matched(id, score, matched_by) AS (
 	WHERE other.visibility IN ('public','search_only')
 	  AND ($5 OR (other.freshness NOT IN ('old','archive') AND other.reach <> 'archive'
 	              AND r.freshness NOT IN ('old','archive')))
+), kind_agg AS (
+	SELECT id, matched_by, max(score) AS score
+	FROM expanded GROUP BY id, matched_by
 ), agg AS (
-	SELECT id, max(score) AS base, array_agg(DISTINCT matched_by) AS matched_by
-	FROM expanded GROUP BY id
+	SELECT id,
+	       max(score) + least(10, 0.2 * (sum(score) - max(score))) AS base,
+	       array_agg(matched_by ORDER BY score DESC) AS matched_by
+	FROM kind_agg GROUP BY id
 ), ranked AS (
 	SELECT e.id, e.stable_key, e.type, e.slug, e.name, coalesce(e.summary,'') AS summary,
 	       e.freshness, e.reach, a.matched_by,
@@ -171,9 +176,9 @@ WITH matched(id, score, matched_by) AS (
 	SELECT coalesce(json_agg(json_build_object('path', path, 'count', n) ORDER BY n DESC, path), '[]'::json) AS doc
 	FROM (
 		SELECT ec.category_path AS path, count(DISTINCT ec.entity_id) AS n
-		FROM agg a
-		JOIN talewiki_active.entities e ON e.id = a.id AND ($3 = '' OR e.type = $3)
-		JOIN talewiki_active.entity_categories ec ON ec.entity_id = e.id
+		FROM ranked r
+		JOIN talewiki_active.entity_categories ec ON ec.entity_id = r.id
+		WHERE r.score >= $7
 		GROUP BY ec.category_path ORDER BY n DESC, ec.category_path LIMIT 20
 	) c
 )
@@ -181,9 +186,9 @@ SELECT coalesce((SELECT version FROM talewiki_active.dataset_meta LIMIT 1), ''),
        (SELECT doc FROM category_counts),
        coalesce(r.id, 0), coalesce(r.stable_key,''), coalesce(r.type,''), coalesce(r.slug,''),
        coalesce(r.name,''), coalesce(r.summary,''), coalesce(r.freshness,''), coalesce(r.reach,''),
-       coalesce(r.matched_by, '{}'), coalesce(r.categories, '{}')
+       coalesce(r.matched_by, '{}'), coalesce(r.categories, '{}'), coalesce(r.score, 0)
 FROM (SELECT 1) AS one
-LEFT JOIN (SELECT * FROM ranked ORDER BY score DESC, name LIMIT $4) r ON true
+LEFT JOIN (SELECT * FROM ranked WHERE score >= $7 ORDER BY score DESC, name LIMIT $4) r ON true
 ORDER BY r.score DESC NULLS LAST, r.name`
 }
 
@@ -192,26 +197,27 @@ type rankedRow struct {
 	categories []knowledge.CategoryCount
 	result     knowledge.SearchResult
 	numericID  int64
+	score      float64
 }
 
 var matchedPriority = map[string]int{
 	"exact_name": 0, "alias": 1, "partial_name": 2,
-	"full_text": 3, "embedding": 4, "relation": 5,
+	"full_text": 3, "similar_name": 4, "embedding": 5, "relation": 6,
 }
 
-func (s *PGStore) ranked(ctx context.Context, raw, typeFilter string, limit int, includeOld bool, embedding []float32, embeddingModel string) ([]rankedRow, string, []knowledge.CategoryCount, error) {
+func (s *PGStore) ranked(ctx context.Context, raw, typeFilter string, limit int, includeOld bool, minScore float64, embedding []float32, embeddingModel string) ([]rankedRow, string, []knowledge.CategoryCount, error) {
 	full, terms := queryTerms(raw)
 	var embArg any
 	if len(embedding) == 768 {
 		embArg = vectorLiteral(embedding)
 	}
-	args := []any{terms, likePatterns(terms), typeFilter, limit, includeOld, full, embArg, embeddingModel}
+	args := []any{terms, likePatterns(terms), typeFilter, limit, includeOld, full, minScore, embArg, embeddingModel}
 	// Full query first; if pg_trgm/pgvector are unavailable the retry
 	// without those branches still serves keyword/relation results.
 	attempts := [][2]bool{{true, embArg != nil}, {false, false}}
 	var lastErr error
 	for _, a := range attempts {
-		queryArgs := args[:6]
+		queryArgs := args[:7]
 		if a[1] {
 			queryArgs = args
 		}
@@ -243,7 +249,7 @@ func scanRanked(rows pgx.Rows) ([]rankedRow, string, []knowledge.CategoryCount, 
 		var catsJSON []byte
 		if err := rows.Scan(&r.version, &catsJSON, &r.numericID, &r.result.ID, &r.result.Type,
 			&r.result.Slug, &r.result.Title, &r.result.Summary, &r.result.Freshness,
-			&r.result.Reach, &r.result.MatchedBy, &r.result.Categories); err != nil {
+			&r.result.Reach, &r.result.MatchedBy, &r.result.Categories, &r.score); err != nil {
 			return nil, "", nil, err
 		}
 		version = r.version
@@ -283,7 +289,7 @@ func vectorLiteral(v []float32) string {
 func (s *PGStore) Search(ctx context.Context, rawQuery, typeFilter string, limit int, includeOld bool) (*knowledge.SearchData, error) {
 	ctx, cancel := context.WithTimeout(ctx, 8*time.Second)
 	defer cancel()
-	rows, version, cats, err := s.ranked(ctx, rawQuery, typeFilter, limit, includeOld, nil, "")
+	rows, version, cats, err := s.ranked(ctx, rawQuery, typeFilter, limit, includeOld, 36, nil, "")
 	if err != nil {
 		return nil, err
 	}
@@ -379,7 +385,7 @@ WHERE e.type = $1 AND e.slug = $2 AND e.visibility IN ('public','search_only')`
 func (s *PGStore) Candidates(ctx context.Context, rawQuestion string, embedding []float32, embeddingModel string, includeOld bool, limit int) ([]knowledge.Candidate, string, error) {
 	ctx, cancel := context.WithTimeout(ctx, 10*time.Second)
 	defer cancel()
-	rows, version, _, err := s.ranked(ctx, rawQuestion, "", limit, includeOld, embedding, embeddingModel)
+	rows, version, _, err := s.ranked(ctx, rawQuestion, "", limit, includeOld, 30, embedding, embeddingModel)
 	if err != nil {
 		return nil, "", err
 	}
@@ -387,7 +393,7 @@ func (s *PGStore) Candidates(ctx context.Context, rawQuestion string, embedding 
 	ids := make([]int64, 0, len(rows))
 	byID := map[int64]*knowledge.Candidate{}
 	for _, r := range rows {
-		candidates = append(candidates, knowledge.Candidate{EntityRef: r.result.EntityRef, NumericID: r.numericID})
+		candidates = append(candidates, knowledge.Candidate{EntityRef: r.result.EntityRef, NumericID: r.numericID, Score: r.score, MatchedBy: r.result.MatchedBy})
 		ids = append(ids, r.numericID)
 	}
 	for i := range candidates {
@@ -396,7 +402,8 @@ func (s *PGStore) Candidates(ctx context.Context, rawQuestion string, embedding 
 	if len(ids) == 0 {
 		return candidates, version, nil
 	}
-	if err := s.loadChunks(ctx, ids, includeOld, byID); err != nil {
+	_, terms := queryTerms(rawQuestion)
+	if err := s.loadChunks(ctx, ids, includeOld, likePatterns(terms), byID); err != nil {
 		return nil, "", err
 	}
 	if err := s.loadRelations(ctx, ids, includeOld, byID); err != nil {
@@ -408,16 +415,20 @@ func (s *PGStore) Candidates(ctx context.Context, rawQuestion string, embedding 
 	return candidates, version, nil
 }
 
-func (s *PGStore) loadChunks(ctx context.Context, ids []int64, includeOld bool, byID map[int64]*knowledge.Candidate) error {
+func (s *PGStore) loadChunks(ctx context.Context, ids []int64, includeOld bool, patterns []string, byID map[int64]*knowledge.Candidate) error {
 	const q = `
 SELECT entity_id, coalesce(section_path,''), kind, coalesce(title,''), body, freshness, reach
 FROM (
-	SELECT c.*, row_number() OVER (PARTITION BY c.entity_id ORDER BY c.sort_order, c.id) AS rn
+	SELECT c.*, row_number() OVER (
+		PARTITION BY c.entity_id
+		ORDER BY (c.search_text LIKE ANY($3)) DESC,
+		         CASE WHEN c.kind = 'summary' THEN 0 ELSE 1 END,
+		         c.sort_order, c.id) AS rn
 	FROM talewiki_active.chunks c
 	WHERE c.entity_id = ANY($1)
 	  AND ($2 OR (c.freshness NOT IN ('old','archive') AND c.kind <> 'history'))
-) ranked WHERE rn <= 6 ORDER BY entity_id, rn`
-	rows, err := s.pool.Query(ctx, q, ids, includeOld)
+) ranked WHERE rn <= 8 ORDER BY entity_id, rn`
+	rows, err := s.pool.Query(ctx, q, ids, includeOld, patterns)
 	if err != nil {
 		return knowledge.Fail("UPSTREAM_UNAVAILABLE")
 	}

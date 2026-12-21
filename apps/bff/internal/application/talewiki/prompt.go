@@ -23,6 +23,8 @@ const systemPrompt = `あなたはテイルズウィーバーの知識アシス�
 ` + "```" + `
   inputType は number / text / select のいずれか。不足がない場合はブロックを付けないこと。
 - 根拠にした実体は [S1] のような出典番号で示すこと。
+- 知識コンテキストは関連度順に並んでおり、[S1] が最も関連が高い。一致理由が「関係先」「意味的類似」「実体名類似」のみの実体は補助情報であり、質問の対象そのものとして扱わないこと。
+- 質問の対象となる実体が知識コンテキストに含まれていない場合は、字面の近い実体で代用せず、該当する知識が見つからなかったことを明示すること。
 - 知識コンテキストに答えがない場合は、その旨を正直に述べ、関連する実体への案内にとどめること。`
 
 func truncateRunes(s string, max int) string {
@@ -32,38 +34,145 @@ func truncateRunes(s string, max int) string {
 	return string([]rune(s)[:max])
 }
 
+// Context budget in runes. Body text is allocated by rank so the most
+// relevant candidates carry enough of their article to answer from,
+// instead of every candidate being cut to the same short excerpt while
+// relation and source listings fill the prompt. The total stays close
+// to the previous 24000-rune cap.
+const maxContextBodyRunes = 26000
+
+func candidateBodyBudget(rank int) int {
+	switch {
+	case rank < 2:
+		return 5200
+	case rank < 4:
+		return 3600
+	default:
+		return 2000
+	}
+}
+
+var matchedByLabels = map[string]string{
+	"exact_name":   "実体名一致",
+	"alias":        "別名一致",
+	"partial_name": "実体名部分一致",
+	"similar_name": "実体名類似",
+	"full_text":    "本文一致",
+	"embedding":    "意味的類似",
+	"relation":     "関係先",
+}
+
+func matchedByText(matchedBy []string) string {
+	labels := make([]string, 0, len(matchedBy))
+	for _, matched := range matchedBy {
+		if label, ok := matchedByLabels[matched]; ok {
+			labels = append(labels, label)
+		} else {
+			labels = append(labels, matched)
+		}
+	}
+	return strings.Join(labels, "・")
+}
+
+// excerptRunes returns at most max runes of body, centred on the first
+// question term it contains when the match is deep in the text, so a
+// long chunk contributes the passage that matched instead of only its
+// opening.
+func excerptRunes(body string, terms []string, max int) string {
+	runes := []rune(body)
+	if len(runes) <= max {
+		return body
+	}
+	match := -1
+	for _, term := range terms {
+		if idx := strings.Index(body, term); idx >= 0 {
+			if pos := utf8.RuneCountInString(body[:idx]); match < 0 || pos < match {
+				match = pos
+			}
+		}
+	}
+	start := 0
+	if match > max/3 {
+		start = match - max/4
+	}
+	end := start + max
+	if end > len(runes) {
+		end = len(runes)
+		start = end - max
+	}
+	excerpt := string(runes[start:end])
+	if start > 0 {
+		excerpt = "…" + excerpt
+	}
+	if end < len(runes) {
+		excerpt += "…"
+	}
+	return excerpt
+}
+
 // BuildPrompt renders candidates as structured context (type, freshness,
-// reach, headings, relations, sources) followed by the question and any
-// user-supplied input values.
+// reach, relevance, matched signals, headings, body excerpts, relations,
+// sources) followed by the question and any user-supplied input values.
+// Candidates are expected in relevance order, best first.
 func BuildPrompt(question string, inputs map[string]any, candidates []knowledge.Candidate, includeOld bool) string {
+	_, terms := knowledge.QueryTerms(question)
 	var b strings.Builder
-	b.WriteString("知識コンテキスト:\n")
+	b.WriteString("知識コンテキスト（関連度順）:\n")
 	if includeOld {
 		b.WriteString("（利用者は過去の仕様について質問しています。old / archive の情報は過去情報として区別して扱ってください）\n")
 	}
-	total := 0
+	totalBody := 0
 	for i, c := range candidates {
-		fmt.Fprintf(&b, "\n[S%d] %s（種別: %s, 鮮度: %s, 実用度: %s, id: %s）\n",
+		fmt.Fprintf(&b, "\n[S%d] %s（種別: %s, 鮮度: %s, 実用度: %s, id: %s",
 			i+1, c.Title, c.Type, c.Freshness, c.Reach, c.ID)
+		if c.Score > 0 {
+			fmt.Fprintf(&b, ", 関連度: %.0f", c.Score)
+		}
+		if len(c.MatchedBy) > 0 {
+			fmt.Fprintf(&b, ", 一致: %s", matchedByText(c.MatchedBy))
+		}
+		b.WriteString("）\n")
 		if c.Summary != "" {
-			fmt.Fprintf(&b, "概要: %s\n", truncateRunes(c.Summary, 500))
+			summaryCap := 500
+			if len(c.Chunks) == 0 {
+				// With no body text the summary is all the evidence
+				// this candidate carries.
+				summaryCap = 900
+			}
+			fmt.Fprintf(&b, "概要: %s\n", truncateRunes(c.Summary, summaryCap))
 		}
 		if len(c.Categories) > 0 {
 			fmt.Fprintf(&b, "カテゴリ: %s\n", strings.Join(c.Categories, ", "))
 		}
+		budget := candidateBodyBudget(i)
+		if remaining := maxContextBodyRunes - totalBody; budget > remaining {
+			budget = remaining
+		}
 		for _, chunk := range c.Chunks {
-			body := truncateRunes(chunk.Body, 1200)
-			total += utf8.RuneCountInString(body)
-			if total > 24000 {
+			if budget <= 0 {
 				break
 			}
+			// Cap each chunk at half the candidate budget so one long
+			// section cannot starve the remaining sections.
+			chunkCap := candidateBodyBudget(i) / 2
+			if chunkCap > budget {
+				chunkCap = budget
+			}
+			body := excerptRunes(chunk.Body, terms, chunkCap)
+			used := utf8.RuneCountInString(body)
+			budget -= used
+			totalBody += used
 			heading := chunk.SectionPath
 			if heading == "" {
 				heading = chunk.Title
 			}
 			fmt.Fprintf(&b, "## %s（鮮度: %s, 実用度: %s）\n%s\n", heading, chunk.Freshness, chunk.Reach, body)
 		}
-		for _, rel := range c.Relations {
+		relations := c.Relations
+		if len(relations) > 12 {
+			relations = relations[:12]
+		}
+		for _, rel := range relations {
 			arrow := "->"
 			if rel.Direction == "in" {
 				arrow = "<-"
@@ -77,7 +186,11 @@ func BuildPrompt(question string, inputs map[string]any, candidates []knowledge.
 			}
 			fmt.Fprintf(&b, " 鮮度: %s\n", rel.Freshness)
 		}
-		for _, src := range c.Sources {
+		sources := c.Sources
+		if len(sources) > 3 {
+			sources = sources[:3]
+		}
+		for _, src := range sources {
 			fmt.Fprintf(&b, "出典: %s（%s）", src.Title, src.SourceType)
 			if src.URL != nil && *src.URL != "" {
 				fmt.Fprintf(&b, " %s", *src.URL)

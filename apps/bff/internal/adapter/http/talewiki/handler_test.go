@@ -123,7 +123,7 @@ func sampleCandidate() knowledge.Candidate {
 		ID: "skill:chogo", Type: "skill", Slug: "chogo", Title: "調合スキル",
 		Summary: "取得方法からMAXレベルまでの上げ方", Freshness: "current",
 		Reach: "general", Categories: []string{"skill/license"},
-	}}
+	}, Score: 100, MatchedBy: []string{"exact_name"}}
 }
 
 func do(h http.Handler, method, path, token, body string) *httptest.ResponseRecorder {
