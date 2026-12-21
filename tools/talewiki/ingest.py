@@ -41,6 +41,7 @@ from urllib.parse import parse_qsl, unquote, urlsplit
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from talewiki_snapshot import (  # noqa: E402
     EMBEDDING_DIMENSIONS, content_hash, load_snapshot, validate_snapshot,
+    snapshot_fingerprint,
 )
 
 HERE = Path(__file__).resolve().parent
@@ -607,9 +608,49 @@ def swap_active():
 
 # --- main ---------------------------------------------------------------------
 
+def active_snapshot_metadata():
+    """Read metadata only. Missing active schema is a first import, not a skip."""
+    if not run_psql("SELECT to_regclass('talewiki_active.dataset_meta');",
+                    tuples_only=True).strip():
+        return None
+    output = run_psql("""
+        SELECT json_build_object('version', version,
+            'source_snapshot_uri', source_snapshot_uri,
+            'embedding_model', embedding_model,
+            'embedding_dimensions', embedding_dimensions,
+            'embeddings', (SELECT count(*) FROM talewiki_active.entity_embeddings))
+        FROM talewiki_active.dataset_meta WHERE id = 1;
+    """, tuples_only=True).strip()
+    return json.loads(output) if output else None
+
+
+def unchanged_active(manifest, public_count, embedding_model, workdir):
+    active = active_snapshot_metadata()
+    if not active or active.get("embedding_model") != embedding_model or \
+            active.get("embedding_dimensions") != EMBEDDING_DIMENSIONS or \
+            active.get("embeddings") != public_count:
+        return None
+    uri = active.get("source_snapshot_uri") or ""
+    # Never fetch arbitrary URLs from DB metadata. Old HTTPS/manual sources
+    # are re-imported once; the automatic pipeline uses this private bucket.
+    if not uri.startswith("gs://udm-talewiki-snapshots/snapshots/"):
+        return None
+    previous = fetch_snapshot(uri, workdir)
+    report = validate_snapshot(previous)
+    if not report["ok"]:
+        raise IngestError("active snapshot archive failed validation; refusing to skip")
+    previous_manifest, _ = load_snapshot(previous)
+    if previous_manifest.get("dataset_version") != active.get("version"):
+        raise IngestError("active metadata and archive version differ; refusing to skip")
+    if snapshot_fingerprint(previous_manifest) != snapshot_fingerprint(manifest):
+        return None
+    return active
+
+
 def ingest(snapshot_url, dataset_version=None, allow_missing_embeddings=False,
            dry_run=False, embedding_model=None, max_schema_mb=900,
-           migrations_dir=HERE / "migrations", workdir=None) -> dict:
+           migrations_dir=HERE / "migrations", workdir=None,
+           skip_unchanged=False) -> dict:
     embedding_model = resolve_embedding_model(
         embedding_model or os.environ.get("GEMINI_EMBEDDING_MODEL"))
     with tempfile.TemporaryDirectory(prefix="talewiki-ingest-") as tmp:
@@ -640,6 +681,20 @@ def ingest(snapshot_url, dataset_version=None, allow_missing_embeddings=False,
                 "embedding_model": embedding_model if api_key else None,
                 "warnings": report["warnings"],
             }
+        if skip_unchanged:
+            with tempfile.TemporaryDirectory(prefix="talewiki-active-") as active_tmp:
+                active = unchanged_active(manifest, public_count, embedding_model,
+                                          Path(active_tmp))
+            if active:
+                return {
+                    "dry_run": False, "skipped": True,
+                    "dataset_version": manifest["dataset_version"],
+                    "active_dataset_version": active["version"],
+                    "active_snapshot_url": active["source_snapshot_uri"],
+                    "content_hash": snapshot_fingerprint(manifest),
+                    "embedding_model": embedding_model,
+                    "counts": manifest["counts"], "embeddings_generated": 0,
+                }
         if api_key:
             embeddings = fetch_embeddings(
                 records["entities.jsonl"], api_key, embedding_model)
@@ -656,7 +711,10 @@ def ingest(snapshot_url, dataset_version=None, allow_missing_embeddings=False,
         stats = validate_staging(manifest, len(embeddings), max_schema_mb)
         swap_active()
         return {
-            "dry_run": False,
+            "dry_run": False, "skipped": False,
+            "active_dataset_version": manifest["dataset_version"],
+            "active_snapshot_url": snapshot_url,
+            "content_hash": snapshot_fingerprint(manifest),
             "dataset_version": manifest["dataset_version"],
             "counts": manifest["counts"],
             "embeddings": len(embeddings),
@@ -679,17 +737,23 @@ def main(argv=None):
     parser.add_argument("--embedding-model",
                         help="default: $GEMINI_EMBEDDING_MODEL or "
                              + DEFAULT_EMBEDDING_MODEL)
+    parser.add_argument("--skip-unchanged", action="store_true",
+                        help="skip embeddings and DB writes when active content/model match")
+    parser.add_argument("--result-file", help="write the successful JSON result for workflow reuse")
     parser.add_argument("--max-schema-mb", type=int, default=900)
     args = parser.parse_args(argv)
     try:
         result = ingest(
             args.snapshot_url, args.dataset_version,
             args.allow_missing_embeddings, args.dry_run,
-            args.embedding_model, args.max_schema_mb)
+            args.embedding_model, args.max_schema_mb,
+            skip_unchanged=args.skip_unchanged)
     except IngestError as exc:
         print(json.dumps({"ok": False, "error": redact(str(exc))},
                          ensure_ascii=False), file=sys.stderr)
         return 1
+    if args.result_file:
+        Path(args.result_file).write_text(json.dumps({"ok": True, **result}, ensure_ascii=False), encoding="utf-8")
     print(json.dumps({"ok": True, **result}, ensure_ascii=False, indent=2))
     return 0
 

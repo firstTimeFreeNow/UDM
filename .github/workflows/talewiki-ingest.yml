@@ -1,6 +1,6 @@
 name: Ingest TaleWiki snapshot
 
-# Manual-only: loads a knowledge snapshot into Neon staging, validates it,
+# Manual or release-driven: loads a knowledge snapshot into Neon staging, validates it,
 # generates entity embeddings, then swaps it in as talewiki_active.
 # See docs/talewiki-redesign.md. Required secrets (names only):
 #   NEON_DATABASE_URL_DIRECT, GEMINI_API_KEY
@@ -25,6 +25,34 @@ on:
         required: false
         default: false
         type: boolean
+  workflow_call:
+    inputs:
+      snapshot_url:
+        required: true
+        type: string
+      dataset_version:
+        required: true
+        type: string
+      allow_missing_embeddings:
+        default: false
+        type: boolean
+      release_tag:
+        required: true
+        type: string
+      release_sha:
+        required: true
+        type: string
+      generate_snapshot:
+        default: false
+        type: boolean
+      skip_unchanged:
+        default: false
+        type: boolean
+    secrets:
+      NEON_DATABASE_URL_DIRECT:
+        required: true
+      GEMINI_API_KEY:
+        required: true
 
 permissions:
   contents: read
@@ -43,6 +71,7 @@ jobs:
     steps:
       - uses: actions/checkout@v7
         with:
+          ref: ${{ inputs.release_sha || github.sha }}
           persist-credentials: false
       - name: Install PostgreSQL client
         run: |
@@ -67,6 +96,15 @@ jobs:
           service_account: ${{ vars.GCP_DEPLOY_SERVICE_ACCOUNT }}
           project_id: ${{ vars.NEXT_PUBLIC_FIREBASE_PROJECT_ID }}
       - uses: google-github-actions/setup-gcloud@v3
+      - name: Generate and create immutable release archive
+        if: inputs.generate_snapshot
+        env:
+          RELEASE_TAG: ${{ inputs.release_tag }}
+          RELEASE_SHA: ${{ inputs.release_sha }}
+        run: |
+          python3 tools/talewiki/release_snapshot.py prepare \
+            --release-tag "$RELEASE_TAG" --release-sha "$RELEASE_SHA" \
+            --workdir "$RUNNER_TEMP/talewiki-release"
       - name: Ingest snapshot into Neon
         env:
           SNAPSHOT_URL: ${{ inputs.snapshot_url }}
@@ -75,9 +113,24 @@ jobs:
           NEON_DATABASE_URL_DIRECT: ${{ secrets.NEON_DATABASE_URL_DIRECT }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GEMINI_EMBEDDING_MODEL: ${{ vars.GEMINI_EMBEDDING_MODEL }}
+          SKIP_UNCHANGED: ${{ inputs.skip_unchanged }}
         run: |
           args=(--snapshot-url "$SNAPSHOT_URL" --dataset-version "$DATASET_VERSION")
           if [ "$ALLOW_MISSING_EMBEDDINGS" = "true" ]; then
             args+=(--allow-missing-embeddings)
           fi
-          python3 tools/talewiki/ingest.py "${args[@]}"
+          if [ "$SKIP_UNCHANGED" = "true" ]; then
+            args+=(--skip-unchanged)
+          fi
+          python3 tools/talewiki/ingest.py "${args[@]}" \
+            --result-file "$RUNNER_TEMP/talewiki-ingest-result.json"
+      - name: Record successful snapshot release
+        if: inputs.generate_snapshot
+        env:
+          RELEASE_TAG: ${{ inputs.release_tag }}
+          RELEASE_SHA: ${{ inputs.release_sha }}
+        run: |
+          python3 tools/talewiki/release_snapshot.py record \
+            --release-tag "$RELEASE_TAG" --release-sha "$RELEASE_SHA" \
+            --result-file "$RUNNER_TEMP/talewiki-ingest-result.json" \
+            --workdir "$RUNNER_TEMP/talewiki-release"

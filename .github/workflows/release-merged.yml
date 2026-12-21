@@ -19,7 +19,8 @@ jobs:
       github.event.pull_request.head.repo.full_name == github.repository &&
       (startsWith(github.event.pull_request.head.ref, 'release/front/v') ||
        startsWith(github.event.pull_request.head.ref, 'release/backend/v') ||
-       startsWith(github.event.pull_request.head.ref, 'release/apps-script/v'))
+       startsWith(github.event.pull_request.head.ref, 'release/apps-script/v') ||
+       startsWith(github.event.pull_request.head.ref, 'release/snapshot/v'))
     runs-on: ubuntu-latest
     outputs:
       service: ${{ steps.release.outputs.service }}

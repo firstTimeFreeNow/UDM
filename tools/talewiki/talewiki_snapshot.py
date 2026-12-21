@@ -173,6 +173,15 @@ def write_snapshot(directory, records: dict, manifest_meta: dict) -> dict:
     return manifest
 
 
+def snapshot_fingerprint(manifest):
+    """Content identity independent of release version, timestamps and tar bytes."""
+    return content_hash({
+        "format_version": manifest["format_version"],
+        "files": {name: {key: info[key] for key in ("sha256", "count")}
+                  for name, info in sorted(manifest["files"].items())},
+    })
+
+
 def load_snapshot(directory):
     """Return (manifest, {file_name: [records]}); raise ValueError on bad JSON."""
     directory = Path(directory)

@@ -6,6 +6,7 @@ const AUTHOR = { name: 'firstTimeFreeNow', email: '350835172+firstTimeFreeNow@us
 
 export const SERVICES = {
   front: { file: 'apps/web/RELEASE', workflow: 'deploy.yml', destination: 'GitHub Pages' },
+  snapshot: { file: 'tools/talewiki/RELEASE', workflow: 'talewiki-snapshot.yml', destination: 'Cloud Storage / Neon' },
   backend: { file: 'apps/bff/RELEASE', workflow: 'bff.yml', destination: 'Cloud Run' },
   'apps-script': { file: 'apps/apps-script/RELEASE', workflow: 'apps-script.yml', destination: 'Apps Script' },
 };
@@ -22,7 +23,7 @@ function releaseTag(service, version) {
 }
 
 function parseReleaseTag(tag) {
-  const match = /^(front|backend|apps-script)\/v(.+)$/.exec(tag);
+  const match = /^(front|backend|apps-script|snapshot)\/v(.+)$/.exec(tag);
   if (!match) throw new Error('Expected a service release tag.');
   parseVersion(match[2]);
   return { service: match[1], version: match[2] };
@@ -117,7 +118,7 @@ export async function prepareRelease(api, repository, type, service) {
 
 export async function validateReleasePR(api, repository, number) {
   const pr = await api(`/pulls/${number}`);
-  if (!pr.merged || pr.base.ref !== 'main' || pr.head.repo?.full_name !== repository || !/^release\/(front|backend|apps-script)\/v/.test(pr.head.ref)) throw new Error('This is not a merged release PR targeting main.');
+  if (!pr.merged || pr.base.ref !== 'main' || pr.head.repo?.full_name !== repository || !/^release\/(front|backend|apps-script|snapshot)\/v/.test(pr.head.ref)) throw new Error('This is not a merged release PR targeting main.');
   const { service } = parseReleaseTag(pr.head.ref.slice('release/'.length));
   const config = serviceConfig(service);
   const files = await pages(api, `/pulls/${number}/files`);

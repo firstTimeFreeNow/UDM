@@ -122,6 +122,7 @@ jobs:
       - run: pnpm install --frozen-lockfile
       - run: pnpm run compile
       - run: pnpm run typecheck:tools
+      - run: python3 -m unittest discover -s tests/talewiki -v
       - run: pnpm run test:release
       - run: node --test .build/tests/ci/*.test.js
 
