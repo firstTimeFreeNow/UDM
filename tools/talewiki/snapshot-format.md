@@ -49,6 +49,19 @@ public entities), `description`, `freshness`
 (`alias` / `old_name` / `abbreviation` / `reading` / `variant`).
 Unique per (`entity_key`, `normalized_alias`, `alias_type`).
 
+### vocabulary.jsonl
+Search vocabulary: concept/abbreviation terms that do not belong to one
+entity (e.g. `N` = ノーマル難易度, `EX` = EXモード, `コアボ` =
+コアボックス), as opposed to `aliases.jsonl` which always points at one
+entity. `term`, `normalized_term` (unique, `normalize(term)`),
+`expansion`, `confidence` (`multi` = observed in multiple sources,
+`single` = one source), `source_keys` (non-empty list of `sources.jsonl`
+keys; no source, no vocabulary). The BFF expands these terms into search
+terms before candidate selection. This file is optional for backward
+compatibility: snapshots generated before it existed have neither the
+file nor a manifest entry and load as empty vocabulary; new snapshots
+always write it (possibly empty).
+
 ### categories.jsonl
 `entity_key`, `category_path` (e.g. `skill/license`, `region/龍泉郷`),
 `sort_order`.

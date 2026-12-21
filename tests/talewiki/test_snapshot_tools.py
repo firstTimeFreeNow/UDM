@@ -44,6 +44,36 @@ class ValidatorTest(unittest.TestCase):
         self.assertTrue(report["ok"], report["errors"])
         self.assertEqual(report["counts"]["entities"], 6)
         self.assertEqual(report["counts"]["views"], 3)
+        self.assertEqual(report["counts"]["vocabulary"], 2)
+
+    def test_snapshot_without_vocabulary_is_still_valid(self):
+        # Snapshots generated before vocabulary.jsonl existed have
+        # neither the file nor a manifest entry; they must keep loading
+        # (as empty vocabulary) instead of failing ingest validation.
+        with tempfile.TemporaryDirectory() as tmp:
+            snapshot = copy_fixture(Path(tmp) / "snapshot")
+            (snapshot / "vocabulary.jsonl").unlink()
+            manifest = json.loads(
+                (snapshot / "manifest.json").read_text(encoding="utf-8"))
+            del manifest["files"]["vocabulary.jsonl"]
+            del manifest["counts"]["vocabulary"]
+            (snapshot / "manifest.json").write_text(
+                json.dumps(manifest, ensure_ascii=False), encoding="utf-8")
+            report = validate_snapshot(snapshot)
+            self.assertTrue(report["ok"], report["errors"])
+            self.assertEqual(report["counts"]["vocabulary"], 0)
+
+    def test_vocabulary_without_known_source_is_rejected(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            snapshot = copy_fixture(Path(tmp) / "snapshot")
+            _, records = load_snapshot(snapshot)
+            records["vocabulary.jsonl"][0]["source_keys"] = ["generated:nope"]
+            rewrite(snapshot, "vocabulary.jsonl",
+                    records["vocabulary.jsonl"])
+            report = validate_snapshot(snapshot)
+            self.assertFalse(report["ok"])
+            self.assertTrue(any("vocabulary" in e
+                                for e in report["errors"]))
 
     def test_tampered_file_fails_hash_check(self):
         with tempfile.TemporaryDirectory() as tmp:
@@ -141,6 +171,55 @@ class ConverterTest(unittest.TestCase):
             self.assertTrue(validate_snapshot(out)["ok"])
 
 
+    def test_convert_skill_kind_and_vocabulary(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            data = Path(tmp) / "data"
+            page = {
+                "id": "kv0001", "name": "知識ビュー/スキル/共通スキル",
+                "title": "共通スキル", "description": "共通スキル。",
+                "category": "知識ビュー", "subcategory": "スキル",
+                "region": None, "lvBand": None, "freshness": "現行",
+                "reach": "汎用", "headings": ["概要"], "excerpt": "概要",
+                "source": "knowledge", "kind": "スキル", "bundle": 0,
+            }
+            packed(data / "knowledge-index.txt",
+                   {"snapshot": "2026-11-04", "count": 1, "pages": [page]})
+            packed(data / "knowledge" / "bundle-000.txt", {"pages": {
+                "kv0001": {"bodyHtml": "<h1>共通スキル</h1><p>概要。</p>",
+                           "sourceUrl": None, "related": []},
+            }})
+            vocabulary = Path(tmp) / "search-vocabulary.json"
+            vocabulary.write_text(json.dumps({
+                "sources": {
+                    "O1": {"name": "公式 告知", "url": "https://example.invalid/o",
+                           "observed": "2026-06-17"},
+                    "N1": {"name": "note 記事", "url": "https://example.invalid/n",
+                           "observed": "2026-12-21"},
+                },
+                "vocabulary": [
+                    {"term": "H", "expansion": "ハード難易度",
+                     "confidence": "multi", "sources": ["O1", "N1"]},
+                ],
+            }, ensure_ascii=False), encoding="utf-8")
+            records, _ = convert_packed.convert(data, False, vocabulary)
+            self.assertEqual(
+                {row["stable_key"] for row in records["entities.jsonl"]},
+                {"skill:共通スキル"})
+            self.assertEqual(records["vocabulary.jsonl"], [{
+                "term": "H", "normalized_term": "h",
+                "expansion": "ハード難易度", "confidence": "multi",
+                "source_keys": ["search-vocabulary:O1",
+                                "search-vocabulary:N1"],
+            }])
+            source_types = {row["source_key"]: row["source_type"]
+                            for row in records["sources.jsonl"]}
+            self.assertEqual(source_types["search-vocabulary:O1"], "official")
+            self.assertEqual(source_types["search-vocabulary:N1"], "community")
+            out = Path(tmp) / "snapshot"
+            write_snapshot(out, records, {"dataset_version": "test-1"})
+            self.assertTrue(validate_snapshot(out)["ok"])
+
+
 FAKE_PSQL = """#!PYTHON
 import json, os, sys
 sql = sys.stdin.read()
@@ -148,7 +227,7 @@ with open(os.environ["FAKE_PSQL_LOG"], "a", encoding="utf-8") as fh:
     fh.write(sql + "\\n---CALL---\\n")
 if "json_build_object" in sql:
     print(json.dumps({"entities": 6, "relations": 3, "facts": 2,
-                      "chunks": 4, "views": 3, "embeddings": 0,
+                      "chunks": 4, "views": 3, "vocabulary": 2, "embeddings": 0,
                       "public_old": 0, "schema_bytes": 1048576}))
 """.replace("PYTHON", sys.executable)
 
@@ -275,6 +354,7 @@ class IngestTest(unittest.TestCase):
             sql = log.read_text(encoding="utf-8")
             self.assertIn("create_knowledge_schema('talewiki_staging')", sql)
             self.assertIn("\\copy talewiki_staging.entities", sql)
+            self.assertIn("\\copy talewiki_staging.search_vocabulary", sql)
             self.assertIn("INSERT INTO talewiki_staging.dataset_meta", sql)
             self.assertIn("ALTER SCHEMA talewiki_staging RENAME TO talewiki_active", sql)
             # The swap happens after staging validation.
@@ -434,6 +514,10 @@ class IngestTest(unittest.TestCase):
         self.assertIn("stable_key", columns)
         self.assertEqual(len(text.strip().splitlines()), 6)
         self.assertIn("skill:調合スキル", text)
+        columns, text = payloads["search_vocabulary"]
+        self.assertIn("normalized_term", columns)
+        self.assertEqual(len(text.strip().splitlines()), 2)
+        self.assertIn("ハード難易度", text)
 
 
 if __name__ == "__main__":
