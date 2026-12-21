@@ -5,8 +5,9 @@ import (
 	"bytes"
 	"context"
 	"encoding/json"
+	"github.com/firstTimeFreeNow/UDM/apps/bff/internal/observability"
 	"io"
-	"log"
+	"log/slog"
 	"math"
 	"net/http"
 	"strings"
@@ -39,56 +40,53 @@ func NewGeminiClient(apiKey, model, embeddingModel string, client *http.Client) 
 func (g *GeminiClient) post(ctx context.Context, path string, body any) (*http.Response, error) {
 	raw, err := json.Marshal(body)
 	if err != nil {
-		return nil, knowledge.Fail("UPSTREAM_UNAVAILABLE")
+		return nil, geminiFailure(ctx)
 	}
 	req, err := http.NewRequestWithContext(ctx, http.MethodPost, g.baseURL+path, bytes.NewReader(raw))
 	if err != nil {
-		return nil, knowledge.Fail("UPSTREAM_UNAVAILABLE")
+		return nil, geminiFailure(ctx)
 	}
 	req.Header.Set("Content-Type", "application/json")
 	req.Header.Set("x-goog-api-key", g.apiKey)
 	resp, err := g.client.Do(req)
 	if err != nil {
-		return nil, knowledge.Fail("UPSTREAM_UNAVAILABLE")
+		return nil, geminiFailure(ctx)
 	}
 	if resp.StatusCode != http.StatusOK {
 		raw, _ := io.ReadAll(io.LimitReader(resp.Body, 8192))
 		resp.Body.Close()
-		// Keep the upstream detail in server logs only; callers still get
-		// the opaque contract error. Never log the API key.
-		log.Printf("Gemini request failed: HTTP %d: %s",
-			resp.StatusCode, geminiErrorDetail(raw, g.apiKey))
-		return nil, knowledge.Fail("UPSTREAM_UNAVAILABLE")
+		// Upstream text may echo input or credentials. Keep only an
+		// allowlisted status, HTTP code and correlation ID in logs.
+		slog.ErrorContext(ctx, "Gemini HTTP request failed", "component", "bff",
+			"operation", "gemini.post", "requestId", observability.RequestID(ctx),
+			"upstreamHttpStatus", resp.StatusCode, "upstreamStatus", geminiErrorStatus(raw))
+		return nil, geminiFailure(ctx)
 	}
 	return resp, nil
 }
 
-func geminiErrorDetail(raw []byte, apiKey string) string {
-	detail := strings.TrimSpace(string(raw))
+func geminiErrorStatus(raw []byte) string {
 	var parsed struct {
 		Error struct {
-			Status  string `json:"status"`
-			Message string `json:"message"`
+			Status string `json:"status"`
 		} `json:"error"`
 	}
-	if json.Unmarshal(raw, &parsed) == nil &&
-		(parsed.Error.Status != "" || parsed.Error.Message != "") {
-		parts := make([]string, 0, 2)
-		if parsed.Error.Status != "" {
-			parts = append(parts, parsed.Error.Status)
-		}
-		if parsed.Error.Message != "" {
-			parts = append(parts, parsed.Error.Message)
-		}
-		detail = strings.Join(parts, ": ")
+	if json.Unmarshal(raw, &parsed) != nil {
+		return "UNKNOWN"
 	}
-	if apiKey != "" {
-		detail = strings.ReplaceAll(detail, apiKey, "<GEMINI_API_KEY>")
+	switch parsed.Error.Status {
+	case "INVALID_ARGUMENT", "FAILED_PRECONDITION", "OUT_OF_RANGE", "UNAUTHENTICATED",
+		"PERMISSION_DENIED", "NOT_FOUND", "ALREADY_EXISTS", "ABORTED", "RESOURCE_EXHAUSTED",
+		"CANCELLED", "DATA_LOSS", "UNKNOWN", "INTERNAL", "UNAVAILABLE", "DEADLINE_EXCEEDED", "UNIMPLEMENTED":
+		return parsed.Error.Status
+	default:
+		return "UNKNOWN"
 	}
-	if len(detail) > 1000 {
-		detail = detail[:1000]
-	}
-	return detail
+}
+
+func geminiFailure(ctx context.Context) error {
+	observability.Failure(ctx, "bff", "gemini", "UPSTREAM_UNAVAILABLE", "")
+	return knowledge.Fail("UPSTREAM_UNAVAILABLE")
 }
 
 // Embed returns a 768-dimension question embedding.
@@ -118,7 +116,7 @@ func (g *GeminiClient) Embed(ctx context.Context, text string) ([]float32, error
 	}
 	if json.NewDecoder(io.LimitReader(resp.Body, 4<<20)).Decode(&out) != nil ||
 		len(out.Embedding.Values) < 768 {
-		return nil, knowledge.Fail("UPSTREAM_UNAVAILABLE")
+		return nil, geminiFailure(ctx)
 	}
 	// Matryoshka truncation, matching ingest: the API may ignore the
 	// requested output dimensionality. Keep the trained prefix and
@@ -130,7 +128,7 @@ func (g *GeminiClient) Embed(ctx context.Context, text string) ([]float32, error
 	}
 	norm = math.Sqrt(norm)
 	if norm == 0 {
-		return nil, knowledge.Fail("UPSTREAM_UNAVAILABLE")
+		return nil, geminiFailure(ctx)
 	}
 	for i := range values {
 		values[i] = float32(float64(values[i]) / norm)
@@ -219,7 +217,7 @@ func (g *GeminiClient) Generate(ctx context.Context, system string, history []kn
 		}
 	}
 	if scanner.Err() != nil || !delivered {
-		return inputTokens, outputTokens, knowledge.Fail("UPSTREAM_UNAVAILABLE")
+		return inputTokens, outputTokens, geminiFailure(ctx)
 	}
 	return inputTokens, outputTokens, nil
 }

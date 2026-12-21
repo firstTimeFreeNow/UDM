@@ -5,8 +5,9 @@ import (
 	"context"
 	"encoding/json"
 	"fmt"
+	"github.com/firstTimeFreeNow/UDM/apps/bff/internal/observability"
 	"io"
-	"log"
+	"log/slog"
 	"net/http"
 	"net/http/httptest"
 	"strings"
@@ -59,18 +60,20 @@ func TestGeminiEmbedErrorLogsRedactedDetail(t *testing.T) {
 	}))
 	defer server.Close()
 	var logs bytes.Buffer
-	previous := log.Writer()
-	log.SetOutput(&logs)
-	defer log.SetOutput(previous)
+	previous := slog.Default()
+	slog.SetDefault(slog.New(slog.NewJSONHandler(&logs, nil)))
+	defer slog.SetDefault(previous)
 	client := NewGeminiClient("fixture-key", "gemini-3.5-flash-lite", "gemini-embedding-001", server.Client())
 	client.baseURL = server.URL
-	if _, err := client.Embed(context.Background(), "調合"); err == nil ||
+	if _, err := client.Embed(observability.WithRequestID(context.Background(), "gemini-trace-123"), "調合"); err == nil ||
 		err.Error() != "UPSTREAM_UNAVAILABLE" {
 		t.Fatalf("embed error: %v", err)
 	}
-	if !strings.Contains(logs.String(), "HTTP 404") ||
+	if !strings.Contains(logs.String(), `"upstreamHttpStatus":404`) ||
 		!strings.Contains(logs.String(), "NOT_FOUND") ||
-		!strings.Contains(logs.String(), "model is not found") ||
+		strings.Contains(logs.String(), "model is not found") ||
+		!strings.Contains(logs.String(), "gemini-trace-123") ||
+		!strings.Contains(logs.String(), `"stack"`) ||
 		strings.Contains(logs.String(), "fixture-key") {
 		t.Fatalf("log detail not redacted: %q", logs.String())
 	}
@@ -111,7 +114,7 @@ func TestGeminiEmbedRejectsUndersizedVector(t *testing.T) {
 	defer server.Close()
 	client := NewGeminiClient("fixture-key", "gemini-3.5-flash-lite", "gemini-embedding-001", server.Client())
 	client.baseURL = server.URL
-	if _, err := client.Embed(context.Background(), "調合"); err == nil {
+	if _, err := client.Embed(observability.WithRequestID(context.Background(), "gemini-trace-123"), "調合"); err == nil {
 		t.Fatal("undersized embedding accepted")
 	}
 }

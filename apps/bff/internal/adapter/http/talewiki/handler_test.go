@@ -1,10 +1,12 @@
 package talewikihttp_test
 
 import (
+	"bytes"
 	"context"
 	"encoding/json"
 	"errors"
 	"fmt"
+	"log/slog"
 	"net/http"
 	"net/http/httptest"
 	"strings"
@@ -19,6 +21,8 @@ import (
 )
 
 type fakeStore struct {
+	searchErr   error
+	viewErr     error
 	searchData  *knowledge.SearchData
 	viewData    *knowledge.ViewData
 	candidates  []knowledge.Candidate
@@ -32,10 +36,10 @@ type fakeStore struct {
 
 func (f *fakeStore) Search(context.Context, string, string, int, bool) (*knowledge.SearchData, error) {
 	f.searchCalls++
-	return f.searchData, nil
+	return f.searchData, f.searchErr
 }
 func (f *fakeStore) View(context.Context, string, string) (*knowledge.ViewData, error) {
-	return f.viewData, nil
+	return f.viewData, f.viewErr
 }
 func (f *fakeStore) Candidates(context.Context, string, []float32, string, bool, int) ([]knowledge.Candidate, string, error) {
 	return f.candidates, "2026-12-18.1", nil
@@ -409,5 +413,40 @@ func TestGeneratedRoutesApplyCORSAndBindingErrors(t *testing.T) {
 		if err := json.Unmarshal(response.Body.Bytes(), &envelope); err != nil {
 			t.Errorf("JSON boundary lost: %v", err)
 		}
+	}
+}
+
+// DB errors must never become a missing-page response, for search, view or ask.
+func TestDatabaseErrorsRemain503(t *testing.T) {
+	var logs bytes.Buffer
+	previous := slog.Default()
+	slog.SetDefault(slog.New(slog.NewJSONHandler(&logs, nil)))
+	defer slog.SetDefault(previous)
+
+	for _, tc := range []struct{ method, path, body string }{
+		{"GET", "/v1/talewiki/search?q=fixture", ""},
+		{"GET", "/v1/talewiki/views/skill/chogo", ""},
+		{"POST", "/v1/talewiki/ask", `{"question":"fixture"}`},
+	} {
+		t.Run(tc.path, func(t *testing.T) {
+			store := &fakeStore{searchErr: knowledge.Fail("DATABASE_ERROR"), viewErr: knowledge.Fail("DATABASE_ERROR"), reserveErr: knowledge.Fail("DATABASE_ERROR")}
+			h := newTestHandler(testConfig(), store, nil, googleVerifier)
+			req := httptest.NewRequest(tc.method, tc.path, strings.NewReader(tc.body))
+			req.Header.Set("Authorization", "Bearer google-token")
+			req.Header.Set("X-Request-Id", "database-request-123")
+			rec := httptest.NewRecorder()
+			h.ServeHTTP(rec, req)
+			if rec.Code != 503 || !strings.Contains(rec.Body.String(), `"code":"DATABASE_ERROR"`) || !strings.Contains(rec.Body.String(), `"requestId":"database-request-123"`) {
+				t.Fatalf("response: %d %s", rec.Code, rec.Body.String())
+			}
+		})
+	}
+	if !strings.Contains(logs.String(), `"requestId":"database-request-123"`) || !strings.Contains(logs.String(), `"component":"database"`) {
+		t.Fatalf("missing correlation: %s", logs.String())
+	}
+	h := newTestHandler(testConfig(), &fakeStore{}, nil, googleVerifier)
+	rec := do(h, "GET", "/v1/talewiki/views/skill/missing", "", "")
+	if rec.Code != 404 || !strings.Contains(rec.Body.String(), `"code":"NOT_FOUND"`) {
+		t.Fatalf("missing: %d %s", rec.Code, rec.Body.String())
 	}
 }

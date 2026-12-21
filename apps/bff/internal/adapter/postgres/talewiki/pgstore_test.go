@@ -1,6 +1,14 @@
 package postgres
 
 import (
+	"bytes"
+	"context"
+	"encoding/json"
+	"fmt"
+	knowledge "github.com/firstTimeFreeNow/UDM/apps/bff/internal/domain/talewiki"
+	"github.com/firstTimeFreeNow/UDM/apps/bff/internal/observability"
+	"github.com/jackc/pgx/v5/pgconn"
+	"log/slog"
 	"strings"
 	"testing"
 )
@@ -14,14 +22,14 @@ func TestRankingSQLWeights(t *testing.T) {
 	for _, want := range []string{
 		// Partial-name matching uses the core term only and scales
 		// with coverage.
-		"e.normalized_name LIKE $2[1]",
-		"58 + 22 * char_length($1[1])",
+		"e.normalized_name LIKE ($2::text[])[1]",
+		"58 + 22 * char_length(($1::text[])[1])",
 		// Chunk text scales with distinct matched terms.
 		"count(DISTINCT t)",
 		// Similarity and embedding are supporting signals, capped
 		// below direct evidence, with noise thresholds.
 		"'similar_name'",
-		"similarity(e.normalized_name, $1[1]) > 0.4",
+		"similarity(e.normalized_name, ($1::text[])[1]) > 0.4",
 		"(emb.embedding <=> $8::public.vector) < 0.55",
 		// Relation expansion only from strong seeds and capped far
 		// below direct matches.
@@ -46,5 +54,36 @@ func TestRankingSQLWithoutExtensions(t *testing.T) {
 	sql := rankingSQL(false, false)
 	if strings.Contains(sql, "similarity(") || strings.Contains(sql, "entity_embeddings") {
 		t.Fatal("extension branches must be omitted in the fallback query")
+	}
+}
+
+func TestDatabaseErrorLogsSafeOriginAndStack(t *testing.T) {
+	var logs bytes.Buffer
+	previous := slog.Default()
+	slog.SetDefault(slog.New(slog.NewJSONHandler(&logs, nil)))
+	defer slog.SetDefault(previous)
+	ctx := observability.WithRequestID(context.Background(), "db-trace-123")
+	original := fmt.Errorf("postgres://user:password@secret-host/db: %w", &pgconn.PgError{
+		Code: "42804", Message: "sensitive SQL and question text", Detail: "api-key-secret",
+	})
+	err := databaseError(ctx, "ranked", original)
+	if knowledge.CodeOf(err) != "DATABASE_ERROR" {
+		t.Fatal(err)
+	}
+	var record map[string]any
+	if err := json.Unmarshal(logs.Bytes(), &record); err != nil {
+		t.Fatal(err)
+	}
+	if record["requestId"] != "db-trace-123" || record["sqlState"] != "42804" || record["component"] != "database" || record["operation"] != "ranked" {
+		t.Fatalf("diagnostics: %v", record)
+	}
+	stack, ok := record["stack"].([]any)
+	if !ok || len(stack) == 0 || !strings.Contains(fmt.Sprint(stack), "TestDatabaseErrorLogsSafeOriginAndStack") {
+		t.Fatalf("stack: %v", record["stack"])
+	}
+	for _, secret := range []string{"password", "secret-host", "sensitive SQL", "api-key-secret"} {
+		if strings.Contains(logs.String(), secret) {
+			t.Fatalf("sensitive detail in log: %s", secret)
+		}
 	}
 }
