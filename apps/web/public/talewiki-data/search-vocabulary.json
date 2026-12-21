@@ -7,6 +7,11 @@
    "observed": "2026-10-03",
    "url": "https://zchan.doorblog.jp/archives/2026-10-03.html"
   },
+  "C1": {
+   "name": "chamomile Wiki ネニャフル講義（LP＝ラーニングポイント／親密度）",
+   "observed": "2026-12-22",
+   "url": "https://wikiwiki.jp/chamomile-tw/%E3%83%8D%E3%83%83%E3%83%8B%E3%83%A3%E3%83%95%E3%83%AB%E8%AC%9B%E7%BE%A9"
+  },
   "N1": {
    "name": "note 復帰記事",
    "observed": "2026-12-21",
@@ -21,6 +26,46 @@
    "name": "公式 2026-06-17アップデート",
    "observed": "2026-06-17",
    "url": "https://talesweaver.nexon.co.jp/notice/newest.aspx?no=155031"
+  },
+  "O10": {
+   "name": "公式 TP増量パッケージ限定販売のお知らせ（テイルズポイント(TP)）",
+   "observed": "2026-10-28",
+   "url": "https://talesweaver.nexon.co.jp/notice/notice.aspx?no=155117"
+  },
+  "O11": {
+   "name": "公式 期間限定アイテム「改・跳躍パッケージ」販売についてのお知らせ",
+   "observed": "2026-09-02",
+   "url": "http://talesweaver.nexon.co.jp/notice/notice.aspx?no=155074&p=2"
+  },
+  "O12": {
+   "name": "公式 バーニングラッシュイベントのお知らせ（共通スキル正式名・ライゾシンボリックカフス・付加オプション）",
+   "observed": "2026-09-02",
+   "url": "http://talesweaver.nexon.co.jp/notice/event.aspx?no=155076"
+  },
+  "O14": {
+   "name": "公式自由掲示板 ジョシュアは何型がいいですか？（Sエンチャ／Iエンチャ使用例）",
+   "observed": "2026-03-23",
+   "url": "http://talesweaver.nexon.co.jp/community/freeboard/detail.aspx?sort=0&viewnm=20&no=10349&p=4"
+  },
+  "O15": {
+   "name": "公式 バーニングラッシュイベントのお知らせ（マスタリー表示）",
+   "observed": "2026-04-01",
+   "url": "https://talesweaver.nexon.co.jp/notice/event.aspx?no=154954"
+  },
+  "O16": {
+   "name": "公式 改・跳躍パッケージ販売のお知らせ（共通スキル正式名一覧）",
+   "observed": "2026-09-02",
+   "url": "http://talesweaver.nexon.co.jp/notice/newest.aspx?no=155074&p=4"
+  },
+  "O17": {
+   "name": "公式質問掲示板 現代の火力の出し方を教えて！（共通スキル略称使用例）",
+   "observed": "2025-10-05",
+   "url": "http://talesweaver.nexon.co.jp/community/qa/detail.aspx?sort=0&viewnm=20&no=10222&p=5"
+  },
+  "O18": {
+   "name": "公式 装備強化システムリニューアル第3弾！（継承呪文書）",
+   "observed": "2026-12-22",
+   "url": "https://talesweaver.nexon.co.jp:443/notice/notice.aspx?no=148884"
   },
   "O2": {
    "name": "公式 2026-09-02アップデート",
@@ -57,6 +102,11 @@
    "observed": "2025-08-13",
    "url": "http://talesweaver.nexon.co.jp/notice/newest.aspx?no=154814&p=16"
   },
+  "O9": {
+   "name": "公式 テイルズパス 2026 Season8販売のお知らせ（TP消費）",
+   "observed": "2026-12-02",
+   "url": "http://talesweaver.nexon.co.jp/notice/notice.aspx?no=155143"
+  },
   "P1": {
    "name": "PixelWatch指示（2026-12-22）",
    "observed": "2026-12-22",
@@ -82,10 +132,25 @@
    "observed": "2026-12-22",
    "url": "https://jbbs.shitaraba.net/bbs/read.cgi/game/30348/1783683432/93-143"
   },
+  "T1": {
+   "name": "Tale Wiki TW用語（鮮度不明のため直近出典で裏が取れる語のみ採用）",
+   "observed": "2026-12-22",
+   "url": "https://talewiki.com/?TW%CD%D1%B8%EC"
+  },
   "V1": {
    "name": "VIP Wiki 装備基準表",
    "observed": "2026-12-21",
    "url": "https://erumisutoburvip.swiki.jp/index.php?cmd=backup&page=%E8%A3%85%E5%82%99%E5%9F%BA%E6%BA%96%E8%A1%A8&age=18&action=visualdiff"
+  },
+  "V10": {
+   "name": "VIP Wiki キャラランク（M依存の該当キャラ）",
+   "observed": "2026-12-22",
+   "url": "https://erumisutoburvip.swiki.jp/index.php?cmd=backup&page=%E3%82%AD%E3%83%A3%E3%83%A9%E3%83%A9%E3%83%B3%E3%82%AF&age=36&action=visualdiff"
+  },
+  "V11": {
+   "name": "月下の恋人 Wiki テイルズウィーバー キャラクター紹介（わかめ／ボリ／ピン／マキピン）",
+   "observed": "2026-12-22",
+   "url": "https://wikiwiki.jp/twgekka1/%E3%83%86%E3%82%A4%E3%83%AB%E3%82%BA%E3%82%A6%E3%82%A3%E3%83%BC%E3%83%90%E3%83%BC%E3%80%80%E3%82%AD%E3%83%A3%E3%83%A9%E3%82%AF%E3%82%BF%E3%83%BC%E7%B4%B9%E4%BB%8B"
   },
   "V2": {
    "name": "VIP Wiki 金策",
@@ -106,6 +171,26 @@
    "name": "VIP Wiki 装備基準表（上限255／上限600）",
    "observed": "2026-12-22",
    "url": "https://erumisutoburvip.swiki.jp/index.php?cmd=backup&page=%E8%A3%85%E5%82%99%E5%9F%BA%E6%BA%96%E8%A1%A8&age=18&action=visualdiff"
+  },
+  "V6": {
+   "name": "VIP Wiki ゲージスキルと共通スキル（SW+PW／PA+CA／EA+HA使用例）",
+   "observed": "2026-12-22",
+   "url": "https://wikiwiki.jp/misutoburvip/%E3%82%B2%E3%83%BC%E3%82%B8%E3%82%B9%E3%82%AD%E3%83%AB%E3%81%A8%E5%85%B1%E9%80%9A%E3%82%B9%E3%82%AD%E3%83%AB"
+  },
+  "V7": {
+   "name": "VIP Wiki 金策（アビ／露店／フリマ／交渉売り／好感度使用例）",
+   "observed": "2026-12-22",
+   "url": "https://wikiwiki.jp/misutoburvip/%E9%87%91%E7%AD%96"
+  },
+  "V8": {
+   "name": "VIP Wiki 課金（アバ使用例）",
+   "observed": "2026-12-22",
+   "url": "http://wikiwiki.jp/misutoburvip/%E8%AA%B2%E9%87%91"
+  },
+  "V9": {
+   "name": "VIP Wiki ジョシュア（エンチャ＝補助スキル使用例）",
+   "observed": "2026-12-22",
+   "url": "http://wikiwiki.jp/misutoburvip/%E3%82%B8%E3%83%A7%E3%82%B7%E3%83%A5%E3%82%A2"
   }
  },
  "vocabulary": [
@@ -581,12 +666,358 @@
     "N2"
    ],
    "term": "レリック"
+  },
+  {
+   "confidence": "multi",
+   "expansion": "テイルズウィーバーポイント（テイルズポイント）",
+   "sources": [
+    "O9",
+    "O10"
+   ],
+   "term": "TP"
+  },
+  {
+   "confidence": "multi",
+   "expansion": "アバター",
+   "sources": [
+    "V8",
+    "N2"
+   ],
+   "term": "アバ"
+  },
+  {
+   "confidence": "multi",
+   "expansion": "アビスボス戦ヘル難易度",
+   "sources": [
+    "N2",
+    "N1"
+   ],
+   "term": "アビスヘル"
+  },
+  {
+   "confidence": "multi",
+   "expansion": "毎日回すコンテンツ／デイリー",
+   "sources": [
+    "N2",
+    "N1"
+   ],
+   "term": "日課"
+  },
+  {
+   "confidence": "multi",
+   "expansion": "毎週回数制限のあるコンテンツ／ウィークリー",
+   "sources": [
+    "N2",
+    "N1"
+   ],
+   "term": "週課"
+  },
+  {
+   "confidence": "multi",
+   "expansion": "パーティー（PT入場条件等）",
+   "sources": [
+    "N2",
+    "V2"
+   ],
+   "term": "PT"
+  },
+  {
+   "confidence": "multi",
+   "expansion": "クラブメンバー",
+   "sources": [
+    "N2",
+    "T1"
+   ],
+   "term": "クラメン"
+  },
+  {
+   "confidence": "multi",
+   "expansion": "商人の角笛・フリマの角笛で開く販売用NPC／プレイヤー販売",
+   "sources": [
+    "N2",
+    "V7",
+    "T1"
+   ],
+   "term": "露店"
+  },
+  {
+   "confidence": "multi",
+   "expansion": "フリーマーケット／フリマの角笛による露店",
+   "sources": [
+    "N2",
+    "V7"
+   ],
+   "term": "フリマ"
+  },
+  {
+   "confidence": "multi",
+   "expansion": "エクストリームアタック（共通スキル）",
+   "sources": [
+    "V6",
+    "T1",
+    "O12"
+   ],
+   "term": "EA"
+  },
+  {
+   "confidence": "multi",
+   "expansion": "ハイパーアタック（共通スキル）",
+   "sources": [
+    "V6",
+    "T1",
+    "O12"
+   ],
+   "term": "HA"
+  },
+  {
+   "confidence": "single",
+   "expansion": "付加オプション／ランダムオプション（文脈で異なる）",
+   "sources": [
+    "N2"
+   ],
+   "term": "OP"
+  },
+  {
+   "confidence": "multi",
+   "expansion": "ラーニングポイント（ネニャフル講義）",
+   "sources": [
+    "C1",
+    "N2"
+   ],
+   "term": "LP"
+  },
+  {
+   "confidence": "multi",
+   "expansion": "ネニャフル講義の親密度（信頼の薬の効果に関係）",
+   "sources": [
+    "C1",
+    "N2"
+   ],
+   "term": "親密度"
+  },
+  {
+   "confidence": "multi",
+   "expansion": "エンチャント（装備強化／ジョシュアの補助スキル、文脈で異なる）",
+   "sources": [
+    "O14",
+    "V9"
+   ],
+   "term": "エンチャ"
+  },
+  {
+   "confidence": "multi",
+   "expansion": "ステータス再分配",
+   "sources": [
+    "N2",
+    "T1"
+   ],
+   "term": "再振り"
+  },
+  {
+   "confidence": "multi",
+   "expansion": "マスタリー設定（スキル系列）",
+   "sources": [
+    "N2",
+    "O15"
+   ],
+   "term": "マスタリー"
+  },
+  {
+   "confidence": "single",
+   "expansion": "マスタリー設定（スキル系列）",
+   "sources": [
+    "N2"
+   ],
+   "term": "マスタリ"
+  },
+  {
+   "confidence": "single",
+   "expansion": "能力解放（共通スキル・アンリーシュ）",
+   "sources": [
+    "N2"
+   ],
+   "term": "アンリーシュ"
+  },
+  {
+   "confidence": "multi",
+   "expansion": "SEED稼ぎ",
+   "sources": [
+    "V7",
+    "N1"
+   ],
+   "term": "金策"
+  },
+  {
+   "confidence": "multi",
+   "expansion": "キャラ量産（サブキャラクター／サブアカウント育成）",
+   "sources": [
+    "V2",
+    "N1"
+   ],
+   "term": "量産"
+  },
+  {
+   "confidence": "multi",
+   "expansion": "複数アカウント",
+   "sources": [
+    "V2",
+    "N1"
+   ],
+   "term": "複垢"
+  },
+  {
+   "confidence": "multi",
+   "expansion": "日課・週課周回で少しずつ育てる遊び方（盆栽ゲー）",
+   "sources": [
+    "N1",
+    "N2"
+   ],
+   "term": "盆栽"
+  },
+  {
+   "confidence": "single",
+   "expansion": "改・跳躍パッケージ／跳躍パッケージ",
+   "sources": [
+    "O11"
+   ],
+   "term": "跳躍"
+  },
+  {
+   "confidence": "single",
+   "expansion": "魔法防御系の鎧（魔鎧分類）",
+   "sources": [
+    "N2"
+   ],
+   "term": "魔鎧"
+  },
+  {
+   "confidence": "single",
+   "expansion": "ダメージ重視の鎧",
+   "sources": [
+    "N2"
+   ],
+   "term": "火力鎧"
+  },
+  {
+   "confidence": "multi",
+   "expansion": "MR依存キャラクター",
+   "sources": [
+    "N2",
+    "V10"
+   ],
+   "term": "Mキャラ"
+  },
+  {
+   "confidence": "multi",
+   "expansion": "NPC好感度（交渉販売等）",
+   "sources": [
+    "V7",
+    "N2"
+   ],
+   "term": "好感度"
+  },
+  {
+   "confidence": "multi",
+   "expansion": "NPCへの交渉販売（商人のルーン）",
+   "sources": [
+    "V7",
+    "N2"
+   ],
+   "term": "交渉売り"
+  },
+  {
+   "confidence": "single",
+   "expansion": "深化ルーン／深化ルーンスキル",
+   "sources": [
+    "N2"
+   ],
+   "term": "深化"
+  },
+  {
+   "confidence": "single",
+   "expansion": "装備研磨（研磨剤・ワックス）",
+   "sources": [
+    "N2"
+   ],
+   "term": "研磨"
+  },
+  {
+   "confidence": "multi",
+   "expansion": "ハイパーリミット（共通スキル）",
+   "sources": [
+    "P1",
+    "O16",
+    "O17"
+   ],
+   "term": "HL"
+  },
+  {
+   "confidence": "multi",
+   "expansion": "スーパーリミット（共通スキル）",
+   "sources": [
+    "P1",
+    "O16",
+    "O17"
+   ],
+   "term": "SL"
+  },
+  {
+   "confidence": "multi",
+   "expansion": "改・プロテクトアーマー（共通スキル）",
+   "sources": [
+    "P1",
+    "O16"
+   ],
+   "term": "改PA"
+  },
+  {
+   "confidence": "multi",
+   "expansion": "改・アイアンハート（共通スキル）",
+   "sources": [
+    "P1",
+    "O16"
+   ],
+   "term": "改IH"
+  },
+  {
+   "confidence": "multi",
+   "expansion": "マキシミンとイスピンの組み合わせ（カップリング呼称）",
+   "sources": [
+    "P1",
+    "V11"
+   ],
+   "term": "マキピン"
+  },
+  {
+   "confidence": "multi",
+   "expansion": "継承呪文書",
+   "sources": [
+    "P1",
+    "O18"
+   ],
+   "term": "継承書"
   }
  ],
  "held": [
   {
    "reason": "単独では一般語・難易度表記等と衝突するため登録しない。複合表記SHIM/FXA/XAのみ登録。H単独はハード難易度",
    "term": "単文字ステータス表記（S/I/M/F/X/A単独）"
+  },
+  {
+   "reason": "ゼリッピガイド／マスコット／アイテム名と衝突するため単独では登録しない",
+   "term": "ゼリッピ"
+  },
+  {
+   "reason": "単一の動画タイトルでのみ確認。シオカン（シオカンヘイム要塞）と混同するため保留",
+   "term": "シオボス"
+  },
+  {
+   "reason": "一般スラングで検索展開の利益が小さい。鯖はエル鯖・ロゼとして登録済み",
+   "term": "ロルバ／メンテ／アプデ／鯖単独"
+  },
+  {
+   "reason": "正式な装備シリーズ名そのもので略語ではないため登録しない",
+   "term": "セイクリッド／テネブリス単独"
   }
  ]
 }
