@@ -32,6 +32,11 @@
    "observed": "2026-04-01",
    "url": "http://talesweaver.nexon.co.jp/notice/event.aspx?no=154955"
   },
+  "R1": {
+   "name": "PR #42レビュー指摘",
+   "observed": "2026-12-21",
+   "url": "https://github.com/firstTimeFreeNow/UDM/pull/42#pullrequestreview-6440393267"
+  },
   "S1": {
    "name": "したらば テイルズ総合雑談スレ Part33",
    "observed": "2026-12-21",
@@ -368,6 +373,14 @@
     "N2"
    ],
    "term": "クリ"
+  },
+  {
+   "confidence": "single",
+   "expansion": "ビアヌインクリ",
+   "sources": [
+    "R1"
+   ],
+   "term": "ビアヌ"
   }
  ],
  "held": [
@@ -386,10 +399,6 @@
   {
    "reason": "単一出典（オーグメントと推定）",
    "term": "オグ"
-  },
-  {
-   "reason": "正式アイテム名を特定できず",
-   "term": "ビアヌ"
   },
   {
    "reason": "対応実体が部位ごとに異なる",
