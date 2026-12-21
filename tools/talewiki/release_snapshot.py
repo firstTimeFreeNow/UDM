@@ -97,7 +97,8 @@ def record(tag, sha, result_file, work):
     result = json.loads(Path(result_file).read_text())
     if result.get("ok") is not True or result.get("dry_run") is not False or \
             result.get("dataset_version") != context["dataset_version"] or \
-            not result.get("active_dataset_version") or not result.get("content_hash"):
+            not result.get("active_dataset_version") or not result.get("content_hash") or \
+            not result.get("active_snapshot_url") or not result.get("embedding_model"):
         raise IngestError("no successful matching ingest result; refusing to record a release")
     record = {**context, "outcome": "unchanged" if result.get("skipped") else "applied",
               "active_dataset_version": result["active_dataset_version"],

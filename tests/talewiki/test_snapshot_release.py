@@ -213,6 +213,16 @@ class UnchangedIngestTest(unittest.TestCase):
             load.assert_not_called()
             swap.assert_not_called()
 
+    def test_manual_signed_https_url_is_not_echoed_in_success_output(self):
+        with mock.patch.dict(os.environ, {"GEMINI_API_KEY": ""}), \
+                mock.patch.object(ingest, "fetch_snapshot", return_value=FIXTURE), \
+                mock.patch.object(ingest, "load_staging"), \
+                mock.patch.object(ingest, "validate_staging", return_value={}), \
+                mock.patch.object(ingest, "swap_active"):
+            result = ingest.ingest("https://example.test/archive?token=private-token", allow_missing_embeddings=True)
+        self.assertIsNone(result["active_snapshot_url"])
+        self.assertNotIn("private-token", json.dumps(result))
+
     def test_dry_run_never_reads_db_or_generates_embeddings(self):
         with mock.patch.object(ingest, "active_snapshot_metadata") as db, \
                 mock.patch.object(ingest, "fetch_embeddings") as api:

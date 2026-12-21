@@ -713,7 +713,8 @@ def ingest(snapshot_url, dataset_version=None, allow_missing_embeddings=False,
         return {
             "dry_run": False, "skipped": False,
             "active_dataset_version": manifest["dataset_version"],
-            "active_snapshot_url": snapshot_url,
+            # Manual HTTPS inputs may be signed URLs; never echo credentials.
+            "active_snapshot_url": snapshot_url if snapshot_url.startswith("gs://") else None,
             "content_hash": snapshot_fingerprint(manifest),
             "dataset_version": manifest["dataset_version"],
             "counts": manifest["counts"],
