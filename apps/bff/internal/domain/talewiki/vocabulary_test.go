@@ -30,6 +30,7 @@ func TestExpandQueryTerms(t *testing.T) {
 		// Exact vocabulary becomes the core term.
 		{"コアボ", []string{"コアボックス", "コアボ"}},
 		{"OM", []string{"オープンマーケット", "om"}},
+		{"エルソ", []string{"elso", "エルソ"}},
 		{"N", []string{"ノーマル難易度", "n"}},
 		// Parenthetical annotation is dropped from the expansion.
 		{"粉", []string{"コアの粉", "コア", "粉"}},
@@ -43,7 +44,8 @@ func TestExpandQueryTerms(t *testing.T) {
 		{"Nアフェ", []string{"アフェ", "ノーマル難易度", "nアフェ"}},
 		// Vocabulary before an aspect: expansion is the core.
 		{"コアボ交換", []string{"コアボックス", "交換", "コアボ交換"}},
-		{"エルソの入手方法", []string{"elso", "入手方法", "エルソの入手方法"}},
+		// Keep the original vocabulary segment as a supporting search term.
+		{"エルソの入手方法", []string{"elso", "入手方法", "エルソの入手方法", "エルソ"}},
 		// A standalone single-rune field survives as expansion.
 		{"アフェ H 入場条件", []string{"アフェ", "ハード難易度", "入場条件"}},
 		// Composite inside a longer question expands as supporting.
