@@ -340,6 +340,9 @@ def aliases_for(entity, page):
     name_tail = (page.get("name") or "").rsplit("/", 1)[-1].strip()
     if name_tail and name_tail != title:
         candidates.append((name_tail, "alias"))
+    for packed_alias in page.get("aliases") or []:
+        if isinstance(packed_alias, str) and packed_alias.strip():
+            candidates.append((packed_alias.strip(), "alias"))
     seen = {normalize(title)}
     for alias, alias_type in candidates:
         normalized = normalize(alias)
