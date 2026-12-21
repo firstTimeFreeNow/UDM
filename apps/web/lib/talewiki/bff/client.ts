@@ -1,5 +1,5 @@
 // TaleWiki BFF クライアント。
-// 機能フラグ NEXT_PUBLIC_TALEWIKI_BFF_ENABLED が有効なときだけ使う。
+// TaleWikiの検索・閲覧・質問はBFFを使用する。
 // 接続先は既存BFFと同じ NEXT_PUBLIC_UDM_API_URL（オリジンのみ）を再利用する。
 // 検索・ビューは公開、質問・利用状況・フィードバックは Firebase IDトークン必須。
 // APIキーの入力・保存はこの経路では一切行わない。
@@ -22,13 +22,6 @@ import type {
   BffViewResponse,
 } from "./types.ts";
 import { displayTitle } from "./types.ts";
-
-export function isBffEnabled(): boolean {
-  const value = (process.env.NEXT_PUBLIC_TALEWIKI_BFF_ENABLED ?? "")
-    .trim()
-    .toLowerCase();
-  return value === "true" || value === "1" || value === "yes";
-}
 
 /**
  * BFFオリジンの検証。既存クライアント（lib/udm-api）と同じ条件:

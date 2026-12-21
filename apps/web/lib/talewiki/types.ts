@@ -1,5 +1,4 @@
-// TaleWiki 本番データ（apps/web/public/talewiki-data/）の型と共通ロジック。
-// データ生成は別工程が担当し、実行時は静的 JSON を fetch して読み込む。
+// TaleWiki packed知識データの型と共通ロジック。
 
 export type TaleWikiPageMeta = {
   id: string;
@@ -66,12 +65,7 @@ export const TALEWIKI_CATEGORIES = [
   "旧情報（資料）",
 ] as const;
 
-export const INDEX_URL = "/UDM/talewiki-data/index.txt";
 export const KNOWLEDGE_INDEX_URL = "/UDM/talewiki-data/knowledge-index.txt";
-
-export function bundleUrl(bundle: number): string {
-  return `/UDM/talewiki-data/bundles/bundle-${String(bundle).padStart(3, "0")}.txt`;
-}
 
 export function knowledgeBundleUrl(bundle: number): string {
   return `/UDM/talewiki-data/knowledge/bundle-${String(bundle).padStart(3, "0")}.txt`;
@@ -128,37 +122,6 @@ async function fetchGzipJson<T>(url: string, label: string): Promise<T> {
   const stream = new Blob([bytes]).stream().pipeThrough(new DecompressionStream("gzip"));
   const text = await new Response(stream).text();
   return JSON.parse(text) as T;
-}
-
-let indexCache: Promise<TaleWikiIndex> | null = null;
-
-export function fetchIndex(): Promise<TaleWikiIndex> {
-  if (!indexCache) {
-    indexCache = fetchGzipJson<TaleWikiIndex>(INDEX_URL, "index.txt");
-  }
-  return indexCache;
-}
-
-const bundleCache = new Map<number, Promise<TaleWikiShard>>();
-
-/** バンドルは base64(gzip(JSON)) のテキスト */
-export function fetchBundle(bundle: number): Promise<TaleWikiShard> {
-  const cached = bundleCache.get(bundle);
-  if (cached) return cached;
-  const promise = fetchGzipJson<TaleWikiShard>(
-    bundleUrl(bundle),
-    `bundle-${bundle}`,
-  );
-  bundleCache.set(bundle, promise);
-  return promise;
-}
-
-/** ページのメタ情報から本文データを取得する */
-export async function fetchPageBody(meta: TaleWikiPageMeta): Promise<TaleWikiPageBody> {
-  const data = await fetchBundle(meta.bundle ?? 0);
-  const body = data.pages[meta.id];
-  if (!body) throw new Error("本文データが見つかりませんでした");
-  return body;
 }
 
 let knowledgeIndexCache: Promise<TaleWikiIndex> | null = null;
