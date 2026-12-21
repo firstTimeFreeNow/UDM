@@ -1536,3 +1536,433 @@
   font-size: 0.88rem;
   color: var(--tw-muted);
 }
+
+/* Chat workspace: preserve standalone article and legacy layouts. */
+.page:has(.workspace) {
+  padding: 0;
+}
+.shell:has(.workspace) {
+  max-width: none;
+  border: 0;
+  border-radius: 0;
+}
+.workspace {
+  display: grid;
+  grid-template-columns: 280px minmax(0, 1fr);
+  height: 100dvh;
+  background: #fff;
+}
+.workspace button, .workspace input, .workspace textarea, .workspace select {
+  font: inherit;
+}
+.workspace textarea {
+  color: inherit;
+}
+.workspace button {
+  cursor: pointer;
+}
+.workspace button:disabled {
+  cursor: default;
+  opacity: .5;
+}
+.workspace :is(textarea, select):focus-visible {
+  outline: 3px solid #81a9ed;
+  outline-offset: 3px;
+}
+.workspaceSidebar {
+  padding: 22px 16px 16px;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  overflow-y: auto;
+  background: #f6f7f9;
+  border-right: 1px solid var(--tw-border);
+}
+.workspaceBrand {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 10px 22px;
+  font-size: 21px;
+  letter-spacing: -.03em;
+}
+.newChatButton {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  width: 100%;
+  padding: 11px 13px;
+  border: 1px solid #d9e0eb;
+  border-radius: 10px;
+  background: #fff;
+  color: var(--tw-ink);
+  text-align: left;
+  font-weight: 600;
+}
+.newChatButton:hover {
+  background: #edf2fa;
+}
+.workspaceSearch {
+  margin: 26px 0 12px;
+}
+.workspaceSearch .searchLabel {
+  padding: 0 4px;
+  font-size: 12px;
+  color: var(--tw-muted);
+}
+.workspaceSearch .ragInputRow {
+  gap: 6px;
+  flex-direction: row;
+}
+.workspaceSearch .ragInput {
+  min-width: 0;
+  width: 100%;
+  padding: 9px;
+  font-size: 12px;
+  background: #fff;
+}
+.workspaceSearch .ragAskButton {
+  width: auto;
+  padding: 8px 10px;
+  font-size: 12px;
+}
+.filterLabel {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  margin: 12px 4px;
+  font-size: 12px;
+  color: var(--tw-muted);
+}
+.filterLabel select {
+  width: 100%;
+  padding: 7px;
+  color: var(--tw-ink);
+  background: #fff;
+  border: 1px solid var(--tw-border);
+  border-radius: 7px;
+}
+.threadHistory {
+  flex: 1;
+  margin-top: 16px;
+}
+.threadHistory h2 {
+  padding: 0 4px;
+  margin: 0 0 10px;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--tw-muted);
+}
+.threadHistory ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.threadItem, .threadActive {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  margin: 3px 0;
+  border-radius: 8px;
+}
+.threadItem:hover {
+  background: #e9edf3;
+}
+.threadActive {
+  background: #e3eaf6;
+}
+.threadSelect {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: 1;
+  min-width: 0;
+  padding: 10px 8px;
+  border: 0;
+  background: transparent;
+  text-align: left;
+  font-size: 13px !important;
+}
+.threadSelect svg {
+  flex-shrink: 0;
+  color: var(--tw-muted);
+}
+.threadSelect span {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.threadDelete, .iconButton, .mobileClose {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  border: 0;
+  background: transparent;
+  padding: 9px;
+  border-radius: 6px;
+}
+.threadDelete {
+  color: var(--tw-muted);
+}
+.threadDelete:hover {
+  color: #a12727;
+  background: #fae8e8;
+}
+.sidebarHint {
+  color: var(--tw-muted);
+  font-size: 11px;
+  line-height: 1.8;
+  padding: 0 4px;
+}
+.workspaceMain {
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+.workspaceTopbar {
+  flex-shrink: 0;
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 64px;
+  border-bottom: 1px solid #eff1f5;
+  padding: 14px 28px;
+  color: var(--tw-muted);
+}
+.workspaceTopbar > span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.workspaceTopbar button {
+  flex-shrink: 0;
+}
+.workspaceContent {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.workspaceContent .container {
+  width: 100%;
+  padding-top: 28px;
+}
+.searchContent {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 30px 36px;
+}
+.searchContent h1 {
+  margin: 0 0 24px;
+  font-size: 24px;
+}
+.storageNotice {
+  margin: 0;
+  padding: 8px 24px;
+  font-size: 12px;
+  background: #fff6dc;
+}
+.chatPanel {
+  flex: 1;
+  min-height: 0;
+}
+.chat {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+.chatTranscript {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 32px max(28px, calc((100% - 780px) / 2));
+  scrollbar-gutter: stable;
+}
+.chatTurn {
+  margin: 0 0 42px;
+  overflow-wrap: anywhere;
+}
+.chatUser {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  margin-bottom: 28px;
+  padding-left: 36px;
+}
+.chatRole {
+  display: block;
+  margin-bottom: 7px;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--tw-muted);
+}
+.chatUser p {
+  margin: 0;
+  max-width: 100%;
+  padding: 12px 18px;
+  border-radius: 18px 18px 4px 18px;
+  background: #edf2fa;
+  white-space: pre-wrap;
+}
+.chatAssistant {
+  padding-right: 14px;
+  line-height: 1.9;
+}
+.chatAssistant > .chatRole {
+  color: var(--tw-blue);
+}
+.chatAssistant .ragAnswerPara {
+  font-size: 14px;
+  line-height: 1.95;
+}
+.chatAssistant .ragSourceList {
+  padding-top: 6px;
+}
+.chatAssistant .ragSourceItem {
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  border-top: 1px solid var(--tw-border);
+  padding: 8px 0;
+}
+.chatComposer {
+  flex-shrink: 0;
+  width: 100%;
+  padding: 12px max(28px, calc((100% - 780px) / 2)) max(14px, env(safe-area-inset-bottom));
+  background: #fff;
+}
+.chatComposer .ragForm {
+  margin: 0;
+}
+.chatComposer .searchLabel {
+  font-size: 12px;
+  color: var(--tw-muted);
+}
+.chatComposer .ragInputRow {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 8px;
+  padding: 8px;
+  border: 1px solid #d5ddea;
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: 0 3px 18px #202b3a08;
+}
+.chatComposer .ragInputRow:focus-within {
+  border-color: #8aa8d7;
+}
+.chatComposer .ragInput {
+  flex: 1;
+  width: 100%;
+  min-width: 0;
+  resize: vertical;
+  min-height: 52px;
+  max-height: 160px;
+  padding: 7px 9px;
+  border: 0;
+  border-radius: 8px;
+  font-size: 14px;
+  line-height: 1.7;
+}
+.chatComposer .ragAskButton {
+  width: auto;
+  flex-shrink: 0;
+  border-radius: 10px;
+  padding: 10px 16px;
+}
+.chatComposer .ragNote {
+  margin: 7px 0;
+  font-size: 10px;
+  text-align: center;
+}
+.chatComposer .askAuthRow {
+  margin-top: 6px;
+  padding: 0;
+  border: 0;
+  background: none;
+  font-size: 11px;
+  gap: 4px 10px;
+}
+.chatComposer .askAuthRow button {
+  font-size: 11px;
+}
+.workspaceMobileHeader, .workspaceBackdrop, .mobileClose {
+  display: none;
+}
+.chatPanel[hidden], .workspaceContent[hidden] {
+  display: none;
+}
+@media (max-width: 860px) {
+  .workspace {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto minmax(0, 1fr);
+  }
+  .workspaceMobileHeader {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 6px 10px;
+    border-bottom: 1px solid var(--tw-border);
+  }
+  .workspaceMobileHeader > span {
+    font-weight: 650;
+  }
+  .workspaceSidebar {
+    display: none;
+    position: fixed;
+    inset: 0 auto 0 0;
+    z-index: 41;
+    width: min(320px, 85vw);
+  }
+  .workspaceSidebarOpen {
+    display: flex;
+  }
+  .workspaceBackdrop {
+    display: block;
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+    background: #17243b66;
+    z-index: 40;
+  }
+  .mobileClose {
+    display: inline-flex;
+  }
+  .workspaceTopbar {
+    min-height: 42px;
+    padding: 9px 16px;
+    font-size: 12px;
+  }
+  .chatTranscript {
+    padding: 22px 18px;
+  }
+  .chatComposer {
+    padding: 8px 12px max(10px, env(safe-area-inset-bottom));
+  }
+  .chatComposer .ragAskButton {
+    padding: 10px;
+    font-size: 12px;
+  }
+  .chatComposer .ragInput {
+    font-size: 16px;
+  }
+  .chatComposer .askAuthRow {
+    line-height: 1.6;
+  }
+  .chatUser {
+    padding-left: 20px;
+  }
+  .searchContent {
+    padding: 24px 18px;
+  }
+  .workspaceContent .container {
+    padding: 24px 18px;
+  }
+}

@@ -22,10 +22,14 @@ export default function BffView() {
   const searchParams = useSearchParams();
   const type = searchParams.get("type");
   const slug = searchParams.get("slug");
+  return <BffArticle key={`${type}/${slug}`} type={type} slug={slug} />;
+}
+
+export function BffArticle({ type, slug }: { type: string | null; slug: string | null }) {
   const [state, setState] = useState<State>({ status: "loading" });
   const [attempt, setAttempt] = useState(0);
 
-  const load = useCallback(async () => {
+  const load = useCallback(async (isActive: () => boolean) => {
     if (!type || !slug) {
       setState({
         status: "invalid",
@@ -36,8 +40,9 @@ export default function BffView() {
     setState({ status: "loading" });
     try {
       const view = await fetchTalewikiView(type, slug);
-      setState({ status: "ready", view });
+      if (isActive()) setState({ status: "ready", view });
     } catch (error) {
+      if (!isActive()) return;
       if (error instanceof BffError && error.code === "NOT_FOUND") {
         setState({ status: "invalid", message: error.message });
       } else {
@@ -53,7 +58,9 @@ export default function BffView() {
   }, [type, slug]);
 
   useEffect(() => {
-    void load();
+    let active = true;
+    void load(() => active);
+    return () => { active = false; };
   }, [load, attempt]);
 
   if (state.status === "loading") {
