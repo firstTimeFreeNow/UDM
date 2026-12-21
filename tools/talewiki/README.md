@@ -22,7 +22,6 @@ Run from the repository root; write the snapshot outside Git:
 python3 tools/talewiki/convert_packed.py \
   --out /tmp/talewiki-snapshot --archive /tmp/talewiki-snapshot.tar.gz
 # optional: --vocabulary <search-vocabulary.json> embeds search vocabulary
-#           --include-article-index adds thin search_only/archive entities
 #           --dataset-version 2026-11-04.1 (default: <packed date>.1)
 python3 tools/talewiki/validate_snapshot.py /tmp/talewiki-snapshot
 ```

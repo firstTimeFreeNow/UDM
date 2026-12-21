@@ -154,7 +154,7 @@ class ConverterTest(unittest.TestCase):
                 "kv0002": {"bodyHtml": "<h1>活力草</h1><p>調合の材料。</p>",
                            "sourceUrl": None, "related": []},
             }})
-            records, snapshot_date = convert_packed.convert(data, False)
+            records, snapshot_date = convert_packed.convert(data)
             self.assertEqual(snapshot_date, "2026-11-04")
             keys = {row["stable_key"] for row in records["entities.jsonl"]}
             self.assertEqual(keys, {"skill:調合スキル", "item:活力草"})
@@ -201,7 +201,7 @@ class ConverterTest(unittest.TestCase):
                      "confidence": "multi", "sources": ["O1", "N1"]},
                 ],
             }, ensure_ascii=False), encoding="utf-8")
-            records, _ = convert_packed.convert(data, False, vocabulary)
+            records, _ = convert_packed.convert(data, vocabulary)
             self.assertEqual(
                 {row["stable_key"] for row in records["entities.jsonl"]},
                 {"skill:共通スキル"})

@@ -4,7 +4,6 @@
 Input (current Git-bundled format, read-only):
   apps/web/public/talewiki-data/knowledge-index.txt   base64+gzip JSON index
   apps/web/public/talewiki-data/knowledge/bundle-*.txt base64+gzip bodies
-  apps/web/public/talewiki-data/index.txt             article index (optional)
 
 Output: a snapshot directory (manifest.json + JSONL, see
 snapshot-format.md). The generated snapshot is data, not code: write it
@@ -13,10 +12,9 @@ commit it.
 
 Knowledge views become public entities with a structured view document,
 section chunks, categories, aliases and `related` relations extracted from
-internal view links. The optional article index adds thin search_only /
-archive entities (no views or chunks) so old and archive pages stay out of
-public visibility. Structured facts/variants are not present in the packed
-HTML, so facts.jsonl and variants.jsonl are emitted empty by this converter.
+internal view links. Structured facts/variants are not present in the
+packed HTML, so facts.jsonl and variants.jsonl are emitted empty by this
+converter.
 """
 
 from __future__ import annotations
@@ -44,12 +42,6 @@ KIND_TO_TYPE = {
     "モンスター": "monster", "クエスト": "quest", "コンテンツ": "content",
     "システム": "system", "キャラクター": "character",
     "ライセンススキル": "skill", "スキル": "skill",
-}
-CATEGORY_TO_TYPE = {
-    "アイテム・装備": "item", "モンスター": "monster", "NPC・好感度": "npc",
-    "イベント": "content", "システム・仕組み": "system", "場所": "place",
-    "クエスト・ストーリー": "quest", "スキル・育成": "skill",
-    "旧情報（資料）": "system",
 }
 SUBCATEGORY_PATH = {"ライセンススキル": "skill/license"}
 FRESHNESS_MAP = {
@@ -400,8 +392,7 @@ def vocabulary_records(path: Path, sources: dict):
     return sorted(rows, key=lambda r: r["normalized_term"])
 
 
-def convert(data_dir: Path, include_article_index: bool,
-            vocabulary_path: Path | None = None):
+def convert(data_dir: Path, vocabulary_path: Path | None = None):
     knowledge_index = load_packed(data_dir / "knowledge-index.txt")
     bodies = {}
     for bundle in sorted((data_dir / "knowledge").glob("bundle-*.txt")):
@@ -496,48 +487,6 @@ def convert(data_dir: Path, include_article_index: bool,
             record["content_hash"] = content_hash(record)
             relations.append(record)
 
-    if include_article_index:
-        article_index = load_packed(data_dir / "index.txt")
-        article_source = f"generated:article-index-{article_index.get('snapshot')}"
-        sources[article_source] = {
-            "source_key": article_source, "source_type": "generated",
-            "title": f"TaleWiki article index (packed snapshot "
-                     f"{article_index.get('snapshot')})",
-            "url": None, "retrieved_at": None, "published_at": None,
-            "content_hash": None, "snapshot_uri": None,
-            "metadata": {"packed_snapshot": article_index.get("snapshot")},
-        }
-        for page in sorted(article_index["pages"], key=lambda p: p["id"]):
-            entity_type = CATEGORY_TO_TYPE.get(page.get("category"), "system")
-            title = (page.get("title") or "").strip() or page["id"]
-            slug = registry.claim(entity_type, title, page["id"])
-            freshness = freshness_of(page.get("freshness"))
-            archive = freshness in ("old", "archive") or \
-                page.get("category") in ("イベント", "旧情報（資料）")
-            entity = {
-                "stable_key": f"{entity_type}:{slug}", "type": entity_type,
-                "slug": slug, "name": title,
-                "normalized_name": normalize(title) or normalize(slug),
-                "summary": (page.get("description") or "").strip(),
-                "description": (page.get("description") or "").strip(),
-                "freshness": freshness, "reach": reach_of(page.get("reach")),
-                "visibility": "archive" if archive else "search_only",
-                "attributes": {
-                    "legacy_id": page["id"], "legacy_name": page.get("name"),
-                    "category": page.get("category"),
-                    "subcategory": page.get("subcategory"),
-                    "region": page.get("region"), "lv_band": page.get("lvBand"),
-                    "article_index": True,
-                },
-                "primary_source_key": article_source,
-                "content_hash": content_hash(page.get("excerpt") or title),
-                "updated_at": None,
-            }
-            entities.append(entity)
-            aliases.extend(aliases_for(entity, page))
-            categories.append({"entity_key": entity["stable_key"],
-                               "category_path": entity_type, "sort_order": 0})
-
     # Vocabulary first: its provenance sources merge into `sources`.
     vocabulary = vocabulary_records(vocabulary_path, sources) \
         if vocabulary_path else []
@@ -566,8 +515,6 @@ def main(argv=None):
     parser.add_argument("--vocabulary",
                         help="search-vocabulary JSON file to embed as "
                              "vocabulary.jsonl (default: none, empty)")
-    parser.add_argument("--include-article-index", action="store_true",
-                        help="also emit thin search_only/archive article entities")
     parser.add_argument("--archive", help="also write a .tar.gz of the snapshot")
     parser.add_argument("--force", action="store_true",
                         help="overwrite an existing snapshot in --out")
@@ -577,7 +524,7 @@ def main(argv=None):
     if (out / "manifest.json").exists() and not args.force:
         parser.error(f"{out} already contains a snapshot; pass --force to overwrite")
     records, snapshot_date = convert(
-        Path(args.data_dir), args.include_article_index,
+        Path(args.data_dir),
         Path(args.vocabulary) if args.vocabulary else None)
     manifest = write_snapshot(out, records, {
         "dataset_version": args.dataset_version or f"{snapshot_date}.1",
@@ -585,7 +532,6 @@ def main(argv=None):
         "source": {
             "kind": "packed-knowledge-data",
             "packed_snapshot": snapshot_date,
-            "include_article_index": args.include_article_index,
         },
     })
     if args.archive:
