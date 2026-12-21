@@ -43,7 +43,7 @@ KIND_TO_TYPE = {
     "レシピ": "recipe", "アイテム": "item", "NPC": "npc", "場所": "place",
     "モンスター": "monster", "クエスト": "quest", "コンテンツ": "content",
     "システム": "system", "キャラクター": "character",
-    "ライセンススキル": "skill",
+    "ライセンススキル": "skill", "スキル": "skill",
 }
 CATEGORY_TO_TYPE = {
     "アイテム・装備": "item", "モンスター": "monster", "NPC・好感度": "npc",
@@ -360,7 +360,48 @@ def aliases_for(entity, page):
     return aliases
 
 
-def convert(data_dir: Path, include_article_index: bool):
+def vocabulary_records(path: Path, sources: dict):
+    """Read a search-vocabulary JSON file into snapshot records.
+
+    Input shape: {"sources": {id: {name, url, observed}},
+    "vocabulary": [{term, expansion, confidence, sources: [id]}]}.
+    Provenance sources are merged into the snapshot sources so every
+    vocabulary row keeps resolvable source_keys.
+    """
+    data = json.loads(path.read_text(encoding="utf-8"))
+    source_key_by_id = {}
+    for source_id, info in sorted((data.get("sources") or {}).items()):
+        key = f"search-vocabulary:{source_id}"
+        source_key_by_id[source_id] = key
+        if key in sources:
+            continue
+        name = info.get("name") or source_id
+        observed = info.get("observed")
+        sources[key] = {
+            "source_key": key,
+            "source_type": "official" if name.startswith("公式")
+            else "community",
+            "title": name, "url": info.get("url"),
+            "retrieved_at": f"{observed}T00:00:00+00:00" if observed else None,
+            "published_at": None, "content_hash": None,
+            "snapshot_uri": None,
+            "metadata": {"observed": observed},
+        }
+    rows = []
+    for entry in data.get("vocabulary") or []:
+        rows.append({
+            "term": entry["term"],
+            "normalized_term": normalize(entry["term"]),
+            "expansion": entry["expansion"],
+            "confidence": entry.get("confidence") or "multi",
+            "source_keys": [source_key_by_id[s]
+                            for s in entry.get("sources") or []],
+        })
+    return sorted(rows, key=lambda r: r["normalized_term"])
+
+
+def convert(data_dir: Path, include_article_index: bool,
+            vocabulary_path: Path | None = None):
     knowledge_index = load_packed(data_dir / "knowledge-index.txt")
     bodies = {}
     for bundle in sorted((data_dir / "knowledge").glob("bundle-*.txt")):
@@ -497,6 +538,9 @@ def convert(data_dir: Path, include_article_index: bool):
             categories.append({"entity_key": entity["stable_key"],
                                "category_path": entity_type, "sort_order": 0})
 
+    # Vocabulary first: its provenance sources merge into `sources`.
+    vocabulary = vocabulary_records(vocabulary_path, sources) \
+        if vocabulary_path else []
     records = {
         "sources.jsonl": sorted(sources.values(), key=lambda r: r["source_key"]),
         "entities.jsonl": sorted(entities, key=lambda r: r["stable_key"]),
@@ -507,6 +551,7 @@ def convert(data_dir: Path, include_article_index: bool):
         "facts.jsonl": [],
         "chunks.jsonl": sorted(chunks, key=lambda r: (r["entity_key"], r["sort_order"])),
         "views.jsonl": sorted(views, key=lambda r: r["entity_key"]),
+        "vocabulary.jsonl": vocabulary,
     }
     return records, snapshot_date
 
@@ -518,6 +563,9 @@ def main(argv=None):
     parser.add_argument("--out", required=True, help="snapshot output directory")
     parser.add_argument("--dataset-version",
                         help="default: <packed snapshot date>.1")
+    parser.add_argument("--vocabulary",
+                        help="search-vocabulary JSON file to embed as "
+                             "vocabulary.jsonl (default: none, empty)")
     parser.add_argument("--include-article-index", action="store_true",
                         help="also emit thin search_only/archive article entities")
     parser.add_argument("--archive", help="also write a .tar.gz of the snapshot")
@@ -528,7 +576,9 @@ def main(argv=None):
     out = Path(args.out)
     if (out / "manifest.json").exists() and not args.force:
         parser.error(f"{out} already contains a snapshot; pass --force to overwrite")
-    records, snapshot_date = convert(Path(args.data_dir), args.include_article_index)
+    records, snapshot_date = convert(
+        Path(args.data_dir), args.include_article_index,
+        Path(args.vocabulary) if args.vocabulary else None)
     manifest = write_snapshot(out, records, {
         "dataset_version": args.dataset_version or f"{snapshot_date}.1",
         "generated_at": datetime.now(timezone.utc).isoformat(),

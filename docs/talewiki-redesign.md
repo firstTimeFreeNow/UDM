@@ -54,7 +54,8 @@ Migrations in `tools/talewiki/migrations/`:
   `ask_feedback`, `app_config`). Applied idempotently by every ingest.
 - `0002_knowledge_schema.sql` — `talewiki_admin.create_knowledge_schema()`
   builds the knowledge schema (`dataset_meta`, `sources`, `entities`,
-  `entity_aliases`, `entity_categories`, `entity_variants`, `relations`,
+  `entity_aliases`, `search_vocabulary`, `entity_categories`,
+  `entity_variants`, `relations`,
   `facts`, `chunks`, `entity_embeddings` `vector(768)` with an HNSW cosine
   index, `view_projections`, trigram GIN indexes, current-only partial
   indexes) in `talewiki_staging` or `talewiki_active`.

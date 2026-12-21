@@ -76,6 +76,14 @@ func particleSegments(term string) []string {
 // primary mention (partial-name and similarity matching) and the rest
 // as supporting terms (exact mention and chunk-text coverage), so term
 // order is part of the contract.
+// splitQueryFields splits a raw query on whitespace and punctuation.
+func splitQueryFields(raw string) []string {
+	return strings.FieldsFunc(raw, func(r rune) bool {
+		return r == ' ' || r == '　' || r == '、' || r == '。' || r == '?' || r == '？' ||
+			r == '!' || r == '！' || r == '/' || r == '・' || r == ',' || r == '，'
+	})
+}
+
 func QueryTerms(raw string) (full string, terms []string) {
 	full = Normalize(raw)
 	seen := map[string]bool{}
@@ -86,10 +94,7 @@ func QueryTerms(raw string) (full string, terms []string) {
 		seen[t] = true
 		terms = append(terms, t)
 	}
-	fields := strings.FieldsFunc(raw, func(r rune) bool {
-		return r == ' ' || r == '　' || r == '、' || r == '。' || r == '?' || r == '？' ||
-			r == '!' || r == '！' || r == '/' || r == '・' || r == ',' || r == '，'
-	})
+	fields := splitQueryFields(raw)
 	var segments []string
 	for _, field := range fields {
 		term := stripQuestionSuffix(Normalize(field))

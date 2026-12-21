@@ -117,6 +117,19 @@ BEGIN
     CREATE INDEX IF NOT EXISTS entity_aliases_normalized_trgm_idx
         ON entity_aliases USING gin (normalized_alias gin_trgm_ops);
 
+    -- Search vocabulary: concept/abbreviation terms not tied to one
+    -- entity (N = normal difficulty, EX = EX mode, ...). The BFF reads
+    -- the whole table (tens of rows) to expand query terms; a dataset
+    -- ingested before this table existed simply has no expansion.
+    CREATE TABLE IF NOT EXISTS search_vocabulary (
+        term text NOT NULL,
+        normalized_term text NOT NULL PRIMARY KEY,
+        expansion text NOT NULL,
+        confidence text NOT NULL DEFAULT 'multi'
+            CHECK (confidence IN ('multi', 'single')),
+        source_keys jsonb NOT NULL DEFAULT '[]'::jsonb
+    );
+
     CREATE TABLE IF NOT EXISTS entity_categories (
         entity_id bigint NOT NULL REFERENCES entities (id) ON DELETE CASCADE,
         category_path text NOT NULL,

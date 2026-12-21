@@ -353,6 +353,11 @@ def build_copy_payloads(records, embeddings, embedding_model):
             "entity_id, alias, normalized_alias, alias_type",
             [[entity_id[r["entity_key"]], r["alias"], r["normalized_alias"],
               r["alias_type"]] for r in records["aliases.jsonl"]]),
+        "search_vocabulary": (
+            "term, normalized_term, expansion, confidence, source_keys",
+            [[r["term"], r["normalized_term"], r["expansion"],
+              r["confidence"], r["source_keys"]]
+             for r in records.get("vocabulary.jsonl") or []]),
         "entity_categories": (
             "entity_id, category_path, sort_order",
             [[entity_id[r["entity_key"]], r["category_path"],
@@ -540,6 +545,7 @@ def validate_staging(manifest, expected_embeddings, max_schema_mb):
       'facts', (SELECT count(*) FROM talewiki_staging.facts),
       'chunks', (SELECT count(*) FROM talewiki_staging.chunks),
       'views', (SELECT count(*) FROM talewiki_staging.view_projections),
+      'vocabulary', (SELECT count(*) FROM talewiki_staging.search_vocabulary),
       'embeddings', (SELECT count(*) FROM talewiki_staging.entity_embeddings),
       'public_old', (SELECT count(*) FROM talewiki_staging.entities
                      WHERE visibility = 'public'
@@ -557,10 +563,13 @@ def validate_staging(manifest, expected_embeddings, max_schema_mb):
     except (ValueError, IndexError) as exc:
         raise IngestError(f"unexpected staging validation output: {output[:200]}") from exc
     counts = manifest["counts"]
-    for key in ("entities", "relations", "facts", "chunks", "views"):
-        if stats.get(key) != counts[key]:
+    # vocabulary is absent from pre-vocabulary manifests; treat as 0.
+    expected = {**counts, "vocabulary": counts.get("vocabulary", 0)}
+    for key in ("entities", "relations", "facts", "chunks", "views",
+                "vocabulary"):
+        if stats.get(key) != expected[key]:
             raise IngestError(
-                f"staging {key} count {stats.get(key)} != manifest {counts[key]}")
+                f"staging {key} count {stats.get(key)} != manifest {expected[key]}")
     if stats.get("embeddings") != expected_embeddings:
         raise IngestError(
             f"staging embedding count {stats.get('embeddings')} "

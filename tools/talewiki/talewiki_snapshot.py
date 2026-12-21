@@ -29,6 +29,7 @@ VISIBILITY = ("public", "search_only", "archive")
 SOURCE_TYPES = ("talewiki", "official", "community", "observation", "generated")
 ALIAS_TYPES = ("alias", "old_name", "abbreviation", "reading", "variant")
 CHUNK_KINDS = ("summary", "procedure", "table", "formula", "note", "history")
+VOCABULARY_CONFIDENCE = ("multi", "single")
 
 # file name -> (required fields, enum fields)
 FILES = {
@@ -69,7 +70,20 @@ FILES = {
     "views.jsonl": (
         ("entity_key", "schema_version", "document", "content_hash"), {},
     ),
+    # Search vocabulary: concept/abbreviation terms that do not belong to
+    # one entity (N = normal difficulty, EX = EX mode, ...). The BFF
+    # expands them into search terms before candidate selection.
+    "vocabulary.jsonl": (
+        ("term", "normalized_term", "expansion", "confidence", "source_keys"),
+        {"confidence": VOCABULARY_CONFIDENCE},
+    ),
 }
+
+# Files added after format_version 1 snapshots were already in storage.
+# A snapshot without an optional file (and without a manifest entry for
+# it) is still valid and loads as empty; new snapshots always write the
+# file, possibly empty, so absence stays distinguishable from truncation.
+OPTIONAL_FILES = frozenset({"vocabulary.jsonl"})
 
 # Phrases that must never appear in publicly visible view/chunk text: views
 # show current information only; old-spec notes stay in internal data.
@@ -256,7 +270,12 @@ def validate_snapshot(directory, warn_bytes=250 * 1024 * 1024,
         path = directory / name
         info = manifest_files.get(name)
         if info is None:
-            error(f"manifest.files is missing {name}")
+            if name in OPTIONAL_FILES and not path.exists():
+                continue
+            if name in OPTIONAL_FILES:
+                error(f"{name} is present but not listed in the manifest")
+            else:
+                error(f"manifest.files is missing {name}")
             continue
         if not path.exists():
             error(f"{name} is listed in the manifest but missing on disk")
@@ -344,6 +363,27 @@ def validate_snapshot(directory, warn_bytes=250 * 1024 * 1024,
         seen.add(pair)
         if row.get("entity_key") not in entity_set:
             error(f"category {pair}: unknown entity")
+
+    seen = set()
+    for row in records["vocabulary.jsonl"]:
+        normalized = row.get("normalized_term")
+        if normalized in seen:
+            error(f"duplicate vocabulary normalized_term {normalized!r}")
+        seen.add(normalized)
+        if normalized != normalize(row.get("term") or ""):
+            error(f"vocabulary {row.get('term')!r}: normalized_term does "
+                  "not match normalize(term)")
+        if not normalize(row.get("expansion") or ""):
+            error(f"vocabulary {row.get('term')!r}: expansion is empty")
+        source_keys = row.get("source_keys")
+        if not isinstance(source_keys, list) or not source_keys:
+            error(f"vocabulary {row.get('term')!r}: source_keys must be a "
+                  "non-empty list (no source, no vocabulary)")
+        else:
+            for source_key in source_keys:
+                if source_key not in source_set:
+                    error(f"vocabulary {row.get('term')!r}: unknown "
+                          f"source_key {source_key!r}")
 
     def check_refs(name, rows, entity_fields):
         for row in rows:
