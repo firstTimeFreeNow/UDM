@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-21",
+ "generatedAt": "2026-12-22",
  "note": "単一実体に紐づかない略語・概念語。検索・質問の語抽出で expansion へ展開する。",
  "sources": {
   "B1": {
@@ -31,6 +31,11 @@
    "name": "公式 22周年イベント",
    "observed": "2026-04-01",
    "url": "http://talesweaver.nexon.co.jp/notice/event.aspx?no=154955"
+  },
+  "P1": {
+   "name": "PixelWatch指示（2026-12-22）",
+   "observed": "2026-12-22",
+   "url": "https://github.com/firstTimeFreeNow/UDM/pull/42"
   },
   "R1": {
    "name": "PR #42レビュー指摘",
@@ -85,10 +90,11 @@
   },
   {
    "confidence": "multi",
-   "expansion": "ハード難易度",
+   "expansion": "ハード難易度（ステータス表記ではHack、ユーザーの呼称）",
    "sources": [
     "N2",
-    "O1"
+    "O1",
+    "P1"
    ],
    "term": "H"
   },
@@ -381,6 +387,134 @@
     "R1"
    ],
    "term": "ビアヌ"
+  },
+  {
+   "confidence": "single",
+   "expansion": "異界の峡谷防衛戦（略称は懲役）",
+   "sources": [
+    "P1"
+   ],
+   "term": "峡谷"
+  },
+  {
+   "confidence": "single",
+   "expansion": "異界の峡谷防衛戦（略称は懲役）",
+   "sources": [
+    "P1"
+   ],
+   "term": "渓谷"
+  },
+  {
+   "confidence": "single",
+   "expansion": "イルミネーション祭りのドリンク",
+   "sources": [
+    "P1"
+   ],
+   "term": "イルミ"
+  },
+  {
+   "confidence": "single",
+   "expansion": "ユキダルマンポーション、もしくはNPCのユキダルマン",
+   "sources": [
+    "P1"
+   ],
+   "term": "雪だるま"
+  },
+  {
+   "confidence": "single",
+   "expansion": "水曜日にイベントでもらえる守護者のためのポーション",
+   "sources": [
+    "P1"
+   ],
+   "term": "水P"
+  },
+  {
+   "confidence": "single",
+   "expansion": "アビリティマジックルーレット",
+   "sources": [
+    "P1"
+   ],
+   "term": "アビマジ"
+  },
+  {
+   "confidence": "single",
+   "expansion": "アビス地下要塞でコアボックスを集める行為",
+   "sources": [
+    "P1"
+   ],
+   "term": "地下労働"
+  },
+  {
+   "confidence": "single",
+   "expansion": "Stab（ステータス表記、ユーザーの呼称）",
+   "sources": [
+    "P1"
+   ],
+   "term": "S"
+  },
+  {
+   "confidence": "single",
+   "expansion": "Int（ステータス表記、ユーザーの呼称）",
+   "sources": [
+    "P1"
+   ],
+   "term": "I"
+  },
+  {
+   "confidence": "single",
+   "expansion": "MR（ステータス表記、ユーザーの呼称）",
+   "sources": [
+    "P1"
+   ],
+   "term": "M"
+  },
+  {
+   "confidence": "single",
+   "expansion": "Def（ステータス表記、ユーザーの呼称）",
+   "sources": [
+    "P1"
+   ],
+   "term": "F"
+  },
+  {
+   "confidence": "single",
+   "expansion": "Dex（ステータス表記、ユーザーの呼称）",
+   "sources": [
+    "P1"
+   ],
+   "term": "X"
+  },
+  {
+   "confidence": "single",
+   "expansion": "Agi（ステータス表記、ユーザーの呼称）",
+   "sources": [
+    "P1"
+   ],
+   "term": "A"
+  },
+  {
+   "confidence": "single",
+   "expansion": "Stab・Hack・Int・MR（ステータス複合表記、ユーザーの呼称）",
+   "sources": [
+    "P1"
+   ],
+   "term": "SHIM"
+  },
+  {
+   "confidence": "single",
+   "expansion": "Def・Dex・Agi（ステータス複合表記、ユーザーの呼称）",
+   "sources": [
+    "P1"
+   ],
+   "term": "FXA"
+  },
+  {
+   "confidence": "single",
+   "expansion": "Dex・Agi（ステータス複合表記、ユーザーの呼称）",
+   "sources": [
+    "P1"
+   ],
+   "term": "XA"
   }
  ],
  "held": [
@@ -413,68 +547,12 @@
    "term": "プラバ"
   },
   {
-   "reason": "直近1年以内の単独使用を確認できず",
-   "term": "スフォ"
-  },
-  {
-   "reason": "異界の峡谷防衛戦／峡谷狩り場、意味が割れる",
-   "term": "峡谷"
-  },
-  {
-   "reason": "略称使用は未確認",
-   "term": "空虚"
-  },
-  {
    "reason": "単独では対応先が割れる",
    "term": "レリック"
   },
   {
-   "reason": "破壊型アナイスの略称確認が弱い",
-   "term": "破壊"
-  },
-  {
-   "reason": "単一出典",
-   "term": "熊"
-  },
-  {
-   "reason": "単一出典、正式名との対応未確認",
-   "term": "顎"
-  },
-  {
    "reason": "単一出典（ロアミニと推定）",
    "term": "ロア"
-  },
-  {
-   "reason": "直近確認不足（イソレットと推定）",
-   "term": "イソ"
-  },
-  {
-   "reason": "単一出典",
-   "term": "水P"
-  },
-  {
-   "reason": "単一出典",
-   "term": "イルミ"
-  },
-  {
-   "reason": "単一出典",
-   "term": "雪だるま"
-  },
-  {
-   "reason": "単一出典",
-   "term": "地下労働"
-  },
-  {
-   "reason": "正式名未特定",
-   "term": "アビマジ"
-  },
-  {
-   "reason": "単文字ステータス表記、対応を公式で一意に確認できず",
-   "term": "S／H／I／M／F／X／A"
-  },
-  {
-   "reason": "複合表記、展開形の公式裏取り不足",
-   "term": "SHIM／FXA／XA"
   }
  ]
 }
