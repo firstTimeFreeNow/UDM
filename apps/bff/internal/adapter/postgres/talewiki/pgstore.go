@@ -638,22 +638,22 @@ func loadAppConfig(ctx context.Context, q querier, limits knowledge.Limits) (kno
 }
 
 func usageFrom(role string, date time.Time, askCount, userLimit, globalCount, globalLimit int) *knowledge.Usage {
-	remaining := globalLimit - globalCount
-	reportedLimit := userLimit
+	// userLimit 0 means unlimited (the admin default): report limit 0 and
+	// remaining -1 so clients can show "unlimited" instead of a count.
+	remaining := -1
 	if userLimit > 0 {
+		remaining = globalLimit - globalCount
 		if r := userLimit - askCount; r < remaining {
 			remaining = r
 		}
-	} else {
-		reportedLimit = globalLimit
-	}
-	if remaining < 0 {
-		remaining = 0
+		if remaining < 0 {
+			remaining = 0
+		}
 	}
 	return &knowledge.Usage{
 		UsageData: knowledge.UsageData{
 			Role: role, UsageDate: date.Format("2006-01-02"), AskCount: askCount,
-			DailyLimit: reportedLimit, RemainingToday: remaining,
+			DailyLimit: userLimit, RemainingToday: remaining,
 		},
 		GlobalAskCount: globalCount, GlobalLimit: globalLimit,
 	}
@@ -706,14 +706,26 @@ func (s *PGStore) ReserveAsk(ctx context.Context, uid string, limits knowledge.L
 	}
 	var globalCount int
 	var date time.Time
-	err = tx.QueryRow(ctx, `UPDATE app.usage_global_daily SET ask_count = ask_count + 1
-		WHERE usage_date = `+todayTokyo+` AND ask_count < $1
-		RETURNING usage_date, ask_count`, limits.GlobalDaily).Scan(&date, &globalCount)
-	if err == pgx.ErrNoRows {
-		return nil, knowledge.Fail("GLOBAL_LIMIT_EXCEEDED")
-	}
-	if err != nil {
-		return nil, databaseError(ctx, "ReserveAsk", err)
+	if userLimit == 0 {
+		// Unlimited (the admin default): the global cap does not apply,
+		// and the ask does not consume the global quota capped users
+		// share. Read the counters for reporting only.
+		err = tx.QueryRow(ctx, `SELECT `+todayTokyo+`,
+			coalesce((SELECT ask_count FROM app.usage_global_daily
+				WHERE usage_date = `+todayTokyo+`), 0)`).Scan(&date, &globalCount)
+		if err != nil {
+			return nil, databaseError(ctx, "ReserveAsk", err)
+		}
+	} else {
+		err = tx.QueryRow(ctx, `UPDATE app.usage_global_daily SET ask_count = ask_count + 1
+			WHERE usage_date = `+todayTokyo+` AND ask_count < $1
+			RETURNING usage_date, ask_count`, limits.GlobalDaily).Scan(&date, &globalCount)
+		if err == pgx.ErrNoRows {
+			return nil, knowledge.Fail("GLOBAL_LIMIT_EXCEEDED")
+		}
+		if err != nil {
+			return nil, databaseError(ctx, "ReserveAsk", err)
+		}
 	}
 	var askCount int
 	err = tx.QueryRow(ctx, `UPDATE app.usage_daily SET ask_count = ask_count + 1

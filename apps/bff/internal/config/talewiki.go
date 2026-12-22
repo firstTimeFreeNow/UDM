@@ -24,8 +24,8 @@ type TaleWiki struct {
 	GlobalDailyLimit  int
 	UserDailyLimit    int
 	TrustedDailyLimit int
-	// AdminDailyLimit of 0 means no per-user cap for admins; the global
-	// daily limit still applies.
+	// AdminDailyLimit of 0 means admins are unlimited: neither the
+	// per-user cap nor the global daily cap applies to them.
 	AdminDailyLimit     int
 	SearchRatePerMinute int
 	AskRatePerMinute    int
@@ -42,7 +42,7 @@ func LoadTaleWiki(getenv func(string) string) (TaleWiki, bool) {
 		GeminiModel:         "gemini-3.5-flash-lite",
 		EmbeddingModel:      "gemini-embedding-001",
 		GlobalDailyLimit:    300,
-		UserDailyLimit:      20,
+		UserDailyLimit:      100,
 		TrustedDailyLimit:   100,
 		AdminDailyLimit:     0,
 		SearchRatePerMinute: 60,

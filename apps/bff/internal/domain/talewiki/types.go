@@ -78,6 +78,7 @@ type UsageData struct {
 	Role           string `json:"role"`
 	UsageDate      string `json:"usageDate"`
 	AskCount       int    `json:"askCount"`
+	// DailyLimit 0 with RemainingToday -1 means unlimited.
 	DailyLimit     int    `json:"dailyLimit"`
 	RemainingToday int    `json:"remainingToday"`
 }
@@ -140,7 +141,7 @@ type Feedback struct {
 type Limits struct {
 	UserDaily    int
 	TrustedDaily int
-	AdminDaily   int // 0 = no per-user cap
+	AdminDaily   int // 0 = unlimited (no per-user or global cap)
 	GlobalDaily  int
 }
 

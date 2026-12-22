@@ -42,8 +42,9 @@ JSON responses use the existing `{version, requestId, ok, data}` envelope.
 Error codes include `RATE_LIMITED`, `DAILY_LIMIT_EXCEEDED`,
 `GLOBAL_LIMIT_EXCEEDED` and `QUESTION_DISABLED` in addition to the existing
 set. Question history is not stored server-side; general users are capped
-at 20 asks/day (trusted 100), with a global daily cap and a kill switch in
-`app.app_config`.
+at 100 asks/day (trusted 100), admins are unlimited (daily limit 0, exempt
+from the global cap as well), and there is a global daily cap and a kill
+switch in `app.app_config`.
 
 ## Database
 

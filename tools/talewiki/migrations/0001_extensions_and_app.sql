@@ -73,8 +73,16 @@ CREATE TABLE IF NOT EXISTS app.app_config (
 INSERT INTO app.app_config (key, value) VALUES
     ('ask_enabled', 'true'::jsonb),
     ('global_daily_limit', '300'::jsonb),
-    ('daily_limits', '{"user": 20, "trusted": 100, "admin": 100}'::jsonb)
+    ('daily_limits', '{"user": 100, "trusted": 100, "admin": 0}'::jsonb)
 ON CONFLICT (key) DO NOTHING;
+-- daily_limits admin 0 means unlimited (no per-user or global cap).
+-- Move databases still holding the previous seed (user 20 / admin 100)
+-- to the current limits; a hand-tuned value is left untouched.
+UPDATE app.app_config
+SET value = '{"user": 100, "trusted": 100, "admin": 0}'::jsonb,
+    updated_at = now()
+WHERE key = 'daily_limits'
+  AND value = '{"user": 20, "trusted": 100, "admin": 100}'::jsonb;
 
 -- BFF runtime role: read/write app data only. Knowledge-schema SELECT is
 -- granted per schema by talewiki_admin.grant_reader (0002).

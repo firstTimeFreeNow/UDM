@@ -631,12 +631,14 @@ export default function BffAsk({ initialTurns = [], onTurnsChange, visible = tru
             <>
               <span>
                 ログイン中
-                {usage?.remaining !== undefined
-                  ? `（今日の質問はあと${usage.remaining}回${usage.dailyLimit !== undefined
-                    ? `／上限${usage.dailyLimit}回`
-                    : ""
-                  }）`
-                  : ""}
+                {usage?.dailyLimit === 0
+                  ? "（今日の質問は無制限）"
+                  : usage?.remaining !== undefined
+                    ? `（今日の質問はあと${usage.remaining}回${usage.dailyLimit !== undefined
+                      ? `／上限${usage.dailyLimit}回`
+                      : ""
+                    }）`
+                    : ""}
               </span>
               <button
                 type="button"

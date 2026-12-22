@@ -63,7 +63,7 @@ func (f *fakeStore) Usage(context.Context, string, knowledge.Limits) (*knowledge
 	if f.usage != nil {
 		return f.usage, nil
 	}
-	return &knowledge.Usage{UsageData: knowledge.UsageData{Role: "user", UsageDate: "2026-12-18", DailyLimit: 20, RemainingToday: 20}}, nil
+	return &knowledge.Usage{UsageData: knowledge.UsageData{Role: "user", UsageDate: "2026-12-18", DailyLimit: 100, RemainingToday: 100}}, nil
 }
 func (f *fakeStore) RecordTokens(context.Context, string, int, int) error { return nil }
 func (f *fakeStore) SaveFeedback(_ context.Context, _ string, fb knowledge.Feedback) error {
@@ -275,7 +275,7 @@ func TestAskSSEWithMissingInputs(t *testing.T) {
 		"event: status", "event: sources", "skill:chogo",
 		"event: answer_delta", "部分回答です。",
 		"event: missing_inputs", `"id":"stab"`, `"inputType":"number"`,
-		"event: done", `"datasetVersion":"2026-12-18.1"`, `"remainingToday":19`,
+		"event: done", `"datasetVersion":"2026-12-18.1"`, `"remainingToday":99`,
 	} {
 		if !strings.Contains(body, want) {
 			t.Fatalf("SSE missing %q in:\n%s", want, body)
@@ -352,7 +352,7 @@ func TestUsageAndFeedback(t *testing.T) {
 	store := &fakeStore{}
 	h := newTestHandler(testConfig(), store, nil, googleVerifier)
 	rec := do(h, "GET", "/v1/talewiki/me/usage", "google-token", "")
-	if rec.Code != 200 || !strings.Contains(rec.Body.String(), `"dailyLimit":20`) {
+	if rec.Code != 200 || !strings.Contains(rec.Body.String(), `"dailyLimit":100`) {
 		t.Fatalf("usage: %d %s", rec.Code, rec.Body.String())
 	}
 	rec = do(h, "POST", "/v1/talewiki/feedback", "google-token",
