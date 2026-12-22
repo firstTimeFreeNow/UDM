@@ -1,0 +1,72 @@
+{
+  "boss": "力の根源",
+  "content": "スルトの力の根源",
+  "priority": 2,
+  "talewiki_page": "Monster/力の根源",
+  "checked_at": "2026-12-11",
+  "fields": {
+    "hp": {
+      "status": "no_info",
+      "note": "情報なし（2026-12-11確認）。日本公式・韓国公式ともボスHP絶対値は公開されておらず（告知は入場条件・報酬・手順が中心で、HPは上下修正の定性・割合表現だけである）、VIP Wiki確認ページにもHP数値の記載がない。推定値は使わない。"
+    },
+    "attack_patterns": {
+      "status": "found",
+      "items": [
+        {
+          "text": "力の根源自体は攻撃してこない対象として扱われ、戦闘中は周囲にMOBが出現する",
+          "provenance": {
+            "source_type": "VIP Wiki",
+            "url": "https://erumisutoburvip.swiki.jp/index.php?cmd=source&page=スルト力の根源",
+            "retrieved_at": "2026-12-11"
+          },
+          "needs_verification": true
+        }
+      ]
+    },
+    "hp_phase_changes": {
+      "status": "found",
+      "items": [
+        {
+          "text": "HPを約7割削った時点でスルトの分身が出現し、力の根源が大きく回復される。分身は時間経過で消えるが、放置するとその分時間がかかる",
+          "provenance": {
+            "source_type": "VIP Wiki",
+            "url": "https://erumisutoburvip.swiki.jp/index.php?cmd=source&page=スルト力の根源",
+            "retrieved_at": "2026-12-11"
+          },
+          "needs_verification": true
+        }
+      ]
+    },
+    "gimmicks_countermeasures": {
+      "status": "found",
+      "items": [
+        {
+          "text": "分身を優先して倒す。分身が消えるタイミングで雑魚MOBの処理に回ると効率的とされる",
+          "provenance": {
+            "source_type": "VIP Wiki",
+            "url": "https://erumisutoburvip.swiki.jp/index.php?cmd=source&page=スルト力の根源",
+            "retrieved_at": "2026-12-11"
+          },
+          "needs_verification": true
+        },
+        {
+          "text": "出現MOBは命中が高く回避が困難なため、F型への転向とコンボ狩りが推奨されている",
+          "provenance": {
+            "source_type": "VIP Wiki",
+            "url": "https://erumisutoburvip.swiki.jp/index.php?cmd=source&page=スルト力の根源",
+            "retrieved_at": "2026-12-11"
+          },
+          "needs_verification": true
+        }
+      ]
+    },
+    "notes": {
+      "status": "no_info",
+      "note": "情報なし（2026-12-11確認）"
+    }
+  },
+  "sources_checked": [
+    "https://erumisutoburvip.swiki.jp/index.php?cmd=source&page=スルト力の根源"
+  ],
+  "notes": "回復量の数値は情報がない。"
+}

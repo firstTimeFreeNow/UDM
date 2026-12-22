@@ -1,0 +1,62 @@
+{
+  "boss": "ルミナス",
+  "content": "マーキュリアル洞窟",
+  "priority": 2,
+  "talewiki_page": "Monster/ルミナス",
+  "checked_at": "2026-12-11",
+  "fields": {
+    "hp": {
+      "status": "no_info",
+      "note": "情報なし（2026-12-11確認）。日本公式・韓国公式ともボスHP絶対値は公開されておらず（告知は入場条件・報酬・手順が中心で、HPは上下修正の定性・割合表現だけである）、VIP Wiki確認ページにもHP数値の記載がない。推定値は使わない。"
+    },
+    "attack_patterns": {
+      "status": "found",
+      "items": [
+        {
+          "text": "黒い渦は与ダメージ・被ダメージが上昇し、時間経過でダメージが増えるスリップダメージを受ける。白い渦は与ダメージ・被ダメージが減少するが、同じくスリップダメージを受ける",
+          "provenance": {
+            "source_type": "VIP Wiki",
+            "url": "https://erumisutoburvip.swiki.jp/index.php?cmd=source&page=リンゴの島",
+            "retrieved_at": "2026-12-11"
+          },
+          "needs_verification": true
+        }
+      ]
+    },
+    "hp_phase_changes": {
+      "status": "no_info",
+      "note": "情報なし（2026-12-11確認）"
+    },
+    "gimmicks_countermeasures": {
+      "status": "found",
+      "items": [
+        {
+          "text": "コンボを継続し、回復薬を使いながら攻撃する。被ダメージに耐えられる場合は黒い渦に乗って火力を上げる方法も挙げられている。白い渦に乗る意味はないとされる",
+          "provenance": {
+            "source_type": "VIP Wiki",
+            "url": "https://erumisutoburvip.swiki.jp/index.php?cmd=source&page=リンゴの島",
+            "retrieved_at": "2026-12-11"
+          },
+          "needs_verification": true
+        }
+      ]
+    },
+    "notes": {
+      "status": "found",
+      "items": [
+        {
+          "text": "HPは「多い」との記載のみで数値がない",
+          "provenance": {
+            "source_type": "VIP Wiki",
+            "url": "https://erumisutoburvip.swiki.jp/index.php?cmd=source&page=リンゴの島",
+            "retrieved_at": "2026-12-11"
+          },
+          "needs_verification": true
+        }
+      ]
+    }
+  },
+  "sources_checked": [
+    "https://erumisutoburvip.swiki.jp/index.php?cmd=source&page=リンゴの島"
+  ]
+}

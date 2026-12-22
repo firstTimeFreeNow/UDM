@@ -1,0 +1,63 @@
+{
+  "boss": "エメス",
+  "content": "巨人族殲滅戦",
+  "priority": 2,
+  "talewiki_page": "Monster/エメス",
+  "checked_at": "2026-12-11",
+  "fields": {
+    "hp": {
+      "status": "no_info",
+      "note": "情報なし（2026-12-11確認）。日本公式・韓国公式ともボスHP絶対値は公開されておらず（告知は入場条件・報酬・手順が中心で、HPは上下修正の定性・割合表現だけである）、VIP Wiki確認ページにもHP数値の記載がない。推定値は使わない。"
+    },
+    "attack_patterns": {
+      "status": "found",
+      "items": [
+        {
+          "text": "ターゲットに向かって直線状の即死範囲攻撃がある（同ページ内旧攻略部分の記載）",
+          "provenance": {
+            "source_type": "VIP Wiki",
+            "url": "https://erumisutoburvip.swiki.jp/index.php?cmd=source&page=巨人族殲滅戦",
+            "retrieved_at": "2026-12-11"
+          },
+          "needs_verification": true
+        }
+      ]
+    },
+    "hp_phase_changes": {
+      "status": "no_info",
+      "note": "情報なし（2026-12-11確認）"
+    },
+    "gimmicks_countermeasures": {
+      "status": "found",
+      "items": [
+        {
+          "text": "ターゲットを持っているキャラの周辺に近づかない。ターゲットが誘導役以外に移った場合は動かないことが求められる（旧攻略部分）",
+          "provenance": {
+            "source_type": "VIP Wiki",
+            "url": "https://erumisutoburvip.swiki.jp/index.php?cmd=source&page=巨人族殲滅戦",
+            "retrieved_at": "2026-12-11"
+          },
+          "needs_verification": true
+        }
+      ]
+    },
+    "notes": {
+      "status": "found",
+      "items": [
+        {
+          "text": "コンテンツ開始から20分後にボスとして出現する。現行の流れは「20分待ってエメスを攻撃して終了」とされる",
+          "provenance": {
+            "source_type": "VIP Wiki",
+            "url": "https://erumisutoburvip.swiki.jp/index.php?cmd=source&page=巨人族殲滅戦",
+            "retrieved_at": "2026-12-11"
+          },
+          "needs_verification": true
+        }
+      ]
+    }
+  },
+  "sources_checked": [
+    "https://erumisutoburvip.swiki.jp/index.php?cmd=source&page=巨人族殲滅戦"
+  ],
+  "notes": "即死攻撃以外の攻撃パターンは情報がない。"
+}

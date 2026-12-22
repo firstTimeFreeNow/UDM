@@ -1,0 +1,54 @@
+{
+  "boss": "レイティア",
+  "content": "追従する喜び",
+  "priority": 1,
+  "talewiki_page": null,
+  "checked_at": "2026-12-11",
+  "fields": {
+    "hp": {
+      "status": "no_info",
+      "note": "情報なし（2026-12-11確認）。日本公式・韓国公式ともボスHP絶対値は公開されておらず（告知は入場条件・報酬・手順が中心で、HPは上下修正の定性・割合表現だけである）、VIP Wiki確認ページにもHP数値の記載がない。推定値は使わない。"
+    },
+    "attack_patterns": {
+      "status": "no_info",
+      "note": "情報なし（2026-12-11確認）"
+    },
+    "hp_phase_changes": {
+      "status": "no_info",
+      "note": "情報なし（2026-12-11確認）"
+    },
+    "gimmicks_countermeasures": {
+      "status": "no_info",
+      "note": "情報なし（2026-12-11確認）"
+    },
+    "notes": {
+      "status": "found",
+      "items": [
+        {
+          "text": "VIP Wikiでは日課項目として掲載。入場条件表ではハードにエタ61、S/H/I 3900、M 4000、複合5900、コア120の記載（ノーマル行は空欄で、意味は未確定である）",
+          "provenance": {
+            "source_type": "VIP Wiki",
+            "url": "https://erumisutoburvip.swiki.jp/index.php?%E3%82%B3%E3%83%B3%E3%83%86%E3%83%B3%E3%83%84%E5%85%A5%E5%A0%B4%E6%9D%A1%E4%BB%B6",
+            "retrieved_at": "2026-12-11"
+          },
+          "needs_verification": true
+        },
+        {
+          "text": "最大4人、1NEXON IDにつき1日1回。ノーマル／ハードでクリア回数が共有される",
+          "provenance": {
+            "source_type": "公式（日本）",
+            "url": "https://talesweaver.nexon.co.jp/notice/newest.aspx?no=154901&p=11",
+            "retrieved_at": "2026-12-11"
+          }
+        }
+      ]
+    }
+  },
+  "sources_checked": [
+    "https://erumisutoburvip.swiki.jp/index.php?cmd=list",
+    "https://erumisutoburvip.swiki.jp/index.php?%E6%97%A5%E8%AA%B2",
+    "https://erumisutoburvip.swiki.jp/index.php?%E3%82%B3%E3%83%B3%E3%83%86%E3%83%B3%E3%83%84%E5%85%A5%E5%A0%B4%E6%9D%A1%E4%BB%B6",
+    "https://talesweaver.nexon.co.jp/notice/newest.aspx?no=154901&p=11"
+  ],
+  "notes": "VIP Wikiに専用攻略ページなし。攻撃パターン・フェーズ・ギミックは外部にも情報なし（確認範囲内）。"
+}

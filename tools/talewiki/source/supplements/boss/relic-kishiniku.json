@@ -1,0 +1,73 @@
+{
+  "boss": "キシニク（古代レリックの聖域 11〜20段）",
+  "content": "古代レリックの聖域",
+  "priority": 1,
+  "talewiki_page": "Monster/キシニク",
+  "checked_at": "2026-12-11",
+  "fields": {
+    "hp": {
+      "status": "no_info",
+      "note": "情報なし（2026-12-11確認）。日本公式・韓国公式ともボスHP絶対値は公開されておらず（告知は入場条件・報酬・手順が中心で、HPは上下修正の定性・割合表現だけである）、VIP Wiki確認ページにもHP数値の記載がない。推定値は使わない。"
+    },
+    "attack_patterns": {
+      "status": "no_info",
+      "note": "情報なし（2026-12-11確認）"
+    },
+    "hp_phase_changes": {
+      "status": "no_info",
+      "note": "情報なし（2026-12-11確認）"
+    },
+    "gimmicks_countermeasures": {
+      "status": "found",
+      "items": [
+        {
+          "text": "ミニゲームを行うとボスが弱体化し、プレイヤー側にバフが付く（古代レリックの聖域共通）",
+          "provenance": {
+            "source_type": "VIP Wiki",
+            "url": "https://erumisutoburvip.swiki.jp/index.php?%E5%8F%A4%E4%BB%A3%E3%83%AC%E3%83%AA%E3%83%83%E3%82%AF%E3%81%AE%E8%81%96%E5%9F%9F",
+            "retrieved_at": "2026-12-11"
+          },
+          "needs_verification": true
+        },
+        {
+          "text": "ミニゲームの位置と効果の優先度は神鳥段階と共通の表に基づくが、効果の対象が不明瞭なため検証が必要",
+          "provenance": {
+            "source_type": "VIP Wiki",
+            "url": "https://erumisutoburvip.swiki.jp/index.php?%E5%8F%A4%E4%BB%A3%E3%83%AC%E3%83%AA%E3%83%83%E3%82%AF%E3%81%AE%E8%81%96%E5%9F%9F",
+            "retrieved_at": "2026-12-11"
+          },
+          "needs_verification": true
+        }
+      ]
+    },
+    "notes": {
+      "status": "found",
+      "items": [
+        {
+          "text": "入場条件表では古代レリックの聖域（キシニク）は上位コンテンツ側に置かれているが数値はほぼ空欄である",
+          "provenance": {
+            "source_type": "VIP Wiki",
+            "url": "https://erumisutoburvip.swiki.jp/index.php?%E3%82%B3%E3%83%B3%E3%83%86%E3%83%B3%E3%83%84%E5%85%A5%E5%A0%B4%E6%9D%A1%E4%BB%B6",
+            "retrieved_at": "2026-12-11"
+          },
+          "needs_verification": true
+        },
+        {
+          "text": "別コンテンツ「アフェティリア」5部屋目のキシニクについてはVIP Wikiに攻略記述がある（魂が触れるとHP5%回復とバフ、バリア内での範囲攻撃軽減、範囲攻撃は本体3秒後・玉1.5秒後にダメージと腐敗、フェーズ2では死亡ごとにHP回復とバフ、発狂時は腐敗スタックに応じて硬化）。ただし古代レリックの聖域への適用可否は未確認のため、別コンテンツ情報として区別する",
+          "provenance": {
+            "source_type": "VIP Wiki",
+            "url": "https://erumisutoburvip.swiki.jp/index.php?%E3%82%A2%E3%83%95%E3%82%A7%E3%83%86%E3%82%A3%E3%83%AA%E3%82%A2",
+            "retrieved_at": "2026-12-11"
+          },
+          "needs_verification": true
+        }
+      ]
+    }
+  },
+  "sources_checked": [
+    "https://erumisutoburvip.swiki.jp/index.php?%E5%8F%A4%E4%BB%A3%E3%83%AC%E3%83%AA%E3%83%83%E3%82%AF%E3%81%AE%E8%81%96%E5%9F%9F",
+    "https://erumisutoburvip.swiki.jp/index.php?%E3%82%A2%E3%83%95%E3%82%A7%E3%83%86%E3%82%A3%E3%83%AA%E3%82%A2",
+    "https://erumisutoburvip.swiki.jp/index.php?%E3%82%B3%E3%83%B3%E3%83%86%E3%83%B3%E3%83%84%E5%85%A5%E5%A0%B4%E6%9D%A1%E4%BB%B6"
+  ],
+  "notes": "古代レリックの聖域におけるキシニクの攻撃パターン・段階別HPは情報がない（アフェティリア版の記述はあるが適用できるかどうかは未確認である）。"
+}
