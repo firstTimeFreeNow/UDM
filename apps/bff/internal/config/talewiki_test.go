@@ -8,7 +8,8 @@ func TestLoadTaleWikiDefaults(t *testing.T) {
 		t.Fatalf("defaults should be disabled: %+v ok=%v", cfg, ok)
 	}
 	if cfg.GeminiModel != "gemini-3.5-flash-lite" || cfg.EmbeddingModel != "gemini-embedding-001" ||
-		cfg.GlobalDailyLimit != 300 || cfg.UserDailyLimit != 20 || cfg.TrustedDailyLimit != 100 ||
+		cfg.GlobalDailyLimit != 300 || cfg.UserDailyLimit != 100 || cfg.TrustedDailyLimit != 100 ||
+		cfg.AdminDailyLimit != 0 ||
 		!cfg.QuestionEnabled {
 		t.Fatalf("unexpected defaults: %+v", cfg)
 	}
