@@ -7,12 +7,33 @@ Snapshot conversion, validation and Neon ingest for the TaleWiki redesign
 |---|---|
 | `snapshot-format.md` | Snapshot (manifest + JSONL) format definition |
 | `talewiki_snapshot.py` | Shared format code: normalize/slugify, write/load, validate |
+| `regenerate_packed.py` | Knowledge views → packed data, with view verification and snapshot validation |
 | `convert_packed.py` | Packed Git-bundled knowledge data → snapshot directory/archive |
 | `validate_snapshot.py` | Validate a snapshot directory, print a JSON report |
 | `ingest.py` | Fetch → validate → embed → load staging → validate → swap active |
 | `migrations/` | `0001` extensions + persistent `app` schema; `0002` knowledge-schema template function |
 | `fixtures/mini-snapshot/` | Small valid snapshot used by tests |
 | `eval/questions.json` | Retrieval evaluation questions with expected stable keys |
+
+## Regenerate the packed data
+
+The knowledge-view sources live outside this repository (generated from the
+Tale Wiki crawl). One command runs view regeneration, view verification
+(broken internal links / empty sections fail the run), packing into
+`apps/web/public/talewiki-data/`, and snapshot conversion + validation:
+
+```sh
+python3 tools/talewiki/regenerate_packed.py \
+  --knowledge-dir ~/workspace/talewiki/knowledge
+# --skip-build     views already regenerated
+# --skip-snapshot  packed files only, no snapshot check
+```
+
+It prints a JSON summary (view counts, vocabulary count, snapshot
+entity/alias/relation/chunk counts, validation result). A stale bundle
+beyond the generated count is overwritten with an empty-pages bundle so
+conversion cannot resurrect old bodies. Commit the regenerated packed
+files; merge and snapshot release are separate steps.
 
 ## Convert the current packed data
 
