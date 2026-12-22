@@ -1,0 +1,98 @@
+{
+  "boss": "喜びのレイティア",
+  "content": "喜びの残像",
+  "priority": 1,
+  "talewiki_page": null,
+  "checked_at": "2026-12-11",
+  "fields": {
+    "hp": {
+      "status": "no_info",
+      "note": "情報なし（2026-12-11確認）。日本公式・韓国公式ともボスHP絶対値は公開されておらず（告知は入場条件・報酬・手順が中心で、HPは上下修正の定性・割合表現だけである）、VIP Wiki確認ページにもHP数値の記載がない。推定値は使わない。"
+    },
+    "attack_patterns": {
+      "status": "found",
+      "items": [
+        {
+          "text": "暴走モード中は能力値上昇と追加パターンが発生する（追加パターンの具体的内容は情報なし）",
+          "provenance": {
+            "source_type": "公式（日本）",
+            "url": "http://talesweaver.nexon.co.jp/notice/notice.aspx?no=154957&p=3",
+            "retrieved_at": "2026-12-11"
+          }
+        }
+      ]
+    },
+    "hp_phase_changes": {
+      "status": "no_info",
+      "note": "情報なし（2026-12-11確認）。暴走はHPではなくゲージによる変化で、HP減少時の挙動変化は確認できず。"
+    },
+    "gimmicks_countermeasures": {
+      "status": "found",
+      "items": [
+        {
+          "text": "進行は3分制限ミニゲームで安定化ゲージを100%にする段階とボス戦に分かれる。ミニゲーム省略も可能だが、その場合ボスは強化された暴走状態で登場する",
+          "provenance": {
+            "source_type": "公式（日本）",
+            "url": "http://talesweaver.nexon.co.jp/notice/notice.aspx?no=154957&p=3",
+            "retrieved_at": "2026-12-11"
+          }
+        },
+        {
+          "text": "ミニゲームは同色エネルギーノードを2個以上つなぎ中央の安定化エリアへ移動すると、個数に応じて安定化ゲージを獲得する（2個3%、3個12%、4個20%、5個40%、6個以上60%）",
+          "provenance": {
+            "source_type": "公式（日本）",
+            "url": "http://talesweaver.nexon.co.jp/notice/notice.aspx?no=154957&p=3",
+            "retrieved_at": "2026-12-11"
+          },
+          "needs_verification": true
+        },
+        {
+          "text": "連結ラインが他色ノードのあるスロットを通ると連結が初期化される",
+          "provenance": {
+            "source_type": "公式（日本）",
+            "url": "http://talesweaver.nexon.co.jp/notice/notice.aspx?no=154957&p=3",
+            "retrieved_at": "2026-12-11"
+          },
+          "needs_verification": true
+        },
+        {
+          "text": "ボス戦開始時の喜びの暴走ゲージは安定化ゲージの残り分から始まり、戦闘中に周期的に上昇する。100%で暴走モードになる（一定時間で終了し、ゲージは再び蓄積する）",
+          "provenance": {
+            "source_type": "公式（日本）",
+            "url": "http://talesweaver.nexon.co.jp/notice/notice.aspx?no=154957&p=3",
+            "retrieved_at": "2026-12-11"
+          }
+        },
+        {
+          "text": "ボス戦自体に制限時間はない",
+          "provenance": {
+            "source_type": "公式（日本）",
+            "url": "http://talesweaver.nexon.co.jp/notice/notice.aspx?no=154957&p=3",
+            "retrieved_at": "2026-12-11"
+          }
+        }
+      ]
+    },
+    "notes": {
+      "status": "found",
+      "items": [
+        {
+          "text": "VIP Wikiでは日課項目として掲載。入場条件表にエタ51、S/H/I 3500、M 3850、複合5500、コア60の記載がある",
+          "provenance": {
+            "source_type": "VIP Wiki",
+            "url": "https://erumisutoburvip.swiki.jp/index.php?%E3%82%B3%E3%83%B3%E3%83%86%E3%83%B3%E3%83%84%E5%85%A5%E5%A0%B4%E6%9D%A1%E4%BB%B6",
+            "retrieved_at": "2026-12-11"
+          },
+          "needs_verification": true
+        }
+      ]
+    }
+  },
+  "sources_checked": [
+    "https://erumisutoburvip.swiki.jp/index.php?cmd=list",
+    "https://erumisutoburvip.swiki.jp/index.php?%E6%97%A5%E8%AA%B2",
+    "https://erumisutoburvip.swiki.jp/index.php?%E3%82%B3%E3%83%B3%E3%83%86%E3%83%B3%E3%83%84%E5%85%A5%E5%A0%B4%E6%9D%A1%E4%BB%B6",
+    "http://talesweaver.nexon.co.jp/notice/notice.aspx?no=154957&p=3"
+  ],
+  "notes": "VIP Wikiに専用攻略ページなし。ギミックは公式お知らせで補完した。通常時の攻撃パターンは情報がない。"
+}

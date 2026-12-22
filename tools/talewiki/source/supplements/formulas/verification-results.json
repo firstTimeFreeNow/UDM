@@ -1,0 +1,230 @@
+{
+ "damage": {
+  "cases": 200007,
+  "random_cases": 200000,
+  "boundary_cases": 7,
+  "mismatches": 0,
+  "mismatch_examples": []
+ },
+ "total-damage": {
+  "cases": 20002,
+  "random_cases": 20000,
+  "boundary_cases": 2,
+  "mismatches": 0,
+  "mismatch_examples": []
+ },
+ "attack-power": {
+  "cases": 20002,
+  "random_cases": 20000,
+  "boundary_cases": 2,
+  "mismatches": 0,
+  "mismatch_examples": []
+ },
+ "defense-physical": {
+  "cases": 20002,
+  "random_cases": 20000,
+  "boundary_cases": 2,
+  "mismatches": 0,
+  "mismatch_examples": []
+ },
+ "defense-magical": {
+  "cases": 20001,
+  "random_cases": 20000,
+  "boundary_cases": 1,
+  "mismatches": 0,
+  "mismatch_examples": []
+ },
+ "defense-composite": {
+  "cases": 20002,
+  "random_cases": 20000,
+  "boundary_cases": 2,
+  "mismatches": 0,
+  "mismatch_examples": []
+ },
+ "ability-base": {
+  "cases": 20003,
+  "random_cases": 20000,
+  "boundary_cases": 3,
+  "mismatches": 0,
+  "mismatch_examples": []
+ },
+ "ability-final": {
+  "cases": 20003,
+  "random_cases": 20000,
+  "boundary_cases": 3,
+  "mismatches": 0,
+  "mismatch_examples": []
+ },
+ "special-avoidance-min": {
+  "cases": 20003,
+  "random_cases": 20000,
+  "boundary_cases": 3,
+  "mismatches": 0,
+  "mismatch_examples": []
+ },
+ "special-avoidance-max": {
+  "cases": 20003,
+  "random_cases": 20000,
+  "boundary_cases": 3,
+  "mismatches": 0,
+  "mismatch_examples": []
+ },
+ "cut-rate-player": {
+  "cases": 20005,
+  "random_cases": 20000,
+  "boundary_cases": 5,
+  "mismatches": 0,
+  "mismatch_examples": []
+ },
+ "attack-coefficients": {
+  "cases": 20001,
+  "random_cases": 20000,
+  "boundary_cases": 1,
+  "mismatches": 0,
+  "mismatch_examples": []
+ },
+ "critical-rate": {
+  "cases": 20002,
+  "random_cases": 20000,
+  "boundary_cases": 2,
+  "mismatches": 0,
+  "mismatch_examples": []
+ },
+ "hit-rate": {
+  "cases": 20002,
+  "random_cases": 20000,
+  "boundary_cases": 2,
+  "mismatches": 0,
+  "mismatch_examples": []
+ },
+ "hit-point": {
+  "cases": 20001,
+  "random_cases": 20000,
+  "boundary_cases": 1,
+  "mismatches": 0,
+  "mismatch_examples": []
+ },
+ "evade-point": {
+  "cases": 20001,
+  "random_cases": 20000,
+  "boundary_cases": 1,
+  "mismatches": 0,
+  "mismatch_examples": []
+ },
+ "evade-type-addition": {
+  "cases": 20002,
+  "random_cases": 20000,
+  "boundary_cases": 2,
+  "mismatches": 0,
+  "mismatch_examples": []
+ },
+ "hit-rate-bounds": {
+  "cases": 20002,
+  "random_cases": 20000,
+  "boundary_cases": 2,
+  "mismatches": 0,
+  "mismatch_examples": []
+ },
+ "max-hp-mp-sp": {
+  "cases": 20002,
+  "random_cases": 20000,
+  "boundary_cases": 2,
+  "mismatches": 0,
+  "mismatch_examples": []
+ },
+ "middle-delay": {
+  "cases": 20002,
+  "random_cases": 20000,
+  "boundary_cases": 2,
+  "mismatches": 0,
+  "mismatch_examples": []
+ },
+ "experience": {
+  "cases": 20002,
+  "random_cases": 20000,
+  "boundary_cases": 2,
+  "mismatches": 0,
+  "mismatch_examples": []
+ },
+ "min-base-experience": {
+  "cases": 20003,
+  "random_cases": 20000,
+  "boundary_cases": 3,
+  "mismatches": 0,
+  "mismatch_examples": []
+ },
+ "additional-experience": {
+  "cases": 20001,
+  "random_cases": 20000,
+  "boundary_cases": 1,
+  "mismatches": 0,
+  "mismatch_examples": []
+ },
+ "rare-drop-rate": {
+  "cases": 20001,
+  "random_cases": 20000,
+  "boundary_cases": 1,
+  "mismatches": 0,
+  "mismatch_examples": []
+ },
+ "rune-experience": {
+  "cases": 20002,
+  "random_cases": 20000,
+  "boundary_cases": 2,
+  "mismatches": 0,
+  "mismatch_examples": [],
+  "sqrt_identity_cases": 20000,
+  "sqrt_identity_mismatches": 0
+ },
+ "additional-rune-experience": {
+  "cases": 20001,
+  "random_cases": 20000,
+  "boundary_cases": 1,
+  "mismatches": 0,
+  "mismatch_examples": []
+ },
+ "movement-speed": {
+  "cases": 20002,
+  "random_cases": 20000,
+  "boundary_cases": 2,
+  "mismatches": 0,
+  "mismatch_examples": []
+ },
+ "attribute-bonus": {
+  "cases": 20005,
+  "random_cases": 20000,
+  "boundary_cases": 5,
+  "mismatches": 0,
+  "mismatch_examples": []
+ },
+ "monster-evade-point": {
+  "cases": 20002,
+  "random_cases": 20000,
+  "boundary_cases": 2,
+  "mismatches": 0,
+  "mismatch_examples": []
+ },
+ "sure-hit": {
+  "cases": 20001,
+  "random_cases": 20000,
+  "boundary_cases": 1,
+  "mismatches": 0,
+  "mismatch_examples": [],
+  "agi_inverse_cases": 20000,
+  "agi_inverse_mismatches": 0
+ },
+ "attack-random-range": {
+  "cases": 20002,
+  "random_cases": 20000,
+  "boundary_cases": 2,
+  "mismatches": 0,
+  "mismatch_examples": []
+ },
+ "defense-ignore": {
+  "cases": 20002,
+  "random_cases": 20000,
+  "boundary_cases": 2,
+  "mismatches": 0,
+  "mismatch_examples": []
+ }
+}
