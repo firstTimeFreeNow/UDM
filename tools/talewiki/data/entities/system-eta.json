@@ -1,0 +1,108 @@
+{
+  "entity": {
+    "id": "system:eta-no-ishi",
+    "type": "system",
+    "name": "エタの意志",
+    "aliases": [
+      "エタレベル",
+      "エタ"
+    ],
+    "summary": "Lv310・5次覚醒・二次極限で開放する中核育成システム。上限100。開放上限と覚醒ダメージを伸ばし、コンテンツ入場条件になる。",
+    "freshness": "現行",
+    "reach": "主流層",
+    "sources": [
+      {
+        "name": "エタの意志",
+        "type": "talewiki",
+        "snapshot": "2026-11-04",
+        "url": "https://talewiki.com/?%A5%A8%A5%BF%A4%CE%B0%D5%BB%D6"
+      }
+    ]
+  },
+  "mechanism": {
+    "maxLevel": 100,
+    "ui": "Alt+E等",
+    "milestones": [
+      {
+        "level": 1,
+        "damageCap": 3160000,
+        "hpCap": 2020000,
+        "defenseCap": 13100,
+        "statusCap": 1510,
+        "awakeningDamage": "101%"
+      },
+      {
+        "level": 21,
+        "damageCap": 5700000,
+        "hpCap": 2220000,
+        "defenseCap": 14125,
+        "statusCap": 1610,
+        "awakeningDamage": "115%"
+      },
+      {
+        "level": 41,
+        "damageCap": 10250000,
+        "hpCap": 2620000,
+        "defenseCap": 16625,
+        "statusCap": 1810,
+        "awakeningDamage": "129%"
+      },
+      {
+        "level": 61,
+        "damageCap": 15800000,
+        "hpCap": 3025000,
+        "defenseCap": 19125,
+        "statusCap": 2010,
+        "awakeningDamage": "140%"
+      },
+      {
+        "level": 81,
+        "damageCap": 22350000,
+        "hpCap": 3530000,
+        "defenseCap": 21625,
+        "statusCap": 2210,
+        "awakeningDamage": "150%"
+      },
+      {
+        "level": 100,
+        "damageCap": 29500000,
+        "hpCap": 4100000,
+        "defenseCap": 24000,
+        "statusCap": 2400
+      }
+    ]
+  },
+  "howToRaise": {
+    "unlock": [
+      "月の島入場可能",
+      "EP3CP2完了",
+      "Lv310以上",
+      "5次覚醒",
+      "二次極限",
+      "アーティファクト所持",
+      "喪失の欠片所持"
+    ],
+    "materials": "モルペウスの反復クエスト/依頼書ボックス（ルイナ・ラピスx10/ルイナ・ジェマx2/ジェネロ・ジェマx2から選択）、エオニス・ラピスはボス報酬・破片1万個で作成",
+    "holyWater": "エタショップ（経験値100億と交換）、毎日課題、木曜はぷにょりを掃除、補給品奪還、訓練所、異界の峡谷防衛戦、最後の決戦等"
+  },
+  "relations": [
+    {
+      "kind": "requires",
+      "to": "アフェティリア（5/10/41）"
+    },
+    {
+      "kind": "requires",
+      "to": "空虚の領域（41）"
+    },
+    {
+      "kind": "shared_by",
+      "to": "ソウルリンク"
+    }
+  ],
+  "gaps": [
+    "成長表は結合セルが多く、レベルごとの必要アイテム列はテキスト化で列がずれる。早見表（区間合計）を正として転記し、レベル別表は節目だけを表示している",
+    "最短所要日数とTPの表は「古い情報」と明記されているため現行として出していない",
+    "Lv100の覚醒ダメージは元表に記載なし",
+    "100→101の行は「現在の表記（変更される可能性あり）」のため上限100として扱った"
+  ]
+}

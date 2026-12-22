@@ -1,0 +1,33 @@
+{
+  "boss": "アグニ",
+  "content": "プラバ前哨基地",
+  "priority": 2,
+  "talewiki_page": "Monster/アグニ",
+  "checked_at": "2026-12-11",
+  "fields": {
+    "hp": {
+      "status": "no_info",
+      "note": "情報なし（2026-12-11確認）。日本公式・韓国公式ともボスHP絶対値は公開されておらず（告知は入場条件・報酬・手順が中心で、HPは上下修正の定性・割合表現だけである）、VIP Wiki確認ページにもHP数値の記載がない。推定値は使わない。"
+    },
+    "attack_patterns": {
+      "status": "no_info",
+      "note": "情報なし（2026-12-11確認）"
+    },
+    "hp_phase_changes": {
+      "status": "no_info",
+      "note": "情報なし（2026-12-11確認）"
+    },
+    "gimmicks_countermeasures": {
+      "status": "no_info",
+      "note": "情報なし（2026-12-11確認）"
+    },
+    "notes": {
+      "status": "no_info",
+      "note": "情報なし（2026-12-11確認）"
+    }
+  },
+  "sources_checked": [
+    "https://erumisutoburvip.swiki.jp/index.php?cmd=list"
+  ],
+  "notes": "VIP Wiki確認範囲（MenuBar一覧、精霊の神殿ボス、プラバ防衛戦等の関連ページ、個別ページ名の存在確認、Web検索）では情報なし。サイト内検索は403で使えなかったため、全ページに記載が存在しないことまでは確定していない。"
+}

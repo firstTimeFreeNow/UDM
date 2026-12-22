@@ -1,0 +1,53 @@
+{
+  "boss": "ヘカテー",
+  "content": "忘却の地下墓所",
+  "priority": 2,
+  "talewiki_page": "Monster/ヘカテー",
+  "checked_at": "2026-12-11",
+  "fields": {
+    "hp": {
+      "status": "no_info",
+      "note": "情報なし（2026-12-11確認）。日本公式・韓国公式ともボスHP絶対値は公開されておらず（告知は入場条件・報酬・手順が中心で、HPは上下修正の定性・割合表現だけである）、VIP Wiki確認ページにもHP数値の記載がない。推定値は使わない。"
+    },
+    "attack_patterns": {
+      "status": "found",
+      "items": [
+        {
+          "text": "「亡霊の記憶」という雑魚MOBを召喚し、それがボスまで到達するとボスが強化される。緑の亡霊はボスの回復速度を非常に速くする",
+          "provenance": {
+            "source_type": "VIP Wiki",
+            "url": "https://erumisutoburvip.swiki.jp/index.php?cmd=source&page=忘却の地下墓所",
+            "retrieved_at": "2026-12-11"
+          },
+          "needs_verification": true
+        }
+      ]
+    },
+    "hp_phase_changes": {
+      "status": "no_info",
+      "note": "情報なし（2026-12-11確認）"
+    },
+    "gimmicks_countermeasures": {
+      "status": "found",
+      "items": [
+        {
+          "text": "緑の亡霊だけは必ず倒す",
+          "provenance": {
+            "source_type": "VIP Wiki",
+            "url": "https://erumisutoburvip.swiki.jp/index.php?cmd=source&page=忘却の地下墓所",
+            "retrieved_at": "2026-12-11"
+          },
+          "needs_verification": true
+        }
+      ]
+    },
+    "notes": {
+      "status": "no_info",
+      "note": "情報なし（2026-12-11確認）"
+    }
+  },
+  "sources_checked": [
+    "https://erumisutoburvip.swiki.jp/index.php?cmd=source&page=忘却の地下墓所"
+  ],
+  "notes": "ヘカテー自体の攻撃パターン、強化の内容・倍率は情報がない。"
+}

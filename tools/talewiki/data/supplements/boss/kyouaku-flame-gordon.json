@@ -1,0 +1,63 @@
+{
+  "boss": "凶悪なフレイムゴードン",
+  "content": "プラバ前哨基地",
+  "priority": 2,
+  "talewiki_page": "Monster/凶悪なフレイムゴードン",
+  "checked_at": "2026-12-11",
+  "fields": {
+    "hp": {
+      "status": "no_info",
+      "note": "情報なし（2026-12-11確認）。日本公式・韓国公式ともボスHP絶対値は公開されておらず（告知は入場条件・報酬・手順が中心で、HPは上下修正の定性・割合表現だけである）、VIP Wiki確認ページにもHP数値の記載がない。推定値は使わない。"
+    },
+    "attack_patterns": {
+      "status": "found",
+      "items": [
+        {
+          "text": "ファイアーフラスクが注意点として挙げられ、床に火が発生する（シオカンヘイム系コンテンツの記載）",
+          "provenance": {
+            "source_type": "VIP Wiki",
+            "url": "https://erumisutoburvip.swiki.jp/index.php?%E3%82%B7%E3%82%AA%E3%82%AB%E3%83%B3%E3%83%98%E3%82%A4%E3%83%A0%E3%83%9C%E3%82%B9%E8%A8%8E%E4%BC%90%E6%88%A6",
+            "retrieved_at": "2026-12-11"
+          },
+          "needs_verification": true
+        }
+      ]
+    },
+    "hp_phase_changes": {
+      "status": "no_info",
+      "note": "情報なし（2026-12-11確認）"
+    },
+    "gimmicks_countermeasures": {
+      "status": "found",
+      "items": [
+        {
+          "text": "離れて攻撃し、床の火を踏まない。討伐戦版では守護・ティチエルでは対処しやすいとされる",
+          "provenance": {
+            "source_type": "VIP Wiki",
+            "url": "https://erumisutoburvip.swiki.jp/index.php?%E3%82%B7%E3%82%AA%E3%82%AB%E3%83%B3%E3%83%98%E3%82%A4%E3%83%A0%E3%83%9C%E3%82%B9%E8%A8%8E%E4%BC%90%E6%88%A6",
+            "retrieved_at": "2026-12-11"
+          },
+          "needs_verification": true
+        }
+      ]
+    },
+    "notes": {
+      "status": "found",
+      "items": [
+        {
+          "text": "出典ページには「オリジナルのシオカンボスとは多少パターンが変わっている場合もある」とあり、上記が「凶悪な」版にそのまま当てはまるかは未確認",
+          "provenance": {
+            "source_type": "VIP Wiki",
+            "url": "https://erumisutoburvip.swiki.jp/index.php?%E3%82%B7%E3%82%AA%E3%82%AB%E3%83%B3%E3%83%98%E3%82%A4%E3%83%A0%E3%83%9C%E3%82%B9%E8%A8%8E%E4%BC%90%E6%88%A6",
+            "retrieved_at": "2026-12-11"
+          },
+          "needs_verification": true
+        }
+      ]
+    }
+  },
+  "sources_checked": [
+    "https://erumisutoburvip.swiki.jp/index.php?%E3%82%B7%E3%82%AA%E3%82%AB%E3%83%B3%E3%83%98%E3%82%A4%E3%83%A0%E3%83%9C%E3%82%B9%E8%A8%8E%E4%BC%90%E6%88%A6"
+  ],
+  "notes": "「凶悪な」付き個別ページはVIP Wikiで確認できず。同名ボスのシオカンヘイム系記載からの補完で、適用できるかどうかは検証が必要である。"
+}

@@ -1,0 +1,43 @@
+{
+  "boss": "執行人アンク",
+  "content": "プラバ前哨基地",
+  "priority": 2,
+  "talewiki_page": "Monster/凶悪な執行人アンク",
+  "checked_at": "2026-12-11",
+  "fields": {
+    "hp": {
+      "status": "no_info",
+      "note": "情報なし（2026-12-11確認）。日本公式・韓国公式ともボスHP絶対値は公開されておらず（告知は入場条件・報酬・手順が中心で、HPは上下修正の定性・割合表現だけである）、VIP Wiki確認ページにもHP数値の記載がない。推定値は使わない。"
+    },
+    "attack_patterns": {
+      "status": "no_info",
+      "note": "情報なし（2026-12-11確認）"
+    },
+    "hp_phase_changes": {
+      "status": "no_info",
+      "note": "情報なし（2026-12-11確認）"
+    },
+    "gimmicks_countermeasures": {
+      "status": "no_info",
+      "note": "情報なし（2026-12-11確認）"
+    },
+    "notes": {
+      "status": "found",
+      "items": [
+        {
+          "text": "シオカンヘイムボス討伐戦ページに名前の掲載のみで解説欄は空欄",
+          "provenance": {
+            "source_type": "VIP Wiki",
+            "url": "https://erumisutoburvip.swiki.jp/index.php?%E3%82%B7%E3%82%AA%E3%82%AB%E3%83%B3%E3%83%98%E3%82%A4%E3%83%A0%E3%83%9C%E3%82%B9%E8%A8%8E%E4%BC%90%E6%88%A6",
+            "retrieved_at": "2026-12-11"
+          },
+          "needs_verification": true
+        }
+      ]
+    }
+  },
+  "sources_checked": [
+    "https://erumisutoburvip.swiki.jp/index.php?%E3%82%B7%E3%82%AA%E3%82%AB%E3%83%B3%E3%83%98%E3%82%A4%E3%83%A0%E3%83%9C%E3%82%B9%E8%A8%8E%E4%BC%90%E6%88%A6"
+  ],
+  "notes": "攻撃パターン・フェーズ・ギミックは情報がない。"
+}

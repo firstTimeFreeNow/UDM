@@ -1,0 +1,52 @@
+{
+  "boss": "モロス",
+  "content": "忘却の地下墓所",
+  "priority": 2,
+  "talewiki_page": "Monster/モロス",
+  "checked_at": "2026-12-11",
+  "fields": {
+    "hp": {
+      "status": "no_info",
+      "note": "情報なし（2026-12-11確認）。日本公式・韓国公式ともボスHP絶対値は公開されておらず（告知は入場条件・報酬・手順が中心で、HPは上下修正の定性・割合表現だけである）、VIP Wiki確認ページにもHP数値の記載がない。推定値は使わない。"
+    },
+    "attack_patterns": {
+      "status": "found",
+      "items": [
+        {
+          "text": "特定のタイミングでHPが大きく回復する。霧のようなものに触れると即死する。レーザー状の大ダメージ攻撃は予告があり、モロスを倒しても消えない。床に血を出し、触れると悪いデバフが付く（詳細は出典でも不明）。ラミアが出現し、モロスとラミアの間に入ると大きなダメージを受け、ラミアはモロスを持続的に回復させる",
+          "provenance": {
+            "source_type": "VIP Wiki",
+            "url": "https://erumisutoburvip.swiki.jp/index.php?cmd=source&page=忘却の地下墓所",
+            "retrieved_at": "2026-12-11"
+          },
+          "needs_verification": true
+        }
+      ]
+    },
+    "hp_phase_changes": {
+      "status": "no_info",
+      "note": "情報なし（2026-12-11確認）。HP回復の発動閾値は記載なし。"
+    },
+    "gimmicks_countermeasures": {
+      "status": "found",
+      "items": [
+        {
+          "text": "お供の蜘蛛を倒して「猛毒性血液」というバフを得ることでHP回復を防げる。蜘蛛が出現したら近づいて優先的に倒す。ラミアも出現したら倒す。レーザーは予告を見て避け、宝箱を開ける際も注意する",
+          "provenance": {
+            "source_type": "VIP Wiki",
+            "url": "https://erumisutoburvip.swiki.jp/index.php?cmd=source&page=忘却の地下墓所",
+            "retrieved_at": "2026-12-11"
+          },
+          "needs_verification": true
+        }
+      ]
+    },
+    "notes": {
+      "status": "no_info",
+      "note": "情報なし（2026-12-11確認）"
+    }
+  },
+  "sources_checked": [
+    "https://erumisutoburvip.swiki.jp/index.php?cmd=source&page=忘却の地下墓所"
+  ]
+}
