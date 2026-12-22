@@ -1,0 +1,1908 @@
+{
+ "generatedAt": "2026-12-18",
+ "note": "索引に実体がある321件はtag-overrides.json経由で索引へ適用済みのため再提案しない。残りは索引に実体が無い新規実体のタグ案で、取り込みには索引への実体追加が必要。鮮度の線引きは2022年以降=新しい。個別ページの更新時期が不明でも入手経路・出現先が現行で確認できるものは準現行とした。判断材料はindex-tag-realignment-decision.md。",
+ "reviewedNoChange": [
+  {
+   "group": "monster-freshness",
+   "count": 7,
+   "reason": "時期不明／主流層だが現行・準現行コンテンツへの出現がビュー本文で確認できず、鮮度を上げなかった"
+  },
+  {
+   "group": "content/system",
+   "reason": "content51・system47は索引タグとビュー判定が一致（ルミナスの試練を除く）。時期不明system25件は旧ガイド系が混在し一括では上げない"
+  },
+  {
+   "group": "quest",
+   "reason": "クエスト1189件は地域ページ単位の鮮度しか無く、反復149件も旧地域中心のため一括付け直しはしない。主流層18件（プラバ前哨基地・ラルサ）は現行タグのまま"
+  },
+  {
+   "group": "recipe-output",
+   "reason": "レシピ出力369件が索引上時期不明／汎用だが、装備・素材としてビュー化した分はequipment/material群で扱う。残りは料理・調合出力等の薄い実体で一括付け直しはしない"
+  },
+  {
+   "group": "place",
+   "reason": "時期不明／汎用の場所78件の大半は旧フィールドで、同名現行コンテンツがある分だけ提案した"
+  }
+ ],
+ "summary": {
+  "material-new-entity": 44,
+  "material-index": 6,
+  "monster-freshness": 13,
+  "place-new-entity": 24,
+  "npc-new-entity": 50,
+  "npc-align": 2
+ },
+ "total": 139,
+ "proposals": [
+  {
+   "group": "material-new-entity",
+   "indexId": null,
+   "indexName": null,
+   "category": null,
+   "current": null,
+   "proposed": {
+    "freshness": "現行",
+    "reach": "主流層"
+   },
+   "viewFile": "item/シトリン.html",
+   "basis": "索引に単独ページが無く言及・関係から実体化した現行素材。索引へ実体として追加する場合のタグ案"
+  },
+  {
+   "group": "material-new-entity",
+   "indexId": null,
+   "indexName": null,
+   "category": null,
+   "current": null,
+   "proposed": {
+    "freshness": "現行",
+    "reach": "主流層"
+   },
+   "viewFile": "item/プシーキーの破片.html",
+   "basis": "索引に単独ページが無く言及・関係から実体化した現行素材。索引へ実体として追加する場合のタグ案"
+  },
+  {
+   "group": "material-new-entity",
+   "indexId": null,
+   "indexName": null,
+   "category": null,
+   "current": null,
+   "proposed": {
+    "freshness": "現行",
+    "reach": "主流層"
+   },
+   "viewFile": "item/古代騎士の武器の破片.html",
+   "basis": "索引に単独ページが無く言及・関係から実体化した現行素材。索引へ実体として追加する場合のタグ案"
+  },
+  {
+   "group": "material-new-entity",
+   "indexId": null,
+   "indexName": null,
+   "category": null,
+   "current": null,
+   "proposed": {
+    "freshness": "現行",
+    "reach": "主流層"
+   },
+   "viewFile": "item/要塞守護者の宝石の破片.html",
+   "basis": "索引に単独ページが無く言及・関係から実体化した現行素材。索引へ実体として追加する場合のタグ案"
+  },
+  {
+   "group": "material-new-entity",
+   "indexId": null,
+   "indexName": null,
+   "category": null,
+   "current": null,
+   "proposed": {
+    "freshness": "現行",
+    "reach": "主流層"
+   },
+   "viewFile": "item/深淵のコア.html",
+   "basis": "索引に単独ページが無く言及・関係から実体化した現行素材。索引へ実体として追加する場合のタグ案"
+  },
+  {
+   "group": "material-new-entity",
+   "indexId": null,
+   "indexName": null,
+   "category": null,
+   "current": null,
+   "proposed": {
+    "freshness": "現行",
+    "reach": "主流層"
+   },
+   "viewFile": "item/古代騎士の鎧の破片.html",
+   "basis": "索引に単独ページが無く言及・関係から実体化した現行素材。索引へ実体として追加する場合のタグ案"
+  },
+  {
+   "group": "material-new-entity",
+   "indexId": null,
+   "indexName": null,
+   "category": null,
+   "current": null,
+   "proposed": {
+    "freshness": "現行",
+    "reach": "主流層"
+   },
+   "viewFile": "item/要塞紋様入りの板金の欠片.html",
+   "basis": "索引に単独ページが無く言及・関係から実体化した現行素材。索引へ実体として追加する場合のタグ案"
+  },
+  {
+   "group": "material-new-entity",
+   "indexId": null,
+   "indexName": null,
+   "category": null,
+   "current": null,
+   "proposed": {
+    "freshness": "現行",
+    "reach": "主流層"
+   },
+   "viewFile": "item/古代騎士の盾の破片.html",
+   "basis": "索引に単独ページが無く言及・関係から実体化した現行素材。索引へ実体として追加する場合のタグ案"
+  },
+  {
+   "group": "material-new-entity",
+   "indexId": null,
+   "indexName": null,
+   "category": null,
+   "current": null,
+   "proposed": {
+    "freshness": "現行",
+    "reach": "主流層"
+   },
+   "viewFile": "item/要塞紋様入りの金属の破片.html",
+   "basis": "索引に単独ページが無く言及・関係から実体化した現行素材。索引へ実体として追加する場合のタグ案"
+  },
+  {
+   "group": "material-new-entity",
+   "indexId": null,
+   "indexName": null,
+   "category": null,
+   "current": null,
+   "proposed": {
+    "freshness": "現行",
+    "reach": "主流層"
+   },
+   "viewFile": "item/アークロン激闘の証.html",
+   "basis": "索引に単独ページが無く言及・関係から実体化した現行素材。索引へ実体として追加する場合のタグ案"
+  },
+  {
+   "group": "material-new-entity",
+   "indexId": null,
+   "indexName": null,
+   "category": null,
+   "current": null,
+   "proposed": {
+    "freshness": "現行",
+    "reach": "主流層"
+   },
+   "viewFile": "item/偽・月の女王の軍の武器の破片.html",
+   "basis": "索引に単独ページが無く言及・関係から実体化した現行素材。索引へ実体として追加する場合のタグ案"
+  },
+  {
+   "group": "material-new-entity",
+   "indexId": null,
+   "indexName": null,
+   "category": null,
+   "current": null,
+   "proposed": {
+    "freshness": "現行",
+    "reach": "主流層"
+   },
+   "viewFile": "item/偽・月の女王の軍の鎧の破片.html",
+   "basis": "索引に単独ページが無く言及・関係から実体化した現行素材。索引へ実体として追加する場合のタグ案"
+  },
+  {
+   "group": "material-new-entity",
+   "indexId": null,
+   "indexName": null,
+   "category": null,
+   "current": null,
+   "proposed": {
+    "freshness": "現行",
+    "reach": "主流層"
+   },
+   "viewFile": "item/偽・月の女王の軍の盾の欠片.html",
+   "basis": "索引に単独ページが無く言及・関係から実体化した現行素材。索引へ実体として追加する場合のタグ案"
+  },
+  {
+   "group": "material-new-entity",
+   "indexId": null,
+   "indexName": null,
+   "category": null,
+   "current": null,
+   "proposed": {
+    "freshness": "現行",
+    "reach": "主流層"
+   },
+   "viewFile": "item/加工された月の鉱物.html",
+   "basis": "索引に単独ページが無く言及・関係から実体化した現行素材。索引へ実体として追加する場合のタグ案"
+  },
+  {
+   "group": "material-new-entity",
+   "indexId": null,
+   "indexName": null,
+   "category": null,
+   "current": null,
+   "proposed": {
+    "freshness": "現行",
+    "reach": "主流層"
+   },
+   "viewFile": "item/ルーンの原石.html",
+   "basis": "索引に単独ページが無く言及・関係から実体化した現行素材。索引へ実体として追加する場合のタグ案"
+  },
+  {
+   "group": "material-new-entity",
+   "indexId": null,
+   "indexName": null,
+   "category": null,
+   "current": null,
+   "proposed": {
+    "freshness": "現行",
+    "reach": "主流層"
+   },
+   "viewFile": "item/月の薬草.html",
+   "basis": "索引に単独ページが無く言及・関係から実体化した現行素材。索引へ実体として追加する場合のタグ案"
+  },
+  {
+   "group": "material-new-entity",
+   "indexId": null,
+   "indexName": null,
+   "category": null,
+   "current": null,
+   "proposed": {
+    "freshness": "現行",
+    "reach": "主流層"
+   },
+   "viewFile": "item/偽・月の女王の軍の印章.html",
+   "basis": "索引に単独ページが無く言及・関係から実体化した現行素材。索引へ実体として追加する場合のタグ案"
+  },
+  {
+   "group": "material-new-entity",
+   "indexId": null,
+   "indexName": null,
+   "category": null,
+   "current": null,
+   "proposed": {
+    "freshness": "現行",
+    "reach": "主流層"
+   },
+   "viewFile": "item/セイクリッドコイン.html",
+   "basis": "索引に単独ページが無く言及・関係から実体化した現行素材。索引へ実体として追加する場合のタグ案"
+  },
+  {
+   "group": "material-new-entity",
+   "indexId": null,
+   "indexName": null,
+   "category": null,
+   "current": null,
+   "proposed": {
+    "freshness": "現行",
+    "reach": "主流層"
+   },
+   "viewFile": "item/セイクリッドルーンストーン.html",
+   "basis": "索引に単独ページが無く言及・関係から実体化した現行素材。索引へ実体として追加する場合のタグ案"
+  },
+  {
+   "group": "material-new-entity",
+   "indexId": null,
+   "indexName": null,
+   "category": null,
+   "current": null,
+   "proposed": {
+    "freshness": "現行",
+    "reach": "主流層"
+   },
+   "viewFile": "item/エモティス.html",
+   "basis": "索引に単独ページが無く言及・関係から実体化した現行素材。索引へ実体として追加する場合のタグ案"
+  },
+  {
+   "group": "material-new-entity",
+   "indexId": null,
+   "indexName": null,
+   "category": null,
+   "current": null,
+   "proposed": {
+    "freshness": "現行",
+    "reach": "主流層"
+   },
+   "viewFile": "item/継承の結晶体(武器、盾).html",
+   "basis": "索引に単独ページが無く言及・関係から実体化した現行素材。索引へ実体として追加する場合のタグ案"
+  },
+  {
+   "group": "material-new-entity",
+   "indexId": null,
+   "indexName": null,
+   "category": null,
+   "current": null,
+   "proposed": {
+    "freshness": "現行",
+    "reach": "主流層"
+   },
+   "viewFile": "item/継承の結晶体(防具).html",
+   "basis": "索引に単独ページが無く言及・関係から実体化した現行素材。索引へ実体として追加する場合のタグ案"
+  },
+  {
+   "group": "material-new-entity",
+   "indexId": null,
+   "indexName": null,
+   "category": null,
+   "current": null,
+   "proposed": {
+    "freshness": "現行",
+    "reach": "主流層"
+   },
+   "viewFile": "item/ギャラクシーストーン.html",
+   "basis": "索引に単独ページが無く言及・関係から実体化した現行素材。索引へ実体として追加する場合のタグ案"
+  },
+  {
+   "group": "material-new-entity",
+   "indexId": null,
+   "indexName": null,
+   "category": null,
+   "current": null,
+   "proposed": {
+    "freshness": "現行",
+    "reach": "主流層"
+   },
+   "viewFile": "item/偽・月の女王の軍の紋様.html",
+   "basis": "索引に単独ページが無く言及・関係から実体化した現行素材。索引へ実体として追加する場合のタグ案"
+  },
+  {
+   "group": "material-new-entity",
+   "indexId": null,
+   "indexName": null,
+   "category": null,
+   "current": null,
+   "proposed": {
+    "freshness": "現行",
+    "reach": "主流層"
+   },
+   "viewFile": "item/月光変換装置.html",
+   "basis": "索引に単独ページが無く言及・関係から実体化した現行素材。索引へ実体として追加する場合のタグ案"
+  },
+  {
+   "group": "material-new-entity",
+   "indexId": null,
+   "indexName": null,
+   "category": null,
+   "current": null,
+   "proposed": {
+    "freshness": "現行",
+    "reach": "主流層"
+   },
+   "viewFile": "item/アークロン勲章.html",
+   "basis": "索引に単独ページが無く言及・関係から実体化した現行素材。索引へ実体として追加する場合のタグ案"
+  },
+  {
+   "group": "material-new-entity",
+   "indexId": null,
+   "indexName": null,
+   "category": null,
+   "current": null,
+   "proposed": {
+    "freshness": "現行",
+    "reach": "主流層"
+   },
+   "viewFile": "item/月の女王の軍勲章.html",
+   "basis": "索引に単独ページが無く言及・関係から実体化した現行素材。索引へ実体として追加する場合のタグ案"
+  },
+  {
+   "group": "material-new-entity",
+   "indexId": null,
+   "indexName": null,
+   "category": null,
+   "current": null,
+   "proposed": {
+    "freshness": "現行",
+    "reach": "主流層"
+   },
+   "viewFile": "item/ビスムト.html",
+   "basis": "索引に単独ページが無く言及・関係から実体化した現行素材。索引へ実体として追加する場合のタグ案"
+  },
+  {
+   "group": "material-new-entity",
+   "indexId": null,
+   "indexName": null,
+   "category": null,
+   "current": null,
+   "proposed": {
+    "freshness": "現行",
+    "reach": "主流層"
+   },
+   "viewFile": "item/月の実.html",
+   "basis": "索引に単独ページが無く言及・関係から実体化した現行素材。索引へ実体として追加する場合のタグ案"
+  },
+  {
+   "group": "material-new-entity",
+   "indexId": null,
+   "indexName": null,
+   "category": null,
+   "current": null,
+   "proposed": {
+    "freshness": "現行",
+    "reach": "最上位層"
+   },
+   "viewFile": "item/レイティア報酬ボックス.html",
+   "basis": "索引に単独ページが無く言及・関係から実体化した現行素材。索引へ実体として追加する場合のタグ案"
+  },
+  {
+   "group": "material-new-entity",
+   "indexId": null,
+   "indexName": null,
+   "category": null,
+   "current": null,
+   "proposed": {
+    "freshness": "現行",
+    "reach": "最上位層"
+   },
+   "viewFile": "item/設計者報酬ボックス.html",
+   "basis": "索引に単独ページが無く言及・関係から実体化した現行素材。索引へ実体として追加する場合のタグ案"
+  },
+  {
+   "group": "material-new-entity",
+   "indexId": null,
+   "indexName": null,
+   "category": null,
+   "current": null,
+   "proposed": {
+    "freshness": "現行",
+    "reach": "最上位層"
+   },
+   "viewFile": "item/クリムゾンシャード.html",
+   "basis": "索引に単独ページが無く言及・関係から実体化した現行素材。索引へ実体として追加する場合のタグ案"
+  },
+  {
+   "group": "material-index",
+   "indexId": "fe12277c37d0078602dd760e",
+   "indexName": "地獄蔓",
+   "category": "アイテム・装備",
+   "current": {
+    "freshness": "時期不明",
+    "reach": "汎用"
+   },
+   "proposed": {
+    "freshness": "現行",
+    "reach": "主流層"
+   },
+   "viewFile": "item/地獄蔓.html",
+   "basis": "現行装備帯の共通素材で、入手経路が現行コンテンツで確認できる。ビュー判定に合わせる"
+  },
+  {
+   "group": "material-new-entity",
+   "indexId": null,
+   "indexName": null,
+   "category": null,
+   "current": null,
+   "proposed": {
+    "freshness": "現行",
+    "reach": "主流層"
+   },
+   "viewFile": "item/月見草.html",
+   "basis": "索引に単独ページが無く言及・関係から実体化した現行素材。索引へ実体として追加する場合のタグ案"
+  },
+  {
+   "group": "material-new-entity",
+   "indexId": null,
+   "indexName": null,
+   "category": null,
+   "current": null,
+   "proposed": {
+    "freshness": "現行",
+    "reach": "主流層"
+   },
+   "viewFile": "item/魔法草.html",
+   "basis": "索引に単独ページが無く言及・関係から実体化した現行素材。索引へ実体として追加する場合のタグ案"
+  },
+  {
+   "group": "material-new-entity",
+   "indexId": null,
+   "indexName": null,
+   "category": null,
+   "current": null,
+   "proposed": {
+    "freshness": "現行",
+    "reach": "主流層"
+   },
+   "viewFile": "item/経験の聖水.html",
+   "basis": "索引に単独ページが無く言及・関係から実体化した現行素材。索引へ実体として追加する場合のタグ案"
+  },
+  {
+   "group": "material-new-entity",
+   "indexId": null,
+   "indexName": null,
+   "category": null,
+   "current": null,
+   "proposed": {
+    "freshness": "現行",
+    "reach": "最上位層"
+   },
+   "viewFile": "item/仮面の欠片.html",
+   "basis": "索引に単独ページが無く言及・関係から実体化した現行素材。索引へ実体として追加する場合のタグ案"
+  },
+  {
+   "group": "material-new-entity",
+   "indexId": null,
+   "indexName": null,
+   "category": null,
+   "current": null,
+   "proposed": {
+    "freshness": "現行",
+    "reach": "主流層"
+   },
+   "viewFile": "item/レイティアの枯れた花.html",
+   "basis": "索引に単独ページが無く言及・関係から実体化した現行素材。索引へ実体として追加する場合のタグ案"
+  },
+  {
+   "group": "material-new-entity",
+   "indexId": null,
+   "indexName": null,
+   "category": null,
+   "current": null,
+   "proposed": {
+    "freshness": "現行",
+    "reach": "最上位層"
+   },
+   "viewFile": "item/設計者の指輪.html",
+   "basis": "索引に単独ページが無く言及・関係から実体化した現行素材。索引へ実体として追加する場合のタグ案"
+  },
+  {
+   "group": "material-new-entity",
+   "indexId": null,
+   "indexName": null,
+   "category": null,
+   "current": null,
+   "proposed": {
+    "freshness": "現行",
+    "reach": "最上位層"
+   },
+   "viewFile": "item/ジェネロ・ジェマ.html",
+   "basis": "索引に単独ページが無く言及・関係から実体化した現行素材。索引へ実体として追加する場合のタグ案"
+  },
+  {
+   "group": "material-new-entity",
+   "indexId": null,
+   "indexName": null,
+   "category": null,
+   "current": null,
+   "proposed": {
+    "freshness": "現行",
+    "reach": "主流層"
+   },
+   "viewFile": "item/白獅子の勲章.html",
+   "basis": "索引に単独ページが無く言及・関係から実体化した現行素材。索引へ実体として追加する場合のタグ案"
+  },
+  {
+   "group": "material-new-entity",
+   "indexId": null,
+   "indexName": null,
+   "category": null,
+   "current": null,
+   "proposed": {
+    "freshness": "現行",
+    "reach": "主流層"
+   },
+   "viewFile": "item/回廊ポイント.html",
+   "basis": "索引に単独ページが無く言及・関係から実体化した現行素材。索引へ実体として追加する場合のタグ案"
+  },
+  {
+   "group": "material-new-entity",
+   "indexId": null,
+   "indexName": null,
+   "category": null,
+   "current": null,
+   "proposed": {
+    "freshness": "現行",
+    "reach": "主流層"
+   },
+   "viewFile": "item/エクリプスコア.html",
+   "basis": "索引に単独ページが無く言及・関係から実体化した現行素材。索引へ実体として追加する場合のタグ案"
+  },
+  {
+   "group": "material-index",
+   "indexId": "cab743552438c2cee11a1447",
+   "indexName": "アビスコアボックス",
+   "category": "アイテム・装備",
+   "current": {
+    "freshness": "時期不明",
+    "reach": "汎用"
+   },
+   "proposed": {
+    "freshness": "準現行",
+    "reach": "主流層"
+   },
+   "viewFile": "item/アビスコアボックス.html",
+   "basis": "現行装備帯の共通素材で、入手経路が現行コンテンツで確認できる。ビュー判定に合わせる"
+  },
+  {
+   "group": "material-index",
+   "indexId": "bba057c3fdf39eb344e9350c",
+   "indexName": "キシニクの持ち物袋",
+   "category": "アイテム・装備",
+   "current": {
+    "freshness": "時期不明",
+    "reach": "汎用"
+   },
+   "proposed": {
+    "freshness": "準現行",
+    "reach": "主流層"
+   },
+   "viewFile": "item/キシニクの持ち物袋.html",
+   "basis": "現行装備帯の共通素材で、入手経路が現行コンテンツで確認できる。ビュー判定に合わせる"
+  },
+  {
+   "group": "material-index",
+   "indexId": "a9e79cce93a30ce6b2dc2124",
+   "indexName": "マティアの持ち物袋",
+   "category": "アイテム・装備",
+   "current": {
+    "freshness": "時期不明",
+    "reach": "汎用"
+   },
+   "proposed": {
+    "freshness": "準現行",
+    "reach": "主流層"
+   },
+   "viewFile": "item/マティアの持ち物袋.html",
+   "basis": "現行装備帯の共通素材で、入手経路が現行コンテンツで確認できる。ビュー判定に合わせる"
+  },
+  {
+   "group": "material-index",
+   "indexId": "cbd3a881ec14dd83ba8a9e06",
+   "indexName": "ライコスの持ち物袋",
+   "category": "アイテム・装備",
+   "current": {
+    "freshness": "時期不明",
+    "reach": "汎用"
+   },
+   "proposed": {
+    "freshness": "準現行",
+    "reach": "主流層"
+   },
+   "viewFile": "item/ライコスの持ち物袋.html",
+   "basis": "現行装備帯の共通素材で、入手経路が現行コンテンツで確認できる。ビュー判定に合わせる"
+  },
+  {
+   "group": "material-index",
+   "indexId": "6e82b6c629a78a5b7af93e13",
+   "indexName": "ゴイティアの持ち物袋",
+   "category": "アイテム・装備",
+   "current": {
+    "freshness": "時期不明",
+    "reach": "汎用"
+   },
+   "proposed": {
+    "freshness": "準現行",
+    "reach": "主流層"
+   },
+   "viewFile": "item/ゴイティアの持ち物袋.html",
+   "basis": "現行装備帯の共通素材で、入手経路が現行コンテンツで確認できる。ビュー判定に合わせる"
+  },
+  {
+   "group": "material-new-entity",
+   "indexId": null,
+   "indexName": null,
+   "category": null,
+   "current": null,
+   "proposed": {
+    "freshness": "準現行",
+    "reach": "主流層"
+   },
+   "viewFile": "item/エートスの持ち物袋.html",
+   "basis": "索引に単独ページが無く言及・関係から実体化した現行素材。索引へ実体として追加する場合のタグ案"
+  },
+  {
+   "group": "material-new-entity",
+   "indexId": null,
+   "indexName": null,
+   "category": null,
+   "current": null,
+   "proposed": {
+    "freshness": "準現行",
+    "reach": "主流層"
+   },
+   "viewFile": "item/ロカゴスの持ち物袋.html",
+   "basis": "索引に単独ページが無く言及・関係から実体化した現行素材。索引へ実体として追加する場合のタグ案"
+  },
+  {
+   "group": "monster-freshness",
+   "indexId": "3cc45126184a0a7ee71a13dc",
+   "indexName": "Monster/境界",
+   "category": "モンスター",
+   "current": {
+    "freshness": "時期不明",
+    "reach": "主流層"
+   },
+   "proposed": {
+    "freshness": "準現行",
+    "reach": "主流層"
+   },
+   "viewFile": "monster/monster-bebd0b3ccc-view.html",
+   "basis": "主流層モンスターで、現行・準現行コンテンツ（アフェティリア）への出現がビュー本文で確認できる。個別ページの更新時期は不明なため準現行"
+  },
+  {
+   "group": "monster-freshness",
+   "indexId": "0ef9657d847edfdd1292e007",
+   "indexName": "Monster/戦術の石像",
+   "category": "モンスター",
+   "current": {
+    "freshness": "時期不明",
+    "reach": "主流層"
+   },
+   "proposed": {
+    "freshness": "準現行",
+    "reach": "主流層"
+   },
+   "viewFile": "monster/monster-99a3d69131-view.html",
+   "basis": "主流層モンスターで、現行・準現行コンテンツ（アフェティリア）への出現がビュー本文で確認できる。個別ページの更新時期は不明なため準現行"
+  },
+  {
+   "group": "monster-freshness",
+   "indexId": "e764e71f47c851be1e561695",
+   "indexName": "Monster/手下",
+   "category": "モンスター",
+   "current": {
+    "freshness": "時期不明",
+    "reach": "主流層"
+   },
+   "proposed": {
+    "freshness": "準現行",
+    "reach": "主流層"
+   },
+   "viewFile": "monster/monster-ea84061424-view.html",
+   "basis": "主流層モンスターで、現行・準現行コンテンツ（アフェティリア）への出現がビュー本文で確認できる。個別ページの更新時期は不明なため準現行"
+  },
+  {
+   "group": "monster-freshness",
+   "indexId": "17cad2400f3a52b5d0b63e88",
+   "indexName": "Monster/生命の石像",
+   "category": "モンスター",
+   "current": {
+    "freshness": "時期不明",
+    "reach": "主流層"
+   },
+   "proposed": {
+    "freshness": "準現行",
+    "reach": "主流層"
+   },
+   "viewFile": "monster/monster-396d93856b-view.html",
+   "basis": "主流層モンスターで、現行・準現行コンテンツ（アフェティリア）への出現がビュー本文で確認できる。個別ページの更新時期は不明なため準現行"
+  },
+  {
+   "group": "monster-freshness",
+   "indexId": "15231ba6bba3be0decd39945",
+   "indexName": "Monster/異界の球",
+   "category": "モンスター",
+   "current": {
+    "freshness": "時期不明",
+    "reach": "主流層"
+   },
+   "proposed": {
+    "freshness": "準現行",
+    "reach": "主流層"
+   },
+   "viewFile": "monster/monster-2cc45c694d-view.html",
+   "basis": "主流層モンスターで、現行・準現行コンテンツ（アフェティリア）への出現がビュー本文で確認できる。個別ページの更新時期は不明なため準現行"
+  },
+  {
+   "group": "monster-freshness",
+   "indexId": "3df1e0069c5528ec2f641bfc",
+   "indexName": "Monster/鎧の石像",
+   "category": "モンスター",
+   "current": {
+    "freshness": "時期不明",
+    "reach": "主流層"
+   },
+   "proposed": {
+    "freshness": "準現行",
+    "reach": "主流層"
+   },
+   "viewFile": "monster/monster-fd08af67fe-view.html",
+   "basis": "主流層モンスターで、現行・準現行コンテンツ（アフェティリア）への出現がビュー本文で確認できる。個別ページの更新時期は不明なため準現行"
+  },
+  {
+   "group": "monster-freshness",
+   "indexId": "884b0e01ecb38c49313addcc",
+   "indexName": "Monster/高位弓兵",
+   "category": "モンスター",
+   "current": {
+    "freshness": "時期不明",
+    "reach": "主流層"
+   },
+   "proposed": {
+    "freshness": "準現行",
+    "reach": "主流層"
+   },
+   "viewFile": "monster/monster-736d38f560-view.html",
+   "basis": "主流層モンスターで、現行・準現行コンテンツ（アフェティリア）への出現がビュー本文で確認できる。個別ページの更新時期は不明なため準現行"
+  },
+  {
+   "group": "monster-freshness",
+   "indexId": "dfd3e3eccc321b1a39435ab4",
+   "indexName": "Monster/高位歩兵",
+   "category": "モンスター",
+   "current": {
+    "freshness": "時期不明",
+    "reach": "主流層"
+   },
+   "proposed": {
+    "freshness": "準現行",
+    "reach": "主流層"
+   },
+   "viewFile": "monster/monster-2fb6daae04-view.html",
+   "basis": "主流層モンスターで、現行・準現行コンテンツ（アフェティリア）への出現がビュー本文で確認できる。個別ページの更新時期は不明なため準現行"
+  },
+  {
+   "group": "monster-freshness",
+   "indexId": "33d2c69bc04c8c6d4c1411cb",
+   "indexName": "Monster/高位砲兵",
+   "category": "モンスター",
+   "current": {
+    "freshness": "時期不明",
+    "reach": "主流層"
+   },
+   "proposed": {
+    "freshness": "準現行",
+    "reach": "主流層"
+   },
+   "viewFile": "monster/monster-630349624c-view.html",
+   "basis": "主流層モンスターで、現行・準現行コンテンツ（アフェティリア）への出現がビュー本文で確認できる。個別ページの更新時期は不明なため準現行"
+  },
+  {
+   "group": "monster-freshness",
+   "indexId": "7d84c9d228f00820a2607022",
+   "indexName": "Monster/高位魔法使い",
+   "category": "モンスター",
+   "current": {
+    "freshness": "時期不明",
+    "reach": "主流層"
+   },
+   "proposed": {
+    "freshness": "準現行",
+    "reach": "主流層"
+   },
+   "viewFile": "monster/monster-a641b2dd7c-view.html",
+   "basis": "主流層モンスターで、現行・準現行コンテンツ（アフェティリア）への出現がビュー本文で確認できる。個別ページの更新時期は不明なため準現行"
+  },
+  {
+   "group": "monster-freshness",
+   "indexId": "d977828892840eef3dd34942",
+   "indexName": "Monster/魂",
+   "category": "モンスター",
+   "current": {
+    "freshness": "時期不明",
+    "reach": "主流層"
+   },
+   "proposed": {
+    "freshness": "準現行",
+    "reach": "主流層"
+   },
+   "viewFile": "monster/monster-fe35d737d9-view.html",
+   "basis": "主流層モンスターで、現行・準現行コンテンツ（アフェティリア）への出現がビュー本文で確認できる。個別ページの更新時期は不明なため準現行"
+  },
+  {
+   "group": "monster-freshness",
+   "indexId": "1a4b8ba3edfef73bc86f9a39",
+   "indexName": "Monster/オーディン",
+   "category": "モンスター",
+   "current": {
+    "freshness": "時期不明",
+    "reach": "汎用"
+   },
+   "proposed": {
+    "freshness": "準現行",
+    "reach": "汎用"
+   },
+   "viewFile": "monster/monster-baa44ddfc7-view.html",
+   "basis": "主流層モンスターで、現行・準現行コンテンツ（兄弟の鍛冶場）への出現がビュー本文で確認できる。個別ページの更新時期は不明なため準現行"
+  },
+  {
+   "group": "monster-freshness",
+   "indexId": "291659e4e39c22f82894b9eb",
+   "indexName": "Monster/キマイラ",
+   "category": "モンスター",
+   "current": {
+    "freshness": "時期不明",
+    "reach": "汎用"
+   },
+   "proposed": {
+    "freshness": "準現行",
+    "reach": "汎用"
+   },
+   "viewFile": "monster/monster-17c09506b2-view.html",
+   "basis": "主流層モンスターで、現行・準現行コンテンツ（メルカルト研究所）への出現がビュー本文で確認できる。個別ページの更新時期は不明なため準現行"
+  },
+  {
+   "group": "place-new-entity",
+   "indexId": null,
+   "indexName": null,
+   "category": null,
+   "current": null,
+   "proposed": {
+    "freshness": "時期不明",
+    "reach": "汎用"
+   },
+   "viewFile": "place/place-c7af6d82d0-view.html",
+   "basis": "場所ページが無くNPC・クエスト地域ページから合成した町。索引へ実体として追加する場合のタグ案（現状は時期不明／汎用）"
+  },
+  {
+   "group": "place-new-entity",
+   "indexId": null,
+   "indexName": null,
+   "category": null,
+   "current": null,
+   "proposed": {
+    "freshness": "時期不明",
+    "reach": "汎用"
+   },
+   "viewFile": "place/place-a8638872bc-view.html",
+   "basis": "場所ページが無くNPC・クエスト地域ページから合成した町。索引へ実体として追加する場合のタグ案（現状は時期不明／汎用）"
+  },
+  {
+   "group": "place-new-entity",
+   "indexId": null,
+   "indexName": null,
+   "category": null,
+   "current": null,
+   "proposed": {
+    "freshness": "時期不明",
+    "reach": "汎用"
+   },
+   "viewFile": "place/place-2f3a179d19-view.html",
+   "basis": "場所ページが無くNPC・クエスト地域ページから合成した町。索引へ実体として追加する場合のタグ案（現状は時期不明／汎用）"
+  },
+  {
+   "group": "place-new-entity",
+   "indexId": null,
+   "indexName": null,
+   "category": null,
+   "current": null,
+   "proposed": {
+    "freshness": "時期不明",
+    "reach": "汎用"
+   },
+   "viewFile": "place/place-5e35f86961-view.html",
+   "basis": "場所ページが無くNPC・クエスト地域ページから合成した町。索引へ実体として追加する場合のタグ案（現状は時期不明／汎用）"
+  },
+  {
+   "group": "place-new-entity",
+   "indexId": null,
+   "indexName": null,
+   "category": null,
+   "current": null,
+   "proposed": {
+    "freshness": "時期不明",
+    "reach": "汎用"
+   },
+   "viewFile": "place/place-b93ae15326-view.html",
+   "basis": "場所ページが無くNPC・クエスト地域ページから合成した町。索引へ実体として追加する場合のタグ案（現状は時期不明／汎用）"
+  },
+  {
+   "group": "place-new-entity",
+   "indexId": null,
+   "indexName": null,
+   "category": null,
+   "current": null,
+   "proposed": {
+    "freshness": "時期不明",
+    "reach": "汎用"
+   },
+   "viewFile": "place/place-363ecd898c-view.html",
+   "basis": "場所ページが無くNPC・クエスト地域ページから合成した町。索引へ実体として追加する場合のタグ案（現状は時期不明／汎用）"
+  },
+  {
+   "group": "place-new-entity",
+   "indexId": null,
+   "indexName": null,
+   "category": null,
+   "current": null,
+   "proposed": {
+    "freshness": "時期不明",
+    "reach": "汎用"
+   },
+   "viewFile": "place/place-dd131f328e-view.html",
+   "basis": "場所ページが無くNPC・クエスト地域ページから合成した町。索引へ実体として追加する場合のタグ案（現状は時期不明／汎用）"
+  },
+  {
+   "group": "place-new-entity",
+   "indexId": null,
+   "indexName": null,
+   "category": null,
+   "current": null,
+   "proposed": {
+    "freshness": "時期不明",
+    "reach": "汎用"
+   },
+   "viewFile": "place/place-29f9158826-view.html",
+   "basis": "場所ページが無くNPC・クエスト地域ページから合成した町。索引へ実体として追加する場合のタグ案（現状は時期不明／汎用）"
+  },
+  {
+   "group": "place-new-entity",
+   "indexId": null,
+   "indexName": null,
+   "category": null,
+   "current": null,
+   "proposed": {
+    "freshness": "時期不明",
+    "reach": "汎用"
+   },
+   "viewFile": "place/place-39bddc0ec0-view.html",
+   "basis": "場所ページが無くNPC・クエスト地域ページから合成した町。索引へ実体として追加する場合のタグ案（現状は時期不明／汎用）"
+  },
+  {
+   "group": "place-new-entity",
+   "indexId": null,
+   "indexName": null,
+   "category": null,
+   "current": null,
+   "proposed": {
+    "freshness": "時期不明",
+    "reach": "汎用"
+   },
+   "viewFile": "place/place-c33d9c6758-view.html",
+   "basis": "場所ページが無くNPC・クエスト地域ページから合成した町。索引へ実体として追加する場合のタグ案（現状は時期不明／汎用）"
+  },
+  {
+   "group": "place-new-entity",
+   "indexId": null,
+   "indexName": null,
+   "category": null,
+   "current": null,
+   "proposed": {
+    "freshness": "時期不明",
+    "reach": "汎用"
+   },
+   "viewFile": "place/place-4344b3f0e1-view.html",
+   "basis": "場所ページが無くNPC・クエスト地域ページから合成した町。索引へ実体として追加する場合のタグ案（現状は時期不明／汎用）"
+  },
+  {
+   "group": "place-new-entity",
+   "indexId": null,
+   "indexName": null,
+   "category": null,
+   "current": null,
+   "proposed": {
+    "freshness": "時期不明",
+    "reach": "汎用"
+   },
+   "viewFile": "place/place-917aefb7dc-view.html",
+   "basis": "場所ページが無くNPC・クエスト地域ページから合成した町。索引へ実体として追加する場合のタグ案（現状は時期不明／汎用）"
+  },
+  {
+   "group": "place-new-entity",
+   "indexId": null,
+   "indexName": null,
+   "category": null,
+   "current": null,
+   "proposed": {
+    "freshness": "時期不明",
+    "reach": "汎用"
+   },
+   "viewFile": "place/place-17426b1b6f-view.html",
+   "basis": "場所ページが無くNPC・クエスト地域ページから合成した町。索引へ実体として追加する場合のタグ案（現状は時期不明／汎用）"
+  },
+  {
+   "group": "place-new-entity",
+   "indexId": null,
+   "indexName": null,
+   "category": null,
+   "current": null,
+   "proposed": {
+    "freshness": "時期不明",
+    "reach": "汎用"
+   },
+   "viewFile": "place/place-d01c3d2f02-view.html",
+   "basis": "場所ページが無くNPC・クエスト地域ページから合成した町。索引へ実体として追加する場合のタグ案（現状は時期不明／汎用）"
+  },
+  {
+   "group": "place-new-entity",
+   "indexId": null,
+   "indexName": null,
+   "category": null,
+   "current": null,
+   "proposed": {
+    "freshness": "時期不明",
+    "reach": "汎用"
+   },
+   "viewFile": "place/place-e2616a580a-view.html",
+   "basis": "場所ページが無くNPC・クエスト地域ページから合成した町。索引へ実体として追加する場合のタグ案（現状は時期不明／汎用）"
+  },
+  {
+   "group": "place-new-entity",
+   "indexId": null,
+   "indexName": null,
+   "category": null,
+   "current": null,
+   "proposed": {
+    "freshness": "時期不明",
+    "reach": "汎用"
+   },
+   "viewFile": "place/place-1d4194fc04-view.html",
+   "basis": "場所ページが無くNPC・クエスト地域ページから合成した町。索引へ実体として追加する場合のタグ案（現状は時期不明／汎用）"
+  },
+  {
+   "group": "place-new-entity",
+   "indexId": null,
+   "indexName": null,
+   "category": null,
+   "current": null,
+   "proposed": {
+    "freshness": "時期不明",
+    "reach": "汎用"
+   },
+   "viewFile": "place/place-0a75196c47-view.html",
+   "basis": "場所ページが無くNPC・クエスト地域ページから合成した町。索引へ実体として追加する場合のタグ案（現状は時期不明／汎用）"
+  },
+  {
+   "group": "place-new-entity",
+   "indexId": null,
+   "indexName": null,
+   "category": null,
+   "current": null,
+   "proposed": {
+    "freshness": "時期不明",
+    "reach": "汎用"
+   },
+   "viewFile": "place/place-975e8a065e-view.html",
+   "basis": "場所ページが無くNPC・クエスト地域ページから合成した町。索引へ実体として追加する場合のタグ案（現状は時期不明／汎用）"
+  },
+  {
+   "group": "place-new-entity",
+   "indexId": null,
+   "indexName": null,
+   "category": null,
+   "current": null,
+   "proposed": {
+    "freshness": "時期不明",
+    "reach": "汎用"
+   },
+   "viewFile": "place/place-bb4054e864-view.html",
+   "basis": "場所ページが無くNPC・クエスト地域ページから合成した町。索引へ実体として追加する場合のタグ案（現状は時期不明／汎用）"
+  },
+  {
+   "group": "place-new-entity",
+   "indexId": null,
+   "indexName": null,
+   "category": null,
+   "current": null,
+   "proposed": {
+    "freshness": "時期不明",
+    "reach": "汎用"
+   },
+   "viewFile": "place/place-e34c8c4e63-view.html",
+   "basis": "場所ページが無くNPC・クエスト地域ページから合成した町。索引へ実体として追加する場合のタグ案（現状は時期不明／汎用）"
+  },
+  {
+   "group": "place-new-entity",
+   "indexId": null,
+   "indexName": null,
+   "category": null,
+   "current": null,
+   "proposed": {
+    "freshness": "現行",
+    "reach": "主流層"
+   },
+   "viewFile": "place/place-1828e91666-view.html",
+   "basis": "場所ページが無くNPC・クエスト地域ページから合成した町。索引へ実体として追加する場合のタグ案（現状は時期不明／汎用）"
+  },
+  {
+   "group": "place-new-entity",
+   "indexId": null,
+   "indexName": null,
+   "category": null,
+   "current": null,
+   "proposed": {
+    "freshness": "準現行",
+    "reach": "主流層"
+   },
+   "viewFile": "place/place-aedac58399-view.html",
+   "basis": "場所ページが無くNPC・クエスト地域ページから合成した町。索引へ実体として追加する場合のタグ案（現状は時期不明／汎用）"
+  },
+  {
+   "group": "place-new-entity",
+   "indexId": null,
+   "indexName": null,
+   "category": null,
+   "current": null,
+   "proposed": {
+    "freshness": "準現行",
+    "reach": "主流層"
+   },
+   "viewFile": "place/place-17687434bf-view.html",
+   "basis": "場所ページが無くNPC・クエスト地域ページから合成した町。索引へ実体として追加する場合のタグ案（現状は時期不明／汎用）"
+  },
+  {
+   "group": "place-new-entity",
+   "indexId": null,
+   "indexName": null,
+   "category": null,
+   "current": null,
+   "proposed": {
+    "freshness": "時期不明",
+    "reach": "汎用"
+   },
+   "viewFile": "place/place-8d8ec77f5f-view.html",
+   "basis": "場所ページが無くNPC・クエスト地域ページから合成した町。索引へ実体として追加する場合のタグ案（現状は時期不明／汎用）"
+  },
+  {
+   "group": "npc-new-entity",
+   "indexId": null,
+   "indexName": null,
+   "category": null,
+   "current": null,
+   "proposed": {
+    "freshness": "現行",
+    "reach": "主流層"
+   },
+   "viewFile": "npc/npc-6ac8e7d5cf-view.html",
+   "basis": "好感度リストに無い機能NPCで言及から実体化。索引へ実体として追加する場合のタグ案"
+  },
+  {
+   "group": "npc-new-entity",
+   "indexId": null,
+   "indexName": null,
+   "category": null,
+   "current": null,
+   "proposed": {
+    "freshness": "時期不明",
+    "reach": "汎用"
+   },
+   "viewFile": "npc/npc-447e9b149f-view.html",
+   "basis": "好感度リストに無い機能NPCで言及から実体化。索引へ実体として追加する場合のタグ案"
+  },
+  {
+   "group": "npc-new-entity",
+   "indexId": null,
+   "indexName": null,
+   "category": null,
+   "current": null,
+   "proposed": {
+    "freshness": "現行",
+    "reach": "主流層"
+   },
+   "viewFile": "npc/npc-96c7fb8971-view.html",
+   "basis": "好感度リストに無い機能NPCで言及から実体化。索引へ実体として追加する場合のタグ案"
+  },
+  {
+   "group": "npc-new-entity",
+   "indexId": null,
+   "indexName": null,
+   "category": null,
+   "current": null,
+   "proposed": {
+    "freshness": "現行",
+    "reach": "主流層"
+   },
+   "viewFile": "npc/npc-7d432899fb-view.html",
+   "basis": "好感度リストに無い機能NPCで言及から実体化。索引へ実体として追加する場合のタグ案"
+  },
+  {
+   "group": "npc-new-entity",
+   "indexId": null,
+   "indexName": null,
+   "category": null,
+   "current": null,
+   "proposed": {
+    "freshness": "準現行",
+    "reach": "汎用"
+   },
+   "viewFile": "npc/npc-5cecb92a0c-view.html",
+   "basis": "好感度リストに無い機能NPCで言及から実体化。索引へ実体として追加する場合のタグ案"
+  },
+  {
+   "group": "npc-new-entity",
+   "indexId": null,
+   "indexName": null,
+   "category": null,
+   "current": null,
+   "proposed": {
+    "freshness": "現行",
+    "reach": "主流層"
+   },
+   "viewFile": "npc/npc-a5c2be14ea-view.html",
+   "basis": "好感度リストに無い機能NPCで言及から実体化。索引へ実体として追加する場合のタグ案"
+  },
+  {
+   "group": "npc-new-entity",
+   "indexId": null,
+   "indexName": null,
+   "category": null,
+   "current": null,
+   "proposed": {
+    "freshness": "準現行",
+    "reach": "汎用"
+   },
+   "viewFile": "npc/npc-8a39d5ce74-view.html",
+   "basis": "好感度リストに無い機能NPCで言及から実体化。索引へ実体として追加する場合のタグ案"
+  },
+  {
+   "group": "npc-new-entity",
+   "indexId": null,
+   "indexName": null,
+   "category": null,
+   "current": null,
+   "proposed": {
+    "freshness": "時期不明",
+    "reach": "汎用"
+   },
+   "viewFile": "npc/npc-896a3c8040-view.html",
+   "basis": "好感度リストに無い機能NPCで言及から実体化。索引へ実体として追加する場合のタグ案"
+  },
+  {
+   "group": "npc-new-entity",
+   "indexId": null,
+   "indexName": null,
+   "category": null,
+   "current": null,
+   "proposed": {
+    "freshness": "準現行",
+    "reach": "汎用"
+   },
+   "viewFile": "npc/npc-3f618a9b09-view.html",
+   "basis": "好感度リストに無い機能NPCで言及から実体化。索引へ実体として追加する場合のタグ案"
+  },
+  {
+   "group": "npc-new-entity",
+   "indexId": null,
+   "indexName": null,
+   "category": null,
+   "current": null,
+   "proposed": {
+    "freshness": "現行",
+    "reach": "最上位層"
+   },
+   "viewFile": "npc/npc-b669e056a7-view.html",
+   "basis": "好感度リストに無い機能NPCで言及から実体化。索引へ実体として追加する場合のタグ案"
+  },
+  {
+   "group": "npc-new-entity",
+   "indexId": null,
+   "indexName": null,
+   "category": null,
+   "current": null,
+   "proposed": {
+    "freshness": "時期不明",
+    "reach": "汎用"
+   },
+   "viewFile": "npc/npc-bbc9b0756b-view.html",
+   "basis": "好感度リストに無い機能NPCで言及から実体化。索引へ実体として追加する場合のタグ案"
+  },
+  {
+   "group": "npc-new-entity",
+   "indexId": null,
+   "indexName": null,
+   "category": null,
+   "current": null,
+   "proposed": {
+    "freshness": "現行",
+    "reach": "主流層"
+   },
+   "viewFile": "npc/npc-6b7fc2e63e-view.html",
+   "basis": "好感度リストに無い機能NPCで言及から実体化。索引へ実体として追加する場合のタグ案"
+  },
+  {
+   "group": "npc-new-entity",
+   "indexId": null,
+   "indexName": null,
+   "category": null,
+   "current": null,
+   "proposed": {
+    "freshness": "現行",
+    "reach": "主流層"
+   },
+   "viewFile": "npc/npc-926f98426d-view.html",
+   "basis": "好感度リストに無い機能NPCで言及から実体化。索引へ実体として追加する場合のタグ案"
+  },
+  {
+   "group": "npc-new-entity",
+   "indexId": null,
+   "indexName": null,
+   "category": null,
+   "current": null,
+   "proposed": {
+    "freshness": "準現行",
+    "reach": "汎用"
+   },
+   "viewFile": "npc/npc-eb62edf383-view.html",
+   "basis": "好感度リストに無い機能NPCで言及から実体化。索引へ実体として追加する場合のタグ案"
+  },
+  {
+   "group": "npc-new-entity",
+   "indexId": null,
+   "indexName": null,
+   "category": null,
+   "current": null,
+   "proposed": {
+    "freshness": "現行",
+    "reach": "主流層"
+   },
+   "viewFile": "npc/npc-08722ffba7-view.html",
+   "basis": "好感度リストに無い機能NPCで言及から実体化。索引へ実体として追加する場合のタグ案"
+  },
+  {
+   "group": "npc-new-entity",
+   "indexId": null,
+   "indexName": null,
+   "category": null,
+   "current": null,
+   "proposed": {
+    "freshness": "準現行",
+    "reach": "汎用"
+   },
+   "viewFile": "npc/npc-2dd8bd09d6-view.html",
+   "basis": "好感度リストに無い機能NPCで言及から実体化。索引へ実体として追加する場合のタグ案"
+  },
+  {
+   "group": "npc-new-entity",
+   "indexId": null,
+   "indexName": null,
+   "category": null,
+   "current": null,
+   "proposed": {
+    "freshness": "現行",
+    "reach": "汎用"
+   },
+   "viewFile": "npc/npc-b5859d5dfb-view.html",
+   "basis": "好感度リストに無い機能NPCで言及から実体化。索引へ実体として追加する場合のタグ案"
+  },
+  {
+   "group": "npc-new-entity",
+   "indexId": null,
+   "indexName": null,
+   "category": null,
+   "current": null,
+   "proposed": {
+    "freshness": "時期不明",
+    "reach": "汎用"
+   },
+   "viewFile": "npc/npc-825de3303c-view.html",
+   "basis": "好感度NPCの地域集約ビュー。索引へ集約実体として追加する場合のタグ案"
+  },
+  {
+   "group": "npc-new-entity",
+   "indexId": null,
+   "indexName": null,
+   "category": null,
+   "current": null,
+   "proposed": {
+    "freshness": "時期不明",
+    "reach": "汎用"
+   },
+   "viewFile": "npc/npc-e837ad2024-view.html",
+   "basis": "好感度NPCの地域集約ビュー。索引へ集約実体として追加する場合のタグ案"
+  },
+  {
+   "group": "npc-new-entity",
+   "indexId": null,
+   "indexName": null,
+   "category": null,
+   "current": null,
+   "proposed": {
+    "freshness": "時期不明",
+    "reach": "汎用"
+   },
+   "viewFile": "npc/npc-e1734d410a-view.html",
+   "basis": "好感度NPCの地域集約ビュー。索引へ集約実体として追加する場合のタグ案"
+  },
+  {
+   "group": "npc-new-entity",
+   "indexId": null,
+   "indexName": null,
+   "category": null,
+   "current": null,
+   "proposed": {
+    "freshness": "時期不明",
+    "reach": "汎用"
+   },
+   "viewFile": "npc/npc-4c87dee16e-view.html",
+   "basis": "好感度NPCの地域集約ビュー。索引へ集約実体として追加する場合のタグ案"
+  },
+  {
+   "group": "npc-new-entity",
+   "indexId": null,
+   "indexName": null,
+   "category": null,
+   "current": null,
+   "proposed": {
+    "freshness": "時期不明",
+    "reach": "汎用"
+   },
+   "viewFile": "npc/npc-9ebe57eb6d-view.html",
+   "basis": "好感度NPCの地域集約ビュー。索引へ集約実体として追加する場合のタグ案"
+  },
+  {
+   "group": "npc-new-entity",
+   "indexId": null,
+   "indexName": null,
+   "category": null,
+   "current": null,
+   "proposed": {
+    "freshness": "時期不明",
+    "reach": "汎用"
+   },
+   "viewFile": "npc/npc-8c05539935-view.html",
+   "basis": "好感度NPCの地域集約ビュー。索引へ集約実体として追加する場合のタグ案"
+  },
+  {
+   "group": "npc-new-entity",
+   "indexId": null,
+   "indexName": null,
+   "category": null,
+   "current": null,
+   "proposed": {
+    "freshness": "時期不明",
+    "reach": "汎用"
+   },
+   "viewFile": "npc/npc-4e7fafa1e9-view.html",
+   "basis": "好感度NPCの地域集約ビュー。索引へ集約実体として追加する場合のタグ案"
+  },
+  {
+   "group": "npc-new-entity",
+   "indexId": null,
+   "indexName": null,
+   "category": null,
+   "current": null,
+   "proposed": {
+    "freshness": "時期不明",
+    "reach": "汎用"
+   },
+   "viewFile": "npc/npc-c910c762ac-view.html",
+   "basis": "好感度NPCの地域集約ビュー。索引へ集約実体として追加する場合のタグ案"
+  },
+  {
+   "group": "npc-new-entity",
+   "indexId": null,
+   "indexName": null,
+   "category": null,
+   "current": null,
+   "proposed": {
+    "freshness": "時期不明",
+    "reach": "汎用"
+   },
+   "viewFile": "npc/npc-7d70e2d47a-view.html",
+   "basis": "好感度NPCの地域集約ビュー。索引へ集約実体として追加する場合のタグ案"
+  },
+  {
+   "group": "npc-new-entity",
+   "indexId": null,
+   "indexName": null,
+   "category": null,
+   "current": null,
+   "proposed": {
+    "freshness": "時期不明",
+    "reach": "汎用"
+   },
+   "viewFile": "npc/npc-97f119f2f7-view.html",
+   "basis": "好感度NPCの地域集約ビュー。索引へ集約実体として追加する場合のタグ案"
+  },
+  {
+   "group": "npc-new-entity",
+   "indexId": null,
+   "indexName": null,
+   "category": null,
+   "current": null,
+   "proposed": {
+    "freshness": "時期不明",
+    "reach": "汎用"
+   },
+   "viewFile": "npc/npc-3694b22dea-view.html",
+   "basis": "好感度NPCの地域集約ビュー。索引へ集約実体として追加する場合のタグ案"
+  },
+  {
+   "group": "npc-new-entity",
+   "indexId": null,
+   "indexName": null,
+   "category": null,
+   "current": null,
+   "proposed": {
+    "freshness": "時期不明",
+    "reach": "汎用"
+   },
+   "viewFile": "npc/npc-0f263f068d-view.html",
+   "basis": "好感度NPCの地域集約ビュー。索引へ集約実体として追加する場合のタグ案"
+  },
+  {
+   "group": "npc-new-entity",
+   "indexId": null,
+   "indexName": null,
+   "category": null,
+   "current": null,
+   "proposed": {
+    "freshness": "時期不明",
+    "reach": "汎用"
+   },
+   "viewFile": "npc/npc-0b9cef699b-view.html",
+   "basis": "好感度NPCの地域集約ビュー。索引へ集約実体として追加する場合のタグ案"
+  },
+  {
+   "group": "npc-new-entity",
+   "indexId": null,
+   "indexName": null,
+   "category": null,
+   "current": null,
+   "proposed": {
+    "freshness": "時期不明",
+    "reach": "汎用"
+   },
+   "viewFile": "npc/npc-ee37d80cbe-view.html",
+   "basis": "好感度NPCの地域集約ビュー。索引へ集約実体として追加する場合のタグ案"
+  },
+  {
+   "group": "npc-new-entity",
+   "indexId": null,
+   "indexName": null,
+   "category": null,
+   "current": null,
+   "proposed": {
+    "freshness": "時期不明",
+    "reach": "汎用"
+   },
+   "viewFile": "npc/npc-98c7e81def-view.html",
+   "basis": "好感度NPCの地域集約ビュー。索引へ集約実体として追加する場合のタグ案"
+  },
+  {
+   "group": "npc-new-entity",
+   "indexId": null,
+   "indexName": null,
+   "category": null,
+   "current": null,
+   "proposed": {
+    "freshness": "時期不明",
+    "reach": "汎用"
+   },
+   "viewFile": "npc/npc-758170c23e-view.html",
+   "basis": "好感度NPCの地域集約ビュー。索引へ集約実体として追加する場合のタグ案"
+  },
+  {
+   "group": "npc-new-entity",
+   "indexId": null,
+   "indexName": null,
+   "category": null,
+   "current": null,
+   "proposed": {
+    "freshness": "時期不明",
+    "reach": "汎用"
+   },
+   "viewFile": "npc/npc-83d066b27f-view.html",
+   "basis": "好感度NPCの地域集約ビュー。索引へ集約実体として追加する場合のタグ案"
+  },
+  {
+   "group": "npc-new-entity",
+   "indexId": null,
+   "indexName": null,
+   "category": null,
+   "current": null,
+   "proposed": {
+    "freshness": "時期不明",
+    "reach": "汎用"
+   },
+   "viewFile": "npc/npc-2412402ffc-view.html",
+   "basis": "好感度NPCの地域集約ビュー。索引へ集約実体として追加する場合のタグ案"
+  },
+  {
+   "group": "npc-new-entity",
+   "indexId": null,
+   "indexName": null,
+   "category": null,
+   "current": null,
+   "proposed": {
+    "freshness": "時期不明",
+    "reach": "汎用"
+   },
+   "viewFile": "npc/npc-a259cddef9-view.html",
+   "basis": "好感度NPCの地域集約ビュー。索引へ集約実体として追加する場合のタグ案"
+  },
+  {
+   "group": "npc-new-entity",
+   "indexId": null,
+   "indexName": null,
+   "category": null,
+   "current": null,
+   "proposed": {
+    "freshness": "時期不明",
+    "reach": "汎用"
+   },
+   "viewFile": "npc/npc-1fc1fa47b5-view.html",
+   "basis": "好感度NPCの地域集約ビュー。索引へ集約実体として追加する場合のタグ案"
+  },
+  {
+   "group": "npc-new-entity",
+   "indexId": null,
+   "indexName": null,
+   "category": null,
+   "current": null,
+   "proposed": {
+    "freshness": "時期不明",
+    "reach": "汎用"
+   },
+   "viewFile": "npc/npc-245f0098b5-view.html",
+   "basis": "好感度NPCの地域集約ビュー。索引へ集約実体として追加する場合のタグ案"
+  },
+  {
+   "group": "npc-new-entity",
+   "indexId": null,
+   "indexName": null,
+   "category": null,
+   "current": null,
+   "proposed": {
+    "freshness": "時期不明",
+    "reach": "汎用"
+   },
+   "viewFile": "npc/npc-63f2703d85-view.html",
+   "basis": "好感度NPCの地域集約ビュー。索引へ集約実体として追加する場合のタグ案"
+  },
+  {
+   "group": "npc-new-entity",
+   "indexId": null,
+   "indexName": null,
+   "category": null,
+   "current": null,
+   "proposed": {
+    "freshness": "時期不明",
+    "reach": "汎用"
+   },
+   "viewFile": "npc/npc-9955d5a972-view.html",
+   "basis": "好感度NPCの地域集約ビュー。索引へ集約実体として追加する場合のタグ案"
+  },
+  {
+   "group": "npc-new-entity",
+   "indexId": null,
+   "indexName": null,
+   "category": null,
+   "current": null,
+   "proposed": {
+    "freshness": "時期不明",
+    "reach": "汎用"
+   },
+   "viewFile": "npc/npc-e18b4d33af-view.html",
+   "basis": "好感度NPCの地域集約ビュー。索引へ集約実体として追加する場合のタグ案"
+  },
+  {
+   "group": "npc-new-entity",
+   "indexId": null,
+   "indexName": null,
+   "category": null,
+   "current": null,
+   "proposed": {
+    "freshness": "時期不明",
+    "reach": "汎用"
+   },
+   "viewFile": "npc/npc-60fb36de57-view.html",
+   "basis": "好感度NPCの地域集約ビュー。索引へ集約実体として追加する場合のタグ案"
+  },
+  {
+   "group": "npc-new-entity",
+   "indexId": null,
+   "indexName": null,
+   "category": null,
+   "current": null,
+   "proposed": {
+    "freshness": "時期不明",
+    "reach": "汎用"
+   },
+   "viewFile": "npc/npc-4827473aa2-view.html",
+   "basis": "好感度NPCの地域集約ビュー。索引へ集約実体として追加する場合のタグ案"
+  },
+  {
+   "group": "npc-new-entity",
+   "indexId": null,
+   "indexName": null,
+   "category": null,
+   "current": null,
+   "proposed": {
+    "freshness": "時期不明",
+    "reach": "汎用"
+   },
+   "viewFile": "npc/npc-b757a32698-view.html",
+   "basis": "好感度NPCの地域集約ビュー。索引へ集約実体として追加する場合のタグ案"
+  },
+  {
+   "group": "npc-new-entity",
+   "indexId": null,
+   "indexName": null,
+   "category": null,
+   "current": null,
+   "proposed": {
+    "freshness": "時期不明",
+    "reach": "汎用"
+   },
+   "viewFile": "npc/npc-116289762a-view.html",
+   "basis": "好感度NPCの地域集約ビュー。索引へ集約実体として追加する場合のタグ案"
+  },
+  {
+   "group": "npc-new-entity",
+   "indexId": null,
+   "indexName": null,
+   "category": null,
+   "current": null,
+   "proposed": {
+    "freshness": "現行",
+    "reach": "主流層"
+   },
+   "viewFile": "npc/npc-3a43e06835-view.html",
+   "basis": "好感度リストに無い機能NPCで言及から実体化。索引へ実体として追加する場合のタグ案"
+  },
+  {
+   "group": "npc-align",
+   "indexId": "89f024aff1743c82d86db821",
+   "indexName": "NPC好感度リスト/巡礼者の村/ヘクトル",
+   "category": "NPC・好感度",
+   "current": {
+    "freshness": "時期不明",
+    "reach": "汎用"
+   },
+   "proposed": {
+    "freshness": "準現行",
+    "reach": "主流層"
+   },
+   "viewFile": "npc/npc-3b67fd1648-view.html",
+   "basis": "現行・準現行コンテンツ本文の言及・役割（商店・交換・入場窓口）から判定したビュー側タグに合わせる"
+  },
+  {
+   "group": "npc-new-entity",
+   "indexId": null,
+   "indexName": null,
+   "category": null,
+   "current": null,
+   "proposed": {
+    "freshness": "現行",
+    "reach": "主流層"
+   },
+   "viewFile": "npc/npc-8b0526cd84-view.html",
+   "basis": "好感度リストに無い機能NPCで言及から実体化。索引へ実体として追加する場合のタグ案"
+  },
+  {
+   "group": "npc-align",
+   "indexId": "6b03867f98c8cee340a7b374",
+   "indexName": "NPC好感度リスト/ナルビク/ミラーさん",
+   "category": "NPC・好感度",
+   "current": {
+    "freshness": "時期不明",
+    "reach": "汎用"
+   },
+   "proposed": {
+    "freshness": "準現行",
+    "reach": "主流層"
+   },
+   "viewFile": "npc/npc-2135bbf1f0-view.html",
+   "basis": "現行・準現行コンテンツ本文の言及・役割（商店・交換・入場窓口）から判定したビュー側タグに合わせる"
+  },
+  {
+   "group": "npc-new-entity",
+   "indexId": null,
+   "indexName": null,
+   "category": null,
+   "current": null,
+   "proposed": {
+    "freshness": "現行",
+    "reach": "主流層"
+   },
+   "viewFile": "npc/npc-da992350a2-view.html",
+   "basis": "好感度リストに無い機能NPCで言及から実体化。索引へ実体として追加する場合のタグ案"
+  },
+  {
+   "group": "npc-new-entity",
+   "indexId": null,
+   "indexName": null,
+   "category": null,
+   "current": null,
+   "proposed": {
+    "freshness": "現行",
+    "reach": "主流層"
+   },
+   "viewFile": "npc/npc-ecca00c0cb-view.html",
+   "basis": "好感度リストに無い機能NPCで言及から実体化。索引へ実体として追加する場合のタグ案"
+  },
+  {
+   "group": "npc-new-entity",
+   "indexId": null,
+   "indexName": null,
+   "category": null,
+   "current": null,
+   "proposed": {
+    "freshness": "準現行",
+    "reach": "主流層"
+   },
+   "viewFile": "npc/npc-05287a8ae6-view.html",
+   "basis": "好感度リストに無い機能NPCで言及から実体化。索引へ実体として追加する場合のタグ案"
+  }
+ ]
+}

@@ -1,0 +1,90 @@
+{
+ "generatedAt": "2026-12-20",
+ "note": "欠損復帰に伴うalias。スナップショット再生成時に aliases.jsonl へマージすること。アビスコアマスター／リンゴボスの対応はPixelWatch確認済み（2026-12-21）。シオカンボスは元のシオカンヘイム要塞ボスではなくエタの意志育成向け拡張コンテンツ（ボス討伐戦）側のボスを指すため、対応先はシオカンヘイムボス討伐戦（同確認）。",
+ "aliases": [
+  {
+   "alias": "追従する喜び",
+   "basis": "ゆがんだ村ボス戦のモード名（エタ41）",
+   "target": "レイティア",
+   "targetType": "monster"
+  },
+  {
+   "alias": "喜びの残像",
+   "basis": "ゆがんだ村ボス戦のモード名（エタ51）",
+   "target": "レイティア",
+   "targetType": "monster"
+  },
+  {
+   "alias": "見つめる悲しみ",
+   "basis": "ゆがんだ村ボス戦のモード名（エタ41）",
+   "target": "設計者",
+   "targetType": "monster"
+  },
+  {
+   "alias": "アビスヘル",
+   "basis": "アビスのボスモード・ヘルの呼称。ボス防御データ行名でもある",
+   "target": "アビス",
+   "targetType": "content"
+  },
+  {
+   "alias": "異界の峡谷",
+   "basis": "旧コンテンツとしての資料棚判定は維持し、現行の防衛戦への検索導線として追加",
+   "target": "異界の峡谷防衛戦",
+   "targetType": "content"
+  },
+  {
+   "alias": "ユキダルマン族長",
+   "basis": "本文表記。クリムゾンシャード交換の記述で同一NPCと確認できる",
+   "target": "ユキダルマン族の長",
+   "targetType": "npc"
+  },
+  {
+   "alias": "セイクリッドコイン袋",
+   "basis": "継承の結晶体との交換に使う袋。セイクリッドコインのビューに記載がある",
+   "target": "セイクリッドコイン",
+   "targetType": "item"
+  },
+  {
+   "alias": "凶暴なライコス",
+   "basis": "アフェティリアEXでの呼称",
+   "target": "ライコス",
+   "targetType": "monster"
+  },
+  {
+   "alias": "改・アイアンハート",
+   "basis": "討伐戦入場前提の表記。単独実体にせず別名とした",
+   "target": "アイアンハート",
+   "targetType": "skill"
+  },
+  {
+   "alias": "改・プロテクトアーマー",
+   "basis": "討伐戦入場前提の表記。単独実体にせず別名とした",
+   "target": "プロテクトアーマー",
+   "targetType": "skill"
+  },
+  {
+   "alias": "使命の継承者ニックス",
+   "basis": "忘却の地下墓所第三ボスの呼称",
+   "target": "ニックス",
+   "targetType": "monster"
+  },
+  {
+   "alias": "アビスコアマスター",
+   "basis": "ボス防御データ行名。対応はPixelWatch確認済み（2026-12-21）",
+   "target": "コアマスターダンジョン",
+   "targetType": "content"
+  },
+  {
+   "alias": "シオカンボス",
+   "basis": "ボス防御データ行名。シオカンボスはLv245〜260帯の元のシオカンヘイム要塞ボスではなく、エタの意志育成向け拡張コンテンツ（ボス討伐戦）側のボスを指す（PixelWatch確認 2026-12-21）",
+   "target": "シオカンヘイムボス討伐戦",
+   "targetType": "content"
+  },
+  {
+   "alias": "リンゴボス",
+   "basis": "ボス防御データ行名。対応はPixelWatch確認済み（2026-12-21）",
+   "target": "リンゴの島",
+   "targetType": "place"
+  }
+ ]
+}

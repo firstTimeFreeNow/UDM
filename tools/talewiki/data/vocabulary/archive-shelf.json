@@ -1,0 +1,5165 @@
+{
+ "content_old": [
+  "ミニゲーム/アバンドンロード/争奪戦",
+  "ミニゲーム/イフリート討伐依頼クエスト",
+  "ミニゲーム/クラブダンジョン掲示板",
+  "ミニゲーム/サーペントの巣窟",
+  "ミニゲーム/ネオテシス",
+  "ミニゲーム/ネオテシス/1",
+  "ミニゲーム/ネオテシス/2",
+  "ミニゲーム/ネミルのガーディアン",
+  "ミニゲーム/夜明けの塔",
+  "ミニゲーム/封印された宮殿",
+  "ミニゲーム/恐怖の家グリッド",
+  "ミニゲーム/星の戦場",
+  "ミニゲーム/星の戦場/変更履歴",
+  "ミニゲーム/最後の祝祭",
+  "ミニゲーム/試験の塔",
+  "ミニゲーム/龍泉郷釣り大会クエスト"
+ ],
+ "system_old": [
+  "TWFAQ/Game/2",
+  "TWFAQ/Game/初心者向けFAQ",
+  "TWFAQ/よくある質問",
+  "TWFAQ/システム",
+  "アイテムショップ",
+  "アスガルドから来られた方へ",
+  "シルバースカル",
+  "ゼリッP交換所",
+  "チュートリアル",
+  "師弟システム",
+  "強化成功率データ",
+  "検証/修理費",
+  "検証/取得経験値",
+  "検証/取得経験値Lv001-020",
+  "検証/合成検証まとめ",
+  "検証/移動速度",
+  "検証/重量あたりの価格",
+  "職業",
+  "職業/盗賊カノープス",
+  "職業/賢者アイリ",
+  "職業/騎士ヒルトルード",
+  "職業/魔導士ブラウベルト"
+ ],
+ "monster_old": [
+  "Monster/CP_エシェルト",
+  "Monster/Official_サマーウィング",
+  "Monster/Official_ユキダルマン",
+  "Monster/クリムゾン壱号機",
+  "Monster/グリポン",
+  "Monster/慟哭_慟哭のゼリッピ",
+  "Monster/黄金_ポイド"
+ ],
+ "npc_old": [
+  "NPC好感度リスト/その他/幼いクロエ",
+  "NPC好感度リスト/その他/幼いジョシュア",
+  "NPC好感度リスト/その他/幼いランジエ"
+ ],
+ "event_old_count": 353,
+ "shop_aggregated_to_npc": [
+  "Shop",
+  "Shop/01/クラド",
+  "Shop/02/ナルビク",
+  "Shop/その他地区",
+  "Shop/アドセル周辺",
+  "Shop/エルティボ周辺",
+  "Shop/オルランヌ",
+  "Shop/カウル周辺",
+  "Shop/カンタパルス周辺",
+  "Shop/カーディフ周辺",
+  "Shop/クラド周辺",
+  "Shop/ケルティカ周辺",
+  "Shop/サンスル周辺",
+  "Shop/ナルビク周辺",
+  "Shop/ハゼのアイランド",
+  "Shop/ブルーコーラル周辺",
+  "Shop/ライディア周辺",
+  "Shop/リモナード周辺",
+  "Shop/ルーンの庭園",
+  "Shop/レンム周辺",
+  "Shop/巡礼者の村周辺",
+  "Shop/忍桜の里周辺",
+  "Shop/龍泉郷周辺"
+ ],
+ "map_excluded": [
+  "MAP",
+  "MAP/テキスト版"
+ ],
+ "npc_individual_aggregated_by_region": 528,
+ "monster_not_mainstream_not_generated": 1192,
+ "npc_mention_rejected": [
+  "④ウルリッヒ",
+  "が出ていない場合はＮＰＣ",
+  "イオ",
+  "宿屋前168,261])",
+  "開始NPC"
+ ],
+ "cross_brushup_2026_12_18": [
+  "豚追い込み",
+  "水曜日の異変",
+  "精霊戦争",
+  "異界の峡谷",
+  "巨人族殲滅戦",
+  "狂った戦場",
+  "時空の狭間",
+  "TWBGM",
+  "サウンドトラック",
+  "サーバー一覧",
+  "地域サーバー",
+  "Game 1",
+  "アップデート状況と仕様の差異",
+  "先行情報",
+  "event"
+ ],
+ "items": [
+  {
+   "name": "おかしな魚",
+   "subcategory": "ランダムボックス",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Item/Random/おかしな魚",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "お誕生日プレゼント",
+   "subcategory": "ランダムボックス",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Item/Random/お誕生日プレゼント",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "清老頭",
+   "subcategory": "ランダムボックス",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Item/Random/清老頭",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "疾風迅雷",
+   "subcategory": "ランダムボックス",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Item/Random/疾風迅雷",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "アバター装備",
+   "subcategory": "ランダムボックス",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Item/Random/百花繚乱/アバター装備",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "装備ボックス",
+   "subcategory": "ランダムボックス",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Item/Random/装備ボックス",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "装備品",
+   "subcategory": "合成",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Item/合成/装備品",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "入手不可",
+   "subcategory": "合成",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Item/合成/装着アビリティシステム/新装着アビリティ/入手不可",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "はじめての宝箱",
+   "subcategory": "ランダムボックス",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Item/Random/はじめての宝箱",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "イベント関連",
+   "subcategory": "ランダムボックス",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Item/Random/イベント関連",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "クリスマスプレゼント",
+   "subcategory": "ランダムボックス",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Item/Random/クリスマスプレゼント",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "クリスマスボックス",
+   "subcategory": "ランダムボックス",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Item/Random/クリスマスボックス",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "サンタのマッチ",
+   "subcategory": "ランダムボックス",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Item/Random/サンタのマッチ",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "九蓮宝燈",
+   "subcategory": "ランダムボックス",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Item/Random/九蓮宝燈",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "九蓮宝燈：回復＆その他",
+   "subcategory": "ランダムボックス",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Item/Random/九蓮宝燈/回復＆その他",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "九蓮宝燈：装備(武器)",
+   "subcategory": "ランダムボックス",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Item/Random/九蓮宝燈/装備(武器)",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "九蓮宝燈：装備(防具)",
+   "subcategory": "ランダムボックス",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Item/Random/九蓮宝燈/装備(防具)",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "九蓮宝燈：装備修理＆強化アイテム",
+   "subcategory": "ランダムボックス",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Item/Random/九蓮宝燈/装備修理＆強化アイテム",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "古いひつ",
+   "subcategory": "ランダムボックス",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Item/Random/古いひつ",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "四喜和",
+   "subcategory": "ランダムボックス",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Item/Random/四喜和",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "四喜和：合成＆装着アビリティ",
+   "subcategory": "ランダムボックス",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Item/Random/四喜和/合成＆装着アビリティ",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "四喜和：回復＆その他",
+   "subcategory": "ランダムボックス",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Item/Random/四喜和/回復＆その他",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "四喜和：装備(武器)",
+   "subcategory": "ランダムボックス",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Item/Random/四喜和/装備(武器)",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "四喜和：装備(防具)",
+   "subcategory": "ランダムボックス",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Item/Random/四喜和/装備(防具)",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "四喜和：装備修理＆強化アイテム",
+   "subcategory": "ランダムボックス",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Item/Random/四喜和/装備修理＆強化アイテム",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "国士無双",
+   "subcategory": "ランダムボックス",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Item/Random/国士無双",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "国士無双：回復＆その他",
+   "subcategory": "ランダムボックス",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Item/Random/国士無双/回復＆その他",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "国士無双：装備(武器)",
+   "subcategory": "ランダムボックス",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Item/Random/国士無双/装備(武器)",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "国士無双：装備(防具)",
+   "subcategory": "ランダムボックス",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Item/Random/国士無双/装備(防具)",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "国士無双：装備修理＆強化アイテム",
+   "subcategory": "ランダムボックス",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Item/Random/国士無双/装備修理＆強化アイテム",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "大三元",
+   "subcategory": "ランダムボックス",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Item/Random/大三元",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "大三元：回復＆その他",
+   "subcategory": "ランダムボックス",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Item/Random/大三元/回復＆その他",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "大三元：装備(武器)",
+   "subcategory": "ランダムボックス",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Item/Random/大三元/装備(武器)",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "大三元：装備(防具)",
+   "subcategory": "ランダムボックス",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Item/Random/大三元/装備(防具)",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "大三元：装備修理＆強化アイテム",
+   "subcategory": "ランダムボックス",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Item/Random/大三元/装備修理＆強化アイテム",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "天和･地和",
+   "subcategory": "ランダムボックス",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Item/Random/天和･地和",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "桜花爛漫",
+   "subcategory": "ランダムボックス",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Item/Random/桜花爛漫",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "河童の宝箱",
+   "subcategory": "ランダムボックス",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Item/Random/河童の宝箱",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "清老頭：合成＆装着アビリティ",
+   "subcategory": "ランダムボックス",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Item/Random/清老頭/合成＆装着アビリティ",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "清老頭：回復＆その他",
+   "subcategory": "ランダムボックス",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Item/Random/清老頭/回復＆その他",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "清老頭：装備(武器)",
+   "subcategory": "ランダムボックス",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Item/Random/清老頭/装備(武器)",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "清老頭：装備(防具)",
+   "subcategory": "ランダムボックス",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Item/Random/清老頭/装備(防具)",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "清老頭：装備修理＆強化アイテム",
+   "subcategory": "ランダムボックス",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Item/Random/清老頭/装備修理＆強化アイテム",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "猪鹿蝶",
+   "subcategory": "ランダムボックス",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Item/Random/猪鹿蝶",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "レアアバター装備",
+   "subcategory": "ランダムボックス",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Item/Random/猪鹿蝶/レアアバター装備",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "百花繚乱",
+   "subcategory": "ランダムボックス",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Item/Random/百花繚乱",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "百花繚乱（2009/07/29）",
+   "subcategory": "ランダムボックス",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Item/Random/百花繚乱/20090729",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "百花繚乱（2009/08/12）",
+   "subcategory": "ランダムボックス",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Item/Random/百花繚乱/20090812",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "百花繚乱（2009/08/26）",
+   "subcategory": "ランダムボックス",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Item/Random/百花繚乱/20090826",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "百花繚乱（2009/09/10）",
+   "subcategory": "ランダムボックス",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Item/Random/百花繚乱/20090910",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "百花繚乱（2009/09/30）",
+   "subcategory": "ランダムボックス",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Item/Random/百花繚乱/20090930",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "百花繚乱（2009/10/14）",
+   "subcategory": "ランダムボックス",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Item/Random/百花繚乱/20091014",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "百花繚乱（2009/10/28）",
+   "subcategory": "ランダムボックス",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Item/Random/百花繚乱/20091028",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "百花繚乱（2009/11/11）",
+   "subcategory": "ランダムボックス",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Item/Random/百花繚乱/20091111",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "百花繚乱（2009/11/25）",
+   "subcategory": "ランダムボックス",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Item/Random/百花繚乱/20091125",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "百花繚乱（2009/12/09）",
+   "subcategory": "ランダムボックス",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Item/Random/百花繚乱/20091209",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "百花繚乱（2009/12/25）",
+   "subcategory": "ランダムボックス",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Item/Random/百花繚乱/20091225",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "百花繚乱（2010/01/13）",
+   "subcategory": "ランダムボックス",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Item/Random/百花繚乱/20100113",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "百花繚乱（2010/01/27）",
+   "subcategory": "ランダムボックス",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Item/Random/百花繚乱/20100127",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "百花繚乱（2010/02/10）",
+   "subcategory": "ランダムボックス",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Item/Random/百花繚乱/20100210",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "百花繚乱（2010/02/24）",
+   "subcategory": "ランダムボックス",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Item/Random/百花繚乱/20100224",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "百花繚乱（2010/03/10）",
+   "subcategory": "ランダムボックス",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Item/Random/百花繚乱/20100310",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "百花繚乱（2010/03/24）",
+   "subcategory": "ランダムボックス",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Item/Random/百花繚乱/20100324",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "百花繚乱（2010/04/07）",
+   "subcategory": "ランダムボックス",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Item/Random/百花繚乱/20100407",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "百花繚乱（2010/04/27）",
+   "subcategory": "ランダムボックス",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Item/Random/百花繚乱/20100427",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "百花繚乱（2010/05/12）",
+   "subcategory": "ランダムボックス",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Item/Random/百花繚乱/20100512",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "百花繚乱（2010/05/26）",
+   "subcategory": "ランダムボックス",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Item/Random/百花繚乱/20100526",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "百花繚乱（2010/06/09）",
+   "subcategory": "ランダムボックス",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Item/Random/百花繚乱/20100609",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "百花繚乱（2010/06/23）",
+   "subcategory": "ランダムボックス",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Item/Random/百花繚乱/20100623",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "百花繚乱（2010/07/07）",
+   "subcategory": "ランダムボックス",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Item/Random/百花繚乱/20100707",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "百花繚乱（2010/07/21）",
+   "subcategory": "ランダムボックス",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Item/Random/百花繚乱/20100721",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "百花繚乱（2010/08/04）",
+   "subcategory": "ランダムボックス",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Item/Random/百花繚乱/20100804",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "百花繚乱（2010/08/18）",
+   "subcategory": "ランダムボックス",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Item/Random/百花繚乱/20100818",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "百花繚乱（2010/09/01）",
+   "subcategory": "ランダムボックス",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Item/Random/百花繚乱/20100901",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "百花繚乱（2010/09/15）",
+   "subcategory": "ランダムボックス",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Item/Random/百花繚乱/20100915",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "百花繚乱（2010/09/29）",
+   "subcategory": "ランダムボックス",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Item/Random/百花繚乱/20100929",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "百花繚乱（2010/10/13）",
+   "subcategory": "ランダムボックス",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Item/Random/百花繚乱/20101013",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "百花繚乱（2010/10/27）",
+   "subcategory": "ランダムボックス",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Item/Random/百花繚乱/20101027",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "百花繚乱（2010/11/10）",
+   "subcategory": "ランダムボックス",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Item/Random/百花繚乱/20101110",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "百花繚乱（2010/11/24）",
+   "subcategory": "ランダムボックス",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Item/Random/百花繚乱/20101124",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "百花繚乱（2010/12/08）",
+   "subcategory": "ランダムボックス",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Item/Random/百花繚乱/20101208",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "百花繚乱（2010/12/22）",
+   "subcategory": "ランダムボックス",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Item/Random/百花繚乱/20101222",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "百花繚乱（2011/01/12）",
+   "subcategory": "ランダムボックス",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Item/Random/百花繚乱/20110112",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "百花繚乱（2011/01/26）",
+   "subcategory": "ランダムボックス",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Item/Random/百花繚乱/20110126",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "百花繚乱（2011/02/09）",
+   "subcategory": "ランダムボックス",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Item/Random/百花繚乱/20110209",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "百花繚乱（2011/02/23）",
+   "subcategory": "ランダムボックス",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Item/Random/百花繚乱/20110223",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "百花繚乱（2011/03/09）",
+   "subcategory": "ランダムボックス",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Item/Random/百花繚乱/20110309",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "百花繚乱（2011/03/30）",
+   "subcategory": "ランダムボックス",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Item/Random/百花繚乱/20110330",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "百花繚乱（2011/04/13）",
+   "subcategory": "ランダムボックス",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Item/Random/百花繚乱/20110413",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "百花繚乱（2011/04/27）",
+   "subcategory": "ランダムボックス",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Item/Random/百花繚乱/20110427",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "百花繚乱（2011/05/11）",
+   "subcategory": "ランダムボックス",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Item/Random/百花繚乱/20110511",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "百花繚乱（2011/05/25）",
+   "subcategory": "ランダムボックス",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Item/Random/百花繚乱/20110525",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "百花繚乱（2011/06/08）",
+   "subcategory": "ランダムボックス",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Item/Random/百花繚乱/20110608",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "百花繚乱（2011/06/22）",
+   "subcategory": "ランダムボックス",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Item/Random/百花繚乱/20110622",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "百花繚乱（2011/07/06）",
+   "subcategory": "ランダムボックス",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Item/Random/百花繚乱/20110706",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "百花繚乱（2011/07/20）",
+   "subcategory": "ランダムボックス",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Item/Random/百花繚乱/20110720",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "百花繚乱（2011/08/03）",
+   "subcategory": "ランダムボックス",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Item/Random/百花繚乱/20110803",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "百花繚乱（2011/08/17）",
+   "subcategory": "ランダムボックス",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Item/Random/百花繚乱/20110817",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "百花繚乱（2011/08/31）",
+   "subcategory": "ランダムボックス",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Item/Random/百花繚乱/20110831",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "百花繚乱（2011/09/14）",
+   "subcategory": "ランダムボックス",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Item/Random/百花繚乱/20110914",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "百花繚乱（2011/09/28）",
+   "subcategory": "ランダムボックス",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Item/Random/百花繚乱/20110928",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "百花繚乱（2011/10/12）",
+   "subcategory": "ランダムボックス",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Item/Random/百花繚乱/20111012",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "百花繚乱（2011/10/26）",
+   "subcategory": "ランダムボックス",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Item/Random/百花繚乱/20111026",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "百花繚乱（2011/11/09）",
+   "subcategory": "ランダムボックス",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Item/Random/百花繚乱/20111109",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "百花繚乱（2011/11/24）",
+   "subcategory": "ランダムボックス",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Item/Random/百花繚乱/20111124",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "百花繚乱（2011/12/07）",
+   "subcategory": "ランダムボックス",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Item/Random/百花繚乱/20111207",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "百花繚乱（2011/12/21）",
+   "subcategory": "ランダムボックス",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Item/Random/百花繚乱/20111221",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "百花繚乱（2012/01/11）",
+   "subcategory": "ランダムボックス",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Item/Random/百花繚乱/20120111",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "百花繚乱（2012/01/25）",
+   "subcategory": "ランダムボックス",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Item/Random/百花繚乱/20120125",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "百花繚乱（2012/02/08）",
+   "subcategory": "ランダムボックス",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Item/Random/百花繚乱/20120208",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "百花繚乱（2012/02/22）",
+   "subcategory": "ランダムボックス",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Item/Random/百花繚乱/20120222",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "百花繚乱（2012/03/07）",
+   "subcategory": "ランダムボックス",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Item/Random/百花繚乱/20120307",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "百花繚乱（2012/03/21）",
+   "subcategory": "ランダムボックス",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Item/Random/百花繚乱/20120321",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "百花繚乱（2012/04/04）",
+   "subcategory": "ランダムボックス",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Item/Random/百花繚乱/20120404",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "百花繚乱（2012/04/18）",
+   "subcategory": "ランダムボックス",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Item/Random/百花繚乱/20120418",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "百花繚乱（2012/05/09）",
+   "subcategory": "ランダムボックス",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Item/Random/百花繚乱/20120509",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "百花繚乱（2012/05/23）",
+   "subcategory": "ランダムボックス",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Item/Random/百花繚乱/20120523",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "百花繚乱（2012/06/07）",
+   "subcategory": "ランダムボックス",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Item/Random/百花繚乱/20120607",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "百花繚乱（2012/06/20）",
+   "subcategory": "ランダムボックス",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Item/Random/百花繚乱/20120620",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "百花繚乱（2012/07/04）",
+   "subcategory": "ランダムボックス",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Item/Random/百花繚乱/20120704",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "百花繚乱（2012/07/18）",
+   "subcategory": "ランダムボックス",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Item/Random/百花繚乱/20120718",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "百花繚乱（2012/08/01）",
+   "subcategory": "ランダムボックス",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Item/Random/百花繚乱/20120801",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "百花繚乱（2012/08/16）",
+   "subcategory": "ランダムボックス",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Item/Random/百花繚乱/20120816",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "百花繚乱（2012/08/29）",
+   "subcategory": "ランダムボックス",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Item/Random/百花繚乱/20120829",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "百花繚乱（2012/09/12）",
+   "subcategory": "ランダムボックス",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Item/Random/百花繚乱/20120912",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "百花繚乱（2012/09/26）",
+   "subcategory": "ランダムボックス",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Item/Random/百花繚乱/20120926",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "百花繚乱（2012/10/10）",
+   "subcategory": "ランダムボックス",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Item/Random/百花繚乱/20121010",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "百花繚乱（2012/10/24）",
+   "subcategory": "ランダムボックス",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Item/Random/百花繚乱/20121024",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "百花繚乱（2012/11/07）",
+   "subcategory": "ランダムボックス",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Item/Random/百花繚乱/20121107",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "百花繚乱（2012/11/21）",
+   "subcategory": "ランダムボックス",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Item/Random/百花繚乱/20121121",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "百花繚乱（2012/12/05）",
+   "subcategory": "ランダムボックス",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Item/Random/百花繚乱/20121205",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "百花繚乱（2012/12/20）",
+   "subcategory": "ランダムボックス",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Item/Random/百花繚乱/20121220",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "百花繚乱（2013/01/09）",
+   "subcategory": "ランダムボックス",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Item/Random/百花繚乱/20130109",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "百花繚乱（2013/02/06）",
+   "subcategory": "ランダムボックス",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Item/Random/百花繚乱/20130206",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "過去の中身",
+   "subcategory": "ランダムボックス",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Item/Random/百花繚乱/過去の中身",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "紫電一閃",
+   "subcategory": "ランダムボックス",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Item/Random/紫電一閃",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "右側",
+   "subcategory": "アクセサリー",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Item/アクセサリ/レリック/右側",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "左側",
+   "subcategory": "アクセサリー",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Item/アクセサリ/レリック/左側",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "頭",
+   "subcategory": "アクセサリー",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Item/アクセサリ/頭",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "装着アビリティシステム",
+   "subcategory": "合成",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Item/合成/装着アビリティシステム",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "セット装備",
+   "subcategory": "装備システム",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Item/装備/セット装備",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "検証まとめ",
+   "subcategory": "装備システム",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Item/装備/検証まとめ",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "腕：その他",
+   "subcategory": "防具",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Item/防具/腕/その他",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "鎧：その他",
+   "subcategory": "防具",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Item/防具/鎧/その他",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "2017バレンタインイベント「カップルブレイカー」",
+   "type": "content",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "2017バレンタインイベント「カップルブレイカー」",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "Event",
+   "type": "content",
+   "freshness": "現行",
+   "reason": "一覧ページのため単体実体にせず集約として資料棚",
+   "source": "Event",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": " お年玉ゲット！「リアルタイム抽選」",
+   "type": "content",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Event/ お年玉ゲット！「リアルタイム抽選」",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "12thメモリアルボックス販売",
+   "type": "content",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Event/12thメモリアルボックス販売",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "12周年記念感謝祭",
+   "type": "content",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Event/12周年記念感謝祭",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "14周年記念イベント",
+   "type": "content",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Event/14周年記念イベント",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "16周年メモリアルイベント",
+   "type": "content",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Event/16周年メモリアルイベント",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "1日1回の運だめし!?「PIKA☆PIKAビンゴDEポン♪」イベント",
+   "type": "content",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Event/1日1回の運だめし!?「PIKA☆PIKAビンゴDEポン♪」イベント",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "2013年「ヴァンパイアの衣装箱」を期間限定販売",
+   "type": "content",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Event/2013年「ヴァンパイアの衣装箱」を期間限定販売",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "2017ハロウィンイベント",
+   "type": "content",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Event/2017ハロウィンイベント",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "2018ゴールデンウィークイベント",
+   "type": "content",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Event/2018ゴールデンウィークイベント",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "2018テイルズビンゴイベント♪",
+   "type": "content",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Event/2018テイルズビンゴイベント♪",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "2018バレンタインイベント「バレンタインデーなんか消えてしまえ」",
+   "type": "content",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Event/2018バレンタインイベント「バレンタインデーなんか消えてしまえ」",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "2019ゴールデンウィーク",
+   "type": "content",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Event/2019ゴールデンウィーク",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "2019ハロウィンイベント開催！",
+   "type": "content",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Event/2019ハロウィンイベント開催！",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "2019年サーバー統合記念イベント",
+   "type": "content",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Event/2019年サーバー統合記念イベント",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "2次覚醒イベント",
+   "type": "content",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Event/2次覚醒イベント",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "2次覚醒実装間近！プレイベント",
+   "type": "content",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Event/2次覚醒実装間近！プレイベント",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "6周年イベント",
+   "type": "content",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Event/6周年イベント",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "ケーキめざしてゼリッピアイランド",
+   "type": "content",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Event/6周年イベント/ケーキめざしてゼリッピアイランド",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "ゼリッピさんの挑戦状",
+   "type": "content",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Event/6周年イベント/ゼリッピさんの挑戦状",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "ドロシーのるんるんばるーんセカンド",
+   "type": "content",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Event/6周年イベント/ドロシーのるんるんばるーんセカンド",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "メカウサギスロットリターン",
+   "type": "content",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Event/6周年イベント/メカウサギスロットリターン",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "7周年記念イベント「聖なる羽で新月の闇を払え！」",
+   "type": "content",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Event/7周年記念イベント「聖なる羽で新月の闇を払え！」",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "EP1完結記念イベント",
+   "type": "content",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Event/EP1完結記念イベント",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "EP2完結キャンペーン",
+   "type": "content",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Event/EP2完結キャンペーン",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "EP3CH6チャプタープレイイベント",
+   "type": "content",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Event/EP3CH6チャプタープレイイベント",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "EP3CH7チャプタープレイイベント",
+   "type": "content",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Event/EP3CH7チャプタープレイイベント",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "From 2007 To 2008　年末年始もテイルズウィーバー！",
+   "type": "content",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Event/From 2007 To 2008　年末年始もテイルズウィーバー！",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "GMと行こうゼリッピテーマパーク！",
+   "type": "content",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Event/GMと行こうゼリッピテーマパーク！",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "GMに挑め！○×カルトクイズ！",
+   "type": "content",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Event/GMに挑め！○×カルトクイズ！",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "GMはどれだっ！？",
+   "type": "content",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Event/GMはどれだっ！？",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "GMイベント〜○か×か、己の勘を信じよ〜",
+   "type": "content",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Event/GMイベント〜○か×か、己の勘を信じよ〜",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "GMポテ夫プレゼンツBGMオルゴール化計画イベント",
+   "type": "content",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Event/GMポテ夫プレゼンツBGMオルゴール化計画イベント",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "GM秘密商店を探せ！",
+   "type": "content",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Event/GM秘密商店を探せ！",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "GOSICK―ゴシック―タイアップ",
+   "type": "content",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Event/GOSICK―ゴシック―タイアップ",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "Get The Summer Wing2009",
+   "type": "content",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Event/Get The Summer Wing2009",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "Jellypi forever",
+   "type": "content",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Event/Jellypi forever",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "LOVE バレンタイン！",
+   "type": "content",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Event/LOVE バレンタイン！",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "PIKA★PIKAビンゴ2019♪",
+   "type": "content",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Event/PIKA★PIKAビンゴ2019♪",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "PIKA☆PIKAビンゴ2016♪",
+   "type": "content",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Event/PIKA☆PIKAビンゴ2016♪",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "PVPイベント",
+   "type": "content",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Event/PVPイベント",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "TVアニメ『ソード・オラトリア』タイアップ",
+   "type": "content",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Event/TVアニメ『ソード・オラトリア』タイアップ",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "TWハッピー18デイズ",
+   "type": "content",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Event/TWハッピー18デイズ",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "TWハッピー20デイズ",
+   "type": "content",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Event/TWハッピー20デイズ",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "TWハッピー27デイズ",
+   "type": "content",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Event/TWハッピー27デイズ",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "TWハッピー28デイズ2019",
+   "type": "content",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Event/TWハッピー28デイズ2019",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "TWハッピースプリング20デイズ",
+   "type": "content",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Event/TWハッピースプリング20デイズ",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "TWハッピーハロウィン26デイズ",
+   "type": "content",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Event/TWハッピーハロウィン26デイズ",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "TalesWeaver×Asgard ミルレス大転移",
+   "type": "content",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Event/TalesWeaver×Asgard ミルレス大転移",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "TalesWeaver×OVERLORDタイアップ",
+   "type": "content",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Event/TalesWeaver×OVERLORDタイアップ",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "TalesWeaver×ノーゲーム・ノーライフ　さぁ−ゲームをはじめよう",
+   "type": "content",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Event/TalesWeaver×ノーゲーム・ノーライフ　さぁ−ゲームをはじめよう",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "Webログイン実装！OTPを利用してアイテムGET★キャンペーン",
+   "type": "content",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Event/Webログイン実装！OTPを利用してアイテムGET★キャンペーン",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "Winter Festival 2015",
+   "type": "content",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Event/Winter Festival 2015",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "Winter Festival〜ツインムーンの祝福〜",
+   "type": "content",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Event/Winter Festival〜ツインムーンの祝福〜",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "お茶レシピ研究",
+   "type": "content",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Event/Winter Festival〜ツインムーンの祝福〜/お茶レシピ研究",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "「ソードアート・オンライン」タイアップイベント",
+   "type": "content",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Event/「ソードアート・オンライン」タイアップイベント",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "テイルズグランドクエストに挑戦せよ！",
+   "type": "content",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Event/「ソードアート・オンライン」タイアップイベント/テイルズグランドクエストに挑戦せよ！",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "仮想空間「テイルズクラッド」を攻略せよ！",
+   "type": "content",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Event/「ソードアート・オンライン」タイアップイベント/仮想空間「テイルズクラッド」を攻略せよ！",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "「レベルアップだ!!ダンジョンだ!!キャラ育成応援イベント」",
+   "type": "content",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Event/「レベルアップだ!!ダンジョンだ!!キャラ育成応援イベント」",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "「劇場版 FAIRY TAIL -鳳凰の巫女-」とのタイアップ",
+   "type": "content",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Event/「劇場版 FAIRY TAIL -鳳凰の巫女-」とのタイアップ",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "「暑い夏を楽しめ！サマーハッピーアワー！」イベント",
+   "type": "content",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Event/「暑い夏を楽しめ！サマーハッピーアワー！」イベント",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "「灼眼のシャナII×テイルズ」タイアップ宝箱の期間限定再販売",
+   "type": "content",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Event/「灼眼のシャナII×テイルズ」タイアップ宝箱の期間限定再販売",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "「灼眼のシャナ×テイルズ」タイアップイベント りたーんず",
+   "type": "content",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Event/「灼眼のシャナ×テイルズ」タイアップイベント りたーんず",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "『Re：ゼロから始める異世界生活』タイアップ",
+   "type": "content",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Event/『Re：ゼロから始める異世界生活』タイアップ",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "『ロード オブ ヴァーミリオン紅蓮の王』タイアップイベント",
+   "type": "content",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Event/『ロード オブ ヴァーミリオン紅蓮の王』タイアップイベント",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "『魔法陣グルグル』タイアップイベント",
+   "type": "content",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Event/『魔法陣グルグル』タイアップイベント",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "あなたの街にツリーをお届け",
+   "type": "content",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Event/あなたの街にツリーをお届け",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "おかげさまで15周年！15周年メモリアルイベント",
+   "type": "content",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Event/おかげさまで15周年！15周年メモリアルイベント",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "お友達紹介キャンペーン",
+   "type": "content",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Event/お友達紹介キャンペーン",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "お正月おみくじイベント",
+   "type": "content",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Event/お正月おみくじイベント",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "お花見イベント",
+   "type": "content",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Event/お花見イベント",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "とある科学の超電磁砲Sタイアップキャンペーン",
+   "type": "content",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Event/とある科学の超電磁砲Sタイアップキャンペーン",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "ひと花咲かせて！さくら祭り",
+   "type": "content",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Event/ひと花咲かせて！さくら祭り",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "また花咲かせて！さくら祭り",
+   "type": "content",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Event/また花咲かせて！さくら祭り",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "また花咲かせて！さくら祭り2013",
+   "type": "content",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Event/また花咲かせて！さくら祭り2013",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "まだまだ幸運は続く！「残暑のアイテム支援」イベント",
+   "type": "content",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Event/まだまだ幸運は続く！「残暑のアイテム支援」イベント",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "みんなでわいわい☆宝探しへゴー！ゴー！5!!?",
+   "type": "content",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Event/みんなでわいわい☆宝探しへゴー！ゴー！5!!?",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "アナベル・デル・カリル最後の聖戦！",
+   "type": "content",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Event/アナベル・デル・カリル最後の聖戦！",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "アニメ「涼宮ハルヒの憂鬱」とのタイアップイベント",
+   "type": "content",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Event/アニメ「涼宮ハルヒの憂鬱」とのタイアップイベント",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "アニメ「進撃の巨人」タイアップ",
+   "type": "content",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Event/アニメ「進撃の巨人」タイアップ",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "アニメ「魔法少女まどか☆マギカ」とのタイアップ",
+   "type": "content",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Event/アニメ「魔法少女まどか☆マギカ」とのタイアップ",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "アバターデザインコンテスト2019開催！",
+   "type": "content",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Event/アバターデザインコンテスト2019開催！",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "イサック限定クエスト「愛する娘からの手紙」",
+   "type": "content",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Event/イサック限定クエスト「愛する娘からの手紙」",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "イサック限定クエスト「空飛べ！イサック！」",
+   "type": "content",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Event/イサック限定クエスト「空飛べ！イサック！」",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "イセルダの戦闘学概論",
+   "type": "content",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Event/イセルダの戦闘学概論",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "イソレット実装記念キャンペーン",
+   "type": "content",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Event/イソレット実装記念キャンペーン",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "イベント「新規ペットの里親プロジェクト」",
+   "type": "content",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Event/イベント「新規ペットの里親プロジェクト」",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "イベント「時を駆けて！時間の歯車」",
+   "type": "content",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Event/イベント「時を駆けて！時間の歯車」",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "オルランヌ実装記念宝箱「鏡花精霊」",
+   "type": "content",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Event/オルランヌ実装記念宝箱「鏡花精霊」",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "カウントダウンイベント「あなたを探して」",
+   "type": "content",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Event/カウントダウンイベント「あなたを探して」",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "カムバックキャンペーン",
+   "type": "content",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Event/カムバックキャンペーン",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "カムバックキャンペーン「ネニャフルからの贈り物」",
+   "type": "content",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Event/カムバックキャンペーン「ネニャフルからの贈り物」",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "ガンバレ受験生！合格祈願イベント",
+   "type": "content",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Event/ガンバレ受験生！合格祈願イベント",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "キャッチ・ザ・サマーウィング！",
+   "type": "content",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Event/キャッチ・ザ・サマーウィング！",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "キャラクターバランシング記念イベント開催！",
+   "type": "content",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Event/キャラクターバランシング記念イベント開催！",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "キュンキュ〜ン 恋の広場でラブラブ花火を打ち上げよう",
+   "type": "content",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Event/キュンキュ〜ン 恋の広場でラブラブ花火を打ち上げよう",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "キューピッドは任せて！ピニャーとオレンの恋の行方",
+   "type": "content",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Event/キューピッドは任せて！ピニャーとオレンの恋の行方",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "クラーケンバスターズ！",
+   "type": "content",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Event/クラーケンバスターズ！",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "クリスマスの祝福",
+   "type": "content",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Event/クリスマスの祝福",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "クリスマスイベント",
+   "type": "content",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Event/クリスマスイベント",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "クリスマスイベント2012 〜配って貰ってハッピーメリクリ★〜",
+   "type": "content",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Event/クリスマスイベント2012 〜配って貰ってハッピーメリクリ★〜",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "クリスマス大バトル！",
+   "type": "content",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Event/クリスマス大バトル！",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "クロミアの時間診断",
+   "type": "content",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Event/クロミアの時間診断",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "ゲット・ザ・サマーウィング2010",
+   "type": "content",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Event/ゲット・ザ・サマーウィング2010",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "ゲット・ザ・サマーウィング2011",
+   "type": "content",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Event/ゲット・ザ・サマーウィング2011",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "ゲット・ザ・サマーウィング2012",
+   "type": "content",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Event/ゲット・ザ・サマーウィング2012",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "ゲット・ザ・サマーウィング！",
+   "type": "content",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Event/ゲット・ザ・サマーウィング！",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "ゴルモダフ撃退イベント",
+   "type": "content",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Event/ゴルモダフ撃退イベント",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "シオカンヘイム要塞実装記念宝箱「絶対零度」を期間限定で販売",
+   "type": "content",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Event/シオカンヘイム要塞実装記念宝箱「絶対零度」を期間限定で販売",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "シークレットチャプターアナベル実装記念イベント",
+   "type": "content",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Event/シークレットチャプターアナベル実装記念イベント",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "シークレットチャプターイスピン実装記念イベント",
+   "type": "content",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Event/シークレットチャプターイスピン実装記念イベント",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "シークレットチャプターティチエル実装記念イベント",
+   "type": "content",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Event/シークレットチャプターティチエル実装記念イベント",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "シークレットチャプターマキシミン実装記念イベント",
+   "type": "content",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Event/シークレットチャプターマキシミン実装記念イベント",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "シークレットノート",
+   "type": "content",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Event/シークレットノート",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "ゼリッピの大襲来！",
+   "type": "content",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Event/ゼリッピの大襲来！",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "ゼリッピテーマパークイベント2",
+   "type": "content",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Event/ゼリッピテーマパークイベント2",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "ゼリッピレンジャーを救え！！",
+   "type": "content",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Event/ゼリッピレンジャーを救え！！",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "ゼリッピ大激突",
+   "type": "content",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Event/ゼリッピ大激突",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "ゼリッピ大激突！リターンズ！",
+   "type": "content",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Event/ゼリッピ大激突！リターンズ！",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "タイアップ『この素晴らしい世界に祝福を！2』",
+   "type": "content",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Event/タイアップ『この素晴らしい世界に祝福を！2』",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "タイアップ吹き出しコンテスト「クロエの大喜利」",
+   "type": "content",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Event/タイアップ吹き出しコンテスト「クロエの大喜利」",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "チョコのく〜るだうんしゃむぅ♪",
+   "type": "content",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Event/チョコのく〜るだうんしゃむぅ♪",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "チームで狩りして、ビアヌの箱をもらおう！",
+   "type": "content",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Event/チームで狩りして、ビアヌの箱をもらおう！",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "テイルズウィーバー10周年記念テイルズフェス開催！",
+   "type": "content",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Event/テイルズウィーバー10周年記念テイルズフェス開催！",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "テイルズウィーバーの節分『鬼 VS 豆！』",
+   "type": "content",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Event/テイルズウィーバーの節分『鬼 VS 豆！』",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "テイルズウィーバーガム発売記念キャンペーン",
+   "type": "content",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Event/テイルズウィーバーガム発売記念キャンペーン",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "テイルズウィーバー植樹祭",
+   "type": "content",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Event/テイルズウィーバー植樹祭",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "テイルズウィーバー納涼イベント",
+   "type": "content",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Event/テイルズウィーバー納涼イベント",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "テイルズゴールデンウィークイベント2020開催！",
+   "type": "content",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Event/テイルズゴールデンウィークイベント2020開催！",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "テイルズスペシャル91デイズ",
+   "type": "content",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Event/テイルズスペシャル91デイズ",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "テイルズ写真大会！",
+   "type": "content",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Event/テイルズ写真大会！",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "テイルズ初！ 大解放キャンペーン",
+   "type": "content",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Event/テイルズ初！ 大解放キャンペーン",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "テリケ教授の言霊イベント",
+   "type": "content",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Event/テリケ教授の言霊イベント",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "ディルウェンとレリックの成長",
+   "type": "content",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Event/ディルウェンとレリックの成長",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "トゥートゥーの未来 〜明かされるトゥートゥーの過去〜",
+   "type": "content",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Event/トゥートゥーの未来 〜明かされるトゥートゥーの過去〜",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "トリック・オア・トリート！ ハロウィンじゃんけん祭",
+   "type": "content",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Event/トリック・オア・トリート！ ハロウィンじゃんけん祭",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "トリック・オア・トリート！ ハロウィンじゃんけん祭2011",
+   "type": "content",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Event/トリック・オア・トリート！ ハロウィンじゃんけん祭2011",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "ドキドキバレンタインには愛の手紙!?",
+   "type": "content",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Event/ドキドキバレンタインには愛の手紙!?",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "ドキドキ休日！「リアルタイム抽選イベント」",
+   "type": "content",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Event/ドキドキ休日！「リアルタイム抽選イベント」",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "ドロシーのるんるんばるーん",
+   "type": "content",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Event/ドロシーのるんるんばるーん",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "ネオテシスマップ公開記念",
+   "type": "content",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Event/ネオテシスマップ公開記念",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "ネットカフェ限定イベント",
+   "type": "content",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Event/ネットカフェ限定イベント",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "ネニャフル学院秋の大運動会〜ジャック oh RUN タン〜",
+   "type": "content",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Event/ネニャフル学院秋の大運動会〜ジャック oh RUN タン〜",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "ノクターンに牛乳を",
+   "type": "content",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Event/ノクターンに牛乳を",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "ハゼのアイランドクエスト",
+   "type": "content",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Event/ハゼのアイランドクエスト",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "ハッピーメリークリスマス2008",
+   "type": "content",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Event/ハッピーメリークリスマス2008",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "ハッピーメリークリスマス2010",
+   "type": "content",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Event/ハッピーメリークリスマス2010",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "ハッピーメリークリスマス2011",
+   "type": "content",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Event/ハッピーメリークリスマス2011",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "ハロウィンTWハッピー20デイズ",
+   "type": "content",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Event/ハロウィンTWハッピー20デイズ",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "ハロウィン〜カボチャたちの宴〜",
+   "type": "content",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Event/ハロウィン〜カボチャたちの宴〜",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "ハロウィンじゃんけんパーティー2013",
+   "type": "content",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Event/ハロウィンじゃんけんパーティー2013",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "ハロウィンイベント Trick or Treat☆＆お騒がせパンプキン4兄弟★",
+   "type": "content",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Event/ハロウィンイベント Trick or Treat☆＆お騒がせパンプキン4兄弟★",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "ハロウィンイベント2012 〜欲張りジャックの空間〜",
+   "type": "content",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Event/ハロウィンイベント2012 〜欲張りジャックの空間〜",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "バレンタインにはポストマンにも愛の手を！",
+   "type": "content",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Event/バレンタインにはポストマンにも愛の手を！",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "バレンタインに愛の手紙を集めよう！",
+   "type": "content",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Event/バレンタインに愛の手紙を集めよう！",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "バレンタインに愛の証",
+   "type": "content",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Event/バレンタインに愛の証",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "バレンタインに愛の証2011",
+   "type": "content",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Event/バレンタインに愛の証2011",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "バレンタイン＆ホワイトデー",
+   "type": "content",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Event/バレンタイン＆ホワイトデー",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "パンパンプキン、パンプキンパ〜ン☆",
+   "type": "content",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Event/パンパンプキン、パンプキンパ〜ン☆",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "フィーバー！ラッキーチャンス",
+   "type": "content",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Event/フィーバー！ラッキーチャンス",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "フィーバー！ラッキーチャンスイベント！",
+   "type": "content",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Event/フィーバー！ラッキーチャンスイベント！",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "プニョ？ゼリッピだらけの運動会II",
+   "type": "content",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Event/プニョ？ゼリッピだらけの運動会II",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "プラバ実装記念イベント",
+   "type": "content",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Event/プラバ実装記念イベント",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "ヘルプ・ザ・ユキダルマン！",
+   "type": "content",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Event/ヘルプ・ザ・ユキダルマン！",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "ベンヤ生誕記念祭イベント",
+   "type": "content",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Event/ベンヤ生誕記念祭イベント",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "ペンペン夏の出席イベントだキュ！",
+   "type": "content",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Event/ペンペン夏の出席イベントだキュ！",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "ホットサマーアイランドイベン",
+   "type": "content",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Event/ホットサマーアイランドイベン",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "ホットサマーアイランドイベント",
+   "type": "content",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Event/ホットサマーアイランドイベント",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "ホットサマーイベント",
+   "type": "content",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Event/ホットサマーイベント",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "ホットサマーサポートイベント",
+   "type": "content",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Event/ホットサマーサポートイベント",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "ホワイトデーには配達を",
+   "type": "content",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Event/ホワイトデーには配達を",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "ホワイトデーは愛の試練",
+   "type": "content",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Event/ホワイトデーは愛の試練",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "ホワイトデーイベント2013 〜ブデンヌから贈り物〜",
+   "type": "content",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Event/ホワイトデーイベント2013 〜ブデンヌから贈り物〜",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "ホワイトデーイベント「感謝の気持ちを届けて…」",
+   "type": "content",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Event/ホワイトデーイベント「感謝の気持ちを届けて…」",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "マルメロの種",
+   "type": "content",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Event/マルメロの種",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "マルメロの種（2012/09）",
+   "type": "content",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Event/マルメロの種/201209",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "マルメロの種（2013/01）",
+   "type": "content",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Event/マルメロの種/201301",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "マルメロの種（2013/10）",
+   "type": "content",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Event/マルメロの種/201310",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "マルメロの種（2015/03/25）",
+   "type": "content",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Event/マルメロの種/20150325",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "ミリオン・ウィンター！",
+   "type": "content",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Event/ミリオン・ウィンター！",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "メカウサギスロット",
+   "type": "content",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Event/メカウサギスロット",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "モンスターブック実装キャンペーン",
+   "type": "content",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Event/モンスターブック実装キャンペーン",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "モンスター大襲来",
+   "type": "content",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Event/モンスター大襲来",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "ラブレターを集めてアイテムBOXをゲット！",
+   "type": "content",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Event/ラブレターを集めてアイテムBOXをゲット！",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "リアルタイム抽選イベント",
+   "type": "content",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Event/リアルタイム抽選イベント",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "リアルタイム抽選イベント2011",
+   "type": "content",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Event/リアルタイム抽選イベント2011",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "リアルタイム抽選イベント2011秋",
+   "type": "content",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Event/リアルタイム抽選イベント2011秋",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "リアルタイム抽選イベント2013秋",
+   "type": "content",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Event/リアルタイム抽選イベント2013秋",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "リアルタイム抽選イベント2013秋-2",
+   "type": "content",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Event/リアルタイム抽選イベント2013秋-2",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "リーチェ登場記念イベント",
+   "type": "content",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Event/リーチェ登場記念イベント",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "レベルアップだ!!キューブだ!!キャラ育成応援イベント",
+   "type": "content",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Event/レベルアップだ!!キューブだ!!キャラ育成応援イベント",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "レベルアップでアイテムゲット！雨の日はお家でテイルズしよう★",
+   "type": "content",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Event/レベルアップでアイテムゲット！雨の日はお家でテイルズしよう★",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "レベル１５０までホップ！ステップ！ジャンプ！イベント",
+   "type": "content",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Event/レベル１５０までホップ！ステップ！ジャンプ！イベント",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "2012夏",
+   "type": "content",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Event/レベル１５０までホップ！ステップ！ジャンプ！イベント/2012夏",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "2013GW",
+   "type": "content",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Event/レベル１５０までホップ！ステップ！ジャンプ！イベント/2013GW",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "レンム軍強化訓練イベント開始！",
+   "type": "content",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Event/レンム軍強化訓練イベント開始！",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "一人で挑もう！アカドラト登頂イベント＆年末年始TWダンジョンラッシュ",
+   "type": "content",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Event/一人で挑もう！アカドラト登頂イベント＆年末年始TWダンジョンラッシュ",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "一攫千金！？テイルズサマージャンボ！",
+   "type": "content",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Event/一攫千金！？テイルズサマージャンボ！",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "一緒に月の島へ行きませんか",
+   "type": "content",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Event/一緒に月の島へ行きませんか",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "七夕イベント2009　今年は会えるの？会えないの？星の架け橋",
+   "type": "content",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Event/七夕イベント2009　今年は会えるの？会えないの？星の架け橋",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "七夕イベント2010「星の架け橋」",
+   "type": "content",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Event/七夕イベント2010「星の架け橋」",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "七夕イベント2011「星の架け橋」",
+   "type": "content",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Event/七夕イベント2011「星の架け橋」",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "七夕イベント2012「星の架け橋」",
+   "type": "content",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Event/七夕イベント2012「星の架け橋」",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "不思議な花を育てよう！",
+   "type": "content",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Event/不思議な花を育てよう！",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "不思議な花を育てよう！（2009/04）",
+   "type": "content",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Event/不思議な花を育てよう！/200904",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "不思議な花を育てよう！（2009/06）",
+   "type": "content",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Event/不思議な花を育てよう！/200906",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "不思議な花を育てよう！（2009/07）",
+   "type": "content",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Event/不思議な花を育てよう！/200907",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "不思議な花を育てよう！（2009/08）",
+   "type": "content",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Event/不思議な花を育てよう！/200908",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "不思議な花を育てよう！（2009/09）",
+   "type": "content",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Event/不思議な花を育てよう！/200909",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "不思議な花を育てよう！（2009/10）",
+   "type": "content",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Event/不思議な花を育てよう！/200910",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "不思議な花を育てよう！（2009/11）",
+   "type": "content",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Event/不思議な花を育てよう！/200911",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "不思議な花を育てよう！（2010/01）",
+   "type": "content",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Event/不思議な花を育てよう！/201001",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "不思議な花を育てよう！（2010/02）",
+   "type": "content",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Event/不思議な花を育てよう！/201002",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "不思議な花を育てよう！（2010/03）",
+   "type": "content",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Event/不思議な花を育てよう！/201003",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "不思議な花を育てよう！（2010/04）",
+   "type": "content",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Event/不思議な花を育てよう！/201004",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "不思議な花を育てよう！（2010/05）",
+   "type": "content",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Event/不思議な花を育てよう！/201005",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "不思議な花を育てよう！（2010/06）",
+   "type": "content",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Event/不思議な花を育てよう！/201006",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "不思議な花を育てよう！（2010/07）",
+   "type": "content",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Event/不思議な花を育てよう！/201007",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "不思議な花を育てよう！（2010/08）",
+   "type": "content",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Event/不思議な花を育てよう！/201008",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "不思議な花を育てよう！（2010/09）",
+   "type": "content",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Event/不思議な花を育てよう！/201009",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "不思議な花を育てよう！（2010/10）",
+   "type": "content",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Event/不思議な花を育てよう！/201010",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "不思議な花を育てよう！（2010/11）",
+   "type": "content",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Event/不思議な花を育てよう！/201011",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "不思議な花を育てよう！（2011/01）",
+   "type": "content",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Event/不思議な花を育てよう！/201101",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "不思議な花を育てよう！（2011/02）",
+   "type": "content",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Event/不思議な花を育てよう！/201102",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "不思議な花を育てよう！（2011/03）",
+   "type": "content",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Event/不思議な花を育てよう！/201103",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "不思議な花を育てよう！（2011/05）",
+   "type": "content",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Event/不思議な花を育てよう！/201105",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "不思議な花を育てよう！（2011/06）",
+   "type": "content",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Event/不思議な花を育てよう！/201106",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "不思議な花を育てよう！（2011/08）",
+   "type": "content",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Event/不思議な花を育てよう！/201108",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "不思議な花を育てよう！（2011/09）",
+   "type": "content",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Event/不思議な花を育てよう！/201109",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "不思議な花を育てよう！（2011/10）",
+   "type": "content",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Event/不思議な花を育てよう！/201110",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "不思議な花を育てよう！（2011/11）",
+   "type": "content",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Event/不思議な花を育てよう！/201111",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "不思議な花を育てよう！（2012/02）",
+   "type": "content",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Event/不思議な花を育てよう！/201202",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "不思議な花を育てよう！（2012/03）",
+   "type": "content",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Event/不思議な花を育てよう！/201203",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "不思議な花を育てよう！（2012/05）",
+   "type": "content",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Event/不思議な花を育てよう！/201205",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "不思議な花を育てよう！（2012/06）",
+   "type": "content",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Event/不思議な花を育てよう！/201206",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "乗り物登場記念",
+   "type": "content",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Event/乗り物登場記念",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "二人で過ごせる甘いひととき",
+   "type": "content",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Event/二人で過ごせる甘いひととき",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "亜空間で突然変異！ 新種ゼリッピと最深部に潜む何かを目撃せよ！",
+   "type": "content",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Event/亜空間で突然変異！ 新種ゼリッピと最深部に潜む何かを目撃せよ！",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "元祖！PIKA★PIKAビンゴ2019♪",
+   "type": "content",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Event/元祖！PIKA★PIKAビンゴ2019♪",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "再び！果報は寝て待て！5時間後のキセキ",
+   "type": "content",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Event/再び！果報は寝て待て！5時間後のキセキ",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "冬のTWハッピー27デイズ",
+   "type": "content",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Event/冬のTWハッピー27デイズ",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "冬のTWハッピー28デイズ",
+   "type": "content",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Event/冬のTWハッピー28デイズ",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "冬の「ダンジョン報酬+1」イベント",
+   "type": "content",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Event/冬の「ダンジョン報酬+1」イベント",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "初心者ヘルパールシアンの総テイルズ民救済イベント",
+   "type": "content",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Event/初心者ヘルパールシアンの総テイルズ民救済イベント",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "初級冒険者歓迎イベント",
+   "type": "content",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Event/初級冒険者歓迎イベント",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "劇場版「魔法少女まどか☆マギカ［新編］叛逆の物語」タイアップ",
+   "type": "content",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Event/劇場版「魔法少女まどか☆マギカ［新編］叛逆の物語」タイアップ",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "友達招待キャンペーン2018実施！",
+   "type": "content",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Event/友達招待キャンペーン2018実施！",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "夏のテイルズアップデートイベント",
+   "type": "content",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Event/夏のテイルズアップデートイベント",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "夏のテイルズウィーク",
+   "type": "content",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Event/夏のテイルズウィーク",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "夏のリアルタイム抽選イベント",
+   "type": "content",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Event/夏のリアルタイム抽選イベント",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "夏のリアルタイム抽選イベント2010",
+   "type": "content",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Event/夏のリアルタイム抽選イベント2010",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "夏のリアルタイム抽選＆夏のテイルズウィーク",
+   "type": "content",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Event/夏のリアルタイム抽選＆夏のテイルズウィーク",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "夏はこれから！猛烈「夏のテイルズウィーク」イベント",
+   "type": "content",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Event/夏はこれから！猛烈「夏のテイルズウィーク」イベント",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "夏を乗りきれ！テイルズウィーク2016開催！",
+   "type": "content",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Event/夏を乗りきれ！テイルズウィーク2016開催！",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "夏休みもテイルズ！トリプルサマーイベント",
+   "type": "content",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Event/夏休みもテイルズ！トリプルサマーイベント",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "大当たり祈願！「リアルタイム抽選イベント」",
+   "type": "content",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Event/大当たり祈願！「リアルタイム抽選イベント」",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "大当たり？！秋のリアルタイム抽選イベント",
+   "type": "content",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Event/大当たり？！秋のリアルタイム抽選イベント",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "女王様の剣闘大会",
+   "type": "content",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Event/女王様の剣闘大会",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "女王様の剣闘大会シーズン2",
+   "type": "content",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Event/女王様の剣闘大会シーズン2",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "女王様の剣闘大会シーズン3",
+   "type": "content",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Event/女王様の剣闘大会シーズン3",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "宝箱「嶺上開花」を期間限定発売",
+   "type": "content",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Event/宝箱「嶺上開花」を期間限定発売",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "寒さに負けるな！「年末年始のテイルズウィーク」イベント",
+   "type": "content",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Event/寒さに負けるな！「年末年始のテイルズウィーク」イベント",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "封印石をさがせ！",
+   "type": "content",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Event/封印石をさがせ！",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "巨人族の首長オーディン討伐指令！キャンペーン",
+   "type": "content",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Event/巨人族の首長オーディン討伐指令！キャンペーン",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "帰郷！カムバックイベント",
+   "type": "content",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Event/帰郷！カムバックイベント",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "年末年始はTW！「クリスマス･新年ハッピーアワー」イベント",
+   "type": "content",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Event/年末年始はTW！「クリスマス･新年ハッピーアワー」イベント",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "年末年始もテイルズウィーバー イベント２本立て！",
+   "type": "content",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Event/年末年始もテイルズウィーバー イベント２本立て！",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "年末年始宝箱「嶺上開花」改め「雪月風花」を期間限定販売",
+   "type": "content",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Event/年末年始宝箱「嶺上開花」改め「雪月風花」を期間限定販売",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "強者たる証明！「ダンジョン目標達成」イベント",
+   "type": "content",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Event/強者たる証明！「ダンジョン目標達成」イベント",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "必滅の地実装記念宝箱「消滅祈願」を販売",
+   "type": "content",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Event/必滅の地実装記念宝箱「消滅祈願」を販売",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "忍桜の里へ行こう！",
+   "type": "content",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Event/忍桜の里へ行こう！",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "忘却の地下墓所実装記念イベント",
+   "type": "content",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Event/忘却の地下墓所実装記念イベント",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "快刀乱麻を期間限定販売",
+   "type": "content",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Event/快刀乱麻を期間限定販売",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "新しく始める春かも、鴨!?",
+   "type": "content",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Event/新しく始める春かも、鴨!?",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "新たな”記憶”を力に！キャラ作成イベント",
+   "type": "content",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Event/新たな”記憶”を力に！キャラ作成イベント",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "新キャラクターノクターン実装記念宝箱「機械少年」を販売",
+   "type": "content",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Event/新キャラクターノクターン実装記念宝箱「機械少年」を販売",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "新キャラクターロアミニ実装記念宝箱「銀髪怪盗」を販売",
+   "type": "content",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Event/新キャラクターロアミニ実装記念宝箱「銀髪怪盗」を販売",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "新サーバー＆アナイス実装記念！キャンペーンイベント",
+   "type": "content",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Event/新サーバー＆アナイス実装記念！キャンペーンイベント",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "新学期イベント",
+   "type": "content",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Event/新学期イベント",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "新年の運だめし！？毎日くじを引いてアイテムをゲット！",
+   "type": "content",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Event/新年の運だめし！？毎日くじを引いてアイテムをゲット！",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "新年度応援キャンペーン",
+   "type": "content",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Event/新年度応援キャンペーン",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "新規も復帰も現役も！ホットサマー",
+   "type": "content",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Event/新規も復帰も現役も！ホットサマー",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "新規宝箱「破天荒」を期間限定",
+   "type": "content",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Event/新規宝箱「破天荒」を期間限定",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "明日天気にな〜れ",
+   "type": "content",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Event/明日天気にな〜れ",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "明日天気にな〜れ2008",
+   "type": "content",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Event/明日天気にな〜れ2008",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "星(ﾐﾙｷｰ)に願いを..★",
+   "type": "content",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Event/星(ﾐﾙｷｰ)に願いを..★",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "星に願いを☆ミルキーの大雨警報！？",
+   "type": "content",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Event/星に願いを☆ミルキーの大雨警報！？",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "春のTWハッピー21デイズ",
+   "type": "content",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Event/春のTWハッピー21デイズ",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "春のウェルカム＆カムバックイベント",
+   "type": "content",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Event/春のウェルカム＆カムバックイベント",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "春のフィーバーラッキーチャンスイベント",
+   "type": "content",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Event/春のフィーバーラッキーチャンスイベント",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "春のリアルタイム抽選イベント",
+   "type": "content",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Event/春のリアルタイム抽選イベント",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "春の週末バフイベント",
+   "type": "content",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Event/春の週末バフイベント",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "時を駆け抜けろ！テイルズ持久走2018！",
+   "type": "content",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Event/時を駆け抜けろ！テイルズ持久走2018！",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "時を駆け抜けろ！テイルズ時間の歯車！",
+   "type": "content",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Event/時を駆け抜けろ！テイルズ時間の歯車！",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "晩秋のリアルタイム抽選",
+   "type": "content",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Event/晩秋のリアルタイム抽選",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "暑さを乗り越えろ！テイルズ9デイズ！",
+   "type": "content",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Event/暑さを乗り越えろ！テイルズ9デイズ！",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "期間限定「越後屋サーバー」登場！！",
+   "type": "content",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Event/期間限定「越後屋サーバー」登場！！",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "未知なる力 ３次スキルを習得せよ！イベント",
+   "type": "content",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Event/未知なる力 ３次スキルを習得せよ！イベント",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "果報は寝て待て！5時間後のキセキ",
+   "type": "content",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Event/果報は寝て待て！5時間後のキセキ",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "果実イベント2012〜仲間と果実を収穫せよ！〜",
+   "type": "content",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Event/果実イベント2012〜仲間と果実を収穫せよ！〜",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "果物畑でこんにちは〜スイカくんと愉快な仲間達〜",
+   "type": "content",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Event/果物畑でこんにちは〜スイカくんと愉快な仲間達〜",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "果物畑でこんにちは〜ストロベリ子生誕祭〜",
+   "type": "content",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Event/果物畑でこんにちは〜ストロベリ子生誕祭〜",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "桃栗三年柿八年と言うけれど…？",
+   "type": "content",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Event/桃栗三年柿八年と言うけれど…？",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "梅雨を吹っ飛ばせ！『明日天気にな〜れ2010』",
+   "type": "content",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Event/梅雨を吹っ飛ばせ！『明日天気にな〜れ2010』",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "梅雨を吹っ飛ばせ！『明日天気にな〜れ2011』",
+   "type": "content",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Event/梅雨を吹っ飛ばせ！『明日天気にな〜れ2011』",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "正月イベント2012〜新年を占え！ あなたの選ぶ道は？〜",
+   "type": "content",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Event/正月イベント2012〜新年を占え！ あなたの選ぶ道は？〜",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "残暑に負けるな！リアルタイム抽選イベント",
+   "type": "content",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Event/残暑に負けるな！リアルタイム抽選イベント",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "水晶玉に思いを込めて",
+   "type": "content",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Event/水晶玉に思いを込めて",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "水着アバター宝箱「水魚之交」を期間限定で販売",
+   "type": "content",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Event/水着アバター宝箱「水魚之交」を期間限定で販売",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "灰と幻想のグリムガル×Talesweaverタイアップ",
+   "type": "content",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Event/灰と幻想のグリムガル×Talesweaverタイアップ",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "灼眼のシャナ×テイルズタイアップイベント",
+   "type": "content",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Event/灼眼のシャナ×テイルズタイアップイベント",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "熱い6週間！「テイルズウィーク2017」イベント",
+   "type": "content",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Event/熱い6週間！「テイルズウィーク2017」イベント",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "猛烈報酬祭り「ダンジョン報酬+1」イベント実施！！",
+   "type": "content",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Event/猛烈報酬祭り「ダンジョン報酬+1」イベント実施！！",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "猫のお願い",
+   "type": "content",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Event/猫のお願い",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "異次元の侵略者＜殲滅編＞",
+   "type": "content",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Event/異次元の侵略者＜殲滅編＞",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "異次元の侵略者＜深謀編＞",
+   "type": "content",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Event/異次元の侵略者＜深謀編＞",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "異次元の侵略者＜遁走編＞",
+   "type": "content",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Event/異次元の侵略者＜遁走編＞",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "目指せNo.1！水着リーチェコンテスト！",
+   "type": "content",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Event/目指せNo.1！水着リーチェコンテスト！",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "目指せ☆釣り王！",
+   "type": "content",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Event/目指せ☆釣り王！",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "真・こどもの日プレゼント",
+   "type": "content",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Event/真・こどもの日プレゼント",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "真夏の24時間リアルタイム抽選",
+   "type": "content",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Event/真夏の24時間リアルタイム抽選",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "真夏の果実イベント〜スイカくん外に出る〜",
+   "type": "content",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Event/真夏の果実イベント〜スイカくん外に出る〜",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "祝★9周年イベント 〜ショップアイテム大放出！〜",
+   "type": "content",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Event/祝★9周年イベント 〜ショップアイテム大放出！〜",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "祝★9周年イベント 〜猫の秘境温泉発掘隊！〜",
+   "type": "content",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Event/祝★9周年イベント 〜猫の秘境温泉発掘隊！〜",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "祝福の町イベント",
+   "type": "content",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Event/祝福の町イベント",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "祝！200万ID突破記念リアルタイム抽選会",
+   "type": "content",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Event/祝！200万ID突破記念リアルタイム抽選会",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "秋だ！ゼリッピだ！ゼリッピ運動会",
+   "type": "content",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Event/秋だ！ゼリッピだ！ゼリッピ運動会",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "秋のTWハッピー20デイズ",
+   "type": "content",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Event/秋のTWハッピー20デイズ",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "秋のTWハッピー21デイズ",
+   "type": "content",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Event/秋のTWハッピー21デイズ",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "秋のTWハッピー26デイズ",
+   "type": "content",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Event/秋のTWハッピー26デイズ",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "秋の始まりはTWチケット！「秋のテイルズチケット」",
+   "type": "content",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Event/秋の始まりはTWチケット！「秋のテイルズチケット」",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "第4回レリック装備成長イベント：ディルウェンとレリックの成長",
+   "type": "content",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Event/第4回レリック装備成長イベント：ディルウェンとレリックの成長",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "経験値○○倍！？石焼き芋リターンズ！",
+   "type": "content",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Event/経験値○○倍！？石焼き芋リターンズ！",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "美女怪盗の登場",
+   "type": "content",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Event/美女怪盗の登場",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "育成イベント〜残りの夏はレベルを上げて乗りきろう！〜",
+   "type": "content",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Event/育成イベント〜残りの夏はレベルを上げて乗りきろう！〜",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "虎トラ寅！テイルズのお正月2010",
+   "type": "content",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Event/虎トラ寅！テイルズのお正月2010",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "お正月スペシャル第2弾!",
+   "type": "content",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Event/虎トラ寅！テイルズのお正月2010/お正月スペシャル第2弾!",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "討伐イベント 〜狩って狩ってかりまくれ！〜",
+   "type": "content",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Event/討伐イベント 〜狩って狩ってかりまくれ！〜",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "謎の封印箱",
+   "type": "content",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Event/謎の封印箱",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "贈り物もゴールデン!?",
+   "type": "content",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Event/贈り物もゴールデン!?",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "越後屋のワクワク巾着",
+   "type": "content",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Event/越後屋のワクワク巾着",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "越後屋のワクワク巾着2011",
+   "type": "content",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Event/越後屋のワクワク巾着2011",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "越後屋のワクワク巾着2011秋",
+   "type": "content",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Event/越後屋のワクワク巾着2011秋",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "越後屋のワクワク巾着2012",
+   "type": "content",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Event/越後屋のワクワク巾着2012",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "追加挑戦！ダンジョン突撃イベント",
+   "type": "content",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Event/追加挑戦！ダンジョン突撃イベント",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "週末の装備強化半額セール",
+   "type": "content",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Event/週末の装備強化半額セール",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "週末はテイルズ！秋のテイルズウィーク！",
+   "type": "content",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Event/週末はテイルズ！秋のテイルズウィーク！",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "靴に込めるは疾風の力!?",
+   "type": "content",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Event/靴に込めるは疾風の力!?",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "頭上はビアヌの通り道!?",
+   "type": "content",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Event/頭上はビアヌの通り道!?",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "風船？新モンスター？パパンッと風船割りイベント！",
+   "type": "content",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Event/風船？新モンスター？パパンッと風船割りイベント！",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "食欲の秋には危険がいっぱい!?",
+   "type": "content",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Event/食欲の秋には危険がいっぱい!?",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "鬼哭の城三の丸マップ公開記念",
+   "type": "content",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Event/鬼哭の城三の丸マップ公開記念",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "Lv01〜10",
+   "type": "monster",
+   "freshness": "時期不明",
+   "reason": "一覧ページのため単体実体にせず集約として資料棚",
+   "source": "Lv/01〜10",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "Lv105〜",
+   "type": "monster",
+   "freshness": "時期不明",
+   "reason": "一覧ページのため単体実体にせず集約として資料棚",
+   "source": "Lv/105〜",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "Lv11〜20",
+   "type": "monster",
+   "freshness": "時期不明",
+   "reason": "一覧ページのため単体実体にせず集約として資料棚",
+   "source": "Lv/11〜20",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "Lv125〜",
+   "type": "monster",
+   "freshness": "時期不明",
+   "reason": "一覧ページのため単体実体にせず集約として資料棚",
+   "source": "Lv/125〜",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "Lv145〜",
+   "type": "monster",
+   "freshness": "時期不明",
+   "reason": "一覧ページのため単体実体にせず集約として資料棚",
+   "source": "Lv/145〜",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "Lv165〜",
+   "type": "monster",
+   "freshness": "時期不明",
+   "reason": "一覧ページのため単体実体にせず集約として資料棚",
+   "source": "Lv/165〜",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "Lv21〜30",
+   "type": "monster",
+   "freshness": "時期不明",
+   "reason": "一覧ページのため単体実体にせず集約として資料棚",
+   "source": "Lv/21〜30",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "Lv31〜40",
+   "type": "monster",
+   "freshness": "時期不明",
+   "reason": "一覧ページのため単体実体にせず集約として資料棚",
+   "source": "Lv/31〜40",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "Lv41〜50",
+   "type": "monster",
+   "freshness": "時期不明",
+   "reason": "一覧ページのため単体実体にせず集約として資料棚",
+   "source": "Lv/41〜50",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "Lv51〜60",
+   "type": "monster",
+   "freshness": "時期不明",
+   "reason": "一覧ページのため単体実体にせず集約として資料棚",
+   "source": "Lv/51〜60",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "Lv61〜70",
+   "type": "monster",
+   "freshness": "時期不明",
+   "reason": "一覧ページのため単体実体にせず集約として資料棚",
+   "source": "Lv/61〜70",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "Lv71〜",
+   "type": "monster",
+   "freshness": "時期不明",
+   "reason": "一覧ページのため単体実体にせず集約として資料棚",
+   "source": "Lv/71〜",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "Lv?",
+   "type": "monster",
+   "freshness": "時期不明",
+   "reason": "一覧ページのため単体実体にせず集約として資料棚",
+   "source": "Lv/?",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "CP,CP_Boss,Quest",
+   "type": "monster",
+   "freshness": "時期不明",
+   "reason": "一覧ページのため単体実体にせず集約として資料棚",
+   "source": "Lv/CP,CP_Boss,Quest",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "モンスター50音順一覧（あ行）",
+   "type": "monster",
+   "freshness": "時期不明",
+   "reason": "一覧ページのため単体実体にせず集約として資料棚",
+   "source": "Lv/モンスター50音順一覧/あ",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "モンスター50音順一覧（か行）",
+   "type": "monster",
+   "freshness": "時期不明",
+   "reason": "一覧ページのため単体実体にせず集約として資料棚",
+   "source": "Lv/モンスター50音順一覧/か",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "モンスター50音順一覧（さ行）",
+   "type": "monster",
+   "freshness": "時期不明",
+   "reason": "一覧ページのため単体実体にせず集約として資料棚",
+   "source": "Lv/モンスター50音順一覧/さ",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "モンスター50音順一覧（た行）",
+   "type": "monster",
+   "freshness": "時期不明",
+   "reason": "一覧ページのため単体実体にせず集約として資料棚",
+   "source": "Lv/モンスター50音順一覧/た",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "モンスター50音順一覧（な行）",
+   "type": "monster",
+   "freshness": "時期不明",
+   "reason": "一覧ページのため単体実体にせず集約として資料棚",
+   "source": "Lv/モンスター50音順一覧/な",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "モンスター50音順一覧（は行）",
+   "type": "monster",
+   "freshness": "時期不明",
+   "reason": "一覧ページのため単体実体にせず集約として資料棚",
+   "source": "Lv/モンスター50音順一覧/は",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "モンスター50音順一覧（ま行）",
+   "type": "monster",
+   "freshness": "時期不明",
+   "reason": "一覧ページのため単体実体にせず集約として資料棚",
+   "source": "Lv/モンスター50音順一覧/ま",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "モンスター50音順一覧（や行）",
+   "type": "monster",
+   "freshness": "時期不明",
+   "reason": "一覧ページのため単体実体にせず集約として資料棚",
+   "source": "Lv/モンスター50音順一覧/や",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "時間湧きモンスター",
+   "type": "monster",
+   "freshness": "時期不明",
+   "reason": "一覧ページのため単体実体にせず集約として資料棚",
+   "source": "Lv/時間湧きモンスター",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "時間湧きモンスター（Episode 2）",
+   "type": "monster",
+   "freshness": "時期不明",
+   "reason": "一覧ページのため単体実体にせず集約として資料棚",
+   "source": "Lv/時間湧きモンスター（Episode 2）",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "種族別一覧（1）",
+   "type": "monster",
+   "freshness": "時期不明",
+   "reason": "一覧ページのため単体実体にせず集約として資料棚",
+   "source": "Lv/種族別一覧/1",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "種族別一覧（2）",
+   "type": "monster",
+   "freshness": "時期不明",
+   "reason": "一覧ページのため単体実体にせず集約として資料棚",
+   "source": "Lv/種族別一覧/2",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "種族別一覧（3）",
+   "type": "monster",
+   "freshness": "時期不明",
+   "reason": "一覧ページのため単体実体にせず集約として資料棚",
+   "source": "Lv/種族別一覧/3",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "種族別一覧（4）",
+   "type": "monster",
+   "freshness": "時期不明",
+   "reason": "一覧ページのため単体実体にせず集約として資料棚",
+   "source": "Lv/種族別一覧/4",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "種族別一覧（5）",
+   "type": "monster",
+   "freshness": "時期不明",
+   "reason": "一覧ページのため単体実体にせず集約として資料棚",
+   "source": "Lv/種族別一覧/5",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "種族別一覧（6）",
+   "type": "monster",
+   "freshness": "時期不明",
+   "reason": "一覧ページのため単体実体にせず集約として資料棚",
+   "source": "Lv/種族別一覧/6",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "複合攻撃モンスター",
+   "type": "monster",
+   "freshness": "時期不明",
+   "reason": "一覧ページのため単体実体にせず集約として資料棚",
+   "source": "Lv/複合攻撃モンスター",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "魔法攻撃モンスター",
+   "type": "monster",
+   "freshness": "時期不明",
+   "reason": "一覧ページのため単体実体にせず集約として資料棚",
+   "source": "Lv/魔法攻撃モンスター",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "魔法攻撃モンスター（Episode 2）",
+   "type": "monster",
+   "freshness": "時期不明",
+   "reason": "一覧ページのため単体実体にせず集約として資料棚",
+   "source": "Lv/魔法攻撃モンスター（Episode 2）",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "MAP",
+   "type": "place",
+   "freshness": "時期不明",
+   "reason": "一覧ページのため単体実体にせず集約として資料棚",
+   "source": "MAP",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "テキスト版",
+   "type": "place",
+   "freshness": "時期不明",
+   "reason": "一覧ページのため単体実体にせず集約として資料棚",
+   "source": "MAP/テキスト版",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "CP_エシェルト",
+   "type": "monster",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Monster/CP_エシェルト",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "Official_サマーウィング",
+   "type": "monster",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Monster/Official_サマーウィング",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "Official_ユキダルマン",
+   "type": "monster",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Monster/Official_ユキダルマン",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "クリムゾン壱号機",
+   "type": "monster",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Monster/クリムゾン壱号機",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "グリポン",
+   "type": "monster",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Monster/グリポン",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "慟哭_慟哭のゼリッピ",
+   "type": "monster",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Monster/慟哭_慟哭のゼリッピ",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "黄金_ポイド",
+   "type": "monster",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Monster/黄金_ポイド",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "NPC好感度リスト",
+   "type": "npc",
+   "freshness": "時期不明",
+   "reason": "一覧ページのため単体実体にせず集約として資料棚",
+   "source": "NPC好感度リスト",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "NPC一覧（その他地域）",
+   "type": "npc",
+   "freshness": "時期不明",
+   "reason": "一覧ページのため単体実体にせず集約として資料棚",
+   "source": "NPC好感度リスト/その他",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "幼いクロエ",
+   "type": "npc",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "NPC好感度リスト/その他/幼いクロエ",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "幼いジョシュア",
+   "type": "npc",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "NPC好感度リスト/その他/幼いジョシュア",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "幼いランジエ",
+   "type": "npc",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "NPC好感度リスト/その他/幼いランジエ",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "List",
+   "type": "quest",
+   "freshness": "資料（精度：中）",
+   "reason": "一覧ページのため単体実体にせず集約として資料棚",
+   "source": "Quest/List",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "Skill",
+   "type": "skill",
+   "freshness": "時期不明",
+   "reason": "一覧ページのため単体実体にせず集約として資料棚",
+   "source": "Skill",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "3次スキル",
+   "type": "skill",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Skill/3次スキル",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "Game 2",
+   "type": "system",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "TWFAQ/Game/2",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "初心者向けFAQ",
+   "type": "system",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "TWFAQ/Game/初心者向けFAQ",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "よくある質問",
+   "type": "system",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "TWFAQ/よくある質問",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "システム",
+   "type": "system",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "TWFAQ/システム",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "テストサーバー",
+   "type": "資料",
+   "freshness": "旧情報（資料）",
+   "reason": "旧情報（資料）のため資料棚",
+   "source": "Update/韓国/テストサーバー",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "過去ログ（韓国テストサーバー）",
+   "type": "資料",
+   "freshness": "旧情報（資料）",
+   "reason": "旧情報（資料）のため資料棚",
+   "source": "Update/韓国/テストサーバー/過去ログ",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "本サーバー",
+   "type": "資料",
+   "freshness": "旧情報（資料）",
+   "reason": "旧情報（資料）のため資料棚",
+   "source": "Update/韓国/本サーバー",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "過去ログ（韓国本サーバー）",
+   "type": "資料",
+   "freshness": "旧情報（資料）",
+   "reason": "旧情報（資料）のため資料棚",
+   "source": "Update/韓国/本サーバー/過去ログ",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "韓国Update情報",
+   "type": "資料",
+   "freshness": "旧情報（資料）",
+   "reason": "旧情報（資料）のため資料棚",
+   "source": "Update/韓国Update情報",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "Ver3.38の詳細",
+   "type": "資料",
+   "freshness": "旧情報（資料）",
+   "reason": "旧情報（資料）のため資料棚",
+   "source": "Ver3.38の詳細",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "Ver3.50の詳細",
+   "type": "資料",
+   "freshness": "旧情報（資料）",
+   "reason": "旧情報（資料）のため資料棚",
+   "source": "Ver3.50の詳細",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "Ver3.51の詳細",
+   "type": "資料",
+   "freshness": "旧情報（資料）",
+   "reason": "旧情報（資料）のため資料棚",
+   "source": "Ver3.51の詳細",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "Ver3.52の詳細",
+   "type": "資料",
+   "freshness": "旧情報（資料）",
+   "reason": "旧情報（資料）のため資料棚",
+   "source": "Ver3.52の詳細",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "Ver3.68の詳細",
+   "type": "資料",
+   "freshness": "旧情報（資料）",
+   "reason": "旧情報（資料）のため資料棚",
+   "source": "Ver3.68の詳細",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "Ver3.69の詳細",
+   "type": "資料",
+   "freshness": "旧情報（資料）",
+   "reason": "旧情報（資料）のため資料棚",
+   "source": "Ver3.69の詳細",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "Ver3.79の詳細",
+   "type": "資料",
+   "freshness": "旧情報（資料）",
+   "reason": "旧情報（資料）のため資料棚",
+   "source": "Ver3.79の詳細",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "Ver3.80の詳細",
+   "type": "資料",
+   "freshness": "旧情報（資料）",
+   "reason": "旧情報（資料）のため資料棚",
+   "source": "Ver3.80の詳細",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "Ver3.83の詳細",
+   "type": "資料",
+   "freshness": "旧情報（資料）",
+   "reason": "旧情報（資料）のため資料棚",
+   "source": "Ver3.83の詳細",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "Ver3.85の詳細",
+   "type": "資料",
+   "freshness": "旧情報（資料）",
+   "reason": "旧情報（資料）のため資料棚",
+   "source": "Ver3.85の詳細",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "Ver3.90の詳細",
+   "type": "資料",
+   "freshness": "旧情報（資料）",
+   "reason": "旧情報（資料）のため資料棚",
+   "source": "Ver3.90の詳細",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "Ver4.03の詳細",
+   "type": "資料",
+   "freshness": "旧情報（資料）",
+   "reason": "旧情報（資料）のため資料棚",
+   "source": "Ver4.03の詳細",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "Ver4.04の詳細",
+   "type": "資料",
+   "freshness": "旧情報（資料）",
+   "reason": "旧情報（資料）のため資料棚",
+   "source": "Ver4.04の詳細",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "Ver4.12の詳細",
+   "type": "資料",
+   "freshness": "旧情報（資料）",
+   "reason": "旧情報（資料）のため資料棚",
+   "source": "Ver4.12の詳細",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "Ver4.20の詳細",
+   "type": "資料",
+   "freshness": "旧情報（資料）",
+   "reason": "旧情報（資料）のため資料棚",
+   "source": "Ver4.20の詳細",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "Ver4.29の詳細",
+   "type": "資料",
+   "freshness": "旧情報（資料）",
+   "reason": "旧情報（資料）のため資料棚",
+   "source": "Ver4.29の詳細",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "Ver4.32の詳細",
+   "type": "資料",
+   "freshness": "旧情報（資料）",
+   "reason": "旧情報（資料）のため資料棚",
+   "source": "Ver4.32の詳細",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "Ver4.36の詳細",
+   "type": "資料",
+   "freshness": "旧情報（資料）",
+   "reason": "旧情報（資料）のため資料棚",
+   "source": "Ver4.36の詳細",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "Ver4.40の詳細",
+   "type": "資料",
+   "freshness": "旧情報（資料）",
+   "reason": "旧情報（資料）のため資料棚",
+   "source": "Ver4.40の詳細",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "Ver4.44の詳細",
+   "type": "資料",
+   "freshness": "旧情報（資料）",
+   "reason": "旧情報（資料）のため資料棚",
+   "source": "Ver4.44の詳細",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "Ver4.45の詳細",
+   "type": "資料",
+   "freshness": "旧情報（資料）",
+   "reason": "旧情報（資料）のため資料棚",
+   "source": "Ver4.45の詳細",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "Ver4.51の詳細",
+   "type": "資料",
+   "freshness": "旧情報（資料）",
+   "reason": "旧情報（資料）のため資料棚",
+   "source": "Ver4.51の詳細",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "Ver4.55の詳細",
+   "type": "資料",
+   "freshness": "旧情報（資料）",
+   "reason": "旧情報（資料）のため資料棚",
+   "source": "Ver4.55の詳細",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "Ver4.57の詳細",
+   "type": "資料",
+   "freshness": "旧情報（資料）",
+   "reason": "旧情報（資料）のため資料棚",
+   "source": "Ver4.57の詳細",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "Ver4.58の詳細",
+   "type": "資料",
+   "freshness": "旧情報（資料）",
+   "reason": "旧情報（資料）のため資料棚",
+   "source": "Ver4.58の詳細",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "【旧情報】",
+   "type": "資料",
+   "freshness": "旧情報（資料）",
+   "reason": "旧情報（資料）のため資料棚",
+   "source": "【旧情報】",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "Chapter",
+   "type": "資料",
+   "freshness": "旧情報（資料）",
+   "reason": "旧情報（資料）のため資料棚",
+   "source": "【旧情報】/Chapter",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "クライデン平原",
+   "type": "資料",
+   "freshness": "旧情報（資料）",
+   "reason": "旧情報（資料）のため資料棚",
+   "source": "【旧情報】/Field/クライデン平原",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "セルバス平原",
+   "type": "資料",
+   "freshness": "旧情報（資料）",
+   "reason": "旧情報（資料）のため資料棚",
+   "source": "【旧情報】/Field/セルバス平原",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "パレンシア海岸",
+   "type": "資料",
+   "freshness": "旧情報（資料）",
+   "reason": "旧情報（資料）のため資料棚",
+   "source": "【旧情報】/Field/パレンシア海岸",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "ペナイン森",
+   "type": "資料",
+   "freshness": "旧情報（資料）",
+   "reason": "旧情報（資料）のため資料棚",
+   "source": "【旧情報】/Field/ペナイン森",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "囁きの海岸",
+   "type": "資料",
+   "freshness": "旧情報（資料）",
+   "reason": "旧情報（資料）のため資料棚",
+   "source": "【旧情報】/Field/囁きの海岸",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "Ver6.01で撤去されたクエスト",
+   "type": "資料",
+   "freshness": "旧情報（資料）",
+   "reason": "旧情報（資料）のため資料棚",
+   "source": "【旧情報】/Quest/Ver6.01で撤去されたクエスト",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "アイテムショップ",
+   "type": "system",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "アイテムショップ",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "アスガルドから来られた方へ",
+   "type": "system",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "アスガルドから来られた方へ",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "クリスマスイベント2013 〜☆クリスマスの奇跡☆〜",
+   "type": "content",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "クリスマスイベント2013 〜☆クリスマスの奇跡☆〜",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "シルバースカル",
+   "type": "system",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "シルバースカル",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "ゼリッP交換所",
+   "type": "system",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "ゼリッP交換所",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "チュートリアル",
+   "type": "system",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "チュートリアル",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "バグの歴史",
+   "type": "資料",
+   "freshness": "旧情報（資料）",
+   "reason": "旧情報（資料）のため資料棚",
+   "source": "バグの歴史",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "争奪戦",
+   "type": "content",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "ミニゲーム/アバンドンロード/争奪戦",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "イフリート討伐依頼クエスト",
+   "type": "content",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "ミニゲーム/イフリート討伐依頼クエスト",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "クラブダンジョン掲示板",
+   "type": "content",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "ミニゲーム/クラブダンジョン掲示板",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "サーペントの巣窟",
+   "type": "content",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "ミニゲーム/サーペントの巣窟",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "ネオテシス",
+   "type": "content",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "ミニゲーム/ネオテシス",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "ネオテシス 1",
+   "type": "content",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "ミニゲーム/ネオテシス/1",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "ネオテシス 2",
+   "type": "content",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "ミニゲーム/ネオテシス/2",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "ネミルのガーディアン",
+   "type": "content",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "ミニゲーム/ネミルのガーディアン",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "夜明けの塔",
+   "type": "content",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "ミニゲーム/夜明けの塔",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "封印された宮殿",
+   "type": "content",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "ミニゲーム/封印された宮殿",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "恐怖の家グリッド",
+   "type": "content",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "ミニゲーム/恐怖の家グリッド",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "星の戦場",
+   "type": "content",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "ミニゲーム/星の戦場",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "星の戦場：変更履歴",
+   "type": "content",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "ミニゲーム/星の戦場/変更履歴",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "最後の祝祭",
+   "type": "content",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "ミニゲーム/最後の祝祭",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "試験の塔",
+   "type": "content",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "ミニゲーム/試験の塔",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "龍泉郷釣り大会クエスト",
+   "type": "content",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "ミニゲーム/龍泉郷釣り大会クエスト",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "モンスターブック旧",
+   "type": "資料",
+   "freshness": "旧情報（資料）",
+   "reason": "旧情報（資料）のため資料棚",
+   "source": "モンスターブック旧",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "バージョン情報",
+   "type": "skill",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "ルーンマスター/バージョン情報",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "業績：ソウルリンク",
+   "type": "skill",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "ルーンマスター/業績/ソウルリンク",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "師弟システム",
+   "type": "system",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "師弟システム",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "強化成功率データ",
+   "type": "system",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "強化成功率データ",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "修理費",
+   "type": "system",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "検証/修理費",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "取得経験値",
+   "type": "system",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "検証/取得経験値",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "取得経験値Lv001-020",
+   "type": "system",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "検証/取得経験値Lv001-020",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "合成検証まとめ",
+   "type": "system",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "検証/合成検証まとめ",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "重量あたりの価格",
+   "type": "system",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "検証/重量あたりの価格",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "職業",
+   "type": "content",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "職業",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "盗賊カノープス",
+   "type": "content",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "職業/盗賊カノープス",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "賢者アイリ",
+   "type": "content",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "職業/賢者アイリ",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "騎士ヒルトルード",
+   "type": "content",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "職業/騎士ヒルトルード",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "魔導士ブラウベルト",
+   "type": "content",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "職業/魔導士ブラウベルト",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "びっくり箱",
+   "subcategory": "ランダムボックス",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Item/Random/びっくり箱",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "謎のプレゼント箱",
+   "subcategory": "ランダムボックス",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Item/Random/謎のプレゼント箱",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "鬼武者の葛篭",
+   "subcategory": "ランダムボックス",
+   "freshness": "旧情報",
+   "reason": "鮮度が旧情報のため資料棚（ビュー生成しない）",
+   "source": "Item/Random/鬼武者の葛篭",
+   "snapshot": "2026-11-04"
+  },
+  {
+   "name": "収集品",
+   "type": "資料",
+   "freshness": "旧情報（資料）",
+   "reason": "旧情報（資料）のため資料棚",
+   "source": "【旧情報】/Item/その他/収集品",
+   "snapshot": "2026-11-04"
+  }
+ ],
+ "count": 631
+}
