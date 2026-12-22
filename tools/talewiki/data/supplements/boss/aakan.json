@@ -1,0 +1,43 @@
+{
+  "boss": "アーカン",
+  "content": "アークロン地下要塞",
+  "priority": 2,
+  "talewiki_page": "Monster/アーカン",
+  "checked_at": "2026-12-11",
+  "fields": {
+    "hp": {
+      "status": "no_info",
+      "note": "情報なし（2026-12-11確認）。日本公式・韓国公式ともボスHP絶対値は公開されておらず（告知は入場条件・報酬・手順が中心で、HPは上下修正の定性・割合表現だけである）、VIP Wiki確認ページにもHP数値の記載がない。推定値は使わない。"
+    },
+    "attack_patterns": {
+      "status": "no_info",
+      "note": "情報なし（2026-12-11確認）"
+    },
+    "hp_phase_changes": {
+      "status": "no_info",
+      "note": "情報なし（2026-12-11確認）"
+    },
+    "gimmicks_countermeasures": {
+      "status": "no_info",
+      "note": "情報なし（2026-12-11確認）"
+    },
+    "notes": {
+      "status": "found",
+      "items": [
+        {
+          "text": "14:30と21:30にアークロン要塞で行われるレイド。攻撃すれば最低1個の報酬が得られ、与ダメージに応じて報酬が増える（最大8個、現実的には5個までとされる）",
+          "provenance": {
+            "source_type": "VIP Wiki",
+            "url": "https://erumisutoburvip.swiki.jp/index.php?cmd=source&page=%E3%82%A2%E3%83%BC%E3%82%AB%E3%83%B3",
+            "retrieved_at": "2026-12-11"
+          },
+          "needs_verification": true
+        }
+      ]
+    }
+  },
+  "sources_checked": [
+    "https://erumisutoburvip.swiki.jp/index.php?cmd=source&page=%E3%82%A2%E3%83%BC%E3%82%AB%E3%83%B3"
+  ],
+  "notes": "VIP Wikiページ内に戦闘内容の記載がない。攻撃パターン・フェーズ・ギミックは情報がない。"
+}

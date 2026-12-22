@@ -1,0 +1,793 @@
+{
+ "generatedAt": "2026-12-22",
+ "note": "略語alias。スナップショット再生成時に aliases.jsonl へマージすること。confidence=single は単一出典のため参考扱い。",
+ "sources": {
+  "B1": {
+   "name": "ブログ zのこと",
+   "observed": "2026-10-03",
+   "url": "https://zchan.doorblog.jp/archives/2026-10-03.html"
+  },
+  "C1": {
+   "name": "chamomile Wiki ネニャフル講義（LP＝ラーニングポイント／親密度）",
+   "observed": "2026-12-22",
+   "url": "https://wikiwiki.jp/chamomile-tw/%E3%83%8D%E3%83%83%E3%83%8B%E3%83%A3%E3%83%95%E3%83%AB%E8%AC%9B%E7%BE%A9"
+  },
+  "N1": {
+   "name": "note 復帰記事",
+   "observed": "2026-12-21",
+   "url": "https://note.com/kkzk_sosyage/n/n8db0dfb23b0d"
+  },
+  "N2": {
+   "name": "note 初心者・復帰者さん向け雑記",
+   "observed": "2026-09-11",
+   "url": "https://note.com/mimei_tw/n/nf8a5100430ee"
+  },
+  "O1": {
+   "name": "公式 2026-06-17アップデート",
+   "observed": "2026-06-17",
+   "url": "https://talesweaver.nexon.co.jp/notice/newest.aspx?no=155031"
+  },
+  "O10": {
+   "name": "公式 TP増量パッケージ限定販売のお知らせ（テイルズポイント(TP)）",
+   "observed": "2026-10-28",
+   "url": "https://talesweaver.nexon.co.jp/notice/notice.aspx?no=155117"
+  },
+  "O11": {
+   "name": "公式 期間限定アイテム「改・跳躍パッケージ」販売についてのお知らせ",
+   "observed": "2026-09-02",
+   "url": "http://talesweaver.nexon.co.jp/notice/notice.aspx?no=155074&p=2"
+  },
+  "O12": {
+   "name": "公式 バーニングラッシュイベントのお知らせ（共通スキル正式名・ライゾシンボリックカフス・付加オプション）",
+   "observed": "2026-09-02",
+   "url": "http://talesweaver.nexon.co.jp/notice/event.aspx?no=155076"
+  },
+  "O14": {
+   "name": "公式自由掲示板 ジョシュアは何型がいいですか？（Sエンチャ／Iエンチャ使用例）",
+   "observed": "2026-03-23",
+   "url": "http://talesweaver.nexon.co.jp/community/freeboard/detail.aspx?sort=0&viewnm=20&no=10349&p=4"
+  },
+  "O15": {
+   "name": "公式 バーニングラッシュイベントのお知らせ（マスタリー表示）",
+   "observed": "2026-04-01",
+   "url": "https://talesweaver.nexon.co.jp/notice/event.aspx?no=154954"
+  },
+  "O16": {
+   "name": "公式 改・跳躍パッケージ販売のお知らせ（共通スキル正式名一覧）",
+   "observed": "2026-09-02",
+   "url": "http://talesweaver.nexon.co.jp/notice/newest.aspx?no=155074&p=4"
+  },
+  "O17": {
+   "name": "公式質問掲示板 現代の火力の出し方を教えて！（共通スキル略称使用例）",
+   "observed": "2025-10-05",
+   "url": "http://talesweaver.nexon.co.jp/community/qa/detail.aspx?sort=0&viewnm=20&no=10222&p=5"
+  },
+  "O18": {
+   "name": "公式 装備強化システムリニューアル第3弾！（継承呪文書）",
+   "observed": "2026-12-22",
+   "url": "https://talesweaver.nexon.co.jp:443/notice/notice.aspx?no=148884"
+  },
+  "O2": {
+   "name": "公式 2026-09-02アップデート",
+   "observed": "2026-09-02",
+   "url": "http://talesweaver.nexon.co.jp/notice/update.aspx?no=155082"
+  },
+  "O3": {
+   "name": "公式 22周年イベント",
+   "observed": "2026-04-01",
+   "url": "http://talesweaver.nexon.co.jp/notice/event.aspx?no=154955"
+  },
+  "O4": {
+   "name": "公式 特別宝箱「ミネの財宝ボックス」（ユキダルマン族の特製ポーション／イルミネーション祭りのドリンク）",
+   "observed": "2026-04-01",
+   "url": "https://talesweaver.nexon.co.jp/notice/notice.aspx?no=154961"
+  },
+  "O5": {
+   "name": "公式 水曜特別定期コンテンツ「水曜日の異変」（守護者のためのポーション）",
+   "observed": "2017-06-21",
+   "url": "https://talesweaver.nexon.co.jp/notice/notice.aspx?no=148833"
+  },
+  "O6": {
+   "name": "公式 ランダム型宝箱アイテム（アビリティマジックルーレット）",
+   "observed": "2026-12-02",
+   "url": "https://talesweaver.nexon.co.jp/itemshop/random02.aspx"
+  },
+  "O7": {
+   "name": "公式質問掲示板 熊アナイスでのバーニング（アクィ使用例）",
+   "observed": "2026-09-20",
+   "url": "https://talesweaver.nexon.co.jp/community/qa/detail.aspx?no=10506"
+  },
+  "O8": {
+   "name": "公式 開発者ノート レリックの拡張と新規レリック強化システム",
+   "observed": "2025-08-13",
+   "url": "http://talesweaver.nexon.co.jp/notice/newest.aspx?no=154814&p=16"
+  },
+  "O9": {
+   "name": "公式 テイルズパス 2026 Season8販売のお知らせ（TP消費）",
+   "observed": "2026-12-02",
+   "url": "http://talesweaver.nexon.co.jp/notice/notice.aspx?no=155143"
+  },
+  "P1": {
+   "name": "PixelWatch指示（2026-12-22）",
+   "observed": "2026-12-22",
+   "url": "https://github.com/firstTimeFreeNow/UDM/pull/42"
+  },
+  "R1": {
+   "name": "PR #42レビュー指摘",
+   "observed": "2026-12-21",
+   "url": "https://github.com/firstTimeFreeNow/UDM/pull/42#pullrequestreview-6440393267"
+  },
+  "S1": {
+   "name": "したらば テイルズ総合雑談スレ Part33",
+   "observed": "2026-12-21",
+   "url": "https://jbbs.shitaraba.net/bbs/read.cgi/game/30348/1759567223/466-n"
+  },
+  "S2": {
+   "name": "したらば イベント関連スレ part138",
+   "observed": "2025-12-27",
+   "url": "https://jbbs.shitaraba.net/bbs/read.cgi/game/30348/1640146679/682-726"
+  },
+  "S3": {
+   "name": "したらば テイルズ総合雑談スレ Part34（アクィ／オグ使用例）",
+   "observed": "2026-12-22",
+   "url": "https://jbbs.shitaraba.net/bbs/read.cgi/game/30348/1783683432/93-143"
+  },
+  "T1": {
+   "name": "Tale Wiki TW用語（鮮度不明のため直近出典で裏が取れる語のみ採用）",
+   "observed": "2026-12-22",
+   "url": "https://talewiki.com/?TW%CD%D1%B8%EC"
+  },
+  "V1": {
+   "name": "VIP Wiki 装備基準表",
+   "observed": "2026-12-21",
+   "url": "https://erumisutoburvip.swiki.jp/index.php?cmd=backup&page=%E8%A3%85%E5%82%99%E5%9F%BA%E6%BA%96%E8%A1%A8&age=18&action=visualdiff"
+  },
+  "V10": {
+   "name": "VIP Wiki キャラランク（M依存の該当キャラ）",
+   "observed": "2026-12-22",
+   "url": "https://erumisutoburvip.swiki.jp/index.php?cmd=backup&page=%E3%82%AD%E3%83%A3%E3%83%A9%E3%83%A9%E3%83%B3%E3%82%AF&age=36&action=visualdiff"
+  },
+  "V11": {
+   "name": "月下の恋人 Wiki テイルズウィーバー キャラクター紹介（わかめ／ボリ／ピン／マキピン）",
+   "observed": "2026-12-22",
+   "url": "https://wikiwiki.jp/twgekka1/%E3%83%86%E3%82%A4%E3%83%AB%E3%82%BA%E3%82%A6%E3%82%A3%E3%83%BC%E3%83%90%E3%83%BC%E3%80%80%E3%82%AD%E3%83%A3%E3%83%A9%E3%82%AF%E3%82%BF%E3%83%BC%E7%B4%B9%E4%BB%8B"
+  },
+  "V2": {
+   "name": "VIP Wiki 金策",
+   "observed": "2026-12-21",
+   "url": "https://erumisutoburvip.swiki.jp/index.php?cmd=backup&page=%E9%87%91%E7%AD%96&age=13&action=visualdiff"
+  },
+  "V3": {
+   "name": "VIP Wiki テシスコア",
+   "observed": "2026-12-21",
+   "url": "https://erumisutoburvip.swiki.jp/index.php?cmd=backup&page=%E3%83%86%E3%82%B7%E3%82%B9%E3%82%B3%E3%82%A2&age=8&action=visualdiff"
+  },
+  "V4": {
+   "name": "VIP Wiki アナイス（魔法人形型／破壊精霊型／守護精霊型）",
+   "observed": "2026-12-22",
+   "url": "http://wikiwiki.jp/misutoburvip/%E3%82%A2%E3%83%8A%E3%82%A4%E3%82%B9"
+  },
+  "V5": {
+   "name": "VIP Wiki 装備基準表（上限255／上限600）",
+   "observed": "2026-12-22",
+   "url": "https://erumisutoburvip.swiki.jp/index.php?cmd=backup&page=%E8%A3%85%E5%82%99%E5%9F%BA%E6%BA%96%E8%A1%A8&age=18&action=visualdiff"
+  },
+  "V6": {
+   "name": "VIP Wiki ゲージスキルと共通スキル（SW+PW／PA+CA／EA+HA使用例）",
+   "observed": "2026-12-22",
+   "url": "https://wikiwiki.jp/misutoburvip/%E3%82%B2%E3%83%BC%E3%82%B8%E3%82%B9%E3%82%AD%E3%83%AB%E3%81%A8%E5%85%B1%E9%80%9A%E3%82%B9%E3%82%AD%E3%83%AB"
+  },
+  "V7": {
+   "name": "VIP Wiki 金策（アビ／露店／フリマ／交渉売り／好感度使用例）",
+   "observed": "2026-12-22",
+   "url": "https://wikiwiki.jp/misutoburvip/%E9%87%91%E7%AD%96"
+  },
+  "V8": {
+   "name": "VIP Wiki 課金（アバ使用例）",
+   "observed": "2026-12-22",
+   "url": "http://wikiwiki.jp/misutoburvip/%E8%AA%B2%E9%87%91"
+  },
+  "V9": {
+   "name": "VIP Wiki ジョシュア（エンチャ＝補助スキル使用例）",
+   "observed": "2026-12-22",
+   "url": "http://wikiwiki.jp/misutoburvip/%E3%82%B8%E3%83%A7%E3%82%B7%E3%83%A5%E3%82%A2"
+  }
+ },
+ "aliases": [
+  {
+   "alias": "アフェ",
+   "confidence": "multi",
+   "sources": [
+    "S1",
+    "B1",
+    "O1"
+   ],
+   "target": "アフェティリア",
+   "targetType": "content"
+  },
+  {
+   "alias": "Nアフェ",
+   "basis": "アフェティリア（ノーマル）",
+   "confidence": "multi",
+   "sources": [
+    "S2",
+    "O1"
+   ],
+   "target": "アフェティリア",
+   "targetType": "content"
+  },
+  {
+   "alias": "アフェEX",
+   "basis": "アフェティリア EXモード",
+   "confidence": "multi",
+   "sources": [
+    "V3",
+    "O1"
+   ],
+   "target": "アフェティリア",
+   "targetType": "content"
+  },
+  {
+   "alias": "討伐戦",
+   "confidence": "multi",
+   "sources": [
+    "B1",
+    "S2",
+    "O1"
+   ],
+   "target": "エクリプスボス討伐戦",
+   "targetType": "content"
+  },
+  {
+   "alias": "コアマス",
+   "confidence": "multi",
+   "sources": [
+    "V3",
+    "N2",
+    "O1"
+   ],
+   "target": "コアマスターダンジョン",
+   "targetType": "content"
+  },
+  {
+   "alias": "マキュ",
+   "confidence": "multi",
+   "sources": [
+    "N2",
+    "V3"
+   ],
+   "target": "マーキュリアル洞窟",
+   "targetType": "content"
+  },
+  {
+   "alias": "シオカン",
+   "confidence": "multi",
+   "sources": [
+    "V3",
+    "S1",
+    "N2"
+   ],
+   "target": "シオカンヘイム要塞",
+   "targetType": "content"
+  },
+  {
+   "alias": "鍛冶場",
+   "confidence": "multi",
+   "sources": [
+    "S1",
+    "N1"
+   ],
+   "target": "兄弟の鍛冶場",
+   "targetType": "content"
+  },
+  {
+   "alias": "宝物庫",
+   "confidence": "multi",
+   "sources": [
+    "N2"
+   ],
+   "target": "深淵の宝物庫",
+   "targetType": "content"
+  },
+  {
+   "alias": "採掘地",
+   "confidence": "multi",
+   "sources": [
+    "N2",
+    "S1"
+   ],
+   "target": "神秘の採掘地",
+   "targetType": "content"
+  },
+  {
+   "alias": "神鳥",
+   "confidence": "single",
+   "sources": [
+    "N2"
+   ],
+   "target": "神鳥の塒",
+   "targetType": "content"
+  },
+  {
+   "alias": "神鳥N",
+   "basis": "神鳥の塒ノーマル",
+   "confidence": "single",
+   "sources": [
+    "N2"
+   ],
+   "target": "神鳥の塒",
+   "targetType": "content"
+  },
+  {
+   "alias": "神鳥H",
+   "basis": "神鳥の塒ハード",
+   "confidence": "single",
+   "sources": [
+    "N2"
+   ],
+   "target": "神鳥の塒",
+   "targetType": "content"
+  },
+  {
+   "alias": "マティア",
+   "confidence": "multi",
+   "sources": [
+    "V2",
+    "V3"
+   ],
+   "target": "マティアの秘密空間",
+   "targetType": "content"
+  },
+  {
+   "alias": "エタ",
+   "basis": "エタの意志／エタレベル",
+   "confidence": "multi",
+   "sources": [
+    "V1",
+    "S1",
+    "N1",
+    "O1"
+   ],
+   "target": "エタの意志",
+   "targetType": "system"
+  },
+  {
+   "alias": "エオニス",
+   "basis": "エオニス・ラピス（item実体へ接続。2026-12-22に単独実体化済み）",
+   "confidence": "multi",
+   "sources": [
+    "S1",
+    "N1",
+    "O2"
+   ],
+   "target": "エオニス・ラピス",
+   "targetType": "item"
+  },
+  {
+   "alias": "聖水",
+   "confidence": "multi",
+   "sources": [
+    "N1",
+    "N2"
+   ],
+   "target": "経験の聖水",
+   "targetType": "item"
+  },
+  {
+   "alias": "テチ",
+   "confidence": "multi",
+   "sources": [
+    "S1",
+    "N2"
+   ],
+   "target": "ティチエル",
+   "targetType": "character"
+  },
+  {
+   "alias": "てち",
+   "confidence": "multi",
+   "sources": [
+    "S1",
+    "N2"
+   ],
+   "target": "ティチエル",
+   "targetType": "character"
+  },
+  {
+   "alias": "ナヤ",
+   "confidence": "multi",
+   "sources": [
+    "S1",
+    "N1"
+   ],
+   "target": "ナヤトレイ",
+   "targetType": "character"
+  },
+  {
+   "alias": "ジョシュ",
+   "confidence": "single",
+   "sources": [
+    "S1"
+   ],
+   "target": "ジョシュア",
+   "targetType": "character"
+  },
+  {
+   "alias": "ルシ",
+   "confidence": "single",
+   "sources": [
+    "N2"
+   ],
+   "target": "ルシアン",
+   "targetType": "character"
+  },
+  {
+   "alias": "りちぇ",
+   "confidence": "single",
+   "sources": [
+    "N2"
+   ],
+   "target": "リーチェ",
+   "targetType": "character"
+  },
+  {
+   "alias": "マキシ",
+   "confidence": "single",
+   "sources": [
+    "N2"
+   ],
+   "target": "マキシミン",
+   "targetType": "character"
+  },
+  {
+   "alias": "守護",
+   "basis": "守護アナイス",
+   "confidence": "multi",
+   "sources": [
+    "N1",
+    "N2"
+   ],
+   "target": "アナイス",
+   "targetType": "character"
+  },
+  {
+   "alias": "AF",
+   "confidence": "multi",
+   "sources": [
+    "V1",
+    "N2"
+   ],
+   "target": "アーティファクト",
+   "targetType": "item"
+  },
+  {
+   "alias": "ビアヌ",
+   "basis": "ビアヌインクリ",
+   "confidence": "single",
+   "sources": [
+    "R1"
+   ],
+   "target": "インクリ",
+   "targetType": "system"
+  },
+  {
+   "alias": "スフォ",
+   "confidence": "single",
+   "sources": [
+    "P1"
+   ],
+   "target": "スフォルツェンド",
+   "targetType": "monster"
+  },
+  {
+   "alias": "熊",
+   "basis": "魔法人形型アナイス（クマ召喚）、またはその召喚獣である熊",
+   "confidence": "multi",
+   "sources": [
+    "P1",
+    "V4"
+   ],
+   "target": "アナイス",
+   "targetType": "character"
+  },
+  {
+   "alias": "破壊",
+   "basis": "破壊精霊型アナイス",
+   "confidence": "multi",
+   "sources": [
+    "P1",
+    "V4"
+   ],
+   "target": "アナイス",
+   "targetType": "character"
+  },
+  {
+   "alias": "顎",
+   "confidence": "single",
+   "sources": [
+    "P1"
+   ],
+   "target": "イェフネン",
+   "targetType": "character"
+  },
+  {
+   "alias": "懲役",
+   "confidence": "single",
+   "sources": [
+    "P1"
+   ],
+   "target": "異界の峡谷防衛戦",
+   "targetType": "content"
+  },
+  {
+   "alias": "空虚",
+   "confidence": "single",
+   "sources": [
+    "P1"
+   ],
+   "target": "空虚の領域",
+   "targetType": "content"
+  },
+  {
+   "alias": "イソ",
+   "confidence": "single",
+   "sources": [
+    "P1"
+   ],
+   "target": "イソレット",
+   "targetType": "character"
+  },
+  {
+   "alias": "オグ",
+   "confidence": "multi",
+   "sources": [
+    "S3",
+    "S1"
+   ],
+   "target": "オーグメント",
+   "targetType": "skill"
+  },
+  {
+   "alias": "ロア",
+   "confidence": "single",
+   "note": "PixelWatch提供（2026-12-22）：ロアはロアミニのこと。公式の愛称「ロー」とは別",
+   "sources": [
+    "P1"
+   ],
+   "target": "ロアミニ",
+   "targetType": "character"
+  },
+  {
+   "alias": "リンゴボス",
+   "basis": "リンゴの島のボス（ボス4種＋ルミナス）",
+   "confidence": "single",
+   "sources": [
+    "N2"
+   ],
+   "target": "リンゴの島",
+   "targetType": "place"
+  },
+  {
+   "alias": "PA",
+   "basis": "プロテクトアーマー（共通スキル）",
+   "confidence": "multi",
+   "sources": [
+    "V6",
+    "T1",
+    "O12"
+   ],
+   "target": "プロテクトアーマー",
+   "targetType": "skill"
+  },
+  {
+   "alias": "SW",
+   "basis": "ストロングウェポン（共通スキル）",
+   "confidence": "multi",
+   "sources": [
+    "V6",
+    "T1",
+    "O12"
+   ],
+   "target": "ストロングウェポン",
+   "targetType": "skill"
+  },
+  {
+   "alias": "CA",
+   "basis": "コートアーマー（共通スキル）",
+   "confidence": "multi",
+   "sources": [
+    "V6",
+    "T1",
+    "O12"
+   ],
+   "target": "コートアーマー",
+   "targetType": "skill"
+  },
+  {
+   "alias": "PW",
+   "basis": "パワーウェポン（共通スキル）",
+   "confidence": "multi",
+   "sources": [
+    "V6",
+    "T1",
+    "O12"
+   ],
+   "target": "パワーウェポン",
+   "targetType": "skill"
+  },
+  {
+   "alias": "EB",
+   "basis": "エレメンタルブレイク（共通スキル）",
+   "confidence": "multi",
+   "sources": [
+    "T1",
+    "O12"
+   ],
+   "target": "エレメンタルブレイク",
+   "targetType": "skill"
+  },
+  {
+   "alias": "アビ",
+   "basis": "アビリティ（付与アビリティ等）",
+   "confidence": "single",
+   "sources": [
+    "V7"
+   ],
+   "target": "アビリティ",
+   "targetType": "system"
+  },
+  {
+   "alias": "カフス",
+   "basis": "ライゾシンボリックカフス",
+   "confidence": "multi",
+   "sources": [
+    "N2",
+    "O12"
+   ],
+   "target": "†ライゾシンボリックカフス",
+   "targetType": "item"
+  },
+  {
+   "alias": "講義",
+   "basis": "ネニャフル講義",
+   "confidence": "multi",
+   "sources": [
+    "N2",
+    "C1"
+   ],
+   "target": "ネニャフル講義",
+   "targetType": "system"
+  },
+  {
+   "alias": "IH",
+   "basis": "アイアンハート（共通スキル）",
+   "confidence": "multi",
+   "sources": [
+    "P1",
+    "O16",
+    "O17"
+   ],
+   "target": "アイアンハート",
+   "targetType": "skill"
+  },
+  {
+   "alias": "SV",
+   "basis": "シャープネスビジョン（共通スキル）",
+   "confidence": "multi",
+   "sources": [
+    "P1",
+    "O16",
+    "O17"
+   ],
+   "target": "シャープネスビジョン",
+   "targetType": "skill"
+  },
+  {
+   "alias": "HS",
+   "basis": "ハイパースキル（共通スキル）",
+   "confidence": "multi",
+   "sources": [
+    "P1",
+    "O16",
+    "O17"
+   ],
+   "target": "ハイパースキル",
+   "targetType": "skill"
+  },
+  {
+   "alias": "OS",
+   "basis": "オーバースキル（共通スキル）",
+   "confidence": "multi",
+   "sources": [
+    "P1",
+    "O16",
+    "O17"
+   ],
+   "target": "オーバースキル",
+   "targetType": "skill"
+  },
+  {
+   "alias": "わかめ",
+   "basis": "ボリスの愛称（アイテムのわかめとは別）",
+   "confidence": "multi",
+   "sources": [
+    "P1",
+    "V11"
+   ],
+   "target": "ボリス",
+   "targetType": "character"
+  },
+  {
+   "alias": "ボリ",
+   "basis": "ボリス",
+   "confidence": "multi",
+   "sources": [
+    "P1",
+    "V11"
+   ],
+   "target": "ボリス",
+   "targetType": "character"
+  },
+  {
+   "alias": "ピン",
+   "basis": "イスピン",
+   "confidence": "multi",
+   "sources": [
+    "P1",
+    "V11"
+   ],
+   "target": "イスピン",
+   "targetType": "character"
+  },
+  {
+   "alias": "地下墓所",
+   "basis": "忘却の地下墓所の略称",
+   "confidence": "single",
+   "sources": [
+    "P1"
+   ],
+   "target": "忘却の地下墓所",
+   "targetType": "content"
+  },
+  {
+   "alias": "虚像",
+   "basis": "プシーキーの虚像の略称",
+   "confidence": "single",
+   "sources": [
+    "P1"
+   ],
+   "target": "プシーキーの虚像",
+   "targetType": "content"
+  },
+  {
+   "alias": "八色鳥",
+   "basis": "八色鳥の夢の略称",
+   "confidence": "single",
+   "sources": [
+    "P1"
+   ],
+   "target": "八色鳥の夢",
+   "targetType": "content"
+  },
+  {
+   "alias": "夢",
+   "basis": "八色鳥の夢の略称（八色鳥より夢のほうが多い）",
+   "confidence": "single",
+   "sources": [
+    "P1"
+   ],
+   "target": "八色鳥の夢",
+   "targetType": "content"
+  },
+  {
+   "alias": "アバンドン",
+   "basis": "アバンドンロードの略称",
+   "confidence": "single",
+   "sources": [
+    "P1"
+   ],
+   "target": "アバンドンロード",
+   "targetType": "content"
+  }
+ ]
+}

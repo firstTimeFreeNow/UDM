@@ -1,0 +1,43 @@
+{
+  "boss": "スフォルツェンド",
+  "content": "アークロン地下要塞",
+  "priority": 2,
+  "talewiki_page": "Monster/スフォルツェンド",
+  "checked_at": "2026-12-11",
+  "fields": {
+    "hp": {
+      "status": "no_info",
+      "note": "情報なし（2026-12-11確認）。日本公式・韓国公式ともボスHP絶対値は公開されておらず（告知は入場条件・報酬・手順が中心で、HPは上下修正の定性・割合表現だけである）、VIP Wiki確認ページにもHP数値の記載がない。推定値は使わない。"
+    },
+    "attack_patterns": {
+      "status": "no_info",
+      "note": "情報なし（2026-12-11確認）"
+    },
+    "hp_phase_changes": {
+      "status": "no_info",
+      "note": "情報なし（2026-12-11確認）"
+    },
+    "gimmicks_countermeasures": {
+      "status": "no_info",
+      "note": "情報なし（2026-12-11確認）"
+    },
+    "notes": {
+      "status": "found",
+      "items": [
+        {
+          "text": "1時・4時・8時・16時・19時・23時にアークロン要塞の地下で行われるレイド。一定以上のダメージを与えないと報酬の権利が得られない",
+          "provenance": {
+            "source_type": "VIP Wiki",
+            "url": "https://erumisutoburvip.swiki.jp/index.php?スフォルツェンド",
+            "retrieved_at": "2026-12-11"
+          },
+          "needs_verification": true
+        }
+      ]
+    }
+  },
+  "sources_checked": [
+    "https://erumisutoburvip.swiki.jp/index.php?スフォルツェンド"
+  ],
+  "notes": "VIP Wikiページ内に戦闘内容の記載がない。攻撃パターン・フェーズ・ギミックは情報がない。"
+}

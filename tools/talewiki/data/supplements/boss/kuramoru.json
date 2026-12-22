@@ -1,0 +1,72 @@
+{
+  "boss": "クラモール",
+  "content": "憧れの楽しみ（ルビコナ）",
+  "priority": 1,
+  "talewiki_page": null,
+  "checked_at": "2026-12-11",
+  "fields": {
+    "hp": {
+      "status": "no_info",
+      "note": "情報なし（2026-12-11確認）。日本公式・韓国公式ともボスHP絶対値は公開されておらず（告知は入場条件・報酬・手順が中心で、HPは上下修正の定性・割合表現だけである）、VIP Wiki確認ページにもHP数値の記載がない。推定値は使わない。"
+    },
+    "attack_patterns": {
+      "status": "no_info",
+      "note": "情報なし（2026-12-11確認）"
+    },
+    "hp_phase_changes": {
+      "status": "no_info",
+      "note": "情報なし（2026-12-11確認）"
+    },
+    "gimmicks_countermeasures": {
+      "status": "found",
+      "items": [
+        {
+          "text": "1人用。進行形式は煩わしい怒りと同様にランダムマップを進み、ボス以外のマップを5回クリアすると次が必ずボスマップになる",
+          "provenance": {
+            "source_type": "公式（日本）",
+            "url": "http://talesweaver.nexon.co.jp/notice/notice.aspx?no=153511&p=2",
+            "retrieved_at": "2026-12-11"
+          }
+        },
+        {
+          "text": "ボス討伐報酬は戦闘開始時のエネルギー量によるランクで変わる。ボス挑戦状態は煩わしい怒りと共通",
+          "provenance": {
+            "source_type": "公式（日本）",
+            "url": "http://talesweaver.nexon.co.jp/notice/notice.aspx?no=153511&p=2",
+            "retrieved_at": "2026-12-11"
+          }
+        }
+      ]
+    },
+    "notes": {
+      "status": "found",
+      "items": [
+        {
+          "text": "VIP Wikiでは日課項目として掲載。入場条件表の憧れの楽しみ行は数値欄が空欄である",
+          "provenance": {
+            "source_type": "VIP Wiki",
+            "url": "https://erumisutoburvip.swiki.jp/index.php?%E3%82%B3%E3%83%B3%E3%83%86%E3%83%B3%E3%83%84%E5%85%A5%E5%A0%B4%E6%9D%A1%E4%BB%B6",
+            "retrieved_at": "2026-12-11"
+          },
+          "needs_verification": true
+        },
+        {
+          "text": "公式入場条件：関連クエストクリア、Lv310以上、ルーンLv30以上、4次覚醒・2次極限、装備補正1250以上またはMR1450以上、複合は合計2000以上など",
+          "provenance": {
+            "source_type": "公式（日本）",
+            "url": "http://talesweaver.nexon.co.jp/notice/notice.aspx?no=153511&p=2",
+            "retrieved_at": "2026-12-11"
+          }
+        }
+      ]
+    }
+  },
+  "sources_checked": [
+    "https://erumisutoburvip.swiki.jp/index.php?cmd=list",
+    "https://erumisutoburvip.swiki.jp/index.php?%E7%85%A9%E3%82%8F%E3%81%97%E3%81%84%E6%80%92%E3%82%8A%E3%83%BB%E6%86%A7%E3%82%8C%E3%81%AE%E6%A5%BD%E3%81%97%E3%81%BF",
+    "https://erumisutoburvip.swiki.jp/index.php?%E6%97%A5%E8%AA%B2",
+    "https://erumisutoburvip.swiki.jp/index.php?%E3%82%B3%E3%83%B3%E3%83%86%E3%83%B3%E3%83%84%E5%85%A5%E5%A0%B4%E6%9D%A1%E4%BB%B6",
+    "http://talesweaver.nexon.co.jp/notice/notice.aspx?no=153511&p=2"
+  ],
+  "notes": "VIP Wiki関連ページは存在するが取得本文に攻略記述がない。進行ギミックは公式で補完した。攻撃パターン・フェーズは情報がない。"
+}

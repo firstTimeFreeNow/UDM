@@ -1,0 +1,62 @@
+{
+  "boss": "シルバン",
+  "content": "マーキュリアル洞窟",
+  "priority": 2,
+  "talewiki_page": "Monster/シルバン",
+  "checked_at": "2026-12-11",
+  "fields": {
+    "hp": {
+      "status": "no_info",
+      "note": "情報なし（2026-12-11確認）。日本公式・韓国公式ともボスHP絶対値は公開されておらず（告知は入場条件・報酬・手順が中心で、HPは上下修正の定性・割合表現だけである）、VIP Wiki確認ページにもHP数値の記載がない。推定値は使わない。"
+    },
+    "attack_patterns": {
+      "status": "found",
+      "items": [
+        {
+          "text": "100,000ダメージの巻き攻撃（定位置にいれば当たらないとされる）。狙撃攻撃はスタン付き。直線状の雷攻撃はスタン付きで回避方法は出典でも不明とされ、HP満タンなら死亡しない可能性があり回復が対処とされる",
+          "provenance": {
+            "source_type": "VIP Wiki",
+            "url": "https://erumisutoburvip.swiki.jp/index.php?cmd=source&page=リンゴの島",
+            "retrieved_at": "2026-12-11"
+          },
+          "needs_verification": true
+        },
+        {
+          "text": "中央に移動すると黒い玉を召喚し、玉がぶつかるとダメージ床が設置される（玉の移動パターンは3種類）。「闇の屑」が出現して近づいてきて、隣接すると死亡する。倒すとシルバンに大きめの固定ダメージが入る",
+          "provenance": {
+            "source_type": "VIP Wiki",
+            "url": "https://erumisutoburvip.swiki.jp/index.php?cmd=source&page=リンゴの島",
+            "retrieved_at": "2026-12-11"
+          },
+          "needs_verification": true
+        }
+      ]
+    },
+    "hp_phase_changes": {
+      "status": "no_info",
+      "note": "情報なし（2026-12-11確認）"
+    },
+    "gimmicks_countermeasures": {
+      "status": "found",
+      "items": [
+        {
+          "text": "黒い玉のパターン1・2は定位置で待機、パターン3は玉が消えるまで少し右上に避けてから定位置に戻る。闇の屑は出現したら優先して処理する",
+          "provenance": {
+            "source_type": "VIP Wiki",
+            "url": "https://erumisutoburvip.swiki.jp/index.php?cmd=source&page=リンゴの島",
+            "retrieved_at": "2026-12-11"
+          },
+          "needs_verification": true
+        }
+      ]
+    },
+    "notes": {
+      "status": "no_info",
+      "note": "情報なし（2026-12-11確認）"
+    }
+  },
+  "sources_checked": [
+    "https://erumisutoburvip.swiki.jp/index.php?cmd=source&page=リンゴの島"
+  ],
+  "notes": "定位置の具体的な座標は画像参照のため本文から特定できない。"
+}

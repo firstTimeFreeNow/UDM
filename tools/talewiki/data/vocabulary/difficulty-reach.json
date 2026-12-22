@@ -1,0 +1,338 @@
+{
+ "generatedAt": "2026-12-18",
+ "criteria": "主流層=Lv310前提・日常/週間コンテンツ・現行装備帯・エタ40以下到達可能。最上位層=エタ41以降要求等（エタ21要求の最後の決戦・異界の峡谷防衛戦は最上位層で確定）。コアマスターダンジョンはエタ無関係で主流層。アカドラトは主流層ではない（Lv310到達前の成長区間）。",
+ "contents": [
+  {
+   "name": "エクリプスダンジョン",
+   "file": "content/content-822cde178f-view.html",
+   "entityReach": "主流層",
+   "layerSplit": true,
+   "difficulties": [
+    {
+     "name": "アフェティリア（ノーマル）",
+     "reach": "主流層",
+     "etaRequirement": 5,
+     "basis": "入場条件エタの意志Lv5以上。週7回無料クリアの週間コンテンツ"
+    },
+    {
+     "name": "アフェティリア（ハード）",
+     "reach": "主流層",
+     "etaRequirement": 10,
+     "basis": "入場条件エタの意志Lv10以上・テシスコア120。アビス装備がそろってきた程度で到達可能"
+    },
+    {
+     "name": "アフェティリアEX",
+     "reach": "最上位層",
+     "etaRequirement": 41,
+     "basis": "入場条件エタの意志Lv41以上・テシスコア480。高難易度ソロモード"
+    }
+   ]
+  },
+  {
+   "name": "アビス",
+   "file": "content/content-2bce713e86-view.html",
+   "entityReach": "主流層",
+   "layerSplit": false,
+   "difficulties": [
+    {
+     "name": "ボスモード（一般）",
+     "reach": "主流層",
+     "etaRequirement": null,
+     "basis": "Lv300〜・週間コンテンツ。現行装備帯アビスの入手先"
+    },
+    {
+     "name": "ボスモード（ハード）",
+     "reach": "主流層",
+     "etaRequirement": null,
+     "basis": "週間コンテンツ。装備能力値条件は一般より高いがエタ要求はない"
+    },
+    {
+     "name": "ボスモード（ヘル）",
+     "reach": "主流層",
+     "etaRequirement": null,
+     "basis": "週間コンテンツ。エタ要求の記載はない"
+    },
+    {
+     "name": "EXモード",
+     "reach": "主流層",
+     "etaRequirement": null,
+     "basis": "報酬表（2025/8/27〜）とTP表（週7回）で現行確認。入場エタ条件は元データに無く、最上位層へ上げる根拠がないため主流層に置く"
+    }
+   ]
+  },
+  {
+   "name": "ルミナの回廊",
+   "file": "content/content-0720dd04fd-view.html",
+   "entityReach": "主流層",
+   "layerSplit": true,
+   "difficulties": [
+    {
+     "name": "ノーマル",
+     "reach": "主流層",
+     "etaRequirement": 1,
+     "basis": "参加条件エタレベル1以上・ルーンレベル40以上"
+    },
+    {
+     "name": "ハード",
+     "reach": "最上位層",
+     "etaRequirement": null,
+     "basis": "難易度目安が「最後の決戦」（エタ21要求・最上位層で確定）"
+    },
+    {
+     "name": "ヘル",
+     "reach": "最上位層",
+     "etaRequirement": null,
+     "basis": "難易度目安が「ゆがんだ村H」（エタ61要求）"
+    }
+   ]
+  },
+  {
+   "name": "ゆがんだ村ボス戦",
+   "file": "content/content-532a6b9685-view.html",
+   "entityReach": "最上位層",
+   "layerSplit": false,
+   "difficulties": [
+    {
+     "name": "ノーマル",
+     "reach": "最上位層",
+     "etaRequirement": 41,
+     "basis": "参加条件エタの意志41以上（喜びの残像は51以上）"
+    },
+    {
+     "name": "ハード",
+     "reach": "最上位層",
+     "etaRequirement": 61,
+     "basis": "参加条件エタの意志61以上"
+    }
+   ]
+  },
+  {
+   "name": "異界の峡谷防衛戦",
+   "file": "content/content-348455cbac-view.html",
+   "entityReach": "最上位層",
+   "layerSplit": false,
+   "difficulties": [
+    {
+     "name": "エタLv21〜40",
+     "reach": "最上位層",
+     "etaRequirement": 21,
+     "basis": "参加条件エタの意志Lv21以上。最上位層で確定済み"
+    },
+    {
+     "name": "エタLv41〜",
+     "reach": "最上位層",
+     "etaRequirement": 41,
+     "basis": "報酬区分がエタLv41〜で分かれる（ジェネロ・ジェマ）"
+    }
+   ]
+  },
+  {
+   "name": "最後の決戦",
+   "file": "content/content-33ea011472-view.html",
+   "entityReach": "最上位層",
+   "layerSplit": false,
+   "difficulties": [
+    {
+     "name": "全体",
+     "reach": "最上位層",
+     "etaRequirement": 21,
+     "basis": "参加条件エタの意志Lv21以上。最上位層で確定済み"
+    }
+   ]
+  },
+  {
+   "name": "空虚の領域",
+   "file": "content/content-52c1037686-view.html",
+   "entityReach": "最上位層",
+   "layerSplit": false,
+   "difficulties": [
+    {
+     "name": "全体",
+     "reach": "最上位層",
+     "etaRequirement": 41,
+     "basis": "参加条件エタの意志41以上"
+    }
+   ]
+  },
+  {
+   "name": "コアマスターダンジョン",
+   "file": "content/content-b26e342c62-view.html",
+   "entityReach": "主流層",
+   "layerSplit": false,
+   "difficulties": [
+    {
+     "name": "全体",
+     "reach": "主流層",
+     "etaRequirement": null,
+     "basis": "エタレベルと関係なく主流層で確定済み。週間7回クリア可能"
+    }
+   ]
+  },
+  {
+   "name": "アカドラト",
+   "file": "content/content-5e89f8d977-view.html",
+   "entityReach": "汎用",
+   "layerSplit": false,
+   "difficulties": [
+    {
+     "name": "全体",
+     "reach": "汎用",
+     "etaRequirement": null,
+     "basis": "Lv285〜。Lv310到達前の成長区間で主流層ではない"
+    }
+   ]
+  },
+  {
+   "name": "忘却のアカドラト",
+   "file": "content/content-2a1bb4698e-view.html",
+   "entityReach": "汎用",
+   "layerSplit": false,
+   "difficulties": [
+    {
+     "name": "全体",
+     "reach": "汎用",
+     "etaRequirement": null,
+     "basis": "Lv285〜。アカドラト進入クエストが前提で、主流層ではない"
+    }
+   ]
+  },
+  {
+   "name": "メルカルト研究所",
+   "file": "content/content-8b61db22f6-view.html",
+   "entityReach": "主流層",
+   "layerSplit": false,
+   "difficulties": [
+    {
+     "name": "ノーマル",
+     "reach": "主流層",
+     "etaRequirement": null,
+     "basis": "Lv310〜・1日2回"
+    },
+    {
+     "name": "ハードコア",
+     "reach": "主流層",
+     "etaRequirement": 1,
+     "basis": "Lv310〜・エタLv1以上。死亡時強制退場のみが差分"
+    }
+   ]
+  },
+  {
+   "name": "神鳥の塒",
+   "file": "content/content-edf02d17fc-view.html",
+   "entityReach": "主流層",
+   "layerSplit": false,
+   "difficulties": [
+    {
+     "name": "ノーマル",
+     "reach": "主流層",
+     "etaRequirement": null,
+     "basis": "Lv310〜・全難易度合わせて週7回"
+    },
+    {
+     "name": "ハード",
+     "reach": "主流層",
+     "etaRequirement": null,
+     "basis": "Lv310〜・全難易度合わせて週7回。エタ要求はない"
+    }
+   ]
+  },
+  {
+   "name": "時の寺院",
+   "file": "content/content-412e052009-view.html",
+   "entityReach": "主流層",
+   "layerSplit": true,
+   "difficulties": [
+    {
+     "name": "オルリー防衛戦（ノーマル）",
+     "reach": "汎用",
+     "etaRequirement": null,
+     "basis": "条件Lv190以上。Lv310前提の主流層ではない"
+    },
+    {
+     "name": "オルリー防衛戦（ハード）",
+     "reach": "汎用",
+     "etaRequirement": null,
+     "basis": "条件Lv190以上・ノーマルクリアで解放"
+    },
+    {
+     "name": "オルリー防衛戦（ヘル）",
+     "reach": "主流層",
+     "etaRequirement": 1,
+     "basis": "エタの意志Lv1以上・週7回進行可能"
+    }
+   ]
+  },
+  {
+   "name": "忘却の地下墓所",
+   "file": "content/content-6ce8ad310b-view.html",
+   "entityReach": "主流層",
+   "layerSplit": false,
+   "difficulties": [
+    {
+     "name": "一般",
+     "reach": "主流層",
+     "etaRequirement": null,
+     "basis": "全体タグ主流層を継承。全難易度合わせて週5回"
+    },
+    {
+     "name": "ハード",
+     "reach": "主流層",
+     "etaRequirement": null,
+     "basis": "全体タグ主流層を継承"
+    },
+    {
+     "name": "ヘル",
+     "reach": "主流層",
+     "etaRequirement": null,
+     "basis": "全体タグ主流層を継承。エタ要求の記載はない"
+    }
+   ]
+  },
+  {
+   "name": "ルミナスの試練",
+   "file": "content/content-02b68f58f7-view.html",
+   "entityReach": "主流層",
+   "layerSplit": false,
+   "difficulties": [
+    {
+     "name": "通常",
+     "reach": "主流層",
+     "etaRequirement": null,
+     "basis": "Lv300以上・1日1回。報酬はELSO支給（2026-11-18以降の記載）"
+    },
+    {
+     "name": "EX",
+     "reach": "主流層",
+     "etaRequirement": null,
+     "basis": "TP表にルミナスEX（週7回）の記載。入場エタ条件は元データに無く、最上位層へ上げる根拠がないため主流層に置く"
+    }
+   ]
+  }
+ ],
+ "reviewedNoSplit": [
+  {
+   "name": "古代レリックの聖域",
+   "reason": "段階1〜10の難易度目安はアビス(ヘル)〜エクリプスボス(ソロ)だが、入場エタ条件が元データに無く全体判定（最上位層）を段階別に割る根拠が不足。段階別reachは付けず全体タグを維持"
+  },
+  {
+   "name": "アバンドンロード",
+   "reason": "難易度1〜6段階・Lv260〜。段階ごとのエタ要求が元データに無く、層の境界を確定できないため全体タグ（主流層）を維持"
+  },
+  {
+   "name": "シオカンヘイム要塞",
+   "reason": "一般/ハード・Lv255〜260。全体タグ（時期不明／汎用）と同層のため分割しない"
+  },
+  {
+   "name": "精霊戦争",
+   "reason": "ハード表記はあるが入場条件・層を分ける根拠が元データに無いため全体タグを維持"
+  },
+  {
+   "name": "月の女王の軍の訓練所",
+   "reason": "単一難易度（エタLv10以上）で全体タグ主流層と一致"
+  },
+  {
+   "name": "混乱した大地",
+   "reason": "単一難易度（エタ20以上）で全体タグ主流層と一致"
+  }
+ ]
+}

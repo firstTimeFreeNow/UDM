@@ -1,0 +1,63 @@
+{
+  "boss": "神鳥",
+  "content": "神鳥の塒",
+  "priority": 2,
+  "talewiki_page": "Monster/神鳥",
+  "checked_at": "2026-12-11",
+  "fields": {
+    "hp": {
+      "status": "no_info",
+      "note": "情報なし（2026-12-11確認）。日本公式・韓国公式ともボスHP絶対値は公開されておらず（告知は入場条件・報酬・手順が中心で、HPは上下修正の定性・割合表現だけである）、VIP Wiki確認ページにもHP数値の記載がない。推定値は使わない。"
+    },
+    "attack_patterns": {
+      "status": "found",
+      "items": [
+        {
+          "text": "降りてくるタイミングで大きなダメージの攻撃が来る。終盤は自分中心に大きなダメージの回転攻撃を行う",
+          "provenance": {
+            "source_type": "VIP Wiki",
+            "url": "https://erumisutoburvip.swiki.jp/index.php?cmd=source&page=神鳥の塒",
+            "retrieved_at": "2026-12-11"
+          },
+          "needs_verification": true
+        }
+      ]
+    },
+    "hp_phase_changes": {
+      "status": "found",
+      "items": [
+        {
+          "text": "HPが一定値まで減ると上空に飛んで逃げる。同時に出現した雑魚を倒さないと降りてこない（閾値の記載なし）",
+          "provenance": {
+            "source_type": "VIP Wiki",
+            "url": "https://erumisutoburvip.swiki.jp/index.php?cmd=source&page=神鳥の塒",
+            "retrieved_at": "2026-12-11"
+          },
+          "needs_verification": true
+        }
+      ]
+    },
+    "gimmicks_countermeasures": {
+      "status": "found",
+      "items": [
+        {
+          "text": "出現した雑魚を倒して降下させる。終盤の回転攻撃はコンボで回避可能とされる。スキル最小化を切っておくと避けやすいとされる",
+          "provenance": {
+            "source_type": "VIP Wiki",
+            "url": "https://erumisutoburvip.swiki.jp/index.php?cmd=source&page=神鳥の塒",
+            "retrieved_at": "2026-12-11"
+          },
+          "needs_verification": true
+        }
+      ]
+    },
+    "notes": {
+      "status": "no_info",
+      "note": "情報なし（2026-12-11確認）"
+    }
+  },
+  "sources_checked": [
+    "https://erumisutoburvip.swiki.jp/index.php?cmd=source&page=神鳥の塒"
+  ],
+  "notes": "攻撃のダメージ量は情報がない。"
+}

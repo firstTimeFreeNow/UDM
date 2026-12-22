@@ -1,0 +1,63 @@
+{
+  "boss": "セレアナ",
+  "content": "マーキュリアル洞窟",
+  "priority": 2,
+  "talewiki_page": "Monster/セレアナ",
+  "checked_at": "2026-12-11",
+  "fields": {
+    "hp": {
+      "status": "no_info",
+      "note": "情報なし（2026-12-11確認）。日本公式・韓国公式ともボスHP絶対値は公開されておらず（告知は入場条件・報酬・手順が中心で、HPは上下修正の定性・割合表現だけである）、VIP Wiki確認ページにもHP数値の記載がない。推定値は使わない。"
+    },
+    "attack_patterns": {
+      "status": "found",
+      "items": [
+        {
+          "text": "即死攻撃はないが被ダメージが大きい。ヒュドラを召喚する。空に飛ぶ攻撃は固定100,000ダメージ＋スラストで、時間差で2段となり合計200,000ダメージを受ける場合がある。炎の渦は重なるとダメージが大きい。突進にスラストが付く",
+          "provenance": {
+            "source_type": "VIP Wiki",
+            "url": "https://erumisutoburvip.swiki.jp/index.php?cmd=source&page=リンゴの島",
+            "retrieved_at": "2026-12-11"
+          },
+          "needs_verification": true
+        }
+      ]
+    },
+    "hp_phase_changes": {
+      "status": "found",
+      "items": [
+        {
+          "text": "ある程度まで削ると攻撃力や防御力が大きく上がる（閾値の記載なし）",
+          "provenance": {
+            "source_type": "VIP Wiki",
+            "url": "https://erumisutoburvip.swiki.jp/index.php?cmd=source&page=リンゴの島",
+            "retrieved_at": "2026-12-11"
+          },
+          "needs_verification": true
+        }
+      ]
+    },
+    "gimmicks_countermeasures": {
+      "status": "found",
+      "items": [
+        {
+          "text": "ヒュドラが出す「元気玉」を処理するとセレアナを弱体化できる",
+          "provenance": {
+            "source_type": "VIP Wiki",
+            "url": "https://erumisutoburvip.swiki.jp/index.php?cmd=source&page=リンゴの島",
+            "retrieved_at": "2026-12-11"
+          },
+          "needs_verification": true
+        }
+      ]
+    },
+    "notes": {
+      "status": "no_info",
+      "note": "情報なし（2026-12-11確認）"
+    }
+  },
+  "sources_checked": [
+    "https://erumisutoburvip.swiki.jp/index.php?cmd=source&page=リンゴの島"
+  ],
+  "notes": "強化の正確な閾値・倍率は情報がない。"
+}

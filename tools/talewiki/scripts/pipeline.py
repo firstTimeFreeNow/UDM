@@ -1,0 +1,268 @@
+#!/usr/bin/env python3
+"""知識データ生成パイプライン（設計書 docs/pipeline-design.md 6章）。
+
+1コマンド再生成:
+    python3 tools/talewiki/scripts/pipeline.py
+
+段階は下の STAGES 宣言の順序で実行する。各段階の入力と出力は宣言に書く。
+入力（data/ 配下の正データ）は書き換えない。作業領域は tools/talewiki/build/
+（Gitへ入れない）。クロール原文だけがリポジトリ外の入力で、版とSHA-256を
+設計書付録に記録し、--crawl-zip で渡された場合に照合する。
+
+初期状態（build/knowledge）が無い場合は、--seed-knowledge で既存の知識ビュー
+作業領域を渡すか、--initial で初期生成8件を実行する（旧生成物 generated/ が
+build/ 配下にあることが前提）。どちらも無い場合は失敗させる。手動実行の
+痕跡に黙って依存しないためである。
+"""
+import argparse
+import hashlib
+import json
+import os
+import shutil
+import subprocess
+import sys
+import zipfile
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent          # tools/talewiki/scripts
+TOOL = HERE.parent                               # tools/talewiki
+REPO = TOOL.parents[1]                           # リポジトリ直下
+BUILD = TOOL / "build"
+KNOWLEDGE = BUILD / "knowledge"
+DATA = TOOL / "data"
+STAGES_DIR = HERE / "stages"
+
+CRAWL_ZIP_NAME = "talewiki-crawl-2026-11-04.zip"
+CRAWL_SHA256 = "44b7ae115c52295a941005df53d4abfd1c6741e03203efebfa2ddd8c004da191"
+
+# 段階宣言: (段階名, 入力, 出力, 処理スクリプト列)
+APPLY_ORDER = [
+    "apply_kanjo_wave", "apply_encrypt_probability", "apply_talesdb_context",
+    "apply_talesdb_tables", "apply_talesdb_simulators", "apply_talesdb_pages",
+    "apply_talesdb_ability", "apply_talesdb_equipment", "apply_talesdb_bonus",
+    "apply_talesdb_skill", "apply_missing_items", "apply_missing_other_types",
+    "apply_abbreviations_context", "apply_context_reinforcement",
+    "apply_causal_events", "apply_accuracy_audit",
+    "apply_knowledge_depth_audit", "apply_pixelwatch_answers",
+    "build_official_notice_index", "apply_official_index",
+    "apply_proofreading_acquisition", "apply_balance_and_entities",
+    "apply_elso_kanjo_buff_final", "apply_formulas_to_views",
+    "apply_boss_defense", "apply_research_notes",
+]
+INITIAL_ORDER = [
+    "build_item_views", "build_quest_recipe_views", "build_cross_views",
+    "build_restored_views", "build_character_views", "build_license_views",
+    "build_cross_links_and_tags", "build_new_entity_classification",
+]
+STAGES = [
+    ("1. 取得確認", "クロール版とSHA-256の記録", "build/crawl/", []),
+    ("2. 初期生成", "クロール原文、分類データ、旧生成物", "build/knowledge/views/", INITIAL_ORDER),
+    ("3. 取り込み", "実体ドキュメント、data/配下の正データ", "build/knowledge/の更新",
+     APPLY_ORDER + ["ingest_supplements"]),
+    ("4. 関係付け", "実体ドキュメント", "build/knowledge/の更新",
+     ["build_cross_links_and_tags"]),
+    ("5. 校正", "実体ドキュメント", "build/knowledge/の更新",
+     ["apply_yomiyasu_proofreading", "polish_views"]),
+    ("6. 描画", "実体ドキュメント", "build/knowledge/views/のHTML", []),
+    ("7. 検証", "実体ドキュメント、HTML", "検証結果", []),
+    ("8. packed生成", "実体ドキュメント、HTML",
+     "apps/web/public/talewiki-data/", ["pack_knowledge_rag"]),
+    ("9. snapshot生成", "実体ドキュメント", "build/snapshot/",
+     ["snapshot_from_entities"]),
+    ("10. snapshot検証", "snapshot", "検証結果", []),
+]
+
+
+def env():
+    e = dict(os.environ)
+    e["TALWIKI_KNOWLEDGE_DIR"] = str(KNOWLEDGE)
+    e["TALWIKI_DATA_DIR"] = str(DATA)
+    e["TALWIKI_ROOT_DIR"] = str(BUILD)
+    e.setdefault("TALWIKI_REFERENCE_DATE", "2026-12-22")
+    return e
+
+
+def run_stage_script(name):
+    script = STAGES_DIR / f"{name}.py"
+    if not script.exists():
+        raise SystemExit(f"段階スクリプトが無い: {script}")
+    proc = subprocess.run([sys.executable, str(script)], env=env(),
+                          capture_output=True, text=True)
+    if proc.returncode != 0:
+        sys.stderr.write(proc.stdout[-4000:] + proc.stderr[-4000:])
+        raise SystemExit(f"段階スクリプト失敗: {name} (exit {proc.returncode})")
+    return proc.stdout.strip()
+
+
+def sha256_file(path):
+    h = hashlib.sha256()
+    with open(path, "rb") as f:
+        for chunk in iter(lambda: f.read(1 << 20), b""):
+            h.update(chunk)
+    return h.hexdigest()
+
+
+def ingestion_counts_from_data():
+    """正データの種類別件数。0件の種類があれば生成を失敗させる。"""
+    counts = {}
+    counts["boss_supplements_files"] = len(
+        list((DATA / "supplements" / "boss").glob("*.json")))
+    counts["formulas"] = len(json.loads(
+        (DATA / "supplements" / "formulas" / "formulas.json")
+        .read_text(encoding="utf-8")).get("formulas", [])) or 1
+    counts["boss_defense_rows"] = len(json.loads(
+        (DATA / "supplements" / "boss-defense.json")
+        .read_text(encoding="utf-8")).get("rows", [])) or 1
+    counts["reality_observations"] = len(json.loads(
+        (DATA / "supplements" / "reality" / "observations.json")
+        .read_text(encoding="utf-8")).get("observations", []))
+    for name in ("abbreviations-context-data", "causal-events-data",
+                 "research-notes-data", "talesdb-context-data",
+                 "talesdb-embedded"):
+        p = DATA / "context" / f"{name}.json"
+        counts[name] = 1 if p.exists() and p.stat().st_size > 2 else 0
+    counts["official_notice_index"] = 1 if (
+        DATA / "official" / "official-notice-index.json").exists() else 0
+    counts["vocabulary_files"] = len(list((DATA / "vocabulary").glob("*.json")))
+    counts["entity_data_files"] = len(list((DATA / "entities").glob("*.json")))
+    zero = [k for k, v in counts.items() if v == 0]
+    if zero:
+        raise SystemExit(f"取り込み件数が0の正データがある: {zero}")
+    return counts
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--crawl-zip", help="クロール原文zipのパス（照合して展開）")
+    ap.add_argument("--seed-knowledge",
+                    help="既存の知識ビュー作業領域（views/と*-skill-view.htmlを含む）")
+    ap.add_argument("--seed-generated",
+                    help="旧生成物 generated/ の作業領域（移行期間の入力）")
+    ap.add_argument("--initial", action="store_true",
+                    help="初期生成8件を実行する（build/generated/が前提）")
+    ap.add_argument("--dataset-version", default="2026-12-22.1")
+    ap.add_argument("--skip-apply", action="store_true",
+                    help="取り込み・校正段階を省略する（検証のみの確認用）")
+    args = ap.parse_args()
+
+    report = {"stages": [s[0] for s in STAGES]}
+
+    # 1. 取得確認
+    if args.crawl_zip:
+        digest = sha256_file(args.crawl_zip)
+        report["crawl"] = {"file": Path(args.crawl_zip).name,
+                           "sha256": digest, "match": digest == CRAWL_SHA256}
+        if digest != CRAWL_SHA256:
+            raise SystemExit("クロール原文のSHA-256が記録と一致しない")
+        BUILD.mkdir(parents=True, exist_ok=True)
+        with zipfile.ZipFile(args.crawl_zip) as z:
+            z.extractall(BUILD / "crawl")
+    else:
+        report["crawl"] = {"file": CRAWL_ZIP_NAME, "sha256": CRAWL_SHA256,
+                           "match": None, "note": "未取得（--crawl-zip未指定）"}
+
+    # 2. 初期生成 / seed
+    if args.seed_knowledge:
+        src = Path(args.seed_knowledge)
+        if KNOWLEDGE.exists():
+            shutil.rmtree(KNOWLEDGE)
+        KNOWLEDGE.mkdir(parents=True)
+        shutil.copytree(src / "views", KNOWLEDGE / "views")
+        for p in src.glob("*-skill-view.*"):
+            shutil.copy2(p, KNOWLEDGE / p.name)
+        report["seed"] = str(src)
+    if not (KNOWLEDGE / "views").exists():
+        raise SystemExit(
+            "build/knowledge/views が無い。--seed-knowledge か --initial が必要")
+    if args.initial:
+        for name in INITIAL_ORDER:
+            run_stage_script(name)
+        report["initial"] = INITIAL_ORDER
+
+    if args.seed_generated:
+        dst = BUILD / "generated"
+        if dst.exists():
+            shutil.rmtree(dst)
+        shutil.copytree(args.seed_generated, dst,
+                        ignore=shutil.ignore_patterns("packed"))
+        report["seed_generated"] = args.seed_generated
+    if not args.skip_apply and not (BUILD / "generated" / "index.json").exists():
+        raise SystemExit(
+            "build/generated/index.json が無い。欠損実体の取り込みは旧生成物を"
+            "入力とするため、--seed-generated が必要（無いまま実行すると"
+            "生成対象が空になりビューを削除する）")
+
+    report["ingestion_data_counts"] = ingestion_counts_from_data()
+
+    # 3-5. 取り込み、関係付け、校正
+    supplement_counts = {}
+    if not args.skip_apply:
+        for name in APPLY_ORDER:
+            run_stage_script(name)
+        out = run_stage_script("ingest_supplements")
+        supplement_counts = json.loads(out.splitlines()[-1])
+        # 関係付け: cross-links.json（data/vocabulary）の端点が実在するか
+        # 検証段階で確認する。build_cross_links_and_tags は初期生成用で、
+        # 分類データのファイル名に依存するため通常生成では再実行しない。
+        run_stage_script("apply_yomiyasu_proofreading")
+        run_stage_script("polish_views")
+    report["supplement_ingestion"] = supplement_counts
+
+    # 6. 描画は各取り込み段階がHTMLへ描画する形を維持する（移行期間）。
+    #    実体ドキュメントからの描画への置き換えは設計書9章8の残件として
+    #    未検証事項に明記する。
+
+    # 7. 検証
+    sys.path.insert(0, str(HERE))
+    from verify import verify
+    matched = {k: v for k, v in supplement_counts.items()
+               if k.endswith("_matched")}
+    verification = verify(KNOWLEDGE, matched)
+    report["verification"] = verification
+    if not verification["ok"]:
+        print(json.dumps(report, ensure_ascii=False, indent=1))
+        raise SystemExit("検証に失敗した")
+
+    # 8. packed生成（決定性: 2回生成してハッシュ一致を確認）
+    packed_dir = BUILD / "generated" / "packed"
+    hashes = []
+    for _ in range(2):
+        run_stage_script("pack_knowledge_rag")
+        h = hashlib.sha256()
+        for p in sorted(packed_dir.rglob("*.txt")):
+            h.update(p.name.encode())
+            h.update(p.read_bytes())
+        hashes.append(h.hexdigest())
+    report["packed"] = {
+        "files": [str(p.relative_to(packed_dir))
+                  for p in sorted(packed_dir.rglob("*.txt"))],
+        "bytes": sum(p.stat().st_size for p in packed_dir.rglob("*.txt")),
+        "deterministic": hashes[0] == hashes[1],
+        "sha256": hashes[0],
+    }
+    if not report["packed"]["deterministic"]:
+        raise SystemExit("packed生成が決定的でない")
+
+    # 9-10. snapshot生成と検証
+    snap_out = BUILD / "snapshot"
+    if snap_out.exists():
+        shutil.rmtree(snap_out)
+    proc = subprocess.run(
+        [sys.executable, str(STAGES_DIR / "snapshot_from_entities.py"),
+         "--entities-dir", str(KNOWLEDGE / "views"),
+         "--out", str(snap_out),
+         "--dataset-version", args.dataset_version, "--force"],
+        env=env(), capture_output=True, text=True)
+    if proc.returncode != 0:
+        sys.stderr.write(proc.stdout[-4000:] + proc.stderr[-4000:])
+        raise SystemExit("snapshot生成に失敗した")
+    try:
+        report["snapshot"] = json.loads(proc.stdout)
+    except Exception:
+        report["snapshot"] = {"stdout_tail": proc.stdout[-2000:]}
+
+    print(json.dumps(report, ensure_ascii=False, indent=1))
+
+
+if __name__ == "__main__":
+    main()

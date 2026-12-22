@@ -1,0 +1,581 @@
+{
+  "source_group": "shitaraba",
+  "robots_terms_check": [
+    {
+      "site": "jbbs.shitaraba.net（TWしたらば雑談所2, game/30348）",
+      "robots": "https://jbbs.shitaraba.net/robots.txt をbrowser.openで確認しようとしたがHTTP 403で内容を取得できず、Disallowの有無は未確認。検索エンジンにはスレッドがインデックスされている。",
+      "terms": "したらば公式のサービス利用規約の本文は検索で特定できなかった。個別掲示板の規約例では管理人無断転載禁止を掲げるものがあったため、丸写しはせず要約・数値抽出のみとし、投稿者名・IDは保存していない。",
+      "decision": "use",
+      "note": "robots未確認のため、定期クロールへ進む前に再確認が必要。今回はbrowser.search/browser.openによる低頻度のテキスト取得のみで、範囲指定URLを中心に取得した。スレッド一覧（subject.cgi）は検索結果で存在とPart159の掲載を確認したが、直接取得は429で失敗したため再試行していない。"
+    }
+  ],
+  "documents_fetched": 7,
+  "observations": [
+    {
+      "entity": "エオニス・ラピス",
+      "entity_type": "item",
+      "kind": "price_observation",
+      "summary": "OMアイテム募集スレで、エオニス・ラピス1個を手数料込み110,000NPで買う希望が出ていた。",
+      "source_type": "shitaraba",
+      "source_url": "https://jbbs.shitaraba.net/bbs/read.cgi/game/30348/1527208132/383-n",
+      "observed_date": "2025-12-28",
+      "fetched_date": "2026-12-11",
+      "confidence": "low",
+      "price": {
+        "server": null,
+        "currency": "NP",
+        "price_min": 110000,
+        "price_max": 110000,
+        "price_text": "手数料込110000NP",
+        "quantity": "1個",
+        "conditions": "手数料込み",
+        "listing_type": "買取希望"
+      }
+    },
+    {
+      "entity": "エオニス・ラピス",
+      "entity_type": "item",
+      "kind": "price_observation",
+      "summary": "OMアイテム募集スレで、エオニス・ラピス1個を手数料込み140,000NPで買う希望が出ていた。約1か月前の買取希望より希望額が上がっている。",
+      "source_type": "shitaraba",
+      "source_url": "https://jbbs.shitaraba.net/bbs/read.cgi/game/30348/1527208132/383-n",
+      "observed_date": "2026-01-23",
+      "fetched_date": "2026-12-11",
+      "confidence": "low",
+      "price": {
+        "server": null,
+        "currency": "NP",
+        "price_min": 140000,
+        "price_max": 140000,
+        "price_text": "手数料込140000NP",
+        "quantity": "1個",
+        "conditions": "手数料込み",
+        "listing_type": "買取希望"
+      }
+    },
+    {
+      "entity": "アークロンの魔力ディフェンシオ",
+      "entity_type": "equipment",
+      "kind": "price_observation",
+      "summary": "OMアイテム募集スレで、アークロンの魔力ディフェンシオを手取り30,000NPで買う希望が出ていた。",
+      "source_type": "shitaraba",
+      "source_url": "https://jbbs.shitaraba.net/bbs/read.cgi/game/30348/1527208132/383-n",
+      "observed_date": "2026-02-28",
+      "fetched_date": "2026-12-11",
+      "confidence": "low",
+      "price": {
+        "server": null,
+        "currency": "NP",
+        "price_min": 30000,
+        "price_max": 30000,
+        "price_text": "手取り30000NP",
+        "quantity": null,
+        "conditions": "手取り額",
+        "listing_type": "買取希望"
+      }
+    },
+    {
+      "entity": "キャラクター万能染色定着剤",
+      "entity_type": "item",
+      "kind": "price_observation",
+      "summary": "OMアイテム募集スレで、キャラクター万能染色定着剤を手取り6,000NPで買う希望が出ていた。",
+      "source_type": "shitaraba",
+      "source_url": "https://jbbs.shitaraba.net/bbs/read.cgi/game/30348/1527208132/383-n",
+      "observed_date": "2026-04-26",
+      "fetched_date": "2026-12-11",
+      "confidence": "low",
+      "price": {
+        "server": null,
+        "currency": "NP",
+        "price_min": 6000,
+        "price_max": 6000,
+        "price_text": "手取り6000NP",
+        "quantity": null,
+        "conditions": "手取り額",
+        "listing_type": "買取希望"
+      }
+    },
+    {
+      "entity": "聖夜の星明り（ハンドベル）",
+      "entity_type": "equipment",
+      "kind": "price_observation",
+      "summary": "OMアイテム募集スレで、聖夜の星明り（ハンドベル）を手数料込み5,600NPで買う希望が出ていた。",
+      "source_type": "shitaraba",
+      "source_url": "https://jbbs.shitaraba.net/bbs/read.cgi/game/30348/1527208132/383-n",
+      "observed_date": "2026-07-11",
+      "fetched_date": "2026-12-11",
+      "confidence": "low",
+      "price": {
+        "server": null,
+        "currency": "NP",
+        "price_min": 5600,
+        "price_max": 5600,
+        "price_text": "込5600",
+        "quantity": null,
+        "conditions": "手数料込み",
+        "listing_type": "買取希望"
+      }
+    },
+    {
+      "entity": "継承の結晶体（武器、盾）",
+      "entity_type": "item",
+      "kind": "price_observation",
+      "summary": "2026-04-02 23:30時点のOM相場記録で、継承の結晶体（武器、盾）は各1個・計2個が297,100〜330,100NPと記録されていた。",
+      "source_type": "shitaraba",
+      "source_url": "https://jbbs.shitaraba.net/bbs/read.cgi/game/30348/1758050508/54-n",
+      "observed_date": "2026-04-02",
+      "fetched_date": "2026-12-11",
+      "confidence": "low",
+      "price": {
+        "server": null,
+        "currency": "NP",
+        "price_min": 297100,
+        "price_max": 330100,
+        "price_text": "297,100～330,100",
+        "quantity": "各1個 計2個",
+        "conditions": null,
+        "listing_type": "不明"
+      }
+    },
+    {
+      "entity": "エオニス・ラピス",
+      "entity_type": "item",
+      "kind": "price_observation",
+      "summary": "2026-04-02 23:30時点のOM相場記録で、エオニス・ラピスは各1個・計3個が126,600〜165,100NPと記録されていた。",
+      "source_type": "shitaraba",
+      "source_url": "https://jbbs.shitaraba.net/bbs/read.cgi/game/30348/1758050508/54-n",
+      "observed_date": "2026-04-02",
+      "fetched_date": "2026-12-11",
+      "confidence": "low",
+      "price": {
+        "server": null,
+        "currency": "NP",
+        "price_min": 126600,
+        "price_max": 165100,
+        "price_text": "126,600～165,100",
+        "quantity": "各1個 計3個",
+        "conditions": null,
+        "listing_type": "不明"
+      }
+    },
+    {
+      "entity": "継承の結晶体（防具）",
+      "entity_type": "item",
+      "kind": "price_observation",
+      "summary": "2026-04-06 7:00時点のOM相場記録で、継承の結晶体（防具）は308,100NPと記録されていた。",
+      "source_type": "shitaraba",
+      "source_url": "https://jbbs.shitaraba.net/bbs/read.cgi/game/30348/1758050508/54-n",
+      "observed_date": "2026-04-06",
+      "fetched_date": "2026-12-11",
+      "confidence": "low",
+      "price": {
+        "server": null,
+        "currency": "NP",
+        "price_min": 308100,
+        "price_max": 308100,
+        "price_text": "308,100",
+        "quantity": null,
+        "conditions": null,
+        "listing_type": "不明"
+      }
+    },
+    {
+      "entity": "継承の結晶体（武器、盾）",
+      "entity_type": "item",
+      "kind": "price_observation",
+      "summary": "2026-04-06 7:00時点のOM相場記録で、継承の結晶体（武器、盾）は330,100NPと記録されていた。",
+      "source_type": "shitaraba",
+      "source_url": "https://jbbs.shitaraba.net/bbs/read.cgi/game/30348/1758050508/54-n",
+      "observed_date": "2026-04-06",
+      "fetched_date": "2026-12-11",
+      "confidence": "low",
+      "price": {
+        "server": null,
+        "currency": "NP",
+        "price_min": 330100,
+        "price_max": 330100,
+        "price_text": "330,100",
+        "quantity": null,
+        "conditions": null,
+        "listing_type": "不明"
+      }
+    },
+    {
+      "entity": "セイクリッドガントレット",
+      "entity_type": "equipment",
+      "kind": "price_observation",
+      "summary": "2026-04-06 7:00時点のOM相場記録で、セイクリッドガントレットは297,100NPと記録されていた。",
+      "source_type": "shitaraba",
+      "source_url": "https://jbbs.shitaraba.net/bbs/read.cgi/game/30348/1758050508/54-n",
+      "observed_date": "2026-04-06",
+      "fetched_date": "2026-12-11",
+      "confidence": "low",
+      "price": {
+        "server": null,
+        "currency": "NP",
+        "price_min": 297100,
+        "price_max": 297100,
+        "price_text": "297,100",
+        "quantity": null,
+        "conditions": null,
+        "listing_type": "不明"
+      }
+    },
+    {
+      "entity": "セイクリッドブーツ",
+      "entity_type": "equipment",
+      "kind": "price_observation",
+      "summary": "2026-04-06 7:00時点のOM相場記録で、セイクリッドブーツは264,100NPと記録されていた。",
+      "source_type": "shitaraba",
+      "source_url": "https://jbbs.shitaraba.net/bbs/read.cgi/game/30348/1758050508/54-n",
+      "observed_date": "2026-04-06",
+      "fetched_date": "2026-12-11",
+      "confidence": "low",
+      "price": {
+        "server": null,
+        "currency": "NP",
+        "price_min": 264100,
+        "price_max": 264100,
+        "price_text": "264,100",
+        "quantity": null,
+        "conditions": null,
+        "listing_type": "不明"
+      }
+    },
+    {
+      "entity": "セイクリッドヘルム",
+      "entity_type": "equipment",
+      "kind": "price_observation",
+      "summary": "2026-04-06 7:00時点のOM相場記録で、セイクリッドヘルムは264,100NPと記録されていた。",
+      "source_type": "shitaraba",
+      "source_url": "https://jbbs.shitaraba.net/bbs/read.cgi/game/30348/1758050508/54-n",
+      "observed_date": "2026-04-06",
+      "fetched_date": "2026-12-11",
+      "confidence": "low",
+      "price": {
+        "server": null,
+        "currency": "NP",
+        "price_min": 264100,
+        "price_max": 264100,
+        "price_text": "264,100",
+        "quantity": null,
+        "conditions": null,
+        "listing_type": "不明"
+      }
+    },
+    {
+      "entity": "エオニス・ラピス",
+      "entity_type": "item",
+      "kind": "price_observation",
+      "summary": "2026-04-06 7:00時点のOM相場記録で、エオニス・ラピスは158,500〜330,100NPと記録されていた。上限は他の記録より大きく外れているため、条件差や誤記の可能性を含めて扱う必要がある。",
+      "source_type": "shitaraba",
+      "source_url": "https://jbbs.shitaraba.net/bbs/read.cgi/game/30348/1758050508/54-n",
+      "observed_date": "2026-04-06",
+      "fetched_date": "2026-12-11",
+      "confidence": "low",
+      "price": {
+        "server": null,
+        "currency": "NP",
+        "price_min": 158500,
+        "price_max": 330100,
+        "price_text": "158,500～330100",
+        "quantity": null,
+        "conditions": null,
+        "listing_type": "不明"
+      }
+    },
+    {
+      "entity": "継承の結晶体（武器、盾）",
+      "entity_type": "item",
+      "kind": "price_observation",
+      "summary": "2026-04-15 7:00時点のOM相場記録で、継承の結晶体（武器、盾）は220,100〜242,100NPと記録されていた。4月上旬の記録より下がっている。",
+      "source_type": "shitaraba",
+      "source_url": "https://jbbs.shitaraba.net/bbs/read.cgi/game/30348/1758050508/54-n",
+      "observed_date": "2026-04-15",
+      "fetched_date": "2026-12-11",
+      "confidence": "low",
+      "price": {
+        "server": null,
+        "currency": "NP",
+        "price_min": 220100,
+        "price_max": 242100,
+        "price_text": "220,100～242,100",
+        "quantity": null,
+        "conditions": null,
+        "listing_type": "不明"
+      }
+    },
+    {
+      "entity": "エオニス・ラピス",
+      "entity_type": "item",
+      "kind": "price_observation",
+      "summary": "2026-04-15 7:00時点のOM相場記録で、エオニス・ラピスは121,100〜220,100NPと記録されていた。",
+      "source_type": "shitaraba",
+      "source_url": "https://jbbs.shitaraba.net/bbs/read.cgi/game/30348/1758050508/54-n",
+      "observed_date": "2026-04-15",
+      "fetched_date": "2026-12-11",
+      "confidence": "low",
+      "price": {
+        "server": null,
+        "currency": "NP",
+        "price_min": 121100,
+        "price_max": 220100,
+        "price_text": "121,100～220,100",
+        "quantity": null,
+        "conditions": null,
+        "listing_type": "不明"
+      }
+    },
+    {
+      "entity": "セイクリッドガントレット",
+      "entity_type": "equipment",
+      "kind": "price_observation",
+      "summary": "2026-04-15 7:00時点のOM相場記録で、セイクリッドガントレットは275,100NPと記録されていた。",
+      "source_type": "shitaraba",
+      "source_url": "https://jbbs.shitaraba.net/bbs/read.cgi/game/30348/1758050508/54-n",
+      "observed_date": "2026-04-15",
+      "fetched_date": "2026-12-11",
+      "confidence": "low",
+      "price": {
+        "server": null,
+        "currency": "NP",
+        "price_min": 275100,
+        "price_max": 275100,
+        "price_text": "275,100",
+        "quantity": null,
+        "conditions": null,
+        "listing_type": "不明"
+      }
+    },
+    {
+      "entity": "セイクリッドブーツ",
+      "entity_type": "equipment",
+      "kind": "price_observation",
+      "summary": "2026-04-15 7:00時点のOM相場記録で、セイクリッドブーツは258,600NPと記録されていた。",
+      "source_type": "shitaraba",
+      "source_url": "https://jbbs.shitaraba.net/bbs/read.cgi/game/30348/1758050508/54-n",
+      "observed_date": "2026-04-15",
+      "fetched_date": "2026-12-11",
+      "confidence": "low",
+      "price": {
+        "server": null,
+        "currency": "NP",
+        "price_min": 258600,
+        "price_max": 258600,
+        "price_text": "258,600",
+        "quantity": null,
+        "conditions": null,
+        "listing_type": "不明"
+      }
+    },
+    {
+      "entity": "セイクリッドヘルム",
+      "entity_type": "equipment",
+      "kind": "price_observation",
+      "summary": "2026-04-15 7:00時点のOM相場記録で、セイクリッドヘルムは258,600NPと記録されていた。",
+      "source_type": "shitaraba",
+      "source_url": "https://jbbs.shitaraba.net/bbs/read.cgi/game/30348/1758050508/54-n",
+      "observed_date": "2026-04-15",
+      "fetched_date": "2026-12-11",
+      "confidence": "low",
+      "price": {
+        "server": null,
+        "currency": "NP",
+        "price_min": 258600,
+        "price_max": 258600,
+        "price_text": "258,600",
+        "quantity": null,
+        "conditions": null,
+        "listing_type": "不明"
+      }
+    },
+    {
+      "entity": "設計者の指輪",
+      "entity_type": "equipment",
+      "kind": "price_observation",
+      "summary": "2026-04-15 7:00時点のOM相場記録で、設計者の指輪は2,200,100NPと記録されていた。",
+      "source_type": "shitaraba",
+      "source_url": "https://jbbs.shitaraba.net/bbs/read.cgi/game/30348/1758050508/54-n",
+      "observed_date": "2026-04-15",
+      "fetched_date": "2026-12-11",
+      "confidence": "low",
+      "price": {
+        "server": null,
+        "currency": "NP",
+        "price_min": 2200100,
+        "price_max": 2200100,
+        "price_text": "2,200,100 NP",
+        "quantity": null,
+        "conditions": null,
+        "listing_type": "不明"
+      }
+    },
+    {
+      "entity": "継承の結晶体（防具）",
+      "entity_type": "item",
+      "kind": "subjective_observation",
+      "summary": "2026-04-15 7:00時点のOM相場記録では、継承の結晶体（防具）は価格が「-」とされ、確認できる出品がなかったと読み取れる。",
+      "source_type": "shitaraba",
+      "source_url": "https://jbbs.shitaraba.net/bbs/read.cgi/game/30348/1758050508/54-n",
+      "observed_date": "2026-04-15",
+      "fetched_date": "2026-12-11",
+      "confidence": "low",
+      "price": null
+    },
+    {
+      "entity": "エオニス・ラピス",
+      "entity_type": "item",
+      "kind": "price_observation",
+      "summary": "2026-05-15 7:00時点の記録で、エオニス・ラピスは137,600〜165,100NPと記録されていた。",
+      "source_type": "shitaraba",
+      "source_url": "https://jbbs.shitaraba.net/bbs/read.cgi/game/30348/1758050508/54-n",
+      "observed_date": "2026-05-15",
+      "fetched_date": "2026-12-11",
+      "confidence": "low",
+      "price": {
+        "server": null,
+        "currency": "NP",
+        "price_min": 137600,
+        "price_max": 165100,
+        "price_text": "137,600～165,100 NP",
+        "quantity": null,
+        "conditions": null,
+        "listing_type": "不明"
+      }
+    },
+    {
+      "entity": "ソウルリンク／コンテンツ周期／装備取引制限",
+      "entity_type": "system",
+      "kind": "external_fact",
+      "summary": "スレッドに転載された公式事前告知によれば、2026-06-17メンテナンス後にソウルリンク改編、対象ダンジョンの入場・報酬周期の毎日→週間への変更、装備の取引・移動不可期間の14日への変更が予定されていた。公式原典での再確認が前提である。",
+      "source_type": "shitaraba",
+      "source_url": "https://jbbs.shitaraba.net/bbs/read.cgi/game/30348/1758050508/54-n",
+      "observed_date": "2026-06-12",
+      "fetched_date": "2026-12-11",
+      "confidence": "low",
+      "price": null
+    },
+    {
+      "entity": "輝く強化の石",
+      "entity_type": "item",
+      "kind": "external_fact",
+      "summary": "スレッドに転載された公式告知によれば、2026-06-18にTOMへ販売登録されていた「輝く強化の石」が全て販売取消となり、一時的にTOM不可・移動や取引等も不可とされた。公式原典での再確認が前提である。",
+      "source_type": "shitaraba",
+      "source_url": "https://jbbs.shitaraba.net/bbs/read.cgi/game/30348/1758050508/54-n",
+      "observed_date": "2026-06-18",
+      "fetched_date": "2026-12-11",
+      "confidence": "low",
+      "price": null
+    },
+    {
+      "entity": "アナイスの召喚獣",
+      "entity_type": "other",
+      "kind": "external_fact",
+      "summary": "スレッドに転載された公式告知によれば、2026-09-09アップデートでアナイスの召喚獣（魔法人形、破壊精霊）の挙動が改善され、破壊精霊のスキル自動使用回数の不具合等が修正された。公式原典での再確認が前提である。",
+      "source_type": "shitaraba",
+      "source_url": "https://jbbs.shitaraba.net/bbs/read.cgi/game/30348/1758050508/54-n",
+      "observed_date": "2026-09-09",
+      "fetched_date": "2026-12-11",
+      "confidence": "low",
+      "price": null
+    },
+    {
+      "entity": "アクィルス・アビス・エクリプス装備の製作販売",
+      "entity_type": "money",
+      "kind": "subjective_observation",
+      "summary": "総合雑談スレではアクィルス／アビス／エクリプス装備を作って売る金策が行われており、中ディレイ減少2%の付いた装備も製作費用より高く売れるという観測が述べられていた。",
+      "source_type": "shitaraba",
+      "source_url": "https://jbbs.shitaraba.net/bbs/read.cgi/game/30348/1783683432/125-n",
+      "observed_date": "2026-09-25",
+      "fetched_date": "2026-12-11",
+      "confidence": "low",
+      "price": null
+    },
+    {
+      "entity": "地下要塞の亡霊",
+      "entity_type": "content",
+      "kind": "subjective_observation",
+      "summary": "復帰イベントでLv310まで上げた投稿者は、無期限装備を目指す過程の「地下要塞の亡霊」が非常に厳しく、報酬のインファ装備より上位のアクィルス装備でも攻略がかなり厳しいと感じたと述べていた。",
+      "source_type": "shitaraba",
+      "source_url": "https://jbbs.shitaraba.net/bbs/read.cgi/game/30348/1783683432/125-n",
+      "observed_date": "2026-09-30",
+      "fetched_date": "2026-12-11",
+      "confidence": "low",
+      "price": null
+    },
+    {
+      "entity": "復帰・新規の装備確保（神鳥／アビス／採掘／リンゴ）",
+      "entity_type": "growth",
+      "kind": "subjective_observation",
+      "summary": "別の投稿者は期間限定アクィルスセットが消える14日の間にガイドで案内される神鳥・アビス・採掘・リンゴ等のコンテンツをこなしておけば、装備消失後に困る状況にはならないという見方を示していた。",
+      "source_type": "shitaraba",
+      "source_url": "https://jbbs.shitaraba.net/bbs/read.cgi/game/30348/1783683432/125-n",
+      "observed_date": "2026-09-30",
+      "fetched_date": "2026-12-11",
+      "confidence": "low",
+      "price": null
+    },
+    {
+      "entity": "エタレベルの経験値効率（懲役・空虚）",
+      "entity_type": "growth",
+      "kind": "subjective_observation",
+      "summary": "総合雑談スレでは、エタ20以下では「懲役」や「空虚」がELSOも経験値も美味しいという観測が述べられていた。",
+      "source_type": "shitaraba",
+      "source_url": "https://jbbs.shitaraba.net/bbs/read.cgi/game/30348/1783683432/125-n",
+      "observed_date": "2026-10-15",
+      "fetched_date": "2026-12-11",
+      "confidence": "low",
+      "price": null
+    },
+    {
+      "entity": "エタレベルの経験値効率（懲役・空虚）",
+      "entity_type": "growth",
+      "kind": "subjective_observation",
+      "summary": "翌日にもエタ41以上なら「懲役」と「空虚」の方が経験値効率が圧倒的に良いという観測が述べられており、前日の観測と方向が一致する。",
+      "source_type": "shitaraba",
+      "source_url": "https://jbbs.shitaraba.net/bbs/read.cgi/game/30348/1783683432/125-n",
+      "observed_date": "2026-10-16",
+      "fetched_date": "2026-12-11",
+      "confidence": "medium",
+      "price": null
+    },
+    {
+      "entity": "キャラクターバランス（ベンヤ／リーチェ／中ディレイ）",
+      "entity_type": "other",
+      "kind": "subjective_observation",
+      "summary": "破滅で各種キャラと対戦した投稿者は、ベンヤとリーチェの上方調整を希望し、中ディレイ減少を標準で持つキャラにはハンデがあり、スリップダメージ中心のキャラは総ダメージで差が出るという見方を示していた。",
+      "source_type": "shitaraba",
+      "source_url": "https://jbbs.shitaraba.net/bbs/read.cgi/game/30348/1783683432/125-n",
+      "observed_date": "2026-10-17",
+      "fetched_date": "2026-12-11",
+      "confidence": "low",
+      "price": null
+    }
+  ],
+  "excluded": [
+    {
+      "summary": "Part159後段の設計者の指輪2,194,600〜2,200,100／エオニス・ラピス115,600〜132,100／継承の結晶体売りなし、というOM記録",
+      "reason": "取得テキストにレス日時がなく、検索でも日付を特定できなかったため。2026年秋頃と推測されるが観測日を確定できないので除外。"
+    },
+    {
+      "summary": "総合雑談Part33のヒンデンの粉1個100M〜200M、エンチャント+17×4が6,900／+20が7,800等の価格言及",
+      "reason": "取得テキストでレス日時が欠落し、正確な観測日を確定できなかったため。"
+    },
+    {
+      "summary": "韓国サーバー先行情報（テネブリス装備の評価、韓国パッチ、ウォン建て課金商品価格等）",
+      "reason": "日本サーバーの実情・相場へ転用できないため除外した。"
+    },
+    {
+      "summary": "外部取引（RMT）に言及するレス、未確認の不正・マクロ告発、晒し・個人攻撃、雑談・感想のみのレス",
+      "reason": "タスクの除外ルールにより除外した。"
+    },
+    {
+      "summary": "公式メンテナンス日程変更告知の転載の大部分",
+      "reason": "実情データではなく日程情報であり、公式情報源側で扱うべきであるため除外した。システム変更に関わるもののみexternal_factとして残した。"
+    },
+    {
+      "summary": "OM募集スレ・金策スレの2025-12-11より前のレス",
+      "reason": "対象期間外のため除外した。"
+    }
+  ]
+}

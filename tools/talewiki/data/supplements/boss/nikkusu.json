@@ -1,0 +1,62 @@
+{
+  "boss": "使命の継承者ニックス",
+  "content": "忘却の地下墓所",
+  "priority": 2,
+  "talewiki_page": "Monster/使命の継承者ニックス",
+  "checked_at": "2026-12-11",
+  "fields": {
+    "hp": {
+      "status": "no_info",
+      "note": "情報なし（2026-12-11確認）。日本公式・韓国公式ともボスHP絶対値は公開されておらず（告知は入場条件・報酬・手順が中心で、HPは上下修正の定性・割合表現だけである）、VIP Wiki確認ページにもHP数値の記載がない。推定値は使わない。"
+    },
+    "attack_patterns": {
+      "status": "found",
+      "items": [
+        {
+          "text": "陰・陽の球を召喚する。陽は大きな火力で攻撃し、陰は何もしないが、倒すと一撃必殺攻撃を防ぐ陣が張られる。足元に紫の魔法陣を発生させて爆発させる即死攻撃がある。近接攻撃で「魂強奪」バフを付け、5個貯まると大きく回復する。即死攻撃があり、陰の出した陣に逃げることで防げる。床が光り、光った床の上でしかスキルが使えなくなる",
+          "provenance": {
+            "source_type": "VIP Wiki",
+            "url": "https://erumisutoburvip.swiki.jp/index.php?cmd=source&page=忘却の地下墓所",
+            "retrieved_at": "2026-12-11"
+          },
+          "needs_verification": true
+        }
+      ]
+    },
+    "hp_phase_changes": {
+      "status": "no_info",
+      "note": "情報なし（2026-12-11確認）。各攻撃の発動閾値は記載なし。"
+    },
+    "gimmicks_countermeasures": {
+      "status": "found",
+      "items": [
+        {
+          "text": "紫魔法陣からは逃げる。魂強奪バフが4個になったら、バフが消えるまで逃げる。即死攻撃時は陰の陣に入る",
+          "provenance": {
+            "source_type": "VIP Wiki",
+            "url": "https://erumisutoburvip.swiki.jp/index.php?cmd=source&page=忘却の地下墓所",
+            "retrieved_at": "2026-12-11"
+          },
+          "needs_verification": true
+        }
+      ]
+    },
+    "notes": {
+      "status": "found",
+      "items": [
+        {
+          "text": "VIP Wiki内見出しは「ニックス」",
+          "provenance": {
+            "source_type": "VIP Wiki",
+            "url": "https://erumisutoburvip.swiki.jp/index.php?cmd=source&page=忘却の地下墓所",
+            "retrieved_at": "2026-12-11"
+          },
+          "needs_verification": true
+        }
+      ]
+    }
+  },
+  "sources_checked": [
+    "https://erumisutoburvip.swiki.jp/index.php?cmd=source&page=忘却の地下墓所"
+  ]
+}
