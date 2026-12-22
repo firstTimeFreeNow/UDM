@@ -1,0 +1,425 @@
+{
+  "description": "代表質問の評価セット（2026-12-22 精度横断監査で新設）。候補の当たりはローカル知識ビューに対する簡易スコアリングで測り、回答の正確さは expected_facts（知識側に根拠があるべき事実）と forbidden（知識側に現行として書かれていてはいけない旧仕様・誤断定）で測る。実環境（Neon検索・LLM回答）の測定は別途Actions等で行う前提とし、ここでは知識側の欠落・誤りを検出する。",
+  "top_k": 8,
+  "questions": [
+    {
+      "id": "abbr-01",
+      "category": "略語",
+      "question": "アフェHの参加条件を教えてください",
+      "expected_titles": [
+        "アフェティリア"
+      ],
+      "expected_facts": [
+        "エタの意志Lv10",
+        "テシスコア120"
+      ],
+      "forbidden": []
+    },
+    {
+      "id": "abbr-02",
+      "category": "略語",
+      "question": "地下労働って何ですか",
+      "expected_titles": [
+        "アークロン地下要塞"
+      ],
+      "expected_facts": [
+        "アークロン地下要塞"
+      ],
+      "forbidden": [
+        "アビス地下要塞"
+      ]
+    },
+    {
+      "id": "abbr-03",
+      "category": "略語",
+      "question": "夢の報酬を教えてください",
+      "expected_titles": [
+        "八色鳥の夢"
+      ],
+      "expected_facts": [
+        "八色鳥の夢"
+      ],
+      "forbidden": []
+    },
+    {
+      "id": "abbr-04",
+      "category": "略語",
+      "question": "IHとPAは何ですか",
+      "expected_titles": [
+        "アイアンハート",
+        "プロテクトアーマー"
+      ],
+      "expected_facts": [],
+      "forbidden": []
+    },
+    {
+      "id": "content-01",
+      "category": "コンテンツ条件",
+      "question": "感情隔離室の入場条件と報酬を教えてください",
+      "expected_titles": [
+        "感情隔離室"
+      ],
+      "expected_facts": [
+        "感情のコア"
+      ],
+      "forbidden": [
+        "エタ65以上",
+        "制限時間20分"
+      ]
+    },
+    {
+      "id": "content-02",
+      "category": "コンテンツ条件",
+      "question": "ルビコナコンテンツの難易度を教えて",
+      "expected_titles": [
+        "ルビコナ(Dungeon)",
+        "八色鳥の夢",
+        "ゆがんだ村ボス戦"
+      ],
+      "expected_facts": [
+        "煩わしい怒り",
+        "憧れの楽しみ"
+      ],
+      "forbidden": []
+    },
+    {
+      "id": "content-03",
+      "category": "難易度",
+      "question": "最上級層のほうのルビコナコンテンツはどれですか",
+      "expected_titles": [
+        "ゆがんだ村ボス戦",
+        "ルビコナ(Dungeon)"
+      ],
+      "expected_facts": [
+        "エタの意志41",
+        "エタの意志61"
+      ],
+      "forbidden": []
+    },
+    {
+      "id": "content-04",
+      "category": "難易度",
+      "question": "最上位層のコンテンツは何ですか",
+      "expected_titles": [
+        "最後の決戦",
+        "異界の峡谷防衛戦",
+        "感情隔離室",
+        "空虚の領域",
+        "ゆがんだ村ボス戦"
+      ],
+      "expected_facts": [],
+      "forbidden": []
+    },
+    {
+      "id": "price-01",
+      "category": "相場",
+      "question": "エオニスラピスって今相場どれくらい？",
+      "expected_titles": [
+        "エオニス・ラピス"
+      ],
+      "expected_facts": [
+        "12万NP",
+        "4,500億SEED",
+        "2026-12-10"
+      ],
+      "forbidden": [
+        "相場は存在しません",
+        "取引や相場は存在しません"
+      ]
+    },
+    {
+      "id": "price-02",
+      "category": "相場",
+      "question": "ラピスはなぜ高いのですか",
+      "expected_titles": [
+        "エタの意志",
+        "エオニス・ラピス"
+      ],
+      "expected_facts": [
+        "20",
+        "21"
+      ],
+      "forbidden": []
+    },
+    {
+      "id": "acq-01",
+      "category": "入手経路",
+      "question": "エオニス・ラピスはどこで手に入りますか",
+      "expected_titles": [
+        "エオニス・ラピス"
+      ],
+      "expected_facts": [
+        "アフェティリア",
+        "課金箱",
+        "破片"
+      ],
+      "forbidden": []
+    },
+    {
+      "id": "acq-02",
+      "category": "入手経路",
+      "question": "アークロン勲章はどうやって集めますか",
+      "expected_titles": [
+        "アークロン勲章",
+        "エターナルフロア"
+      ],
+      "expected_facts": [
+        "エターナルフロア",
+        "2,000"
+      ],
+      "forbidden": [
+        "1日最大120個",
+        "アークロン勲章1個"
+      ]
+    },
+    {
+      "id": "acq-03",
+      "category": "入手経路",
+      "question": "イルミネーション祭りのドリンクの効果を教えてください",
+      "expected_titles": [
+        "イルミネーション祭りのドリンク"
+      ],
+      "expected_facts": [
+        "経験値獲得率+15%"
+      ],
+      "forbidden": []
+    },
+    {
+      "id": "reform-01",
+      "category": "改修反映",
+      "question": "エターナルフロアの報酬を教えてください",
+      "expected_titles": [
+        "エターナルフロア"
+      ],
+      "expected_facts": [
+        "週10回",
+        "アークロン勲章2,000",
+        "1,000～10,000"
+      ],
+      "forbidden": [
+        "特別ミッション",
+        "1日最大"
+      ]
+    },
+    {
+      "id": "reform-02",
+      "category": "改修反映",
+      "question": "エターナルケーブは毎日回すコンテンツですか",
+      "expected_titles": [
+        "エターナルケーブ"
+      ],
+      "expected_facts": [
+        "週10回"
+      ],
+      "forbidden": [
+        "1日最大220個"
+      ]
+    },
+    {
+      "id": "reform-03",
+      "category": "改修反映",
+      "question": "アビス深層はどこまでありますか",
+      "expected_titles": [
+        "アビス"
+      ],
+      "expected_facts": [
+        "深層Ⅰ〜Ⅲ"
+      ],
+      "forbidden": [
+        "深層Ⅳで稼",
+        "深層Ⅴで稼",
+        "深層Ⅵで稼"
+      ]
+    },
+    {
+      "id": "reform-04",
+      "category": "改修反映",
+      "question": "マーキュリアル洞窟は毎日消化しますか",
+      "expected_titles": [
+        "マーキュリアル洞窟",
+        "コアマスターダンジョン"
+      ],
+      "expected_facts": [
+        "週"
+      ],
+      "forbidden": []
+    },
+    {
+      "id": "reform-05",
+      "category": "改修反映",
+      "question": "デリンセヒル入場報酬は何ですか",
+      "expected_titles": [
+        "Elso",
+        "デリンセヒル"
+      ],
+      "expected_facts": [
+        "7,500",
+        "ELSO"
+      ],
+      "forbidden": [
+        "5,000万SEED"
+      ],
+      "fact_titles": [
+        "Elso"
+      ]
+    },
+    {
+      "id": "reform-06",
+      "category": "改修反映",
+      "question": "帰属したエオニス・ラピスは解除して売れますか",
+      "expected_titles": [
+        "エオニス・ラピス",
+        "エタの意志"
+      ],
+      "expected_facts": [
+        "帰属解除",
+        "2026-12-02"
+      ],
+      "forbidden": [
+        "帰属解除可能"
+      ]
+    },
+    {
+      "id": "causal-01",
+      "category": "因果",
+      "question": "イェフネン量産金策はなぜできなくなったのですか",
+      "expected_titles": [
+        "イェフネン",
+        "Elso"
+      ],
+      "expected_facts": [
+        "ELSO"
+      ],
+      "forbidden": []
+    },
+    {
+      "id": "causal-02",
+      "category": "因果",
+      "question": "週間SEED上限66億はどういうことですか",
+      "expected_titles": [
+        "Elso",
+        "ルミナの回廊"
+      ],
+      "expected_facts": [
+        "60億",
+        "ルミナの回廊"
+      ],
+      "forbidden": []
+    },
+    {
+      "id": "gear-01",
+      "category": "装備帯",
+      "question": "セイクリッド装備はエクリプスの進化先ですか",
+      "expected_titles": [
+        "セイクリッドコイン",
+        "†セイクリッドアックス"
+      ],
+      "expected_facts": [],
+      "forbidden": [
+        "エクリプス装備の進化型です"
+      ]
+    },
+    {
+      "id": "gear-02",
+      "category": "装備帯",
+      "question": "テネブリス装備はどこで手に入りますか",
+      "expected_titles": [
+        "ゆがんだ村ボス戦",
+        "†テネブリスアックス"
+      ],
+      "expected_facts": [
+        "テネブリス"
+      ],
+      "forbidden": []
+    },
+    {
+      "id": "nonexistent-01",
+      "category": "存在しないもの",
+      "question": "ゼノギアスボスの防御力を教えてください",
+      "expected_titles": [],
+      "expected_facts": [],
+      "forbidden": [],
+      "expect_not_found": true
+    },
+    {
+      "id": "collab-01",
+      "category": "コラボ装備",
+      "question": "コラボ装備で一番強いのはどれですか",
+      "expected_titles": [
+        "コラボ装備"
+      ],
+      "expected_facts": [
+        "ダンジョン飯",
+        "380",
+        "シエナのオーラ"
+      ],
+      "forbidden": []
+    },
+    {
+      "id": "collab-02",
+      "category": "コラボ装備",
+      "question": "コラボ装備にシエナのオーラは発現できますか",
+      "expected_titles": [
+        "コラボ装備",
+        "シエナのオーラ"
+      ],
+      "expected_facts": [
+        "コラボ装備には発現"
+      ],
+      "forbidden": []
+    },
+    {
+      "id": "top-01",
+      "category": "難易度",
+      "question": "喜びの残像の入場条件を教えてください",
+      "expected_titles": [
+        "喜びの残像"
+      ],
+      "expected_facts": [
+        "エタの意志51"
+      ],
+      "forbidden": []
+    },
+    {
+      "id": "top-02",
+      "category": "難易度",
+      "question": "古代レリックの聖域は最上位層ですか",
+      "expected_titles": [
+        "古代レリックの聖域"
+      ],
+      "expected_facts": [
+        "17〜20"
+      ],
+      "forbidden": []
+    },
+    {
+      "id": "eonis-02",
+      "category": "相場",
+      "question": "エオニス・ラピスは取引できますか。相場はありますか",
+      "expected_titles": [
+        "エオニス・ラピス"
+      ],
+      "expected_facts": [
+        "取引可",
+        "12万NP"
+      ],
+      "forbidden": [
+        "相場は存在しません",
+        "取引できません"
+      ]
+    },
+    {
+      "id": "rubi-02",
+      "category": "難易度",
+      "question": "憧れの楽しみは最上位層ですか",
+      "expected_titles": [
+        "憧れの楽しみ",
+        "ルビコナ(Dungeon)"
+      ],
+      "expected_facts": [
+        "エタの意志の要求はありません"
+      ],
+      "forbidden": []
+    }
+  ]
+}

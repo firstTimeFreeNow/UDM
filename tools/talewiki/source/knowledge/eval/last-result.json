@@ -1,0 +1,398 @@
+{
+ "candidate_hit": 29,
+ "questions": 30,
+ "facts_ok": 43,
+ "facts_total": 43,
+ "results": [
+  {
+   "id": "abbr-01",
+   "category": "略語",
+   "hit": true,
+   "top": [
+    "アフェティリア",
+    "†ハードレザーアーマー",
+    "†ハードレザーアーマーＲ"
+   ],
+   "missing_facts": [],
+   "forbidden_found": [],
+   "expected_missing_entities": []
+  },
+  {
+   "id": "abbr-02",
+   "category": "略語",
+   "hit": true,
+   "top": [
+    "アークロン地下要塞",
+    "アークロン地下要塞の次元の隙間",
+    "アークロン地下要塞"
+   ],
+   "missing_facts": [],
+   "forbidden_found": [],
+   "expected_missing_entities": []
+  },
+  {
+   "id": "abbr-03",
+   "category": "略語",
+   "hit": true,
+   "top": [
+    "八色鳥の夢",
+    "レイティア報酬ボックス",
+    "設計者報酬ボックス"
+   ],
+   "missing_facts": [],
+   "forbidden_found": [],
+   "expected_missing_entities": []
+  },
+  {
+   "id": "abbr-04",
+   "category": "略語",
+   "hit": true,
+   "top": [
+    "アイアンハート",
+    "プロテクトアーマー",
+    "†ハードレザーアーマー"
+   ],
+   "missing_facts": [],
+   "forbidden_found": [],
+   "expected_missing_entities": []
+  },
+  {
+   "id": "content-01",
+   "category": "コンテンツ条件",
+   "hit": true,
+   "top": [
+    "感情隔離室",
+    "レイティア報酬ボックス",
+    "設計者報酬ボックス"
+   ],
+   "missing_facts": [],
+   "forbidden_found": [],
+   "expected_missing_entities": []
+  },
+  {
+   "id": "content-02",
+   "category": "コンテンツ条件",
+   "hit": true,
+   "top": [
+    "ルビコナ(Dungeon)",
+    "アフェティリア",
+    "時の寺院"
+   ],
+   "missing_facts": [],
+   "forbidden_found": [],
+   "expected_missing_entities": []
+  },
+  {
+   "id": "content-03",
+   "category": "難易度",
+   "hit": true,
+   "top": [
+    "ルビコナ(Dungeon)",
+    "ボリス",
+    "ルシアン"
+   ],
+   "missing_facts": [],
+   "forbidden_found": [],
+   "expected_missing_entities": []
+  },
+  {
+   "id": "content-04",
+   "category": "難易度",
+   "hit": true,
+   "top": [
+    "基本報酬（2025/8/27〜 コンテンツ情報）",
+    "基本報酬（2025/8/27～ コンテンツ情報）",
+    "確率報酬（2025/8/27〜 コンテンツ情報）"
+   ],
+   "missing_facts": [],
+   "forbidden_found": [],
+   "expected_missing_entities": []
+  },
+  {
+   "id": "price-01",
+   "category": "相場",
+   "hit": true,
+   "top": [
+    "エオニス・ラピス",
+    "エオニス・ラピスの破片",
+    "交換-エオニス・ラピス"
+   ],
+   "missing_facts": [],
+   "forbidden_found": [],
+   "expected_missing_entities": []
+  },
+  {
+   "id": "price-02",
+   "category": "相場",
+   "hit": true,
+   "top": [
+    "エオニス・ラピス",
+    "エオニス・ラピスの破片",
+    "交換-エオニス・ラピス"
+   ],
+   "missing_facts": [],
+   "forbidden_found": [],
+   "expected_missing_entities": []
+  },
+  {
+   "id": "acq-01",
+   "category": "入手経路",
+   "hit": true,
+   "top": [
+    "エオニス・ラピス",
+    "エオニス・ラピスの破片",
+    "交換-エオニス・ラピス"
+   ],
+   "missing_facts": [],
+   "forbidden_found": [],
+   "expected_missing_entities": []
+  },
+  {
+   "id": "acq-02",
+   "category": "入手経路",
+   "hit": true,
+   "top": [
+    "アークロン勲章",
+    "アークロン地下要塞",
+    "アークロン地下要塞"
+   ],
+   "missing_facts": [],
+   "forbidden_found": [],
+   "expected_missing_entities": []
+  },
+  {
+   "id": "acq-03",
+   "category": "入手経路",
+   "hit": true,
+   "top": [
+    "イルミネーション祭りのドリンク",
+    "ミネ",
+    "リバイブドリンク"
+   ],
+   "missing_facts": [],
+   "forbidden_found": [],
+   "expected_missing_entities": []
+  },
+  {
+   "id": "reform-01",
+   "category": "改修反映",
+   "hit": true,
+   "top": [
+    "エターナルフロア",
+    "エタの意志",
+    "ロアミニ"
+   ],
+   "missing_facts": [],
+   "forbidden_found": [],
+   "expected_missing_entities": []
+  },
+  {
+   "id": "reform-02",
+   "category": "改修反映",
+   "hit": true,
+   "top": [
+    "エターナルケーブ",
+    "エタの意志",
+    "エターナルケーブ報酬ボックス"
+   ],
+   "missing_facts": [],
+   "forbidden_found": [],
+   "expected_missing_entities": []
+  },
+  {
+   "id": "reform-03",
+   "category": "改修反映",
+   "hit": true,
+   "top": [
+    "アビス",
+    "アビス",
+    "アビリティ"
+   ],
+   "missing_facts": [],
+   "forbidden_found": [],
+   "expected_missing_entities": []
+  },
+  {
+   "id": "reform-04",
+   "category": "改修反映",
+   "hit": true,
+   "top": [
+    "マーキュリアル洞窟",
+    "マーキュリアル洞窟",
+    "試練の洞窟"
+   ],
+   "missing_facts": [],
+   "forbidden_found": [],
+   "expected_missing_entities": []
+  },
+  {
+   "id": "reform-05",
+   "category": "改修反映",
+   "hit": true,
+   "top": [
+    "デリンセヒル",
+    "ガーゴイル(デリンセヒル)",
+    "デリンセヒルのNPC"
+   ],
+   "missing_facts": [],
+   "forbidden_found": [],
+   "expected_missing_entities": []
+  },
+  {
+   "id": "reform-06",
+   "category": "改修反映",
+   "hit": true,
+   "top": [
+    "エオニス・ラピス",
+    "エオニス・ラピスの破片",
+    "交換-エオニス・ラピス"
+   ],
+   "missing_facts": [],
+   "forbidden_found": [],
+   "expected_missing_entities": []
+  },
+  {
+   "id": "causal-01",
+   "category": "因果",
+   "hit": true,
+   "top": [
+    "イェフネン",
+    "イェフネン",
+    "†(各キャラ)クリスマスブーツ"
+   ],
+   "missing_facts": [],
+   "forbidden_found": [],
+   "expected_missing_entities": []
+  },
+  {
+   "id": "causal-02",
+   "category": "因果",
+   "hit": true,
+   "top": [
+    "Elso",
+    "改・エナジーP(大)",
+    "改・グレートP"
+   ],
+   "missing_facts": [],
+   "forbidden_found": [],
+   "expected_missing_entities": []
+  },
+  {
+   "id": "gear-01",
+   "category": "装備帯",
+   "hit": false,
+   "top": [
+    "†エクリプスアックス",
+    "†エクリプスアミュレット",
+    "†エクリプスアーマー"
+   ],
+   "missing_facts": [],
+   "forbidden_found": [],
+   "expected_missing_entities": []
+  },
+  {
+   "id": "gear-02",
+   "category": "装備帯",
+   "hit": true,
+   "top": [
+    "手",
+    "†テネブリスブーツ",
+    "†テネブリスアックス"
+   ],
+   "missing_facts": [],
+   "forbidden_found": [],
+   "expected_missing_entities": []
+  },
+  {
+   "id": "nonexistent-01",
+   "category": "存在しないもの",
+   "hit": true,
+   "top": [
+    "怨嗟の魂の欠片-物理防御力",
+    "怨嗟の魂の欠片-魔法防御力",
+    "狩り場情報一覧"
+   ],
+   "missing_facts": [],
+   "forbidden_found": [],
+   "expected_missing_entities": []
+  },
+  {
+   "id": "collab-01",
+   "category": "コラボ装備",
+   "hit": true,
+   "top": [
+    "コラボ装備",
+    "装備システム",
+    "装備強化"
+   ],
+   "missing_facts": [],
+   "forbidden_found": [],
+   "expected_missing_entities": []
+  },
+  {
+   "id": "collab-02",
+   "category": "コラボ装備",
+   "hit": true,
+   "top": [
+    "シエナのオーラ",
+    "コラボ装備",
+    "†シエナのかけら"
+   ],
+   "missing_facts": [],
+   "forbidden_found": [],
+   "expected_missing_entities": []
+  },
+  {
+   "id": "top-01",
+   "category": "難易度",
+   "hit": true,
+   "top": [
+    "喜びの残像",
+    "レイティア",
+    "エクリプスボス討伐戦"
+   ],
+   "missing_facts": [],
+   "forbidden_found": [],
+   "expected_missing_entities": []
+  },
+  {
+   "id": "top-02",
+   "category": "難易度",
+   "hit": true,
+   "top": [
+    "古代レリックの聖域",
+    "レリック",
+    "神鳥のレリック・ルナリアレリック"
+   ],
+   "missing_facts": [],
+   "forbidden_found": [],
+   "expected_missing_entities": []
+  },
+  {
+   "id": "eonis-02",
+   "category": "相場",
+   "hit": true,
+   "top": [
+    "エオニス・ラピス",
+    "エオニス・ラピスの破片",
+    "交換-エオニス・ラピス"
+   ],
+   "missing_facts": [],
+   "forbidden_found": [],
+   "expected_missing_entities": []
+  },
+  {
+   "id": "rubi-02",
+   "category": "難易度",
+   "hit": true,
+   "top": [
+    "憧れの楽しみ",
+    "最後の決戦",
+    "異界の峡谷防衛戦"
+   ],
+   "missing_facts": [],
+   "forbidden_found": [],
+   "expected_missing_entities": []
+  }
+ ]
+}

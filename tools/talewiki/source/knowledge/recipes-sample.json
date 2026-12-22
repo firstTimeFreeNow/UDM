@@ -1,0 +1,4691 @@
+{
+ "generatedAt": "2026-12-18",
+ "metrics": {
+  "料理": {
+   "recipes": 102,
+   "byLevel": {
+    "1": 17,
+    "2": 17,
+    "3": 16,
+    "4": 17,
+    "5": 15,
+    "6": 20
+   },
+   "outputMatched": 14,
+   "materials": 281,
+   "materialsMatched": 111,
+   "materialsMatchedOrRecipeOutput": 190,
+   "unmatchedMaterials": [
+    "うなぎ",
+    "はさみの大きな海老",
+    "ふにゃふにゃ海草",
+    "アツアツ魚",
+    "アツアツ魚煮付け",
+    "オリーブ油",
+    "カレー粉",
+    "ガチョウ一羽",
+    "クリーム",
+    "スイートソース",
+    "スミレ",
+    "ゼリー",
+    "タコバタ",
+    "チョコ",
+    "チョコソース",
+    "チョコボール",
+    "チョコレートケーキ",
+    "チーズサンド",
+    "トゲある魚",
+    "ドコサヘキサ魚",
+    "ドライイースト",
+    "ハッピーソース",
+    "バター",
+    "パン",
+    "ピザ",
+    "マスタード",
+    "ミックスベリー",
+    "ラム",
+    "ワイン",
+    "ワインソース",
+    "ワインペースト",
+    "不敵なタツノオトシゴ",
+    "丸々太った海老",
+    "健康鴨の丸焼き",
+    "傘くらげ",
+    "半分乾いた魚",
+    "口の大きな魚",
+    "味噌",
+    "塩",
+    "大きな魚",
+    "天涼香",
+    "太った魚",
+    "小さな魚",
+    "巨大なヒトデ",
+    "巨大な魚",
+    "平たい貝",
+    "幽霊くらげ",
+    "幽霊クラゲ",
+    "板チョコレート",
+    "水仙",
+    "泥玉",
+    "深海のがざみ",
+    "深海のなまこ",
+    "深海の大きな海老",
+    "深海の長い貝",
+    "激辛ソース",
+    "濃縮蜂蜜",
+    "煮豚",
+    "甘口ソース",
+    "甲殻カタツムリ",
+    "白色魚",
+    "硬い魚",
+    "精製された炭",
+    "羽根付き魚",
+    "背が広い魚",
+    "胡椒",
+    "胴が長い魚",
+    "薄力粉",
+    "豚の炭火焼き",
+    "辛口ソース",
+    "醤油",
+    "鉄甲鮫",
+    "鎧を着たイカ",
+    "鴨の辛子焼き",
+    "黄金トゲ",
+    "黒海真珠",
+    "龍泉竹塩"
+   ],
+   "unmatchedOutputs": [
+    "あんかけ炒め",
+    "うな重",
+    "かにの身豆腐",
+    "くらげ冷菜",
+    "すき焼き",
+    "アツアツ魚煮付け",
+    "イカ墨スパゲッティ",
+    "エスカルゴ",
+    "オオカミ肉の煮付け",
+    "カボチャと海産物の煮物",
+    "ガチョウの窯焼き",
+    "キマイラの赤肉カレー",
+    "クリーム",
+    "グリフォンモドキの足揚げ",
+    "ショコラモンブラン",
+    "スイートソース",
+    "ゼリー",
+    "タコバタ",
+    "タツノオトシゴ串焼き",
+    "チョコ",
+    "チョコソース",
+    "チョコムースケーキ",
+    "チーズサンド",
+    "ノルカソルカ",
+    "ハッピーソース",
+    "パフェ",
+    "パンサーの柔らかベリー煮",
+    "ヒトデの煮物",
+    "ピザ",
+    "ピリ辛ナテスコ煮",
+    "フォアグラ",
+    "フカヒレスープ",
+    "ブイヤベース",
+    "マイマイ",
+    "マスタード",
+    "ミックスベリー",
+    "リザードのしっぽ串焼き",
+    "リザードソーセージ",
+    "ワインソース",
+    "ワインペースト",
+    "ワームのクリームパスタ",
+    "健康タコバタ",
+    "健康鴨の丸焼き",
+    "健康鴨の丸焼き(辛口)",
+    "味噌汁",
+    "四味仙霊芝草",
+    "四川風うなぎ炒め",
+    "堅い魚の干物",
+    "天涼香",
+    "寿司",
+    "巨大魚の煮付け",
+    "帆立貝料理",
+    "水晶丼",
+    "氷スペシャル",
+    "氷菓子",
+    "海草とたまご炒め",
+    "海鮮グラタン",
+    "海鮮バーガーステーキ",
+    "海鮮鉄板焼き",
+    "漬物",
+    "激甘ケーキ",
+    "激辛ソース",
+    "濃縮蜂蜜",
+    "焼き魚盛り合わせ",
+    "焼き鳥",
+    "煮豚",
+    "熊の肝ジュース(熊胆ジュース)",
+    "熊肉の炭火焼き",
+    "牛丼",
+    "特大野菜サラダ",
+    "甘口ソース",
+    "甘辛ソース",
+    "生姜クッキーの生地",
+    "白身魚テリーヌ",
+    "砂肝ホット炒め",
+    "突然変異魚料理",
+    "藤膳豚肉",
+    "蜘蛛の脚スティック",
+    "蜜の味ロブスター",
+    "親子紅白熟",
+    "豚のワイン煮",
+    "豚の炭火焼",
+    "辛口ソース",
+    "魚の煮付け",
+    "魚フライ",
+    "魚肉ジャーキー",
+    "鴨の辛子焼き",
+    "黒海真珠"
+   ],
+   "withCostSeed": 2,
+   "withCostPP": 2,
+   "withRecipeSource": 31,
+   "materialsResidual": []
+  },
+  "AF製造": {
+   "recipes": 27,
+   "byLevel": {
+    "1": 5,
+    "2": 4,
+    "3": 4,
+    "4": 4,
+    "5": 4,
+    "6": 6
+   },
+   "outputMatched": 27,
+   "materials": 78,
+   "materialsMatched": 75,
+   "materialsMatchedOrRecipeOutput": 75,
+   "unmatchedMaterials": [
+    "スカルウォーリアーの角",
+    "ランタンボックスの欠片",
+    "霊魂"
+   ],
+   "unmatchedOutputs": [],
+   "withCostSeed": 0,
+   "withCostPP": 27,
+   "withRecipeSource": 27,
+   "materialsResidual": []
+  }
+ },
+ "cookingNotes": [
+  {
+   "skillLevel": 1,
+   "note": "販売:サカンタパルス旅館 シゼル 864SEED",
+   "afterRecipe": "焼きタコ"
+  },
+  {
+   "skillLevel": 1,
+   "note": "販売:サカンタパルス旅館 シゼル 110SEED",
+   "afterRecipe": "濃縮蜂蜜"
+  },
+  {
+   "skillLevel": 1,
+   "note": "販売:サンスルホテル エクメック 110SEED",
+   "afterRecipe": "クリームケーキ"
+  },
+  {
+   "skillLevel": 1,
+   "note": "販売:サンスルホテル エクメック 110SEED",
+   "afterRecipe": "クリーム"
+  },
+  {
+   "skillLevel": 2,
+   "note": "販売:サンスルホテル エクメック 156SEED",
+   "afterRecipe": "パフェ"
+  },
+  {
+   "skillLevel": 2,
+   "note": "販売:サンスルホテル エクメック 110SEED",
+   "afterRecipe": "甘露煮"
+  },
+  {
+   "skillLevel": 2,
+   "note": "販売:カンタパルス旅館 シゼル(闇)110SEED",
+   "afterRecipe": "豚のワイン煮"
+  },
+  {
+   "skillLevel": 2,
+   "note": "販売:カンタパルス旅館 シゼル(闇)110SEED",
+   "afterRecipe": "辛口ソース"
+  },
+  {
+   "skillLevel": 6,
+   "note": "販売:レンム軍の前哨基地 フィアニス 275SEED",
+   "afterRecipe": "熊肉の炭火焼き"
+  }
+ ],
+ "recipes": [
+  {
+   "type": "recipe",
+   "method": "料理",
+   "name": "ハニーパン",
+   "rawName": "ハニーパン",
+   "outputItemId": "60ebd8d1060a2890d3a07d1d",
+   "skillLevel": 1,
+   "materials": [
+    {
+     "name": "パン",
+     "quantity": 1,
+     "itemId": null
+    },
+    {
+     "name": "蜂蜜",
+     "quantity": 2,
+     "itemId": "7e31090707a18649823f3ec5"
+    }
+   ],
+   "materialsRaw": "パンx1蜂蜜x2",
+   "materialsResidual": "",
+   "costSeed": null,
+   "costPP": null,
+   "effect": "HP4MP4",
+   "prerequisiteChain": null,
+   "recipeSource": null,
+   "flags": {},
+   "sourcePage": "Skill/ライセンススキル/料理スキル",
+   "sourceUrl": "https://talewiki.com/?Skill/%A5%E9%A5%A4%A5%BB%A5%F3%A5%B9%A5%B9%A5%AD%A5%EB/%CE%C1%CD%FD%A5%B9%A5%AD%A5%EB"
+  },
+  {
+   "type": "recipe",
+   "method": "料理",
+   "name": "焼きタコ",
+   "rawName": "焼きタコ",
+   "outputItemId": "43346b9e374aac61040b692d",
+   "skillLevel": 1,
+   "materials": [
+    {
+     "name": "タコの足",
+     "quantity": 5,
+     "itemId": "975c8bbfa69675b4801833e9"
+    }
+   ],
+   "materialsRaw": "タコの足x5",
+   "materialsResidual": "",
+   "costSeed": null,
+   "costPP": null,
+   "effect": "HP8MP2",
+   "prerequisiteChain": null,
+   "recipeSource": null,
+   "flags": {},
+   "sourcePage": "Skill/ライセンススキル/料理スキル",
+   "sourceUrl": "https://talewiki.com/?Skill/%A5%E9%A5%A4%A5%BB%A5%F3%A5%B9%A5%B9%A5%AD%A5%EB/%CE%C1%CD%FD%A5%B9%A5%AD%A5%EB"
+  },
+  {
+   "type": "recipe",
+   "method": "料理",
+   "name": "チーズ",
+   "rawName": "チーズ",
+   "outputItemId": "9f24e972b68d8c74a7686e43",
+   "skillLevel": 1,
+   "materials": [
+    {
+     "name": "牛乳",
+     "quantity": 3,
+     "itemId": "28ce0f82ae23141ca967d8d1"
+    }
+   ],
+   "materialsRaw": "牛乳x3",
+   "materialsResidual": "",
+   "costSeed": null,
+   "costPP": null,
+   "effect": "HP10",
+   "prerequisiteChain": null,
+   "recipeSource": null,
+   "flags": {},
+   "sourcePage": "Skill/ライセンススキル/料理スキル",
+   "sourceUrl": "https://talewiki.com/?Skill/%A5%E9%A5%A4%A5%BB%A5%F3%A5%B9%A5%B9%A5%AD%A5%EB/%CE%C1%CD%FD%A5%B9%A5%AD%A5%EB"
+  },
+  {
+   "type": "recipe",
+   "method": "料理",
+   "name": "濃縮蜂蜜",
+   "rawName": "濃縮蜂蜜",
+   "outputItemId": null,
+   "skillLevel": 1,
+   "materials": [
+    {
+     "name": "蜂蜜",
+     "quantity": 3,
+     "itemId": "7e31090707a18649823f3ec5"
+    }
+   ],
+   "materialsRaw": "蜂蜜x3",
+   "materialsResidual": "",
+   "costSeed": null,
+   "costPP": null,
+   "effect": "MP3",
+   "prerequisiteChain": null,
+   "recipeSource": null,
+   "flags": {},
+   "sourcePage": "Skill/ライセンススキル/料理スキル",
+   "sourceUrl": "https://talewiki.com/?Skill/%A5%E9%A5%A4%A5%BB%A5%F3%A5%B9%A5%B9%A5%AD%A5%EB/%CE%C1%CD%FD%A5%B9%A5%AD%A5%EB"
+  },
+  {
+   "type": "recipe",
+   "method": "料理",
+   "name": "甘口ソース",
+   "rawName": "甘口ソース",
+   "outputItemId": null,
+   "skillLevel": 1,
+   "materials": [
+    {
+     "name": "蜂蜜",
+     "quantity": 2,
+     "itemId": "7e31090707a18649823f3ec5"
+    },
+    {
+     "name": "レッドベリー",
+     "quantity": 1,
+     "itemId": "849630360bd0c72277eb133c"
+    }
+   ],
+   "materialsRaw": "蜂蜜x2レッドベリーx1",
+   "materialsResidual": "",
+   "costSeed": null,
+   "costPP": null,
+   "effect": "なし",
+   "prerequisiteChain": null,
+   "recipeSource": null,
+   "flags": {},
+   "sourcePage": "Skill/ライセンススキル/料理スキル",
+   "sourceUrl": "https://talewiki.com/?Skill/%A5%E9%A5%A4%A5%BB%A5%F3%A5%B9%A5%B9%A5%AD%A5%EB/%CE%C1%CD%FD%A5%B9%A5%AD%A5%EB"
+  },
+  {
+   "type": "recipe",
+   "method": "料理",
+   "name": "チョコ",
+   "rawName": "チョコ",
+   "outputItemId": null,
+   "skillLevel": 1,
+   "materials": [
+    {
+     "name": "ココア",
+     "quantity": 3,
+     "itemId": "ffe9830dc34108a829baed7a"
+    }
+   ],
+   "materialsRaw": "ココアx3",
+   "materialsResidual": "",
+   "costSeed": null,
+   "costPP": null,
+   "effect": "SP6",
+   "prerequisiteChain": null,
+   "recipeSource": null,
+   "flags": {},
+   "sourcePage": "Skill/ライセンススキル/料理スキル",
+   "sourceUrl": "https://talewiki.com/?Skill/%A5%E9%A5%A4%A5%BB%A5%F3%A5%B9%A5%B9%A5%AD%A5%EB/%CE%C1%CD%FD%A5%B9%A5%AD%A5%EB"
+  },
+  {
+   "type": "recipe",
+   "method": "料理",
+   "name": "ワインソース",
+   "rawName": "ワインソース",
+   "outputItemId": null,
+   "skillLevel": 1,
+   "materials": [
+    {
+     "name": "ワイン",
+     "quantity": 1,
+     "itemId": null
+    },
+    {
+     "name": "牛乳",
+     "quantity": 1,
+     "itemId": "28ce0f82ae23141ca967d8d1"
+    }
+   ],
+   "materialsRaw": "ワインx1牛乳x1",
+   "materialsResidual": "",
+   "costSeed": null,
+   "costPP": null,
+   "effect": "なし",
+   "prerequisiteChain": null,
+   "recipeSource": null,
+   "flags": {},
+   "sourcePage": "Skill/ライセンススキル/料理スキル",
+   "sourceUrl": "https://talewiki.com/?Skill/%A5%E9%A5%A4%A5%BB%A5%F3%A5%B9%A5%B9%A5%AD%A5%EB/%CE%C1%CD%FD%A5%B9%A5%AD%A5%EB"
+  },
+  {
+   "type": "recipe",
+   "method": "料理",
+   "name": "ミックスベリー",
+   "rawName": "ミックスベリー",
+   "outputItemId": null,
+   "skillLevel": 1,
+   "materials": [
+    {
+     "name": "ブルーベリー",
+     "quantity": 1,
+     "itemId": "5ccf966f21aed53b64ce5b17"
+    },
+    {
+     "name": "レッドベリー",
+     "quantity": 1,
+     "itemId": "849630360bd0c72277eb133c"
+    },
+    {
+     "name": "ホワイトベリー",
+     "quantity": 1,
+     "itemId": "8c069ba6a929449ddc52a3af"
+    }
+   ],
+   "materialsRaw": "ブルーベリーx1レッドベリーx1ホワイトベリーx1",
+   "materialsResidual": "",
+   "costSeed": null,
+   "costPP": null,
+   "effect": "なし",
+   "prerequisiteChain": null,
+   "recipeSource": null,
+   "flags": {},
+   "sourcePage": "Skill/ライセンススキル/料理スキル",
+   "sourceUrl": "https://talewiki.com/?Skill/%A5%E9%A5%A4%A5%BB%A5%F3%A5%B9%A5%B9%A5%AD%A5%EB/%CE%C1%CD%FD%A5%B9%A5%AD%A5%EB"
+  },
+  {
+   "type": "recipe",
+   "method": "料理",
+   "name": "ゼリー",
+   "rawName": "ゼリー",
+   "outputItemId": null,
+   "skillLevel": 1,
+   "materials": [
+    {
+     "name": "ポイズンゼリー",
+     "quantity": 1,
+     "itemId": "110be8d39e800d1fc3dc876f"
+    },
+    {
+     "name": "解毒剤",
+     "quantity": 1,
+     "itemId": "0ebd12737af34cdb63d967af"
+    }
+   ],
+   "materialsRaw": "ポイズンゼリーx1解毒剤x1",
+   "materialsResidual": "",
+   "costSeed": null,
+   "costPP": null,
+   "effect": "MP3",
+   "prerequisiteChain": null,
+   "recipeSource": null,
+   "flags": {},
+   "sourcePage": "Skill/ライセンススキル/料理スキル",
+   "sourceUrl": "https://talewiki.com/?Skill/%A5%E9%A5%A4%A5%BB%A5%F3%A5%B9%A5%B9%A5%AD%A5%EB/%CE%C1%CD%FD%A5%B9%A5%AD%A5%EB"
+  },
+  {
+   "type": "recipe",
+   "method": "料理",
+   "name": "クリームケーキ",
+   "rawName": "クリームケーキ",
+   "outputItemId": "698ca2bcc522e13ca5974d3c",
+   "skillLevel": 1,
+   "materials": [
+    {
+     "name": "クリーム",
+     "quantity": 1,
+     "itemId": null
+    },
+    {
+     "name": "パン",
+     "quantity": 1,
+     "itemId": null
+    }
+   ],
+   "materialsRaw": "クリームx1パンx1",
+   "materialsResidual": "",
+   "costSeed": null,
+   "costPP": null,
+   "effect": "HP8MP2",
+   "prerequisiteChain": "⇒クリーム",
+   "recipeSource": null,
+   "flags": {},
+   "sourcePage": "Skill/ライセンススキル/料理スキル",
+   "sourceUrl": "https://talewiki.com/?Skill/%A5%E9%A5%A4%A5%BB%A5%F3%A5%B9%A5%B9%A5%AD%A5%EB/%CE%C1%CD%FD%A5%B9%A5%AD%A5%EB"
+  },
+  {
+   "type": "recipe",
+   "method": "料理",
+   "name": "カボチャがゆ",
+   "rawName": "カボチャがゆ",
+   "outputItemId": "9786208f0c20491da3f3ec55",
+   "skillLevel": 1,
+   "materials": [
+    {
+     "name": "カボチャのかけら",
+     "quantity": 2,
+     "itemId": "1ac81146d4f4d09aba5c2a35"
+    },
+    {
+     "name": "イチゴジュース",
+     "quantity": 1,
+     "itemId": "d963d04529806dacfbc4d811"
+    }
+   ],
+   "materialsRaw": "カボチャのかけらx2イチゴジュースx1",
+   "materialsResidual": "",
+   "costSeed": null,
+   "costPP": null,
+   "effect": "HP8MP2",
+   "prerequisiteChain": null,
+   "recipeSource": null,
+   "flags": {},
+   "sourcePage": "Skill/ライセンススキル/料理スキル",
+   "sourceUrl": "https://talewiki.com/?Skill/%A5%E9%A5%A4%A5%BB%A5%F3%A5%B9%A5%B9%A5%AD%A5%EB/%CE%C1%CD%FD%A5%B9%A5%AD%A5%EB"
+  },
+  {
+   "type": "recipe",
+   "method": "料理",
+   "name": "煮豚",
+   "rawName": "煮豚",
+   "outputItemId": null,
+   "skillLevel": 1,
+   "materials": [
+    {
+     "name": "生豚肉",
+     "quantity": 3,
+     "itemId": "3eb07778cc701371d93d5afd"
+    }
+   ],
+   "materialsRaw": "生豚肉x3",
+   "materialsResidual": "",
+   "costSeed": null,
+   "costPP": null,
+   "effect": "HP8SP4",
+   "prerequisiteChain": null,
+   "recipeSource": null,
+   "flags": {},
+   "sourcePage": "Skill/ライセンススキル/料理スキル",
+   "sourceUrl": "https://talewiki.com/?Skill/%A5%E9%A5%A4%A5%BB%A5%F3%A5%B9%A5%B9%A5%AD%A5%EB/%CE%C1%CD%FD%A5%B9%A5%AD%A5%EB"
+  },
+  {
+   "type": "recipe",
+   "method": "料理",
+   "name": "かき氷",
+   "rawName": "かき氷",
+   "outputItemId": "9d8a909716a37eade26e61c9",
+   "skillLevel": 1,
+   "materials": [
+    {
+     "name": "小豆",
+     "quantity": 1,
+     "itemId": "0c67993bdf1ff17e4282bb44"
+    },
+    {
+     "name": "牛乳",
+     "quantity": 1,
+     "itemId": "28ce0f82ae23141ca967d8d1"
+    }
+   ],
+   "materialsRaw": "小豆x1牛乳x1",
+   "materialsResidual": "",
+   "costSeed": null,
+   "costPP": null,
+   "effect": "HP10",
+   "prerequisiteChain": null,
+   "recipeSource": null,
+   "flags": {},
+   "sourcePage": "Skill/ライセンススキル/料理スキル",
+   "sourceUrl": "https://talewiki.com/?Skill/%A5%E9%A5%A4%A5%BB%A5%F3%A5%B9%A5%B9%A5%AD%A5%EB/%CE%C1%CD%FD%A5%B9%A5%AD%A5%EB"
+  },
+  {
+   "type": "recipe",
+   "method": "料理",
+   "name": "クリーム",
+   "rawName": "クリーム",
+   "outputItemId": null,
+   "skillLevel": 1,
+   "materials": [
+    {
+     "name": "ゼリークリーム",
+     "quantity": 5,
+     "itemId": "7d5221d67a5679e209eebe7e"
+    }
+   ],
+   "materialsRaw": "ゼリークリームx5",
+   "materialsResidual": "",
+   "costSeed": null,
+   "costPP": null,
+   "effect": "使用不可",
+   "prerequisiteChain": null,
+   "recipeSource": null,
+   "flags": {},
+   "sourcePage": "Skill/ライセンススキル/料理スキル",
+   "sourceUrl": "https://talewiki.com/?Skill/%A5%E9%A5%A4%A5%BB%A5%F3%A5%B9%A5%B9%A5%AD%A5%EB/%CE%C1%CD%FD%A5%B9%A5%AD%A5%EB"
+  },
+  {
+   "type": "recipe",
+   "method": "料理",
+   "name": "味噌汁",
+   "rawName": "味噌汁",
+   "outputItemId": null,
+   "skillLevel": 1,
+   "materials": [
+    {
+     "name": "キノコ",
+     "quantity": 5,
+     "itemId": "46e650ae3329e4065fe520be"
+    },
+    {
+     "name": "醤油",
+     "quantity": 2,
+     "itemId": null
+    },
+    {
+     "name": "味噌",
+     "quantity": 3,
+     "itemId": null
+    }
+   ],
+   "materialsRaw": "キノコx5醤油x2味噌x3",
+   "materialsResidual": "",
+   "costSeed": null,
+   "costPP": null,
+   "effect": "MP3",
+   "prerequisiteChain": null,
+   "recipeSource": null,
+   "flags": {},
+   "sourcePage": "Skill/ライセンススキル/料理スキル",
+   "sourceUrl": "https://talewiki.com/?Skill/%A5%E9%A5%A4%A5%BB%A5%F3%A5%B9%A5%B9%A5%AD%A5%EB/%CE%C1%CD%FD%A5%B9%A5%AD%A5%EB"
+  },
+  {
+   "type": "recipe",
+   "method": "料理",
+   "name": "焼き鳥",
+   "rawName": "焼き鳥",
+   "outputItemId": null,
+   "skillLevel": 1,
+   "materials": [
+    {
+     "name": "キノコ",
+     "quantity": 6,
+     "itemId": "46e650ae3329e4065fe520be"
+    },
+    {
+     "name": "ディープダックの肉",
+     "quantity": 2,
+     "itemId": "0e00dcc3517d2546f192bb41"
+    },
+    {
+     "name": "タコの足",
+     "quantity": 4,
+     "itemId": "975c8bbfa69675b4801833e9"
+    }
+   ],
+   "materialsRaw": "キノコx6ディープダックの肉x2タコの足x4",
+   "materialsResidual": "",
+   "costSeed": null,
+   "costPP": null,
+   "effect": "HP8SP4",
+   "prerequisiteChain": null,
+   "recipeSource": null,
+   "flags": {},
+   "sourcePage": "Skill/ライセンススキル/料理スキル",
+   "sourceUrl": "https://talewiki.com/?Skill/%A5%E9%A5%A4%A5%BB%A5%F3%A5%B9%A5%B9%A5%AD%A5%EB/%CE%C1%CD%FD%A5%B9%A5%AD%A5%EB"
+  },
+  {
+   "type": "recipe",
+   "method": "料理",
+   "name": "漬物",
+   "rawName": "漬物",
+   "outputItemId": null,
+   "skillLevel": 1,
+   "materials": [
+    {
+     "name": "龍泉竹塩",
+     "quantity": 1,
+     "itemId": null
+    },
+    {
+     "name": "きゅうり",
+     "quantity": 3,
+     "itemId": "858bc430261a44f1852b1797"
+    }
+   ],
+   "materialsRaw": "龍泉竹塩x1きゅうりx3",
+   "materialsResidual": "",
+   "costSeed": null,
+   "costPP": null,
+   "effect": "HP10",
+   "prerequisiteChain": null,
+   "recipeSource": null,
+   "flags": {},
+   "sourcePage": "Skill/ライセンススキル/料理スキル",
+   "sourceUrl": "https://talewiki.com/?Skill/%A5%E9%A5%A4%A5%BB%A5%F3%A5%B9%A5%B9%A5%AD%A5%EB/%CE%C1%CD%FD%A5%B9%A5%AD%A5%EB"
+  },
+  {
+   "type": "recipe",
+   "method": "料理",
+   "name": "チョコソース",
+   "rawName": "チョコソース",
+   "outputItemId": null,
+   "skillLevel": 2,
+   "materials": [
+    {
+     "name": "チョコ",
+     "quantity": 1,
+     "itemId": null
+    }
+   ],
+   "materialsRaw": "チョコx1",
+   "materialsResidual": "",
+   "costSeed": null,
+   "costPP": null,
+   "effect": "なし",
+   "prerequisiteChain": "⇒チョコ",
+   "recipeSource": null,
+   "flags": {},
+   "sourcePage": "Skill/ライセンススキル/料理スキル",
+   "sourceUrl": "https://talewiki.com/?Skill/%A5%E9%A5%A4%A5%BB%A5%F3%A5%B9%A5%B9%A5%AD%A5%EB/%CE%C1%CD%FD%A5%B9%A5%AD%A5%EB"
+  },
+  {
+   "type": "recipe",
+   "method": "料理",
+   "name": "マスタード",
+   "rawName": "マスタード",
+   "outputItemId": null,
+   "skillLevel": 2,
+   "materials": [
+    {
+     "name": "濃縮蜂蜜",
+     "quantity": 1,
+     "itemId": null
+    },
+    {
+     "name": "ポイズンゼリー",
+     "quantity": 3,
+     "itemId": "110be8d39e800d1fc3dc876f"
+    }
+   ],
+   "materialsRaw": "濃縮蜂蜜x1ポイズンゼリーx3",
+   "materialsResidual": "",
+   "costSeed": null,
+   "costPP": null,
+   "effect": "なし",
+   "prerequisiteChain": "⇒濃縮蜂蜜",
+   "recipeSource": null,
+   "flags": {},
+   "sourcePage": "Skill/ライセンススキル/料理スキル",
+   "sourceUrl": "https://talewiki.com/?Skill/%A5%E9%A5%A4%A5%BB%A5%F3%A5%B9%A5%B9%A5%AD%A5%EB/%CE%C1%CD%FD%A5%B9%A5%AD%A5%EB"
+  },
+  {
+   "type": "recipe",
+   "method": "料理",
+   "name": "ロイヤルゼリー",
+   "rawName": "ロイヤルゼリー",
+   "outputItemId": "6744394a573a4953802e5fa4",
+   "skillLevel": 2,
+   "materials": [
+    {
+     "name": "濃縮蜂蜜",
+     "quantity": 1,
+     "itemId": null
+    },
+    {
+     "name": "ゼリー",
+     "quantity": 1,
+     "itemId": null
+    }
+   ],
+   "materialsRaw": "濃縮蜂蜜x1ゼリーx1",
+   "materialsResidual": "",
+   "costSeed": null,
+   "costPP": null,
+   "effect": "SP12",
+   "prerequisiteChain": "⇒濃縮蜂蜜⇒ゼリー",
+   "recipeSource": null,
+   "flags": {},
+   "sourcePage": "Skill/ライセンススキル/料理スキル",
+   "sourceUrl": "https://talewiki.com/?Skill/%A5%E9%A5%A4%A5%BB%A5%F3%A5%B9%A5%B9%A5%AD%A5%EB/%CE%C1%CD%FD%A5%B9%A5%AD%A5%EB"
+  },
+  {
+   "type": "recipe",
+   "method": "料理",
+   "name": "パフェ",
+   "rawName": "パフェ",
+   "outputItemId": null,
+   "skillLevel": 2,
+   "materials": [
+    {
+     "name": "チョコ",
+     "quantity": 1,
+     "itemId": null
+    },
+    {
+     "name": "牛乳",
+     "quantity": 1,
+     "itemId": "28ce0f82ae23141ca967d8d1"
+    },
+    {
+     "name": "アイスクリーム",
+     "quantity": 1,
+     "itemId": "4b43750e81b4c24fe8da20a0"
+    },
+    {
+     "name": "イチゴシロップ",
+     "quantity": 1,
+     "itemId": "e7da500b69b6e3ee5fb7fd37"
+    }
+   ],
+   "materialsRaw": "チョコx1牛乳x1アイスクリームx1イチゴシロップx1",
+   "materialsResidual": "",
+   "costSeed": null,
+   "costPP": null,
+   "effect": "HP20",
+   "prerequisiteChain": "⇒チョコ",
+   "recipeSource": null,
+   "flags": {},
+   "sourcePage": "Skill/ライセンススキル/料理スキル",
+   "sourceUrl": "https://talewiki.com/?Skill/%A5%E9%A5%A4%A5%BB%A5%F3%A5%B9%A5%B9%A5%AD%A5%EB/%CE%C1%CD%FD%A5%B9%A5%AD%A5%EB"
+  },
+  {
+   "type": "recipe",
+   "method": "料理",
+   "name": "チーズサンド",
+   "rawName": "チーズサンド",
+   "outputItemId": null,
+   "skillLevel": 2,
+   "materials": [
+    {
+     "name": "ニワトリの卵",
+     "quantity": 1,
+     "itemId": "e225320683ae1bdfa5a2698f"
+    },
+    {
+     "name": "チーズ",
+     "quantity": 1,
+     "itemId": "9f24e972b68d8c74a7686e43"
+    },
+    {
+     "name": "パン",
+     "quantity": 1,
+     "itemId": null
+    }
+   ],
+   "materialsRaw": "ニワトリの卵x1チーズx1パンx1",
+   "materialsResidual": "",
+   "costSeed": null,
+   "costPP": null,
+   "effect": "10分間HP10MP8",
+   "prerequisiteChain": null,
+   "recipeSource": null,
+   "flags": {},
+   "sourcePage": "Skill/ライセンススキル/料理スキル",
+   "sourceUrl": "https://talewiki.com/?Skill/%A5%E9%A5%A4%A5%BB%A5%F3%A5%B9%A5%B9%A5%AD%A5%EB/%CE%C1%CD%FD%A5%B9%A5%AD%A5%EB"
+  },
+  {
+   "type": "recipe",
+   "method": "料理",
+   "name": "タコバタ",
+   "rawName": "タコバタ",
+   "outputItemId": null,
+   "skillLevel": 2,
+   "materials": [
+    {
+     "name": "焼きタコ",
+     "quantity": 1,
+     "itemId": "43346b9e374aac61040b692d"
+    },
+    {
+     "name": "バター",
+     "quantity": 1,
+     "itemId": null
+    }
+   ],
+   "materialsRaw": "焼きタコx1バターx1",
+   "materialsResidual": "",
+   "costSeed": null,
+   "costPP": null,
+   "effect": "HP10SP16",
+   "prerequisiteChain": "⇒焼きタコ",
+   "recipeSource": null,
+   "flags": {},
+   "sourcePage": "Skill/ライセンススキル/料理スキル",
+   "sourceUrl": "https://talewiki.com/?Skill/%A5%E9%A5%A4%A5%BB%A5%F3%A5%B9%A5%B9%A5%AD%A5%EB/%CE%C1%CD%FD%A5%B9%A5%AD%A5%EB"
+  },
+  {
+   "type": "recipe",
+   "method": "料理",
+   "name": "海鮮グラタン",
+   "rawName": "海鮮グラタン",
+   "outputItemId": null,
+   "skillLevel": 2,
+   "materials": [
+    {
+     "name": "太った魚",
+     "quantity": 1,
+     "itemId": null
+    },
+    {
+     "name": "タコの足",
+     "quantity": 1,
+     "itemId": "975c8bbfa69675b4801833e9"
+    },
+    {
+     "name": "キノコ",
+     "quantity": 1,
+     "itemId": "46e650ae3329e4065fe520be"
+    },
+    {
+     "name": "ワインソース",
+     "quantity": 1,
+     "itemId": null
+    }
+   ],
+   "materialsRaw": "太った魚x1タコの足x1キノコx1ワインソースx1",
+   "materialsResidual": "",
+   "costSeed": null,
+   "costPP": null,
+   "effect": "HP20",
+   "prerequisiteChain": "⇒ワインソース",
+   "recipeSource": null,
+   "flags": {},
+   "sourcePage": "Skill/ライセンススキル/料理スキル",
+   "sourceUrl": "https://talewiki.com/?Skill/%A5%E9%A5%A4%A5%BB%A5%F3%A5%B9%A5%B9%A5%AD%A5%EB/%CE%C1%CD%FD%A5%B9%A5%AD%A5%EB"
+  },
+  {
+   "type": "recipe",
+   "method": "料理",
+   "name": "甘露煮",
+   "rawName": "甘露煮",
+   "outputItemId": "c55762234f5bfe12171bc864",
+   "skillLevel": 2,
+   "materials": [
+    {
+     "name": "小さな魚",
+     "quantity": 3,
+     "itemId": null
+    },
+    {
+     "name": "甘口ソース",
+     "quantity": 1,
+     "itemId": null
+    }
+   ],
+   "materialsRaw": "小さな魚x3甘口ソースx1",
+   "materialsResidual": "",
+   "costSeed": null,
+   "costPP": null,
+   "effect": "HP15MP4",
+   "prerequisiteChain": "⇒甘口ソース",
+   "recipeSource": null,
+   "flags": {},
+   "sourcePage": "Skill/ライセンススキル/料理スキル",
+   "sourceUrl": "https://talewiki.com/?Skill/%A5%E9%A5%A4%A5%BB%A5%F3%A5%B9%A5%B9%A5%AD%A5%EB/%CE%C1%CD%FD%A5%B9%A5%AD%A5%EB"
+  },
+  {
+   "type": "recipe",
+   "method": "料理",
+   "name": "氷菓子",
+   "rawName": "氷菓子",
+   "outputItemId": null,
+   "skillLevel": 2,
+   "materials": [
+    {
+     "name": "竹筒",
+     "quantity": 1,
+     "itemId": "b8daf3c9d02b3a491c94864b"
+    },
+    {
+     "name": "クリーム",
+     "quantity": 1,
+     "itemId": null
+    },
+    {
+     "name": "牛乳",
+     "quantity": 1,
+     "itemId": "28ce0f82ae23141ca967d8d1"
+    },
+    {
+     "name": "氷の結晶",
+     "quantity": 1,
+     "itemId": "c2126148f4319c6cfcf30f93"
+    }
+   ],
+   "materialsRaw": "竹筒x1クリームx1牛乳x1氷の結晶x1",
+   "materialsResidual": "",
+   "costSeed": null,
+   "costPP": null,
+   "effect": "HP15SP9",
+   "prerequisiteChain": "⇒クリーム",
+   "recipeSource": null,
+   "flags": {},
+   "sourcePage": "Skill/ライセンススキル/料理スキル",
+   "sourceUrl": "https://talewiki.com/?Skill/%A5%E9%A5%A4%A5%BB%A5%F3%A5%B9%A5%B9%A5%AD%A5%EB/%CE%C1%CD%FD%A5%B9%A5%AD%A5%EB"
+  },
+  {
+   "type": "recipe",
+   "method": "料理",
+   "name": "氷スペシャル",
+   "rawName": "氷スペシャル",
+   "outputItemId": null,
+   "skillLevel": 2,
+   "materials": [
+    {
+     "name": "かき氷",
+     "quantity": 1,
+     "itemId": "9d8a909716a37eade26e61c9"
+    },
+    {
+     "name": "ミックスベリー",
+     "quantity": 1,
+     "itemId": null
+    }
+   ],
+   "materialsRaw": "かき氷x1ミックスベリーx1",
+   "materialsResidual": "",
+   "costSeed": null,
+   "costPP": null,
+   "effect": "MP6",
+   "prerequisiteChain": "⇒ミックスベリー",
+   "recipeSource": null,
+   "flags": {},
+   "sourcePage": "Skill/ライセンススキル/料理スキル",
+   "sourceUrl": "https://talewiki.com/?Skill/%A5%E9%A5%A4%A5%BB%A5%F3%A5%B9%A5%B9%A5%AD%A5%EB/%CE%C1%CD%FD%A5%B9%A5%AD%A5%EB"
+  },
+  {
+   "type": "recipe",
+   "method": "料理",
+   "name": "焼豚",
+   "rawName": "焼豚",
+   "outputItemId": "7d9c687c85be1461a8a6e22c",
+   "skillLevel": 2,
+   "materials": [
+    {
+     "name": "生豚肉",
+     "quantity": 3,
+     "itemId": "3eb07778cc701371d93d5afd"
+    },
+    {
+     "name": "甘口ソース",
+     "quantity": 1,
+     "itemId": null
+    }
+   ],
+   "materialsRaw": "生豚肉x3甘口ソースx1",
+   "materialsResidual": "",
+   "costSeed": null,
+   "costPP": null,
+   "effect": "MP6",
+   "prerequisiteChain": "⇒甘口ソース",
+   "recipeSource": null,
+   "flags": {},
+   "sourcePage": "Skill/ライセンススキル/料理スキル",
+   "sourceUrl": "https://talewiki.com/?Skill/%A5%E9%A5%A4%A5%BB%A5%F3%A5%B9%A5%B9%A5%AD%A5%EB/%CE%C1%CD%FD%A5%B9%A5%AD%A5%EB"
+  },
+  {
+   "type": "recipe",
+   "method": "料理",
+   "name": "豚のワイン煮",
+   "rawName": "豚のワイン煮",
+   "outputItemId": null,
+   "skillLevel": 2,
+   "materials": [
+    {
+     "name": "煮豚",
+     "quantity": 3,
+     "itemId": null
+    },
+    {
+     "name": "ワインソース",
+     "quantity": 1,
+     "itemId": null
+    }
+   ],
+   "materialsRaw": "煮豚x3ワインソースx1",
+   "materialsResidual": "",
+   "costSeed": null,
+   "costPP": null,
+   "effect": "HP15SP8",
+   "prerequisiteChain": "⇒煮豚⇒ワインソース",
+   "recipeSource": null,
+   "flags": {},
+   "sourcePage": "Skill/ライセンススキル/料理スキル",
+   "sourceUrl": "https://talewiki.com/?Skill/%A5%E9%A5%A4%A5%BB%A5%F3%A5%B9%A5%B9%A5%AD%A5%EB/%CE%C1%CD%FD%A5%B9%A5%AD%A5%EB"
+  },
+  {
+   "type": "recipe",
+   "method": "料理",
+   "name": "焼き鴨",
+   "rawName": "焼き鴨",
+   "outputItemId": "36514cafe7424ca9534b7f96",
+   "skillLevel": 2,
+   "materials": [
+    {
+     "name": "ディープダックの肉",
+     "quantity": 1,
+     "itemId": "0e00dcc3517d2546f192bb41"
+    },
+    {
+     "name": "マスタード",
+     "quantity": 1,
+     "itemId": null
+    }
+   ],
+   "materialsRaw": "ディープダックの肉x1マスタードx1",
+   "materialsResidual": "",
+   "costSeed": null,
+   "costPP": null,
+   "effect": "SP12",
+   "prerequisiteChain": "⇒濃縮蜂蜜⇒マスタード",
+   "recipeSource": null,
+   "flags": {},
+   "sourcePage": "Skill/ライセンススキル/料理スキル",
+   "sourceUrl": "https://talewiki.com/?Skill/%A5%E9%A5%A4%A5%BB%A5%F3%A5%B9%A5%B9%A5%AD%A5%EB/%CE%C1%CD%FD%A5%B9%A5%AD%A5%EB"
+  },
+  {
+   "type": "recipe",
+   "method": "料理",
+   "name": "辛口ソース",
+   "rawName": "辛口ソース",
+   "outputItemId": null,
+   "skillLevel": 2,
+   "materials": [
+    {
+     "name": "甘口ソース",
+     "quantity": 2,
+     "itemId": null
+    }
+   ],
+   "materialsRaw": "甘口ソースx2",
+   "materialsResidual": "",
+   "costSeed": null,
+   "costPP": null,
+   "effect": "なし",
+   "prerequisiteChain": "⇒甘口ソース",
+   "recipeSource": null,
+   "flags": {},
+   "sourcePage": "Skill/ライセンススキル/料理スキル",
+   "sourceUrl": "https://talewiki.com/?Skill/%A5%E9%A5%A4%A5%BB%A5%F3%A5%B9%A5%B9%A5%AD%A5%EB/%CE%C1%CD%FD%A5%B9%A5%AD%A5%EB"
+  },
+  {
+   "type": "recipe",
+   "method": "料理",
+   "name": "牛丼",
+   "rawName": "牛丼",
+   "outputItemId": null,
+   "skillLevel": 2,
+   "materials": [
+    {
+     "name": "ログルベグルの足肉",
+     "quantity": 2,
+     "itemId": "e776276e901223ea4f56b34e"
+    },
+    {
+     "name": "米袋",
+     "quantity": 1,
+     "itemId": "7d7cb88c0169854285b348c7"
+    },
+    {
+     "name": "醤油",
+     "quantity": 1,
+     "itemId": null
+    }
+   ],
+   "materialsRaw": "ログルベグルの足肉x2米袋x1醤油x1",
+   "materialsResidual": "",
+   "costSeed": null,
+   "costPP": null,
+   "effect": "HP20",
+   "prerequisiteChain": null,
+   "recipeSource": null,
+   "flags": {},
+   "sourcePage": "Skill/ライセンススキル/料理スキル",
+   "sourceUrl": "https://talewiki.com/?Skill/%A5%E9%A5%A4%A5%BB%A5%F3%A5%B9%A5%B9%A5%AD%A5%EB/%CE%C1%CD%FD%A5%B9%A5%AD%A5%EB"
+  },
+  {
+   "type": "recipe",
+   "method": "料理",
+   "name": "すき焼き",
+   "rawName": "すき焼き",
+   "outputItemId": null,
+   "skillLevel": 2,
+   "materials": [
+    {
+     "name": "生豚肉",
+     "quantity": 10,
+     "itemId": "3eb07778cc701371d93d5afd"
+    },
+    {
+     "name": "醤油",
+     "quantity": 2,
+     "itemId": null
+    },
+    {
+     "name": "ニワトリの卵",
+     "quantity": 3,
+     "itemId": "e225320683ae1bdfa5a2698f"
+    },
+    {
+     "name": "キノコ",
+     "quantity": 3,
+     "itemId": "46e650ae3329e4065fe520be"
+    }
+   ],
+   "materialsRaw": "生豚肉x10醤油x2ニワトリの卵x3キノコx3",
+   "materialsResidual": "",
+   "costSeed": null,
+   "costPP": null,
+   "effect": "MP6",
+   "prerequisiteChain": null,
+   "recipeSource": null,
+   "flags": {},
+   "sourcePage": "Skill/ライセンススキル/料理スキル",
+   "sourceUrl": "https://talewiki.com/?Skill/%A5%E9%A5%A4%A5%BB%A5%F3%A5%B9%A5%B9%A5%AD%A5%EB/%CE%C1%CD%FD%A5%B9%A5%AD%A5%EB"
+  },
+  {
+   "type": "recipe",
+   "method": "料理",
+   "name": "寿司",
+   "rawName": "寿司",
+   "outputItemId": null,
+   "skillLevel": 2,
+   "materials": [
+    {
+     "name": "うなぎ",
+     "quantity": 2,
+     "itemId": null
+    },
+    {
+     "name": "米袋",
+     "quantity": 1,
+     "itemId": "7d7cb88c0169854285b348c7"
+    },
+    {
+     "name": "派手な魚",
+     "quantity": 2,
+     "itemId": "0b30cec8050f5dfda39d9064"
+    }
+   ],
+   "materialsRaw": "うなぎx2米袋x1派手な魚x2",
+   "materialsResidual": "",
+   "costSeed": null,
+   "costPP": null,
+   "effect": "HP10",
+   "prerequisiteChain": null,
+   "recipeSource": null,
+   "flags": {},
+   "sourcePage": "Skill/ライセンススキル/料理スキル",
+   "sourceUrl": "https://talewiki.com/?Skill/%A5%E9%A5%A4%A5%BB%A5%F3%A5%B9%A5%B9%A5%AD%A5%EB/%CE%C1%CD%FD%A5%B9%A5%AD%A5%EB"
+  },
+  {
+   "type": "recipe",
+   "method": "料理",
+   "name": "ワインペースト",
+   "rawName": "ワインペースト",
+   "outputItemId": null,
+   "skillLevel": 3,
+   "materials": [
+    {
+     "name": "ワインソース",
+     "quantity": 1,
+     "itemId": null
+    },
+    {
+     "name": "チョコソース",
+     "quantity": 1,
+     "itemId": null
+    }
+   ],
+   "materialsRaw": "ワインソースx1チョコソースx1",
+   "materialsResidual": "",
+   "costSeed": null,
+   "costPP": null,
+   "effect": "なし",
+   "prerequisiteChain": "⇒ワインソース⇒チョコ⇒チョコソース",
+   "recipeSource": null,
+   "flags": {},
+   "sourcePage": "Skill/ライセンススキル/料理スキル",
+   "sourceUrl": "https://talewiki.com/?Skill/%A5%E9%A5%A4%A5%BB%A5%F3%A5%B9%A5%B9%A5%AD%A5%EB/%CE%C1%CD%FD%A5%B9%A5%AD%A5%EB"
+  },
+  {
+   "type": "recipe",
+   "method": "料理",
+   "name": "スイートソース",
+   "rawName": "スイートソース",
+   "outputItemId": null,
+   "skillLevel": 3,
+   "materials": [
+    {
+     "name": "チョコソース",
+     "quantity": 1,
+     "itemId": null
+    },
+    {
+     "name": "濃縮蜂蜜",
+     "quantity": 1,
+     "itemId": null
+    }
+   ],
+   "materialsRaw": "チョコソースx1濃縮蜂蜜x1",
+   "materialsResidual": "",
+   "costSeed": null,
+   "costPP": null,
+   "effect": "なし",
+   "prerequisiteChain": "⇒チョコ⇒チョコソース⇒濃縮蜂蜜",
+   "recipeSource": null,
+   "flags": {},
+   "sourcePage": "Skill/ライセンススキル/料理スキル",
+   "sourceUrl": "https://talewiki.com/?Skill/%A5%E9%A5%A4%A5%BB%A5%F3%A5%B9%A5%B9%A5%AD%A5%EB/%CE%C1%CD%FD%A5%B9%A5%AD%A5%EB"
+  },
+  {
+   "type": "recipe",
+   "method": "料理",
+   "name": "鴨の辛子焼き",
+   "rawName": "鴨の辛子焼き",
+   "outputItemId": null,
+   "skillLevel": 3,
+   "materials": [
+    {
+     "name": "焼き鴨",
+     "quantity": 1,
+     "itemId": "36514cafe7424ca9534b7f96"
+    },
+    {
+     "name": "硫黄の粉",
+     "quantity": 1,
+     "itemId": "2a3d879f068b0d0b8854293b"
+    },
+    {
+     "name": "マスタード",
+     "quantity": 1,
+     "itemId": null
+    }
+   ],
+   "materialsRaw": "焼き鴨x1硫黄の粉x1マスタードx1",
+   "materialsResidual": "",
+   "costSeed": null,
+   "costPP": null,
+   "effect": "HP30MP7",
+   "prerequisiteChain": "⇒濃縮蜂蜜⇒マスタード",
+   "recipeSource": null,
+   "flags": {},
+   "sourcePage": "Skill/ライセンススキル/料理スキル",
+   "sourceUrl": "https://talewiki.com/?Skill/%A5%E9%A5%A4%A5%BB%A5%F3%A5%B9%A5%B9%A5%AD%A5%EB/%CE%C1%CD%FD%A5%B9%A5%AD%A5%EB"
+  },
+  {
+   "type": "recipe",
+   "method": "料理",
+   "name": "健康タコバタ",
+   "rawName": "健康タコバタ",
+   "outputItemId": null,
+   "skillLevel": 3,
+   "materials": [
+    {
+     "name": "タコバタ",
+     "quantity": 1,
+     "itemId": null
+    },
+    {
+     "name": "ロイヤルゼリー",
+     "quantity": 1,
+     "itemId": "6744394a573a4953802e5fa4"
+    }
+   ],
+   "materialsRaw": "タコバタx1ロイヤルゼリーx1",
+   "materialsResidual": "",
+   "costSeed": null,
+   "costPP": null,
+   "effect": "HP30SP14",
+   "prerequisiteChain": "⇒焼きタコ⇒タコバタ",
+   "recipeSource": null,
+   "flags": {},
+   "sourcePage": "Skill/ライセンススキル/料理スキル",
+   "sourceUrl": "https://talewiki.com/?Skill/%A5%E9%A5%A4%A5%BB%A5%F3%A5%B9%A5%B9%A5%AD%A5%EB/%CE%C1%CD%FD%A5%B9%A5%AD%A5%EB"
+  },
+  {
+   "type": "recipe",
+   "method": "料理",
+   "name": "豚の炭火焼",
+   "rawName": "豚の炭火焼",
+   "outputItemId": null,
+   "skillLevel": 3,
+   "materials": [
+    {
+     "name": "生豚肉",
+     "quantity": 5,
+     "itemId": "3eb07778cc701371d93d5afd"
+    },
+    {
+     "name": "パークス木の薪",
+     "quantity": 1,
+     "itemId": "8b588384e042ae73205a9d0f"
+    },
+    {
+     "name": "甘口ソース",
+     "quantity": 1,
+     "itemId": null
+    }
+   ],
+   "materialsRaw": "生豚肉x5パークス木の薪x1甘口ソースx1",
+   "materialsResidual": "",
+   "costSeed": null,
+   "costPP": null,
+   "effect": "HP40",
+   "prerequisiteChain": "⇒甘口ソース",
+   "recipeSource": null,
+   "flags": {},
+   "sourcePage": "Skill/ライセンススキル/料理スキル",
+   "sourceUrl": "https://talewiki.com/?Skill/%A5%E9%A5%A4%A5%BB%A5%F3%A5%B9%A5%B9%A5%AD%A5%EB/%CE%C1%CD%FD%A5%B9%A5%AD%A5%EB"
+  },
+  {
+   "type": "recipe",
+   "method": "料理",
+   "name": "魚の煮付け",
+   "rawName": "魚の煮付け",
+   "outputItemId": null,
+   "skillLevel": 3,
+   "materials": [
+    {
+     "name": "大きな魚",
+     "quantity": 3,
+     "itemId": null
+    },
+    {
+     "name": "甘口ソース",
+     "quantity": 1,
+     "itemId": null
+    }
+   ],
+   "materialsRaw": "大きな魚x3甘口ソースx1",
+   "materialsResidual": "",
+   "costSeed": null,
+   "costPP": null,
+   "effect": "SP20",
+   "prerequisiteChain": "⇒甘口ソース",
+   "recipeSource": null,
+   "flags": {},
+   "sourcePage": "Skill/ライセンススキル/料理スキル",
+   "sourceUrl": "https://talewiki.com/?Skill/%A5%E9%A5%A4%A5%BB%A5%F3%A5%B9%A5%B9%A5%AD%A5%EB/%CE%C1%CD%FD%A5%B9%A5%AD%A5%EB"
+  },
+  {
+   "type": "recipe",
+   "method": "料理",
+   "name": "ノルカソルカ",
+   "rawName": "ノルカソルカ",
+   "outputItemId": null,
+   "skillLevel": 3,
+   "materials": [
+    {
+     "name": "トゲある魚",
+     "quantity": 1,
+     "itemId": null
+    },
+    {
+     "name": "解毒剤",
+     "quantity": 1,
+     "itemId": "0ebd12737af34cdb63d967af"
+    },
+    {
+     "name": "辛口ソース",
+     "quantity": 1,
+     "itemId": null
+    }
+   ],
+   "materialsRaw": "トゲある魚x1解毒剤x1辛口ソースx1",
+   "materialsResidual": "",
+   "costSeed": null,
+   "costPP": null,
+   "effect": "MP10",
+   "prerequisiteChain": "⇒甘口ソース⇒辛口ソース",
+   "recipeSource": null,
+   "flags": {},
+   "sourcePage": "Skill/ライセンススキル/料理スキル",
+   "sourceUrl": "https://talewiki.com/?Skill/%A5%E9%A5%A4%A5%BB%A5%F3%A5%B9%A5%B9%A5%AD%A5%EB/%CE%C1%CD%FD%A5%B9%A5%AD%A5%EB"
+  },
+  {
+   "type": "recipe",
+   "method": "料理",
+   "name": "ピザ",
+   "rawName": "ピザ",
+   "outputItemId": null,
+   "skillLevel": 3,
+   "materials": [
+    {
+     "name": "パン",
+     "quantity": 1,
+     "itemId": null
+    },
+    {
+     "name": "チーズ",
+     "quantity": 1,
+     "itemId": "9f24e972b68d8c74a7686e43"
+    },
+    {
+     "name": "キノコ",
+     "quantity": 1,
+     "itemId": "46e650ae3329e4065fe520be"
+    },
+    {
+     "name": "辛口ソース",
+     "quantity": 1,
+     "itemId": null
+    },
+    {
+     "name": "焼豚",
+     "quantity": 1,
+     "itemId": "7d9c687c85be1461a8a6e22c"
+    }
+   ],
+   "materialsRaw": "パンx1チーズx1キノコx1辛口ソースx1焼豚x1",
+   "materialsResidual": "",
+   "costSeed": null,
+   "costPP": null,
+   "effect": "HP15SP28",
+   "prerequisiteChain": "⇒甘口ソース⇒辛口ソース",
+   "recipeSource": null,
+   "flags": {},
+   "sourcePage": "Skill/ライセンススキル/料理スキル",
+   "sourceUrl": "https://talewiki.com/?Skill/%A5%E9%A5%A4%A5%BB%A5%F3%A5%B9%A5%B9%A5%AD%A5%EB/%CE%C1%CD%FD%A5%B9%A5%AD%A5%EB"
+  },
+  {
+   "type": "recipe",
+   "method": "料理",
+   "name": "水晶丼",
+   "rawName": "水晶丼",
+   "outputItemId": null,
+   "skillLevel": 3,
+   "materials": [
+    {
+     "name": "チーズサンド",
+     "quantity": 1,
+     "itemId": null
+    },
+    {
+     "name": "ピザ",
+     "quantity": 1,
+     "itemId": null
+    }
+   ],
+   "materialsRaw": "チーズサンドx1ピザx1",
+   "materialsResidual": "",
+   "costSeed": null,
+   "costPP": null,
+   "effect": "HP30MP10SP18",
+   "prerequisiteChain": "⇒チーズサンド⇒甘口ソース⇒辛口ソース",
+   "recipeSource": null,
+   "flags": {},
+   "sourcePage": "Skill/ライセンススキル/料理スキル",
+   "sourceUrl": "https://talewiki.com/?Skill/%A5%E9%A5%A4%A5%BB%A5%F3%A5%B9%A5%B9%A5%AD%A5%EB/%CE%C1%CD%FD%A5%B9%A5%AD%A5%EB"
+  },
+  {
+   "type": "recipe",
+   "method": "料理",
+   "name": "激甘ケーキ",
+   "rawName": "激甘ケーキ",
+   "outputItemId": null,
+   "skillLevel": 3,
+   "materials": [
+    {
+     "name": "パン",
+     "quantity": 1,
+     "itemId": null
+    },
+    {
+     "name": "クリーム",
+     "quantity": 1,
+     "itemId": null
+    },
+    {
+     "name": "スイートソース",
+     "quantity": 1,
+     "itemId": null
+    }
+   ],
+   "materialsRaw": "パンx1クリームx1スイートソースx1",
+   "materialsResidual": "",
+   "costSeed": null,
+   "costPP": null,
+   "effect": "HP15MP14",
+   "prerequisiteChain": "⇒クリーム⇒チョコ⇒チョコソース⇒濃縮蜂蜜⇒スイートソース",
+   "recipeSource": null,
+   "flags": {},
+   "sourcePage": "Skill/ライセンススキル/料理スキル",
+   "sourceUrl": "https://talewiki.com/?Skill/%A5%E9%A5%A4%A5%BB%A5%F3%A5%B9%A5%B9%A5%AD%A5%EB/%CE%C1%CD%FD%A5%B9%A5%AD%A5%EB"
+  },
+  {
+   "type": "recipe",
+   "method": "料理",
+   "name": "うな重",
+   "rawName": "うな重",
+   "outputItemId": null,
+   "skillLevel": 3,
+   "materials": [
+    {
+     "name": "米袋",
+     "quantity": 1,
+     "itemId": "7d7cb88c0169854285b348c7"
+    },
+    {
+     "name": "うなぎ",
+     "quantity": 3,
+     "itemId": null
+    },
+    {
+     "name": "桜の花",
+     "quantity": 3,
+     "itemId": "05cc0e87559e01aa61bdc31b"
+    },
+    {
+     "name": "パークス木の薪",
+     "quantity": 1,
+     "itemId": "8b588384e042ae73205a9d0f"
+    }
+   ],
+   "materialsRaw": "米袋x1うなぎx3桜の花x3パークス木の薪x1",
+   "materialsResidual": "",
+   "costSeed": null,
+   "costPP": null,
+   "effect": "HP30MP10SP18",
+   "prerequisiteChain": null,
+   "recipeSource": null,
+   "flags": {},
+   "sourcePage": "Skill/ライセンススキル/料理スキル",
+   "sourceUrl": "https://talewiki.com/?Skill/%A5%E9%A5%A4%A5%BB%A5%F3%A5%B9%A5%B9%A5%AD%A5%EB/%CE%C1%CD%FD%A5%B9%A5%AD%A5%EB"
+  },
+  {
+   "type": "recipe",
+   "method": "料理",
+   "name": "チョコムースケーキ",
+   "rawName": "チョコムースケーキ",
+   "outputItemId": null,
+   "skillLevel": 3,
+   "materials": [
+    {
+     "name": "チョコレートケーキ",
+     "quantity": 1,
+     "itemId": null
+    },
+    {
+     "name": "板チョコレート",
+     "quantity": 5,
+     "itemId": null
+    },
+    {
+     "name": "チョコボール",
+     "quantity": 5,
+     "itemId": null
+    },
+    {
+     "name": "チョコソース",
+     "quantity": 3,
+     "itemId": null
+    }
+   ],
+   "materialsRaw": "チョコレートケーキx1板チョコレートx5チョコボールx5チョコソースx3",
+   "materialsResidual": "",
+   "costSeed": null,
+   "costPP": null,
+   "effect": "(不明)",
+   "prerequisiteChain": "⇒チョコ⇒チョコソース",
+   "recipeSource": null,
+   "flags": {},
+   "sourcePage": "Skill/ライセンススキル/料理スキル",
+   "sourceUrl": "https://talewiki.com/?Skill/%A5%E9%A5%A4%A5%BB%A5%F3%A5%B9%A5%B9%A5%AD%A5%EB/%CE%C1%CD%FD%A5%B9%A5%AD%A5%EB"
+  },
+  {
+   "type": "recipe",
+   "method": "料理",
+   "name": "かにの身豆腐",
+   "rawName": "かにの身豆腐(闇商品)",
+   "outputItemId": null,
+   "skillLevel": 3,
+   "materials": [
+    {
+     "name": "深海のがざみ",
+     "quantity": 1,
+     "itemId": null
+    },
+    {
+     "name": "ニワトリの卵",
+     "quantity": 2,
+     "itemId": "e225320683ae1bdfa5a2698f"
+    },
+    {
+     "name": "激辛ソース",
+     "quantity": 1,
+     "itemId": null
+    }
+   ],
+   "materialsRaw": "深海のがざみx1ニワトリの卵x2激辛ソースx1",
+   "materialsResidual": "",
+   "costSeed": null,
+   "costPP": null,
+   "effect": "10分間STAB+10MP20SP20",
+   "prerequisiteChain": "⇒甘口ソース⇒辛口ソース⇒激辛ソース",
+   "recipeSource": "龍泉郷親方",
+   "flags": {
+    "闇商品": true
+   },
+   "sourcePage": "Skill/ライセンススキル/料理スキル",
+   "sourceUrl": "https://talewiki.com/?Skill/%A5%E9%A5%A4%A5%BB%A5%F3%A5%B9%A5%B9%A5%AD%A5%EB/%CE%C1%CD%FD%A5%B9%A5%AD%A5%EB"
+  },
+  {
+   "type": "recipe",
+   "method": "料理",
+   "name": "白身魚テリーヌ",
+   "rawName": "白身魚テリーヌ(闇商品)",
+   "outputItemId": null,
+   "skillLevel": 3,
+   "materials": [
+    {
+     "name": "パン",
+     "quantity": 2,
+     "itemId": null
+    },
+    {
+     "name": "白色魚",
+     "quantity": 1,
+     "itemId": null
+    },
+    {
+     "name": "ワインソース",
+     "quantity": 1,
+     "itemId": null
+    },
+    {
+     "name": "ニワトリの卵",
+     "quantity": 1,
+     "itemId": "e225320683ae1bdfa5a2698f"
+    },
+    {
+     "name": "クリーム",
+     "quantity": 1,
+     "itemId": null
+    }
+   ],
+   "materialsRaw": "パンx2白色魚x1ワインソースx1ニワトリの卵x1クリームx1",
+   "materialsResidual": "",
+   "costSeed": null,
+   "costPP": null,
+   "effect": "10分間HACK+10HP3MP15SP20",
+   "prerequisiteChain": "⇒ワインソース⇒クリーム",
+   "recipeSource": "龍泉郷親方",
+   "flags": {
+    "闇商品": true
+   },
+   "sourcePage": "Skill/ライセンススキル/料理スキル",
+   "sourceUrl": "https://talewiki.com/?Skill/%A5%E9%A5%A4%A5%BB%A5%F3%A5%B9%A5%B9%A5%AD%A5%EB/%CE%C1%CD%FD%A5%B9%A5%AD%A5%EB"
+  },
+  {
+   "type": "recipe",
+   "method": "料理",
+   "name": "マイマイ",
+   "rawName": "マイマイ(闇商品)",
+   "outputItemId": null,
+   "skillLevel": 3,
+   "materials": [
+    {
+     "name": "パン",
+     "quantity": 2,
+     "itemId": null
+    },
+    {
+     "name": "口の大きな魚",
+     "quantity": 2,
+     "itemId": null
+    },
+    {
+     "name": "激辛ソース",
+     "quantity": 1,
+     "itemId": null
+    },
+    {
+     "name": "ハッピーソース",
+     "quantity": 1,
+     "itemId": null
+    }
+   ],
+   "materialsRaw": "パンx2口の大きな魚x2激辛ソースx1ハッピーソースx1",
+   "materialsResidual": "",
+   "costSeed": null,
+   "costPP": null,
+   "effect": "10分間HACK+10",
+   "prerequisiteChain": "⇒甘口ソース⇒辛口ソース⇒激辛ソース⇒チョコ⇒チョコソース⇒濃縮蜂蜜⇒スイートソース⇒ハッピーソース",
+   "recipeSource": "龍泉郷親方",
+   "flags": {
+    "闇商品": true
+   },
+   "sourcePage": "Skill/ライセンススキル/料理スキル",
+   "sourceUrl": "https://talewiki.com/?Skill/%A5%E9%A5%A4%A5%BB%A5%F3%A5%B9%A5%B9%A5%AD%A5%EB/%CE%C1%CD%FD%A5%B9%A5%AD%A5%EB"
+  },
+  {
+   "type": "recipe",
+   "method": "料理",
+   "name": "魚フライ",
+   "rawName": "魚フライ(闇商品)",
+   "outputItemId": null,
+   "skillLevel": 3,
+   "materials": [
+    {
+     "name": "ココナッツ",
+     "quantity": 5,
+     "itemId": "0672373241ba433d7f23ffc4"
+    },
+    {
+     "name": "背が広い魚",
+     "quantity": 2,
+     "itemId": null
+    },
+    {
+     "name": "ドコサヘキサ魚",
+     "quantity": 1,
+     "itemId": null
+    },
+    {
+     "name": "ワインソース",
+     "quantity": 1,
+     "itemId": null
+    },
+    {
+     "name": "バター",
+     "quantity": 2,
+     "itemId": null
+    }
+   ],
+   "materialsRaw": "ココナッツx5背が広い魚x2ドコサヘキサ魚x1ワインソースx1バターx2",
+   "materialsResidual": "",
+   "costSeed": null,
+   "costPP": null,
+   "effect": "10分間MR+20HP50MP3SP55",
+   "prerequisiteChain": "⇒ワインソース",
+   "recipeSource": "龍泉郷親方",
+   "flags": {
+    "闇商品": true
+   },
+   "sourcePage": "Skill/ライセンススキル/料理スキル",
+   "sourceUrl": "https://talewiki.com/?Skill/%A5%E9%A5%A4%A5%BB%A5%F3%A5%B9%A5%B9%A5%AD%A5%EB/%CE%C1%CD%FD%A5%B9%A5%AD%A5%EB"
+  },
+  {
+   "type": "recipe",
+   "method": "料理",
+   "name": "甘辛ソース",
+   "rawName": "甘辛ソース",
+   "outputItemId": null,
+   "skillLevel": 4,
+   "materials": [
+    {
+     "name": "スイートソース",
+     "quantity": 1,
+     "itemId": null
+    },
+    {
+     "name": "辛口ソース",
+     "quantity": 1,
+     "itemId": null
+    }
+   ],
+   "materialsRaw": "スイートソースx1辛口ソースx1",
+   "materialsResidual": "",
+   "costSeed": null,
+   "costPP": null,
+   "effect": "MP15",
+   "prerequisiteChain": "⇒チョコ⇒チョコソース⇒濃縮蜂蜜⇒スイートソース⇒甘口ソース⇒辛口ソース",
+   "recipeSource": null,
+   "flags": {},
+   "sourcePage": "Skill/ライセンススキル/料理スキル",
+   "sourceUrl": "https://talewiki.com/?Skill/%A5%E9%A5%A4%A5%BB%A5%F3%A5%B9%A5%B9%A5%AD%A5%EB/%CE%C1%CD%FD%A5%B9%A5%AD%A5%EB"
+  },
+  {
+   "type": "recipe",
+   "method": "料理",
+   "name": "激辛ソース",
+   "rawName": "激辛ソース",
+   "outputItemId": null,
+   "skillLevel": 4,
+   "materials": [
+    {
+     "name": "辛口ソース",
+     "quantity": 1,
+     "itemId": null
+    },
+    {
+     "name": "Hゼリークリーム",
+     "quantity": 1,
+     "itemId": "eec3d3982a4b132b667fc096"
+    }
+   ],
+   "materialsRaw": "辛口ソースx1Hゼリークリームx1",
+   "materialsResidual": "",
+   "costSeed": null,
+   "costPP": null,
+   "effect": "なし",
+   "prerequisiteChain": "⇒甘口ソース⇒辛口ソース",
+   "recipeSource": null,
+   "flags": {},
+   "sourcePage": "Skill/ライセンススキル/料理スキル",
+   "sourceUrl": "https://talewiki.com/?Skill/%A5%E9%A5%A4%A5%BB%A5%F3%A5%B9%A5%B9%A5%AD%A5%EB/%CE%C1%CD%FD%A5%B9%A5%AD%A5%EB"
+  },
+  {
+   "type": "recipe",
+   "method": "料理",
+   "name": "ハッピーソース",
+   "rawName": "ハッピーソース",
+   "outputItemId": null,
+   "skillLevel": 4,
+   "materials": [
+    {
+     "name": "スイートソース",
+     "quantity": 1,
+     "itemId": null
+    },
+    {
+     "name": "忘れ草",
+     "quantity": 1,
+     "itemId": "37cbdb63f19cc424d4fd54d1"
+    }
+   ],
+   "materialsRaw": "スイートソースx1忘れ草x1",
+   "materialsResidual": "",
+   "costSeed": null,
+   "costPP": null,
+   "effect": "HP55SP22",
+   "prerequisiteChain": "⇒チョコ⇒チョコソース⇒濃縮蜂蜜⇒スイートソース",
+   "recipeSource": null,
+   "flags": {},
+   "sourcePage": "Skill/ライセンススキル/料理スキル",
+   "sourceUrl": "https://talewiki.com/?Skill/%A5%E9%A5%A4%A5%BB%A5%F3%A5%B9%A5%B9%A5%AD%A5%EB/%CE%C1%CD%FD%A5%B9%A5%AD%A5%EB"
+  },
+  {
+   "type": "recipe",
+   "method": "料理",
+   "name": "天涼香",
+   "rawName": "天涼香",
+   "outputItemId": null,
+   "skillLevel": 4,
+   "materials": [
+    {
+     "name": "ワインペースト",
+     "quantity": 1,
+     "itemId": null
+    },
+    {
+     "name": "忘れ草",
+     "quantity": 1,
+     "itemId": "37cbdb63f19cc424d4fd54d1"
+    }
+   ],
+   "materialsRaw": "ワインペーストx1忘れ草x1",
+   "materialsResidual": "",
+   "costSeed": null,
+   "costPP": null,
+   "effect": "HP70",
+   "prerequisiteChain": "⇒ワインソース⇒チョコ⇒チョコソース⇒ワインペースト",
+   "recipeSource": null,
+   "flags": {},
+   "sourcePage": "Skill/ライセンススキル/料理スキル",
+   "sourceUrl": "https://talewiki.com/?Skill/%A5%E9%A5%A4%A5%BB%A5%F3%A5%B9%A5%B9%A5%AD%A5%EB/%CE%C1%CD%FD%A5%B9%A5%AD%A5%EB"
+  },
+  {
+   "type": "recipe",
+   "method": "料理",
+   "name": "ビターソース",
+   "rawName": "ビターソース",
+   "outputItemId": "5837e91ef40d150ca97befe6",
+   "skillLevel": 4,
+   "materials": [
+    {
+     "name": "ワインペースト",
+     "quantity": 1,
+     "itemId": null
+    },
+    {
+     "name": "リバイブパウダー",
+     "quantity": 1,
+     "itemId": "edacb7f7cdcbca6fb33e55d6"
+    }
+   ],
+   "materialsRaw": "ワインペーストx1リバイブパウダーx1",
+   "materialsResidual": "",
+   "costSeed": null,
+   "costPP": null,
+   "effect": "10分間HP30MP22",
+   "prerequisiteChain": "⇒ワインソース⇒チョコ⇒チョコソース⇒ワインペースト",
+   "recipeSource": null,
+   "flags": {},
+   "sourcePage": "Skill/ライセンススキル/料理スキル",
+   "sourceUrl": "https://talewiki.com/?Skill/%A5%E9%A5%A4%A5%BB%A5%F3%A5%B9%A5%B9%A5%AD%A5%EB/%CE%C1%CD%FD%A5%B9%A5%AD%A5%EB"
+  },
+  {
+   "type": "recipe",
+   "method": "料理",
+   "name": "健康鴨の丸焼き",
+   "rawName": "健康鴨の丸焼き",
+   "outputItemId": null,
+   "skillLevel": 4,
+   "materials": [
+    {
+     "name": "鴨の辛子焼き",
+     "quantity": 1,
+     "itemId": null
+    },
+    {
+     "name": "ロイヤルゼリー",
+     "quantity": 1,
+     "itemId": "6744394a573a4953802e5fa4"
+    },
+    {
+     "name": "ワインペースト",
+     "quantity": 1,
+     "itemId": null
+    }
+   ],
+   "materialsRaw": "鴨の辛子焼きx1ロイヤルゼリーx1ワインペーストx1",
+   "materialsResidual": "",
+   "costSeed": null,
+   "costPP": null,
+   "effect": "5分間HP55MP11",
+   "prerequisiteChain": "⇒濃縮蜂蜜⇒マスタード⇒鴨の辛子焼き⇒ワインソース⇒チョコ⇒チョコソース⇒ワインペースト",
+   "recipeSource": null,
+   "flags": {},
+   "sourcePage": "Skill/ライセンススキル/料理スキル",
+   "sourceUrl": "https://talewiki.com/?Skill/%A5%E9%A5%A4%A5%BB%A5%F3%A5%B9%A5%B9%A5%AD%A5%EB/%CE%C1%CD%FD%A5%B9%A5%AD%A5%EB"
+  },
+  {
+   "type": "recipe",
+   "method": "料理",
+   "name": "地静香",
+   "rawName": "地静香",
+   "outputItemId": "b21e2428bc494cba9f069411",
+   "skillLevel": 4,
+   "materials": [
+    {
+     "name": "精霊草",
+     "quantity": 1,
+     "itemId": "c1b325364f0590de62ed7438"
+    },
+    {
+     "name": "スイートソース",
+     "quantity": 1,
+     "itemId": null
+    }
+   ],
+   "materialsRaw": "精霊草x1スイートソースx1",
+   "materialsResidual": "",
+   "costSeed": null,
+   "costPP": null,
+   "effect": "SP30",
+   "prerequisiteChain": "⇒チョコ⇒チョコソース⇒濃縮蜂蜜⇒スイートソース",
+   "recipeSource": null,
+   "flags": {},
+   "sourcePage": "Skill/ライセンススキル/料理スキル",
+   "sourceUrl": "https://talewiki.com/?Skill/%A5%E9%A5%A4%A5%BB%A5%F3%A5%B9%A5%B9%A5%AD%A5%EB/%CE%C1%CD%FD%A5%B9%A5%AD%A5%EB"
+  },
+  {
+   "type": "recipe",
+   "method": "料理",
+   "name": "巨大魚の煮付け",
+   "rawName": "巨大魚の煮付け",
+   "outputItemId": null,
+   "skillLevel": 4,
+   "materials": [
+    {
+     "name": "巨大な魚",
+     "quantity": 1,
+     "itemId": null
+    },
+    {
+     "name": "甘口ソース",
+     "quantity": 1,
+     "itemId": null
+    },
+    {
+     "name": "ワインペースト",
+     "quantity": 1,
+     "itemId": null
+    }
+   ],
+   "materialsRaw": "巨大な魚x1甘口ソースx1ワインペーストx1",
+   "materialsResidual": "",
+   "costSeed": null,
+   "costPP": null,
+   "effect": "HP55SP22",
+   "prerequisiteChain": "⇒甘口ソース⇒ワインソース⇒チョコ⇒チョコソース",
+   "recipeSource": null,
+   "flags": {},
+   "sourcePage": "Skill/ライセンススキル/料理スキル",
+   "sourceUrl": "https://talewiki.com/?Skill/%A5%E9%A5%A4%A5%BB%A5%F3%A5%B9%A5%B9%A5%AD%A5%EB/%CE%C1%CD%FD%A5%B9%A5%AD%A5%EB"
+  },
+  {
+   "type": "recipe",
+   "method": "料理",
+   "name": "リザードのしっぽ串焼き",
+   "rawName": "リザードのしっぽ串焼き",
+   "outputItemId": null,
+   "skillLevel": 4,
+   "materials": [
+    {
+     "name": "リザードの尾",
+     "quantity": 1,
+     "itemId": "982eafc6be23b16a007a5d8a"
+    },
+    {
+     "name": "キノコ",
+     "quantity": 3,
+     "itemId": "46e650ae3329e4065fe520be"
+    }
+   ],
+   "materialsRaw": "リザードの尾x1キノコx3",
+   "materialsResidual": "",
+   "costSeed": null,
+   "costPP": null,
+   "effect": "MP10",
+   "prerequisiteChain": null,
+   "recipeSource": null,
+   "flags": {},
+   "sourcePage": "Skill/ライセンススキル/料理スキル",
+   "sourceUrl": "https://talewiki.com/?Skill/%A5%E9%A5%A4%A5%BB%A5%F3%A5%B9%A5%B9%A5%AD%A5%EB/%CE%C1%CD%FD%A5%B9%A5%AD%A5%EB"
+  },
+  {
+   "type": "recipe",
+   "method": "料理",
+   "name": "蜜の味ロブスター",
+   "rawName": "蜜の味ロブスター",
+   "outputItemId": null,
+   "skillLevel": 4,
+   "materials": [
+    {
+     "name": "丸々太った海老",
+     "quantity": 1,
+     "itemId": null
+    },
+    {
+     "name": "濃縮蜂蜜",
+     "quantity": 1,
+     "itemId": null
+    }
+   ],
+   "materialsRaw": "丸々太った海老x1濃縮蜂蜜x1",
+   "materialsResidual": "",
+   "costSeed": null,
+   "costPP": null,
+   "effect": "HP30MP7",
+   "prerequisiteChain": "⇒濃縮蜂蜜",
+   "recipeSource": null,
+   "flags": {},
+   "sourcePage": "Skill/ライセンススキル/料理スキル",
+   "sourceUrl": "https://talewiki.com/?Skill/%A5%E9%A5%A4%A5%BB%A5%F3%A5%B9%A5%B9%A5%AD%A5%EB/%CE%C1%CD%FD%A5%B9%A5%AD%A5%EB"
+  },
+  {
+   "type": "recipe",
+   "method": "料理",
+   "name": "藤膳豚肉",
+   "rawName": "藤膳豚肉(闇商品)好感度21000",
+   "outputItemId": null,
+   "skillLevel": 4,
+   "materials": [
+    {
+     "name": "精製された炭",
+     "quantity": 1,
+     "itemId": null
+    },
+    {
+     "name": "豚の炭火焼き",
+     "quantity": 1,
+     "itemId": null
+    },
+    {
+     "name": "激辛ソース",
+     "quantity": 1,
+     "itemId": null
+    }
+   ],
+   "materialsRaw": "精製された炭x1豚の炭火焼きx1激辛ソースx1",
+   "materialsResidual": "",
+   "costSeed": null,
+   "costPP": null,
+   "effect": "HP120MP20",
+   "prerequisiteChain": "⇒甘口ソース⇒辛口ソース⇒激辛ソース⇒豚の炭火焼き",
+   "recipeSource": "龍泉郷親方",
+   "flags": {
+    "affinity": 21000,
+    "闇商品": true
+   },
+   "sourcePage": "Skill/ライセンススキル/料理スキル",
+   "sourceUrl": "https://talewiki.com/?Skill/%A5%E9%A5%A4%A5%BB%A5%F3%A5%B9%A5%B9%A5%AD%A5%EB/%CE%C1%CD%FD%A5%B9%A5%AD%A5%EB"
+  },
+  {
+   "type": "recipe",
+   "method": "料理",
+   "name": "突然変異魚料理",
+   "rawName": "突然変異魚料理(闇商品)好感度21000",
+   "outputItemId": null,
+   "skillLevel": 4,
+   "materials": [
+    {
+     "name": "精製された炭",
+     "quantity": 1,
+     "itemId": null
+    },
+    {
+     "name": "進化した魚",
+     "quantity": 4,
+     "itemId": "1b47ff4fe77dc56d8aad93bc"
+    },
+    {
+     "name": "天涼香",
+     "quantity": 1,
+     "itemId": null
+    }
+   ],
+   "materialsRaw": "精製された炭x1進化した魚x4天涼香x1",
+   "materialsResidual": "",
+   "costSeed": null,
+   "costPP": null,
+   "effect": "５分間全ステータス+15HP60MP10ペナルティ５分",
+   "prerequisiteChain": "⇒ワインソース⇒チョコ⇒チョコソース⇒ワインペースト⇒天涼香",
+   "recipeSource": "龍泉郷親方",
+   "flags": {
+    "affinity": 21000,
+    "闇商品": true
+   },
+   "sourcePage": "Skill/ライセンススキル/料理スキル",
+   "sourceUrl": "https://talewiki.com/?Skill/%A5%E9%A5%A4%A5%BB%A5%F3%A5%B9%A5%B9%A5%AD%A5%EB/%CE%C1%CD%FD%A5%B9%A5%AD%A5%EB"
+  },
+  {
+   "type": "recipe",
+   "method": "料理",
+   "name": "あんかけ炒め",
+   "rawName": "あんかけ炒め(闇商品)",
+   "outputItemId": null,
+   "skillLevel": 4,
+   "materials": [
+    {
+     "name": "キノコ",
+     "quantity": 5,
+     "itemId": "46e650ae3329e4065fe520be"
+    },
+    {
+     "name": "深海の大きな海老",
+     "quantity": 1,
+     "itemId": null
+    },
+    {
+     "name": "深海のなまこ",
+     "quantity": 1,
+     "itemId": null
+    },
+    {
+     "name": "ログルベグルの足肉",
+     "quantity": 5,
+     "itemId": "e776276e901223ea4f56b34e"
+    },
+    {
+     "name": "ワインソース",
+     "quantity": 1,
+     "itemId": null
+    }
+   ],
+   "materialsRaw": "キノコx5深海の大きな海老x1深海のなまこx1ログルベグルの足肉x5ワインソースx1",
+   "materialsResidual": "",
+   "costSeed": null,
+   "costPP": null,
+   "effect": "10分間STAB+10DEF+20HP55MP5SP60",
+   "prerequisiteChain": "⇒ワインソース",
+   "recipeSource": "龍泉郷親方",
+   "flags": {
+    "闇商品": true
+   },
+   "sourcePage": "Skill/ライセンススキル/料理スキル",
+   "sourceUrl": "https://talewiki.com/?Skill/%A5%E9%A5%A4%A5%BB%A5%F3%A5%B9%A5%B9%A5%AD%A5%EB/%CE%C1%CD%FD%A5%B9%A5%AD%A5%EB"
+  },
+  {
+   "type": "recipe",
+   "method": "料理",
+   "name": "海鮮バーガーステーキ",
+   "rawName": "海鮮バーガーステーキ(闇商品)",
+   "outputItemId": null,
+   "skillLevel": 4,
+   "materials": [
+    {
+     "name": "パン",
+     "quantity": 2,
+     "itemId": null
+    },
+    {
+     "name": "深海の大きな海老",
+     "quantity": 1,
+     "itemId": null
+    },
+    {
+     "name": "派手な魚",
+     "quantity": 1,
+     "itemId": "0b30cec8050f5dfda39d9064"
+    },
+    {
+     "name": "ココナッツ",
+     "quantity": 5,
+     "itemId": "0672373241ba433d7f23ffc4"
+    },
+    {
+     "name": "バター",
+     "quantity": 2,
+     "itemId": null
+    }
+   ],
+   "materialsRaw": "パンx2深海の大きな海老x1派手な魚x1ココナッツx5バターx2",
+   "materialsResidual": "",
+   "costSeed": null,
+   "costPP": null,
+   "effect": "10分間INT+10MR+20HP10MP20SP20",
+   "prerequisiteChain": null,
+   "recipeSource": "龍泉郷親方",
+   "flags": {
+    "闇商品": true
+   },
+   "sourcePage": "Skill/ライセンススキル/料理スキル",
+   "sourceUrl": "https://talewiki.com/?Skill/%A5%E9%A5%A4%A5%BB%A5%F3%A5%B9%A5%B9%A5%AD%A5%EB/%CE%C1%CD%FD%A5%B9%A5%AD%A5%EB"
+  },
+  {
+   "type": "recipe",
+   "method": "料理",
+   "name": "ブイヤベース",
+   "rawName": "ブイヤベース(闇商品)",
+   "outputItemId": null,
+   "skillLevel": 4,
+   "materials": [
+    {
+     "name": "蜂蜜",
+     "quantity": 5,
+     "itemId": "7e31090707a18649823f3ec5"
+    },
+    {
+     "name": "深海の長い貝",
+     "quantity": 2,
+     "itemId": null
+    },
+    {
+     "name": "半分乾いた魚",
+     "quantity": 1,
+     "itemId": null
+    },
+    {
+     "name": "激辛ソース",
+     "quantity": 1,
+     "itemId": null
+    }
+   ],
+   "materialsRaw": "蜂蜜x5深海の長い貝x2半分乾いた魚x1激辛ソースx1",
+   "materialsResidual": "",
+   "costSeed": null,
+   "costPP": null,
+   "effect": "10分間DEF+20MR+20",
+   "prerequisiteChain": "⇒甘口ソース⇒辛口ソース⇒激辛ソース",
+   "recipeSource": "龍泉郷親方",
+   "flags": {
+    "闇商品": true
+   },
+   "sourcePage": "Skill/ライセンススキル/料理スキル",
+   "sourceUrl": "https://talewiki.com/?Skill/%A5%E9%A5%A4%A5%BB%A5%F3%A5%B9%A5%B9%A5%AD%A5%EB/%CE%C1%CD%FD%A5%B9%A5%AD%A5%EB"
+  },
+  {
+   "type": "recipe",
+   "method": "料理",
+   "name": "カボチャと海産物の煮物",
+   "rawName": "カボチャと海産物の煮物(闇商品)",
+   "outputItemId": null,
+   "skillLevel": 4,
+   "materials": [
+    {
+     "name": "カボチャのかけら",
+     "quantity": 5,
+     "itemId": "1ac81146d4f4d09aba5c2a35"
+    },
+    {
+     "name": "はさみの大きな海老",
+     "quantity": 2,
+     "itemId": null
+    },
+    {
+     "name": "激辛ソース",
+     "quantity": 1,
+     "itemId": null
+    },
+    {
+     "name": "ハッピーソース",
+     "quantity": 1,
+     "itemId": null
+    },
+    {
+     "name": "背が広い魚",
+     "quantity": 1,
+     "itemId": null
+    }
+   ],
+   "materialsRaw": "カボチャのかけらx5はさみの大きな海老x2激辛ソースx1ハッピーソースx1背が広い魚x1",
+   "materialsResidual": "",
+   "costSeed": null,
+   "costPP": null,
+   "effect": "10分間全ステータス+5HP20MP20SP20",
+   "prerequisiteChain": "⇒甘口ソース⇒辛口ソース⇒激辛ソース⇒チョコ⇒チョコソース⇒濃縮蜂蜜⇒スイートソース",
+   "recipeSource": "龍泉郷親方",
+   "flags": {
+    "闇商品": true
+   },
+   "sourcePage": "Skill/ライセンススキル/料理スキル",
+   "sourceUrl": "https://talewiki.com/?Skill/%A5%E9%A5%A4%A5%BB%A5%F3%A5%B9%A5%B9%A5%AD%A5%EB/%CE%C1%CD%FD%A5%B9%A5%AD%A5%EB"
+  },
+  {
+   "type": "recipe",
+   "method": "料理",
+   "name": "熊の肝ジュース(熊胆ジュース)",
+   "rawName": "熊の肝ジュース(熊胆ジュース)(闇商品)好感度1500",
+   "outputItemId": null,
+   "skillLevel": 4,
+   "materials": [
+    {
+     "name": "ベアの肝",
+     "quantity": 1,
+     "itemId": "536ffa536d2298c68bcfa7ff"
+    },
+    {
+     "name": "スープ",
+     "quantity": 1,
+     "itemId": "a144e3ce8246c52a50f05924"
+    },
+    {
+     "name": "イチゴジュース",
+     "quantity": 2,
+     "itemId": "d963d04529806dacfbc4d811"
+    }
+   ],
+   "materialsRaw": "ベアの肝x1スープx1イチゴジュースx2",
+   "materialsResidual": "",
+   "costSeed": null,
+   "costPP": null,
+   "effect": "10分間HP40",
+   "prerequisiteChain": null,
+   "recipeSource": "サンスルエクメック",
+   "flags": {
+    "affinity": 1500,
+    "闇商品": true
+   },
+   "sourcePage": "Skill/ライセンススキル/料理スキル",
+   "sourceUrl": "https://talewiki.com/?Skill/%A5%E9%A5%A4%A5%BB%A5%F3%A5%B9%A5%B9%A5%AD%A5%EB/%CE%C1%CD%FD%A5%B9%A5%AD%A5%EB"
+  },
+  {
+   "type": "recipe",
+   "method": "料理",
+   "name": "四味仙霊芝草",
+   "rawName": "四味仙霊芝草",
+   "outputItemId": null,
+   "skillLevel": 5,
+   "materials": [
+    {
+     "name": "古臭いキノコ",
+     "quantity": 1,
+     "itemId": "cff0366ed96a6d7dee2349ae"
+    },
+    {
+     "name": "ビターソース",
+     "quantity": 1,
+     "itemId": "5837e91ef40d150ca97befe6"
+    },
+    {
+     "name": "精製された炭",
+     "quantity": 1,
+     "itemId": null
+    }
+   ],
+   "materialsRaw": "古臭いキノコx1ビターソースx1精製された炭x1",
+   "materialsResidual": "",
+   "costSeed": null,
+   "costPP": null,
+   "effect": "5分間全ステータス+30ペナルティ5分",
+   "prerequisiteChain": "⇒ビターソース⇒ワインソース⇒チョコ⇒チョコソース⇒ワインペースト",
+   "recipeSource": null,
+   "flags": {},
+   "sourcePage": "Skill/ライセンススキル/料理スキル",
+   "sourceUrl": "https://talewiki.com/?Skill/%A5%E9%A5%A4%A5%BB%A5%F3%A5%B9%A5%B9%A5%AD%A5%EB/%CE%C1%CD%FD%A5%B9%A5%AD%A5%EB"
+  },
+  {
+   "type": "recipe",
+   "method": "料理",
+   "name": "親子紅白熟",
+   "rawName": "親子紅白熟",
+   "outputItemId": null,
+   "skillLevel": 5,
+   "materials": [
+    {
+     "name": "健康鴨の丸焼き",
+     "quantity": 1,
+     "itemId": null
+    },
+    {
+     "name": "金の卵",
+     "quantity": 1,
+     "itemId": "bf7d8c126c46b9d2d26b2636"
+    },
+    {
+     "name": "激辛ソース",
+     "quantity": 1,
+     "itemId": null
+    },
+    {
+     "name": "地静香",
+     "quantity": 1,
+     "itemId": "b21e2428bc494cba9f069411"
+    },
+    {
+     "name": "ビターソース",
+     "quantity": 1,
+     "itemId": "5837e91ef40d150ca97befe6"
+    }
+   ],
+   "materialsRaw": "健康鴨の丸焼きx1金の卵x1激辛ソースx1地静香x1ビターソースx1",
+   "materialsResidual": "",
+   "costSeed": null,
+   "costPP": null,
+   "effect": "HP80SP32",
+   "prerequisiteChain": "⇒濃縮蜂蜜⇒マスタード⇒鴨の辛子焼き⇒健康鴨の丸焼き⇒激辛ソース⇒ビターソース⇒ワインソース⇒チョコ⇒チョコソース⇒ワインペースト⇒甘口ソース⇒辛口ソース",
+   "recipeSource": null,
+   "flags": {},
+   "sourcePage": "Skill/ライセンススキル/料理スキル",
+   "sourceUrl": "https://talewiki.com/?Skill/%A5%E9%A5%A4%A5%BB%A5%F3%A5%B9%A5%B9%A5%AD%A5%EB/%CE%C1%CD%FD%A5%B9%A5%AD%A5%EB"
+  },
+  {
+   "type": "recipe",
+   "method": "料理",
+   "name": "黒海真珠",
+   "rawName": "黒海真珠",
+   "outputItemId": null,
+   "skillLevel": 5,
+   "materials": [
+    {
+     "name": "天涼香",
+     "quantity": 1,
+     "itemId": null
+    },
+    {
+     "name": "黒真珠",
+     "quantity": 1,
+     "itemId": "e753586a8623c06cff422e51"
+    }
+   ],
+   "materialsRaw": "天涼香x1黒真珠x1",
+   "materialsResidual": "",
+   "costSeed": null,
+   "costPP": null,
+   "effect": "HP80SP32",
+   "prerequisiteChain": "⇒ワインソース⇒チョコ⇒チョコソース⇒ワインペースト⇒天涼香",
+   "recipeSource": null,
+   "flags": {},
+   "sourcePage": "Skill/ライセンススキル/料理スキル",
+   "sourceUrl": "https://talewiki.com/?Skill/%A5%E9%A5%A4%A5%BB%A5%F3%A5%B9%A5%B9%A5%AD%A5%EB/%CE%C1%CD%FD%A5%B9%A5%AD%A5%EB"
+  },
+  {
+   "type": "recipe",
+   "method": "料理",
+   "name": "海草とたまご炒め",
+   "rawName": "海草とたまご炒め",
+   "outputItemId": null,
+   "skillLevel": 5,
+   "materials": [
+    {
+     "name": "ふにゃふにゃ海草",
+     "quantity": 1,
+     "itemId": null
+    },
+    {
+     "name": "ニワトリの卵",
+     "quantity": 1,
+     "itemId": "e225320683ae1bdfa5a2698f"
+    },
+    {
+     "name": "オリーブ油",
+     "quantity": 1,
+     "itemId": null
+    }
+   ],
+   "materialsRaw": "ふにゃふにゃ海草x1ニワトリの卵x1オリーブ油x1",
+   "materialsResidual": "",
+   "costSeed": null,
+   "costPP": null,
+   "effect": "10分間HP15MP14",
+   "prerequisiteChain": null,
+   "recipeSource": null,
+   "flags": {},
+   "sourcePage": "Skill/ライセンススキル/料理スキル",
+   "sourceUrl": "https://talewiki.com/?Skill/%A5%E9%A5%A4%A5%BB%A5%F3%A5%B9%A5%B9%A5%AD%A5%EB/%CE%C1%CD%FD%A5%B9%A5%AD%A5%EB"
+  },
+  {
+   "type": "recipe",
+   "method": "料理",
+   "name": "くらげ冷菜",
+   "rawName": "くらげ冷菜",
+   "outputItemId": null,
+   "skillLevel": 5,
+   "materials": [
+    {
+     "name": "幽霊くらげ",
+     "quantity": 1,
+     "itemId": null
+    },
+    {
+     "name": "ワインソース",
+     "quantity": 1,
+     "itemId": null
+    }
+   ],
+   "materialsRaw": "幽霊くらげx1ワインソースx1",
+   "materialsResidual": "",
+   "costSeed": null,
+   "costPP": null,
+   "effect": "HP30SP14",
+   "prerequisiteChain": "⇒ワインソース",
+   "recipeSource": null,
+   "flags": {},
+   "sourcePage": "Skill/ライセンススキル/料理スキル",
+   "sourceUrl": "https://talewiki.com/?Skill/%A5%E9%A5%A4%A5%BB%A5%F3%A5%B9%A5%B9%A5%AD%A5%EB/%CE%C1%CD%FD%A5%B9%A5%AD%A5%EB"
+  },
+  {
+   "type": "recipe",
+   "method": "料理",
+   "name": "焼き魚盛り合わせ",
+   "rawName": "焼き魚盛り合わせ(闇商品)好感度12000",
+   "outputItemId": null,
+   "skillLevel": 5,
+   "materials": [
+    {
+     "name": "巨大な魚",
+     "quantity": 1,
+     "itemId": null
+    },
+    {
+     "name": "大きな魚",
+     "quantity": 1,
+     "itemId": null
+    },
+    {
+     "name": "羽根付き魚",
+     "quantity": 1,
+     "itemId": null
+    }
+   ],
+   "materialsRaw": "巨大な魚x1大きな魚x1羽根付き魚ｘ1",
+   "materialsResidual": "",
+   "costSeed": null,
+   "costPP": null,
+   "effect": "HP100",
+   "prerequisiteChain": null,
+   "recipeSource": "龍泉郷親方",
+   "flags": {
+    "affinity": 12000,
+    "闇商品": true
+   },
+   "sourcePage": "Skill/ライセンススキル/料理スキル",
+   "sourceUrl": "https://talewiki.com/?Skill/%A5%E9%A5%A4%A5%BB%A5%F3%A5%B9%A5%B9%A5%AD%A5%EB/%CE%C1%CD%FD%A5%B9%A5%AD%A5%EB"
+  },
+  {
+   "type": "recipe",
+   "method": "料理",
+   "name": "健康鴨の丸焼き(辛口)",
+   "rawName": "健康鴨の丸焼き(辛口)(闇商品)好感度12000",
+   "outputItemId": null,
+   "skillLevel": 5,
+   "materials": [
+    {
+     "name": "健康鴨の丸焼き",
+     "quantity": 1,
+     "itemId": null
+    },
+    {
+     "name": "激辛ソース",
+     "quantity": 1,
+     "itemId": null
+    }
+   ],
+   "materialsRaw": "健康鴨の丸焼きx1激辛ソースx1",
+   "materialsResidual": "",
+   "costSeed": null,
+   "costPP": null,
+   "effect": "5分間HP80MP16",
+   "prerequisiteChain": "⇒濃縮蜂蜜⇒マスタード⇒鴨の辛子焼き⇒健康鴨の丸焼き⇒ワインソース⇒チョコ⇒チョコソース⇒ワインペースト⇒甘口ソース⇒辛口ソース⇒激辛ソース",
+   "recipeSource": "龍泉郷親方",
+   "flags": {
+    "affinity": 12000,
+    "闇商品": true
+   },
+   "sourcePage": "Skill/ライセンススキル/料理スキル",
+   "sourceUrl": "https://talewiki.com/?Skill/%A5%E9%A5%A4%A5%BB%A5%F3%A5%B9%A5%B9%A5%AD%A5%EB/%CE%C1%CD%FD%A5%B9%A5%AD%A5%EB"
+  },
+  {
+   "type": "recipe",
+   "method": "料理",
+   "name": "四川風うなぎ炒め",
+   "rawName": "四川風うなぎ炒め(闇商品)",
+   "outputItemId": null,
+   "skillLevel": 5,
+   "materials": [
+    {
+     "name": "胴が長い魚",
+     "quantity": 2,
+     "itemId": null
+    },
+    {
+     "name": "パン",
+     "quantity": 3,
+     "itemId": null
+    },
+    {
+     "name": "ワインソース",
+     "quantity": 1,
+     "itemId": null
+    },
+    {
+     "name": "激辛ソース",
+     "quantity": 2,
+     "itemId": null
+    }
+   ],
+   "materialsRaw": "胴が長い魚x2パンx3ワインソースx1激辛ソースx2",
+   "materialsResidual": "",
+   "costSeed": null,
+   "costPP": null,
+   "effect": "10分間全ステータス+7HP40MP40SP40",
+   "prerequisiteChain": "⇒ワインソース⇒甘口ソース⇒辛口ソース⇒激辛ソース",
+   "recipeSource": "龍泉郷親方",
+   "flags": {
+    "闇商品": true
+   },
+   "sourcePage": "Skill/ライセンススキル/料理スキル",
+   "sourceUrl": "https://talewiki.com/?Skill/%A5%E9%A5%A4%A5%BB%A5%F3%A5%B9%A5%B9%A5%AD%A5%EB/%CE%C1%CD%FD%A5%B9%A5%AD%A5%EB"
+  },
+  {
+   "type": "recipe",
+   "method": "料理",
+   "name": "帆立貝料理",
+   "rawName": "帆立貝料理(闇商品)",
+   "outputItemId": null,
+   "skillLevel": 5,
+   "materials": [
+    {
+     "name": "ココナッツ",
+     "quantity": 5,
+     "itemId": "0672373241ba433d7f23ffc4"
+    },
+    {
+     "name": "平たい貝",
+     "quantity": 2,
+     "itemId": null
+    },
+    {
+     "name": "傘くらげ",
+     "quantity": 1,
+     "itemId": null
+    },
+    {
+     "name": "ワインソース",
+     "quantity": 1,
+     "itemId": null
+    }
+   ],
+   "materialsRaw": "ココナッツx5平たい貝x2傘くらげx1ワインソースx1",
+   "materialsResidual": "",
+   "costSeed": null,
+   "costPP": null,
+   "effect": "10分間全ステータス+10HP70MP80SP10",
+   "prerequisiteChain": "⇒ワインソース",
+   "recipeSource": "龍泉郷親方",
+   "flags": {
+    "闇商品": true
+   },
+   "sourcePage": "Skill/ライセンススキル/料理スキル",
+   "sourceUrl": "https://talewiki.com/?Skill/%A5%E9%A5%A4%A5%BB%A5%F3%A5%B9%A5%B9%A5%AD%A5%EB/%CE%C1%CD%FD%A5%B9%A5%AD%A5%EB"
+  },
+  {
+   "type": "recipe",
+   "method": "料理",
+   "name": "イカ墨スパゲッティ",
+   "rawName": "イカ墨スパゲッティ(闇商品)",
+   "outputItemId": null,
+   "skillLevel": 5,
+   "materials": [
+    {
+     "name": "ココナッツ",
+     "quantity": 5,
+     "itemId": "0672373241ba433d7f23ffc4"
+    },
+    {
+     "name": "鎧を着たイカ",
+     "quantity": 2,
+     "itemId": null
+    },
+    {
+     "name": "傘くらげ",
+     "quantity": 1,
+     "itemId": null
+    },
+    {
+     "name": "ワインソース",
+     "quantity": 1,
+     "itemId": null
+    }
+   ],
+   "materialsRaw": "ココナッツx5鎧を着たイカx2傘くらげx1ワインソースx1",
+   "materialsResidual": "",
+   "costSeed": null,
+   "costPP": null,
+   "effect": "10分間全ステータス+12HP70MP10SP90",
+   "prerequisiteChain": "⇒ワインソース",
+   "recipeSource": "龍泉郷親方",
+   "flags": {
+    "闇商品": true
+   },
+   "sourcePage": "Skill/ライセンススキル/料理スキル",
+   "sourceUrl": "https://talewiki.com/?Skill/%A5%E9%A5%A4%A5%BB%A5%F3%A5%B9%A5%B9%A5%AD%A5%EB/%CE%C1%CD%FD%A5%B9%A5%AD%A5%EB"
+  },
+  {
+   "type": "recipe",
+   "method": "料理",
+   "name": "海鮮鉄板焼き",
+   "rawName": "海鮮鉄板焼き(闇商品)",
+   "outputItemId": null,
+   "skillLevel": 5,
+   "materials": [
+    {
+     "name": "はさみの大きな海老",
+     "quantity": 2,
+     "itemId": null
+    },
+    {
+     "name": "深海の長い貝",
+     "quantity": 1,
+     "itemId": null
+    },
+    {
+     "name": "傘くらげ",
+     "quantity": 1,
+     "itemId": null
+    },
+    {
+     "name": "激辛ソース",
+     "quantity": 1,
+     "itemId": null
+    }
+   ],
+   "materialsRaw": "はさみの大きな海老x2深海の長い貝x1傘くらげx1激辛ソースx1",
+   "materialsResidual": "",
+   "costSeed": null,
+   "costPP": null,
+   "effect": "10分間全ステータス+15HP5MP40SP40",
+   "prerequisiteChain": "⇒甘口ソース⇒辛口ソース⇒激辛ソース",
+   "recipeSource": "龍泉郷親方",
+   "flags": {
+    "闇商品": true
+   },
+   "sourcePage": "Skill/ライセンススキル/料理スキル",
+   "sourceUrl": "https://talewiki.com/?Skill/%A5%E9%A5%A4%A5%BB%A5%F3%A5%B9%A5%B9%A5%AD%A5%EB/%CE%C1%CD%FD%A5%B9%A5%AD%A5%EB"
+  },
+  {
+   "type": "recipe",
+   "method": "料理",
+   "name": "魚肉ジャーキー",
+   "rawName": "魚肉ジャーキー(闇商品)",
+   "outputItemId": null,
+   "skillLevel": 5,
+   "materials": [
+    {
+     "name": "蜂蜜",
+     "quantity": 5,
+     "itemId": "7e31090707a18649823f3ec5"
+    },
+    {
+     "name": "背が広い魚",
+     "quantity": 2,
+     "itemId": null
+    },
+    {
+     "name": "口の大きな魚",
+     "quantity": 1,
+     "itemId": null
+    },
+    {
+     "name": "激辛ソース",
+     "quantity": 1,
+     "itemId": null
+    }
+   ],
+   "materialsRaw": "蜂蜜x5背が広い魚x2口の大きな魚x1激辛ソースx1",
+   "materialsResidual": "",
+   "costSeed": null,
+   "costPP": null,
+   "effect": "10分間DEF+40MR+40HP55MP25SP60",
+   "prerequisiteChain": "⇒甘口ソース⇒辛口ソース⇒激辛ソース",
+   "recipeSource": "龍泉郷親方",
+   "flags": {
+    "闇商品": true
+   },
+   "sourcePage": "Skill/ライセンススキル/料理スキル",
+   "sourceUrl": "https://talewiki.com/?Skill/%A5%E9%A5%A4%A5%BB%A5%F3%A5%B9%A5%B9%A5%AD%A5%EB/%CE%C1%CD%FD%A5%B9%A5%AD%A5%EB"
+  },
+  {
+   "type": "recipe",
+   "method": "料理",
+   "name": "ワームのクリームパスタ",
+   "rawName": "ワームのクリームパスタ(闇商品)好感度500",
+   "outputItemId": null,
+   "skillLevel": 5,
+   "materials": [
+    {
+     "name": "ワームの肉",
+     "quantity": 1,
+     "itemId": "babb219e0cebdd2a9a527de0"
+    },
+    {
+     "name": "幽霊クラゲ",
+     "quantity": 1,
+     "itemId": null
+    },
+    {
+     "name": "クリーム",
+     "quantity": 1,
+     "itemId": null
+    }
+   ],
+   "materialsRaw": "ワームの肉x1幽霊クラゲx1クリームx1",
+   "materialsResidual": "",
+   "costSeed": null,
+   "costPP": null,
+   "effect": "10分間SP30",
+   "prerequisiteChain": "⇒クリーム",
+   "recipeSource": "サンスルエクメック",
+   "flags": {
+    "affinity": 500,
+    "闇商品": true
+   },
+   "sourcePage": "Skill/ライセンススキル/料理スキル",
+   "sourceUrl": "https://talewiki.com/?Skill/%A5%E9%A5%A4%A5%BB%A5%F3%A5%B9%A5%B9%A5%AD%A5%EB/%CE%C1%CD%FD%A5%B9%A5%AD%A5%EB"
+  },
+  {
+   "type": "recipe",
+   "method": "料理",
+   "name": "パンサーの柔らかベリー煮",
+   "rawName": "パンサーの柔らかベリー煮(クエスト)",
+   "outputItemId": null,
+   "skillLevel": 5,
+   "materials": [
+    {
+     "name": "ヒョウ肉",
+     "quantity": 1,
+     "itemId": "800c811660d9f2b09d87c5d4"
+    },
+    {
+     "name": "ミックスベリー",
+     "quantity": 1,
+     "itemId": null
+    }
+   ],
+   "materialsRaw": "ヒョウ肉x1ミックスベリーx1",
+   "materialsResidual": "",
+   "costSeed": null,
+   "costPP": null,
+   "effect": "10分間MP15",
+   "prerequisiteChain": "⇒ミックスベリー",
+   "recipeSource": "限りない料理",
+   "flags": {
+    "クエスト": true
+   },
+   "sourcePage": "Skill/ライセンススキル/料理スキル",
+   "sourceUrl": "https://talewiki.com/?Skill/%A5%E9%A5%A4%A5%BB%A5%F3%A5%B9%A5%B9%A5%AD%A5%EB/%CE%C1%CD%FD%A5%B9%A5%AD%A5%EB"
+  },
+  {
+   "type": "recipe",
+   "method": "料理",
+   "name": "ショコラモンブラン",
+   "rawName": "ショコラモンブラン(闇商品)好感度100",
+   "outputItemId": null,
+   "skillLevel": 5,
+   "materials": [
+    {
+     "name": "ボンボンショコラ",
+     "quantity": 1,
+     "itemId": "3d5267cb63b63785d30cd54c"
+    },
+    {
+     "name": "バター",
+     "quantity": 6,
+     "itemId": null
+    },
+    {
+     "name": "薄力粉",
+     "quantity": 5,
+     "itemId": null
+    },
+    {
+     "name": "チョコソース",
+     "quantity": 1,
+     "itemId": null
+    }
+   ],
+   "materialsRaw": "ボンボンショコラx1バターx6薄力粉x5チョコソースx1",
+   "materialsResidual": "",
+   "costSeed": null,
+   "costPP": null,
+   "effect": "5分間命中(現在使用不可?ver6.15)",
+   "prerequisiteChain": "⇒チョコ⇒チョコソース",
+   "recipeSource": "エルティボエーリッヒ",
+   "flags": {
+    "affinity": 100,
+    "闇商品": true
+   },
+   "sourcePage": "Skill/ライセンススキル/料理スキル",
+   "sourceUrl": "https://talewiki.com/?Skill/%A5%E9%A5%A4%A5%BB%A5%F3%A5%B9%A5%B9%A5%AD%A5%EB/%CE%C1%CD%FD%A5%B9%A5%AD%A5%EB"
+  },
+  {
+   "type": "recipe",
+   "method": "料理",
+   "name": "タツノオトシゴ串焼き",
+   "rawName": "タツノオトシゴ串焼き",
+   "outputItemId": null,
+   "skillLevel": 6,
+   "materials": [
+    {
+     "name": "不敵なタツノオトシゴ",
+     "quantity": 1,
+     "itemId": null
+    },
+    {
+     "name": "激辛ソース",
+     "quantity": 1,
+     "itemId": null
+    }
+   ],
+   "materialsRaw": "不敵なタツノオトシゴx1激辛ソースx1",
+   "materialsResidual": "",
+   "costSeed": null,
+   "costPP": null,
+   "effect": "15分間全ステ+5HP21MP21SP21",
+   "prerequisiteChain": "⇒甘口ソース⇒辛口ソース⇒激辛ソース",
+   "recipeSource": null,
+   "flags": {},
+   "sourcePage": "Skill/ライセンススキル/料理スキル",
+   "sourceUrl": "https://talewiki.com/?Skill/%A5%E9%A5%A4%A5%BB%A5%F3%A5%B9%A5%B9%A5%AD%A5%EB/%CE%C1%CD%FD%A5%B9%A5%AD%A5%EB"
+  },
+  {
+   "type": "recipe",
+   "method": "料理",
+   "name": "ヒトデの煮物",
+   "rawName": "ヒトデの煮物",
+   "outputItemId": null,
+   "skillLevel": 6,
+   "materials": [
+    {
+     "name": "巨大なヒトデ",
+     "quantity": 1,
+     "itemId": null
+    },
+    {
+     "name": "ミックスベリー",
+     "quantity": 1,
+     "itemId": null
+    },
+    {
+     "name": "塩",
+     "quantity": 1,
+     "itemId": null
+    }
+   ],
+   "materialsRaw": "巨大なヒトデx1ミックスベリーx1塩x1",
+   "materialsResidual": "",
+   "costSeed": null,
+   "costPP": null,
+   "effect": "HP30MP22",
+   "prerequisiteChain": "⇒ミックスベリー",
+   "recipeSource": null,
+   "flags": {},
+   "sourcePage": "Skill/ライセンススキル/料理スキル",
+   "sourceUrl": "https://talewiki.com/?Skill/%A5%E9%A5%A4%A5%BB%A5%F3%A5%B9%A5%B9%A5%AD%A5%EB/%CE%C1%CD%FD%A5%B9%A5%AD%A5%EB"
+  },
+  {
+   "type": "recipe",
+   "method": "料理",
+   "name": "グリフォンモドキの足揚げ",
+   "rawName": "グリフォンモドキの足揚げ",
+   "outputItemId": null,
+   "skillLevel": 6,
+   "materials": [
+    {
+     "name": "グリフォン足肉",
+     "quantity": 1,
+     "itemId": "21b458421a107df29e0b4649"
+    },
+    {
+     "name": "ワインペースト",
+     "quantity": 1,
+     "itemId": null
+    },
+    {
+     "name": "オリーブ油",
+     "quantity": 1,
+     "itemId": null
+    }
+   ],
+   "materialsRaw": "グリフォン足肉x1ワインペーストx1オリーブ油x1",
+   "materialsResidual": "",
+   "costSeed": null,
+   "costPP": null,
+   "effect": "HP30MP10SP18",
+   "prerequisiteChain": "⇒ワインソース⇒チョコ⇒チョコソース⇒ワインペースト",
+   "recipeSource": null,
+   "flags": {},
+   "sourcePage": "Skill/ライセンススキル/料理スキル",
+   "sourceUrl": "https://talewiki.com/?Skill/%A5%E9%A5%A4%A5%BB%A5%F3%A5%B9%A5%B9%A5%AD%A5%EB/%CE%C1%CD%FD%A5%B9%A5%AD%A5%EB"
+  },
+  {
+   "type": "recipe",
+   "method": "料理",
+   "name": "特大野菜サラダ",
+   "rawName": "特大野菜サラダ",
+   "outputItemId": null,
+   "skillLevel": 6,
+   "materials": [
+    {
+     "name": "水仙",
+     "quantity": 1,
+     "itemId": null
+    },
+    {
+     "name": "オリーブ油",
+     "quantity": 1,
+     "itemId": null
+    },
+    {
+     "name": "マスタード",
+     "quantity": 1,
+     "itemId": null
+    }
+   ],
+   "materialsRaw": "水仙x1オリーブ油x1マスタードx1",
+   "materialsResidual": "",
+   "costSeed": null,
+   "costPP": null,
+   "effect": "10分間HP30MP22",
+   "prerequisiteChain": "⇒マスタード",
+   "recipeSource": null,
+   "flags": {},
+   "sourcePage": "Skill/ライセンススキル/料理スキル",
+   "sourceUrl": "https://talewiki.com/?Skill/%A5%E9%A5%A4%A5%BB%A5%F3%A5%B9%A5%B9%A5%AD%A5%EB/%CE%C1%CD%FD%A5%B9%A5%AD%A5%EB"
+  },
+  {
+   "type": "recipe",
+   "method": "料理",
+   "name": "砂肝ホット炒め",
+   "rawName": "砂肝ホット炒め",
+   "outputItemId": null,
+   "skillLevel": 6,
+   "materials": [
+    {
+     "name": "エサ袋",
+     "quantity": 1,
+     "itemId": "db9db116ecfb7f3a7730a7bf"
+    },
+    {
+     "name": "激辛ソース",
+     "quantity": 1,
+     "itemId": null
+    }
+   ],
+   "materialsRaw": "エサ袋x1激辛ソースx1",
+   "materialsResidual": "",
+   "costSeed": null,
+   "costPP": null,
+   "effect": "HP55SP22",
+   "prerequisiteChain": "⇒甘口ソース⇒辛口ソース⇒激辛ソース",
+   "recipeSource": null,
+   "flags": {},
+   "sourcePage": "Skill/ライセンススキル/料理スキル",
+   "sourceUrl": "https://talewiki.com/?Skill/%A5%E9%A5%A4%A5%BB%A5%F3%A5%B9%A5%B9%A5%AD%A5%EB/%CE%C1%CD%FD%A5%B9%A5%AD%A5%EB"
+  },
+  {
+   "type": "recipe",
+   "method": "料理",
+   "name": "リザードソーセージ",
+   "rawName": "リザードソーセージ",
+   "outputItemId": null,
+   "skillLevel": 6,
+   "materials": [
+    {
+     "name": "内臓",
+     "quantity": 1,
+     "itemId": "07b21b6e950ce1a8f1e27743"
+    },
+    {
+     "name": "ラム",
+     "quantity": 1,
+     "itemId": null
+    },
+    {
+     "name": "胡椒",
+     "quantity": 1,
+     "itemId": null
+    }
+   ],
+   "materialsRaw": "内臓x1ラムx1胡椒x1",
+   "materialsResidual": "",
+   "costSeed": null,
+   "costPP": null,
+   "effect": "SP30",
+   "prerequisiteChain": null,
+   "recipeSource": null,
+   "flags": {},
+   "sourcePage": "Skill/ライセンススキル/料理スキル",
+   "sourceUrl": "https://talewiki.com/?Skill/%A5%E9%A5%A4%A5%BB%A5%F3%A5%B9%A5%B9%A5%AD%A5%EB/%CE%C1%CD%FD%A5%B9%A5%AD%A5%EB"
+  },
+  {
+   "type": "recipe",
+   "method": "料理",
+   "name": "エスカルゴ",
+   "rawName": "エスカルゴ",
+   "outputItemId": null,
+   "skillLevel": 6,
+   "materials": [
+    {
+     "name": "甲殻カタツムリ",
+     "quantity": 1,
+     "itemId": null
+    },
+    {
+     "name": "オリーブ油",
+     "quantity": 1,
+     "itemId": null
+    },
+    {
+     "name": "胡椒",
+     "quantity": 1,
+     "itemId": null
+    }
+   ],
+   "materialsRaw": "甲殻カタツムリx1オリーブ油x1胡椒x1",
+   "materialsResidual": "",
+   "costSeed": null,
+   "costPP": null,
+   "effect": "15分間INT+5DEF+5MR+5HP11MP11SP10",
+   "prerequisiteChain": null,
+   "recipeSource": null,
+   "flags": {},
+   "sourcePage": "Skill/ライセンススキル/料理スキル",
+   "sourceUrl": "https://talewiki.com/?Skill/%A5%E9%A5%A4%A5%BB%A5%F3%A5%B9%A5%B9%A5%AD%A5%EB/%CE%C1%CD%FD%A5%B9%A5%AD%A5%EB"
+  },
+  {
+   "type": "recipe",
+   "method": "料理",
+   "name": "堅い魚の干物",
+   "rawName": "堅い魚の干物",
+   "outputItemId": null,
+   "skillLevel": 6,
+   "materials": [
+    {
+     "name": "硬い魚",
+     "quantity": 1,
+     "itemId": null
+    },
+    {
+     "name": "スミレ",
+     "quantity": 1,
+     "itemId": null
+    }
+   ],
+   "materialsRaw": "硬い魚x1スミレx1",
+   "materialsResidual": "",
+   "costSeed": null,
+   "costPP": null,
+   "effect": "15分間STAB+5HACK+5HP10MP10SP10",
+   "prerequisiteChain": null,
+   "recipeSource": null,
+   "flags": {},
+   "sourcePage": "Skill/ライセンススキル/料理スキル",
+   "sourceUrl": "https://talewiki.com/?Skill/%A5%E9%A5%A4%A5%BB%A5%F3%A5%B9%A5%B9%A5%AD%A5%EB/%CE%C1%CD%FD%A5%B9%A5%AD%A5%EB"
+  },
+  {
+   "type": "recipe",
+   "method": "料理",
+   "name": "アツアツ魚煮付け",
+   "rawName": "アツアツ魚煮付け",
+   "outputItemId": null,
+   "skillLevel": 6,
+   "materials": [
+    {
+     "name": "アツアツ魚",
+     "quantity": 1,
+     "itemId": null
+    },
+    {
+     "name": "塩",
+     "quantity": 1,
+     "itemId": null
+    }
+   ],
+   "materialsRaw": "アツアツ魚x1塩x1",
+   "materialsResidual": "",
+   "costSeed": null,
+   "costPP": null,
+   "effect": "HP100",
+   "prerequisiteChain": null,
+   "recipeSource": null,
+   "flags": {},
+   "sourcePage": "Skill/ライセンススキル/料理スキル",
+   "sourceUrl": "https://talewiki.com/?Skill/%A5%E9%A5%A4%A5%BB%A5%F3%A5%B9%A5%B9%A5%AD%A5%EB/%CE%C1%CD%FD%A5%B9%A5%AD%A5%EB"
+  },
+  {
+   "type": "recipe",
+   "method": "料理",
+   "name": "フォアグラ",
+   "rawName": "フォアグラ",
+   "outputItemId": null,
+   "skillLevel": 6,
+   "materials": [
+    {
+     "name": "ガチョウ一羽",
+     "quantity": 1,
+     "itemId": null
+    },
+    {
+     "name": "ニワトリの卵",
+     "quantity": 1,
+     "itemId": "e225320683ae1bdfa5a2698f"
+    },
+    {
+     "name": "オリーブ油",
+     "quantity": 1,
+     "itemId": null
+    }
+   ],
+   "materialsRaw": "ガチョウ一羽x1ニワトリの卵x1オリーブ油x1",
+   "materialsResidual": "",
+   "costSeed": null,
+   "costPP": null,
+   "effect": "SP12",
+   "prerequisiteChain": null,
+   "recipeSource": null,
+   "flags": {},
+   "sourcePage": "Skill/ライセンススキル/料理スキル",
+   "sourceUrl": "https://talewiki.com/?Skill/%A5%E9%A5%A4%A5%BB%A5%F3%A5%B9%A5%B9%A5%AD%A5%EB/%CE%C1%CD%FD%A5%B9%A5%AD%A5%EB"
+  },
+  {
+   "type": "recipe",
+   "method": "料理",
+   "name": "オオカミ肉の煮付け",
+   "rawName": "オオカミ肉の煮付け(闇商品)好感度1000",
+   "outputItemId": null,
+   "skillLevel": 6,
+   "materials": [
+    {
+     "name": "オオカミ肉",
+     "quantity": 1,
+     "itemId": "39f3345a87f9e611f9e4591b"
+    },
+    {
+     "name": "甘口ソース",
+     "quantity": 1,
+     "itemId": null
+    }
+   ],
+   "materialsRaw": "オオカミ肉x1甘口ソースx1",
+   "materialsResidual": "",
+   "costSeed": null,
+   "costPP": null,
+   "effect": "10分間HP30SP14",
+   "prerequisiteChain": "⇒甘口ソース",
+   "recipeSource": "カンタパルスシゼル",
+   "flags": {
+    "affinity": 1000,
+    "闇商品": true
+   },
+   "sourcePage": "Skill/ライセンススキル/料理スキル",
+   "sourceUrl": "https://talewiki.com/?Skill/%A5%E9%A5%A4%A5%BB%A5%F3%A5%B9%A5%B9%A5%AD%A5%EB/%CE%C1%CD%FD%A5%B9%A5%AD%A5%EB"
+  },
+  {
+   "type": "recipe",
+   "method": "料理",
+   "name": "フカヒレスープ",
+   "rawName": "フカヒレスープ(闇商品)好感度4000",
+   "outputItemId": null,
+   "skillLevel": 6,
+   "materials": [
+    {
+     "name": "鉄甲鮫",
+     "quantity": 1,
+     "itemId": null
+    },
+    {
+     "name": "キノコ",
+     "quantity": 3,
+     "itemId": "46e650ae3329e4065fe520be"
+    },
+    {
+     "name": "胡椒",
+     "quantity": 1,
+     "itemId": null
+    }
+   ],
+   "materialsRaw": "鉄甲鮫x1キノコx3胡椒x1",
+   "materialsResidual": "",
+   "costSeed": null,
+   "costPP": null,
+   "effect": "全ステ＋3HP?MP?",
+   "prerequisiteChain": null,
+   "recipeSource": "カンタパルスシゼル",
+   "flags": {
+    "affinity": 4000,
+    "闇商品": true
+   },
+   "sourcePage": "Skill/ライセンススキル/料理スキル",
+   "sourceUrl": "https://talewiki.com/?Skill/%A5%E9%A5%A4%A5%BB%A5%F3%A5%B9%A5%B9%A5%AD%A5%EB/%CE%C1%CD%FD%A5%B9%A5%AD%A5%EB"
+  },
+  {
+   "type": "recipe",
+   "method": "料理",
+   "name": "ガチョウの窯焼き",
+   "rawName": "ガチョウの窯焼き(闇商品)好感度2000",
+   "outputItemId": null,
+   "skillLevel": 6,
+   "materials": [
+    {
+     "name": "ガチョウ一羽",
+     "quantity": 1,
+     "itemId": null
+    },
+    {
+     "name": "泥玉",
+     "quantity": 1,
+     "itemId": null
+    }
+   ],
+   "materialsRaw": "ガチョウ一羽x1泥玉x1",
+   "materialsResidual": "",
+   "costSeed": null,
+   "costPP": null,
+   "effect": "SP12",
+   "prerequisiteChain": null,
+   "recipeSource": "カンタパルスシゼル",
+   "flags": {
+    "affinity": 2000,
+    "闇商品": true
+   },
+   "sourcePage": "Skill/ライセンススキル/料理スキル",
+   "sourceUrl": "https://talewiki.com/?Skill/%A5%E9%A5%A4%A5%BB%A5%F3%A5%B9%A5%B9%A5%AD%A5%EB/%CE%C1%CD%FD%A5%B9%A5%AD%A5%EB"
+  },
+  {
+   "type": "recipe",
+   "method": "料理",
+   "name": "生姜クッキーの生地",
+   "rawName": "生姜クッキーの生地(闇商品)好感度200",
+   "outputItemId": null,
+   "skillLevel": 6,
+   "materials": [
+    {
+     "name": "生姜パウダー",
+     "quantity": 1,
+     "itemId": "541a2e6bbcc51fbc6cdf9c9e"
+    },
+    {
+     "name": "薄力粉",
+     "quantity": 10,
+     "itemId": null
+    },
+    {
+     "name": "バター",
+     "quantity": 2,
+     "itemId": null
+    },
+    {
+     "name": "ドライイースト",
+     "quantity": 1,
+     "itemId": null
+    }
+   ],
+   "materialsRaw": "生姜パウダーx1薄力粉x10バターx2ドライイーストx1",
+   "materialsResidual": "",
+   "costSeed": null,
+   "costPP": null,
+   "effect": "クエスト(取引・床置き不可)",
+   "prerequisiteChain": null,
+   "recipeSource": "エルティボエーリッヒ",
+   "flags": {
+    "affinity": 200,
+    "闇商品": true
+   },
+   "sourcePage": "Skill/ライセンススキル/料理スキル",
+   "sourceUrl": "https://talewiki.com/?Skill/%A5%E9%A5%A4%A5%BB%A5%F3%A5%B9%A5%B9%A5%AD%A5%EB/%CE%C1%CD%FD%A5%B9%A5%AD%A5%EB"
+  },
+  {
+   "type": "recipe",
+   "method": "料理",
+   "name": "蜘蛛の脚スティック",
+   "rawName": "蜘蛛の脚スティック(闇商品)好感度1000",
+   "outputItemId": null,
+   "skillLevel": 6,
+   "materials": [
+    {
+     "name": "クモの足",
+     "quantity": 1,
+     "itemId": "e248dc5299d35e81022fd24c"
+    },
+    {
+     "name": "辛口ソース",
+     "quantity": 1,
+     "itemId": null
+    }
+   ],
+   "materialsRaw": "クモの足x1辛口ソースx1",
+   "materialsResidual": "",
+   "costSeed": null,
+   "costPP": null,
+   "effect": "15分間DEX+5AGI+5HP10MP10SP10?",
+   "prerequisiteChain": "⇒甘口ソース⇒辛口ソース",
+   "recipeSource": "サンスルエクメック",
+   "flags": {
+    "affinity": 1000,
+    "闇商品": true
+   },
+   "sourcePage": "Skill/ライセンススキル/料理スキル",
+   "sourceUrl": "https://talewiki.com/?Skill/%A5%E9%A5%A4%A5%BB%A5%F3%A5%B9%A5%B9%A5%AD%A5%EB/%CE%C1%CD%FD%A5%B9%A5%AD%A5%EB"
+  },
+  {
+   "type": "recipe",
+   "method": "料理",
+   "name": "キマイラの赤肉カレー",
+   "rawName": "キマイラの赤肉カレー(闇商品)好感度1000",
+   "outputItemId": null,
+   "skillLevel": 6,
+   "materials": [
+    {
+     "name": "キマイラの肉",
+     "quantity": 1,
+     "itemId": "540f8dc7820cb38cc7c9b262"
+    },
+    {
+     "name": "カボチャのかけら",
+     "quantity": 1,
+     "itemId": "1ac81146d4f4d09aba5c2a35"
+    },
+    {
+     "name": "カレー粉",
+     "quantity": 1,
+     "itemId": null
+    }
+   ],
+   "materialsRaw": "キマイラの肉x1カボチャのかけらx1カレー粉x1",
+   "materialsResidual": "",
+   "costSeed": null,
+   "costPP": null,
+   "effect": "15分間全ステ+5HP6MP6SP6?",
+   "prerequisiteChain": null,
+   "recipeSource": "サンスルエクメック",
+   "flags": {
+    "affinity": 1000,
+    "闇商品": true
+   },
+   "sourcePage": "Skill/ライセンススキル/料理スキル",
+   "sourceUrl": "https://talewiki.com/?Skill/%A5%E9%A5%A4%A5%BB%A5%F3%A5%B9%A5%B9%A5%AD%A5%EB/%CE%C1%CD%FD%A5%B9%A5%AD%A5%EB"
+  },
+  {
+   "type": "recipe",
+   "method": "料理",
+   "name": "ピリ辛ナテスコ煮",
+   "rawName": "ピリ辛ナテスコ煮(闇商品)好感度1000",
+   "outputItemId": null,
+   "skillLevel": 6,
+   "materials": [
+    {
+     "name": "ナテスコの肉",
+     "quantity": 1,
+     "itemId": "1f33951f00099ad80ae67219"
+    },
+    {
+     "name": "辛口ソース",
+     "quantity": 1,
+     "itemId": null
+    }
+   ],
+   "materialsRaw": "ナテスコの肉x1辛口ソースx1",
+   "materialsResidual": "",
+   "costSeed": null,
+   "costPP": null,
+   "effect": "10分間HP55MP11",
+   "prerequisiteChain": "⇒甘口ソース⇒辛口ソース",
+   "recipeSource": "サンスルエクメック",
+   "flags": {
+    "affinity": 1000,
+    "闇商品": true
+   },
+   "sourcePage": "Skill/ライセンススキル/料理スキル",
+   "sourceUrl": "https://talewiki.com/?Skill/%A5%E9%A5%A4%A5%BB%A5%F3%A5%B9%A5%B9%A5%AD%A5%EB/%CE%C1%CD%FD%A5%B9%A5%AD%A5%EB"
+  },
+  {
+   "type": "recipe",
+   "method": "料理",
+   "name": "熊肉の炭火焼き",
+   "rawName": "熊肉の炭火焼き(クエスト)",
+   "outputItemId": null,
+   "skillLevel": 6,
+   "materials": [
+    {
+     "name": "熊肉",
+     "quantity": 1,
+     "itemId": "4cbe5ca2fc9fd8e6a0e4c91b"
+    },
+    {
+     "name": "精製された炭",
+     "quantity": 1,
+     "itemId": null
+    }
+   ],
+   "materialsRaw": "熊肉x1精製された炭x1",
+   "materialsResidual": "",
+   "costSeed": null,
+   "costPP": null,
+   "effect": "HP70",
+   "prerequisiteChain": null,
+   "recipeSource": "限りない料理(2)",
+   "flags": {
+    "クエスト": true
+   },
+   "sourcePage": "Skill/ライセンススキル/料理スキル",
+   "sourceUrl": "https://talewiki.com/?Skill/%A5%E9%A5%A4%A5%BB%A5%F3%A5%B9%A5%B9%A5%AD%A5%EB/%CE%C1%CD%FD%A5%B9%A5%AD%A5%EB"
+  },
+  {
+   "type": "recipe",
+   "method": "料理",
+   "name": "黄金団子",
+   "rawName": "黄金団子(クエスト)",
+   "outputItemId": "986699d6a9f5a1bee958f11e",
+   "skillLevel": 6,
+   "materials": [
+    {
+     "name": "陽月の霊薬",
+     "quantity": 1,
+     "itemId": "7d061b1c0fb2df59f78c132a"
+    },
+    {
+     "name": "太陽草",
+     "quantity": 100,
+     "itemId": "45df2a481a64f92b7da8b760"
+    },
+    {
+     "name": "氷の花",
+     "quantity": 100,
+     "itemId": "35e82ec514329c0cab4e8453"
+    },
+    {
+     "name": "仙人根",
+     "quantity": 100,
+     "itemId": "1a917b3572eaddeca8a32abe"
+    },
+    {
+     "name": "黄金トゲ",
+     "quantity": 100,
+     "itemId": null
+    }
+   ],
+   "materialsRaw": "陽月の霊薬x1太陽草x100氷の花x100仙人根x100黄金トゲx100100,000SEED1,000P.P",
+   "materialsResidual": "",
+   "costSeed": 100000,
+   "costPP": 1000,
+   "effect": "3次覚醒クエスト使用不可",
+   "prerequisiteChain": "⇒陽月の霊薬",
+   "recipeSource": "可愛いものが好き?",
+   "flags": {
+    "クエスト": true
+   },
+   "sourcePage": "Skill/ライセンススキル/料理スキル",
+   "sourceUrl": "https://talewiki.com/?Skill/%A5%E9%A5%A4%A5%BB%A5%F3%A5%B9%A5%B9%A5%AD%A5%EB/%CE%C1%CD%FD%A5%B9%A5%AD%A5%EB"
+  },
+  {
+   "type": "recipe",
+   "method": "料理",
+   "name": "陽月の霊薬",
+   "rawName": "陽月の霊薬(クエスト)",
+   "outputItemId": "7d061b1c0fb2df59f78c132a",
+   "skillLevel": 6,
+   "materials": [
+    {
+     "name": "黒海真珠",
+     "quantity": 1,
+     "itemId": null
+    },
+    {
+     "name": "アツアツ魚煮付け",
+     "quantity": 5,
+     "itemId": null
+    },
+    {
+     "name": "幻影草",
+     "quantity": 5,
+     "itemId": "770fb93cc36e08b53f69efb7"
+    },
+    {
+     "name": "生命のかけら",
+     "quantity": 10,
+     "itemId": "38b32ce42491a3437f729fea"
+    },
+    {
+     "name": "マナの結晶",
+     "quantity": 1,
+     "itemId": "f2579a391e0ac168999da947"
+    }
+   ],
+   "materialsRaw": "黒海真珠x1アツアツ魚煮付けx5幻影草x5生命のかけらx10マナの結晶x102,000SEED500P.P",
+   "materialsResidual": "",
+   "costSeed": 2000,
+   "costPP": 500,
+   "effect": "15分間HP80MP32",
+   "prerequisiteChain": "⇒ワインソース⇒チョコ⇒チョコソース⇒ワインペースト⇒天涼香⇒黒海真珠⇒アツアツ魚煮付け",
+   "recipeSource": "特殊な薬品(反復)",
+   "flags": {
+    "クエスト": true
+   },
+   "sourcePage": "Skill/ライセンススキル/料理スキル",
+   "sourceUrl": "https://talewiki.com/?Skill/%A5%E9%A5%A4%A5%BB%A5%F3%A5%B9%A5%B9%A5%AD%A5%EB/%CE%C1%CD%FD%A5%B9%A5%AD%A5%EB"
+  },
+  {
+   "type": "recipe",
+   "method": "AF製造",
+   "name": "†古い遺物",
+   "rawName": "⇒†古い遺物",
+   "outputItemId": "45b20516c72b3a725d95e063",
+   "skillLevel": 1,
+   "recipePlace": "カンタパルス",
+   "equipmentBonus": "S2",
+   "costPP": 50,
+   "condition": null,
+   "flags": {},
+   "sourcePage": "Skill/ライセンススキル/AF製造スキル",
+   "sourceUrl": "https://talewiki.com/?Skill/%A5%E9%A5%A4%A5%BB%A5%F3%A5%B9%A5%B9%A5%AD%A5%EB/AF%C0%BD%C2%A4%A5%B9%A5%AD%A5%EB",
+   "recipeSource": "店売り",
+   "materials": [
+    {
+     "name": "アレネの骨",
+     "quantity": 10,
+     "itemId": "6bc2a17bd198b15c93532f4c"
+    },
+    {
+     "name": "ゴーレムの石",
+     "quantity": 5,
+     "itemId": "c822394ecadf8bf7140fc34e"
+    }
+   ],
+   "materialsRaw": "アレネの骨x10,ゴーレムの石x5"
+  },
+  {
+   "type": "recipe",
+   "method": "AF製造",
+   "name": "†荒い品物",
+   "rawName": "⇒†荒い品物",
+   "outputItemId": "f181443a008692868cc5ecc4",
+   "skillLevel": 1,
+   "recipePlace": "カンタパルス",
+   "equipmentBonus": "H2",
+   "costPP": 50,
+   "condition": null,
+   "flags": {},
+   "sourcePage": "Skill/ライセンススキル/AF製造スキル",
+   "sourceUrl": "https://talewiki.com/?Skill/%A5%E9%A5%A4%A5%BB%A5%F3%A5%B9%A5%B9%A5%AD%A5%EB/AF%C0%BD%C2%A4%A5%B9%A5%AD%A5%EB",
+   "recipeSource": "店売り",
+   "materials": [
+    {
+     "name": "猫の牙",
+     "quantity": 10,
+     "itemId": "7c2aa5c809c465216d5ac362"
+    },
+    {
+     "name": "クレミノの毛玉",
+     "quantity": 1,
+     "itemId": "1f9c487979dabb6aeeb7876f"
+    },
+    {
+     "name": "アメディンの弦",
+     "quantity": 1,
+     "itemId": "cb72fc60c3601388e89a39fe"
+    }
+   ],
+   "materialsRaw": "猫の牙x10,クレミノの毛玉x1,アメディンの弦x1"
+  },
+  {
+   "type": "recipe",
+   "method": "AF製造",
+   "name": "†粗悪な文様",
+   "rawName": "⇒†粗悪な文様",
+   "outputItemId": "9210fb5ef5058349576ce60b",
+   "skillLevel": 1,
+   "recipePlace": "サンスル",
+   "equipmentBonus": "I2",
+   "costPP": 50,
+   "condition": null,
+   "flags": {},
+   "sourcePage": "Skill/ライセンススキル/AF製造スキル",
+   "sourceUrl": "https://talewiki.com/?Skill/%A5%E9%A5%A4%A5%BB%A5%F3%A5%B9%A5%B9%A5%AD%A5%EB/AF%C0%BD%C2%A4%A5%B9%A5%AD%A5%EB",
+   "recipeSource": "クエスト",
+   "materials": [
+    {
+     "name": "スカルウォーリアーの角",
+     "quantity": 10,
+     "itemId": null
+    },
+    {
+     "name": "ウィッキドのロウ",
+     "quantity": 1,
+     "itemId": "fda6650feb410278a1729773"
+    },
+    {
+     "name": "ドグサの皮",
+     "quantity": 1,
+     "itemId": "b2df9b77867198336e215950"
+    }
+   ],
+   "materialsRaw": "スカルウォーリアーの角x10,ウィッキドのロウx1,ドグサの皮x1"
+  },
+  {
+   "type": "recipe",
+   "method": "AF製造",
+   "name": "†安全の文様",
+   "rawName": "⇒†安全の文様",
+   "outputItemId": "97ab6607b652ca2ff4a62e30",
+   "skillLevel": 2,
+   "recipePlace": "カンタパルス",
+   "equipmentBonus": "F2〜4 M2〜4",
+   "costPP": 100,
+   "condition": null,
+   "flags": {},
+   "sourcePage": "Skill/ライセンススキル/AF製造スキル",
+   "sourceUrl": "https://talewiki.com/?Skill/%A5%E9%A5%A4%A5%BB%A5%F3%A5%B9%A5%B9%A5%AD%A5%EB/AF%C0%BD%C2%A4%A5%B9%A5%AD%A5%EB",
+   "recipeSource": "店売り",
+   "materials": [
+    {
+     "name": "武闘白虎の牙",
+     "quantity": 5,
+     "itemId": "63472278578899f361a47a71"
+    },
+    {
+     "name": "溶けたロウソク",
+     "quantity": 1,
+     "itemId": "2802489b27e1eca3bc933d57"
+    }
+   ],
+   "materialsRaw": "武闘白虎の牙x5,溶けたロウソクx1"
+  },
+  {
+   "type": "recipe",
+   "method": "AF製造",
+   "name": "†褪せし遺物",
+   "rawName": "⇒†褪せし遺物",
+   "outputItemId": "a55f72cdf4ae1041615e475e",
+   "skillLevel": 2,
+   "recipePlace": "カンタパルス",
+   "equipmentBonus": "S2〜4 H2〜4",
+   "costPP": 100,
+   "condition": null,
+   "flags": {},
+   "sourcePage": "Skill/ライセンススキル/AF製造スキル",
+   "sourceUrl": "https://talewiki.com/?Skill/%A5%E9%A5%A4%A5%BB%A5%F3%A5%B9%A5%B9%A5%AD%A5%EB/AF%C0%BD%C2%A4%A5%B9%A5%AD%A5%EB",
+   "recipeSource": "店売り",
+   "materials": [
+    {
+     "name": "霊魂玉",
+     "quantity": 5,
+     "itemId": "c6a52cc8b3b623b2d59debd7"
+    },
+    {
+     "name": "クリセラの粉",
+     "quantity": 1,
+     "itemId": "aba1918b2c1b6deeeef58e90"
+    }
+   ],
+   "materialsRaw": "霊魂玉x5,クリセラの粉x1"
+  },
+  {
+   "type": "recipe",
+   "method": "AF製造",
+   "name": "†回避のトーテム",
+   "rawName": "⇒†回避のトーテム",
+   "outputItemId": "0aafafa47af0da3339fa9f53",
+   "skillLevel": 3,
+   "recipePlace": "カンタパルス",
+   "equipmentBonus": "A4〜6 Q4〜6",
+   "costPP": 200,
+   "condition": null,
+   "flags": {},
+   "sourcePage": "Skill/ライセンススキル/AF製造スキル",
+   "sourceUrl": "https://talewiki.com/?Skill/%A5%E9%A5%A4%A5%BB%A5%F3%A5%B9%A5%B9%A5%AD%A5%EB/AF%C0%BD%C2%A4%A5%B9%A5%AD%A5%EB",
+   "recipeSource": "店売り",
+   "materials": [
+    {
+     "name": "古い鉄",
+     "quantity": 5,
+     "itemId": "fa68ca15a30ae0a1293b79a8"
+    },
+    {
+     "name": "キリキアの下顎",
+     "quantity": 1,
+     "itemId": "d7d6ab3dcf56a517f0c14a81"
+    },
+    {
+     "name": "粗悪なトーテム",
+     "quantity": 1,
+     "itemId": "c7989f6312b6c6a2fce4d45e"
+    }
+   ],
+   "materialsRaw": "古い鉄x5,キリキアの下顎x1,粗悪なトーテムx1"
+  },
+  {
+   "type": "recipe",
+   "method": "AF製造",
+   "name": "†妖しい遺物",
+   "rawName": "⇒†妖しい遺物",
+   "outputItemId": "4d6ae4c8d7a95ca15458fbca",
+   "skillLevel": 3,
+   "recipePlace": "カンタパルス",
+   "equipmentBonus": "S5〜7 H5〜7",
+   "costPP": 200,
+   "condition": null,
+   "flags": {},
+   "sourcePage": "Skill/ライセンススキル/AF製造スキル",
+   "sourceUrl": "https://talewiki.com/?Skill/%A5%E9%A5%A4%A5%BB%A5%F3%A5%B9%A5%B9%A5%AD%A5%EB/AF%C0%BD%C2%A4%A5%B9%A5%AD%A5%EB",
+   "recipeSource": "店売り",
+   "materials": [
+    {
+     "name": "ムスケルの鎖",
+     "quantity": 5,
+     "itemId": "6e7bacd631f724ed9de6fcd3"
+    },
+    {
+     "name": "デーモンの角",
+     "quantity": 1,
+     "itemId": "ebc319e58e182970544df8ee"
+    },
+    {
+     "name": "†古い遺物",
+     "quantity": 1,
+     "itemId": "45b20516c72b3a725d95e063"
+    }
+   ],
+   "materialsRaw": "ムスケルの鎖x5,デーモンの角x1,†古い遺物x1"
+  },
+  {
+   "type": "recipe",
+   "method": "AF製造",
+   "name": "†呪人形",
+   "rawName": "⇒†呪人形",
+   "outputItemId": "992bbeb339b4e71bde8dbbbb",
+   "skillLevel": 4,
+   "recipePlace": "カンタパルス",
+   "equipmentBonus": "I5〜9 X4〜6",
+   "costPP": 300,
+   "condition": null,
+   "flags": {},
+   "sourcePage": "Skill/ライセンススキル/AF製造スキル",
+   "sourceUrl": "https://talewiki.com/?Skill/%A5%E9%A5%A4%A5%BB%A5%F3%A5%B9%A5%B9%A5%AD%A5%EB/AF%C0%BD%C2%A4%A5%B9%A5%AD%A5%EB",
+   "recipeSource": "店売り",
+   "materials": [
+    {
+     "name": "生体の部品",
+     "quantity": 1,
+     "itemId": "a2dbfc113c10847348f23886"
+    },
+    {
+     "name": "毒袋",
+     "quantity": 1,
+     "itemId": "8a6ff2a09d074ba263fc771a"
+    },
+    {
+     "name": "小さなユキダルマン",
+     "quantity": 1,
+     "itemId": "d9c3764cf33559474049e005"
+    },
+    {
+     "name": "†荒い品物",
+     "quantity": 1,
+     "itemId": "f181443a008692868cc5ecc4"
+    }
+   ],
+   "materialsRaw": "生体の部品x1,毒袋x1,小さなユキダルマンx1,†荒い品物x1"
+  },
+  {
+   "type": "recipe",
+   "method": "AF製造",
+   "name": "†怒りの文様",
+   "rawName": "⇒†怒りの文様",
+   "outputItemId": "2182ce2781d1cbfb7a79d113",
+   "skillLevel": 4,
+   "recipePlace": "カンタパルス",
+   "equipmentBonus": "I6〜9 Q0〜5 C0〜6",
+   "costPP": 300,
+   "condition": null,
+   "flags": {},
+   "sourcePage": "Skill/ライセンススキル/AF製造スキル",
+   "sourceUrl": "https://talewiki.com/?Skill/%A5%E9%A5%A4%A5%BB%A5%F3%A5%B9%A5%B9%A5%AD%A5%EB/AF%C0%BD%C2%A4%A5%B9%A5%AD%A5%EB",
+   "recipeSource": "店売り",
+   "materials": [
+    {
+     "name": "カナカの毒針",
+     "quantity": 1,
+     "itemId": "cfc66d470347393070f791fc"
+    },
+    {
+     "name": "デビルナイトの指輪",
+     "quantity": 1,
+     "itemId": "fd9c49341a3848fb7adfd96a"
+    }
+   ],
+   "materialsRaw": "カナカの毒針x1,デビルナイトの指輪x1"
+  },
+  {
+   "type": "recipe",
+   "method": "AF製造",
+   "name": "†輝く紋様",
+   "rawName": "⇒†輝く紋様",
+   "outputItemId": "b608dd21204b41c9faddbd76",
+   "skillLevel": 5,
+   "recipePlace": "カンタパルス",
+   "equipmentBonus": "S7〜9 H7〜9 F7〜9 I7〜9 M7〜9",
+   "costPP": 400,
+   "condition": null,
+   "flags": {},
+   "sourcePage": "Skill/ライセンススキル/AF製造スキル",
+   "sourceUrl": "https://talewiki.com/?Skill/%A5%E9%A5%A4%A5%BB%A5%F3%A5%B9%A5%B9%A5%AD%A5%EB/AF%C0%BD%C2%A4%A5%B9%A5%AD%A5%EB",
+   "recipeSource": "店売り",
+   "materials": [
+    {
+     "name": "デスワームの鱗",
+     "quantity": 1,
+     "itemId": "6d40b190c50fbf2f8072d3e4"
+    },
+    {
+     "name": "輝く結晶",
+     "quantity": 1,
+     "itemId": "06271ca7710ab96c640c7563"
+    },
+    {
+     "name": "†恩寵の紋様",
+     "quantity": 1,
+     "itemId": "6d1a6e8a99bfbc3201c0d4ea"
+    }
+   ],
+   "materialsRaw": "デスワームの鱗x1,輝く結晶x1,†恩寵の紋様x1"
+  },
+  {
+   "type": "recipe",
+   "method": "AF製造",
+   "name": "†幸運の狐尻尾",
+   "rawName": "⇒†幸運の狐尻尾",
+   "outputItemId": "140c0a61121b3809c97ffb04",
+   "skillLevel": 5,
+   "recipePlace": "カンタパルス",
+   "equipmentBonus": "X4〜6 A5〜7 C4〜6",
+   "costPP": 400,
+   "condition": null,
+   "flags": {},
+   "sourcePage": "Skill/ライセンススキル/AF製造スキル",
+   "sourceUrl": "https://talewiki.com/?Skill/%A5%E9%A5%A4%A5%BB%A5%F3%A5%B9%A5%B9%A5%AD%A5%EB/AF%C0%BD%C2%A4%A5%B9%A5%AD%A5%EB",
+   "recipeSource": "店売り",
+   "materials": [
+    {
+     "name": "金色の鈴",
+     "quantity": 5,
+     "itemId": "457a649e94e6acbffa0e3cfe"
+    },
+    {
+     "name": "きつねのしっぽ",
+     "quantity": 1,
+     "itemId": "caf44f047334389dd702f55f"
+    },
+    {
+     "name": "なめらかな毛皮",
+     "quantity": 1,
+     "itemId": "6cc5ed104a353949364313f7"
+    }
+   ],
+   "materialsRaw": "金色の鈴x5,きつねのしっぽx1,なめらかな毛皮x1"
+  },
+  {
+   "type": "recipe",
+   "method": "AF製造",
+   "name": "†加護のお守り",
+   "rawName": "⇒†加護のお守り",
+   "outputItemId": "6b6621c99a433f0baa7e78a2",
+   "skillLevel": 6,
+   "recipePlace": "カンタパルス",
+   "equipmentBonus": "F11〜16 M11〜16 A7〜12",
+   "costPP": 500,
+   "condition": null,
+   "flags": {},
+   "sourcePage": "Skill/ライセンススキル/AF製造スキル",
+   "sourceUrl": "https://talewiki.com/?Skill/%A5%E9%A5%A4%A5%BB%A5%F3%A5%B9%A5%B9%A5%AD%A5%EB/AF%C0%BD%C2%A4%A5%B9%A5%AD%A5%EB",
+   "recipeSource": "店売り",
+   "materials": [
+    {
+     "name": "キョンシーのお札",
+     "quantity": 1,
+     "itemId": "7d79c820fb72af684d43cddb"
+    },
+    {
+     "name": "サファイアストーン",
+     "quantity": 1,
+     "itemId": "a90525e3c7cd580494354508"
+    },
+    {
+     "name": "†古風な文様",
+     "quantity": 1,
+     "itemId": "c9e0e8470db7528c4dbab5ee"
+    }
+   ],
+   "materialsRaw": "キョンシーのお札x1,サファイアストーンx1,†古風な文様x1"
+  },
+  {
+   "type": "recipe",
+   "method": "AF製造",
+   "name": "†無限のこま",
+   "rawName": "⇒†無限のこま",
+   "outputItemId": "bc9d29dd1e1a3e938cfb80e6",
+   "skillLevel": 6,
+   "recipePlace": "カンタパルス",
+   "equipmentBonus": "I13〜16 X7〜12 C7〜12",
+   "costPP": 500,
+   "condition": null,
+   "flags": {},
+   "sourcePage": "Skill/ライセンススキル/AF製造スキル",
+   "sourceUrl": "https://talewiki.com/?Skill/%A5%E9%A5%A4%A5%BB%A5%F3%A5%B9%A5%B9%A5%AD%A5%EB/AF%C0%BD%C2%A4%A5%B9%A5%AD%A5%EB",
+   "recipeSource": "店売り",
+   "materials": [
+    {
+     "name": "黒真珠",
+     "quantity": 1,
+     "itemId": "e753586a8623c06cff422e51"
+    },
+    {
+     "name": "ミスリルストーン",
+     "quantity": 1,
+     "itemId": "bcdefa5136ed98ab8204bf66"
+    },
+    {
+     "name": "†燃えたつかけら",
+     "quantity": 1,
+     "itemId": "c67d25e25531d79f5c8729f4"
+    }
+   ],
+   "materialsRaw": "黒真珠x1,ミスリルストーンx1,†燃えたつかけらx1"
+  },
+  {
+   "type": "recipe",
+   "method": "AF製造",
+   "name": "†輝く隕石かけら",
+   "rawName": "⇒†輝く隕石かけら",
+   "outputItemId": "1ca43d64e699776bdcf4573f",
+   "skillLevel": 6,
+   "recipePlace": "サンスル",
+   "equipmentBonus": "I6〜9 M6〜9 X6〜8 A6〜8 Q6〜8 C6〜8",
+   "costPP": 500,
+   "condition": "NPCヒエラ好感度 30,000",
+   "flags": {},
+   "sourcePage": "Skill/ライセンススキル/AF製造スキル",
+   "sourceUrl": "https://talewiki.com/?Skill/%A5%E9%A5%A4%A5%BB%A5%F3%A5%B9%A5%B9%A5%AD%A5%EB/AF%C0%BD%C2%A4%A5%B9%A5%AD%A5%EB",
+   "recipeSource": "店売り(闇)",
+   "materials": [
+    {
+     "name": "輝くかけら",
+     "quantity": 1,
+     "itemId": "e08c0cb95a7f9fa63f82d1be"
+    },
+    {
+     "name": "固い石",
+     "quantity": 1,
+     "itemId": "85fdb7f39fb9050ee54bf7a2"
+    },
+    {
+     "name": "火のエレメント",
+     "quantity": 1,
+     "itemId": "4ca0da1c404ee0994cddfd39"
+    }
+   ],
+   "materialsRaw": "輝くかけらx1,固い石x1､火のエレメントx1"
+  },
+  {
+   "type": "recipe",
+   "method": "AF製造",
+   "name": "†未完成お守り",
+   "rawName": "⇒†未完成お守り",
+   "outputItemId": "d3a7031278fe1387d76921b9",
+   "skillLevel": 1,
+   "recipePlace": "デリンセヒル",
+   "equipmentBonus": "M2",
+   "costPP": 50,
+   "condition": null,
+   "flags": {},
+   "sourcePage": "Skill/ライセンススキル/AF製造スキル",
+   "sourceUrl": "https://talewiki.com/?Skill/%A5%E9%A5%A4%A5%BB%A5%F3%A5%B9%A5%B9%A5%AD%A5%EB/AF%C0%BD%C2%A4%A5%B9%A5%AD%A5%EB",
+   "recipeSource": "店売り",
+   "materials": [
+    {
+     "name": "レッドミネの爪",
+     "quantity": 10,
+     "itemId": "b2c2acc4e49e2b91d5e366f1"
+    },
+    {
+     "name": "腐った包帯",
+     "quantity": 1,
+     "itemId": "4a0e98c82b6c3609acaef547"
+    },
+    {
+     "name": "アジダハカの羽",
+     "quantity": 1,
+     "itemId": "a73e3478c97cec2346b32d6a"
+    }
+   ],
+   "materialsRaw": "レッドミネの爪x10,腐った包帯x1,アジダハカの羽x1"
+  },
+  {
+   "type": "recipe",
+   "method": "AF製造",
+   "name": "†しまらないトーテム",
+   "rawName": "⇒†しまらないトーテム",
+   "outputItemId": "27653273f87433d7fb1873a0",
+   "skillLevel": 1,
+   "recipePlace": "デリンセヒル",
+   "equipmentBonus": "I2",
+   "costPP": 50,
+   "condition": "好感度1,000",
+   "flags": {},
+   "sourcePage": "Skill/ライセンススキル/AF製造スキル",
+   "sourceUrl": "https://talewiki.com/?Skill/%A5%E9%A5%A4%A5%BB%A5%F3%A5%B9%A5%B9%A5%AD%A5%EB/AF%C0%BD%C2%A4%A5%B9%A5%AD%A5%EB",
+   "recipeSource": "店売り(闇)",
+   "materials": [
+    {
+     "name": "木の枝",
+     "quantity": 10,
+     "itemId": "5b6d09b17f9668008c032f4c"
+    },
+    {
+     "name": "プレタの鈴",
+     "quantity": 1,
+     "itemId": "ea0f9301554973cb6b7376b5"
+    },
+    {
+     "name": "ネズミ人形",
+     "quantity": 1,
+     "itemId": "9b5f99a76c1ccb7beea99ef1"
+    }
+   ],
+   "materialsRaw": "木の枝x10,プレタの鈴x1,ネズミ人形x1"
+  },
+  {
+   "type": "recipe",
+   "method": "AF製造",
+   "name": "†清潔な文様",
+   "rawName": "⇒†清潔な文様",
+   "outputItemId": "34fe5b79be1a59ac1af04827",
+   "skillLevel": 2,
+   "recipePlace": "デリンセヒル",
+   "equipmentBonus": "S2 H2 X2 C2",
+   "costPP": 100,
+   "condition": null,
+   "flags": {},
+   "sourcePage": "Skill/ライセンススキル/AF製造スキル",
+   "sourceUrl": "https://talewiki.com/?Skill/%A5%E9%A5%A4%A5%BB%A5%F3%A5%B9%A5%B9%A5%AD%A5%EB/AF%C0%BD%C2%A4%A5%B9%A5%AD%A5%EB",
+   "recipeSource": "店売り",
+   "materials": [
+    {
+     "name": "ゴーレムの心臓",
+     "quantity": 5,
+     "itemId": "452cf4802f988dc4aa1b7933"
+    },
+    {
+     "name": "溶けたロウソク",
+     "quantity": 1,
+     "itemId": "2802489b27e1eca3bc933d57"
+    }
+   ],
+   "materialsRaw": "ゴーレムの心臓x5,溶けたロウソクx1"
+  },
+  {
+   "type": "recipe",
+   "method": "AF製造",
+   "name": "†祈願のお守り",
+   "rawName": "⇒†祈願のお守り",
+   "outputItemId": "7fbc4673ec204c1f1e673e23",
+   "skillLevel": 2,
+   "recipePlace": "デリンセヒル",
+   "equipmentBonus": "F2〜4 M2〜4",
+   "costPP": 100,
+   "condition": "好感度3,000",
+   "flags": {},
+   "sourcePage": "Skill/ライセンススキル/AF製造スキル",
+   "sourceUrl": "https://talewiki.com/?Skill/%A5%E9%A5%A4%A5%BB%A5%F3%A5%B9%A5%B9%A5%AD%A5%EB/AF%C0%BD%C2%A4%A5%B9%A5%AD%A5%EB",
+   "recipeSource": "店売り(闇)",
+   "materials": [
+    {
+     "name": "風のキャンディ",
+     "quantity": 5,
+     "itemId": "6a7665726a712e81488d4b58"
+    },
+    {
+     "name": "ロウのかけら",
+     "quantity": 1,
+     "itemId": "1d45e6492c436241ab8bafe9"
+    }
+   ],
+   "materialsRaw": "風のキャンディx5,ロウのかけらx1"
+  },
+  {
+   "type": "recipe",
+   "method": "AF製造",
+   "name": "†恩寵の紋様",
+   "rawName": "⇒†恩寵の紋様",
+   "outputItemId": "6d1a6e8a99bfbc3201c0d4ea",
+   "skillLevel": 3,
+   "recipePlace": "デリンセヒル",
+   "equipmentBonus": "F3〜5 M3〜5 A3〜5",
+   "costPP": 200,
+   "condition": null,
+   "flags": {},
+   "sourcePage": "Skill/ライセンススキル/AF製造スキル",
+   "sourceUrl": "https://talewiki.com/?Skill/%A5%E9%A5%A4%A5%BB%A5%F3%A5%B9%A5%B9%A5%AD%A5%EB/AF%C0%BD%C2%A4%A5%B9%A5%AD%A5%EB",
+   "recipeSource": "店売り",
+   "materials": [
+    {
+     "name": "そよ風の熊毛",
+     "quantity": 5,
+     "itemId": "c23845e02b8e936d34939b11"
+    },
+    {
+     "name": "蛍水晶",
+     "quantity": 1,
+     "itemId": "ba9c987fb177c412a1ad990e"
+    },
+    {
+     "name": "†安全の文様",
+     "quantity": 1,
+     "itemId": "97ab6607b652ca2ff4a62e30"
+    }
+   ],
+   "materialsRaw": "そよ風の熊毛x5,蛍水晶x1,†安全の文様x1"
+  },
+  {
+   "type": "recipe",
+   "method": "AF製造",
+   "name": "†古風な文様",
+   "rawName": "⇒†古風な文様",
+   "outputItemId": "c9e0e8470db7528c4dbab5ee",
+   "skillLevel": 3,
+   "recipePlace": "デリンセヒル",
+   "equipmentBonus": "S3 H3 X3 C3",
+   "costPP": 200,
+   "condition": "好感度5,000",
+   "flags": {},
+   "sourcePage": "Skill/ライセンススキル/AF製造スキル",
+   "sourceUrl": "https://talewiki.com/?Skill/%A5%E9%A5%A4%A5%BB%A5%F3%A5%B9%A5%B9%A5%AD%A5%EB/AF%C0%BD%C2%A4%A5%B9%A5%AD%A5%EB",
+   "recipeSource": "店売り(闇)",
+   "materials": [
+    {
+     "name": "偽の密書",
+     "quantity": 5,
+     "itemId": "8c6b38ab584fd9da274814a3"
+    },
+    {
+     "name": "炎の証",
+     "quantity": 1,
+     "itemId": "88762b4fbf90e901d3442117"
+    },
+    {
+     "name": "†清潔な文様",
+     "quantity": 1,
+     "itemId": "34fe5b79be1a59ac1af04827"
+    }
+   ],
+   "materialsRaw": "偽の密書x5,炎の証x1,†清潔な文様x1"
+  },
+  {
+   "type": "recipe",
+   "method": "AF製造",
+   "name": "†珍しい遺物",
+   "rawName": "⇒†珍しい遺物",
+   "outputItemId": "3023f80811da7013a40ef8da",
+   "skillLevel": 4,
+   "recipePlace": "デリンセヒル",
+   "equipmentBonus": "S6〜9 H6〜9 Q3〜6",
+   "costPP": 300,
+   "condition": null,
+   "flags": {},
+   "sourcePage": "Skill/ライセンススキル/AF製造スキル",
+   "sourceUrl": "https://talewiki.com/?Skill/%A5%E9%A5%A4%A5%BB%A5%F3%A5%B9%A5%B9%A5%AD%A5%EB/AF%C0%BD%C2%A4%A5%B9%A5%AD%A5%EB",
+   "recipeSource": "店売り",
+   "materials": [
+    {
+     "name": "サイズの服",
+     "quantity": 5,
+     "itemId": "0b309713357cf30b7ce3720c"
+    },
+    {
+     "name": "金粉",
+     "quantity": 1,
+     "itemId": "fe864bfb2a895fae7fdd5cce"
+    },
+    {
+     "name": "†褪せし遺物",
+     "quantity": 1,
+     "itemId": "a55f72cdf4ae1041615e475e"
+    }
+   ],
+   "materialsRaw": "サイズの服x5,金粉x1,†褪せし遺物x1"
+  },
+  {
+   "type": "recipe",
+   "method": "AF製造",
+   "name": "†忍耐のお守り",
+   "rawName": "⇒†忍耐のお守り",
+   "outputItemId": "2a219c2b7e186aeefcbaffa4",
+   "skillLevel": 4,
+   "recipePlace": "デリンセヒル",
+   "equipmentBonus": "F7〜10 M7〜10",
+   "costPP": 300,
+   "condition": "好感度8,000",
+   "flags": {},
+   "sourcePage": "Skill/ライセンススキル/AF製造スキル",
+   "sourceUrl": "https://talewiki.com/?Skill/%A5%E9%A5%A4%A5%BB%A5%F3%A5%B9%A5%B9%A5%AD%A5%EB/AF%C0%BD%C2%A4%A5%B9%A5%AD%A5%EB",
+   "recipeSource": "店売り(闇)",
+   "materials": [
+    {
+     "name": "砂の塊",
+     "quantity": 5,
+     "itemId": "c730e4f8e631aa81eb868ce1"
+    },
+    {
+     "name": "サイモペインの粉",
+     "quantity": 1,
+     "itemId": "674c89e27099c4e8ae3c4211"
+    },
+    {
+     "name": "†祈願のお守り",
+     "quantity": 1,
+     "itemId": "7fbc4673ec204c1f1e673e23"
+    }
+   ],
+   "materialsRaw": "砂の塊x5,サイモペインの粉x1,†祈願のお守りx1"
+  },
+  {
+   "type": "recipe",
+   "method": "AF製造",
+   "name": "†機械心臓",
+   "rawName": "⇒†機械心臓",
+   "outputItemId": "363a5992852c7e3802135bad",
+   "skillLevel": 5,
+   "recipePlace": "デリンセヒル",
+   "equipmentBonus": "S6〜9 H6〜9 F6〜10 X4〜7",
+   "costPP": 400,
+   "condition": null,
+   "flags": {},
+   "sourcePage": "Skill/ライセンススキル/AF製造スキル",
+   "sourceUrl": "https://talewiki.com/?Skill/%A5%E9%A5%A4%A5%BB%A5%F3%A5%B9%A5%B9%A5%AD%A5%EB/AF%C0%BD%C2%A4%A5%B9%A5%AD%A5%EB",
+   "recipeSource": "店売り",
+   "materials": [
+    {
+     "name": "トランプの心臓",
+     "quantity": 10,
+     "itemId": "9f8fd29f0725f6ab4c6ff55b"
+    },
+    {
+     "name": "機械のネジ",
+     "quantity": 1,
+     "itemId": "c1710d16cdd6e942e5100a9b"
+    },
+    {
+     "name": "ゴーレムの核",
+     "quantity": 1,
+     "itemId": "71b5733dfe4509fe5d731bbf"
+    }
+   ],
+   "materialsRaw": "トランプの心臓x10,機械のネジx1,ゴーレムの核x1"
+  },
+  {
+   "type": "recipe",
+   "method": "AF製造",
+   "name": "†呪われた品物",
+   "rawName": "⇒†呪われた品物",
+   "outputItemId": "77339e5561ee03fa75d3e42e",
+   "skillLevel": 5,
+   "recipePlace": "デリンセヒル",
+   "equipmentBonus": "I9〜12 M9〜12 C4〜8",
+   "costPP": 400,
+   "condition": "好感度10,000",
+   "flags": {},
+   "sourcePage": "Skill/ライセンススキル/AF製造スキル",
+   "sourceUrl": "https://talewiki.com/?Skill/%A5%E9%A5%A4%A5%BB%A5%F3%A5%B9%A5%B9%A5%AD%A5%EB/AF%C0%BD%C2%A4%A5%B9%A5%AD%A5%EB",
+   "recipeSource": "店売り(闇)",
+   "materials": [
+    {
+     "name": "邪悪な粉",
+     "quantity": 1,
+     "itemId": "97d8cf52d447c578974b045f"
+    },
+    {
+     "name": "墓碑のかけら",
+     "quantity": 1,
+     "itemId": "ec188fc304876828ae685dd3"
+    },
+    {
+     "name": "軽い骨",
+     "quantity": 1,
+     "itemId": "1d542d2d9810caed444592d9"
+    }
+   ],
+   "materialsRaw": "邪悪な粉x1,墓碑のかけらx1,軽い骨x1"
+  },
+  {
+   "type": "recipe",
+   "method": "AF製造",
+   "name": "†キャッツアイ",
+   "rawName": "⇒†キャッツアイ",
+   "outputItemId": "7cd98cbbc67c3b20fa59bf07",
+   "skillLevel": 6,
+   "recipePlace": "デリンセヒル",
+   "equipmentBonus": "S5〜7 H5〜7 F5〜7 I5〜7 M5〜7 X2〜4 A3〜5 Q3〜5 C2〜4",
+   "costPP": 500,
+   "condition": null,
+   "flags": {},
+   "sourcePage": "Skill/ライセンススキル/AF製造スキル",
+   "sourceUrl": "https://talewiki.com/?Skill/%A5%E9%A5%A4%A5%BB%A5%F3%A5%B9%A5%B9%A5%AD%A5%EB/AF%C0%BD%C2%A4%A5%B9%A5%AD%A5%EB",
+   "recipeSource": "店売り",
+   "materials": [
+    {
+     "name": "オパール",
+     "quantity": 1,
+     "itemId": "0eabc2f056046351eca39c4f"
+    },
+    {
+     "name": "ダイアモンドストーン",
+     "quantity": 1,
+     "itemId": "5a72357037f7b6720fcdde99"
+    }
+   ],
+   "materialsRaw": "オパールx1,ダイアモンドストーンx1"
+  },
+  {
+   "type": "recipe",
+   "method": "AF製造",
+   "name": "†黄金聖杯",
+   "rawName": "⇒†黄金聖杯",
+   "outputItemId": "910e770835b8fc0efed2d11d",
+   "skillLevel": 6,
+   "recipePlace": "デリンセヒル",
+   "equipmentBonus": "X8〜13 A9〜14 C8〜13",
+   "costPP": 500,
+   "condition": "好感度15,000",
+   "flags": {},
+   "sourcePage": "Skill/ライセンススキル/AF製造スキル",
+   "sourceUrl": "https://talewiki.com/?Skill/%A5%E9%A5%A4%A5%BB%A5%F3%A5%B9%A5%B9%A5%AD%A5%EB/AF%C0%BD%C2%A4%A5%B9%A5%AD%A5%EB",
+   "recipeSource": "店売り(闇)",
+   "materials": [
+    {
+     "name": "浄化の結晶",
+     "quantity": 1,
+     "itemId": "d301506c1e59416c244bd493"
+    },
+    {
+     "name": "賢者の石",
+     "quantity": 1,
+     "itemId": "80e7568862b7cd47814e8691"
+    },
+    {
+     "name": "闇のジュース",
+     "quantity": 3,
+     "itemId": "429f45613136455fd4b2f33a"
+    },
+    {
+     "name": "†珍しい遺物",
+     "quantity": 1,
+     "itemId": "3023f80811da7013a40ef8da"
+    }
+   ],
+   "materialsRaw": "浄化の結晶x1,賢者の石x1,闇のジュースx3,†珍しい遺物x1"
+  },
+  {
+   "type": "recipe",
+   "method": "AF製造",
+   "name": "†霊魂の涙",
+   "rawName": "⇒†霊魂の涙",
+   "outputItemId": "14f1fec38656a1524dec4852",
+   "skillLevel": 6,
+   "recipePlace": "夜明けの塔",
+   "equipmentBonus": "S25〜30 H25〜30 F10〜13 I25〜30 M10〜13 X8〜10 A0〜7 Q0〜7 C0〜5",
+   "costPP": 700,
+   "condition": "好感度20,000",
+   "flags": {},
+   "sourcePage": "Skill/ライセンススキル/AF製造スキル",
+   "sourceUrl": "https://talewiki.com/?Skill/%A5%E9%A5%A4%A5%BB%A5%F3%A5%B9%A5%B9%A5%AD%A5%EB/AF%C0%BD%C2%A4%A5%B9%A5%AD%A5%EB",
+   "recipeSource": "店売り(闇)",
+   "materials": [
+    {
+     "name": "賢者の石",
+     "quantity": 10,
+     "itemId": "80e7568862b7cd47814e8691"
+    },
+    {
+     "name": "ランタンボックスの欠片",
+     "quantity": 10,
+     "itemId": null
+    },
+    {
+     "name": "霊魂",
+     "quantity": 50,
+     "itemId": null
+    },
+    {
+     "name": "エリクサー",
+     "quantity": 20,
+     "itemId": "ae095e6f86ca7c9f6f070abe"
+    },
+    {
+     "name": "霊魂の奇結晶",
+     "quantity": 1,
+     "itemId": "bd39a171ac214beb19bba75a"
+    }
+   ],
+   "materialsRaw": "賢者の石x10,ランタンボックスの欠片x10,霊魂x50,エリクサーx20,霊魂の奇結晶x1"
+  }
+ ]
+}
