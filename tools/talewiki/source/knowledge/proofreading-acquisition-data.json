@@ -1,0 +1,7195 @@
+{
+ "generatedAt": "2026-12-22",
+ "note": "入手経路がなかったitem 691件を再導出した。推測では埋めず、鮮度も変えていない（時期不明のまま）。gap257件は2026-12-22に再精査し、resolutionを付けた（derive_acquisition_257.py）。",
+ "targets": 691,
+ "entries": [
+  {
+   "id": "item:missing:b66bc2ff7f2a230c",
+   "name": "Lv62武器各種",
+   "acquisition": [],
+   "gapReason": "材料表記・属性表記の再判定",
+   "resolution": "notation",
+   "resolutionNote": "合成材料の総称表記（Lv62武器のいずれか）であり、単体アイテムではありません。"
+  },
+  {
+   "id": "item:missing:df9735a95b71aa39",
+   "name": "Lv75武器各種",
+   "acquisition": [],
+   "gapReason": "材料表記・属性表記の再判定",
+   "resolution": "notation",
+   "resolutionNote": "合成材料の総称表記（Lv75武器のいずれか）であり、単体アイテムではありません。"
+  },
+  {
+   "id": "item:missing:a7c36aeba002ef14",
+   "name": "[好感度] 不思議な星のかけら",
+   "acquisition": [
+    {
+     "method": "取得場所：歪みの丘",
+     "freshness": "時期不明"
+    }
+   ],
+   "basis": "Tale Wiki「Item/消耗品」表の取得場所欄"
+  },
+  {
+   "id": "item:missing:780dadb1ebfb18f2",
+   "name": "†Lv90鎧各種",
+   "acquisition": [],
+   "gapReason": "材料表記・属性表記の再判定",
+   "resolution": "notation",
+   "resolutionNote": "合成材料の総称表記（Lv90鎧のいずれか）であり、単体アイテムではありません。"
+  },
+  {
+   "id": "item:missing:726e5041ed8e1621",
+   "name": "†うさぎのしっぽ",
+   "acquisition": [
+    {
+     "method": "取得場所：カウル",
+     "freshness": "時期不明"
+    }
+   ],
+   "basis": "Tale Wiki「Item/アクセサリ/体」表（レアドロップモンスター名／取得場所の列）"
+  },
+  {
+   "id": "item:missing:988642e788bf5edb",
+   "name": "†はじめてのワンド",
+   "acquisition": [
+    {
+     "method": "入手元：ゲーム開始時のキャラとタイプに応じた、はじめてシリーズの武器を所持（初期装備）",
+     "freshness": "時期不明"
+    }
+   ],
+   "resolution": "filled",
+   "basis": "はじめてシリーズ他武器の入手元明記（同シリーズ共通）"
+  },
+  {
+   "id": "item:missing:8cf12953fad2da5b",
+   "name": "†アカド・オブ・スピーディー",
+   "acquisition": [
+    {
+     "method": "†パワー・オブ・アカド＋金冠装飾x5で作成",
+     "freshness": "時期不明"
+    }
+   ],
+   "basis": "Tale Wiki「Item/アクセサリー用装備/アーティファクト」表（レアドロップモンスター名／取得場所の列）"
+  },
+  {
+   "id": "item:missing:4c38baa5f308f2dd",
+   "name": "†アカド・オブ・ディフェンシオ",
+   "acquisition": [
+    {
+     "method": "†パワー・オブ・アカド＋金冠装飾x5で作成",
+     "freshness": "時期不明"
+    }
+   ],
+   "basis": "Tale Wiki「Item/アクセサリー用装備/アーティファクト」表（レアドロップモンスター名／取得場所の列）"
+  },
+  {
+   "id": "item:missing:3efc9bcbeee97672",
+   "name": "†アカド・オブ・リストア",
+   "acquisition": [
+    {
+     "method": "†パワー・オブ・アカド＋金冠装飾x5で作成",
+     "freshness": "時期不明"
+    }
+   ],
+   "basis": "Tale Wiki「Item/アクセサリー用装備/アーティファクト」表（レアドロップモンスター名／取得場所の列）"
+  },
+  {
+   "id": "item:missing:c93189bc9d1ef0ed",
+   "name": "†アストン",
+   "acquisition": [
+    {
+     "method": "取得場所：クラド",
+     "freshness": "時期不明"
+    }
+   ],
+   "basis": "Tale Wiki「Item/武器/魔杖」表（レアドロップモンスター名／取得場所の列）"
+  },
+  {
+   "id": "item:missing:11f913d9a837d643",
+   "name": "†アタッカー・オブ・スピーディー",
+   "acquisition": [
+    {
+     "method": "†アタッカー・オブ・アカド＋金冠装飾x5で作成",
+     "freshness": "時期不明"
+    }
+   ],
+   "basis": "Tale Wiki「Item/アクセサリー用装備/アーティファクト」表（レアドロップモンスター名／取得場所の列）"
+  },
+  {
+   "id": "item:missing:afe41f8866f12072",
+   "name": "†アタッカー・オブ・ディフェンシオ",
+   "acquisition": [
+    {
+     "method": "†アタッカー・オブ・アカド＋金冠装飾x5で作成",
+     "freshness": "時期不明"
+    }
+   ],
+   "basis": "Tale Wiki「Item/アクセサリー用装備/アーティファクト」表（レアドロップモンスター名／取得場所の列）"
+  },
+  {
+   "id": "item:missing:48a1fe60b39e0cc4",
+   "name": "†アタッカー・オブ・リストア",
+   "acquisition": [
+    {
+     "method": "†アタッカー・オブ・アカド＋金冠装飾x5で作成",
+     "freshness": "時期不明"
+    }
+   ],
+   "basis": "Tale Wiki「Item/アクセサリー用装備/アーティファクト」表（レアドロップモンスター名／取得場所の列）"
+  },
+  {
+   "id": "item:missing:5aeec025ea9ab4da",
+   "name": "†アミティスPＷ(要インクリ)",
+   "acquisition": [],
+   "gapReason": "材料表記・属性表記の再判定",
+   "resolution": "notation",
+   "resolutionNote": "合成材料としての条件表記（要インクリ）であり、実体は†アミティスPWです。"
+  },
+  {
+   "id": "item:missing:5378c7baf097c609",
+   "name": "†アルファウイング(要インクリ)",
+   "acquisition": [],
+   "gapReason": "材料表記・属性表記の再判定",
+   "resolution": "notation",
+   "resolutionNote": "合成材料としての条件表記（要インクリ）であり、実体は†アルファウイングです。"
+  },
+  {
+   "id": "item:missing:92ce26ee8930eba0",
+   "name": "†アンケロシナ",
+   "acquisition": [
+    {
+     "method": "レアドロップ：アイシングハンド(海底3)/ビズマール(海底1)/フルイドウィンキィ(海底1強)",
+     "freshness": "時期不明"
+    }
+   ],
+   "basis": "Tale Wiki「Item/武器/魔杖」表（レアドロップモンスター名／取得場所の列）"
+  },
+  {
+   "id": "item:missing:23fd9627b4d05c4e",
+   "name": "†アンフェルの水晶玉",
+   "acquisition": [
+    {
+     "method": "レアドロップ：クルル(雷の神殿・一般／ハード)",
+     "freshness": "時期不明"
+    }
+   ],
+   "basis": "Tale Wiki「Item/アクセサリー用装備/アーティファクト」表（レアドロップモンスター名／取得場所の列）"
+  },
+  {
+   "id": "item:missing:a585979fb7985788",
+   "name": "†アンペルカの水晶玉",
+   "acquisition": [
+    {
+     "method": "レアドロップ：クルル(雷の神殿・一般／ハード)",
+     "freshness": "時期不明"
+    }
+   ],
+   "basis": "Tale Wiki「Item/アクセサリー用装備/アーティファクト」表（レアドロップモンスター名／取得場所の列）"
+  },
+  {
+   "id": "item:missing:012f089f42f40bf3",
+   "name": "†アークロンの全能 - スピーディー",
+   "acquisition": [
+    {
+     "method": "†アークロンの全能＋アークロン地下要塞の変換装置x2で作成",
+     "freshness": "時期不明"
+    }
+   ],
+   "basis": "Tale Wiki「Item/アクセサリー用装備/アーティファクト」表（レアドロップモンスター名／取得場所の列）"
+  },
+  {
+   "id": "item:missing:0936c5e1b9291670",
+   "name": "†アークロンの全能 - ディフェンシオ",
+   "acquisition": [
+    {
+     "method": "†アークロンの全能＋アークロン地下要塞の変換装置x2で作成",
+     "freshness": "時期不明"
+    }
+   ],
+   "basis": "Tale Wiki「Item/アクセサリー用装備/アーティファクト」表（レアドロップモンスター名／取得場所の列）"
+  },
+  {
+   "id": "item:missing:f1def5097b00a229",
+   "name": "†アークロンの全能 - リストア",
+   "acquisition": [
+    {
+     "method": "†アークロンの全能＋アークロン地下要塞の変換装置x2で作成",
+     "freshness": "時期不明"
+    }
+   ],
+   "basis": "Tale Wiki「Item/アクセサリー用装備/アーティファクト」表（レアドロップモンスター名／取得場所の列）"
+  },
+  {
+   "id": "item:missing:b8830a67fd8a8e51",
+   "name": "†アークロンの全能",
+   "acquisition": [
+    {
+     "method": "†プシーキーの全能 [リストア／ディフェンシオ／スピーディー]＋アークロン地下要塞の紋様x2で作成",
+     "freshness": "時期不明"
+    }
+   ],
+   "basis": "Tale Wiki「Item/アクセサリー用装備/アーティファクト」表（レアドロップモンスター名／取得場所の列）"
+  },
+  {
+   "id": "item:missing:88b5f2524d592d1e",
+   "name": "†アークロンの力 - スピーディー",
+   "acquisition": [
+    {
+     "method": "†アークロンの力＋アークロン地下要塞の変換装置x2で作成",
+     "freshness": "時期不明"
+    }
+   ],
+   "basis": "Tale Wiki「Item/アクセサリー用装備/アーティファクト」表（レアドロップモンスター名／取得場所の列）"
+  },
+  {
+   "id": "item:missing:31b7c4744f9fb332",
+   "name": "†アークロンの力 - ディフェンシオ",
+   "acquisition": [
+    {
+     "method": "†アークロンの力＋アークロン地下要塞の変換装置x2で作成",
+     "freshness": "時期不明"
+    }
+   ],
+   "basis": "Tale Wiki「Item/アクセサリー用装備/アーティファクト」表（レアドロップモンスター名／取得場所の列）"
+  },
+  {
+   "id": "item:missing:be259490d893d2d1",
+   "name": "†アークロンの力 - リストア",
+   "acquisition": [
+    {
+     "method": "†アークロンの力＋アークロン地下要塞の変換装置x2で作成",
+     "freshness": "時期不明"
+    }
+   ],
+   "basis": "Tale Wiki「Item/アクセサリー用装備/アーティファクト」表（レアドロップモンスター名／取得場所の列）"
+  },
+  {
+   "id": "item:missing:feeb4f99487b8b28",
+   "name": "†アークロンの力",
+   "acquisition": [
+    {
+     "method": "†プシーキーの力 [リストア／ディフェンシオ／スピーディー]＋アークロン地下要塞の紋様x2で作成",
+     "freshness": "時期不明"
+    }
+   ],
+   "basis": "Tale Wiki「Item/アクセサリー用装備/アーティファクト」表（レアドロップモンスター名／取得場所の列）"
+  },
+  {
+   "id": "item:missing:f8a340af1379ec70",
+   "name": "†アークロンの斬力 - スピーディー",
+   "acquisition": [
+    {
+     "method": "†アークロンの斬力＋アークロン地下要塞の変換装置x2で作成",
+     "freshness": "時期不明"
+    }
+   ],
+   "basis": "Tale Wiki「Item/アクセサリー用装備/アーティファクト」表（レアドロップモンスター名／取得場所の列）"
+  },
+  {
+   "id": "item:missing:b0c9b86025fa1065",
+   "name": "†アークロンの斬力 - ディフェンシオ",
+   "acquisition": [
+    {
+     "method": "†アークロンの斬力＋アークロン地下要塞の変換装置x2で作成",
+     "freshness": "時期不明"
+    }
+   ],
+   "basis": "Tale Wiki「Item/アクセサリー用装備/アーティファクト」表（レアドロップモンスター名／取得場所の列）"
+  },
+  {
+   "id": "item:missing:ac3ba8316f0057de",
+   "name": "†アークロンの斬力 - リストア",
+   "acquisition": [
+    {
+     "method": "†アークロンの斬力＋アークロン地下要塞の変換装置x2で作成",
+     "freshness": "時期不明"
+    }
+   ],
+   "basis": "Tale Wiki「Item/アクセサリー用装備/アーティファクト」表（レアドロップモンスター名／取得場所の列）"
+  },
+  {
+   "id": "item:missing:4f0c855c386c56f4",
+   "name": "†アークロンの斬力",
+   "acquisition": [
+    {
+     "method": "†プシーキーの斬力 [リストア／ディフェンシオ／スピーディー]＋アークロン地下要塞の紋様x2で作成",
+     "freshness": "時期不明"
+    }
+   ],
+   "basis": "Tale Wiki「Item/アクセサリー用装備/アーティファクト」表（レアドロップモンスター名／取得場所の列）"
+  },
+  {
+   "id": "item:missing:fe82c998fd9a263c",
+   "name": "†アークロンの物理力 - スピーディー",
+   "acquisition": [
+    {
+     "method": "†アークロンの物理力＋アークロン地下要塞の変換装置x2で作成",
+     "freshness": "時期不明"
+    }
+   ],
+   "basis": "Tale Wiki「Item/アクセサリー用装備/アーティファクト」表（レアドロップモンスター名／取得場所の列）"
+  },
+  {
+   "id": "item:missing:5d0e64b04c159761",
+   "name": "†アークロンの物理力 - ディフェンシオ",
+   "acquisition": [
+    {
+     "method": "†アークロンの物理力＋アークロン地下要塞の変換装置x2で作成",
+     "freshness": "時期不明"
+    }
+   ],
+   "basis": "Tale Wiki「Item/アクセサリー用装備/アーティファクト」表（レアドロップモンスター名／取得場所の列）"
+  },
+  {
+   "id": "item:missing:385dcd0cdbf5b3b9",
+   "name": "†アークロンの物理力 - リストア",
+   "acquisition": [
+    {
+     "method": "†アークロンの物理力＋アークロン地下要塞の変換装置x2で作成",
+     "freshness": "時期不明"
+    }
+   ],
+   "basis": "Tale Wiki「Item/アクセサリー用装備/アーティファクト」表（レアドロップモンスター名／取得場所の列）"
+  },
+  {
+   "id": "item:missing:5f708856b53245bb",
+   "name": "†アークロンの物理力",
+   "acquisition": [
+    {
+     "method": "†プシーキーの物理力 [リストア／ディフェンシオ／スピーディー]＋アークロン地下要塞の紋様x2で作成",
+     "freshness": "時期不明"
+    }
+   ],
+   "basis": "Tale Wiki「Item/アクセサリー用装備/アーティファクト」表（レアドロップモンスター名／取得場所の列）"
+  },
+  {
+   "id": "item:missing:b901b3c9760a9580",
+   "name": "†アークロンの突力 - スピーディー",
+   "acquisition": [
+    {
+     "method": "†アークロンの突力＋アークロン地下要塞の変換装置x2で作成",
+     "freshness": "時期不明"
+    }
+   ],
+   "basis": "Tale Wiki「Item/アクセサリー用装備/アーティファクト」表（レアドロップモンスター名／取得場所の列）"
+  },
+  {
+   "id": "item:missing:6352d8d945194b39",
+   "name": "†アークロンの突力 - ディフェンシオ",
+   "acquisition": [
+    {
+     "method": "†アークロンの突力＋アークロン地下要塞の変換装置x2で作成",
+     "freshness": "時期不明"
+    }
+   ],
+   "basis": "Tale Wiki「Item/アクセサリー用装備/アーティファクト」表（レアドロップモンスター名／取得場所の列）"
+  },
+  {
+   "id": "item:missing:464c30ac87ae6cae",
+   "name": "†アークロンの突力 - リストア",
+   "acquisition": [
+    {
+     "method": "†アークロンの突力＋アークロン地下要塞の変換装置x2で作成",
+     "freshness": "時期不明"
+    }
+   ],
+   "basis": "Tale Wiki「Item/アクセサリー用装備/アーティファクト」表（レアドロップモンスター名／取得場所の列）"
+  },
+  {
+   "id": "item:missing:1775f2fc646528c9",
+   "name": "†アークロンの突力",
+   "acquisition": [
+    {
+     "method": "†プシーキーの突力 [リストア／ディフェンシオ／スピーディー]＋アークロン地下要塞の紋様x2で作成",
+     "freshness": "時期不明"
+    }
+   ],
+   "basis": "Tale Wiki「Item/アクセサリー用装備/アーティファクト」表（レアドロップモンスター名／取得場所の列）"
+  },
+  {
+   "id": "item:missing:6d91c72e71f22e4c",
+   "name": "†アークロンの魔力 - スピーディー",
+   "acquisition": [
+    {
+     "method": "†アークロンの魔力＋アークロン地下要塞の変換装置x2で作成",
+     "freshness": "時期不明"
+    }
+   ],
+   "basis": "Tale Wiki「Item/アクセサリー用装備/アーティファクト」表（レアドロップモンスター名／取得場所の列）"
+  },
+  {
+   "id": "item:missing:044d0816dce6c193",
+   "name": "†アークロンの魔力 - ディフェンシオ",
+   "acquisition": [
+    {
+     "method": "†アークロンの魔力＋アークロン地下要塞の変換装置x2で作成",
+     "freshness": "時期不明"
+    }
+   ],
+   "basis": "Tale Wiki「Item/アクセサリー用装備/アーティファクト」表（レアドロップモンスター名／取得場所の列）"
+  },
+  {
+   "id": "item:missing:c3691df90810cd2b",
+   "name": "†アークロンの魔力 - リストア",
+   "acquisition": [
+    {
+     "method": "†アークロンの魔力＋アークロン地下要塞の変換装置x2で作成",
+     "freshness": "時期不明"
+    }
+   ],
+   "basis": "Tale Wiki「Item/アクセサリー用装備/アーティファクト」表（レアドロップモンスター名／取得場所の列）"
+  },
+  {
+   "id": "item:missing:4cca2554d6c323ef",
+   "name": "†アークロンの魔力",
+   "acquisition": [
+    {
+     "method": "†プシーキーの魔力 [リストア／ディフェンシオ／スピーディー]＋アークロン地下要塞の紋様x2で作成",
+     "freshness": "時期不明"
+    }
+   ],
+   "basis": "Tale Wiki「Item/アクセサリー用装備/アーティファクト」表（レアドロップモンスター名／取得場所の列）"
+  },
+  {
+   "id": "item:missing:dc8c14f3aa7fc02f",
+   "name": "†アークロンの魔斬力 - スピーディー",
+   "acquisition": [
+    {
+     "method": "†アークロンの魔斬力＋アークロン地下要塞の変換装置x2で作成",
+     "freshness": "時期不明"
+    }
+   ],
+   "basis": "Tale Wiki「Item/アクセサリー用装備/アーティファクト」表（レアドロップモンスター名／取得場所の列）"
+  },
+  {
+   "id": "item:missing:8757122b19410ef6",
+   "name": "†アークロンの魔斬力 - ディフェンシオ",
+   "acquisition": [
+    {
+     "method": "†アークロンの魔斬力＋アークロン地下要塞の変換装置x2で作成",
+     "freshness": "時期不明"
+    }
+   ],
+   "basis": "Tale Wiki「Item/アクセサリー用装備/アーティファクト」表（レアドロップモンスター名／取得場所の列）"
+  },
+  {
+   "id": "item:missing:841e8cb3e983641f",
+   "name": "†アークロンの魔斬力 - リストア",
+   "acquisition": [
+    {
+     "method": "†アークロンの魔斬力＋アークロン地下要塞の変換装置x2で作成",
+     "freshness": "時期不明"
+    }
+   ],
+   "basis": "Tale Wiki「Item/アクセサリー用装備/アーティファクト」表（レアドロップモンスター名／取得場所の列）"
+  },
+  {
+   "id": "item:missing:864bdcd296636851",
+   "name": "†アークロンの魔斬力",
+   "acquisition": [
+    {
+     "method": "†プシーキーの魔斬力 [リストア／ディフェンシオ／スピーディー]＋アークロン地下要塞の紋様x2で作成",
+     "freshness": "時期不明"
+    }
+   ],
+   "basis": "Tale Wiki「Item/アクセサリー用装備/アーティファクト」表（レアドロップモンスター名／取得場所の列）"
+  },
+  {
+   "id": "item:missing:c4bfb9f88a1bc8f2",
+   "name": "†アークロンの魔防力 - スピーディー",
+   "acquisition": [
+    {
+     "method": "†アークロンの魔防力＋アークロン地下要塞の変換装置x2で作成",
+     "freshness": "時期不明"
+    }
+   ],
+   "basis": "Tale Wiki「Item/アクセサリー用装備/アーティファクト」表（レアドロップモンスター名／取得場所の列）"
+  },
+  {
+   "id": "item:missing:469d8d1b2e723aea",
+   "name": "†アークロンの魔防力 - ディフェンシオ",
+   "acquisition": [
+    {
+     "method": "†アークロンの魔防力＋アークロン地下要塞の変換装置x2で作成",
+     "freshness": "時期不明"
+    }
+   ],
+   "basis": "Tale Wiki「Item/アクセサリー用装備/アーティファクト」表（レアドロップモンスター名／取得場所の列）"
+  },
+  {
+   "id": "item:missing:67b3a1a77c2636df",
+   "name": "†アークロンの魔防力 - リストア",
+   "acquisition": [
+    {
+     "method": "†アークロンの魔防力＋アークロン地下要塞の変換装置x2で作成",
+     "freshness": "時期不明"
+    }
+   ],
+   "basis": "Tale Wiki「Item/アクセサリー用装備/アーティファクト」表（レアドロップモンスター名／取得場所の列）"
+  },
+  {
+   "id": "item:missing:d43e9b498e8ed7de",
+   "name": "†アークロンの魔防力",
+   "acquisition": [
+    {
+     "method": "†プシーキーの魔防力 [リストア／ディフェンシオ／スピーディー]＋アークロン地下要塞の紋様x2で作成",
+     "freshness": "時期不明"
+    }
+   ],
+   "basis": "Tale Wiki「Item/アクセサリー用装備/アーティファクト」表（レアドロップモンスター名／取得場所の列）"
+  },
+  {
+   "id": "item:missing:0e2e68533579a338",
+   "name": "†イエローメテオライト",
+   "acquisition": [
+    {
+     "method": "取得場所：レア",
+     "freshness": "時期不明"
+    }
+   ],
+   "basis": "Tale Wiki「Item/アクセサリー用装備/アーティファクト」表（レアドロップモンスター名／取得場所の列）"
+  },
+  {
+   "id": "item:missing:d2a4bcf8a7e7954f",
+   "name": "†イグニーの宝玉",
+   "acquisition": [
+    {
+     "method": "レアドロップ：イグニー(火の神殿・一般／ハード)",
+     "freshness": "時期不明"
+    }
+   ],
+   "basis": "Tale Wiki「Item/アクセサリー用装備/アーティファクト」表（レアドロップモンスター名／取得場所の列）"
+  },
+  {
+   "id": "item:missing:1c2c545009bc7a83",
+   "name": "†イグリムのスピネル",
+   "acquisition": [
+    {
+     "method": "レアドロップ：レイジ(火の神殿・一般／ハード)",
+     "freshness": "時期不明"
+    }
+   ],
+   "basis": "Tale Wiki「Item/アクセサリー用装備/アーティファクト」表（レアドロップモンスター名／取得場所の列）"
+  },
+  {
+   "id": "item:missing:5cef543afd6d47c9",
+   "name": "†イグリムの宝玉",
+   "acquisition": [
+    {
+     "method": "レアドロップ：イグニー(火の神殿・一般／ハード)",
+     "freshness": "時期不明"
+    }
+   ],
+   "basis": "Tale Wiki「Item/アクセサリー用装備/アーティファクト」表（レアドロップモンスター名／取得場所の列）"
+  },
+  {
+   "id": "item:missing:0ecaa2a2014cf284",
+   "name": "†イグリムの武魂",
+   "acquisition": [
+    {
+     "method": "レアドロップ：火の精霊(火の神殿・一般／ハード)",
+     "freshness": "時期不明"
+    }
+   ],
+   "basis": "Tale Wiki「Item/アクセサリー用装備/アーティファクト」表（レアドロップモンスター名／取得場所の列）"
+  },
+  {
+   "id": "item:missing:a8612de66f387fc2",
+   "name": "†インディラ",
+   "acquisition": [
+    {
+     "method": "取得場所：クラド",
+     "freshness": "時期不明"
+    }
+   ],
+   "basis": "Tale Wiki「Item/武器/魔杖」表（レアドロップモンスター名／取得場所の列）"
+  },
+  {
+   "id": "item:missing:79bc13784b3de1a5",
+   "name": "†ウィズのスタッフ",
+   "acquisition": [
+    {
+     "method": "取得場所：クエスト",
+     "freshness": "時期不明"
+    }
+   ],
+   "basis": "Tale Wiki「Item/武器/魔杖」表（レアドロップモンスター名／取得場所の列）"
+  },
+  {
+   "id": "item:missing:02e96b28419ab777",
+   "name": "†ウィズの水晶玉",
+   "acquisition": [
+    {
+     "method": "レアドロップ：ブリー(光の神殿・一般／ハード)",
+     "freshness": "時期不明"
+    }
+   ],
+   "basis": "Tale Wiki「Item/アクセサリー用装備/アーティファクト」表（レアドロップモンスター名／取得場所の列）"
+  },
+  {
+   "id": "item:missing:968f51d6ecd43bab",
+   "name": "†エアルのエキス",
+   "acquisition": [
+    {
+     "method": "レアドロップ：エアル(風の神殿・一般／ハード)",
+     "freshness": "時期不明"
+    }
+   ],
+   "basis": "Tale Wiki「Item/アクセサリー用装備/アーティファクト」表（レアドロップモンスター名／取得場所の列）"
+  },
+  {
+   "id": "item:missing:825c4044f17cc1eb",
+   "name": "†エンシェントキューブ",
+   "acquisition": [
+    {
+     "method": "レアドロップ：料理長レオ（シオカンヘイム・一般ボス）",
+     "freshness": "時期不明"
+    }
+   ],
+   "basis": "Tale Wiki「Item/アクセサリー用装備/アーティファクト」表（レアドロップモンスター名／取得場所の列）"
+  },
+  {
+   "id": "item:missing:dc2a29f1ea19b10f",
+   "name": "†エーテリアルチューブ(斬力) - ディフェンシオ",
+   "acquisition": [
+    {
+     "method": "エーテルオーブを†エーテリアルチューブ(斬力)に使用して作成",
+     "freshness": "時期不明"
+    }
+   ],
+   "basis": "Tale Wiki「Item/アクセサリー用装備/アーティファクト」表（レアドロップモンスター名／取得場所の列）"
+  },
+  {
+   "id": "item:missing:77b8a676049629ea",
+   "name": "†エーテリアルチューブ(斬力)",
+   "acquisition": [
+    {
+     "method": "錬金術師の試験管x2、錬金術師のエーテル注射器x2で作成",
+     "freshness": "時期不明"
+    }
+   ],
+   "basis": "Tale Wiki「Item/アクセサリー用装備/アーティファクト」表（レアドロップモンスター名／取得場所の列）"
+  },
+  {
+   "id": "item:missing:d03e784c0803993e",
+   "name": "†エーテリアルチューブ(物理力) - ディフェンシオ",
+   "acquisition": [
+    {
+     "method": "エーテルオーブを†エーテリアルチューブ(物理力)に使用して作成（取得場所：アップグレード）",
+     "freshness": "時期不明"
+    }
+   ],
+   "basis": "Tale Wiki「Item/アクセサリー用装備/アーティファクト」表（レアドロップモンスター名／取得場所の列）"
+  },
+  {
+   "id": "item:missing:7224441b4f5bd133",
+   "name": "†エーテリアルチューブ(物理力)",
+   "acquisition": [
+    {
+     "method": "錬金術師の試験管x2、錬金術師のエーテル注射器x2で作成",
+     "freshness": "時期不明"
+    }
+   ],
+   "basis": "Tale Wiki「Item/アクセサリー用装備/アーティファクト」表（レアドロップモンスター名／取得場所の列）"
+  },
+  {
+   "id": "item:missing:d7881c417857da48",
+   "name": "†エーテリアルチューブ(突力) - ディフェンシオ",
+   "acquisition": [
+    {
+     "method": "エーテルオーブを†エーテリアルチューブ(突力)に使用して作成（取得場所：アップグレード）",
+     "freshness": "時期不明"
+    }
+   ],
+   "basis": "Tale Wiki「Item/アクセサリー用装備/アーティファクト」表（レアドロップモンスター名／取得場所の列）"
+  },
+  {
+   "id": "item:missing:a9a16dcd08575e18",
+   "name": "†エーテリアルチューブ(突力)",
+   "acquisition": [
+    {
+     "method": "錬金術師の試験管x2、錬金術師のエーテル注射器x2で作成",
+     "freshness": "時期不明"
+    }
+   ],
+   "basis": "Tale Wiki「Item/アクセサリー用装備/アーティファクト」表（レアドロップモンスター名／取得場所の列）"
+  },
+  {
+   "id": "item:missing:1ad926082ffef6ae",
+   "name": "†エーテリアルチューブ(魔力) - ディフェンシオ",
+   "acquisition": [
+    {
+     "method": "エーテルオーブを†エーテリアルチューブ(魔力)に使用して作成（取得場所：アップグレード）",
+     "freshness": "時期不明"
+    }
+   ],
+   "basis": "Tale Wiki「Item/アクセサリー用装備/アーティファクト」表（レアドロップモンスター名／取得場所の列）"
+  },
+  {
+   "id": "item:missing:a0c60a92b537a696",
+   "name": "†エーテリアルチューブ(魔力)",
+   "acquisition": [
+    {
+     "method": "錬金術師の試験管x2、錬金術師のエーテル注射器x2で作成",
+     "freshness": "時期不明"
+    }
+   ],
+   "basis": "Tale Wiki「Item/アクセサリー用装備/アーティファクト」表（レアドロップモンスター名／取得場所の列）"
+  },
+  {
+   "id": "item:missing:01ee96d3cf00902b",
+   "name": "†エーテリアルチューブ(魔斬力) - ディフェンシオ",
+   "acquisition": [
+    {
+     "method": "エーテルオーブを†エーテリアルチューブ(魔斬力)に使用して作成（取得場所：アップグレード）",
+     "freshness": "時期不明"
+    }
+   ],
+   "basis": "Tale Wiki「Item/アクセサリー用装備/アーティファクト」表（レアドロップモンスター名／取得場所の列）"
+  },
+  {
+   "id": "item:missing:998d65e80c0bd03e",
+   "name": "†エーテリアルチューブ(魔斬力)",
+   "acquisition": [
+    {
+     "method": "錬金術師の試験管x2、錬金術師のエーテル注射器x2で作成",
+     "freshness": "時期不明"
+    }
+   ],
+   "basis": "Tale Wiki「Item/アクセサリー用装備/アーティファクト」表（レアドロップモンスター名／取得場所の列）"
+  },
+  {
+   "id": "item:missing:7cba3a2b0fb87c03",
+   "name": "†エーテリアルチューブ(魔防力) - ディフェンシオ",
+   "acquisition": [
+    {
+     "method": "エーテルオーブを†エーテリアルチューブ(魔防力)に使用して作成（取得場所：アップグレード）",
+     "freshness": "時期不明"
+    }
+   ],
+   "basis": "Tale Wiki「Item/アクセサリー用装備/アーティファクト」表（レアドロップモンスター名／取得場所の列）"
+  },
+  {
+   "id": "item:missing:8215148c0113a783",
+   "name": "†エーテリアルチューブ(魔防力)",
+   "acquisition": [
+    {
+     "method": "錬金術師の試験管x2、錬金術師のエーテル注射器x2で作成",
+     "freshness": "時期不明"
+    }
+   ],
+   "basis": "Tale Wiki「Item/アクセサリー用装備/アーティファクト」表（レアドロップモンスター名／取得場所の列）"
+  },
+  {
+   "id": "item:missing:d9e49ff951eba90f",
+   "name": "†オパールグリーンストーン",
+   "acquisition": [
+    {
+     "method": "取得場所：宝箱「風霜高潔」",
+     "freshness": "時期不明"
+    }
+   ],
+   "basis": "自実体性能補足の宝箱・報酬明記"
+  },
+  {
+   "id": "item:missing:3f641c1590a2e1ea",
+   "name": "†オールラウンド・オブ・スピーディー",
+   "acquisition": [
+    {
+     "method": "†オールラウンド・オブ・アカド＋金冠装飾x5で作成",
+     "freshness": "時期不明"
+    }
+   ],
+   "basis": "Tale Wiki「Item/アクセサリー用装備/アーティファクト」表（レアドロップモンスター名／取得場所の列）"
+  },
+  {
+   "id": "item:missing:9f021f739c96c70b",
+   "name": "†オールラウンド・オブ・ディフェンシオ",
+   "acquisition": [
+    {
+     "method": "†オールラウンド・オブ・アカド＋金冠装飾x5で作成",
+     "freshness": "時期不明"
+    }
+   ],
+   "basis": "Tale Wiki「Item/アクセサリー用装備/アーティファクト」表（レアドロップモンスター名／取得場所の列）"
+  },
+  {
+   "id": "item:missing:fc8197f7e9038482",
+   "name": "†オールラウンド・オブ・リストア",
+   "acquisition": [
+    {
+     "method": "†オールラウンド・オブ・アカド＋金冠装飾x5で作成",
+     "freshness": "時期不明"
+    }
+   ],
+   "basis": "Tale Wiki「Item/アクセサリー用装備/アーティファクト」表（レアドロップモンスター名／取得場所の列）"
+  },
+  {
+   "id": "item:missing:dceb811f84fd1b25",
+   "name": "†カッセルの魔石",
+   "acquisition": [
+    {
+     "method": "レアドロップ：ロキ(土の神殿・一般／ハード)",
+     "freshness": "時期不明"
+    }
+   ],
+   "basis": "Tale Wiki「Item/アクセサリー用装備/アーティファクト」表（レアドロップモンスター名／取得場所の列）"
+  },
+  {
+   "id": "item:missing:80e14ade3f5f2883",
+   "name": "†カンナと一緒に！",
+   "acquisition": [],
+   "gapReason": "取得場所欄にはコラボイベント名だけが書かれ、現行の入手可否の明記がない",
+   "resolution": "unresolved"
+  },
+  {
+   "id": "item:missing:d97c830506fc1527",
+   "name": "†カースの黒曜石",
+   "acquisition": [
+    {
+     "method": "レアドロップ：カース(闇の神殿・一般／ハード)",
+     "freshness": "時期不明"
+    }
+   ],
+   "basis": "Tale Wiki「Item/アクセサリー用装備/アーティファクト」表（レアドロップモンスター名／取得場所の列）"
+  },
+  {
+   "id": "item:missing:8c05bc42661ee061",
+   "name": "†キングオブライオン",
+   "acquisition": [
+    {
+     "method": "レアドロップ：オーディン（シオカンヘイム・一般ボス）",
+     "freshness": "時期不明"
+    }
+   ],
+   "basis": "Tale Wiki「Item/アクセサリー用装備/アーティファクト」表（レアドロップモンスター名／取得場所の列）"
+  },
+  {
+   "id": "item:missing:449be57c4961a3ef",
+   "name": "†クラウンオブカンカラ",
+   "acquisition": [
+    {
+     "method": "レアドロップ：拷問官クロウ(シオカンヘイム・ハードボス)",
+     "freshness": "時期不明"
+    }
+   ],
+   "basis": "Tale Wiki「Item/アクセサリー用装備/アーティファクト」表（レアドロップモンスター名／取得場所の列）"
+  },
+  {
+   "id": "item:missing:4b10aa2435ab5128",
+   "name": "†グリーの黒曜石",
+   "acquisition": [
+    {
+     "method": "レアドロップ：グリー(闇の神殿・一般／ハード)",
+     "freshness": "時期不明"
+    }
+   ],
+   "basis": "Tale Wiki「Item/アクセサリー用装備/アーティファクト」表（レアドロップモンスター名／取得場所の列）"
+  },
+  {
+   "id": "item:missing:33e467e4016d1aa6",
+   "name": "†グレシアの心臓",
+   "acquisition": [
+    {
+     "method": "レアドロップ：神殿曜日ボス報酬箱",
+     "freshness": "時期不明"
+    }
+   ],
+   "basis": "Tale Wiki「Item/アクセサリー用装備/アーティファクト」表（レアドロップモンスター名／取得場所の列）"
+  },
+  {
+   "id": "item:missing:f5e0f4f9a44d5927",
+   "name": "†ゲイルのエキス",
+   "acquisition": [
+    {
+     "method": "レアドロップ：ブリッサ(風の神殿・一般／ハード)",
+     "freshness": "時期不明"
+    }
+   ],
+   "basis": "Tale Wiki「Item/アクセサリー用装備/アーティファクト」表（レアドロップモンスター名／取得場所の列）"
+  },
+  {
+   "id": "item:missing:82d971111796bd12",
+   "name": "†コボルト族のトーテム",
+   "acquisition": [
+    {
+     "method": "レアドロップ：カルデシー(デリンセヒル地下5階ノーマル)",
+     "freshness": "時期不明"
+    }
+   ],
+   "basis": "Tale Wiki「Item/アクセサリー用装備/アーティファクト」表（レアドロップモンスター名／取得場所の列）"
+  },
+  {
+   "id": "item:missing:4fbe82280184034a",
+   "name": "†コボルト族の偶像",
+   "acquisition": [
+    {
+     "method": "レアドロップ：ガラコシー(デリンセヒル地下3階ノーマル)",
+     "freshness": "時期不明"
+    }
+   ],
+   "basis": "Tale Wiki「Item/アクセサリー用装備/アーティファクト」表（レアドロップモンスター名／取得場所の列）"
+  },
+  {
+   "id": "item:missing:5cf66d2dd1c6f25e",
+   "name": "†コームオブローズフラワー",
+   "acquisition": [
+    {
+     "method": "レアドロップ：執行人アンク(シオカンヘイム・ハードボス)",
+     "freshness": "時期不明"
+    }
+   ],
+   "basis": "Tale Wiki「Item/アクセサリー用装備/アーティファクト」表（レアドロップモンスター名／取得場所の列）"
+  },
+  {
+   "id": "item:missing:2583215087e68ab6",
+   "name": "†ゴッドオブバース",
+   "acquisition": [
+    {
+     "method": "レアドロップ：酔っ払いバルド（シオカンヘイム・一般ボス）",
+     "freshness": "時期不明"
+    }
+   ],
+   "basis": "Tale Wiki「Item/アクセサリー用装備/アーティファクト」表（レアドロップモンスター名／取得場所の列）"
+  },
+  {
+   "id": "item:missing:d9ef9325b50b7778",
+   "name": "†ゴルゴニア千年氷河",
+   "acquisition": [
+    {
+     "method": "レアドロップ：暴食巨大マウス(シオカンヘイム・ハードボス)",
+     "freshness": "時期不明"
+    }
+   ],
+   "basis": "Tale Wiki「Item/アクセサリー用装備/アーティファクト」表（レアドロップモンスター名／取得場所の列）"
+  },
+  {
+   "id": "item:missing:81309a04b3032eed",
+   "name": "†サンスル神の彫刻像",
+   "acquisition": [
+    {
+     "method": "レアドロップ：捕らわれたスカーブロウ(デリンセヒル地下1階ハード)",
+     "freshness": "時期不明"
+    }
+   ],
+   "basis": "Tale Wiki「Item/アクセサリー用装備/アーティファクト」表（レアドロップモンスター名／取得場所の列）"
+  },
+  {
+   "id": "item:missing:cf09bb84f7e74032",
+   "name": "†サンスル経典",
+   "acquisition": [
+    {
+     "method": "取得場所：レア",
+     "freshness": "時期不明"
+    }
+   ],
+   "basis": "Tale Wiki「Item/アクセサリー用装備/アーティファクト」表（レアドロップモンスター名／取得場所の列）"
+  },
+  {
+   "id": "item:missing:d7634c363b8ed65f",
+   "name": "†シェンのアンケロシナ",
+   "acquisition": [
+    {
+     "method": "取得場所：カーディフ",
+     "freshness": "時期不明"
+    }
+   ],
+   "basis": "Tale Wiki「Item/武器/魔杖」表（レアドロップモンスター名／取得場所の列）"
+  },
+  {
+   "id": "item:missing:6c12ea54c4111c4b",
+   "name": "†シェンの天使の杖",
+   "acquisition": [
+    {
+     "method": "取得場所：カーディフ",
+     "freshness": "時期不明"
+    }
+   ],
+   "basis": "Tale Wiki「Item/武器/魔杖」表（レアドロップモンスター名／取得場所の列）"
+  },
+  {
+   "id": "item:missing:e1e07de925149678",
+   "name": "†シグナルオブハガル",
+   "acquisition": [
+    {
+     "method": "レアドロップ：司書ゴンプ（シオカンヘイム・一般ボス）",
+     "freshness": "時期不明"
+    }
+   ],
+   "basis": "Tale Wiki「Item/アクセサリー用装備/アーティファクト」表（レアドロップモンスター名／取得場所の列）"
+  },
+  {
+   "id": "item:missing:0167810e03c9d0cf",
+   "name": "†スタンプのスタッフ",
+   "acquisition": [
+    {
+     "method": "取得場所：クエスト",
+     "freshness": "時期不明"
+    }
+   ],
+   "basis": "Tale Wiki「Item/武器/魔杖」表（レアドロップモンスター名／取得場所の列）"
+  },
+  {
+   "id": "item:missing:1f8499f8b7f975f6",
+   "name": "†スティンガー・オブ・スピーディー",
+   "acquisition": [
+    {
+     "method": "†スティンガー・オブ・アカド＋金冠装飾x5で作成",
+     "freshness": "時期不明"
+    }
+   ],
+   "basis": "Tale Wiki「Item/アクセサリー用装備/アーティファクト」表（レアドロップモンスター名／取得場所の列）"
+  },
+  {
+   "id": "item:missing:6a2af364d2d77193",
+   "name": "†スティンガー・オブ・ディフェンシオ",
+   "acquisition": [
+    {
+     "method": "†スティンガー・オブ・アカド＋金冠装飾x5で作成",
+     "freshness": "時期不明"
+    }
+   ],
+   "basis": "Tale Wiki「Item/アクセサリー用装備/アーティファクト」表（レアドロップモンスター名／取得場所の列）"
+  },
+  {
+   "id": "item:missing:f54fc5a3eb4061a8",
+   "name": "†スティンガー・オブ・リストア",
+   "acquisition": [
+    {
+     "method": "†スティンガー・オブ・アカド＋金冠装飾x5で作成",
+     "freshness": "時期不明"
+    }
+   ],
+   "basis": "Tale Wiki「Item/アクセサリー用装備/アーティファクト」表（レアドロップモンスター名／取得場所の列）"
+  },
+  {
+   "id": "item:missing:0fec59ade7d021b3",
+   "name": "†スノーアクアマリン",
+   "acquisition": [
+    {
+     "method": "レアドロップ：狂乱のエソッス（シオカンヘイム・一般ボス）",
+     "freshness": "時期不明"
+    }
+   ],
+   "basis": "Tale Wiki「Item/アクセサリー用装備/アーティファクト」表（レアドロップモンスター名／取得場所の列）"
+  },
+  {
+   "id": "item:missing:90924dfc722ce774",
+   "name": "†スノーエメラルド",
+   "acquisition": [
+    {
+     "method": "レアドロップ：三つ首の監獄犬(シオカンヘイム・ハードボス)",
+     "freshness": "時期不明"
+    }
+   ],
+   "basis": "Tale Wiki「Item/アクセサリー用装備/アーティファクト」表（レアドロップモンスター名／取得場所の列）"
+  },
+  {
+   "id": "item:missing:72434651364deaca",
+   "name": "†スノーサファイア",
+   "acquisition": [
+    {
+     "method": "レアドロップ：フェンリル(シオカンヘイム・ハードボス)",
+     "freshness": "時期不明"
+    }
+   ],
+   "basis": "Tale Wiki「Item/アクセサリー用装備/アーティファクト」表（レアドロップモンスター名／取得場所の列）"
+  },
+  {
+   "id": "item:missing:615839cfdabbeb13",
+   "name": "†スノースピネル",
+   "acquisition": [
+    {
+     "method": "レアドロップ：狂乱のエソッス(シオカンヘイム・ハードボス)",
+     "freshness": "時期不明"
+    }
+   ],
+   "basis": "Tale Wiki「Item/アクセサリー用装備/アーティファクト」表（レアドロップモンスター名／取得場所の列）"
+  },
+  {
+   "id": "item:missing:38611a361f09d8db",
+   "name": "†スノートパーズ",
+   "acquisition": [
+    {
+     "method": "レアドロップ：囚人バルバロル(シオカンヘイム・ハードボス)",
+     "freshness": "時期不明"
+    }
+   ],
+   "basis": "Tale Wiki「Item/アクセサリー用装備/アーティファクト」表（レアドロップモンスター名／取得場所の列）"
+  },
+  {
+   "id": "item:missing:8b5fb4acc33fd28d",
+   "name": "†スピリットオブライオン",
+   "acquisition": [
+    {
+     "method": "レアドロップ：囚人バルバロル（シオカンヘイム・一般ボス）",
+     "freshness": "時期不明"
+    }
+   ],
+   "basis": "Tale Wiki「Item/アクセサリー用装備/アーティファクト」表（レアドロップモンスター名／取得場所の列）"
+  },
+  {
+   "id": "item:missing:e008911551706fe0",
+   "name": "†スラッシャー・オブ・スピーディー",
+   "acquisition": [
+    {
+     "method": "†スラッシャー・オブ・アカド＋金冠装飾x5で作成",
+     "freshness": "時期不明"
+    }
+   ],
+   "basis": "Tale Wiki「Item/アクセサリー用装備/アーティファクト」表（レアドロップモンスター名／取得場所の列）"
+  },
+  {
+   "id": "item:missing:06b3371bc5a0279e",
+   "name": "†スラッシャー・オブ・ディフェンシオ",
+   "acquisition": [
+    {
+     "method": "†スラッシャー・オブ・アカド＋金冠装飾x5で作成",
+     "freshness": "時期不明"
+    }
+   ],
+   "basis": "Tale Wiki「Item/アクセサリー用装備/アーティファクト」表（レアドロップモンスター名／取得場所の列）"
+  },
+  {
+   "id": "item:missing:231363dc992e49fa",
+   "name": "†スラッシャー・オブ・リストア",
+   "acquisition": [
+    {
+     "method": "†スラッシャー・オブ・アカド＋金冠装飾x5で作成",
+     "freshness": "時期不明"
+    }
+   ],
+   "basis": "Tale Wiki「Item/アクセサリー用装備/アーティファクト」表（レアドロップモンスター名／取得場所の列）"
+  },
+  {
+   "id": "item:missing:b7641098e1ba42b0",
+   "name": "†セイラアガタ",
+   "acquisition": [
+    {
+     "method": "合成で作成",
+     "freshness": "時期不明"
+    }
+   ],
+   "basis": "Tale Wiki「Item/武器/クロー」表（レアドロップモンスター名／取得場所の列）"
+  },
+  {
+   "id": "item:missing:85798fdd7a92f861",
+   "name": "†セイラディアマンセプター",
+   "acquisition": [
+    {
+     "method": "合成で作成",
+     "freshness": "時期不明"
+    }
+   ],
+   "basis": "Tale Wiki「Item/武器/セプター」表（レアドロップモンスター名／取得場所の列）"
+  },
+  {
+   "id": "item:missing:56bc1b063aa71f26",
+   "name": "†セイラハルペ",
+   "acquisition": [
+    {
+     "method": "合成で作成",
+     "freshness": "時期不明"
+    }
+   ],
+   "basis": "Tale Wiki「Item/武器/刀」表（レアドロップモンスター名／取得場所の列）"
+  },
+  {
+   "id": "item:missing:ca4412ac3c815f51",
+   "name": "†セイラマグナ",
+   "acquisition": [
+    {
+     "method": "合成で作成",
+     "freshness": "時期不明"
+    }
+   ],
+   "basis": "Tale Wiki「Item/武器/大剣」表（レアドロップモンスター名／取得場所の列）"
+  },
+  {
+   "id": "item:missing:d22233cfc6da56b3",
+   "name": "†セイラ天使の杖",
+   "acquisition": [
+    {
+     "method": "合成で作成",
+     "freshness": "時期不明"
+    }
+   ],
+   "basis": "Tale Wiki「Item/武器/魔杖」表（レアドロップモンスター名／取得場所の列）"
+  },
+  {
+   "id": "item:missing:f7cc333992aab157",
+   "name": "†セイラ尖月剣",
+   "acquisition": [
+    {
+     "method": "合成で作成",
+     "freshness": "時期不明"
+    }
+   ],
+   "basis": "Tale Wiki「Item/武器/スモールソード」表（レアドロップモンスター名／取得場所の列）"
+  },
+  {
+   "id": "item:missing:208ed0bb8601c852",
+   "name": "†セイラ水晶",
+   "acquisition": [
+    {
+     "method": "合成で作成",
+     "freshness": "時期不明"
+    }
+   ],
+   "basis": "Tale Wiki「Item/武器/聖杖」表（レアドロップモンスター名／取得場所の列）"
+  },
+  {
+   "id": "item:missing:49ccce7bd90ad6f8",
+   "name": "†セレストブルーストーン",
+   "acquisition": [
+    {
+     "method": "取得場所：宝箱「風光明媚」",
+     "freshness": "時期不明"
+    }
+   ],
+   "basis": "自実体性能補足の宝箱・報酬明記"
+  },
+  {
+   "id": "item:missing:895c260476375789",
+   "name": "†ダイダロスウイング(要インクリ)",
+   "acquisition": [],
+   "gapReason": "材料表記・属性表記の再判定",
+   "resolution": "notation",
+   "resolutionNote": "合成材料としての条件表記（要インクリ）であり、実体は†ダイダロスウイングです。"
+  },
+  {
+   "id": "item:missing:55878a7b6dbad9af",
+   "name": "†ダークストーカーの黒曜石",
+   "acquisition": [
+    {
+     "method": "レアドロップ：グリー(闇の神殿・一般／ハード)",
+     "freshness": "時期不明"
+    }
+   ],
+   "basis": "Tale Wiki「Item/アクセサリー用装備/アーティファクト」表（レアドロップモンスター名／取得場所の列）"
+  },
+  {
+   "id": "item:missing:0551a1c7d3a9d238",
+   "name": "†チェリーピンクストーン",
+   "acquisition": [
+    {
+     "method": "取得場所：宝箱「行雲流水」",
+     "freshness": "時期不明"
+    }
+   ],
+   "basis": "自実体性能補足の宝箱・報酬明記"
+  },
+  {
+   "id": "item:missing:ddd31eb08bb7d0fb",
+   "name": "†ツイゲルのエキス",
+   "acquisition": [
+    {
+     "method": "レアドロップ：エアル(風の神殿・一般／ハード)",
+     "freshness": "時期不明"
+    }
+   ],
+   "basis": "Tale Wiki「Item/アクセサリー用装備/アーティファクト」表（レアドロップモンスター名／取得場所の列）"
+  },
+  {
+   "id": "item:missing:ef7a0c4dc8001a47",
+   "name": "†テイルズ戦隊★グリーン",
+   "acquisition": [
+    {
+     "method": "取得場所：宝箱「火樹銀花」",
+     "freshness": "時期不明"
+    }
+   ],
+   "basis": "自実体性能補足の宝箱・報酬明記"
+  },
+  {
+   "id": "item:missing:91134433f9ac1c3a",
+   "name": "†テイルズ戦隊★ピンク",
+   "acquisition": [
+    {
+     "method": "取得場所：宝箱「風光明媚」",
+     "freshness": "時期不明"
+    }
+   ],
+   "basis": "自実体性能補足の宝箱・報酬明記"
+  },
+  {
+   "id": "item:missing:e4a96927b834489d",
+   "name": "†テイルズ戦隊★ブルー",
+   "acquisition": [
+    {
+     "method": "取得場所：宝箱「行雲流水」",
+     "freshness": "時期不明"
+    }
+   ],
+   "basis": "自実体性能補足の宝箱・報酬明記"
+  },
+  {
+   "id": "item:missing:10308e9eeb9b6bf5",
+   "name": "†ディヴァイン・オブ・スピーディー",
+   "acquisition": [
+    {
+     "method": "†ディヴァイン・オブ・アカド＋金冠装飾x5で作成",
+     "freshness": "時期不明"
+    }
+   ],
+   "basis": "Tale Wiki「Item/アクセサリー用装備/アーティファクト」表（レアドロップモンスター名／取得場所の列）"
+  },
+  {
+   "id": "item:missing:4271dd51dfb0942a",
+   "name": "†ディヴァイン・オブ・ディフェンシオ",
+   "acquisition": [
+    {
+     "method": "†ディヴァイン・オブ・アカド＋金冠装飾x5で作成",
+     "freshness": "時期不明"
+    }
+   ],
+   "basis": "Tale Wiki「Item/アクセサリー用装備/アーティファクト」表（レアドロップモンスター名／取得場所の列）"
+  },
+  {
+   "id": "item:missing:e25234cf66346a01",
+   "name": "†ディヴァイン・オブ・リストア",
+   "acquisition": [
+    {
+     "method": "†ディヴァイン・オブ・アカド＋金冠装飾x5で作成",
+     "freshness": "時期不明"
+    }
+   ],
+   "basis": "Tale Wiki「Item/アクセサリー用装備/アーティファクト」表（レアドロップモンスター名／取得場所の列）"
+  },
+  {
+   "id": "item:missing:d00397d0b8a22fc5",
+   "name": "†デスの黒曜石",
+   "acquisition": [
+    {
+     "method": "レアドロップ：カース(闇の神殿・一般／ハード)",
+     "freshness": "時期不明"
+    }
+   ],
+   "basis": "Tale Wiki「Item/アクセサリー用装備/アーティファクト」表（レアドロップモンスター名／取得場所の列）"
+  },
+  {
+   "id": "item:missing:65e8b04560c84330",
+   "name": "†トレジャーハンターの石像",
+   "acquisition": [
+    {
+     "method": "レアドロップ：剣闘士スパルタン（シオカンヘイム・一般ボス）",
+     "freshness": "時期不明"
+    }
+   ],
+   "basis": "Tale Wiki「Item/アクセサリー用装備/アーティファクト」表（レアドロップモンスター名／取得場所の列）"
+  },
+  {
+   "id": "item:missing:ff6b957a0a828602",
+   "name": "†ナイトスカーフ",
+   "acquisition": [],
+   "gapReason": "備考には期間中のVISAカード入会特典だけが書かれ、現行の入手可否の明記がない",
+   "resolution": "unresolved"
+  },
+  {
+   "id": "item:missing:874b7fea6b31557b",
+   "name": "†ネイチャーオブライオン",
+   "acquisition": [
+    {
+     "method": "レアドロップ：エレメンタルソウル(シオカンヘイム・ハードボス)",
+     "freshness": "時期不明"
+    }
+   ],
+   "basis": "Tale Wiki「Item/アクセサリー用装備/アーティファクト」表（レアドロップモンスター名／取得場所の列）"
+  },
+  {
+   "id": "item:missing:4402a8c76fd93a90",
+   "name": "†ノアの魔石",
+   "acquisition": [
+    {
+     "method": "レアドロップ：ロキ(土の神殿・一般／ハード)",
+     "freshness": "時期不明"
+    }
+   ],
+   "basis": "Tale Wiki「Item/アクセサリー用装備/アーティファクト」表（レアドロップモンスター名／取得場所の列）"
+  },
+  {
+   "id": "item:missing:7a8e45c3f5462c92",
+   "name": "†バハムートのスピネル",
+   "acquisition": [
+    {
+     "method": "レアドロップ：レイジ(火の神殿・一般／ハード)",
+     "freshness": "時期不明"
+    }
+   ],
+   "basis": "Tale Wiki「Item/アクセサリー用装備/アーティファクト」表（レアドロップモンスター名／取得場所の列）"
+  },
+  {
+   "id": "item:missing:ea5b6cb08a5a591c",
+   "name": "†ピケルの武魂",
+   "acquisition": [
+    {
+     "method": "レアドロップ：火の精霊(火の神殿・一般／ハード)",
+     "freshness": "時期不明"
+    }
+   ],
+   "basis": "Tale Wiki「Item/アクセサリー用装備/アーティファクト」表（レアドロップモンスター名／取得場所の列）"
+  },
+  {
+   "id": "item:missing:9291929bbc93aabe",
+   "name": "†フェアリーウィングx1(合成3以下)",
+   "acquisition": [],
+   "gapReason": "材料表記・属性表記の再判定",
+   "resolution": "notation",
+   "resolutionNote": "合成材料としての条件表記（合成3以下）であり、実体は†フェアリーウィングです。"
+  },
+  {
+   "id": "item:missing:03d1cbb00bb611ce",
+   "name": "†フォースオブライオン",
+   "acquisition": [
+    {
+     "method": "レアドロップ：世界樹レラド(シオカンヘイム・ハードボス)",
+     "freshness": "時期不明"
+    }
+   ],
+   "basis": "Tale Wiki「Item/アクセサリー用装備/アーティファクト」表（レアドロップモンスター名／取得場所の列）"
+  },
+  {
+   "id": "item:missing:0e76bfb01b553887",
+   "name": "†フォービアの黒曜石",
+   "acquisition": [
+    {
+     "method": "レアドロップ：グリー(闇の神殿・一般／ハード)",
+     "freshness": "時期不明"
+    }
+   ],
+   "basis": "Tale Wiki「Item/アクセサリー用装備/アーティファクト」表（レアドロップモンスター名／取得場所の列）"
+  },
+  {
+   "id": "item:missing:18f8b438b3cf6f38",
+   "name": "†フレアの宝玉",
+   "acquisition": [
+    {
+     "method": "レアドロップ：イグニー(火の神殿・一般／ハード)",
+     "freshness": "時期不明"
+    }
+   ],
+   "basis": "Tale Wiki「Item/アクセサリー用装備/アーティファクト」表（レアドロップモンスター名／取得場所の列）"
+  },
+  {
+   "id": "item:missing:ca2a0070cc1bb0f3",
+   "name": "†ブリザードホーンの牙",
+   "acquisition": [
+    {
+     "method": "レアドロップ：執行人アンク（シオカンヘイム・一般ボス）",
+     "freshness": "時期不明"
+    }
+   ],
+   "basis": "Tale Wiki「Item/アクセサリー用装備/アーティファクト」表（レアドロップモンスター名／取得場所の列）"
+  },
+  {
+   "id": "item:missing:55eae9c8e0d24c9c",
+   "name": "†ブリッサのエキス",
+   "acquisition": [
+    {
+     "method": "レアドロップ：ブリッサ(風の神殿・一般／ハード)",
+     "freshness": "時期不明"
+    }
+   ],
+   "basis": "Tale Wiki「Item/アクセサリー用装備/アーティファクト」表（レアドロップモンスター名／取得場所の列）"
+  },
+  {
+   "id": "item:missing:e1c248a0f4c6916c",
+   "name": "†ブリーズのエキス",
+   "acquisition": [
+    {
+     "method": "レアドロップ：ブリッサ(風の神殿・一般／ハード)",
+     "freshness": "時期不明"
+    }
+   ],
+   "basis": "Tale Wiki「Item/アクセサリー用装備/アーティファクト」表（レアドロップモンスター名／取得場所の列）"
+  },
+  {
+   "id": "item:missing:1644f1808f1d4143",
+   "name": "†ブレイブオブライオン",
+   "acquisition": [
+    {
+     "method": "レアドロップ：ポルギネ(シオカンヘイム・ハードボス)",
+     "freshness": "時期不明"
+    }
+   ],
+   "basis": "Tale Wiki「Item/アクセサリー用装備/アーティファクト」表（レアドロップモンスター名／取得場所の列）"
+  },
+  {
+   "id": "item:missing:b06baa47e7cd52d0",
+   "name": "†ブーゲンビリアストーン",
+   "acquisition": [
+    {
+     "method": "取得場所：宝箱「火樹銀花」",
+     "freshness": "時期不明"
+    }
+   ],
+   "basis": "自実体性能補足の宝箱・報酬明記"
+  },
+  {
+   "id": "item:missing:d41002700c40d772",
+   "name": "†プシーキーの全能 - スピーディー",
+   "acquisition": [
+    {
+     "method": "†プシーキーの全能＋ピンクダイアモンドで作成",
+     "freshness": "時期不明"
+    }
+   ],
+   "basis": "Tale Wiki「Item/アクセサリー用装備/アーティファクト」表（レアドロップモンスター名／取得場所の列）"
+  },
+  {
+   "id": "item:missing:60bd3990f2909af8",
+   "name": "†プシーキーの全能 - ディフェンシオ",
+   "acquisition": [
+    {
+     "method": "†プシーキーの全能＋ピンクダイアモンドで作成",
+     "freshness": "時期不明"
+    }
+   ],
+   "basis": "Tale Wiki「Item/アクセサリー用装備/アーティファクト」表（レアドロップモンスター名／取得場所の列）"
+  },
+  {
+   "id": "item:missing:7e1a6367c77929cb",
+   "name": "†プシーキーの全能 - リストア",
+   "acquisition": [
+    {
+     "method": "†プシーキーの全能＋ピンクダイアモンドで作成",
+     "freshness": "時期不明"
+    }
+   ],
+   "basis": "Tale Wiki「Item/アクセサリー用装備/アーティファクト」表（レアドロップモンスター名／取得場所の列）"
+  },
+  {
+   "id": "item:missing:3ed39964d6267c71",
+   "name": "†プシーキーの全能",
+   "acquisition": [
+    {
+     "method": "†オールラウンド・オブ・[リストア／ディフェンシオ／スピーディー]＋カルセドニーx2で作成",
+     "freshness": "時期不明"
+    }
+   ],
+   "basis": "Tale Wiki「Item/アクセサリー用装備/アーティファクト」表（レアドロップモンスター名／取得場所の列）"
+  },
+  {
+   "id": "item:missing:c804268302cbbd92",
+   "name": "†プシーキーの力 - スピーディー",
+   "acquisition": [
+    {
+     "method": "†プシーキーの力＋ピンクダイアモンドで作成",
+     "freshness": "時期不明"
+    }
+   ],
+   "basis": "Tale Wiki「Item/アクセサリー用装備/アーティファクト」表（レアドロップモンスター名／取得場所の列）"
+  },
+  {
+   "id": "item:missing:3787a2051f5c340c",
+   "name": "†プシーキーの力 - ディフェンシオ",
+   "acquisition": [
+    {
+     "method": "†プシーキーの力＋ピンクダイアモンドで作成",
+     "freshness": "時期不明"
+    }
+   ],
+   "basis": "Tale Wiki「Item/アクセサリー用装備/アーティファクト」表（レアドロップモンスター名／取得場所の列）"
+  },
+  {
+   "id": "item:missing:ff22764f4b9dfbb9",
+   "name": "†プシーキーの力 - リストア",
+   "acquisition": [
+    {
+     "method": "†プシーキーの力＋ピンクダイアモンドで作成",
+     "freshness": "時期不明"
+    }
+   ],
+   "basis": "Tale Wiki「Item/アクセサリー用装備/アーティファクト」表（レアドロップモンスター名／取得場所の列）"
+  },
+  {
+   "id": "item:missing:abd9d08c16c78785",
+   "name": "†プシーキーの力",
+   "acquisition": [
+    {
+     "method": "†アカド・オブ・[リストア／ディフェンシオ／スピーディー]＋カルセドニーx2で作成",
+     "freshness": "時期不明"
+    }
+   ],
+   "basis": "Tale Wiki「Item/アクセサリー用装備/アーティファクト」表（レアドロップモンスター名／取得場所の列）"
+  },
+  {
+   "id": "item:missing:626211855266e6e3",
+   "name": "†プシーキーの斬力 - スピーディー",
+   "acquisition": [
+    {
+     "method": "†プシーキーの斬力＋ピンクダイアモンドで作成",
+     "freshness": "時期不明"
+    }
+   ],
+   "basis": "Tale Wiki「Item/アクセサリー用装備/アーティファクト」表（レアドロップモンスター名／取得場所の列）"
+  },
+  {
+   "id": "item:missing:6c4ebad8a511c843",
+   "name": "†プシーキーの斬力 - ディフェンシオ",
+   "acquisition": [
+    {
+     "method": "†プシーキーの斬力＋ピンクダイアモンドで作成",
+     "freshness": "時期不明"
+    }
+   ],
+   "basis": "Tale Wiki「Item/アクセサリー用装備/アーティファクト」表（レアドロップモンスター名／取得場所の列）"
+  },
+  {
+   "id": "item:missing:b4eac839c4396281",
+   "name": "†プシーキーの斬力 - リストア",
+   "acquisition": [
+    {
+     "method": "†プシーキーの斬力＋ピンクダイアモンドで作成",
+     "freshness": "時期不明"
+    }
+   ],
+   "basis": "Tale Wiki「Item/アクセサリー用装備/アーティファクト」表（レアドロップモンスター名／取得場所の列）"
+  },
+  {
+   "id": "item:missing:09932c0de7655b25",
+   "name": "†プシーキーの斬力",
+   "acquisition": [
+    {
+     "method": "†スラッシャー・オブ・[リストア／ディフェンシオ／スピーディー]＋カルセドニーx2で作成",
+     "freshness": "時期不明"
+    }
+   ],
+   "basis": "Tale Wiki「Item/アクセサリー用装備/アーティファクト」表（レアドロップモンスター名／取得場所の列）"
+  },
+  {
+   "id": "item:missing:1233cb696682c246",
+   "name": "†プシーキーの物理力 - スピーディー",
+   "acquisition": [
+    {
+     "method": "†プシーキーの物理力＋ピンクダイアモンドで作成",
+     "freshness": "時期不明"
+    }
+   ],
+   "basis": "Tale Wiki「Item/アクセサリー用装備/アーティファクト」表（レアドロップモンスター名／取得場所の列）"
+  },
+  {
+   "id": "item:missing:48814ef028970f17",
+   "name": "†プシーキーの物理力 - ディフェンシオ",
+   "acquisition": [
+    {
+     "method": "†プシーキーの物理力＋ピンクダイアモンドで作成",
+     "freshness": "時期不明"
+    }
+   ],
+   "basis": "Tale Wiki「Item/アクセサリー用装備/アーティファクト」表（レアドロップモンスター名／取得場所の列）"
+  },
+  {
+   "id": "item:missing:78bfb4b8b4f2d47c",
+   "name": "†プシーキーの物理力 - リストア",
+   "acquisition": [
+    {
+     "method": "†プシーキーの物理力＋ピンクダイアモンドで作成",
+     "freshness": "時期不明"
+    }
+   ],
+   "basis": "Tale Wiki「Item/アクセサリー用装備/アーティファクト」表（レアドロップモンスター名／取得場所の列）"
+  },
+  {
+   "id": "item:missing:979fcd40bd01d62f",
+   "name": "†プシーキーの物理力",
+   "acquisition": [
+    {
+     "method": "†アタッカー・オブ・[リストア／ディフェンシオ／スピーディー]＋カルセドニーx2で作成",
+     "freshness": "時期不明"
+    }
+   ],
+   "basis": "Tale Wiki「Item/アクセサリー用装備/アーティファクト」表（レアドロップモンスター名／取得場所の列）"
+  },
+  {
+   "id": "item:missing:63e388f07bed4407",
+   "name": "†プシーキーの突力 - スピーディー",
+   "acquisition": [
+    {
+     "method": "†プシーキーの突力＋ピンクダイアモンドで作成",
+     "freshness": "時期不明"
+    }
+   ],
+   "basis": "Tale Wiki「Item/アクセサリー用装備/アーティファクト」表（レアドロップモンスター名／取得場所の列）"
+  },
+  {
+   "id": "item:missing:a5f720f470fd94bb",
+   "name": "†プシーキーの突力 - ディフェンシオ",
+   "acquisition": [
+    {
+     "method": "†プシーキーの突力＋ピンクダイアモンドで作成",
+     "freshness": "時期不明"
+    }
+   ],
+   "basis": "Tale Wiki「Item/アクセサリー用装備/アーティファクト」表（レアドロップモンスター名／取得場所の列）"
+  },
+  {
+   "id": "item:missing:e3c7aa1de97b34a1",
+   "name": "†プシーキーの突力 - リストア",
+   "acquisition": [
+    {
+     "method": "†プシーキーの突力＋ピンクダイアモンドで作成",
+     "freshness": "時期不明"
+    }
+   ],
+   "basis": "Tale Wiki「Item/アクセサリー用装備/アーティファクト」表（レアドロップモンスター名／取得場所の列）"
+  },
+  {
+   "id": "item:missing:a2eb4e38ebcbb874",
+   "name": "†プシーキーの突力",
+   "acquisition": [
+    {
+     "method": "†スティンガー・オブ・[リストア／ディフェンシオ／スピーディー]＋カルセドニーx2で作成",
+     "freshness": "時期不明"
+    }
+   ],
+   "basis": "Tale Wiki「Item/アクセサリー用装備/アーティファクト」表（レアドロップモンスター名／取得場所の列）"
+  },
+  {
+   "id": "item:missing:a60e6c4e5644ec10",
+   "name": "†プシーキーの魔力 - スピーディー",
+   "acquisition": [
+    {
+     "method": "†プシーキーの魔力＋ピンクダイアモンドで作成",
+     "freshness": "時期不明"
+    }
+   ],
+   "basis": "Tale Wiki「Item/アクセサリー用装備/アーティファクト」表（レアドロップモンスター名／取得場所の列）"
+  },
+  {
+   "id": "item:missing:cb65fea02716513f",
+   "name": "†プシーキーの魔力 - ディフェンシオ",
+   "acquisition": [
+    {
+     "method": "†プシーキーの魔力＋ピンクダイアモンドで作成",
+     "freshness": "時期不明"
+    }
+   ],
+   "basis": "Tale Wiki「Item/アクセサリー用装備/アーティファクト」表（レアドロップモンスター名／取得場所の列）"
+  },
+  {
+   "id": "item:missing:fef7eb9654642fdc",
+   "name": "†プシーキーの魔力 - リストア",
+   "acquisition": [
+    {
+     "method": "†プシーキーの魔力＋ピンクダイアモンドで作成",
+     "freshness": "時期不明"
+    }
+   ],
+   "basis": "Tale Wiki「Item/アクセサリー用装備/アーティファクト」表（レアドロップモンスター名／取得場所の列）"
+  },
+  {
+   "id": "item:missing:9f81074c18d4f622",
+   "name": "†プシーキーの魔力",
+   "acquisition": [
+    {
+     "method": "†マジカ・オブ・[リストア／ディフェンシオ／スピーディー]＋カルセドニーx2で作成",
+     "freshness": "時期不明"
+    }
+   ],
+   "basis": "Tale Wiki「Item/アクセサリー用装備/アーティファクト」表（レアドロップモンスター名／取得場所の列）"
+  },
+  {
+   "id": "item:missing:46bbc6e5a7f27c79",
+   "name": "†プシーキーの魔斬力 - スピーディー",
+   "acquisition": [
+    {
+     "method": "†プシーキーの魔斬力＋ピンクダイアモンドで作成",
+     "freshness": "時期不明"
+    }
+   ],
+   "basis": "Tale Wiki「Item/アクセサリー用装備/アーティファクト」表（レアドロップモンスター名／取得場所の列）"
+  },
+  {
+   "id": "item:missing:415192e985756904",
+   "name": "†プシーキーの魔斬力 - ディフェンシオ",
+   "acquisition": [
+    {
+     "method": "†プシーキーの魔斬力＋ピンクダイアモンドで作成",
+     "freshness": "時期不明"
+    }
+   ],
+   "basis": "Tale Wiki「Item/アクセサリー用装備/アーティファクト」表（レアドロップモンスター名／取得場所の列）"
+  },
+  {
+   "id": "item:missing:e71b414937808a47",
+   "name": "†プシーキーの魔斬力 - リストア",
+   "acquisition": [
+    {
+     "method": "†プシーキーの魔斬力＋ピンクダイアモンドで作成",
+     "freshness": "時期不明"
+    }
+   ],
+   "basis": "Tale Wiki「Item/アクセサリー用装備/アーティファクト」表（レアドロップモンスター名／取得場所の列）"
+  },
+  {
+   "id": "item:missing:67df34d9043d4f86",
+   "name": "†プシーキーの魔斬力",
+   "acquisition": [
+    {
+     "method": "†マジックスラッシャー・オブ・[リストア／ディフェンシオ／スピーディー]＋カルセドニーx2で作成",
+     "freshness": "時期不明"
+    }
+   ],
+   "basis": "Tale Wiki「Item/アクセサリー用装備/アーティファクト」表（レアドロップモンスター名／取得場所の列）"
+  },
+  {
+   "id": "item:missing:66268ca951494fb6",
+   "name": "†プシーキーの魔防力 - スピーディー",
+   "acquisition": [
+    {
+     "method": "†プシーキーの魔防力＋ピンクダイアモンドで作成",
+     "freshness": "時期不明"
+    }
+   ],
+   "basis": "Tale Wiki「Item/アクセサリー用装備/アーティファクト」表（レアドロップモンスター名／取得場所の列）"
+  },
+  {
+   "id": "item:missing:e27511b870dd65c3",
+   "name": "†プシーキーの魔防力 - ディフェンシオ",
+   "acquisition": [
+    {
+     "method": "†プシーキーの魔防力＋ピンクダイアモンドで作成",
+     "freshness": "時期不明"
+    }
+   ],
+   "basis": "Tale Wiki「Item/アクセサリー用装備/アーティファクト」表（レアドロップモンスター名／取得場所の列）"
+  },
+  {
+   "id": "item:missing:1b320cabfeca2fb2",
+   "name": "†プシーキーの魔防力 - リストア",
+   "acquisition": [
+    {
+     "method": "†プシーキーの魔防力＋ピンクダイアモンドで作成",
+     "freshness": "時期不明"
+    }
+   ],
+   "basis": "Tale Wiki「Item/アクセサリー用装備/アーティファクト」表（レアドロップモンスター名／取得場所の列）"
+  },
+  {
+   "id": "item:missing:478cc198e6592aa4",
+   "name": "†プシーキーの魔防力",
+   "acquisition": [
+    {
+     "method": "†ディヴァイン・オブ・[リストア／ディフェンシオ／スピーディー]＋カルセドニーx2で作成",
+     "freshness": "時期不明"
+    }
+   ],
+   "basis": "Tale Wiki「Item/アクセサリー用装備/アーティファクト」表（レアドロップモンスター名／取得場所の列）"
+  },
+  {
+   "id": "item:missing:1fb151bf3845535d",
+   "name": "†プチデビル",
+   "acquisition": [
+    {
+     "method": "取得場所：宝箱「風霜高潔」",
+     "freshness": "時期不明"
+    }
+   ],
+   "basis": "自実体性能補足の宝箱・報酬明記"
+  },
+  {
+   "id": "item:missing:6cded1d2040de12a",
+   "name": "†プラチナの護符",
+   "acquisition": [],
+   "gapReason": "現行EP1チャプター4では†プラチナの護符Ｒを入手する形に置換",
+   "resolution": "unavailable",
+   "resolutionNote": "現在は入手できません。"
+  },
+  {
+   "id": "item:missing:21f689479e1c8ace",
+   "name": "†プレンティーオブイング",
+   "acquisition": [
+    {
+     "method": "レアドロップ：フレイムゴードン(シオカンヘイム・ハードボス)",
+     "freshness": "時期不明"
+    }
+   ],
+   "basis": "Tale Wiki「Item/アクセサリー用装備/アーティファクト」表（レアドロップモンスター名／取得場所の列）"
+  },
+  {
+   "id": "item:missing:f79aacbc1719d7eb",
+   "name": "†ホーリーソーン",
+   "acquisition": [
+    {
+     "method": "取得場所：宝箱「行雲流水」",
+     "freshness": "時期不明"
+    }
+   ],
+   "basis": "自実体性能補足の宝箱・報酬明記"
+  },
+  {
+   "id": "item:missing:e74632ad32a1d260",
+   "name": "†マインツの魔石",
+   "acquisition": [
+    {
+     "method": "レアドロップ：ロキ(土の神殿・一般／ハード)",
+     "freshness": "時期不明"
+    }
+   ],
+   "basis": "Tale Wiki「Item/アクセサリー用装備/アーティファクト」表（レアドロップモンスター名／取得場所の列）"
+  },
+  {
+   "id": "item:missing:50267ac5374cb51a",
+   "name": "†マジカ・オブ・スピーディー",
+   "acquisition": [
+    {
+     "method": "†マジカ・オブ・アカド＋金冠装飾x5で作成",
+     "freshness": "時期不明"
+    }
+   ],
+   "basis": "Tale Wiki「Item/アクセサリー用装備/アーティファクト」表（レアドロップモンスター名／取得場所の列）"
+  },
+  {
+   "id": "item:missing:cb07eaaac28578db",
+   "name": "†マジカ・オブ・ディフェンシオ",
+   "acquisition": [
+    {
+     "method": "†マジカ・オブ・アカド＋金冠装飾x5で作成",
+     "freshness": "時期不明"
+    }
+   ],
+   "basis": "Tale Wiki「Item/アクセサリー用装備/アーティファクト」表（レアドロップモンスター名／取得場所の列）"
+  },
+  {
+   "id": "item:missing:12eaf3c112ef33cd",
+   "name": "†マジカ・オブ・リストア",
+   "acquisition": [
+    {
+     "method": "†マジカ・オブ・アカド＋金冠装飾x5で作成",
+     "freshness": "時期不明"
+    }
+   ],
+   "basis": "Tale Wiki「Item/アクセサリー用装備/アーティファクト」表（レアドロップモンスター名／取得場所の列）"
+  },
+  {
+   "id": "item:missing:e786a1ff1920d5d4",
+   "name": "†マジックスラッシャー・オブ・スピーディー",
+   "acquisition": [
+    {
+     "method": "†マジックスラッシャー・オブ・アカド＋金冠装飾x5で作成",
+     "freshness": "時期不明"
+    }
+   ],
+   "basis": "Tale Wiki「Item/アクセサリー用装備/アーティファクト」表（レアドロップモンスター名／取得場所の列）"
+  },
+  {
+   "id": "item:missing:d80e6b950a3eb740",
+   "name": "†マジックスラッシャー・オブ・ディフェンシオ",
+   "acquisition": [
+    {
+     "method": "†マジックスラッシャー・オブ・アカド＋金冠装飾x5で作成",
+     "freshness": "時期不明"
+    }
+   ],
+   "basis": "Tale Wiki「Item/アクセサリー用装備/アーティファクト」表（レアドロップモンスター名／取得場所の列）"
+  },
+  {
+   "id": "item:missing:06d1871a53e6c926",
+   "name": "†マジックスラッシャー・オブ・リストア",
+   "acquisition": [
+    {
+     "method": "†マジックスラッシャー・オブ・アカド＋金冠装飾x5で作成",
+     "freshness": "時期不明"
+    }
+   ],
+   "basis": "Tale Wiki「Item/アクセサリー用装備/アーティファクト」表（レアドロップモンスター名／取得場所の列）"
+  },
+  {
+   "id": "item:missing:2b96a45287d20445",
+   "name": "†ミスティックオブマナプール",
+   "acquisition": [
+    {
+     "method": "レアドロップ：ダークアーマー(シオカンヘイム・ハードボス)",
+     "freshness": "時期不明"
+    }
+   ],
+   "basis": "Tale Wiki「Item/アクセサリー用装備/アーティファクト」表（レアドロップモンスター名／取得場所の列）"
+  },
+  {
+   "id": "item:missing:581b9777b46ba065",
+   "name": "†ミスティックオブライフプール",
+   "acquisition": [
+    {
+     "method": "レアドロップ：ゴールドナバン(シオカンヘイム・ハードボス)",
+     "freshness": "時期不明"
+    }
+   ],
+   "basis": "Tale Wiki「Item/アクセサリー用装備/アーティファクト」表（レアドロップモンスター名／取得場所の列）"
+  },
+  {
+   "id": "item:missing:51b6bf80098a3d44",
+   "name": "†ミスティックオブリカバリー",
+   "acquisition": [
+    {
+     "method": "レアドロップ：フレイムゴードン（シオカンヘイム・一般ボス）",
+     "freshness": "時期不明"
+    }
+   ],
+   "basis": "Tale Wiki「Item/アクセサリー用装備/アーティファクト」表（レアドロップモンスター名／取得場所の列）"
+  },
+  {
+   "id": "item:missing:03528c058ce233b0",
+   "name": "†ミスティースタッフ",
+   "acquisition": [
+    {
+     "method": "取得場所：クラド",
+     "freshness": "時期不明"
+    }
+   ],
+   "basis": "Tale Wiki「Item/武器/魔杖」表（レアドロップモンスター名／取得場所の列）"
+  },
+  {
+   "id": "item:missing:80874a79d9e0ef85",
+   "name": "†ミスリルスタッフ",
+   "acquisition": [
+    {
+     "method": "レアドロップ：ジンジャーブレッドマン(XD2)/トゲリーナ,ハンプティ(峡谷)/DOPティチエル(2-1)",
+     "freshness": "時期不明"
+    }
+   ],
+   "basis": "Tale Wiki「Item/武器/魔杖」表（レアドロップモンスター名／取得場所の列）"
+  },
+  {
+   "id": "item:missing:b2bd5bb9586abba6",
+   "name": "†ミニウィンキィの加護",
+   "acquisition": [
+    {
+     "method": "取得場所：宝箱「火樹銀花」",
+     "freshness": "時期不明"
+    }
+   ],
+   "basis": "自実体性能補足の宝箱・報酬明記"
+  },
+  {
+   "id": "item:missing:58ac90d49dabdeaa",
+   "name": "†メトゥラアミティエ",
+   "acquisition": [
+    {
+     "method": "合成で作成",
+     "freshness": "時期不明"
+    }
+   ],
+   "basis": "Tale Wiki「Item/武器/セプター」表（レアドロップモンスター名／取得場所の列）"
+  },
+  {
+   "id": "item:missing:6575ddb312f4e871",
+   "name": "†メトゥラアンケロ",
+   "acquisition": [
+    {
+     "method": "合成で作成",
+     "freshness": "時期不明"
+    }
+   ],
+   "basis": "Tale Wiki「Item/武器/魔杖」表（レアドロップモンスター名／取得場所の列）"
+  },
+  {
+   "id": "item:missing:d89f65612c9e4ada",
+   "name": "†メトゥラサルクス",
+   "acquisition": [
+    {
+     "method": "合成で作成",
+     "freshness": "時期不明"
+    }
+   ],
+   "basis": "Tale Wiki「Item/武器/ワンド」表（レアドロップモンスター名／取得場所の列）"
+  },
+  {
+   "id": "item:missing:dd9e601b047cc86e",
+   "name": "†メトゥラシエン",
+   "acquisition": [
+    {
+     "method": "合成で作成",
+     "freshness": "時期不明"
+    }
+   ],
+   "basis": "Tale Wiki「Item/武器/大剣」表（レアドロップモンスター名／取得場所の列）"
+  },
+  {
+   "id": "item:missing:dd6ef4cf7139579a",
+   "name": "†メトゥラ王女",
+   "acquisition": [
+    {
+     "method": "合成で作成",
+     "freshness": "時期不明"
+    }
+   ],
+   "basis": "Tale Wiki「Item/武器/聖杖」表（レアドロップモンスター名／取得場所の列）"
+  },
+  {
+   "id": "item:missing:f197d6fe4f6dd761",
+   "name": "†メトゥラ菊一文字",
+   "acquisition": [
+    {
+     "method": "合成で作成",
+     "freshness": "時期不明"
+    }
+   ],
+   "basis": "Tale Wiki「Item/武器/刀」表（レアドロップモンスター名／取得場所の列）"
+  },
+  {
+   "id": "item:missing:ba27cbc6f6610330",
+   "name": "†モナテロの微笑み",
+   "acquisition": [
+    {
+     "method": "レアドロップ：酔っ払いバルド(シオカンヘイム・ハードボス)",
+     "freshness": "時期不明"
+    }
+   ],
+   "basis": "Tale Wiki「Item/アクセサリー用装備/アーティファクト」表（レアドロップモンスター名／取得場所の列）"
+  },
+  {
+   "id": "item:missing:29b936a4233a16ab",
+   "name": "†ライゾシンボリックカフス",
+   "acquisition": [
+    {
+     "method": "取得場所：[メメント・モリ]メイリオナの呼び出し",
+     "freshness": "時期不明"
+    }
+   ],
+   "basis": "Tale Wiki「Item/防具/腕/盾＋」表（レアドロップモンスター名／取得場所の列）"
+  },
+  {
+   "id": "item:missing:0b671f748560850e",
+   "name": "†ラッケルの魔石",
+   "acquisition": [
+    {
+     "method": "レアドロップ：土の精霊(土の神殿・一般／ハード)",
+     "freshness": "時期不明"
+    }
+   ],
+   "basis": "Tale Wiki「Item/アクセサリー用装備/アーティファクト」表（レアドロップモンスター名／取得場所の列）"
+  },
+  {
+   "id": "item:missing:be263afffeee76df",
+   "name": "†ラフィックの水晶玉",
+   "acquisition": [
+    {
+     "method": "レアドロップ：クルル(雷の神殿・一般／ハード)",
+     "freshness": "時期不明"
+    }
+   ],
+   "basis": "Tale Wiki「Item/アクセサリー用装備/アーティファクト」表（レアドロップモンスター名／取得場所の列）"
+  },
+  {
+   "id": "item:missing:c2972937837114c2",
+   "name": "†ランドオブオセル",
+   "acquisition": [
+    {
+     "method": "レアドロップ：ゼリーサップ(シオカンヘイム・ハードボス)",
+     "freshness": "時期不明"
+    }
+   ],
+   "basis": "Tale Wiki「Item/アクセサリー用装備/アーティファクト」表（レアドロップモンスター名／取得場所の列）"
+  },
+  {
+   "id": "item:missing:e023189827468ae0",
+   "name": "†リッパーの黒曜石",
+   "acquisition": [
+    {
+     "method": "レアドロップ：カース(闇の神殿・一般／ハード)",
+     "freshness": "時期不明"
+    }
+   ],
+   "basis": "Tale Wiki「Item/アクセサリー用装備/アーティファクト」表（レアドロップモンスター名／取得場所の列）"
+  },
+  {
+   "id": "item:missing:54a8b1e31ed5686d",
+   "name": "†リングオブグレイス",
+   "acquisition": [
+    {
+     "method": "レアドロップ：フェンリル（シオカンヘイム・一般ボス）",
+     "freshness": "時期不明"
+    }
+   ],
+   "basis": "Tale Wiki「Item/アクセサリー用装備/アーティファクト」表（レアドロップモンスター名／取得場所の列）"
+  },
+  {
+   "id": "item:missing:36889b5c363315e5",
+   "name": "†ルミエの水晶玉",
+   "acquisition": [
+    {
+     "method": "レアドロップ：ブリー(光の神殿・一般／ハード)",
+     "freshness": "時期不明"
+    }
+   ],
+   "basis": "Tale Wiki「Item/アクセサリー用装備/アーティファクト」表（レアドロップモンスター名／取得場所の列）"
+  },
+  {
+   "id": "item:missing:8b50f7f3b45e942f",
+   "name": "†ルミエラの水晶玉",
+   "acquisition": [
+    {
+     "method": "レアドロップ：ブリー(光の神殿・一般／ハード)",
+     "freshness": "時期不明"
+    }
+   ],
+   "basis": "Tale Wiki「Item/アクセサリー用装備/アーティファクト」表（レアドロップモンスター名／取得場所の列）"
+  },
+  {
+   "id": "item:missing:f879ad1ff314ca95",
+   "name": "†レイジのスピネル",
+   "acquisition": [
+    {
+     "method": "レアドロップ：レイジ(火の神殿・一般／ハード)",
+     "freshness": "時期不明"
+    }
+   ],
+   "basis": "Tale Wiki「Item/アクセサリー用装備/アーティファクト」表（レアドロップモンスター名／取得場所の列）"
+  },
+  {
+   "id": "item:missing:207cce35d006f0c7",
+   "name": "†レッツサマーバカンス！",
+   "acquisition": [
+    {
+     "method": "取得場所：宝箱「火樹銀花」",
+     "freshness": "時期不明"
+    }
+   ],
+   "basis": "自実体性能補足の宝箱・報酬明記"
+  },
+  {
+   "id": "item:missing:6ada60348ff312b6",
+   "name": "†レンム下級戦士のバッジ",
+   "acquisition": [
+    {
+     "method": "レアドロップ：科学者イバルディ（シオカンヘイム・一般ボス）",
+     "freshness": "時期不明"
+    }
+   ],
+   "basis": "Tale Wiki「Item/アクセサリー用装備/アーティファクト」表（レアドロップモンスター名／取得場所の列）"
+  },
+  {
+   "id": "item:missing:5c6043a7583c248e",
+   "name": "†レンム下級歩兵のバッジ",
+   "acquisition": [
+    {
+     "method": "レアドロップ：暴食巨大ネズミ（シオカンヘイム・一般ボス）",
+     "freshness": "時期不明"
+    }
+   ],
+   "basis": "Tale Wiki「Item/アクセサリー用装備/アーティファクト」表（レアドロップモンスター名／取得場所の列）"
+  },
+  {
+   "id": "item:missing:3dd6f22e45acd2ab",
+   "name": "†レンム千人隊長のバッジ",
+   "acquisition": [
+    {
+     "method": "レアドロップ：マッドフランケン(シオカンヘイム・ハードボス)",
+     "freshness": "時期不明"
+    }
+   ],
+   "basis": "Tale Wiki「Item/アクセサリー用装備/アーティファクト」表（レアドロップモンスター名／取得場所の列）"
+  },
+  {
+   "id": "item:missing:350e251199c5f8a7",
+   "name": "†レンム名誉勲章",
+   "acquisition": [
+    {
+     "method": "レアドロップ：星の亡骸(シオカンヘイム・ハードボス)",
+     "freshness": "時期不明"
+    }
+   ],
+   "basis": "Tale Wiki「Item/アクセサリー用装備/アーティファクト」表（レアドロップモンスター名／取得場所の列）"
+  },
+  {
+   "id": "item:missing:d182b93f8c1a0cf2",
+   "name": "†レンム戦功章",
+   "acquisition": [
+    {
+     "method": "レアドロップ：モリアン(シオカンヘイム・ハードボス)",
+     "freshness": "時期不明"
+    }
+   ],
+   "basis": "Tale Wiki「Item/アクセサリー用装備/アーティファクト」表（レアドロップモンスター名／取得場所の列）"
+  },
+  {
+   "id": "item:missing:84ea8a65140c0138",
+   "name": "†レンム百人隊長のバッジ",
+   "acquisition": [
+    {
+     "method": "レアドロップ：ダークアーマー（シオカンヘイム・一般ボス）",
+     "freshness": "時期不明"
+    }
+   ],
+   "basis": "Tale Wiki「Item/アクセサリー用装備/アーティファクト」表（レアドロップモンスター名／取得場所の列）"
+  },
+  {
+   "id": "item:missing:4c3332bd2fe66c6a",
+   "name": "†レンム百戦錬磨のバッジ",
+   "acquisition": [
+    {
+     "method": "レアドロップ：モリアン（シオカンヘイム・一般ボス）",
+     "freshness": "時期不明"
+    }
+   ],
+   "basis": "Tale Wiki「Item/アクセサリー用装備/アーティファクト」表（レアドロップモンスター名／取得場所の列）"
+  },
+  {
+   "id": "item:missing:d41266134b220279",
+   "name": "†レンム突撃兵のバッジ",
+   "acquisition": [
+    {
+     "method": "レアドロップ：鍛冶屋ゴバンノン(シオカンヘイム・ハードボス)",
+     "freshness": "時期不明"
+    }
+   ],
+   "basis": "Tale Wiki「Item/アクセサリー用装備/アーティファクト」表（レアドロップモンスター名／取得場所の列）"
+  },
+  {
+   "id": "item:missing:fcb84f1af63453b1",
+   "name": "†レンム精鋭戦士のバッジ",
+   "acquisition": [
+    {
+     "method": "レアドロップ：鍛冶屋ゴバンノン（シオカンヘイム・一般ボス）",
+     "freshness": "時期不明"
+    }
+   ],
+   "basis": "Tale Wiki「Item/アクセサリー用装備/アーティファクト」表（レアドロップモンスター名／取得場所の列）"
+  },
+  {
+   "id": "item:missing:526a6bb1405d0928",
+   "name": "†レンム精鋭歩兵のバッジ",
+   "acquisition": [
+    {
+     "method": "レアドロップ：ゴールドナバン（シオカンヘイム・一般ボス）",
+     "freshness": "時期不明"
+    }
+   ],
+   "basis": "Tale Wiki「Item/アクセサリー用装備/アーティファクト」表（レアドロップモンスター名／取得場所の列）"
+  },
+  {
+   "id": "item:missing:383e34dd7c36cf90",
+   "name": "†ロキの箱",
+   "acquisition": [
+    {
+     "method": "レアドロップ：契約のイフリート(シオカンヘイム・ハードボス)",
+     "freshness": "時期不明"
+    }
+   ],
+   "basis": "Tale Wiki「Item/アクセサリー用装備/アーティファクト」表（レアドロップモンスター名／取得場所の列）"
+  },
+  {
+   "id": "item:missing:9a2164b0fe5c0f3a",
+   "name": "†ロキの魔石",
+   "acquisition": [
+    {
+     "method": "レアドロップ：土の精霊(土の神殿・一般／ハード)",
+     "freshness": "時期不明"
+    }
+   ],
+   "basis": "Tale Wiki「Item/アクセサリー用装備/アーティファクト」表（レアドロップモンスター名／取得場所の列）"
+  },
+  {
+   "id": "item:missing:8c725dc6556e1f54",
+   "name": "†ロストエルカナン",
+   "acquisition": [
+    {
+     "method": "レアドロップ：オーディン(シオカンヘイム・ハードボス)",
+     "freshness": "時期不明"
+    }
+   ],
+   "basis": "Tale Wiki「Item/アクセサリー用装備/アーティファクト」表（レアドロップモンスター名／取得場所の列）"
+  },
+  {
+   "id": "item:missing:120b30cc6a4221d6",
+   "name": "†ヴォリションオブペオス",
+   "acquisition": [
+    {
+     "method": "レアドロップ：庭師ギミール(シオカンヘイム・ハードボス)",
+     "freshness": "時期不明"
+    }
+   ],
+   "basis": "Tale Wiki「Item/アクセサリー用装備/アーティファクト」表（レアドロップモンスター名／取得場所の列）"
+  },
+  {
+   "id": "item:missing:0fe6bb628c1fcd0e",
+   "name": "†信仰のあかし",
+   "acquisition": [
+    {
+     "method": "レアドロップ：捕らわれたウィキディ(デリンセヒル地下2階ハード)",
+     "freshness": "時期不明"
+    }
+   ],
+   "basis": "Tale Wiki「Item/アクセサリー用装備/アーティファクト」表（レアドロップモンスター名／取得場所の列）"
+  },
+  {
+   "id": "item:missing:cf1c1597069bcdc7",
+   "name": "†先駆者の密議の鍵",
+   "acquisition": [
+    {
+     "method": "レアドロップ：マンドレイク（シオカンヘイム・一般ボス）",
+     "freshness": "時期不明"
+    }
+   ],
+   "basis": "Tale Wiki「Item/アクセサリー用装備/アーティファクト」表（レアドロップモンスター名／取得場所の列）"
+  },
+  {
+   "id": "item:missing:4cd6451477fec2e8",
+   "name": "†光の紋様",
+   "acquisition": [
+    {
+     "method": "レアドロップ：ルミエ(光の神殿・一般／ハード)",
+     "freshness": "時期不明"
+    }
+   ],
+   "basis": "Tale Wiki「Item/アクセサリー用装備/アーティファクト」表（レアドロップモンスター名／取得場所の列）"
+  },
+  {
+   "id": "item:missing:b08bcb3e36181a68",
+   "name": "†光の紋章",
+   "acquisition": [
+    {
+     "method": "レアドロップ：ルミエ(光の神殿・一般／ハード)",
+     "freshness": "時期不明"
+    }
+   ],
+   "basis": "Tale Wiki「Item/アクセサリー用装備/アーティファクト」表（レアドロップモンスター名／取得場所の列）"
+  },
+  {
+   "id": "item:missing:1789604644e40a82",
+   "name": "†冒険家の羅針盤",
+   "acquisition": [
+    {
+     "method": "レアドロップ：時間の支配者（シオカンヘイム・一般ボス）",
+     "freshness": "時期不明"
+    }
+   ],
+   "basis": "Tale Wiki「Item/アクセサリー用装備/アーティファクト」表（レアドロップモンスター名／取得場所の列）"
+  },
+  {
+   "id": "item:missing:d827ce0267c6f7a4",
+   "name": "†卑劣なマーボン",
+   "acquisition": [
+    {
+     "method": "レアドロップ：拷問官クロウ（シオカンヘイム・一般ボス）",
+     "freshness": "時期不明"
+    }
+   ],
+   "basis": "Tale Wiki「Item/アクセサリー用装備/アーティファクト」表（レアドロップモンスター名／取得場所の列）"
+  },
+  {
+   "id": "item:missing:8b5e7aa9ebba4163",
+   "name": "†古代の銀の燭台",
+   "acquisition": [
+    {
+     "method": "レアドロップ：星の亡骸（シオカンヘイム・一般ボス）",
+     "freshness": "時期不明"
+    }
+   ],
+   "basis": "Tale Wiki「Item/アクセサリー用装備/アーティファクト」表（レアドロップモンスター名／取得場所の列）"
+  },
+  {
+   "id": "item:missing:a1eaa225bded7b92",
+   "name": "†古代の銀貨",
+   "acquisition": [
+    {
+     "method": "レアドロップ：三つ首の監獄犬（シオカンヘイム・一般ボス）",
+     "freshness": "時期不明"
+    }
+   ],
+   "basis": "Tale Wiki「Item/アクセサリー用装備/アーティファクト」表（レアドロップモンスター名／取得場所の列）"
+  },
+  {
+   "id": "item:missing:871ec809dc781415",
+   "name": "†否定の紋様",
+   "acquisition": [
+    {
+     "method": "レアドロップ：スティンググレムリン(デリンセヒル地下1階ノーマル)",
+     "freshness": "時期不明"
+    }
+   ],
+   "basis": "Tale Wiki「Item/アクセサリー用装備/アーティファクト」表（レアドロップモンスター名／取得場所の列）"
+  },
+  {
+   "id": "item:missing:2546184cbe772060",
+   "name": "†土の精霊の魔石",
+   "acquisition": [
+    {
+     "method": "レアドロップ：土の精霊(土の神殿・一般／ハード)",
+     "freshness": "時期不明"
+    }
+   ],
+   "basis": "Tale Wiki「Item/アクセサリー用装備/アーティファクト」表（レアドロップモンスター名／取得場所の列）"
+  },
+  {
+   "id": "item:missing:68e3b0601348a92f",
+   "name": "†土の紋様",
+   "acquisition": [
+    {
+     "method": "レアドロップ：マインツ(土の神殿・一般／ハード)",
+     "freshness": "時期不明"
+    }
+   ],
+   "basis": "Tale Wiki「Item/アクセサリー用装備/アーティファクト」表（レアドロップモンスター名／取得場所の列）"
+  },
+  {
+   "id": "item:missing:0fa1e5a5cf24d517",
+   "name": "†土の紋章",
+   "acquisition": [
+    {
+     "method": "レアドロップ：マインツ(土の神殿・一般／ハード)",
+     "freshness": "時期不明"
+    }
+   ],
+   "basis": "Tale Wiki「Item/アクセサリー用装備/アーティファクト」表（レアドロップモンスター名／取得場所の列）"
+  },
+  {
+   "id": "item:missing:fa86ac213ee47044",
+   "name": "†天使と悪魔の囁き・改",
+   "acquisition": [
+    {
+     "method": "取得場所：宝箱「行雲流水」",
+     "freshness": "時期不明"
+    }
+   ],
+   "basis": "自実体性能補足の宝箱・報酬明記"
+  },
+  {
+   "id": "item:missing:6cf50f2455ee7f36",
+   "name": "†天使の瞬き",
+   "acquisition": [
+    {
+     "method": "取得場所：宝箱「風光明媚」",
+     "freshness": "時期不明"
+    }
+   ],
+   "basis": "自実体性能補足の宝箱・報酬明記"
+  },
+  {
+   "id": "item:missing:7573e6a9efdfe810",
+   "name": "†太陽のブレスレット(+1)",
+   "acquisition": [],
+   "gapReason": "レリック獲得方法列（段階表記・過去イベント期間）",
+   "resolution": "stage",
+   "resolutionNote": "レリックの強化段階の表記です。現行はディルウェンから最新のレリック（+10）を受け取る形で、この段階単独の入手経路はありません。"
+  },
+  {
+   "id": "item:missing:36435f4e2fe16e9f",
+   "name": "†太陽のブレスレット(+10)",
+   "acquisition": [
+    {
+     "method": "入手元：ディルウェンに話しかけ「新しいレリックを受け取る」",
+     "freshness": "時期不明"
+    }
+   ],
+   "resolution": "filled",
+   "basis": "Tale Wiki「Item/アクセサリ/レリック」獲得方法列"
+  },
+  {
+   "id": "item:missing:832377b86505a4eb",
+   "name": "†太陽のブレスレット(+2)",
+   "acquisition": [],
+   "gapReason": "レリック獲得方法列（段階表記・過去イベント期間）",
+   "resolution": "stage",
+   "resolutionNote": "レリックの強化段階の表記です。現行はディルウェンから最新のレリック（+10）を受け取る形で、この段階単独の入手経路はありません。"
+  },
+  {
+   "id": "item:missing:ed7a09d3c02dadeb",
+   "name": "†太陽のブレスレット(+3)",
+   "acquisition": [],
+   "gapReason": "レリック獲得方法列（段階表記・過去イベント期間）",
+   "resolution": "stage",
+   "resolutionNote": "レリックの強化段階の表記です。現行はディルウェンから最新のレリック（+10）を受け取る形で、この段階単独の入手経路はありません。"
+  },
+  {
+   "id": "item:missing:fa41e2050928472f",
+   "name": "†太陽のブレスレット(+4)",
+   "acquisition": [],
+   "gapReason": "レリック獲得方法列（段階表記・過去イベント期間）",
+   "resolution": "stage",
+   "resolutionNote": "レリックの強化段階の表記です。現行はディルウェンから最新のレリック（+10）を受け取る形で、この段階単独の入手経路はありません。"
+  },
+  {
+   "id": "item:missing:7cd348355ed9266b",
+   "name": "†太陽のブレスレット(+5)",
+   "acquisition": [],
+   "gapReason": "レリック獲得方法列（段階表記・過去イベント期間）",
+   "resolution": "stage",
+   "resolutionNote": "レリックの強化段階の表記です。現行はディルウェンから最新のレリック（+10）を受け取る形で、この段階単独の入手経路はありません。"
+  },
+  {
+   "id": "item:missing:e27345b079d57e81",
+   "name": "†太陽のブレスレット(+6)",
+   "acquisition": [],
+   "gapReason": "レリック獲得方法列（段階表記・過去イベント期間）",
+   "resolution": "stage",
+   "resolutionNote": "レリックの強化段階の表記です。現行はディルウェンから最新のレリック（+10）を受け取る形で、この段階単独の入手経路はありません。"
+  },
+  {
+   "id": "item:missing:f466dedee646854c",
+   "name": "†太陽のブレスレット(+7)",
+   "acquisition": [],
+   "gapReason": "レリック獲得方法列（段階表記・過去イベント期間）",
+   "resolution": "stage",
+   "resolutionNote": "レリックの強化段階の表記です。現行はディルウェンから最新のレリック（+10）を受け取る形で、この段階単独の入手経路はありません。"
+  },
+  {
+   "id": "item:missing:7766541dc7cb7368",
+   "name": "†太陽のブレスレット(+8)",
+   "acquisition": [],
+   "gapReason": "レリック獲得方法列（段階表記・過去イベント期間）",
+   "resolution": "stage",
+   "resolutionNote": "レリックの強化段階の表記です。現行はディルウェンから最新のレリック（+10）を受け取る形で、この段階単独の入手経路はありません。"
+  },
+  {
+   "id": "item:missing:7f2b685ded4893ac",
+   "name": "†太陽のブレスレット(+9)",
+   "acquisition": [],
+   "gapReason": "レリック獲得方法列（段階表記・過去イベント期間）",
+   "resolution": "stage",
+   "resolutionNote": "レリックの強化段階の表記です。現行はディルウェンから最新のレリック（+10）を受け取る形で、この段階単独の入手経路はありません。"
+  },
+  {
+   "id": "item:missing:55d8aefe277e3ead",
+   "name": "†太陽のブレスレット",
+   "acquisition": [
+    {
+     "method": "入手元：ネニャフルのディルウェンに話しかけ「レリックに対して尋ねる」で貰える（初回のみ）",
+     "freshness": "時期不明"
+    }
+   ],
+   "resolution": "filled",
+   "basis": "Tale Wiki「Item/アクセサリ/レリック」獲得方法列と「Event/ディルウェンとレリックの成長」"
+  },
+  {
+   "id": "item:missing:eaefeda89ffa377b",
+   "name": "†太陽のペンダント(+1)",
+   "acquisition": [],
+   "gapReason": "レリック獲得方法列（段階表記・過去イベント期間）",
+   "resolution": "stage",
+   "resolutionNote": "レリックの強化段階の表記です。現行はディルウェンから最新のレリック（+10）を受け取る形で、この段階単独の入手経路はありません。"
+  },
+  {
+   "id": "item:missing:ab4d4d8c766b3eeb",
+   "name": "†太陽のペンダント(+10)",
+   "acquisition": [
+    {
+     "method": "入手元：ディルウェンに話しかけ「新しいレリックを受け取る」",
+     "freshness": "時期不明"
+    }
+   ],
+   "resolution": "filled",
+   "basis": "Tale Wiki「Item/アクセサリ/レリック」獲得方法列"
+  },
+  {
+   "id": "item:missing:85851643a2874d88",
+   "name": "†太陽のペンダント(+2)",
+   "acquisition": [],
+   "gapReason": "レリック獲得方法列（段階表記・過去イベント期間）",
+   "resolution": "stage",
+   "resolutionNote": "レリックの強化段階の表記です。現行はディルウェンから最新のレリック（+10）を受け取る形で、この段階単独の入手経路はありません。"
+  },
+  {
+   "id": "item:missing:2ac427af37f4a0ab",
+   "name": "†太陽のペンダント(+3)",
+   "acquisition": [],
+   "gapReason": "レリック獲得方法列（段階表記・過去イベント期間）",
+   "resolution": "stage",
+   "resolutionNote": "レリックの強化段階の表記です。現行はディルウェンから最新のレリック（+10）を受け取る形で、この段階単独の入手経路はありません。"
+  },
+  {
+   "id": "item:missing:5f9a5596bcfde13e",
+   "name": "†太陽のペンダント(+4)",
+   "acquisition": [],
+   "gapReason": "レリック獲得方法列（段階表記・過去イベント期間）",
+   "resolution": "stage",
+   "resolutionNote": "レリックの強化段階の表記です。現行はディルウェンから最新のレリック（+10）を受け取る形で、この段階単独の入手経路はありません。"
+  },
+  {
+   "id": "item:missing:de2e8313f1d79bf4",
+   "name": "†太陽のペンダント(+5)",
+   "acquisition": [],
+   "gapReason": "レリック獲得方法列（段階表記・過去イベント期間）",
+   "resolution": "stage",
+   "resolutionNote": "レリックの強化段階の表記です。現行はディルウェンから最新のレリック（+10）を受け取る形で、この段階単独の入手経路はありません。"
+  },
+  {
+   "id": "item:missing:bacacd6d35a1ace5",
+   "name": "†太陽のペンダント(+6)",
+   "acquisition": [],
+   "gapReason": "レリック獲得方法列（段階表記・過去イベント期間）",
+   "resolution": "stage",
+   "resolutionNote": "レリックの強化段階の表記です。現行はディルウェンから最新のレリック（+10）を受け取る形で、この段階単独の入手経路はありません。"
+  },
+  {
+   "id": "item:missing:dcec3b49f12af8ef",
+   "name": "†太陽のペンダント(+7)",
+   "acquisition": [],
+   "gapReason": "レリック獲得方法列（段階表記・過去イベント期間）",
+   "resolution": "stage",
+   "resolutionNote": "レリックの強化段階の表記です。現行はディルウェンから最新のレリック（+10）を受け取る形で、この段階単独の入手経路はありません。"
+  },
+  {
+   "id": "item:missing:6de1d17b9ca4df0b",
+   "name": "†太陽のペンダント(+8)",
+   "acquisition": [],
+   "gapReason": "レリック獲得方法列（段階表記・過去イベント期間）",
+   "resolution": "stage",
+   "resolutionNote": "レリックの強化段階の表記です。現行はディルウェンから最新のレリック（+10）を受け取る形で、この段階単独の入手経路はありません。"
+  },
+  {
+   "id": "item:missing:6f1c5262fca9327d",
+   "name": "†太陽のペンダント(+9)",
+   "acquisition": [],
+   "gapReason": "レリック獲得方法列（段階表記・過去イベント期間）",
+   "resolution": "stage",
+   "resolutionNote": "レリックの強化段階の表記です。現行はディルウェンから最新のレリック（+10）を受け取る形で、この段階単独の入手経路はありません。"
+  },
+  {
+   "id": "item:missing:1771c70da561347a",
+   "name": "†太陽のペンダント",
+   "acquisition": [
+    {
+     "method": "入手元：ネニャフルのディルウェンに話しかけ「レリックに対して尋ねる」で貰える（初回のみ）",
+     "freshness": "時期不明"
+    }
+   ],
+   "resolution": "filled",
+   "basis": "Tale Wiki「Item/アクセサリ/レリック」獲得方法列と「Event/ディルウェンとレリックの成長」"
+  },
+  {
+   "id": "item:missing:13fc06c29717c54e",
+   "name": "†守護のお守り",
+   "acquisition": [
+    {
+     "method": "レアドロップ：スティンググレムリン(デリンセヒル地下1階ノーマル)",
+     "freshness": "時期不明"
+    }
+   ],
+   "basis": "Tale Wiki「Item/アクセサリー用装備/アーティファクト」表（レアドロップモンスター名／取得場所の列）"
+  },
+  {
+   "id": "item:missing:eeb761c64f673b35",
+   "name": "†守護魔法陣",
+   "acquisition": [
+    {
+     "method": "取得場所：宝箱「風霜高潔」",
+     "freshness": "時期不明"
+    }
+   ],
+   "basis": "自実体性能補足の宝箱・報酬明記"
+  },
+  {
+   "id": "item:missing:7748e13036c7641f",
+   "name": "†引導者の笏",
+   "acquisition": [
+    {
+     "method": "レアドロップ：？(デリンセヒル地下5階ハード)",
+     "freshness": "時期不明"
+    }
+   ],
+   "basis": "Tale Wiki「Item/アクセサリー用装備/アーティファクト」表（レアドロップモンスター名／取得場所の列）"
+  },
+  {
+   "id": "item:missing:67b1e11dd43a83d0",
+   "name": "†愛憎のレンム3世",
+   "acquisition": [
+    {
+     "method": "レアドロップ：マビノギオン（シオカンヘイム・一般ボス）",
+     "freshness": "時期不明"
+    }
+   ],
+   "basis": "Tale Wiki「Item/アクセサリー用装備/アーティファクト」表（レアドロップモンスター名／取得場所の列）"
+  },
+  {
+   "id": "item:missing:d7780e3885b54030",
+   "name": "†憤怒のジナパ",
+   "acquisition": [
+    {
+     "method": "レアドロップ：料理長レオ(シオカンヘイム・ハードボス)",
+     "freshness": "時期不明"
+    }
+   ],
+   "basis": "Tale Wiki「Item/アクセサリー用装備/アーティファクト」表（レアドロップモンスター名／取得場所の列）"
+  },
+  {
+   "id": "item:missing:ec39751948422241",
+   "name": "†探検家の羅針盤",
+   "acquisition": [
+    {
+     "method": "レアドロップ：契約のイフリート（シオカンヘイム・一般ボス）",
+     "freshness": "時期不明"
+    }
+   ],
+   "basis": "Tale Wiki「Item/アクセサリー用装備/アーティファクト」表（レアドロップモンスター名／取得場所の列）"
+  },
+  {
+   "id": "item:missing:667ff8eebfd9adc0",
+   "name": "†探究者の密議の鍵",
+   "acquisition": [
+    {
+     "method": "レアドロップ：世界樹レラド（シオカンヘイム・一般ボス)",
+     "freshness": "時期不明"
+    }
+   ],
+   "basis": "Tale Wiki「Item/アクセサリー用装備/アーティファクト」表（レアドロップモンスター名／取得場所の列）"
+  },
+  {
+   "id": "item:missing:0595b6cb1982a202",
+   "name": "†改・グレシアの心臓",
+   "acquisition": [
+    {
+     "method": "レアドロップ：神殿曜日ボス報酬箱",
+     "freshness": "時期不明"
+    }
+   ],
+   "basis": "Tale Wiki「Item/アクセサリー用装備/アーティファクト」表（レアドロップモンスター名／取得場所の列）"
+  },
+  {
+   "id": "item:missing:c7e6fc52a1c326f1",
+   "name": "†新入生の短剣",
+   "acquisition": [],
+   "gapReason": "新入生シリーズのほかの武器はチュートリアル等の明記があるが、この武器の取得場所欄は空欄で明記がない",
+   "resolution": "unresolved"
+  },
+  {
+   "id": "item:missing:30ea53c21f0be11d",
+   "name": "†旅人の羅針盤",
+   "acquisition": [
+    {
+     "method": "レアドロップ：ポルギネ（シオカンヘイム・一般ボス）",
+     "freshness": "時期不明"
+    }
+   ],
+   "basis": "Tale Wiki「Item/アクセサリー用装備/アーティファクト」表（レアドロップモンスター名／取得場所の列）"
+  },
+  {
+   "id": "item:missing:5546d3ed3b15cc92",
+   "name": "†月神の翼",
+   "acquisition": [],
+   "gapReason": "備考がファン感謝祭2012会場限定プレゼント賞品（過去の期間限定配布）",
+   "resolution": "unavailable",
+   "resolutionNote": "現在は入手できません。"
+  },
+  {
+   "id": "item:missing:b571963488f10433",
+   "name": "†村正の魔杖",
+   "acquisition": [
+    {
+     "method": "取得場所：クエスト（鬼哭の城三の丸クエスト）",
+     "freshness": "時期不明"
+    }
+   ],
+   "basis": "Tale Wiki「Item/武器/魔杖」表（レアドロップモンスター名／取得場所の列）"
+  },
+  {
+   "id": "item:missing:c5bfe3d7d6d8ed0e",
+   "name": "†栄光の杯",
+   "acquisition": [
+    {
+     "method": "レアドロップ：ゼリーサップ（シオカンヘイム・一般ボス）",
+     "freshness": "時期不明"
+    }
+   ],
+   "basis": "Tale Wiki「Item/アクセサリー用装備/アーティファクト」表（レアドロップモンスター名／取得場所の列）"
+  },
+  {
+   "id": "item:missing:1e0cae4507240b71",
+   "name": "†残暑の打上花火",
+   "acquisition": [
+    {
+     "method": "取得場所：宝箱「風霜高潔」",
+     "freshness": "時期不明"
+    }
+   ],
+   "basis": "自実体性能補足の宝箱・報酬明記"
+  },
+  {
+   "id": "item:missing:7db1cdec2102e3be",
+   "name": "†水の紋様",
+   "acquisition": [
+    {
+     "method": "レアドロップ：ディネ(水の神殿・一般／ハード)",
+     "freshness": "時期不明"
+    }
+   ],
+   "basis": "Tale Wiki「Item/アクセサリー用装備/アーティファクト」表（レアドロップモンスター名／取得場所の列）"
+  },
+  {
+   "id": "item:missing:4db9182f5b30879a",
+   "name": "†水の紋章",
+   "acquisition": [
+    {
+     "method": "レアドロップ：ディネ(水の神殿・一般／ハード)",
+     "freshness": "時期不明"
+    }
+   ],
+   "basis": "Tale Wiki「Item/アクセサリー用装備/アーティファクト」表（レアドロップモンスター名／取得場所の列）"
+  },
+  {
+   "id": "item:missing:79c77a5f7aaacb94",
+   "name": "†水晶の天使",
+   "acquisition": [
+    {
+     "method": "レアドロップ：ウィンターファンキー/クリスタルトランプドール(水晶4)/クリセラ(水晶3)/トゥインクルウィンキィ/ フルイドウィンキィ(海底1-2)",
+     "freshness": "時期不明"
+    }
+   ],
+   "basis": "Tale Wiki「Item/武器/魔杖」表（レアドロップモンスター名／取得場所の列）"
+  },
+  {
+   "id": "item:missing:3134a83eb2510f75",
+   "name": "†決断の誓書",
+   "acquisition": [
+    {
+     "method": "レアドロップ：ラマシー(デリンセヒル地下2階ノーマル)",
+     "freshness": "時期不明"
+    }
+   ],
+   "basis": "Tale Wiki「Item/アクセサリー用装備/アーティファクト」表（レアドロップモンスター名／取得場所の列）"
+  },
+  {
+   "id": "item:missing:a8550cbbfe19eb8c",
+   "name": "†決然たる意志の印章",
+   "acquisition": [
+    {
+     "method": "取得場所：レア",
+     "freshness": "時期不明"
+    }
+   ],
+   "basis": "Tale Wiki「Item/アクセサリー用装備/アーティファクト」表（レアドロップモンスター名／取得場所の列）"
+  },
+  {
+   "id": "item:missing:a34a8e2961986496",
+   "name": "†漆黒の火吹き竜・改",
+   "acquisition": [
+    {
+     "method": "取得場所：宝箱「行雲流水」",
+     "freshness": "時期不明"
+    }
+   ],
+   "basis": "自実体性能補足の宝箱・報酬明記"
+  },
+  {
+   "id": "item:missing:b288c48c51ca1848",
+   "name": "†激怒の印章",
+   "acquisition": [
+    {
+     "method": "レアドロップ：ガラコシー(デリンセヒル地下3階ノーマル)",
+     "freshness": "時期不明"
+    }
+   ],
+   "basis": "Tale Wiki「Item/アクセサリー用装備/アーティファクト」表（レアドロップモンスター名／取得場所の列）"
+  },
+  {
+   "id": "item:missing:07c8f5a730bf4821",
+   "name": "†火の精霊の武魂",
+   "acquisition": [
+    {
+     "method": "レアドロップ：火の精霊(火の神殿・一般／ハード)",
+     "freshness": "時期不明"
+    }
+   ],
+   "basis": "Tale Wiki「Item/アクセサリー用装備/アーティファクト」表（レアドロップモンスター名／取得場所の列）"
+  },
+  {
+   "id": "item:missing:446e7af163ff599a",
+   "name": "†烈火のインフェルノ",
+   "acquisition": [
+    {
+     "method": "取得場所：宝箱「風光明媚」",
+     "freshness": "時期不明"
+    }
+   ],
+   "basis": "自実体性能補足の宝箱・報酬明記"
+  },
+  {
+   "id": "item:missing:822d17144cf9918d",
+   "name": "†熾天使の翼(要インクリ)",
+   "acquisition": [],
+   "gapReason": "材料表記・属性表記の再判定",
+   "resolution": "notation",
+   "resolutionNote": "合成材料としての条件表記（要インクリ）であり、実体は†熾天使の翼です。"
+  },
+  {
+   "id": "item:missing:ac6f8b2f4e89c8d1",
+   "name": "†燃えたつかけら",
+   "acquisition": [
+    {
+     "method": "取得場所：AF製造 (ランダム)",
+     "freshness": "時期不明"
+    }
+   ],
+   "basis": "Tale Wiki「Item/アクセサリー用装備/アーティファクト」表（レアドロップモンスター名／取得場所の列）"
+  },
+  {
+   "id": "item:missing:a8359079cea1b98b",
+   "name": "†白銀の火吹き竜・改",
+   "acquisition": [
+    {
+     "method": "取得場所：宝箱「風光明媚」",
+     "freshness": "時期不明"
+    }
+   ],
+   "basis": "自実体性能補足の宝箱・報酬明記"
+  },
+  {
+   "id": "item:missing:114877b672448ee2",
+   "name": "†真・イグニスリング",
+   "acquisition": [
+    {
+     "method": "取得場所：宝箱「火樹銀花」",
+     "freshness": "時期不明"
+    }
+   ],
+   "basis": "自実体性能補足の宝箱・報酬明記"
+  },
+  {
+   "id": "item:missing:a33936f70652dd84",
+   "name": "†真・エンシェントキューブ",
+   "acquisition": [
+    {
+     "method": "レアドロップ：マビノギオン(シオカンヘイム・ハードボス)",
+     "freshness": "時期不明"
+    }
+   ],
+   "basis": "Tale Wiki「Item/アクセサリー用装備/アーティファクト」表（レアドロップモンスター名／取得場所の列）"
+  },
+  {
+   "id": "item:missing:6060950d92d32f77",
+   "name": "†真・グレシアの心臓",
+   "acquisition": [
+    {
+     "method": "レアドロップ：神殿曜日ボス報酬箱",
+     "freshness": "時期不明"
+    }
+   ],
+   "basis": "Tale Wiki「Item/アクセサリー用装備/アーティファクト」表（レアドロップモンスター名／取得場所の列）"
+  },
+  {
+   "id": "item:missing:079059bd3f17b666",
+   "name": "†真・コボルト族のトーテム",
+   "acquisition": [
+    {
+     "method": "レアドロップ：カルデシー(デリンセヒル地下5階ハード)",
+     "freshness": "時期不明"
+    }
+   ],
+   "basis": "Tale Wiki「Item/アクセサリー用装備/アーティファクト」表（レアドロップモンスター名／取得場所の列）"
+  },
+  {
+   "id": "item:missing:1ab82be32f802fca",
+   "name": "†真・コボルト族の偶像",
+   "acquisition": [
+    {
+     "method": "レアドロップ：ガラコシー(デリンセヒル地下3階ハード)",
+     "freshness": "時期不明"
+    }
+   ],
+   "basis": "Tale Wiki「Item/アクセサリー用装備/アーティファクト」表（レアドロップモンスター名／取得場所の列）"
+  },
+  {
+   "id": "item:missing:3450126f70ce5362",
+   "name": "†真・ゴルゴニアの牙",
+   "acquisition": [
+    {
+     "method": "レアドロップ：時間の支配者(シオカンヘイム・ハードボス)",
+     "freshness": "時期不明"
+    }
+   ],
+   "basis": "Tale Wiki「Item/アクセサリー用装備/アーティファクト」表（レアドロップモンスター名／取得場所の列）"
+  },
+  {
+   "id": "item:missing:173f464326036666",
+   "name": "†真・ブリザードホーンの牙",
+   "acquisition": [
+    {
+     "method": "レアドロップ：マンドレイク(シオカンヘイム・ハードボス)",
+     "freshness": "時期不明"
+    }
+   ],
+   "basis": "Tale Wiki「Item/アクセサリー用装備/アーティファクト」表（レアドロップモンスター名／取得場所の列）"
+  },
+  {
+   "id": "item:missing:cf5fe2a08bd604ea",
+   "name": "†真・冒険家の羅針盤",
+   "acquisition": [
+    {
+     "method": "レアドロップ：司書ゴンプ(シオカンヘイム・ハードボス)",
+     "freshness": "時期不明"
+    }
+   ],
+   "basis": "Tale Wiki「Item/アクセサリー用装備/アーティファクト」表（レアドロップモンスター名／取得場所の列）"
+  },
+  {
+   "id": "item:missing:20abce7f18836971",
+   "name": "†真・否定の紋様",
+   "acquisition": [
+    {
+     "method": "レアドロップ：スティンググレムリン(デリンセヒル地下1階ハード)",
+     "freshness": "時期不明"
+    }
+   ],
+   "basis": "Tale Wiki「Item/アクセサリー用装備/アーティファクト」表（レアドロップモンスター名／取得場所の列）"
+  },
+  {
+   "id": "item:missing:6d3e6161e5d259e1",
+   "name": "†真・守護のお守り",
+   "acquisition": [
+    {
+     "method": "レアドロップ：スティンググレムリン(デリンセヒル地下1階ハード)",
+     "freshness": "時期不明"
+    }
+   ],
+   "basis": "Tale Wiki「Item/アクセサリー用装備/アーティファクト」表（レアドロップモンスター名／取得場所の列）"
+  },
+  {
+   "id": "item:missing:c96cedfdd78419c9",
+   "name": "†真・決断の誓書",
+   "acquisition": [
+    {
+     "method": "レアドロップ：ラマシー(デリンセヒル地下2階ハード)",
+     "freshness": "時期不明"
+    }
+   ],
+   "basis": "Tale Wiki「Item/アクセサリー用装備/アーティファクト」表（レアドロップモンスター名／取得場所の列）"
+  },
+  {
+   "id": "item:missing:61c0a8f716c92c3c",
+   "name": "†真・激怒の印章",
+   "acquisition": [
+    {
+     "method": "レアドロップ：ガラコシー(デリンセヒル地下3階ハード)",
+     "freshness": "時期不明"
+    }
+   ],
+   "basis": "Tale Wiki「Item/アクセサリー用装備/アーティファクト」表（レアドロップモンスター名／取得場所の列）"
+  },
+  {
+   "id": "item:missing:0073c358b806325e",
+   "name": "†真・神の恩寵",
+   "acquisition": [
+    {
+     "method": "レアドロップ：カルデシー(デリンセヒル地下5階ハード)",
+     "freshness": "時期不明"
+    }
+   ],
+   "basis": "Tale Wiki「Item/アクセサリー用装備/アーティファクト」表（レアドロップモンスター名／取得場所の列）"
+  },
+  {
+   "id": "item:missing:a956dee05002dcc8",
+   "name": "†真・聖なる装飾箱",
+   "acquisition": [
+    {
+     "method": "レアドロップ：Dr.プリシー(デリンセヒル地下4階ハード)",
+     "freshness": "時期不明"
+    }
+   ],
+   "basis": "Tale Wiki「Item/アクセサリー用装備/アーティファクト」表（レアドロップモンスター名／取得場所の列）"
+  },
+  {
+   "id": "item:missing:40fe47dd2974dfe0",
+   "name": "†真・聖水の瓶",
+   "acquisition": [
+    {
+     "method": "レアドロップ：Dr.プリシー(デリンセヒル地下4階ハード)",
+     "freshness": "時期不明"
+    }
+   ],
+   "basis": "Tale Wiki「Item/アクセサリー用装備/アーティファクト」表（レアドロップモンスター名／取得場所の列）"
+  },
+  {
+   "id": "item:missing:5a3557a06420c8b9",
+   "name": "†真・高貴なる光りの聖書",
+   "acquisition": [
+    {
+     "method": "レアドロップ：ラマシー(デリンセヒル地下2階ハード)",
+     "freshness": "時期不明"
+    }
+   ],
+   "basis": "Tale Wiki「Item/アクセサリー用装備/アーティファクト」表（レアドロップモンスター名／取得場所の列）"
+  },
+  {
+   "id": "item:missing:addfd8f5f57edd33",
+   "name": "†神の恩寵",
+   "acquisition": [
+    {
+     "method": "レアドロップ：カルデシー(デリンセヒル地下5階ノーマル)/?(デリンセヒル地下5階ハード)",
+     "freshness": "時期不明"
+    }
+   ],
+   "basis": "Tale Wiki「Item/アクセサリー用装備/アーティファクト」表（レアドロップモンスター名／取得場所の列）"
+  },
+  {
+   "id": "item:missing:1727830d78270ef1",
+   "name": "†神鳥のブレスレット(+1)",
+   "acquisition": [
+    {
+     "method": "入手元：サンスルのセンウク（条件：神鳥の塒CP完了、最大強化の†太陽のブレスレット(+10)を所持）",
+     "freshness": "時期不明"
+    }
+   ],
+   "resolution": "filled",
+   "basis": "Tale Wiki「Item/アクセサリ/レリック/左側」獲得方法列"
+  },
+  {
+   "id": "item:missing:6444e77d1aebb3c9",
+   "name": "†神鳥のブレスレット(+2)",
+   "acquisition": [
+    {
+     "method": "入手元：サンスルのセンウク（条件：最大強化の†神鳥のブレスレット(+1)を所持）",
+     "freshness": "時期不明"
+    }
+   ],
+   "resolution": "filled",
+   "basis": "Tale Wiki「Item/アクセサリ/レリック/左側」獲得方法列"
+  },
+  {
+   "id": "item:missing:4744f3a424685533",
+   "name": "†神鳥のペンダント(+1)",
+   "acquisition": [
+    {
+     "method": "入手元：サンスルのセンウク（条件：神鳥の塒CP完了、最大強化の†太陽のペンダント(+10)を所持）",
+     "freshness": "時期不明"
+    }
+   ],
+   "resolution": "filled",
+   "basis": "Tale Wiki「Item/アクセサリ/レリック/右側」獲得方法列"
+  },
+  {
+   "id": "item:missing:b7073decc34b0b0f",
+   "name": "†神鳥のペンダント(+2)",
+   "acquisition": [
+    {
+     "method": "入手元：サンスルのセンウク（条件：最大強化の†神鳥のペンダント(+1)を所持）",
+     "freshness": "時期不明"
+    }
+   ],
+   "resolution": "filled",
+   "basis": "Tale Wiki「Item/アクセサリ/レリック/右側」獲得方法列"
+  },
+  {
+   "id": "item:missing:30c4cd1080c9fe5f",
+   "name": "†紅炎のたつまき",
+   "acquisition": [
+    {
+     "method": "取得場所：宝箱「風霜高潔」",
+     "freshness": "時期不明"
+    }
+   ],
+   "basis": "自実体性能補足の宝箱・報酬明記"
+  },
+  {
+   "id": "item:missing:aa393eaa625e05d3",
+   "name": "†聖なる装飾箱",
+   "acquisition": [
+    {
+     "method": "レアドロップ：Dr.プリシー(デリンセヒル地下4階ノーマル)",
+     "freshness": "時期不明"
+    }
+   ],
+   "basis": "Tale Wiki「Item/アクセサリー用装備/アーティファクト」表（レアドロップモンスター名／取得場所の列）"
+  },
+  {
+   "id": "item:missing:df923dfce7cf89f8",
+   "name": "†聖水の瓶",
+   "acquisition": [
+    {
+     "method": "レアドロップ：Dr.プリシー(デリンセヒル地下4階ノーマル)",
+     "freshness": "時期不明"
+    }
+   ],
+   "basis": "Tale Wiki「Item/アクセサリー用装備/アーティファクト」表（レアドロップモンスター名／取得場所の列）"
+  },
+  {
+   "id": "item:missing:87e5085c3c6e4e2d",
+   "name": "†蒼穹のセプター",
+   "acquisition": [
+    {
+     "method": "取得場所：クエスト",
+     "freshness": "時期不明"
+    }
+   ],
+   "basis": "自実体summary・本文の取得場所明記"
+  },
+  {
+   "id": "item:missing:b31b598d763ad434",
+   "name": "†豊穣のクレープ",
+   "acquisition": [
+    {
+     "method": "レアドロップ：マッドフランケン（シオカンヘイム・一般ボス）",
+     "freshness": "時期不明"
+    }
+   ],
+   "basis": "Tale Wiki「Item/アクセサリー用装備/アーティファクト」表（レアドロップモンスター名／取得場所の列）"
+  },
+  {
+   "id": "item:missing:59759824ba217c6f",
+   "name": "†錬・アンケロシナ",
+   "acquisition": [
+    {
+     "method": "取得場所：クエスト",
+     "freshness": "時期不明"
+    }
+   ],
+   "basis": "Tale Wiki「Item/武器/魔杖」表（レアドロップモンスター名／取得場所の列）"
+  },
+  {
+   "id": "item:missing:5dbf4fadb402b3c8",
+   "name": "†闇の紋様",
+   "acquisition": [
+    {
+     "method": "レアドロップ：ストーカー(闇の神殿・一般／ハード)",
+     "freshness": "時期不明"
+    }
+   ],
+   "basis": "Tale Wiki「Item/アクセサリー用装備/アーティファクト」表（レアドロップモンスター名／取得場所の列）"
+  },
+  {
+   "id": "item:missing:b4739e95e5cf1ff3",
+   "name": "†闇の紋章",
+   "acquisition": [
+    {
+     "method": "レアドロップ：ストーカー(闇の神殿・一般／ハード)",
+     "freshness": "時期不明"
+    }
+   ],
+   "basis": "Tale Wiki「Item/アクセサリー用装備/アーティファクト」表（レアドロップモンスター名／取得場所の列）"
+  },
+  {
+   "id": "item:missing:13a72cf4194fc26c",
+   "name": "†霊魂のランタン（下級）",
+   "acquisition": [
+    {
+     "method": "取得場所：ランタンボックス（ランタンボックス）",
+     "freshness": "時期不明"
+    }
+   ],
+   "basis": "Tale Wiki「Item/アクセサリー用装備/アーティファクト」表（レアドロップモンスター名／取得場所の列）"
+  },
+  {
+   "id": "item:missing:a30c36f0e9295ce0",
+   "name": "†霊魂のランタン（中級）",
+   "acquisition": [
+    {
+     "method": "取得場所：ランタンボックス（ランタンボックス）",
+     "freshness": "時期不明"
+    }
+   ],
+   "basis": "Tale Wiki「Item/アクセサリー用装備/アーティファクト」表（レアドロップモンスター名／取得場所の列）"
+  },
+  {
+   "id": "item:missing:52f11aa1f9100225",
+   "name": "†預言者の密議の鍵",
+   "acquisition": [
+    {
+     "method": "レアドロップ：庭師ギミール（シオカンヘイム・一般ボス）",
+     "freshness": "時期不明"
+    }
+   ],
+   "basis": "Tale Wiki「Item/アクセサリー用装備/アーティファクト」表（レアドロップモンスター名／取得場所の列）"
+  },
+  {
+   "id": "item:missing:8f3132109ce705f2",
+   "name": "†風の精霊のエキス",
+   "acquisition": [
+    {
+     "method": "レアドロップ：エアル(風の神殿・一般／ハード)",
+     "freshness": "時期不明"
+    }
+   ],
+   "basis": "Tale Wiki「Item/アクセサリー用装備/アーティファクト」表（レアドロップモンスター名／取得場所の列）"
+  },
+  {
+   "id": "item:missing:63d61a190e235d46",
+   "name": "†風の紋様",
+   "acquisition": [
+    {
+     "method": "レアドロップ：風の精霊(風の神殿・一般／ハード)",
+     "freshness": "時期不明"
+    }
+   ],
+   "basis": "Tale Wiki「Item/アクセサリー用装備/アーティファクト」表（レアドロップモンスター名／取得場所の列）"
+  },
+  {
+   "id": "item:missing:4be91ce1d8221a12",
+   "name": "†風の紋章",
+   "acquisition": [
+    {
+     "method": "レアドロップ：風の精霊(風の神殿・一般／ハード)",
+     "freshness": "時期不明"
+    }
+   ],
+   "basis": "Tale Wiki「Item/アクセサリー用装備/アーティファクト」表（レアドロップモンスター名／取得場所の列）"
+  },
+  {
+   "id": "item:missing:2d794b3bd0f2a06e",
+   "name": "†高貴なる光りの聖書",
+   "acquisition": [
+    {
+     "method": "レアドロップ：ラマシー(デリンセヒル地下2階ノーマル)",
+     "freshness": "時期不明"
+    }
+   ],
+   "basis": "Tale Wiki「Item/アクセサリー用装備/アーティファクト」表（レアドロップモンスター名／取得場所の列）"
+  },
+  {
+   "id": "item:missing:9a57b4b2bd007e55",
+   "name": "†黄金の懐剣",
+   "acquisition": [
+    {
+     "method": "レアドロップ：剣闘士スパルタン(シオカンヘイム・ハードボス)",
+     "freshness": "時期不明"
+    }
+   ],
+   "basis": "Tale Wiki「Item/アクセサリー用装備/アーティファクト」表（レアドロップモンスター名／取得場所の列）"
+  },
+  {
+   "id": "item:missing:86bd9f34f7a0441e",
+   "name": "†黄金都市の羅針盤",
+   "acquisition": [
+    {
+     "method": "レアドロップ：科学者イバルディ(シオカンヘイム・ハードボス)",
+     "freshness": "時期不明"
+    }
+   ],
+   "basis": "Tale Wiki「Item/アクセサリー用装備/アーティファクト」表（レアドロップモンスター名／取得場所の列）"
+  },
+  {
+   "id": "item:missing:3d3e7db3ca0125ec",
+   "name": "Ⅱx3守護者の証 - 深層Ⅲ",
+   "acquisition": [],
+   "gapReason": "材料表記・属性表記の再判定",
+   "resolution": "notation",
+   "resolutionNote": "合成材料表記（守護者の証 - 深層Ⅱ×3、守護者の証 - 深層Ⅲ）の断片であり、単体アイテムではありません。"
+  },
+  {
+   "id": "item:missing:683b30b3e1742c41",
+   "name": "Ⅳx3守護者の証 - 深層Ⅴ",
+   "acquisition": [],
+   "gapReason": "材料表記・属性表記の再判定",
+   "resolution": "notation",
+   "resolutionNote": "合成材料表記（守護者の証 - 深層Ⅳ×3、守護者の証 - 深層Ⅴ）の断片であり、単体アイテムではありません。"
+  },
+  {
+   "id": "item:missing:e84d137cae0e5925",
+   "name": "Ⅵ",
+   "acquisition": [],
+   "gapReason": "材料表記・属性表記の再判定",
+   "resolution": "notation",
+   "resolutionNote": "合成材料表記の断片（守護者の証 - 深層Ⅵ×3の表記）であり、単体アイテムではありません。"
+  },
+  {
+   "id": "item:missing:65f19c1cfb304b18",
+   "name": "あきびん",
+   "acquisition": [],
+   "gapReason": "ハゼのアイランドクエストはVer6.01で撤去されたクエスト一覧に掲載",
+   "resolution": "unavailable",
+   "resolutionNote": "現在は入手できません。"
+  },
+  {
+   "id": "item:missing:9df6df12d74ba467",
+   "name": "うどん",
+   "acquisition": [
+    {
+     "method": "取得場所：忍桜の里雑貨店",
+     "freshness": "時期不明"
+    }
+   ],
+   "basis": "Tale Wiki「Item/消耗品」表の取得場所欄"
+  },
+  {
+   "id": "item:missing:8d16fa3b675fc438",
+   "name": "お好み焼き",
+   "acquisition": [
+    {
+     "method": "取得場所：忍桜の里雑貨店",
+     "freshness": "時期不明"
+    }
+   ],
+   "basis": "Tale Wiki「Item/消耗品」表の取得場所欄"
+  },
+  {
+   "id": "item:missing:4543498bf7dacc8e",
+   "name": "くるみ",
+   "acquisition": [
+    {
+     "method": "取得場所：エルティボ宿屋",
+     "freshness": "時期不明"
+    }
+   ],
+   "basis": "Tale Wiki「Item/消耗品」表の取得場所欄"
+  },
+  {
+   "id": "item:missing:d76a81b90148a198",
+   "name": "たいまつ",
+   "acquisition": [
+    {
+     "method": "取得場所：カウル雑貨店",
+     "freshness": "時期不明"
+    }
+   ],
+   "basis": "Tale Wiki「Item/消耗品」表の取得場所欄"
+  },
+  {
+   "id": "item:missing:f18d8c4241f7a224",
+   "name": "たこ焼き",
+   "acquisition": [
+    {
+     "method": "取得場所：忍桜の里雑貨店",
+     "freshness": "時期不明"
+    }
+   ],
+   "basis": "Tale Wiki「Item/消耗品」表の取得場所欄"
+  },
+  {
+   "id": "item:missing:e443ff6502e0b9bf",
+   "name": "ねばねばテープ",
+   "acquisition": [
+    {
+     "method": "取得場所：ブルーコーラル・ミレンゲット衣装室ほか各地の衣装室で販売",
+     "freshness": "時期不明"
+    }
+   ],
+   "resolution": "filled",
+   "basis": "Tale Wiki「Shop/ブルーコーラル周辺」商品表"
+  },
+  {
+   "id": "item:missing:7f8bd9eb8f87a65a",
+   "name": "のどアメ",
+   "acquisition": [
+    {
+     "method": "取得場所：カウル魔法商店",
+     "freshness": "時期不明"
+    }
+   ],
+   "basis": "Tale Wiki「Item/消耗品」表の取得場所欄"
+  },
+  {
+   "id": "item:missing:f91e25a52218e2c6",
+   "name": "みたらし団子",
+   "acquisition": [
+    {
+     "method": "取得場所：忍桜の里雑貨店",
+     "freshness": "時期不明"
+    }
+   ],
+   "basis": "Tale Wiki「Item/消耗品」表の取得場所欄"
+  },
+  {
+   "id": "item:missing:9e970d844f5df919",
+   "name": "アイスクリーム",
+   "acquisition": [
+    {
+     "method": "取得場所：ナルビクマグノリアワイン",
+     "freshness": "時期不明"
+    }
+   ],
+   "basis": "Tale Wiki「Item/消耗品」表の取得場所欄"
+  },
+  {
+   "id": "item:missing:e14c6a9ab14c6527",
+   "name": "アキュラシーカード系",
+   "acquisition": [],
+   "gapReason": "取得場所欄が「廃止」",
+   "resolution": "unavailable",
+   "resolutionNote": "現在は入手できません。"
+  },
+  {
+   "id": "item:missing:c33025a676c5d790",
+   "name": "アクセサリー用装備",
+   "acquisition": [],
+   "gapReason": "索引ページ・分類名の再判定",
+   "resolution": "classification",
+   "resolutionNote": "分類名・索引ページであり、単体アイテムではありません。入手方法は各個別アイテムのページにあります。"
+  },
+  {
+   "id": "item:missing:c419192b6dc1fc92",
+   "name": "アドセル転送",
+   "acquisition": [
+    {
+     "method": "取得場所：クラドフリマ",
+     "freshness": "時期不明"
+    }
+   ],
+   "basis": "Tale Wiki「Item/消耗品」表の取得場所欄"
+  },
+  {
+   "id": "item:missing:b5f7febcf263f754",
+   "name": "アナイス髪(基本)",
+   "acquisition": [
+    {
+     "method": "取得場所：各街の美容師で販売（3,850SEED）",
+     "freshness": "時期不明"
+    }
+   ],
+   "resolution": "filled",
+   "basis": "Tale Wiki「Item/消耗品/染色剤」冒頭の販売明記と価格表"
+  },
+  {
+   "id": "item:missing:40301190f3d886d7",
+   "name": "アビリティクリスタルのかけら",
+   "acquisition": [
+    {
+     "method": "入手元：アビリティMRをしたときに出る",
+     "freshness": "時期不明"
+    }
+   ],
+   "resolution": "filled",
+   "basis": "Tale Wiki「Item/合成/装着アビリティシステム/新装着アビリティ」本文明記"
+  },
+  {
+   "id": "item:missing:32b3e85148f92cab",
+   "name": "アミティスワープ",
+   "acquisition": [
+    {
+     "method": "取得場所：アミティスシャピ",
+     "freshness": "時期不明"
+    }
+   ],
+   "basis": "Tale Wiki「Item/消耗品」表の取得場所欄"
+  },
+  {
+   "id": "item:missing:1b8f61d7ad245248",
+   "name": "アンチマジックルーレットストーン",
+   "acquisition": [
+    {
+     "method": "取得場所：マルメロの種イベントなど",
+     "freshness": "時期不明"
+    }
+   ],
+   "basis": "Tale Wiki「Item/消耗品」表の取得場所欄"
+  },
+  {
+   "id": "item:missing:849f05487daa7b32",
+   "name": "アーティファクト",
+   "acquisition": [],
+   "gapReason": "索引ページ・分類名の再判定",
+   "resolution": "classification",
+   "resolutionNote": "分類名・索引ページであり、単体アイテムではありません。入手方法は各個別アイテムのページにあります。"
+  },
+  {
+   "id": "item:missing:8a2b6862384baabf",
+   "name": "アーミングソード",
+   "acquisition": [],
+   "gapReason": "索引ページ・分類名の再判定",
+   "resolution": "classification",
+   "resolutionNote": "分類名・索引ページであり、単体アイテムではありません。入手方法は各個別アイテムのページにあります。"
+  },
+  {
+   "id": "item:missing:4dc21777bde084a5",
+   "name": "イサック髪(基本)",
+   "acquisition": [
+    {
+     "method": "取得場所：各街の美容師で販売（3,850SEED）",
+     "freshness": "時期不明"
+    }
+   ],
+   "resolution": "filled",
+   "basis": "Tale Wiki「Item/消耗品/染色剤」冒頭の販売明記と価格表"
+  },
+  {
+   "id": "item:missing:fcf4272d4e483953",
+   "name": "イス髪(基本)",
+   "acquisition": [
+    {
+     "method": "取得場所：各街の美容師で販売（3,850SEED）",
+     "freshness": "時期不明"
+    }
+   ],
+   "resolution": "filled",
+   "basis": "Tale Wiki「Item/消耗品/染色剤」冒頭の販売明記と価格表"
+  },
+  {
+   "id": "item:missing:80cf8860ebd9e7b4",
+   "name": "イベイションカード系",
+   "acquisition": [],
+   "gapReason": "取得場所欄が「廃止」",
+   "resolution": "unavailable",
+   "resolutionNote": "現在は入手できません。"
+  },
+  {
+   "id": "item:missing:e18b1ea15d9c1ddd",
+   "name": "イベント",
+   "acquisition": [],
+   "gapReason": "索引ページ・分類名の再判定",
+   "resolution": "classification",
+   "resolutionNote": "分類名・索引ページであり、単体アイテムではありません。入手方法は各個別アイテムのページにあります。"
+  },
+  {
+   "id": "item:missing:b5296850f4284508",
+   "name": "ウィング",
+   "acquisition": [
+    {
+     "method": "取得場所：ライディア魔法商店",
+     "freshness": "時期不明"
+    }
+   ],
+   "basis": "Tale Wiki「Item/消耗品」表の取得場所欄"
+  },
+  {
+   "id": "item:missing:29bdf592b633268f",
+   "name": "ウォールカード系",
+   "acquisition": [],
+   "gapReason": "取得場所欄が「廃止」",
+   "resolution": "unavailable",
+   "resolutionNote": "現在は入手できません。"
+  },
+  {
+   "id": "item:missing:d8f7ff0513f2afb8",
+   "name": "ウゾ",
+   "acquisition": [
+    {
+     "method": "取得場所：ブルーコーラルアイス店",
+     "freshness": "時期不明"
+    }
+   ],
+   "basis": "Tale Wiki「Item/消耗品」表の取得場所欄"
+  },
+  {
+   "id": "item:missing:98cbf5d072f100a7",
+   "name": "エスケープカード",
+   "acquisition": [
+    {
+     "method": "取得場所：クラドフリマハナ",
+     "freshness": "時期不明"
+    }
+   ],
+   "basis": "Tale Wiki「Item/消耗品」表の取得場所欄"
+  },
+  {
+   "id": "item:missing:e9db89382328f13b",
+   "name": "エフェクト（Item/アクセサリー用装備/エフェクト）",
+   "acquisition": [],
+   "gapReason": "索引ページ・分類名の再判定",
+   "resolution": "classification",
+   "resolutionNote": "分類名・索引ページであり、単体アイテムではありません。入手方法は各個別アイテムのページにあります。"
+  },
+  {
+   "id": "item:missing:c36916b1d0daccd4",
+   "name": "エフェクト（Item/アクセサリ/エフェクト）",
+   "acquisition": [],
+   "gapReason": "索引ページ・分類名の再判定",
+   "resolution": "classification",
+   "resolutionNote": "分類名・索引ページであり、単体アイテムではありません。入手方法は各個別アイテムのページにあります。"
+  },
+  {
+   "id": "item:missing:e8647c5ba3d00383",
+   "name": "エメラルドアンプル",
+   "acquisition": [
+    {
+     "method": "取得場所：ライディア",
+     "freshness": "時期不明"
+    }
+   ],
+   "basis": "Tale Wiki「Item/消耗品」表の取得場所欄"
+  },
+  {
+   "id": "item:missing:3bea3a51f7b86036",
+   "name": "エルティボかき氷",
+   "acquisition": [
+    {
+     "method": "取得場所：エルティボ宿屋",
+     "freshness": "時期不明"
+    }
+   ],
+   "basis": "Tale Wiki「Item/消耗品」表の取得場所欄"
+  },
+  {
+   "id": "item:missing:5d8b044db9411ee9",
+   "name": "エンチャント強化呪文書",
+   "acquisition": [
+    {
+     "method": "取得場所：課金箱",
+     "freshness": "時期不明"
+    }
+   ],
+   "basis": "Tale Wiki「Item/消耗品」表の取得場所欄"
+  },
+  {
+   "id": "item:missing:e873e87e008f60ea",
+   "name": "オニックスアンプル",
+   "acquisition": [
+    {
+     "method": "取得場所：アドセル",
+     "freshness": "時期不明"
+    }
+   ],
+   "basis": "Tale Wiki「Item/消耗品」表の取得場所欄"
+  },
+  {
+   "id": "item:missing:8e60634b0126c488",
+   "name": "オリーブ",
+   "acquisition": [
+    {
+     "method": "取得場所：ブルーコーラル雑貨店",
+     "freshness": "時期不明"
+    }
+   ],
+   "basis": "Tale Wiki「Item/消耗品」表の取得場所欄"
+  },
+  {
+   "id": "item:missing:7cb194fb6020fa13",
+   "name": "オリーブサンドイッチ",
+   "acquisition": [
+    {
+     "method": "取得場所：ブルーコーラル アイス店「アンティカジェラテリーア」（NPCアマランタ）で販売",
+     "freshness": "時期不明"
+    }
+   ],
+   "resolution": "filled",
+   "basis": "Tale Wiki「Shop/ブルーコーラル周辺」商品表"
+  },
+  {
+   "id": "item:missing:314f5a6ad585b04a",
+   "name": "オーバード",
+   "acquisition": [
+    {
+     "method": "取得場所：EP2チャプター0（ランジエ）進行中",
+     "freshness": "時期不明"
+    }
+   ],
+   "resolution": "filled",
+   "basis": "Tale Wiki「Item/その他/特殊アイテム」表備考"
+  },
+  {
+   "id": "item:missing:c4f42b9aa7eba61c",
+   "name": "カウルワープ",
+   "acquisition": [
+    {
+     "method": "取得場所：リモナード雑貨店",
+     "freshness": "時期不明"
+    }
+   ],
+   "basis": "Tale Wiki「Item/消耗品」表の取得場所欄"
+  },
+  {
+   "id": "item:missing:333b237bb01540f7",
+   "name": "カウル転送",
+   "acquisition": [
+    {
+     "method": "取得場所：クラドフリマ",
+     "freshness": "時期不明"
+    }
+   ],
+   "basis": "Tale Wiki「Item/消耗品」表の取得場所欄"
+  },
+  {
+   "id": "item:missing:eb7275cd8c347872",
+   "name": "カリンの種",
+   "acquisition": [
+    {
+     "method": "0分 千年蕉 回転草 岩ブラシ 精霊花 スミレ 虞美人草花 水仙 魔法草 夕日草 黄金クローバー 黄金トゲ 種 時間 成長した薬草をクリックすることでランダムに獲得できるアイテム(10回取得可能(カリンの種は5回)) 大海原の種 70分 (はずれ) おかしな魚(さびた箱) さびた箱 古い箱 木の箱 銅の箱 鉄の箱 釣り餌 むきみ",
+     "freshness": "時期不明"
+    }
+   ],
+   "basis": "「ルーンマスター」本文の獲得明記"
+  },
+  {
+   "id": "item:missing:48a543295c2d4d66",
+   "name": "カルデアワープ",
+   "acquisition": [
+    {
+     "method": "取得場所：カルデアエルリシア",
+     "freshness": "時期不明"
+    }
+   ],
+   "basis": "Tale Wiki「Item/消耗品」表の取得場所欄"
+  },
+  {
+   "id": "item:missing:e2eebeb9a8bbd4e6",
+   "name": "カンタパルスワープ",
+   "acquisition": [
+    {
+     "method": "取得場所：カンタパルス雑貨店",
+     "freshness": "時期不明"
+    }
+   ],
+   "basis": "Tale Wiki「Item/消耗品」表の取得場所欄"
+  },
+  {
+   "id": "item:missing:39f645ec6662ba05",
+   "name": "カーラ",
+   "acquisition": [],
+   "gapReason": "索引ページ・分類名の再判定",
+   "resolution": "classification",
+   "resolutionNote": "分類名・索引ページであり、単体アイテムではありません。入手方法は各個別アイテムのページにあります。"
+  },
+  {
+   "id": "item:missing:542ed1666dee1996",
+   "name": "クェイサー",
+   "acquisition": [
+    {
+     "method": "取得場所：EP2チャプター0（イサック）進行中",
+     "freshness": "時期不明"
+    }
+   ],
+   "resolution": "filled",
+   "basis": "Tale Wiki「Item/その他/特殊アイテム」表備考"
+  },
+  {
+   "id": "item:missing:476c06b7deec4761",
+   "name": "クエスト用アイテム",
+   "acquisition": [],
+   "gapReason": "索引ページ・分類名の再判定",
+   "resolution": "classification",
+   "resolutionNote": "分類名・索引ページであり、単体アイテムではありません。入手方法は各個別アイテムのページにあります。"
+  },
+  {
+   "id": "item:missing:9a52172392823d31",
+   "name": "クラドワープ",
+   "acquisition": [
+    {
+     "method": "取得場所：リモナード雑貨店",
+     "freshness": "時期不明"
+    }
+   ],
+   "basis": "Tale Wiki「Item/消耗品」表の取得場所欄"
+  },
+  {
+   "id": "item:missing:c17ab6b996b6bda6",
+   "name": "クラド転送",
+   "acquisition": [
+    {
+     "method": "取得場所：クラドフリマハナ",
+     "freshness": "時期不明"
+    }
+   ],
+   "basis": "Tale Wiki「Item/消耗品」表の取得場所欄"
+  },
+  {
+   "id": "item:missing:096f466c2e5a0fbd",
+   "name": "クリティカルカード系",
+   "acquisition": [],
+   "gapReason": "取得場所欄が「廃止」",
+   "resolution": "unavailable",
+   "resolutionNote": "現在は入手できません。"
+  },
+  {
+   "id": "item:missing:d29b7244bcd08c8c",
+   "name": "クリームブリュレ",
+   "acquisition": [
+    {
+     "method": "取得場所：ケルティカカフェ",
+     "freshness": "時期不明"
+    }
+   ],
+   "basis": "Tale Wiki「Item/消耗品」表の取得場所欄"
+  },
+  {
+   "id": "item:missing:2c1e8420077b403b",
+   "name": "クレイモアマイン",
+   "acquisition": [
+    {
+     "method": "取得場所：550",
+     "freshness": "時期不明"
+    }
+   ],
+   "basis": "Tale Wiki「Item/消耗品」表の取得場所欄"
+  },
+  {
+   "id": "item:missing:f4078fe70742b102",
+   "name": "クロエ髪(基本)",
+   "acquisition": [
+    {
+     "method": "取得場所：各街の美容師で販売（3,850SEED）",
+     "freshness": "時期不明"
+    }
+   ],
+   "resolution": "filled",
+   "basis": "Tale Wiki「Item/消耗品/染色剤」冒頭の販売明記と価格表"
+  },
+  {
+   "id": "item:missing:79ebd15db53facaa",
+   "name": "クロー",
+   "acquisition": [],
+   "gapReason": "索引ページ・分類名の再判定",
+   "resolution": "classification",
+   "resolutionNote": "分類名・索引ページであり、単体アイテムではありません。入手方法は各個別アイテムのページにあります。"
+  },
+  {
+   "id": "item:missing:a98aa0f113827ee7",
+   "name": "グラインダー",
+   "acquisition": [
+    {
+     "method": "取得場所：びっくり箱 好奇心箱",
+     "freshness": "時期不明"
+    }
+   ],
+   "basis": "Tale Wiki「Item/消耗品」表の取得場所欄"
+  },
+  {
+   "id": "item:missing:2a2f9b7fa59fcd11",
+   "name": "グリフォンのくちばし",
+   "acquisition": [
+    {
+     "method": "ドロップ：グリポン（通常）",
+     "freshness": "時期不明"
+    }
+   ],
+   "basis": "自実体本文のドロップ節"
+  },
+  {
+   "id": "item:missing:68b83a341f33e92b",
+   "name": "ケイトの指輪",
+   "acquisition": [
+    {
+     "method": "取得場所：EP1チャプター2の報酬",
+     "freshness": "時期不明"
+    }
+   ],
+   "resolution": "filled",
+   "basis": "Tale Wiki「EP1-Chapter/2」報酬明記"
+  },
+  {
+   "id": "item:missing:4248cd568af2c76e",
+   "name": "ケバブ",
+   "acquisition": [
+    {
+     "method": "取得場所：カンタパルスホテル",
+     "freshness": "時期不明"
+    }
+   ],
+   "basis": "Tale Wiki「Item/消耗品」表の取得場所欄"
+  },
+  {
+   "id": "item:missing:a90c20857b607ae2",
+   "name": "ココア",
+   "acquisition": [
+    {
+     "method": "取得場所：ナルビクマグノリアワイン",
+     "freshness": "時期不明"
+    }
+   ],
+   "basis": "Tale Wiki「Item/消耗品」表の取得場所欄"
+  },
+  {
+   "id": "item:missing:9307af37602c01b4",
+   "name": "ココナッツネクター",
+   "acquisition": [
+    {
+     "method": "取得場所：ブルーコーラルアイス店",
+     "freshness": "時期不明"
+    }
+   ],
+   "basis": "Tale Wiki「Item/消耗品」表の取得場所欄"
+  },
+  {
+   "id": "item:missing:53894f18a4937ed9",
+   "name": "コボルトのイヤリング",
+   "acquisition": [
+    {
+     "method": "ドロップ：反撃の夜 カルデシー（レアドロップ）",
+     "freshness": "時期不明"
+    }
+   ],
+   "resolution": "filled",
+   "basis": "Tale Wiki「Quest/反撃の夜」レアドロップ表"
+  },
+  {
+   "id": "item:missing:33a680460088237c",
+   "name": "コレラの治療薬",
+   "acquisition": [
+    {
+     "method": "取得場所：EP1チャプター4進行中",
+     "freshness": "時期不明"
+    }
+   ],
+   "resolution": "filled",
+   "basis": "Tale Wiki「Item/その他/特殊アイテム」表備考"
+  },
+  {
+   "id": "item:missing:cab9ec7ba27dcb4c",
+   "name": "コーヒー",
+   "acquisition": [
+    {
+     "method": "取得場所：ナルビクマグノリアワイン",
+     "freshness": "時期不明"
+    }
+   ],
+   "basis": "Tale Wiki「Item/消耗品」表の取得場所欄"
+  },
+  {
+   "id": "item:missing:94f97cca8c7e5d47",
+   "name": "ゴミ箱",
+   "acquisition": [],
+   "gapReason": "収集品表備考にドロップ廃止（2007/11/07）と明記",
+   "resolution": "unavailable",
+   "resolutionNote": "現在は入手できません。"
+  },
+  {
+   "id": "item:missing:cd33611222794a45",
+   "name": "サイズ",
+   "acquisition": [],
+   "gapReason": "索引ページ・分類名の再判定",
+   "resolution": "classification",
+   "resolutionNote": "分類名・索引ページであり、単体アイテムではありません。入手方法は各個別アイテムのページにあります。"
+  },
+  {
+   "id": "item:missing:d0defc0c2be427a8",
+   "name": "サファイヤアンプル",
+   "acquisition": [
+    {
+     "method": "取得場所：ナルビク",
+     "freshness": "時期不明"
+    }
+   ],
+   "basis": "Tale Wiki「Item/消耗品」表の取得場所欄"
+  },
+  {
+   "id": "item:missing:3009e8c85279a4ba",
+   "name": "サボテンのジュース",
+   "acquisition": [
+    {
+     "method": "取得場所：カーディフ雑貨店",
+     "freshness": "時期不明"
+    }
+   ],
+   "basis": "Tale Wiki「Item/消耗品」表の取得場所欄"
+  },
+  {
+   "id": "item:missing:813bf2b748ae8f06",
+   "name": "サンスルリア伝統酒",
+   "acquisition": [
+    {
+     "method": "取得場所：カンタパルス旅館",
+     "freshness": "時期不明"
+    }
+   ],
+   "basis": "Tale Wiki「Item/消耗品」表の取得場所欄"
+  },
+  {
+   "id": "item:missing:672401c65e693920",
+   "name": "サンスルリア産ワイン",
+   "acquisition": [
+    {
+     "method": "取得場所：カンタパルス旅館",
+     "freshness": "時期不明"
+    }
+   ],
+   "basis": "Tale Wiki「Item/消耗品」表の取得場所欄"
+  },
+  {
+   "id": "item:missing:27f27362053614f8",
+   "name": "サンスルワープ",
+   "acquisition": [
+    {
+     "method": "取得場所：サンスル雑貨店",
+     "freshness": "時期不明"
+    }
+   ],
+   "basis": "Tale Wiki「Item/消耗品」表の取得場所欄"
+  },
+  {
+   "id": "item:missing:706551b3bbee468f",
+   "name": "シオカンヘイムの大広間ワープカード",
+   "acquisition": [
+    {
+     "method": "取得場所：シオカンヘイム要塞アルフアン",
+     "freshness": "時期不明"
+    }
+   ],
+   "basis": "Tale Wiki「Item/消耗品」表の取得場所欄"
+  },
+  {
+   "id": "item:missing:644ef4415fdf4241",
+   "name": "シベ髪(基本)",
+   "acquisition": [
+    {
+     "method": "取得場所：各街の美容師で販売（3,850SEED）",
+     "freshness": "時期不明"
+    }
+   ],
+   "resolution": "filled",
+   "basis": "Tale Wiki「Item/消耗品/染色剤」冒頭の販売明記と価格表"
+  },
+  {
+   "id": "item:missing:b96340f929e9cded",
+   "name": "シャンペン",
+   "acquisition": [
+    {
+     "method": "取得場所：各地の酒場・アイス店等で販売",
+     "freshness": "時期不明"
+    }
+   ],
+   "resolution": "filled",
+   "basis": "Tale Wiki「Shop/ブルーコーラル周辺」ほか各地Shop商品表"
+  },
+  {
+   "id": "item:missing:759f16a2ae200f06",
+   "name": "シャープドットカード系",
+   "acquisition": [],
+   "gapReason": "取得場所欄が「廃止」",
+   "resolution": "unavailable",
+   "resolutionNote": "現在は入手できません。"
+  },
+  {
+   "id": "item:missing:e6258c68d98070fc",
+   "name": "シュワルターの書簡",
+   "acquisition": [
+    {
+     "method": "入手元：EP1チャプター1開始時に所持（ルシアン・ボリスは最初から所持）",
+     "freshness": "時期不明"
+    }
+   ],
+   "resolution": "filled",
+   "basis": "Tale Wiki「EP1-Chapter/1」所持明記"
+  },
+  {
+   "id": "item:missing:18870daccf33d1a3",
+   "name": "ショートケーキ",
+   "acquisition": [
+    {
+     "method": "取得場所：誕生日イベント",
+     "freshness": "時期不明"
+    }
+   ],
+   "basis": "Tale Wiki「Item/消耗品」表の取得場所欄"
+  },
+  {
+   "id": "item:missing:acbef95d12e61f26",
+   "name": "シロナガスクジラの油",
+   "acquisition": [
+    {
+     "method": "取得場所：ナルビク「酔っ払いのブルーホエール」（NPCビルドラク）で販売（好感度70、880SEED）",
+     "freshness": "時期不明"
+    }
+   ],
+   "resolution": "filled",
+   "basis": "Tale Wiki「Shop/ナルビク周辺」商品表"
+  },
+  {
+   "id": "item:missing:4b2cb4ae0d14480e",
+   "name": "シールド",
+   "acquisition": [],
+   "gapReason": "索引ページ・分類名の再判定",
+   "resolution": "classification",
+   "resolutionNote": "分類名・索引ページであり、単体アイテムではありません。入手方法は各個別アイテムのページにあります。"
+  },
+  {
+   "id": "item:missing:b251ffe088113906",
+   "name": "ジェラート",
+   "acquisition": [
+    {
+     "method": "取得場所：ブルーコーラルアイス店",
+     "freshness": "時期不明"
+    }
+   ],
+   "basis": "Tale Wiki「Item/消耗品」表の取得場所欄"
+  },
+  {
+   "id": "item:missing:3d1ae3873f9452c1",
+   "name": "ジョシュア髪(基本)",
+   "acquisition": [
+    {
+     "method": "取得場所：各街の美容師で販売（3,850SEED）",
+     "freshness": "時期不明"
+    }
+   ],
+   "resolution": "filled",
+   "basis": "Tale Wiki「Item/消耗品/染色剤」冒頭の販売明記と価格表"
+  },
+  {
+   "id": "item:missing:d12740c6ebbaf046",
+   "name": "ステッキ",
+   "acquisition": [
+    {
+     "method": "取得場所：ブルーコーラル・ミレンゲット衣装室ほか各地の衣装室で販売",
+     "freshness": "時期不明"
+    }
+   ],
+   "resolution": "filled",
+   "basis": "Tale Wiki「Shop/ブルーコーラル周辺」商品表"
+  },
+  {
+   "id": "item:missing:6a19d9e6475f5b97",
+   "name": "ステータス攻撃",
+   "acquisition": [],
+   "gapReason": "索引ページ・分類名の再判定",
+   "resolution": "classification",
+   "resolutionNote": "分類名・索引ページであり、単体アイテムではありません。入手方法は各個別アイテムのページにあります。"
+  },
+  {
+   "id": "item:missing:7be6bfbb46261100",
+   "name": "ステータス補助",
+   "acquisition": [],
+   "gapReason": "索引ページ・分類名の再判定",
+   "resolution": "classification",
+   "resolutionNote": "分類名・索引ページであり、単体アイテムではありません。入手方法は各個別アイテムのページにあります。"
+  },
+  {
+   "id": "item:missing:b89b1544b01473d3",
+   "name": "ストラップ",
+   "acquisition": [
+    {
+     "method": "取得場所：カウル雑貨店",
+     "freshness": "時期不明"
+    }
+   ],
+   "basis": "Tale Wiki「Item/消耗品」表の取得場所欄"
+  },
+  {
+   "id": "item:missing:85dc60e26f7a8de3",
+   "name": "スペルブック",
+   "acquisition": [],
+   "gapReason": "索引ページ・分類名の再判定",
+   "resolution": "classification",
+   "resolutionNote": "分類名・索引ページであり、単体アイテムではありません。入手方法は各個別アイテムのページにあります。"
+  },
+  {
+   "id": "item:missing:882894953e6dcac3",
+   "name": "スモールソード（Item/武器/スモールソード）",
+   "acquisition": [],
+   "gapReason": "索引ページ・分類名の再判定",
+   "resolution": "classification",
+   "resolutionNote": "分類名・索引ページであり、単体アイテムではありません。入手方法は各個別アイテムのページにあります。"
+  },
+  {
+   "id": "item:missing:5ebaea2bc167b7e6",
+   "name": "スラッシュラインカード系",
+   "acquisition": [],
+   "gapReason": "取得場所欄が「廃止」",
+   "resolution": "unavailable",
+   "resolutionNote": "現在は入手できません。"
+  },
+  {
+   "id": "item:missing:2c9c16d71ba0525c",
+   "name": "スーパーアンチマジックルーレットストーン",
+   "acquisition": [
+    {
+     "method": "取得場所：マルメロの種イベントなど",
+     "freshness": "時期不明"
+    }
+   ],
+   "basis": "Tale Wiki「Item/消耗品」表の取得場所欄"
+  },
+  {
+   "id": "item:missing:5622965548110231",
+   "name": "スープ",
+   "acquisition": [
+    {
+     "method": "取得場所：カンタパルスホテル",
+     "freshness": "時期不明"
+    }
+   ],
+   "basis": "Tale Wiki「Item/消耗品」表の取得場所欄"
+  },
+  {
+   "id": "item:missing:db5b0222e5b749f9",
+   "name": "セプター",
+   "acquisition": [],
+   "gapReason": "索引ページ・分類名の再判定",
+   "resolution": "classification",
+   "resolutionNote": "分類名・索引ページであり、単体アイテムではありません。入手方法は各個別アイテムのページにあります。"
+  },
+  {
+   "id": "item:missing:a67304aeff641748",
+   "name": "ソーセージサラダ",
+   "acquisition": [
+    {
+     "method": "取得場所：ブルーコーラル アイス店「アンティカジェラテリーア」（NPCアマランタ）で販売",
+     "freshness": "時期不明"
+    }
+   ],
+   "resolution": "filled",
+   "basis": "Tale Wiki「Shop/ブルーコーラル周辺」商品表"
+  },
+  {
+   "id": "item:missing:36eb15bce8de6f1a",
+   "name": "ソードシェイプ",
+   "acquisition": [],
+   "gapReason": "索引ページ・分類名の再判定",
+   "resolution": "classification",
+   "resolutionNote": "分類名・索引ページであり、単体アイテムではありません。入手方法は各個別アイテムのページにあります。"
+  },
+  {
+   "id": "item:missing:94e814a7eb0fd7e8",
+   "name": "ゾンビパウダー",
+   "acquisition": [
+    {
+     "method": "取得場所：テイルズウィーバー納涼イベント",
+     "freshness": "時期不明"
+    }
+   ],
+   "basis": "Tale Wiki「Item/消耗品」表の取得場所欄"
+  },
+  {
+   "id": "item:missing:5037496ed87df1d1",
+   "name": "タウン転送",
+   "acquisition": [
+    {
+     "method": "取得場所：クラドフリマ",
+     "freshness": "時期不明"
+    }
+   ],
+   "basis": "Tale Wiki「Item/消耗品」表の取得場所欄"
+  },
+  {
+   "id": "item:missing:8406a553f0671aad",
+   "name": "ダイヤモンドアンプル",
+   "acquisition": [
+    {
+     "method": "取得場所：エルティボ",
+     "freshness": "時期不明"
+    }
+   ],
+   "basis": "Tale Wiki「Item/消耗品」表の取得場所欄"
+  },
+  {
+   "id": "item:missing:f2bb955fb6e4abfc",
+   "name": "チェリーカップケーキ",
+   "acquisition": [
+    {
+     "method": "取得場所：首都オルリージュリアン",
+     "freshness": "時期不明"
+    }
+   ],
+   "basis": "Tale Wiki「Item/消耗品」表の取得場所欄"
+  },
+  {
+   "id": "item:missing:bbcc8873f0bfd87c",
+   "name": "チョコボール",
+   "acquisition": [],
+   "gapReason": "料理材料としての用途のみ確認でき、入手経路の明記がない",
+   "resolution": "unresolved"
+  },
+  {
+   "id": "item:missing:9a4d88ade2e971e6",
+   "name": "チョコレートケーキ",
+   "acquisition": [],
+   "gapReason": "料理材料としての用途のみ確認でき、入手経路の明記がない",
+   "resolution": "unresolved"
+  },
+  {
+   "id": "item:missing:ec9e8d7fe0beca77",
+   "name": "ティチ髪(基本)",
+   "acquisition": [
+    {
+     "method": "取得場所：各街の美容師で販売（3,850SEED）",
+     "freshness": "時期不明"
+    }
+   ],
+   "resolution": "filled",
+   "basis": "Tale Wiki「Item/消耗品/染色剤」冒頭の販売明記と価格表"
+  },
+  {
+   "id": "item:missing:a1505b05a08a0784",
+   "name": "テレポート",
+   "acquisition": [
+    {
+     "method": "取得場所：クラドフリマ",
+     "freshness": "時期不明"
+    }
+   ],
+   "basis": "Tale Wiki「Item/消耗品」表の取得場所欄"
+  },
+  {
+   "id": "item:missing:af403d3d1b7e61a0",
+   "name": "デイジー花(生花)",
+   "acquisition": [
+    {
+     "method": "取得場所：クラド 花売りNPCデイジーで販売（600SEED）",
+     "freshness": "時期不明"
+    }
+   ],
+   "resolution": "filled",
+   "basis": "Tale Wiki「Shop/クラド周辺」商品表"
+  },
+  {
+   "id": "item:missing:15542419f3618028",
+   "name": "デックスアップカード系",
+   "acquisition": [],
+   "gapReason": "取得場所欄が「廃止」",
+   "resolution": "unavailable",
+   "resolutionNote": "現在は入手できません。"
+  },
+  {
+   "id": "item:missing:758d037141f767c3",
+   "name": "デモニック装備強化石",
+   "acquisition": [],
+   "gapReason": "合成材料としての用途のみ確認でき、入手経路の明記がない",
+   "resolution": "unresolved"
+  },
+  {
+   "id": "item:missing:ffd76a14eadb31ac",
+   "name": "トパーズアンプル",
+   "acquisition": [
+    {
+     "method": "取得場所：クラド",
+     "freshness": "時期不明"
+    }
+   ],
+   "basis": "Tale Wiki「Item/消耗品」表の取得場所欄"
+  },
+  {
+   "id": "item:missing:b8fb18cd935c58c7",
+   "name": "トーテム",
+   "acquisition": [],
+   "gapReason": "索引ページ・分類名の再判定",
+   "resolution": "classification",
+   "resolutionNote": "分類名・索引ページであり、単体アイテムではありません。入手方法は各個別アイテムのページにあります。"
+  },
+  {
+   "id": "item:missing:0cbadca9e6c310b5",
+   "name": "ドキドキ箱",
+   "acquisition": [
+    {
+     "method": "ドキドキ箱は課金アイテム「匠の合成剤 15%」を使った合成に失敗したときにもらえるアイテム。",
+     "freshness": "時期不明"
+    }
+   ],
+   "basis": "自実体本文の入手明記"
+  },
+  {
+   "id": "item:missing:f4b50d643f9f1375",
+   "name": "ドッペルの魂(呪い)",
+   "acquisition": [],
+   "gapReason": "EP1チャプター7攻略に「入手不可能になりました（Ver6.44）」と明記",
+   "resolution": "unavailable",
+   "resolutionNote": "現在は入手できません。"
+  },
+  {
+   "id": "item:missing:c2487a52bdcf5622",
+   "name": "ナックル",
+   "acquisition": [],
+   "gapReason": "索引ページ・分類名の再判定",
+   "resolution": "classification",
+   "resolutionNote": "分類名・索引ページであり、単体アイテムではありません。入手方法は各個別アイテムのページにあります。"
+  },
+  {
+   "id": "item:missing:a7ef5f7b4ad8fccf",
+   "name": "ナヤ髪(基本)",
+   "acquisition": [
+    {
+     "method": "取得場所：各街の美容師で販売（3,850SEED）",
+     "freshness": "時期不明"
+    }
+   ],
+   "resolution": "filled",
+   "basis": "Tale Wiki「Item/消耗品/染色剤」冒頭の販売明記と価格表"
+  },
+  {
+   "id": "item:missing:94c341fd152ae040",
+   "name": "ナルビクワープ",
+   "acquisition": [
+    {
+     "method": "取得場所：リモナード雑貨店",
+     "freshness": "時期不明"
+    }
+   ],
+   "basis": "Tale Wiki「Item/消耗品」表の取得場所欄"
+  },
+  {
+   "id": "item:missing:88e67115dfdb2537",
+   "name": "ナルビク転送",
+   "acquisition": [
+    {
+     "method": "取得場所：クラドフリマ",
+     "freshness": "時期不明"
+    }
+   ],
+   "basis": "Tale Wiki「Item/消耗品」表の取得場所欄"
+  },
+  {
+   "id": "item:missing:1776f2cffe0365bf",
+   "name": "ハイアンチマジックルーレットストーン",
+   "acquisition": [
+    {
+     "method": "取得場所：マルメロの種イベントなど",
+     "freshness": "時期不明"
+    }
+   ],
+   "basis": "Tale Wiki「Item/消耗品」表の取得場所欄"
+  },
+  {
+   "id": "item:missing:1074afa32fdd11a8",
+   "name": "ハンドベル",
+   "acquisition": [],
+   "gapReason": "索引ページ・分類名の再判定",
+   "resolution": "classification",
+   "resolutionNote": "分類名・索引ページであり、単体アイテムではありません。入手方法は各個別アイテムのページにあります。"
+  },
+  {
+   "id": "item:missing:d056c3e066b8336a",
+   "name": "ハンドランチャー",
+   "acquisition": [],
+   "gapReason": "索引ページ・分類名の再判定",
+   "resolution": "classification",
+   "resolutionNote": "分類名・索引ページであり、単体アイテムではありません。入手方法は各個別アイテムのページにあります。"
+  },
+  {
+   "id": "item:missing:cb3f988f85186d00",
+   "name": "ハンマー",
+   "acquisition": [],
+   "gapReason": "索引ページ・分類名の再判定",
+   "resolution": "classification",
+   "resolutionNote": "分類名・索引ページであり、単体アイテムではありません。入手方法は各個別アイテムのページにあります。"
+  },
+  {
+   "id": "item:missing:3d13b47ece03454b",
+   "name": "ハーレクインマスク",
+   "acquisition": [
+    {
+     "method": "取得場所：EP2チャプター0（ジョシュア）進行中",
+     "freshness": "時期不明"
+    }
+   ],
+   "resolution": "filled",
+   "basis": "Tale Wiki「Item/その他/特殊アイテム」表備考"
+  },
+  {
+   "id": "item:missing:106c661d9930bc19",
+   "name": "バンダレックス27年産ワイン",
+   "acquisition": [
+    {
+     "method": "取得場所：ケルティカカフェ",
+     "freshness": "時期不明"
+    }
+   ],
+   "basis": "Tale Wiki「Item/消耗品」表の取得場所欄"
+  },
+  {
+   "id": "item:missing:c098491c166ede4a",
+   "name": "バンド",
+   "acquisition": [],
+   "gapReason": "索引ページ・分類名の再判定",
+   "resolution": "classification",
+   "resolutionNote": "分類名・索引ページであり、単体アイテムではありません。入手方法は各個別アイテムのページにあります。"
+  },
+  {
+   "id": "item:missing:be2a678240410db6",
+   "name": "パッチキット(ARMS)",
+   "acquisition": [
+    {
+     "method": "取得場所：ナルビク雑貨店",
+     "freshness": "時期不明"
+    }
+   ],
+   "basis": "Tale Wiki「Item/消耗品」表の取得場所欄"
+  },
+  {
+   "id": "item:missing:7aa46231cb0c4942",
+   "name": "ヒールP(特)",
+   "acquisition": [
+    {
+     "method": "取得場所：ケルティカ雑貨店",
+     "freshness": "時期不明"
+    }
+   ],
+   "basis": "自実体summary・本文の取得場所明記"
+  },
+  {
+   "id": "item:missing:b7b12513e9705d54",
+   "name": "ビアヌインクリスクロール",
+   "acquisition": [],
+   "gapReason": "取得場所欄が空欄で、過去イベント宝箱への封入記録のみ",
+   "resolution": "unresolved"
+  },
+  {
+   "id": "item:missing:7c0f39ec6c14fd3a",
+   "name": "ビーフジャーキー",
+   "acquisition": [
+    {
+     "method": "取得場所：エルティボ宿屋",
+     "freshness": "時期不明"
+    }
+   ],
+   "basis": "Tale Wiki「Item/消耗品」表の取得場所欄"
+  },
+  {
+   "id": "item:missing:fcecf8e6c4d19a68",
+   "name": "ファイアーフラスク",
+   "acquisition": [
+    {
+     "method": "取得場所：クラドフリマハナ",
+     "freshness": "時期不明"
+    }
+   ],
+   "basis": "Tale Wiki「Item/消耗品」表の取得場所欄"
+  },
+  {
+   "id": "item:missing:60391ff7fa821e8c",
+   "name": "フォーチュンクッキー",
+   "acquisition": [
+    {
+     "method": "取得場所：カーディフ雑貨店",
+     "freshness": "時期不明"
+    }
+   ],
+   "basis": "Tale Wiki「Item/消耗品」表の取得場所欄"
+  },
+  {
+   "id": "item:missing:37f924ffea94ffbf",
+   "name": "フリマの角笛",
+   "acquisition": [
+    {
+     "method": "取得場所：ナルビクフリマトゥナ",
+     "freshness": "時期不明"
+    }
+   ],
+   "basis": "Tale Wiki「Item/消耗品」表の取得場所欄"
+  },
+  {
+   "id": "item:missing:cb73d47d1efc7667",
+   "name": "ブレスレット（護符）",
+   "acquisition": [],
+   "gapReason": "索引ページ・分類名の再判定",
+   "resolution": "classification",
+   "resolutionNote": "分類名・索引ページであり、単体アイテムではありません。入手方法は各個別アイテムのページにあります。"
+  },
+  {
+   "id": "item:missing:77309a380ac00a81",
+   "name": "ペア入場券",
+   "acquisition": [
+    {
+     "method": "取得場所：勇者の墓待機室",
+     "freshness": "時期不明"
+    }
+   ],
+   "basis": "Tale Wiki「Item/消耗品」表の取得場所欄"
+  },
+  {
+   "id": "item:missing:08c265fb47f6a4a3",
+   "name": "ペット保管箱拡張スクロール",
+   "acquisition": [
+    {
+     "method": "取得場所：クラドモーガン",
+     "freshness": "時期不明"
+    }
+   ],
+   "basis": "Tale Wiki「Item/消耗品」表の取得場所欄"
+  },
+  {
+   "id": "item:missing:1ded8991c78f5def",
+   "name": "ペンデュラム",
+   "acquisition": [],
+   "gapReason": "索引ページ・分類名の再判定",
+   "resolution": "classification",
+   "resolutionNote": "分類名・索引ページであり、単体アイテムではありません。入手方法は各個別アイテムのページにあります。"
+  },
+  {
+   "id": "item:missing:0808e204989b19ef",
+   "name": "ホックの宝の地図",
+   "acquisition": [
+    {
+     "method": "取得場所：EP1チャプター3進行中",
+     "freshness": "時期不明"
+    }
+   ],
+   "resolution": "filled",
+   "basis": "Tale Wiki「Item/その他/特殊アイテム」表備考"
+  },
+  {
+   "id": "item:missing:de5bd9fc0e2fe4aa",
+   "name": "ホックの宝箱の鍵 参",
+   "acquisition": [
+    {
+     "method": "取得場所：EP1チャプター3 鍵3の部屋の道順を辿って鍵を入手",
+     "freshness": "時期不明"
+    }
+   ],
+   "resolution": "filled",
+   "basis": "Tale Wiki「EP1-Chapter/3」入手明記"
+  },
+  {
+   "id": "item:missing:8ed5d80b1c523f59",
+   "name": "ホックの宝箱の鍵 壱",
+   "acquisition": [
+    {
+     "method": "取得場所：EP1チャプター3 鍵1の部屋でクラーケンジュニアを全滅させて入手",
+     "freshness": "時期不明"
+    }
+   ],
+   "resolution": "filled",
+   "basis": "Tale Wiki「EP1-Chapter/3」入手明記"
+  },
+  {
+   "id": "item:missing:0c68d5333e735ce9",
+   "name": "ホックの宝箱の鍵 弐",
+   "acquisition": [
+    {
+     "method": "取得場所：EP1チャプター3 鍵2の部屋でチカブムを倒して入手",
+     "freshness": "時期不明"
+    }
+   ],
+   "resolution": "filled",
+   "basis": "Tale Wiki「EP1-Chapter/3」入手明記"
+  },
+  {
+   "id": "item:missing:e04eb7a2ce988284",
+   "name": "ホーリーカード系",
+   "acquisition": [],
+   "gapReason": "取得場所欄が「廃止」",
+   "resolution": "unavailable",
+   "resolutionNote": "現在は入手できません。"
+  },
+  {
+   "id": "item:missing:7949da3e470bc3fb",
+   "name": "ボリ髪(基本)",
+   "acquisition": [
+    {
+     "method": "取得場所：各街の美容師で販売（3,850SEED）",
+     "freshness": "時期不明"
+    }
+   ],
+   "resolution": "filled",
+   "basis": "Tale Wiki「Item/消耗品/染色剤」冒頭の販売明記と価格表"
+  },
+  {
+   "id": "item:missing:9983333673a180bf",
+   "name": "ボンボンショコラ",
+   "acquisition": [
+    {
+     "method": "取得場所：エルティボ宿屋",
+     "freshness": "時期不明"
+    }
+   ],
+   "basis": "Tale Wiki「Item/消耗品」表の取得場所欄"
+  },
+  {
+   "id": "item:missing:50eb58b27bd1ea7e",
+   "name": "ボーンアミュレット",
+   "acquisition": [
+    {
+     "method": "ドロップ：反撃の夜 ラマシー（レアドロップ）",
+     "freshness": "時期不明"
+    }
+   ],
+   "resolution": "filled",
+   "basis": "Tale Wiki「Quest/反撃の夜」レアドロップ表"
+  },
+  {
+   "id": "item:missing:73b178647ce5a004",
+   "name": "マキ髪(基本)",
+   "acquisition": [
+    {
+     "method": "取得場所：各街の美容師で販売（3,850SEED）",
+     "freshness": "時期不明"
+    }
+   ],
+   "resolution": "filled",
+   "basis": "Tale Wiki「Item/消耗品/染色剤」冒頭の販売明記と価格表"
+  },
+  {
+   "id": "item:missing:86a6571169f6d3f1",
+   "name": "マジックアーマー",
+   "acquisition": [],
+   "gapReason": "索引ページ・分類名の再判定",
+   "resolution": "classification",
+   "resolutionNote": "分類名・索引ページであり、単体アイテムではありません。入手方法は各個別アイテムのページにあります。"
+  },
+  {
+   "id": "item:missing:512d65ad86bc674f",
+   "name": "マジックサークルカード系",
+   "acquisition": [],
+   "gapReason": "取得場所欄が「廃止」",
+   "resolution": "unavailable",
+   "resolutionNote": "現在は入手できません。"
+  },
+  {
+   "id": "item:missing:e50b7128e3b268d8",
+   "name": "マチ針",
+   "acquisition": [
+    {
+     "method": "取得場所：ゼリッP交換所で宝箱チケット（キツネ・マネキネコ）と交換（人形ごとの専用表記で交換）",
+     "freshness": "時期不明"
+    }
+   ],
+   "resolution": "filled",
+   "basis": "Tale Wiki「ゼリッP交換所」交換表"
+  },
+  {
+   "id": "item:missing:e36e05ec9357dd12",
+   "name": "マナP(特)",
+   "acquisition": [
+    {
+     "method": "取得場所：ケルティカ雑貨店",
+     "freshness": "時期不明"
+    }
+   ],
+   "basis": "Tale Wiki「Item/消耗品」表の取得場所欄"
+  },
+  {
+   "id": "item:missing:8348e8320660f55b",
+   "name": "マナP(特大)",
+   "acquisition": [
+    {
+     "method": "取得場所：ケルティカ雑貨店",
+     "freshness": "時期不明"
+    }
+   ],
+   "basis": "Tale Wiki「Item/消耗品」表の取得場所欄"
+  },
+  {
+   "id": "item:missing:87c109921f14bc18",
+   "name": "ミラ髪(基本)",
+   "acquisition": [
+    {
+     "method": "取得場所：各街の美容師で販売（3,850SEED）",
+     "freshness": "時期不明"
+    }
+   ],
+   "resolution": "filled",
+   "basis": "Tale Wiki「Item/消耗品/染色剤」冒頭の販売明記と価格表"
+  },
+  {
+   "id": "item:missing:5203521daafe9f6c",
+   "name": "メモライズ",
+   "acquisition": [
+    {
+     "method": "取得場所：クラドフリマ",
+     "freshness": "時期不明"
+    }
+   ],
+   "basis": "Tale Wiki「Item/消耗品」表の取得場所欄"
+  },
+  {
+   "id": "item:missing:1c0ff4b3111fb73d",
+   "name": "メリーベリーの樹の種",
+   "acquisition": [
+    {
+     "method": "取得場所：販売（ルーンLv15で解放。ルーンマスター関連）",
+     "freshness": "時期不明"
+    }
+   ],
+   "resolution": "filled",
+   "basis": "Tale Wiki「ルーンマスター」表の販売明記"
+  },
+  {
+   "id": "item:missing:01fc5fed86712079",
+   "name": "メンディング(中)",
+   "acquisition": [
+    {
+     "method": "取得場所：ナルビク雑貨店",
+     "freshness": "時期不明"
+    }
+   ],
+   "basis": "Tale Wiki「Item/消耗品」表の取得場所欄"
+  },
+  {
+   "id": "item:missing:fdac34e0f04367f7",
+   "name": "モンスター召喚",
+   "acquisition": [],
+   "gapReason": "索引ページ・分類名の再判定",
+   "resolution": "classification",
+   "resolutionNote": "分類名・索引ページであり、単体アイテムではありません。入手方法は各個別アイテムのページにあります。"
+  },
+  {
+   "id": "item:missing:9572f54118ffb088",
+   "name": "ライディアワープ",
+   "acquisition": [
+    {
+     "method": "取得場所：リモナード雑貨店",
+     "freshness": "時期不明"
+    }
+   ],
+   "basis": "Tale Wiki「Item/消耗品」表の取得場所欄"
+  },
+  {
+   "id": "item:missing:9eacd11a8befd3b4",
+   "name": "ライディア転送",
+   "acquisition": [
+    {
+     "method": "取得場所：クラドフリマ",
+     "freshness": "時期不明"
+    }
+   ],
+   "basis": "Tale Wiki「Item/消耗品」表の取得場所欄"
+  },
+  {
+   "id": "item:missing:f8e80696c1182194",
+   "name": "ライム",
+   "acquisition": [
+    {
+     "method": "取得場所：カウル雑貨店",
+     "freshness": "時期不明"
+    }
+   ],
+   "basis": "Tale Wiki「Item/消耗品」表の取得場所欄"
+  },
+  {
+   "id": "item:missing:b731dcfef9bc48ca",
+   "name": "ラザニア",
+   "acquisition": [
+    {
+     "method": "取得場所：ブルーコーラル雑貨店",
+     "freshness": "時期不明"
+    }
+   ],
+   "basis": "Tale Wiki「Item/消耗品」表の取得場所欄"
+  },
+  {
+   "id": "item:missing:e00ebcc85fa67cd2",
+   "name": "ラピスラズリアンプル",
+   "acquisition": [
+    {
+     "method": "取得場所：龍泉郷",
+     "freshness": "時期不明"
+    }
+   ],
+   "basis": "Tale Wiki「Item/消耗品」表の取得場所欄"
+  },
+  {
+   "id": "item:missing:508c0f96daf01d5f",
+   "name": "ラルヴァの触角",
+   "acquisition": [],
+   "gapReason": "合成材料としての用途のみ確認でき、入手経路の明記がない",
+   "resolution": "unresolved"
+  },
+  {
+   "id": "item:missing:994f14b987b734ab",
+   "name": "ランジエ髪(基本)",
+   "acquisition": [
+    {
+     "method": "取得場所：各街の美容師で販売（3,850SEED）",
+     "freshness": "時期不明"
+    }
+   ],
+   "resolution": "filled",
+   "basis": "Tale Wiki「Item/消耗品/染色剤」冒頭の販売明記と価格表"
+  },
+  {
+   "id": "item:missing:9dadb366aba94380",
+   "name": "ラーメン",
+   "acquisition": [
+    {
+     "method": "取得場所：忍桜の里雑貨店",
+     "freshness": "時期不明"
+    }
+   ],
+   "basis": "Tale Wiki「Item/消耗品」表の取得場所欄"
+  },
+  {
+   "id": "item:missing:577a8f9449d01987",
+   "name": "リストアセット",
+   "acquisition": [
+    {
+     "method": "取得場所：イベント",
+     "freshness": "時期不明"
+    }
+   ],
+   "basis": "Tale Wiki「Item/消耗品」表の取得場所欄"
+  },
+  {
+   "id": "item:missing:a3f0027f5564dadc",
+   "name": "リバースマジック(イスピン)",
+   "acquisition": [
+    {
+     "method": "取得場所：ブルーコーラル雑貨店",
+     "freshness": "時期不明"
+    }
+   ],
+   "basis": "Tale Wiki「Item/消耗品」表の取得場所欄"
+  },
+  {
+   "id": "item:missing:6aad08409ff344ac",
+   "name": "リバースマジック(クロエ)",
+   "acquisition": [
+    {
+     "method": "取得場所：ケルティカ広場ブティック （ミユロゼ衣装室）",
+     "freshness": "時期不明"
+    }
+   ],
+   "basis": "Tale Wiki「Item/消耗品」表の取得場所欄"
+  },
+  {
+   "id": "item:missing:93cc069df48fa34b",
+   "name": "リペアキット(大)",
+   "acquisition": [],
+   "gapReason": "取得場所・価格欄が空欄で、他ページにも入手経路の明記がない",
+   "resolution": "unresolved"
+  },
+  {
+   "id": "item:missing:ef76c4336590d40d",
+   "name": "リモナードワープ",
+   "acquisition": [
+    {
+     "method": "取得場所：各町魔法商店",
+     "freshness": "時期不明"
+    }
+   ],
+   "basis": "Tale Wiki「Item/消耗品」表の取得場所欄"
+  },
+  {
+   "id": "item:missing:07ea2f9c1ab91bbf",
+   "name": "ルシアン染色剤空きビン",
+   "acquisition": [
+    {
+     "method": "取得場所：各街の美容師で販売（3,300SEED）",
+     "freshness": "時期不明"
+    }
+   ],
+   "resolution": "filled",
+   "basis": "Tale Wiki「Item/消耗品/染色剤」冒頭の販売明記と合成用価格表"
+  },
+  {
+   "id": "item:missing:5bd859d8d75a9b13",
+   "name": "ルシ髪(基本)",
+   "acquisition": [
+    {
+     "method": "取得場所：各街の美容師で販売（3,850SEED）",
+     "freshness": "時期不明"
+    }
+   ],
+   "resolution": "filled",
+   "basis": "Tale Wiki「Item/消耗品/染色剤」冒頭の販売明記と価格表"
+  },
+  {
+   "id": "item:missing:ba9f9d8264fd5d23",
+   "name": "ルビーアンプル",
+   "acquisition": [
+    {
+     "method": "取得場所：カウル魔法商店",
+     "freshness": "時期不明"
+    }
+   ],
+   "basis": "Tale Wiki「Item/消耗品」表の取得場所欄"
+  },
+  {
+   "id": "item:missing:7511ea866606178a",
+   "name": "ルーンの庭園",
+   "acquisition": [
+    {
+     "method": "取得場所：フォレスト",
+     "freshness": "時期不明"
+    }
+   ],
+   "basis": "Tale Wiki「Item/消耗品」表の取得場所欄"
+  },
+  {
+   "id": "item:missing:0fd862b04950b5ce",
+   "name": "レインボーマカロン",
+   "acquisition": [
+    {
+     "method": "取得場所：オルリージュリアン",
+     "freshness": "時期不明"
+    }
+   ],
+   "basis": "Tale Wiki「Item/消耗品」表の取得場所欄"
+  },
+  {
+   "id": "item:missing:e0f74e66359239c6",
+   "name": "レポスのプレゼントボックス",
+   "acquisition": [
+    {
+     "method": "レポスのプレゼントボックスはミニゲームウサギの巣をクリアするとたまに貰えるアイテムの一つです。",
+     "freshness": "時期不明"
+    }
+   ],
+   "basis": "自実体本文の入手明記"
+  },
+  {
+   "id": "item:missing:5bc8e096a7237c97",
+   "name": "レモネード",
+   "acquisition": [
+    {
+     "method": "取得場所：リモナードカフェ",
+     "freshness": "時期不明"
+    }
+   ],
+   "basis": "Tale Wiki「Item/消耗品」表の取得場所欄"
+  },
+  {
+   "id": "item:missing:9649680f889e0b06",
+   "name": "レモンジャムパイ",
+   "acquisition": [
+    {
+     "method": "取得場所：ケルティカカフェ",
+     "freshness": "時期不明"
+    }
+   ],
+   "basis": "Tale Wiki「Item/消耗品」表の取得場所欄"
+  },
+  {
+   "id": "item:missing:e551d28af8e2043a",
+   "name": "レリック",
+   "acquisition": [],
+   "gapReason": "索引ページ・分類名の再判定",
+   "resolution": "classification",
+   "resolutionNote": "分類名・索引ページであり、単体アイテムではありません。入手方法は各個別アイテムのページにあります。"
+  },
+  {
+   "id": "item:missing:045441dc0c87de2a",
+   "name": "レンム軍の前哨基地",
+   "acquisition": [],
+   "gapReason": "索引ページ・分類名の再判定",
+   "resolution": "classification",
+   "resolutionNote": "分類名・索引ページであり、単体アイテムではありません。入手方法は各個別アイテムのページにあります。"
+  },
+  {
+   "id": "item:missing:909971cf9a17e824",
+   "name": "ロイヤルカード",
+   "acquisition": [],
+   "gapReason": "取得場所欄が「廃止」",
+   "resolution": "unavailable",
+   "resolutionNote": "現在は入手できません。"
+  },
+  {
+   "id": "item:missing:a280038d2fa539a4",
+   "name": "ロウ",
+   "acquisition": [
+    {
+     "method": "取得場所：ケルティカ カモミールカフェ（NPCユフェミア）で販売（165SEED）",
+     "freshness": "時期不明"
+    }
+   ],
+   "resolution": "filled",
+   "basis": "Tale Wiki「Shop/ケルティカ周辺」商品表"
+  },
+  {
+   "id": "item:missing:d32403789253979a",
+   "name": "ロブスター",
+   "acquisition": [
+    {
+     "method": "取得場所：ブルーコーラル アイス店「アンティカジェラテリーア」（NPCアマランタ）で販売",
+     "freshness": "時期不明"
+    }
+   ],
+   "resolution": "filled",
+   "basis": "Tale Wiki「Shop/ブルーコーラル周辺」商品表"
+  },
+  {
+   "id": "item:missing:59ccbd4e069702f6",
+   "name": "ロードインクリスクロール",
+   "acquisition": [
+    {
+     "method": "ドロップ：影の塔のモンスター",
+     "freshness": "時期不明"
+    }
+   ],
+   "resolution": "filled",
+   "basis": "Tale Wiki「Dungeon/影の塔」ドロップ表"
+  },
+  {
+   "id": "item:missing:1dedc1ec2fae31df",
+   "name": "ローブ",
+   "acquisition": [],
+   "gapReason": "索引ページ・分類名の再判定",
+   "resolution": "classification",
+   "resolutionNote": "分類名・索引ページであり、単体アイテムではありません。入手方法は各個別アイテムのページにあります。"
+  },
+  {
+   "id": "item:missing:484220a727237dfb",
+   "name": "ワンド（Item/武器/ワンド）",
+   "acquisition": [],
+   "gapReason": "索引ページ・分類名の再判定",
+   "resolution": "classification",
+   "resolutionNote": "分類名・索引ページであり、単体アイテムではありません。入手方法は各個別アイテムのページにあります。"
+  },
+  {
+   "id": "item:missing:a83bf475576fdb5a",
+   "name": "ワープ･投擲",
+   "acquisition": [],
+   "gapReason": "索引ページ・分類名の再判定",
+   "resolution": "classification",
+   "resolutionNote": "分類名・索引ページであり、単体アイテムではありません。入手方法は各個別アイテムのページにあります。"
+  },
+  {
+   "id": "item:missing:7be5e12c6569dbbc",
+   "name": "一番目の地図の切れ端",
+   "acquisition": [
+    {
+     "method": "取得場所：EP1チャプター3進行中",
+     "freshness": "時期不明"
+    }
+   ],
+   "resolution": "filled",
+   "basis": "Tale Wiki「Item/その他/特殊アイテム」表備考"
+  },
+  {
+   "id": "item:missing:2bb7d5081f9c4626",
+   "name": "丈夫な布",
+   "acquisition": [
+    {
+     "method": "取得場所：ブルーコーラル・ミレンゲット衣装室ほか各地の衣装室で販売",
+     "freshness": "時期不明"
+    }
+   ],
+   "resolution": "filled",
+   "basis": "Tale Wiki「Shop/ブルーコーラル周辺」商品表"
+  },
+  {
+   "id": "item:missing:8ff4994221d275f2",
+   "name": "乗り物",
+   "acquisition": [],
+   "gapReason": "索引ページ・分類名の再判定",
+   "resolution": "classification",
+   "resolutionNote": "分類名・索引ページであり、単体アイテムではありません。入手方法は各個別アイテムのページにあります。"
+  },
+  {
+   "id": "item:missing:531843abb7d6a383",
+   "name": "人形用反物x1(キツネ人形しっぽ専用)",
+   "acquisition": [
+    {
+     "method": "取得場所：ゼリッP交換所で宝箱チケット（キツネ・マネキネコ）と交換",
+     "freshness": "時期不明"
+    }
+   ],
+   "resolution": "filled",
+   "basis": "Tale Wiki「ゼリッP交換所」交換表（人形用反物（専用））"
+  },
+  {
+   "id": "item:missing:1743290402d91520",
+   "name": "人形用反物x1(キツネ人形帽子専用)",
+   "acquisition": [
+    {
+     "method": "取得場所：ゼリッP交換所で宝箱チケット（キツネ・マネキネコ）と交換",
+     "freshness": "時期不明"
+    }
+   ],
+   "resolution": "filled",
+   "basis": "Tale Wiki「ゼリッP交換所」交換表（人形用反物（専用））"
+  },
+  {
+   "id": "item:missing:010739677ff593f8",
+   "name": "人形用反物x1(マネキネコ人形帽子専用)",
+   "acquisition": [
+    {
+     "method": "取得場所：ゼリッP交換所で宝箱チケット（キツネ・マネキネコ）と交換",
+     "freshness": "時期不明"
+    }
+   ],
+   "resolution": "filled",
+   "basis": "Tale Wiki「ゼリッP交換所」交換表（人形用反物（専用））"
+  },
+  {
+   "id": "item:missing:a0f5ac5d69fa346e",
+   "name": "人形用綿",
+   "acquisition": [
+    {
+     "method": "取得場所：ゼリッP交換所で宝箱チケット（キツネ・マネキネコ）と交換（人形ごとの専用表記で交換）",
+     "freshness": "時期不明"
+    }
+   ],
+   "resolution": "filled",
+   "basis": "Tale Wiki「ゼリッP交換所」交換表"
+  },
+  {
+   "id": "item:missing:95f307ac8ccc0747",
+   "name": "体験スクロール",
+   "acquisition": [
+    {
+     "method": "取得場所：びっくり箱 ブタ追い込みゲーム7位景品 2014,7タコイベ",
+     "freshness": "時期不明"
+    }
+   ],
+   "basis": "Tale Wiki「Item/消耗品」表の取得場所欄"
+  },
+  {
+   "id": "item:missing:0187505223749224",
+   "name": "体（Item/アクセサリー用装備/体）",
+   "acquisition": [],
+   "gapReason": "索引ページ・分類名の再判定",
+   "resolution": "classification",
+   "resolutionNote": "分類名・索引ページであり、単体アイテムではありません。入手方法は各個別アイテムのページにあります。"
+  },
+  {
+   "id": "item:missing:172f0e120edc438f",
+   "name": "体（Item/アクセサリ/体）",
+   "acquisition": [],
+   "gapReason": "索引ページ・分類名の再判定",
+   "resolution": "classification",
+   "resolutionNote": "分類名・索引ページであり、単体アイテムではありません。入手方法は各個別アイテムのページにあります。"
+  },
+  {
+   "id": "item:missing:ef80ed70f768fb3a",
+   "name": "修繕道具",
+   "acquisition": [
+    {
+     "method": "取得場所：ナルビク雑貨店",
+     "freshness": "時期不明"
+    }
+   ],
+   "basis": "Tale Wiki「Item/消耗品」表の取得場所欄"
+  },
+  {
+   "id": "item:missing:98837086d82a1fa1",
+   "name": "兜（Item/アクセサリー用装備/兜）",
+   "acquisition": [],
+   "gapReason": "索引ページ・分類名の再判定",
+   "resolution": "classification",
+   "resolutionNote": "分類名・索引ページであり、単体アイテムではありません。入手方法は各個別アイテムのページにあります。"
+  },
+  {
+   "id": "item:missing:da134b0bf21c6c58",
+   "name": "全ての腕装備",
+   "acquisition": [],
+   "gapReason": "索引ページ・分類名の再判定",
+   "resolution": "classification",
+   "resolutionNote": "分類名・索引ページであり、単体アイテムではありません。入手方法は各個別アイテムのページにあります。"
+  },
+  {
+   "id": "item:missing:10cc41c55ca5116d",
+   "name": "全ての鎧",
+   "acquisition": [],
+   "gapReason": "索引ページ・分類名の再判定",
+   "resolution": "classification",
+   "resolutionNote": "分類名・索引ページであり、単体アイテムではありません。入手方法は各個別アイテムのページにあります。"
+  },
+  {
+   "id": "item:missing:c8f6dd0c320d279a",
+   "name": "刀",
+   "acquisition": [],
+   "gapReason": "索引ページ・分類名の再判定",
+   "resolution": "classification",
+   "resolutionNote": "分類名・索引ページであり、単体アイテムではありません。入手方法は各個別アイテムのページにあります。"
+  },
+  {
+   "id": "item:missing:1d3fde5b04beeaaf",
+   "name": "加護のインクリスクロール",
+   "acquisition": [
+    {
+     "method": "取得場所：星群乱舞箱",
+     "freshness": "時期不明"
+    }
+   ],
+   "basis": "Tale Wiki「Item/消耗品」表の取得場所欄"
+  },
+  {
+   "id": "item:missing:11965bc5177e6f38",
+   "name": "千年蕉",
+   "acquisition": [
+    {
+     "method": "採集：岩石高原（採集スキル6）",
+     "freshness": "時期不明"
+    }
+   ],
+   "basis": "「魔法草」本文の採集一覧"
+  },
+  {
+   "id": "item:missing:1c569c03dc312dbe",
+   "name": "収集品",
+   "acquisition": [],
+   "gapReason": "索引ページ・分類名の再判定",
+   "resolution": "classification",
+   "resolutionNote": "分類名・索引ページであり、単体アイテムではありません。入手方法は各個別アイテムのページにあります。"
+  },
+  {
+   "id": "item:missing:9e0816b9fa569868",
+   "name": "古代の金貨",
+   "acquisition": [
+    {
+     "method": "取得場所：EP1チャプター9進行中",
+     "freshness": "時期不明"
+    }
+   ],
+   "resolution": "filled",
+   "basis": "Tale Wiki「Item/その他/特殊アイテム」表備考"
+  },
+  {
+   "id": "item:missing:0bb9bb46f1f938ce",
+   "name": "合成",
+   "acquisition": [],
+   "gapReason": "索引ページ・分類名の再判定",
+   "resolution": "classification",
+   "resolutionNote": "分類名・索引ページであり、単体アイテムではありません。入手方法は各個別アイテムのページにあります。"
+  },
+  {
+   "id": "item:missing:19e1a00f1b619f0a",
+   "name": "名札",
+   "acquisition": [],
+   "gapReason": "索引ページ・分類名の再判定",
+   "resolution": "classification",
+   "resolutionNote": "分類名・索引ページであり、単体アイテムではありません。入手方法は各個別アイテムのページにあります。"
+  },
+  {
+   "id": "item:missing:62f2615a65f421eb",
+   "name": "味付け焼肉",
+   "acquisition": [
+    {
+     "method": "取得場所：ブルーコーラル アイス店「アンティカジェラテリーア」（NPCアマランタ）で販売",
+     "freshness": "時期不明"
+    }
+   ],
+   "resolution": "filled",
+   "basis": "Tale Wiki「Shop/ブルーコーラル周辺」商品表"
+  },
+  {
+   "id": "item:missing:21c40accaa585737",
+   "name": "商人の角笛",
+   "acquisition": [
+    {
+     "method": "取得場所：龍泉郷雑貨店",
+     "freshness": "時期不明"
+    }
+   ],
+   "basis": "Tale Wiki「Item/消耗品」表の取得場所欄"
+  },
+  {
+   "id": "item:missing:9c62dfc619eb18e7",
+   "name": "回復関連",
+   "acquisition": [],
+   "gapReason": "索引ページ・分類名の再判定",
+   "resolution": "classification",
+   "resolutionNote": "分類名・索引ページであり、単体アイテムではありません。入手方法は各個別アイテムのページにあります。"
+  },
+  {
+   "id": "item:missing:d929ed7f5c5b65b2",
+   "name": "地形爆弾",
+   "acquisition": [
+    {
+     "method": "取得場所：ライディア雑貨店",
+     "freshness": "時期不明"
+    }
+   ],
+   "basis": "Tale Wiki「Item/消耗品」表の取得場所欄"
+  },
+  {
+   "id": "item:missing:9d1991f863b6a81d",
+   "name": "地雷除去機",
+   "acquisition": [
+    {
+     "method": "取得場所：880",
+     "freshness": "時期不明"
+    }
+   ],
+   "basis": "Tale Wiki「Item/消耗品」表の取得場所欄"
+  },
+  {
+   "id": "item:missing:c4ca9c92d2c749f3",
+   "name": "墨汁",
+   "acquisition": [],
+   "gapReason": "取得場所・価格欄が空欄で、他ページにも入手経路の明記がない",
+   "resolution": "unresolved"
+  },
+  {
+   "id": "item:missing:ac8695707cdace6e",
+   "name": "外れたゴムタイヤ",
+   "acquisition": [
+    {
+     "method": "ドロップ：反撃の夜 Dr.プリシー（レアドロップ）",
+     "freshness": "時期不明"
+    }
+   ],
+   "resolution": "filled",
+   "basis": "Tale Wiki「Quest/反撃の夜」レアドロップ表"
+  },
+  {
+   "id": "item:missing:086d16fffcdfe2d2",
+   "name": "太刀（Item/武器/太刀）",
+   "acquisition": [],
+   "gapReason": "索引ページ・分類名の再判定",
+   "resolution": "classification",
+   "resolutionNote": "分類名・索引ページであり、単体アイテムではありません。入手方法は各個別アイテムのページにあります。"
+  },
+  {
+   "id": "item:missing:6561552e075259c8",
+   "name": "失くしたダイヤのリング",
+   "acquisition": [],
+   "gapReason": "ハゼのアイランドクエストはVer6.01で撤去されたクエスト一覧に掲載",
+   "resolution": "unavailable",
+   "resolutionNote": "現在は入手できません。"
+  },
+  {
+   "id": "item:missing:8f02d868fb607df5",
+   "name": "好感度キャンディー",
+   "acquisition": [],
+   "gapReason": "取得場所・価格欄が空欄で、同系（特選・中級等）の記録のみ",
+   "resolution": "unresolved"
+  },
+  {
+   "id": "item:missing:6161e7c46a77c252",
+   "name": "守護の秘石",
+   "acquisition": [
+    {
+     "method": "取得場所：星群乱舞箱",
+     "freshness": "時期不明"
+    }
+   ],
+   "basis": "Tale Wiki「Item/消耗品」表の取得場所欄"
+  },
+  {
+   "id": "item:missing:1cedf9b48a363ed0",
+   "name": "守護者の証 - 深層I",
+   "acquisition": [
+    {
+     "method": "取得場所：5次覚醒クエスト進行中にアビス深層のヘルボス討伐で確定取得",
+     "freshness": "時期不明"
+    }
+   ],
+   "resolution": "filled",
+   "basis": "Tale Wiki「ミニゲーム/アビス」5次覚醒素材表と「Quest/覚醒クエスト」"
+  },
+  {
+   "id": "item:missing:f787260760c6cc3b",
+   "name": "守護者の証 - 深層Ⅱ",
+   "acquisition": [
+    {
+     "method": "取得場所：5次覚醒クエスト進行中にアビス深層のヘルボス討伐で確定取得",
+     "freshness": "時期不明"
+    }
+   ],
+   "resolution": "filled",
+   "basis": "Tale Wiki「ミニゲーム/アビス」5次覚醒素材表と「Quest/覚醒クエスト」"
+  },
+  {
+   "id": "item:missing:24b8a2ac8eeab7a0",
+   "name": "守護者の証 - 深層Ⅲ",
+   "acquisition": [
+    {
+     "method": "取得場所：5次覚醒クエスト進行中にアビス深層のヘルボス討伐で確定取得",
+     "freshness": "時期不明"
+    }
+   ],
+   "resolution": "filled",
+   "basis": "Tale Wiki「ミニゲーム/アビス」5次覚醒素材表と「Quest/覚醒クエスト」"
+  },
+  {
+   "id": "item:missing:1d77cc2c2c7ea4b2",
+   "name": "完全回避の薬",
+   "acquisition": [
+    {
+     "method": "取得場所：クエスト DOP（イスピン）",
+     "freshness": "時期不明"
+    }
+   ],
+   "basis": "Tale Wiki「Item/消耗品」表の取得場所欄"
+  },
+  {
+   "id": "item:missing:17a50c1205cb6ebf",
+   "name": "宝箱「九連宝燈」",
+   "acquisition": [],
+   "gapReason": "過去の課金宝箱（100ポイント消費）の記録のみで、現行販売の明記がない",
+   "resolution": "unresolved"
+  },
+  {
+   "id": "item:missing:93af2351d593ebf9",
+   "name": "宿命の笏",
+   "acquisition": [
+    {
+     "method": "取得場所：EP2チャプター0（クロエ）進行中",
+     "freshness": "時期不明"
+    }
+   ],
+   "resolution": "filled",
+   "basis": "Tale Wiki「Item/その他/特殊アイテム」表備考"
+  },
+  {
+   "id": "item:missing:2d7c37e8ad56564c",
+   "name": "対ゴーレム用浄化薬",
+   "acquisition": [
+    {
+     "method": "取得場所：ネミルのガーディアン「ゴーレム討伐依頼クエスト」の報酬",
+     "freshness": "時期不明"
+    }
+   ],
+   "resolution": "filled",
+   "basis": "Tale Wiki「ミニゲーム/ネミルのガーディアン」報酬明記"
+  },
+  {
+   "id": "item:missing:7bd9647e5f348b3e",
+   "name": "封印の書",
+   "acquisition": [
+    {
+     "method": "ドロップ：影の塔のモンスター",
+     "freshness": "時期不明"
+    }
+   ],
+   "resolution": "filled",
+   "basis": "Tale Wiki「Dungeon/影の塔」ドロップ表"
+  },
+  {
+   "id": "item:missing:35f4f66fb7032ba9",
+   "name": "小さな爆弾",
+   "acquisition": [
+    {
+     "method": "取得場所：EP1チャプター11進行中",
+     "freshness": "時期不明"
+    }
+   ],
+   "resolution": "filled",
+   "basis": "Tale Wiki「Item/その他/特殊アイテム」表備考"
+  },
+  {
+   "id": "item:missing:7602cdff74717323",
+   "name": "年占のインクリスクロール",
+   "acquisition": [],
+   "gapReason": "取得場所欄が空欄で、過去イベント宝箱・交換の記録のみ",
+   "resolution": "unresolved"
+  },
+  {
+   "id": "item:missing:330f342d2a51ee27",
+   "name": "幻夢スクロール",
+   "acquisition": [
+    {
+     "method": "取得場所：フリンの夢マップ13",
+     "freshness": "時期不明"
+    }
+   ],
+   "basis": "Tale Wiki「Item/消耗品」表の取得場所欄"
+  },
+  {
+   "id": "item:missing:d85bc7befffa03df",
+   "name": "幻影草の茎",
+   "acquisition": [
+    {
+     "method": "取得場所：クラド 花売りNPCデイジーで販売（550SEED）",
+     "freshness": "時期不明"
+    }
+   ],
+   "resolution": "filled",
+   "basis": "Tale Wiki「Shop/01/クラド」商品表"
+  },
+  {
+   "id": "item:missing:c568d8864c84ac4e",
+   "name": "幻想のインクリスクロール",
+   "acquisition": [],
+   "gapReason": "取得場所欄が空欄で、他ページにも入手経路の明記がない",
+   "resolution": "unresolved"
+  },
+  {
+   "id": "item:missing:acd308065b4e28f6",
+   "name": "幻覚剤",
+   "acquisition": [],
+   "gapReason": "合成ページに「現在入手不可」と明記",
+   "resolution": "unavailable",
+   "resolutionNote": "現在は入手できません。"
+  },
+  {
+   "id": "item:missing:63df070376c851db",
+   "name": "弾性ローション(中)",
+   "acquisition": [
+    {
+     "method": "取得場所：ナルビク雑貨屋",
+     "freshness": "時期不明"
+    }
+   ],
+   "basis": "Tale Wiki「Item/消耗品」表の取得場所欄"
+  },
+  {
+   "id": "item:missing:00abf15a595fb341",
+   "name": "弾性ローション(小)",
+   "acquisition": [
+    {
+     "method": "取得場所：カウル雑貨店",
+     "freshness": "時期不明"
+    }
+   ],
+   "basis": "Tale Wiki「Item/消耗品」表の取得場所欄"
+  },
+  {
+   "id": "item:missing:2014125b025897e0",
+   "name": "復活の香水",
+   "acquisition": [
+    {
+     "method": "取得場所：レムレス DOP（ボリス）",
+     "freshness": "時期不明"
+    }
+   ],
+   "basis": "Tale Wiki「Item/消耗品」表の取得場所欄"
+  },
+  {
+   "id": "item:missing:1710fd4b5ae7fa7a",
+   "name": "忍苦の石",
+   "acquisition": [
+    {
+     "method": "ドロップ：影の塔のモンスター",
+     "freshness": "時期不明"
+    }
+   ],
+   "resolution": "filled",
+   "basis": "Tale Wiki「Dungeon/影の塔」ドロップ表"
+  },
+  {
+   "id": "item:missing:5a23eb99157feaa4",
+   "name": "忘却パウダー",
+   "acquisition": [],
+   "gapReason": "取得場所・価格欄が空欄で、他ページにも入手経路の明記がない",
+   "resolution": "unresolved"
+  },
+  {
+   "id": "item:missing:85ebc0507b34aa65",
+   "name": "怨嗟の魂の欠片-耐久度",
+   "acquisition": [
+    {
+     "method": "取得場所：鬼神兜",
+     "freshness": "時期不明"
+    }
+   ],
+   "basis": "Tale Wiki「Item/消耗品」表の取得場所欄"
+  },
+  {
+   "id": "item:missing:5a82dcecb2de245b",
+   "name": "慟哭の塔",
+   "acquisition": [
+    {
+     "method": "取得場所：16F",
+     "freshness": "時期不明"
+    }
+   ],
+   "basis": "Tale Wiki「Item/消耗品」表の取得場所欄"
+  },
+  {
+   "id": "item:missing:c615df9eaebbef39",
+   "name": "慟哭の塔48F",
+   "acquisition": [
+    {
+     "method": "取得場所：エミリオ",
+     "freshness": "時期不明"
+    }
+   ],
+   "basis": "自実体summary・本文の取得場所明記"
+  },
+  {
+   "id": "item:missing:0c9d3a60eb056576",
+   "name": "戦杖",
+   "acquisition": [],
+   "gapReason": "索引ページ・分類名の再判定",
+   "resolution": "classification",
+   "resolutionNote": "分類名・索引ページであり、単体アイテムではありません。入手方法は各個別アイテムのページにあります。"
+  },
+  {
+   "id": "item:missing:c08a56997a213be6",
+   "name": "手",
+   "acquisition": [],
+   "gapReason": "索引ページ・分類名の再判定",
+   "resolution": "classification",
+   "resolutionNote": "分類名・索引ページであり、単体アイテムではありません。入手方法は各個別アイテムのページにあります。"
+  },
+  {
+   "id": "item:missing:89eed329e1675dad",
+   "name": "手作りクッキー",
+   "acquisition": [
+    {
+     "method": "取得場所：ケルティカカフェ",
+     "freshness": "時期不明"
+    }
+   ],
+   "basis": "Tale Wiki「Item/消耗品」表の取得場所欄"
+  },
+  {
+   "id": "item:missing:4e159d8acbdae7dd",
+   "name": "手裏剣",
+   "acquisition": [
+    {
+     "method": "取得場所：カウル雑貨店",
+     "freshness": "時期不明"
+    }
+   ],
+   "basis": "Tale Wiki「Item/消耗品」表の取得場所欄"
+  },
+  {
+   "id": "item:missing:c89b04bba4060a0b",
+   "name": "投げ槍",
+   "acquisition": [
+    {
+     "method": "取得場所：カウル雑貨店",
+     "freshness": "時期不明"
+    }
+   ],
+   "basis": "Tale Wiki「Item/消耗品」表の取得場所欄"
+  },
+  {
+   "id": "item:missing:d12feb7e0e9fb36c",
+   "name": "投げ短剣",
+   "acquisition": [
+    {
+     "method": "取得場所：クラド雑貨店",
+     "freshness": "時期不明"
+    }
+   ],
+   "basis": "Tale Wiki「Item/消耗品」表の取得場所欄"
+  },
+  {
+   "id": "item:missing:792c589f5b00b708",
+   "name": "抹茶ムース",
+   "acquisition": [
+    {
+     "method": "取得場所：オルリージュリアン",
+     "freshness": "時期不明"
+    }
+   ],
+   "basis": "Tale Wiki「Item/消耗品」表の取得場所欄"
+  },
+  {
+   "id": "item:missing:26c4886ffec54537",
+   "name": "攻撃の兆候",
+   "acquisition": [
+    {
+     "method": "ドロップ：反撃の夜 ガラコシー（レアドロップ）",
+     "freshness": "時期不明"
+    }
+   ],
+   "resolution": "filled",
+   "basis": "Tale Wiki「Quest/反撃の夜」レアドロップ表"
+  },
+  {
+   "id": "item:missing:57c80d18d902a957",
+   "name": "斧",
+   "acquisition": [],
+   "gapReason": "索引ページ・分類名の再判定",
+   "resolution": "classification",
+   "resolutionNote": "分類名・索引ページであり、単体アイテムではありません。入手方法は各個別アイテムのページにあります。"
+  },
+  {
+   "id": "item:missing:3acba6ffb44b6e35",
+   "name": "新装着アビリティ",
+   "acquisition": [],
+   "gapReason": "索引ページ・分類名の再判定",
+   "resolution": "classification",
+   "resolutionNote": "分類名・索引ページであり、単体アイテムではありません。入手方法は各個別アイテムのページにあります。"
+  },
+  {
+   "id": "item:missing:49bb910283ce70c0",
+   "name": "春の温もり",
+   "acquisition": [
+    {
+     "method": "取得場所：記憶の殿堂ドイオス",
+     "freshness": "時期不明"
+    }
+   ],
+   "basis": "Tale Wiki「Item/消耗品」表の取得場所欄"
+  },
+  {
+   "id": "item:missing:138b0a68ea93fa26",
+   "name": "春の風",
+   "acquisition": [
+    {
+     "method": "取得場所：カウル雑貨店",
+     "freshness": "時期不明"
+    }
+   ],
+   "basis": "Tale Wiki「Item/消耗品」表の取得場所欄"
+  },
+  {
+   "id": "item:missing:b20ce68653e019e0",
+   "name": "時計",
+   "acquisition": [
+    {
+     "method": "取得場所：龍泉郷雑貨店",
+     "freshness": "時期不明"
+    }
+   ],
+   "basis": "Tale Wiki「Item/消耗品」表の取得場所欄"
+  },
+  {
+   "id": "item:missing:0109176b9577bca5",
+   "name": "月の実(HACK)",
+   "acquisition": [
+    {
+     "method": "取得場所：ベジピクシー フラワーツリー 古のゴーレム ナイトメア",
+     "freshness": "時期不明"
+    }
+   ],
+   "basis": "Tale Wiki「Item/消耗品」表の取得場所欄"
+  },
+  {
+   "id": "item:missing:0b13b52537cd8b3a",
+   "name": "月の実(INT)",
+   "acquisition": [
+    {
+     "method": "取得場所：ベジピクシー フラワーツリー 古のゴーレム ナイトメア",
+     "freshness": "時期不明"
+    }
+   ],
+   "basis": "Tale Wiki「Item/消耗品」表の取得場所欄"
+  },
+  {
+   "id": "item:missing:b4d648bcfcc0d138",
+   "name": "月の実(MR)",
+   "acquisition": [
+    {
+     "method": "取得場所：ベジピクシー フラワーツリー 古のゴーレム ナイトメア",
+     "freshness": "時期不明"
+    }
+   ],
+   "basis": "Tale Wiki「Item/消耗品」表の取得場所欄"
+  },
+  {
+   "id": "item:missing:5951fa706d39c29e",
+   "name": "月の実(STAB)",
+   "acquisition": [
+    {
+     "method": "取得場所：ベジピクシー フラワーツリー 古のゴーレム ナイトメア",
+     "freshness": "時期不明"
+    }
+   ],
+   "basis": "Tale Wiki「Item/消耗品」表の取得場所欄"
+  },
+  {
+   "id": "item:missing:b5140a9fc3b08124",
+   "name": "服",
+   "acquisition": [],
+   "gapReason": "索引ページ・分類名の再判定",
+   "resolution": "classification",
+   "resolutionNote": "分類名・索引ページであり、単体アイテムではありません。入手方法は各個別アイテムのページにあります。"
+  },
+  {
+   "id": "item:missing:292a0212ab8d7cd0",
+   "name": "板チョコレート",
+   "acquisition": [],
+   "gapReason": "料理材料としての用途のみ確認でき、入手経路の明記がない",
+   "resolution": "unresolved"
+  },
+  {
+   "id": "item:missing:9107a8573cbf2e3a",
+   "name": "染色剤（Item/合成/染色剤）",
+   "acquisition": [],
+   "gapReason": "索引ページ・分類名の再判定",
+   "resolution": "classification",
+   "resolutionNote": "分類名・索引ページであり、単体アイテムではありません。入手方法は各個別アイテムのページにあります。"
+  },
+  {
+   "id": "item:missing:c6aafbeb53520567",
+   "name": "染色剤（Item/消耗品/染色剤）",
+   "acquisition": [],
+   "gapReason": "索引ページ・分類名の再判定",
+   "resolution": "classification",
+   "resolutionNote": "分類名・索引ページであり、単体アイテムではありません。入手方法は各個別アイテムのページにあります。"
+  },
+  {
+   "id": "item:missing:09576dae1f650fca",
+   "name": "棒（Item/武器/棒）",
+   "acquisition": [],
+   "gapReason": "索引ページ・分類名の再判定",
+   "resolution": "classification",
+   "resolutionNote": "分類名・索引ページであり、単体アイテムではありません。入手方法は各個別アイテムのページにあります。"
+  },
+  {
+   "id": "item:missing:e5e6cb266e480924",
+   "name": "槍",
+   "acquisition": [],
+   "gapReason": "索引ページ・分類名の再判定",
+   "resolution": "classification",
+   "resolutionNote": "分類名・索引ページであり、単体アイテムではありません。入手方法は各個別アイテムのページにあります。"
+  },
+  {
+   "id": "item:missing:7f2ffe2ce998abc4",
+   "name": "武器（Item/アクセサリー用装備/武器）",
+   "acquisition": [],
+   "gapReason": "索引ページ・分類名の再判定",
+   "resolution": "classification",
+   "resolutionNote": "分類名・索引ページであり、単体アイテムではありません。入手方法は各個別アイテムのページにあります。"
+  },
+  {
+   "id": "item:missing:e49d726464c0bafb",
+   "name": "武器（Item/武器）",
+   "acquisition": [],
+   "gapReason": "索引ページ・分類名の再判定",
+   "resolution": "classification",
+   "resolutionNote": "分類名・索引ページであり、単体アイテムではありません。入手方法は各個別アイテムのページにあります。"
+  },
+  {
+   "id": "item:missing:4e90a4bc88966d09",
+   "name": "毒液",
+   "acquisition": [
+    {
+     "method": "取得場所：テイルズウィーバー納涼イベント",
+     "freshness": "時期不明"
+    }
+   ],
+   "basis": "Tale Wiki「Item/消耗品」表の取得場所欄"
+  },
+  {
+   "id": "item:missing:01e82f75f5a7f281",
+   "name": "気付け薬",
+   "acquisition": [
+    {
+     "method": "取得場所：カウル雑貨店",
+     "freshness": "時期不明"
+    }
+   ],
+   "basis": "Tale Wiki「Item/消耗品」表の取得場所欄"
+  },
+  {
+   "id": "item:missing:53662f16ebbc272b",
+   "name": "水晶玉",
+   "acquisition": [],
+   "gapReason": "索引ページ・分類名の再判定",
+   "resolution": "classification",
+   "resolutionNote": "分類名・索引ページであり、単体アイテムではありません。入手方法は各個別アイテムのページにあります。"
+  },
+  {
+   "id": "item:missing:0f843ec42328123e",
+   "name": "氷の結晶",
+   "acquisition": [
+    {
+     "method": "取得場所：カウル雑貨店",
+     "freshness": "時期不明"
+    }
+   ],
+   "basis": "Tale Wiki「Item/消耗品」表の取得場所欄"
+  },
+  {
+   "id": "item:missing:4b777b47042ac67b",
+   "name": "氷結スプレー",
+   "acquisition": [],
+   "gapReason": "取得場所・価格欄が空欄で、過去イベント報酬の言及のみ",
+   "resolution": "unresolved"
+  },
+  {
+   "id": "item:missing:177dfe14ef70a17e",
+   "name": "泥玉",
+   "acquisition": [],
+   "gapReason": "料理材料としての用途のみ確認でき、入手経路の明記がない",
+   "resolution": "unresolved"
+  },
+  {
+   "id": "item:missing:4173dee774e7b848",
+   "name": "浄化の石",
+   "acquisition": [
+    {
+     "method": "ドロップ：影の塔のモンスター",
+     "freshness": "時期不明"
+    }
+   ],
+   "resolution": "filled",
+   "basis": "Tale Wiki「Dungeon/影の塔」ドロップ表"
+  },
+  {
+   "id": "item:missing:84d640eda44c1e9d",
+   "name": "海の幸弁当",
+   "acquisition": [
+    {
+     "method": "取得場所：クエスト「アルベロの遠足準備」進行中",
+     "freshness": "時期不明"
+    }
+   ],
+   "resolution": "filled",
+   "basis": "Tale Wiki「Item/その他/特殊アイテム」表備考"
+  },
+  {
+   "id": "item:missing:0501181101410731",
+   "name": "消耗品",
+   "acquisition": [],
+   "gapReason": "索引ページ・分類名の再判定",
+   "resolution": "classification",
+   "resolutionNote": "分類名・索引ページであり、単体アイテムではありません。入手方法は各個別アイテムのページにあります。"
+  },
+  {
+   "id": "item:missing:fb02ec8ad693ffdf",
+   "name": "消耗品：その他",
+   "acquisition": [],
+   "gapReason": "索引ページ・分類名の再判定",
+   "resolution": "classification",
+   "resolutionNote": "分類名・索引ページであり、単体アイテムではありません。入手方法は各個別アイテムのページにあります。"
+  },
+  {
+   "id": "item:missing:0e5751d3e24a528b",
+   "name": "火炎",
+   "acquisition": [],
+   "gapReason": "材料表記・属性表記の再判定",
+   "resolution": "notation",
+   "resolutionNote": "合成材料武器の属性値表記であり、単体アイテムではありません。"
+  },
+  {
+   "id": "item:missing:a9407d3789ec3618",
+   "name": "火炎爆弾",
+   "acquisition": [
+    {
+     "method": "取得場所：ライディア雑貨店",
+     "freshness": "時期不明"
+    }
+   ],
+   "basis": "Tale Wiki「Item/消耗品」表の取得場所欄"
+  },
+  {
+   "id": "item:missing:e0c805d3c807d500",
+   "name": "焼きじゃがいも",
+   "acquisition": [
+    {
+     "method": "取得場所：エルティボ宿屋",
+     "freshness": "時期不明"
+    }
+   ],
+   "basis": "Tale Wiki「Item/消耗品」表の取得場所欄"
+  },
+  {
+   "id": "item:missing:a801d794208cc216",
+   "name": "焼きそば",
+   "acquisition": [
+    {
+     "method": "取得場所：忍桜の里雑貨店",
+     "freshness": "時期不明"
+    }
+   ],
+   "basis": "Tale Wiki「Item/消耗品」表の取得場所欄"
+  },
+  {
+   "id": "item:missing:4420887e0cf69581",
+   "name": "燃え盛る火の結晶",
+   "acquisition": [],
+   "gapReason": "合成材料としての用途のみ確認でき、入手経路の明記がない",
+   "resolution": "unresolved"
+  },
+  {
+   "id": "item:missing:842c7cd1cf8b1a2e",
+   "name": "爆弾",
+   "acquisition": [
+    {
+     "method": "取得場所：カウル雑貨店",
+     "freshness": "時期不明"
+    }
+   ],
+   "basis": "Tale Wiki「Item/消耗品」表の取得場所欄"
+  },
+  {
+   "id": "item:missing:744bb148ef87a37c",
+   "name": "片眼鏡",
+   "acquisition": [
+    {
+     "method": "取得場所：EP2チャプター1進行中に入手",
+     "freshness": "時期不明"
+    }
+   ],
+   "resolution": "filled",
+   "basis": "Tale Wiki「EP2-Chapter/1」入手明記"
+  },
+  {
+   "id": "item:missing:ce72cd6b4eb0f9cb",
+   "name": "牛乳",
+   "acquisition": [
+    {
+     "method": "取得場所：ナルビクマグノリアワイン",
+     "freshness": "時期不明"
+    }
+   ],
+   "basis": "Tale Wiki「Item/消耗品」表の取得場所欄"
+  },
+  {
+   "id": "item:missing:19a26d626da0ade4",
+   "name": "物理双剣（Item/武器/物理双剣）",
+   "acquisition": [],
+   "gapReason": "索引ページ・分類名の再判定",
+   "resolution": "classification",
+   "resolutionNote": "分類名・索引ページであり、単体アイテムではありません。入手方法は各個別アイテムのページにあります。"
+  },
+  {
+   "id": "item:missing:42e63ebdae8862bd",
+   "name": "物理双剣（Item/防具/腕/物理双剣）",
+   "acquisition": [],
+   "gapReason": "索引ページ・分類名の再判定",
+   "resolution": "classification",
+   "resolutionNote": "分類名・索引ページであり、単体アイテムではありません。入手方法は各個別アイテムのページにあります。"
+  },
+  {
+   "id": "item:missing:6b96c18b7ed01318",
+   "name": "物理弾倉",
+   "acquisition": [],
+   "gapReason": "索引ページ・分類名の再判定",
+   "resolution": "classification",
+   "resolutionNote": "分類名・索引ページであり、単体アイテムではありません。入手方法は各個別アイテムのページにあります。"
+  },
+  {
+   "id": "item:missing:8e6ad5adf9044358",
+   "name": "物理銃",
+   "acquisition": [],
+   "gapReason": "索引ページ・分類名の再判定",
+   "resolution": "classification",
+   "resolutionNote": "分類名・索引ページであり、単体アイテムではありません。入手方法は各個別アイテムのページにあります。"
+  },
+  {
+   "id": "item:missing:e93467d0b26ff7f3",
+   "name": "特殊アイテム",
+   "acquisition": [],
+   "gapReason": "索引ページ・分類名の再判定",
+   "resolution": "classification",
+   "resolutionNote": "分類名・索引ページであり、単体アイテムではありません。入手方法は各個別アイテムのページにあります。"
+  },
+  {
+   "id": "item:missing:d29f03f6a46e964d",
+   "name": "界交石",
+   "acquisition": [
+    {
+     "method": "取得場所：クエスト",
+     "freshness": "時期不明"
+    }
+   ],
+   "basis": "Tale Wiki「Item/消耗品」表の取得場所欄"
+  },
+  {
+   "id": "item:missing:416039d9c0c9a233",
+   "name": "的中のプリン",
+   "acquisition": [
+    {
+     "method": "取得場所：クエスト DOP（マキシミン）",
+     "freshness": "時期不明"
+    }
+   ],
+   "basis": "Tale Wiki「Item/消耗品」表の取得場所欄"
+  },
+  {
+   "id": "item:missing:ea3cad6c3b861377",
+   "name": "目薬",
+   "acquisition": [
+    {
+     "method": "取得場所：カウル雑貨店",
+     "freshness": "時期不明"
+    }
+   ],
+   "basis": "Tale Wiki「Item/消耗品」表の取得場所欄"
+  },
+  {
+   "id": "item:missing:ae270275065dde11",
+   "name": "盾＋",
+   "acquisition": [],
+   "gapReason": "索引ページ・分類名の再判定",
+   "resolution": "classification",
+   "resolutionNote": "分類名・索引ページであり、単体アイテムではありません。入手方法は各個別アイテムのページにあります。"
+  },
+  {
+   "id": "item:missing:9dc1a19f2c82a4eb",
+   "name": "看板",
+   "acquisition": [],
+   "gapReason": "索引ページ・分類名の再判定",
+   "resolution": "classification",
+   "resolutionNote": "分類名・索引ページであり、単体アイテムではありません。入手方法は各個別アイテムのページにあります。"
+  },
+  {
+   "id": "item:missing:4a1c6880f2d6787a",
+   "name": "看板染色剤(ウッド)",
+   "acquisition": [
+    {
+     "method": "取得場所：各街の美容師で販売（33,000SEED）",
+     "freshness": "時期不明"
+    }
+   ],
+   "resolution": "filled",
+   "basis": "Tale Wiki「Item/消耗品/染色剤」冒頭の販売明記と看板用価格表"
+  },
+  {
+   "id": "item:missing:7ffe6a4b1cb2faf1",
+   "name": "看板染色剤(エメラルド)",
+   "acquisition": [
+    {
+     "method": "取得場所：各街の美容師で販売",
+     "freshness": "時期不明"
+    }
+   ],
+   "resolution": "filled",
+   "basis": "Tale Wiki「Item/消耗品/染色剤」冒頭の販売明記と看板用表（価格欄は空欄）"
+  },
+  {
+   "id": "item:missing:8a049361e682a45b",
+   "name": "看板染色剤(クリーム)",
+   "acquisition": [
+    {
+     "method": "取得場所：各街の美容師で販売（16,500SEED）",
+     "freshness": "時期不明"
+    }
+   ],
+   "resolution": "filled",
+   "basis": "Tale Wiki「Item/消耗品/染色剤」冒頭の販売明記と看板用価格表"
+  },
+  {
+   "id": "item:missing:280fa2257f5f0cbc",
+   "name": "看板染色剤(ピンク)",
+   "acquisition": [
+    {
+     "method": "取得場所：各街の美容師で販売",
+     "freshness": "時期不明"
+    }
+   ],
+   "resolution": "filled",
+   "basis": "Tale Wiki「Item/消耗品/染色剤」冒頭の販売明記と看板用表（価格欄は空欄）"
+  },
+  {
+   "id": "item:missing:581e437273893de0",
+   "name": "看板染色剤(ブルー)",
+   "acquisition": [
+    {
+     "method": "取得場所：各街の美容師で販売",
+     "freshness": "時期不明"
+    }
+   ],
+   "resolution": "filled",
+   "basis": "Tale Wiki「Item/消耗品/染色剤」冒頭の販売明記と看板用表（価格欄は空欄）"
+  },
+  {
+   "id": "item:missing:eb729f3f55398916",
+   "name": "看板染色剤(メタリック)",
+   "acquisition": [
+    {
+     "method": "取得場所：各街の美容師で販売",
+     "freshness": "時期不明"
+    }
+   ],
+   "resolution": "filled",
+   "basis": "Tale Wiki「Item/消耗品/染色剤」冒頭の販売明記と看板用表（価格欄は空欄）"
+  },
+  {
+   "id": "item:missing:7834545119bc5d20",
+   "name": "看板染色剤(凹凸)",
+   "acquisition": [
+    {
+     "method": "取得場所：各街の美容師で販売",
+     "freshness": "時期不明"
+    }
+   ],
+   "resolution": "filled",
+   "basis": "Tale Wiki「Item/消耗品/染色剤」冒頭の販売明記と看板用表（価格欄は空欄）"
+  },
+  {
+   "id": "item:missing:818a4539f54e7367",
+   "name": "看板染色剤(基本)",
+   "acquisition": [
+    {
+     "method": "取得場所：各街の美容師で販売（11,000SEED）",
+     "freshness": "時期不明"
+    }
+   ],
+   "resolution": "filled",
+   "basis": "Tale Wiki「Item/消耗品/染色剤」冒頭の販売明記と看板用価格表"
+  },
+  {
+   "id": "item:missing:4280b62992b29d26",
+   "name": "真珠貝",
+   "acquisition": [
+    {
+     "method": "取得場所：EP1チャプター7 パレンシア海岸入り口のイベントで入手",
+     "freshness": "時期不明"
+    }
+   ],
+   "resolution": "filled",
+   "basis": "Tale Wiki「EP1-Chapter/7」入手明記"
+  },
+  {
+   "id": "item:missing:0844cc0ceaea1eb9",
+   "name": "真･デモニック装備強化石",
+   "acquisition": [],
+   "gapReason": "合成材料としての用途のみ確認でき、入手経路の明記がない",
+   "resolution": "unresolved"
+  },
+  {
+   "id": "item:missing:557dd515e92a3b83",
+   "name": "睡眠剤",
+   "acquisition": [],
+   "gapReason": "取得場所・価格欄が空欄で、他ページにも入手経路の明記がない",
+   "resolution": "unresolved"
+  },
+  {
+   "id": "item:missing:fea9f9d0e64e568a",
+   "name": "短刀",
+   "acquisition": [],
+   "gapReason": "索引ページ・分類名の再判定",
+   "resolution": "classification",
+   "resolutionNote": "分類名・索引ページであり、単体アイテムではありません。入手方法は各個別アイテムのページにあります。"
+  },
+  {
+   "id": "item:missing:8438fc6cee54cd17",
+   "name": "短剣",
+   "acquisition": [],
+   "gapReason": "索引ページ・分類名の再判定",
+   "resolution": "classification",
+   "resolutionNote": "分類名・索引ページであり、単体アイテムではありません。入手方法は各個別アイテムのページにあります。"
+  },
+  {
+   "id": "item:missing:37fc5d453b6c606f",
+   "name": "石油スプレー",
+   "acquisition": [],
+   "gapReason": "取得場所・価格欄が空欄で、他ページにも入手経路の明記がない",
+   "resolution": "unresolved"
+  },
+  {
+   "id": "item:missing:369cf7c0c01122ea",
+   "name": "砂漠の実",
+   "acquisition": [
+    {
+     "method": "取得場所：カーディフ雑貨店",
+     "freshness": "時期不明"
+    }
+   ],
+   "basis": "Tale Wiki「Item/消耗品」表の取得場所欄"
+  },
+  {
+   "id": "item:missing:08b0c799e7ce2dff",
+   "name": "破れたブレスのハンカチ",
+   "acquisition": [
+    {
+     "method": "取得場所：クエスト「ぼろぼろになったハンカチ」でレンム軍の前哨基地のハンカチをクリックして取得",
+     "freshness": "時期不明"
+    }
+   ],
+   "resolution": "filled",
+   "basis": "Tale Wiki「Quest/レンム軍の前哨基地」概要の取得明記"
+  },
+  {
+   "id": "item:missing:a0f52a5dbdaba251",
+   "name": "破れた紙切れ",
+   "acquisition": [
+    {
+     "method": "取得場所：EP2チャプター1進行中に入手",
+     "freshness": "時期不明"
+    }
+   ],
+   "resolution": "filled",
+   "basis": "Tale Wiki「EP2-Chapter/1」入手明記"
+  },
+  {
+   "id": "item:missing:9186b2796f54550e",
+   "name": "硬化剤(中)",
+   "acquisition": [
+    {
+     "method": "取得場所：ナルビク雑貨店",
+     "freshness": "時期不明"
+    }
+   ],
+   "basis": "Tale Wiki「Item/消耗品」表の取得場所欄"
+  },
+  {
+   "id": "item:missing:e24f1a33c545bad4",
+   "name": "硬化剤(大)",
+   "acquisition": [
+    {
+     "method": "取得場所：ナルビク雑貨店",
+     "freshness": "時期不明"
+    }
+   ],
+   "basis": "Tale Wiki「Item/消耗品」表の取得場所欄"
+  },
+  {
+   "id": "item:missing:51c46f6d7ff89d6e",
+   "name": "硬化剤(小)",
+   "acquisition": [
+    {
+     "method": "取得場所：カウル雑貨店",
+     "freshness": "時期不明"
+    }
+   ],
+   "basis": "Tale Wiki「Item/消耗品」表の取得場所欄"
+  },
+  {
+   "id": "item:missing:50b952205570dfd4",
+   "name": "祝福のインクリスクロール",
+   "acquisition": [
+    {
+     "method": "取得場所：星群乱舞箱",
+     "freshness": "時期不明"
+    }
+   ],
+   "basis": "Tale Wiki「Item/消耗品」表の取得場所欄"
+  },
+  {
+   "id": "item:missing:b3b86c44072ca676",
+   "name": "祝福の粉",
+   "acquisition": [
+    {
+     "method": "取得場所：課金箱",
+     "freshness": "時期不明"
+    }
+   ],
+   "basis": "Tale Wiki「Item/消耗品」表の取得場所欄"
+  },
+  {
+   "id": "item:missing:1ee31fe13e26e8e0",
+   "name": "祝福の聖水",
+   "acquisition": [
+    {
+     "method": "取得場所：クエスト DOP（マキシミン）",
+     "freshness": "時期不明"
+    }
+   ],
+   "basis": "Tale Wiki「Item/消耗品」表の取得場所欄"
+  },
+  {
+   "id": "item:missing:58cb1bf050d29b62",
+   "name": "神鳥のレリック・ルナリアレリック",
+   "acquisition": [
+    {
+     "method": "神鳥のレリック（ペンダント、ブレスレット）は「古代レリックの聖域」で強化・進化でき、レベル10（最大）まで上げるとルナリアレリックへ進化する。",
+     "freshness": "時期不明"
+    }
+   ],
+   "basis": "自実体本文の入手明記"
+  },
+  {
+   "id": "item:missing:4d9ada833ac0d725",
+   "name": "神鳥の羽",
+   "acquisition": [
+    {
+     "method": "取得場所：リモナード雑貨店",
+     "freshness": "時期不明"
+    }
+   ],
+   "basis": "Tale Wiki「Item/消耗品」表の取得場所欄"
+  },
+  {
+   "id": "item:missing:2afcf55f6ed3413c",
+   "name": "秘密の部屋の鍵",
+   "acquisition": [],
+   "gapReason": "EP1チャプター13-2攻略に「入手不可」と明記",
+   "resolution": "unavailable",
+   "resolutionNote": "現在は入手できません。"
+  },
+  {
+   "id": "item:missing:802adb2a0480ddf8",
+   "name": "立体羅針盤",
+   "acquisition": [
+    {
+     "method": "取得場所：EP1チャプター8進行中",
+     "freshness": "時期不明"
+    }
+   ],
+   "resolution": "filled",
+   "basis": "Tale Wiki「Item/その他/特殊アイテム」表備考"
+  },
+  {
+   "id": "item:missing:6297f038916ed866",
+   "name": "粗悪なトーテム",
+   "acquisition": [
+    {
+     "method": "取得場所：AF製造(ランダム)",
+     "freshness": "時期不明"
+    }
+   ],
+   "basis": "自実体summary・本文の取得場所明記"
+  },
+  {
+   "id": "item:missing:c6718377ea6b238e",
+   "name": "精神安定剤",
+   "acquisition": [
+    {
+     "method": "取得場所：カウル雑貨店",
+     "freshness": "時期不明"
+    }
+   ],
+   "basis": "Tale Wiki「Item/消耗品」表の取得場所欄"
+  },
+  {
+   "id": "item:missing:c04367dd1f3c0a73",
+   "name": "精製されたルビーアンプル",
+   "acquisition": [
+    {
+     "method": "取得場所：オルリー雑貨店",
+     "freshness": "時期不明"
+    }
+   ],
+   "basis": "Tale Wiki「Item/消耗品」表の取得場所欄"
+  },
+  {
+   "id": "item:missing:2a6c23b5469c1b89",
+   "name": "精錬キット",
+   "acquisition": [
+    {
+     "method": "取得場所：びっくり箱 好奇心箱",
+     "freshness": "時期不明"
+    }
+   ],
+   "basis": "Tale Wiki「Item/消耗品」表の取得場所欄"
+  },
+  {
+   "id": "item:missing:5e0ce34f762c3b40",
+   "name": "精霊のインクリスクロール",
+   "acquisition": [],
+   "gapReason": "取得場所欄が空欄で、過去イベント宝箱の新規実装記録のみ",
+   "resolution": "unresolved"
+  },
+  {
+   "id": "item:missing:e784fe4d58565baa",
+   "name": "糸",
+   "acquisition": [
+    {
+     "method": "取得場所：ブルーコーラル・ミレンゲット衣装室ほか各地の衣装室で販売",
+     "freshness": "時期不明"
+    }
+   ],
+   "resolution": "filled",
+   "basis": "Tale Wiki「Shop/ブルーコーラル周辺」商品表"
+  },
+  {
+   "id": "item:missing:331b093acfda3d60",
+   "name": "紅茶",
+   "acquisition": [
+    {
+     "method": "取得場所：ナルビクマグノリアワイン",
+     "freshness": "時期不明"
+    }
+   ],
+   "basis": "Tale Wiki「Item/消耗品」表の取得場所欄"
+  },
+  {
+   "id": "item:missing:301e34ed44b5c426",
+   "name": "素早いニンジンジュース",
+   "acquisition": [
+    {
+     "method": "取得場所：レポスのプレゼントボックス",
+     "freshness": "時期不明"
+    }
+   ],
+   "basis": "Tale Wiki「Item/消耗品」表の取得場所欄"
+  },
+  {
+   "id": "item:missing:c3f3db367d1f522c",
+   "name": "細剣",
+   "acquisition": [],
+   "gapReason": "索引ページ・分類名の再判定",
+   "resolution": "classification",
+   "resolutionNote": "分類名・索引ページであり、単体アイテムではありません。入手方法は各個別アイテムのページにあります。"
+  },
+  {
+   "id": "item:missing:04eeda8320f663ed",
+   "name": "緊急治療薬",
+   "acquisition": [
+    {
+     "method": "取得場所：イベント",
+     "freshness": "時期不明"
+    }
+   ],
+   "basis": "Tale Wiki「Item/消耗品」表の取得場所欄"
+  },
+  {
+   "id": "item:missing:220a793d531b0d37",
+   "name": "縫製糸",
+   "acquisition": [
+    {
+     "method": "取得場所：ゼリッP交換所で宝箱チケット（キツネ・マネキネコ）と交換（人形ごとの専用表記で交換）",
+     "freshness": "時期不明"
+    }
+   ],
+   "resolution": "filled",
+   "basis": "Tale Wiki「ゼリッP交換所」交換表"
+  },
+  {
+   "id": "item:missing:666233c58a01672e",
+   "name": "羽ペン",
+   "acquisition": [],
+   "gapReason": "収集品表には売値・上限数しかなく、入手元の明記がない",
+   "resolution": "unresolved"
+  },
+  {
+   "id": "item:missing:ae993aad7ffdcd14",
+   "name": "耐久性スプレー(大)",
+   "acquisition": [
+    {
+     "method": "取得場所：ナルビク雑貨店",
+     "freshness": "時期不明"
+    }
+   ],
+   "basis": "Tale Wiki「Item/消耗品」表の取得場所欄"
+  },
+  {
+   "id": "item:missing:181ddf43bc32bcd9",
+   "name": "耐久性スプレー(小)",
+   "acquisition": [
+    {
+     "method": "取得場所：クラド雑貨店",
+     "freshness": "時期不明"
+    }
+   ],
+   "basis": "Tale Wiki「Item/消耗品」表の取得場所欄"
+  },
+  {
+   "id": "item:missing:71bfeb138f47c512",
+   "name": "聖杖",
+   "acquisition": [],
+   "gapReason": "索引ページ・分類名の再判定",
+   "resolution": "classification",
+   "resolutionNote": "分類名・索引ページであり、単体アイテムではありません。入手方法は各個別アイテムのページにあります。"
+  },
+  {
+   "id": "item:missing:e2a6d2606a0a399d",
+   "name": "脚",
+   "acquisition": [],
+   "gapReason": "索引ページ・分類名の再判定",
+   "resolution": "classification",
+   "resolutionNote": "分類名・索引ページであり、単体アイテムではありません。入手方法は各個別アイテムのページにあります。"
+  },
+  {
+   "id": "item:missing:a2e108999613e9e6",
+   "name": "脱穀機",
+   "acquisition": [
+    {
+     "method": "取得場所：忍桜の里周辺の商店で販売（330SEED）",
+     "freshness": "時期不明"
+    }
+   ],
+   "resolution": "filled",
+   "basis": "Tale Wiki「Shop/忍桜の里周辺」商品表"
+  },
+  {
+   "id": "item:missing:4785a5b34ce88b80",
+   "name": "自然の結晶",
+   "acquisition": [],
+   "gapReason": "索引ページ・分類名の再判定",
+   "resolution": "classification",
+   "resolutionNote": "分類名・索引ページであり、単体アイテムではありません。入手方法は各個別アイテムのページにあります。"
+  },
+  {
+   "id": "item:missing:f93cdfc513740c6f",
+   "name": "芯",
+   "acquisition": [
+    {
+     "method": "取得場所：クラドの商店で販売（110SEED、好感度70以上）",
+     "freshness": "時期不明"
+    }
+   ],
+   "resolution": "filled",
+   "basis": "Tale Wiki「Shop/01/クラド」商品表"
+  },
+  {
+   "id": "item:missing:1d9260d463896a8d",
+   "name": "苔",
+   "acquisition": [
+    {
+     "method": "取得場所：EP1チャプター7 ピライオンダンジョンのイベントで入手",
+     "freshness": "時期不明"
+    }
+   ],
+   "resolution": "filled",
+   "basis": "Tale Wiki「EP1-Chapter/7」入手明記"
+  },
+  {
+   "id": "item:missing:3fe2b11f7d08cd08",
+   "name": "薫製ソーセージ",
+   "acquisition": [
+    {
+     "method": "取得場所：ケルティカカフェ",
+     "freshness": "時期不明"
+    }
+   ],
+   "basis": "Tale Wiki「Item/消耗品」表の取得場所欄"
+  },
+  {
+   "id": "item:missing:c268f1f8b1f71aaa",
+   "name": "蝶の粉",
+   "acquisition": [
+    {
+     "method": "取得場所：EP1チャプター4 蝶の木に到着して取得（EP1チャプター7でもイベントで入手）",
+     "freshness": "時期不明"
+    }
+   ],
+   "resolution": "filled",
+   "basis": "Tale Wiki「EP1-Chapter/4」「EP1-Chapter/7」取得明記"
+  },
+  {
+   "id": "item:missing:e0d4f1618eb178e4",
+   "name": "装備破壊保護呪文書",
+   "acquisition": [
+    {
+     "method": "取得場所：課金箱",
+     "freshness": "時期不明"
+    }
+   ],
+   "basis": "Tale Wiki「Item/消耗品」表の取得場所欄"
+  },
+  {
+   "id": "item:missing:6e68f3abb3b9b84b",
+   "name": "要塞",
+   "acquisition": [
+    {
+     "method": "取得場所：†恋人の羽(ピンク)（440,000）",
+     "freshness": "時期不明"
+    }
+   ],
+   "basis": "Tale Wiki「Item/アクセサリ/体」表（レアドロップモンスター名／取得場所の列）"
+  },
+  {
+   "id": "item:missing:ac20c87061d57028",
+   "name": "覚者の証",
+   "acquisition": [
+    {
+     "method": "取得場所：覚醒クエスト進行中",
+     "freshness": "時期不明"
+    }
+   ],
+   "resolution": "filled",
+   "basis": "Tale Wiki「Item/その他/特殊アイテム」表備考と「Quest/覚醒クエスト」"
+  },
+  {
+   "id": "item:missing:1dd6418efedd7699",
+   "name": "解呪の書",
+   "acquisition": [],
+   "gapReason": "ハゼのアイランドクエストはVer6.01で撤去されたクエスト一覧に掲載",
+   "resolution": "unavailable",
+   "resolutionNote": "現在は入手できません。"
+  },
+  {
+   "id": "item:missing:54a9ac54924d3a2b",
+   "name": "解毒剤",
+   "acquisition": [
+    {
+     "method": "取得場所：カウル雑貨店",
+     "freshness": "時期不明"
+    }
+   ],
+   "basis": "Tale Wiki「Item/消耗品」表の取得場所欄"
+  },
+  {
+   "id": "item:missing:fead99edf8ea624e",
+   "name": "討伐許可の開封符",
+   "acquisition": [
+    {
+     "method": "取得場所：ネミルのガーディアン「ゴーレム討伐依頼クエスト」の報酬",
+     "freshness": "時期不明"
+    }
+   ],
+   "resolution": "filled",
+   "basis": "Tale Wiki「ミニゲーム/ネミルのガーディアン」報酬明記"
+  },
+  {
+   "id": "item:missing:ef12e9f0a034c7f0",
+   "name": "貴婦人の宝石",
+   "acquisition": [
+    {
+     "method": "入手元：EP1チャプター1開始時に所持（ルシアン・ボリスは最初から所持）",
+     "freshness": "時期不明"
+    }
+   ],
+   "resolution": "filled",
+   "basis": "Tale Wiki「EP1-Chapter/1」所持明記"
+  },
+  {
+   "id": "item:missing:b9824913eb4b83ff",
+   "name": "赤の鍵",
+   "acquisition": [
+    {
+     "method": "取得場所：クエスト「捕らわれし者」進行中",
+     "freshness": "時期不明"
+    }
+   ],
+   "resolution": "filled",
+   "basis": "Tale Wiki「Item/その他/特殊アイテム」表備考"
+  },
+  {
+   "id": "item:missing:16fdcc7e77464f45",
+   "name": "足",
+   "acquisition": [],
+   "gapReason": "索引ページ・分類名の再判定",
+   "resolution": "classification",
+   "resolutionNote": "分類名・索引ページであり、単体アイテムではありません。入手方法は各個別アイテムのページにあります。"
+  },
+  {
+   "id": "item:missing:3a98805639c86389",
+   "name": "軽量スクロール(小)",
+   "acquisition": [
+    {
+     "method": "取得場所：エルティボ雑貨店",
+     "freshness": "時期不明"
+    }
+   ],
+   "basis": "Tale Wiki「Item/消耗品」表の取得場所欄"
+  },
+  {
+   "id": "item:missing:0946cbefb8adeb19",
+   "name": "軽鎧",
+   "acquisition": [],
+   "gapReason": "索引ページ・分類名の再判定",
+   "resolution": "classification",
+   "resolutionNote": "分類名・索引ページであり、単体アイテムではありません。入手方法は各個別アイテムのページにあります。"
+  },
+  {
+   "id": "item:missing:91a827c2800fe5c5",
+   "name": "輝くクリスタル",
+   "acquisition": [
+    {
+     "method": "鉱石からは輝くクリスタルなど輝く宝石が入手でき、合成で†輝くクリスタルリングなどを作ることができる。",
+     "freshness": "時期不明"
+    }
+   ],
+   "basis": "「アルカディア」本文の入手明記"
+  },
+  {
+   "id": "item:missing:5cfa8e1a4633d3cf",
+   "name": "輝くハゼの鱗",
+   "acquisition": [],
+   "gapReason": "関係クエストはVer6.01で撤去されたクエスト一覧に掲載",
+   "resolution": "unavailable",
+   "resolutionNote": "現在は入手できません。"
+  },
+  {
+   "id": "item:missing:3167eb33a8df8c39",
+   "name": "退魔師の恵み",
+   "acquisition": [
+    {
+     "method": "取得場所：イベント",
+     "freshness": "時期不明"
+    }
+   ],
+   "basis": "Tale Wiki「Item/消耗品」表の取得場所欄"
+  },
+  {
+   "id": "item:missing:dfb88fb67f2f1c77",
+   "name": "連接棍",
+   "acquisition": [],
+   "gapReason": "索引ページ・分類名の再判定",
+   "resolution": "classification",
+   "resolutionNote": "分類名・索引ページであり、単体アイテムではありません。入手方法は各個別アイテムのページにあります。"
+  },
+  {
+   "id": "item:missing:16c394277f72dc45",
+   "name": "遠隔マジックルーレット利用券",
+   "acquisition": [
+    {
+     "method": "取得場所：マルメロの種イベントなど",
+     "freshness": "時期不明"
+    }
+   ],
+   "basis": "Tale Wiki「Item/消耗品」表の取得場所欄"
+  },
+  {
+   "id": "item:missing:b424794dbacf81bb",
+   "name": "重鎧",
+   "acquisition": [],
+   "gapReason": "索引ページ・分類名の再判定",
+   "resolution": "classification",
+   "resolutionNote": "分類名・索引ページであり、単体アイテムではありません。入手方法は各個別アイテムのページにあります。"
+  },
+  {
+   "id": "item:missing:fa652017c0cbe741",
+   "name": "針",
+   "acquisition": [
+    {
+     "method": "取得場所：ゼリッP交換所で宝箱チケット（キツネ・マネキネコ）と交換（人形ごとの専用表記で交換）",
+     "freshness": "時期不明"
+    }
+   ],
+   "resolution": "filled",
+   "basis": "Tale Wiki「ゼリッP交換所」交換表"
+  },
+  {
+   "id": "item:missing:966d5a95ee115abb",
+   "name": "錆びた箱",
+   "acquisition": [
+    {
+     "method": "取得場所：†エンジェリックイヤリング",
+     "freshness": "時期不明"
+    }
+   ],
+   "basis": "Tale Wiki「Item/アクセサリ/顔」表（レアドロップモンスター名／取得場所の列）"
+  },
+  {
+   "id": "item:missing:fb928b5c77e8941a",
+   "name": "長剣",
+   "acquisition": [],
+   "gapReason": "索引ページ・分類名の再判定",
+   "resolution": "classification",
+   "resolutionNote": "分類名・索引ページであり、単体アイテムではありません。入手方法は各個別アイテムのページにあります。"
+  },
+  {
+   "id": "item:missing:a9ec5b2fb8d5d865",
+   "name": "霊魂の奇結晶",
+   "acquisition": [
+    {
+     "method": "取得場所：夜明けの塔",
+     "freshness": "時期不明"
+    }
+   ],
+   "basis": "Tale Wiki「Item/消耗品」表の取得場所欄"
+  },
+  {
+   "id": "item:missing:2086ef5a2c2d43c6",
+   "name": "鞭",
+   "acquisition": [],
+   "gapReason": "索引ページ・分類名の再判定",
+   "resolution": "classification",
+   "resolutionNote": "分類名・索引ページであり、単体アイテムではありません。入手方法は各個別アイテムのページにあります。"
+  },
+  {
+   "id": "item:missing:33053b8982a21df8",
+   "name": "頭（Item/アクセサリー用装備/頭）",
+   "acquisition": [],
+   "gapReason": "索引ページ・分類名の再判定",
+   "resolution": "classification",
+   "resolutionNote": "分類名・索引ページであり、単体アイテムではありません。入手方法は各個別アイテムのページにあります。"
+  },
+  {
+   "id": "item:missing:367e94cdaa01ef88",
+   "name": "顔",
+   "acquisition": [],
+   "gapReason": "索引ページ・分類名の再判定",
+   "resolution": "classification",
+   "resolutionNote": "分類名・索引ページであり、単体アイテムではありません。入手方法は各個別アイテムのページにあります。"
+  },
+  {
+   "id": "item:missing:98a5671ed3c85df2",
+   "name": "魔力強化剤(大)",
+   "acquisition": [
+    {
+     "method": "取得場所：びっくり箱 好奇心箱",
+     "freshness": "時期不明"
+    }
+   ],
+   "basis": "Tale Wiki「Item/消耗品」表の取得場所欄"
+  },
+  {
+   "id": "item:missing:d94f5e62a413d569",
+   "name": "魔力弾倉",
+   "acquisition": [],
+   "gapReason": "索引ページ・分類名の再判定",
+   "resolution": "classification",
+   "resolutionNote": "分類名・索引ページであり、単体アイテムではありません。入手方法は各個別アイテムのページにあります。"
+  },
+  {
+   "id": "item:missing:2231276467b7526d",
+   "name": "魔力探知機",
+   "acquisition": [
+    {
+     "method": "取得場所：EP1チャプター2進行中に入手",
+     "freshness": "時期不明"
+    }
+   ],
+   "resolution": "filled",
+   "basis": "Tale Wiki「EP1-Chapter/2」入手明記"
+  },
+  {
+   "id": "item:missing:8028bbc27f3918d3",
+   "name": "魔杖",
+   "acquisition": [],
+   "gapReason": "索引ページ・分類名の再判定",
+   "resolution": "classification",
+   "resolutionNote": "分類名・索引ページであり、単体アイテムではありません。入手方法は各個別アイテムのページにあります。"
+  },
+  {
+   "id": "item:missing:45ec516f571960d2",
+   "name": "魔法双剣（Item/武器/魔法双剣）",
+   "acquisition": [],
+   "gapReason": "索引ページ・分類名の再判定",
+   "resolution": "classification",
+   "resolutionNote": "分類名・索引ページであり、単体アイテムではありません。入手方法は各個別アイテムのページにあります。"
+  },
+  {
+   "id": "item:missing:1c6ecd1b2853c022",
+   "name": "魔法双剣（Item/防具/腕/魔法双剣）",
+   "acquisition": [],
+   "gapReason": "索引ページ・分類名の再判定",
+   "resolution": "classification",
+   "resolutionNote": "分類名・索引ページであり、単体アイテムではありません。入手方法は各個別アイテムのページにあります。"
+  },
+  {
+   "id": "item:missing:0399e84f55c64a05",
+   "name": "魔法精製石箱",
+   "acquisition": [
+    {
+     "method": "取得場所：EP2チャプター1 王立魔法協会室で入手",
+     "freshness": "時期不明"
+    }
+   ],
+   "resolution": "filled",
+   "basis": "Tale Wiki「EP2-Chapter/1」入手明記"
+  },
+  {
+   "id": "item:missing:55a451fbd1f802fb",
+   "name": "魔法銃",
+   "acquisition": [],
+   "gapReason": "索引ページ・分類名の再判定",
+   "resolution": "classification",
+   "resolutionNote": "分類名・索引ページであり、単体アイテムではありません。入手方法は各個別アイテムのページにあります。"
+  },
+  {
+   "id": "item:missing:9cccd5526e656c2f",
+   "name": "麻酔薬",
+   "acquisition": [],
+   "gapReason": "取得場所・価格欄が空欄で、他ページにも入手経路の明記がない",
+   "resolution": "unresolved"
+  },
+  {
+   "id": "item:missing:626517733a892350",
+   "name": "黄泉のインクリスクロール",
+   "acquisition": [],
+   "gapReason": "取得場所欄が空欄で、過去イベント宝箱への封入記録のみ",
+   "resolution": "unresolved"
+  },
+  {
+   "id": "item:missing:a62133b22b512d3c",
+   "name": "黄金の砂の鍵",
+   "acquisition": [
+    {
+     "method": "取得場所：クエスト「黄金の砂の鍵クエスト（反復）」でシャムパパから入手",
+     "freshness": "時期不明"
+    }
+   ],
+   "resolution": "filled",
+   "basis": "Tale Wiki「Quest/3」概要・報酬明記"
+  },
+  {
+   "id": "item:missing:9a1df772aeee1c85",
+   "name": "ＬＳＤ",
+   "acquisition": [],
+   "gapReason": "合成ページに「現在入手不可」と明記",
+   "resolution": "unavailable",
+   "resolutionNote": "現在は入手できません。"
+  }
+ ]
+}

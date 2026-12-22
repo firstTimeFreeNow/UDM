@@ -1,0 +1,5838 @@
+{
+ "generatedAt": "2026-12-18",
+ "regions": [
+  "龍泉郷",
+  "カンタパルス",
+  "サンスル"
+ ],
+ "metrics": {
+  "quests": 141,
+  "hasTable": {
+   "count": 140,
+   "rate": 0.993
+  },
+  "condition": {
+   "count": 133,
+   "rate": 0.943
+  },
+  "steps": {
+   "count": 139,
+   "rate": 0.986
+  },
+  "multiStep": {
+   "count": 94,
+   "rate": 0.667
+  },
+  "itemsText": {
+   "count": 127,
+   "rate": 0.901
+  },
+  "reward": {
+   "count": 132,
+   "rate": 0.936
+  },
+  "minLevel": {
+   "count": 109,
+   "rate": 0.773
+  },
+  "repeatable": {
+   "count": 35,
+   "rate": 0.248
+  },
+  "abolished": {
+   "count": 4,
+   "rate": 0.028
+  },
+  "extraBlocks": {
+   "count": 6,
+   "rate": 0.043
+  },
+  "itemTokens": 174,
+  "itemTokenWithQty": 145,
+  "itemTokenMatched": 93,
+  "itemTokenMatchedRate": 0.534,
+  "conditionPrereq": {
+   "count": 64,
+   "rate": 0.454
+  },
+  "conditionAffinity": {
+   "count": 1,
+   "rate": 0.007
+  },
+  "rewardSeed": {
+   "count": 55,
+   "rate": 0.39
+  },
+  "rewardExp": {
+   "count": 75,
+   "rate": 0.532
+  }
+ },
+ "metricsByRegion": {
+  "龍泉郷": {
+   "quests": 26,
+   "hasTable": {
+    "count": 25,
+    "rate": 0.962
+   },
+   "condition": {
+    "count": 25,
+    "rate": 0.962
+   },
+   "steps": {
+    "count": 25,
+    "rate": 0.962
+   },
+   "multiStep": {
+    "count": 17,
+    "rate": 0.654
+   },
+   "itemsText": {
+    "count": 25,
+    "rate": 0.962
+   },
+   "reward": {
+    "count": 25,
+    "rate": 0.962
+   },
+   "minLevel": {
+    "count": 7,
+    "rate": 0.269
+   },
+   "repeatable": {
+    "count": 1,
+    "rate": 0.038
+   },
+   "abolished": {
+    "count": 0,
+    "rate": 0.0
+   },
+   "extraBlocks": {
+    "count": 5,
+    "rate": 0.192
+   },
+   "itemTokens": 79,
+   "itemTokenWithQty": 64,
+   "itemTokenMatched": 56,
+   "itemTokenMatchedRate": 0.709,
+   "conditionPrereq": {
+    "count": 7,
+    "rate": 0.269
+   },
+   "conditionAffinity": {
+    "count": 1,
+    "rate": 0.038
+   },
+   "rewardSeed": {
+    "count": 18,
+    "rate": 0.692
+   },
+   "rewardExp": {
+    "count": 17,
+    "rate": 0.654
+   }
+  },
+  "カンタパルス": {
+   "quests": 47,
+   "hasTable": {
+    "count": 47,
+    "rate": 1.0
+   },
+   "condition": {
+    "count": 47,
+    "rate": 1.0
+   },
+   "steps": {
+    "count": 47,
+    "rate": 1.0
+   },
+   "multiStep": {
+    "count": 32,
+    "rate": 0.681
+   },
+   "itemsText": {
+    "count": 46,
+    "rate": 0.979
+   },
+   "reward": {
+    "count": 47,
+    "rate": 1.0
+   },
+   "minLevel": {
+    "count": 45,
+    "rate": 0.957
+   },
+   "repeatable": {
+    "count": 13,
+    "rate": 0.277
+   },
+   "abolished": {
+    "count": 0,
+    "rate": 0.0
+   },
+   "extraBlocks": {
+    "count": 1,
+    "rate": 0.021
+   },
+   "itemTokens": 44,
+   "itemTokenWithQty": 38,
+   "itemTokenMatched": 18,
+   "itemTokenMatchedRate": 0.409,
+   "conditionPrereq": {
+    "count": 25,
+    "rate": 0.532
+   },
+   "conditionAffinity": {
+    "count": 0,
+    "rate": 0.0
+   },
+   "rewardSeed": {
+    "count": 18,
+    "rate": 0.383
+   },
+   "rewardExp": {
+    "count": 27,
+    "rate": 0.574
+   }
+  },
+  "サンスル": {
+   "quests": 68,
+   "hasTable": {
+    "count": 68,
+    "rate": 1.0
+   },
+   "condition": {
+    "count": 61,
+    "rate": 0.897
+   },
+   "steps": {
+    "count": 67,
+    "rate": 0.985
+   },
+   "multiStep": {
+    "count": 45,
+    "rate": 0.662
+   },
+   "itemsText": {
+    "count": 56,
+    "rate": 0.824
+   },
+   "reward": {
+    "count": 60,
+    "rate": 0.882
+   },
+   "minLevel": {
+    "count": 57,
+    "rate": 0.838
+   },
+   "repeatable": {
+    "count": 21,
+    "rate": 0.309
+   },
+   "abolished": {
+    "count": 4,
+    "rate": 0.059
+   },
+   "extraBlocks": {
+    "count": 0,
+    "rate": 0.0
+   },
+   "itemTokens": 51,
+   "itemTokenWithQty": 43,
+   "itemTokenMatched": 19,
+   "itemTokenMatchedRate": 0.373,
+   "conditionPrereq": {
+    "count": 32,
+    "rate": 0.471
+   },
+   "conditionAffinity": {
+    "count": 0,
+    "rate": 0.0
+   },
+   "rewardSeed": {
+    "count": 19,
+    "rate": 0.279
+   },
+   "rewardExp": {
+    "count": 31,
+    "rate": 0.456
+   }
+  }
+ },
+ "quests": [
+  {
+   "rawName": "釣りスキルクエスト",
+   "region": "カンタパルス",
+   "section": "カンタパルス",
+   "sourcePageId": "a3361e840e79376b6a816408",
+   "sourceUrl": "https://talewiki.com/?Quest/%A5%AB%A5%F3%A5%BF%A5%D1%A5%EB%A5%B9",
+   "freshness": "資料（精度：高）",
+   "reach": "汎用",
+   "abolished": false,
+   "repeatable": false,
+   "nameMinLevel": null,
+   "annotation": null,
+   "name": "釣りスキルクエスト",
+   "condition": "Lv40以上",
+   "supplement": "羽根付き魚は漁獲スキル習得済みの状態で囁きの海岸(2)のシャピアー（6.17の場合は祝福D3のシャピアー）を倒すとすぐに集まる。(6.21ですが滅多に出ませんでした）(7.12パレンシア遺跡グレートハゼ)",
+   "stepsText": "レブレック（280.350付近、マップ右上端）からクエストを受ける（Qボタン） 羽根付き魚x5を渡す。",
+   "itemsText": "羽根付き魚x5",
+   "rewardText": "釣りスキルLv6、経験値5,000",
+   "steps": [
+    "レブレック（280.350付近、マップ右上端）からクエストを受ける（Qボタン） 羽根付き魚x5を渡す。"
+   ],
+   "minLevel": 40,
+   "requiredItems": [
+    {
+     "name": "羽根付き魚",
+     "quantity": "5",
+     "note": null,
+     "itemId": null,
+     "raw": "羽根付き魚x5"
+    }
+   ],
+   "rewardSeed": null,
+   "rewardExp": 5000,
+   "extraText": [],
+   "extraTableCount": 0,
+   "hasTable": true
+  },
+  {
+   "rawName": "釣りの美徳（反復）",
+   "region": "カンタパルス",
+   "section": "カンタパルス",
+   "sourcePageId": "a3361e840e79376b6a816408",
+   "sourceUrl": "https://talewiki.com/?Quest/%A5%AB%A5%F3%A5%BF%A5%D1%A5%EB%A5%B9",
+   "freshness": "資料（精度：高）",
+   "reach": "汎用",
+   "abolished": false,
+   "repeatable": true,
+   "nameMinLevel": null,
+   "annotation": null,
+   "name": "釣りの美徳",
+   "condition": "Lv40以上",
+   "supplement": "課金アイテム「ごま練り餌」が必要です。",
+   "stepsText": "レブレック（280.350付近、マップ右上端）からクエストを受ける。 硬い魚x1、出目金x1、平べったいえいx1を渡す。",
+   "itemsText": "硬い魚x1、出目金x1、平べったいえいx1",
+   "rewardText": "経験値8,000",
+   "steps": [
+    "レブレック（280.350付近、マップ右上端）からクエストを受ける。 硬い魚x1、出目金x1、平べったいえいx1を渡す。"
+   ],
+   "minLevel": 40,
+   "requiredItems": [
+    {
+     "name": "硬い魚",
+     "quantity": "1",
+     "note": null,
+     "itemId": null,
+     "raw": "硬い魚x1"
+    },
+    {
+     "name": "出目金",
+     "quantity": "1",
+     "note": null,
+     "itemId": null,
+     "raw": "出目金x1"
+    },
+    {
+     "name": "平べったいえい",
+     "quantity": "1",
+     "note": null,
+     "itemId": null,
+     "raw": "平べったいえいx1"
+    }
+   ],
+   "rewardSeed": null,
+   "rewardExp": 8000,
+   "extraText": [],
+   "extraTableCount": 0,
+   "hasTable": true
+  },
+  {
+   "rawName": "アーティファクト製造スキル習得(1)(2)",
+   "region": "カンタパルス",
+   "section": "カンタパルス",
+   "sourcePageId": "a3361e840e79376b6a816408",
+   "sourceUrl": "https://talewiki.com/?Quest/%A5%AB%A5%F3%A5%BF%A5%D1%A5%EB%A5%B9",
+   "freshness": "資料（精度：高）",
+   "reach": "汎用",
+   "abolished": false,
+   "repeatable": false,
+   "nameMinLevel": null,
+   "annotation": null,
+   "name": "アーティファクト製造スキル習得(1)(2)",
+   "condition": "Quest Lv:70(Lv6?で発生)",
+   "supplement": "",
+   "stepsText": "①デルビア（魔法商店）からQuest「ｱｰﾃｨﾌｧｸﾄ製造ｽｷﾙ習得(1)」を受け､終了させる アレネの骨x5を渡す\n②デルビア（魔法商店）からQuest「ｱｰﾃｨﾌｧｸﾄ製造ｽｷﾙ習得(2)」を受け、終了させる ゴーレムの石x2を渡す",
+   "itemsText": "アレネの骨x5､ゴーレムの石x2",
+   "rewardText": "AF製造書、⇒†古い遺物、アレネの骨x5、ゴーレムの石x2",
+   "steps": [
+    "①デルビア（魔法商店）からQuest「ｱｰﾃｨﾌｧｸﾄ製造ｽｷﾙ習得(1)」を受け､終了させる アレネの骨x5を渡す",
+    "②デルビア（魔法商店）からQuest「ｱｰﾃｨﾌｧｸﾄ製造ｽｷﾙ習得(2)」を受け、終了させる ゴーレムの石x2を渡す"
+   ],
+   "minLevel": null,
+   "requiredItems": [
+    {
+     "name": "アレネの骨",
+     "quantity": "5",
+     "note": null,
+     "itemId": "6bc2a17bd198b15c93532f4c",
+     "raw": "アレネの骨x5"
+    },
+    {
+     "name": "ゴーレムの石",
+     "quantity": "2",
+     "note": null,
+     "itemId": "c822394ecadf8bf7140fc34e",
+     "raw": "ゴーレムの石x2"
+    }
+   ],
+   "rewardSeed": null,
+   "rewardExp": null,
+   "extraText": [],
+   "extraTableCount": 0,
+   "hasTable": true
+  },
+  {
+   "rawName": "アーティファクト製造スキル(1)～(5)",
+   "region": "カンタパルス",
+   "section": "カンタパルス",
+   "sourcePageId": "a3361e840e79376b6a816408",
+   "sourceUrl": "https://talewiki.com/?Quest/%A5%AB%A5%F3%A5%BF%A5%D1%A5%EB%A5%B9",
+   "freshness": "資料（精度：高）",
+   "reach": "汎用",
+   "abolished": false,
+   "repeatable": false,
+   "nameMinLevel": null,
+   "annotation": null,
+   "name": "アーティファクト製造スキル(1)～(5)",
+   "condition": "Quest Lv:70(Lv6?で発生)",
+   "supplement": "クエで渡すアイテムはインベントリ内のアイテムのみに修正されました（2011/07/27）",
+   "stepsText": "デルビア（魔法商店）からQuest「ｱｰﾃｨﾌｧｸﾄ製造ｽｷﾙ(1)」を受け、終了させる 古い遺物x1を渡す。（アレネの骨x10、ゴーレムの石x5で製造） （報酬 ：経験値5,000、⇒褪せし遺物 、AF製造スキルLv２）\nデルビアからQuest「ｱｰﾃｨﾌｧｸﾄ製造ｽｷﾙ(2)」を受け、終了させる 褪せし遺物x1を渡す。（霊魂玉x5、クリセラの粉x1で製造） （報酬 ：経験値5,000、⇒妖しい遺物 、AF製造スキルLv３）\nデルビアからQuest「ｱｰﾃｨﾌｧｸﾄ製造ｽｷﾙ(3)」を受け、終了させる 妖しい遺物x1を渡す。（ムスケルの鎖x5、デーモンの角x1、†古い遺物x1で製造） （報酬 ：経験値5,000、⇒怒りの文様、AF製造スキルLv４）\nデルビアからQuest「ｱｰﾃｨﾌｧｸﾄ製造ｽｷﾙ(4)」を受け、終了させる 怒りの文様x1を渡す。（カナカの毒針x1、デビルナイトの指輪x1で製造） （報酬 ：経験値5,000、⇒幸運の狐尻尾、AF製造スキルLv５）\nデルビアからQuest「ｱｰﾃｨﾌｧｸﾄ製造ｽｷﾙ(5)」を受け、終了させる 幸運の狐尻尾x1を渡す。（金色の鈴x5、きつねのしっぽx1、なめらかな毛皮x1で製造 （報酬 ：経験値5,000、⇒無限のこま、AF製造スキルLv６）",
+   "itemsText": "古い遺物x1、褪せし遺物x1、妖しい遺物x1、怒りの文様x1、幸運のきつねしっぽx1\n上記Itemの製造材料 (アレネの骨x20、ゴーレムの石x10、霊魂玉x5、クリセラの粉x1、ムスケルの鎖x5、 デーモンの角x1、カナカの毒針x1、デビルナイトの指輪x1、金色の鈴x5、きつねのしっぽx1、 なめらかな毛皮x1)",
+   "rewardText": "AF製造スキルレベルアップ、25,000exp、⇒妖しい遺物、⇒褪せし遺物、⇒怒りの文様、⇒幸運の狐尻尾、⇒無限のこま",
+   "steps": [
+    "デルビア（魔法商店）からQuest「ｱｰﾃｨﾌｧｸﾄ製造ｽｷﾙ(1)」を受け、終了させる 古い遺物x1を渡す。（アレネの骨x10、ゴーレムの石x5で製造） （報酬 ：経験値5,000、⇒褪せし遺物 、AF製造スキルLv２）",
+    "デルビアからQuest「ｱｰﾃｨﾌｧｸﾄ製造ｽｷﾙ(2)」を受け、終了させる 褪せし遺物x1を渡す。（霊魂玉x5、クリセラの粉x1で製造） （報酬 ：経験値5,000、⇒妖しい遺物 、AF製造スキルLv３）",
+    "デルビアからQuest「ｱｰﾃｨﾌｧｸﾄ製造ｽｷﾙ(3)」を受け、終了させる 妖しい遺物x1を渡す。（ムスケルの鎖x5、デーモンの角x1、†古い遺物x1で製造） （報酬 ：経験値5,000、⇒怒りの文様、AF製造スキルLv４）",
+    "デルビアからQuest「ｱｰﾃｨﾌｧｸﾄ製造ｽｷﾙ(4)」を受け、終了させる 怒りの文様x1を渡す。（カナカの毒針x1、デビルナイトの指輪x1で製造） （報酬 ：経験値5,000、⇒幸運の狐尻尾、AF製造スキルLv５）",
+    "デルビアからQuest「ｱｰﾃｨﾌｧｸﾄ製造ｽｷﾙ(5)」を受け、終了させる 幸運の狐尻尾x1を渡す。（金色の鈴x5、きつねのしっぽx1、なめらかな毛皮x1で製造 （報酬 ：経験値5,000、⇒無限のこま、AF製造スキルLv６）"
+   ],
+   "minLevel": null,
+   "requiredItems": [
+    {
+     "name": "古い遺物",
+     "quantity": "1",
+     "note": null,
+     "itemId": "45b20516c72b3a725d95e063",
+     "raw": "古い遺物x1"
+    },
+    {
+     "name": "褪せし遺物",
+     "quantity": "1",
+     "note": null,
+     "itemId": "a55f72cdf4ae1041615e475e",
+     "raw": "褪せし遺物x1"
+    },
+    {
+     "name": "妖しい遺物",
+     "quantity": "1",
+     "note": null,
+     "itemId": "4d6ae4c8d7a95ca15458fbca",
+     "raw": "妖しい遺物x1"
+    },
+    {
+     "name": "怒りの文様",
+     "quantity": "1",
+     "note": null,
+     "itemId": "2182ce2781d1cbfb7a79d113",
+     "raw": "怒りの文様x1"
+    },
+    {
+     "name": "幸運のきつねしっぽx1\n上記Itemの製造材料",
+     "quantity": null,
+     "note": "アレネの骨x20、ゴーレムの石x10、霊魂玉x5、クリセラの粉x1、ムスケルの鎖x5、 デーモンの角x1、カナカの毒針x1、デビルナイトの指輪x1、金色の鈴x5、きつねのしっぽx1、 なめらかな毛皮x1",
+     "itemId": null,
+     "raw": "幸運のきつねしっぽx1\n上記Itemの製造材料 (アレネの骨x20、ゴーレムの石x10、霊魂玉x5、クリセラの粉x1、ムスケルの鎖x5、 デーモンの角x1、カナカの毒針x1、デビルナイトの指輪x1、金色の鈴x5、きつねのしっぽx1、 なめらかな毛皮x1)"
+    }
+   ],
+   "rewardSeed": null,
+   "rewardExp": null,
+   "extraText": [
+    "【実際にアーティファクトをつくろう】"
+   ],
+   "extraTableCount": 0,
+   "hasTable": true
+  },
+  {
+   "rawName": "女王の港湾都市",
+   "region": "カンタパルス",
+   "section": "カンタパルス",
+   "sourcePageId": "a3361e840e79376b6a816408",
+   "sourceUrl": "https://talewiki.com/?Quest/%A5%AB%A5%F3%A5%BF%A5%D1%A5%EB%A5%B9",
+   "freshness": "資料（精度：高）",
+   "reach": "汎用",
+   "abolished": false,
+   "repeatable": false,
+   "nameMinLevel": null,
+   "annotation": null,
+   "name": "女王の港湾都市",
+   "condition": "Lv30以上\nQuest「入国申告」達成(EP3で飛ばされても受けられない)",
+   "supplement": "PTに入っているとイベントゾーンがでない\n{EP3を進行してカンタパルスに進入した場合は、クエストが発生しない。クエストを発生するには「サンスルリア進入クエスト」を受けて、「入国申告」達成しないといけない。このクエストを完了させないと、カンタパルス関連、時の寺院関連のクエストも発生しない};",
+   "stepsText": "①メンデレス（波止場[185.355]）からクエストを受ける。\n②カンタパルス内のイベントゾーンをすべて踏む。港湾管理事務所内部,旅館内部,武器商店前,アーティファクト前,復活ポイント前,クエストショップ前,神殿内部,精霊の森入り口前\n③メンデレスに話しかけクエストを終了させる。",
+   "itemsText": "なし",
+   "rewardText": "6,000exp 5,000seed 名誉の証（異邦人）",
+   "steps": [
+    "①メンデレス（波止場[185.355]）からクエストを受ける。",
+    "②カンタパルス内のイベントゾーンをすべて踏む。港湾管理事務所内部,旅館内部,武器商店前,アーティファクト前,復活ポイント前,クエストショップ前,神殿内部,精霊の森入り口前",
+    "③メンデレスに話しかけクエストを終了させる。"
+   ],
+   "minLevel": 30,
+   "requiredItems": [],
+   "rewardSeed": 5000,
+   "rewardExp": null,
+   "extraText": [],
+   "extraTableCount": 0,
+   "hasTable": true
+  },
+  {
+   "rawName": "こんな品物見たことある？ (Lv40以上)",
+   "region": "カンタパルス",
+   "section": "カンタパルス",
+   "sourcePageId": "a3361e840e79376b6a816408",
+   "sourceUrl": "https://talewiki.com/?Quest/%A5%AB%A5%F3%A5%BF%A5%D1%A5%EB%A5%B9",
+   "freshness": "資料（精度：高）",
+   "reach": "汎用",
+   "abolished": false,
+   "repeatable": false,
+   "nameMinLevel": 40,
+   "annotation": null,
+   "name": "こんな品物見たことある？",
+   "condition": "Lv40以上\nQuest「女王の港湾都市」達成後",
+   "supplement": "†神秘的な物は5時間の期限付き",
+   "stepsText": "①アピヨン（300,300）からクエストを受ける ⇒ †神秘的な物を取得\n②†神秘的な物をクイックスロットに登録してから、装備する。\n③クイックスロットの†神秘的な物を使用する。\n④アピヨンでクエストを終了させる",
+   "itemsText": "なし",
+   "rewardText": "†神秘的な物、4,525exp、名誉の証（アーティファクト遭遇者）",
+   "steps": [
+    "①アピヨン（300,300）からクエストを受ける ⇒ †神秘的な物を取得",
+    "②†神秘的な物をクイックスロットに登録してから、装備する。",
+    "③クイックスロットの†神秘的な物を使用する。",
+    "④アピヨンでクエストを終了させる"
+   ],
+   "minLevel": 40,
+   "requiredItems": [],
+   "rewardSeed": null,
+   "rewardExp": null,
+   "extraText": [],
+   "extraTableCount": 0,
+   "hasTable": true
+  },
+  {
+   "rawName": "不足気味の食材供給（反復）",
+   "region": "カンタパルス",
+   "section": "カンタパルス",
+   "sourcePageId": "a3361e840e79376b6a816408",
+   "sourceUrl": "https://talewiki.com/?Quest/%A5%AB%A5%F3%A5%BF%A5%D1%A5%EB%A5%B9",
+   "freshness": "資料（精度：高）",
+   "reach": "汎用",
+   "abolished": false,
+   "repeatable": true,
+   "nameMinLevel": null,
+   "annotation": null,
+   "name": "不足気味の食材供給",
+   "condition": "Lv50以上(Lv40でも発生)",
+   "supplement": "ヒトデの煮物は、料理Slv6が必要\n巨大なヒトデはカンタパルスで釣ることができます。",
+   "stepsText": "シゼル（旅館）からクエストを受ける ヒトデの煮物x3 （ 巨大なヒトデ、ミックスベリー、塩を料理する）をわたす。",
+   "itemsText": "ヒトデの煮物x3",
+   "rewardText": "経験値7,000、18,000seed",
+   "steps": [
+    "シゼル（旅館）からクエストを受ける ヒトデの煮物x3 （ 巨大なヒトデ、ミックスベリー、塩を料理する）をわたす。"
+   ],
+   "minLevel": 50,
+   "requiredItems": [
+    {
+     "name": "ヒトデの煮物",
+     "quantity": "3",
+     "note": null,
+     "itemId": null,
+     "raw": "ヒトデの煮物x3"
+    }
+   ],
+   "rewardSeed": 18000,
+   "rewardExp": 7000,
+   "extraText": [],
+   "extraTableCount": 0,
+   "hasTable": true
+  },
+  {
+   "rawName": "限りない料理",
+   "region": "カンタパルス",
+   "section": "カンタパルス",
+   "sourcePageId": "a3361e840e79376b6a816408",
+   "sourceUrl": "https://talewiki.com/?Quest/%A5%AB%A5%F3%A5%BF%A5%D1%A5%EB%A5%B9",
+   "freshness": "資料（精度：高）",
+   "reach": "汎用",
+   "abolished": false,
+   "repeatable": false,
+   "nameMinLevel": null,
+   "annotation": null,
+   "name": "限りない料理",
+   "condition": "Lv170以上\n料理スキルLV5",
+   "supplement": "ヒョウ肉は精霊の森(1)のすべてのヒョウ類からドロップします",
+   "stepsText": "シゼル（旅館）からクエストを受ける ヒョウ肉x20をわたす。 （報酬：経験値7,000、⇒パンサーの柔らかベリー煮）",
+   "itemsText": "ヒョウ肉x20",
+   "rewardText": "経験値7,000、⇒パンサーの柔らかベリー煮NPCジゼルに話しかけると10,000seedで料理書に「パンサーの柔らかベリー煮」を再登録可能になる",
+   "steps": [
+    "シゼル（旅館）からクエストを受ける ヒョウ肉x20をわたす。 （報酬：経験値7,000、⇒パンサーの柔らかベリー煮）"
+   ],
+   "minLevel": 170,
+   "requiredItems": [
+    {
+     "name": "ヒョウ肉",
+     "quantity": "20",
+     "note": null,
+     "itemId": "800c811660d9f2b09d87c5d4",
+     "raw": "ヒョウ肉x20"
+    }
+   ],
+   "rewardSeed": 10000,
+   "rewardExp": 7000,
+   "extraText": [],
+   "extraTableCount": 0,
+   "hasTable": true
+  },
+  {
+   "rawName": "限りない料理(2)",
+   "region": "カンタパルス",
+   "section": "カンタパルス",
+   "sourcePageId": "a3361e840e79376b6a816408",
+   "sourceUrl": "https://talewiki.com/?Quest/%A5%AB%A5%F3%A5%BF%A5%D1%A5%EB%A5%B9",
+   "freshness": "資料（精度：高）",
+   "reach": "汎用",
+   "abolished": false,
+   "repeatable": false,
+   "nameMinLevel": null,
+   "annotation": null,
+   "name": "限りない料理(2)",
+   "condition": "Lv170以上\nQuest「限りない料理」達成後",
+   "supplement": "「熊肉の炭火焼」現物はレンム軍の前哨基地で販売されている",
+   "stepsText": "シゼル（旅館）からクエストを受ける 熊肉x10、精製された炭x10をわたす。 （報酬：経験値7,000、⇒熊肉の炭火焼）",
+   "itemsText": "熊肉x10、精製された炭x10",
+   "rewardText": "経験値7,000、⇒熊肉の炭火焼NPCジゼルに話しかけると10,000seedで料理書に「熊肉の炭火焼」を再登録可能になる",
+   "steps": [
+    "シゼル（旅館）からクエストを受ける 熊肉x10、精製された炭x10をわたす。 （報酬：経験値7,000、⇒熊肉の炭火焼）"
+   ],
+   "minLevel": 170,
+   "requiredItems": [
+    {
+     "name": "熊肉",
+     "quantity": "10",
+     "note": null,
+     "itemId": "4cbe5ca2fc9fd8e6a0e4c91b",
+     "raw": "熊肉x10"
+    },
+    {
+     "name": "精製された炭",
+     "quantity": "10",
+     "note": null,
+     "itemId": null,
+     "raw": "精製された炭x10"
+    }
+   ],
+   "rewardSeed": 10000,
+   "rewardExp": 7000,
+   "extraText": [],
+   "extraTableCount": 0,
+   "hasTable": true
+  },
+  {
+   "rawName": "カンタパルスの特製料理",
+   "region": "カンタパルス",
+   "section": "カンタパルス",
+   "sourcePageId": "a3361e840e79376b6a816408",
+   "sourceUrl": "https://talewiki.com/?Quest/%A5%AB%A5%F3%A5%BF%A5%D1%A5%EB%A5%B9",
+   "freshness": "資料（精度：高）",
+   "reach": "汎用",
+   "abolished": false,
+   "repeatable": false,
+   "nameMinLevel": null,
+   "annotation": null,
+   "name": "カンタパルスの特製料理",
+   "condition": "Lv200以上\nQuest「限りない料理」未達成でも進行可能だが、何か他に条件有(ver.816.1確認)",
+   "supplement": "特製黄金サソリはSP12ずつ回復する料理です",
+   "stepsText": "シゼル（旅館）からクエストを受ける黄金サソリの肉x5をわたす （報酬：経験値5,000、特製黄金サソリx1）",
+   "itemsText": "黄金サソリの肉x5",
+   "rewardText": "経験値5,000、特製黄金サソリx1、⇒特製黄金サソリ※「⇒特製黄金サソリ」はver.816.1から入手可能",
+   "steps": [
+    "シゼル（旅館）からクエストを受ける黄金サソリの肉x5をわたす （報酬：経験値5,000、特製黄金サソリx1）"
+   ],
+   "minLevel": 200,
+   "requiredItems": [
+    {
+     "name": "黄金サソリの肉",
+     "quantity": "5",
+     "note": null,
+     "itemId": "ca814f5d956dfcc872c54e03",
+     "raw": "黄金サソリの肉x5"
+    }
+   ],
+   "rewardSeed": null,
+   "rewardExp": 5000,
+   "extraText": [],
+   "extraTableCount": 0,
+   "hasTable": true
+  },
+  {
+   "rawName": "タマラの料理演習（1）",
+   "region": "カンタパルス",
+   "section": "カンタパルス",
+   "sourcePageId": "a3361e840e79376b6a816408",
+   "sourceUrl": "https://talewiki.com/?Quest/%A5%AB%A5%F3%A5%BF%A5%D1%A5%EB%A5%B9",
+   "freshness": "資料（精度：高）",
+   "reach": "汎用",
+   "abolished": false,
+   "repeatable": false,
+   "nameMinLevel": null,
+   "annotation": null,
+   "name": "タマラの料理演習（1）",
+   "condition": "Lv150以上",
+   "supplement": "オオカミの煮つけのレシピは、シゼルの闇商品",
+   "stepsText": "タマラ（旅館）からクエストをうける\nタマラに、レシピ「⇒オオカミの煮つけ」をわたす（報酬：6,000exp、8,000seed）",
+   "itemsText": "⇒オオカミの煮つけ",
+   "rewardText": "6,000exp、8,000seed",
+   "steps": [
+    "タマラ（旅館）からクエストをうける",
+    "タマラに、レシピ「⇒オオカミの煮つけ」をわたす（報酬：6,000exp、8,000seed）"
+   ],
+   "minLevel": 150,
+   "requiredItems": [
+    {
+     "name": "オオカミの煮つけ",
+     "quantity": null,
+     "note": null,
+     "itemId": null,
+     "raw": "オオカミの煮つけ"
+    }
+   ],
+   "rewardSeed": 8000,
+   "rewardExp": null,
+   "extraText": [],
+   "extraTableCount": 0,
+   "hasTable": true
+  },
+  {
+   "rawName": "タマラの料理演習（2)",
+   "region": "カンタパルス",
+   "section": "カンタパルス",
+   "sourcePageId": "a3361e840e79376b6a816408",
+   "sourceUrl": "https://talewiki.com/?Quest/%A5%AB%A5%F3%A5%BF%A5%D1%A5%EB%A5%B9",
+   "freshness": "資料（精度：高）",
+   "reach": "汎用",
+   "abolished": false,
+   "repeatable": false,
+   "nameMinLevel": null,
+   "annotation": null,
+   "name": "タマラの料理演習（2)",
+   "condition": "Lv150以上\nクエスト「タマラの料理演習（1）」達成後",
+   "supplement": "",
+   "stepsText": "タマラ（旅館）からクエストをうけ、終了もさせるオオカミ肉x10、甘口ソースx10をわたす（報酬：オオカミの煮つけ、10,000exp）",
+   "itemsText": "オオカミ肉x10、甘口ソースx10",
+   "rewardText": "オオカミの煮つけ、10,000exp",
+   "steps": [
+    "タマラ（旅館）からクエストをうけ、終了もさせるオオカミ肉x10、甘口ソースx10をわたす（報酬：オオカミの煮つけ、10,000exp）"
+   ],
+   "minLevel": 150,
+   "requiredItems": [
+    {
+     "name": "オオカミ肉",
+     "quantity": "10",
+     "note": null,
+     "itemId": "39f3345a87f9e611f9e4591b",
+     "raw": "オオカミ肉x10"
+    },
+    {
+     "name": "甘口ソース",
+     "quantity": "10",
+     "note": null,
+     "itemId": null,
+     "raw": "甘口ソースx10"
+    }
+   ],
+   "rewardSeed": null,
+   "rewardExp": null,
+   "extraText": [],
+   "extraTableCount": 0,
+   "hasTable": true
+  },
+  {
+   "rawName": "カンタパルスの市長",
+   "region": "カンタパルス",
+   "section": "カンタパルス",
+   "sourcePageId": "a3361e840e79376b6a816408",
+   "sourceUrl": "https://talewiki.com/?Quest/%A5%AB%A5%F3%A5%BF%A5%D1%A5%EB%A5%B9",
+   "freshness": "資料（精度：高）",
+   "reach": "汎用",
+   "abolished": false,
+   "repeatable": false,
+   "nameMinLevel": null,
+   "annotation": null,
+   "name": "カンタパルスの市長",
+   "condition": "Lv200以上\nQuest「女王の港湾都市」達成後",
+   "supplement": "",
+   "stepsText": "①コーレル（港湾管理所）からクエストを受ける\n②トデック（神殿）にてクエストを終了させる （報酬：11,000exp）",
+   "itemsText": "なし",
+   "rewardText": "経験値11,000",
+   "steps": [
+    "①コーレル（港湾管理所）からクエストを受ける",
+    "②トデック（神殿）にてクエストを終了させる （報酬：11,000exp）"
+   ],
+   "minLevel": 200,
+   "requiredItems": [],
+   "rewardSeed": null,
+   "rewardExp": 11000,
+   "extraText": [],
+   "extraTableCount": 0,
+   "hasTable": true
+  },
+  {
+   "rawName": "神をご存じですか？",
+   "region": "カンタパルス",
+   "section": "カンタパルス",
+   "sourcePageId": "a3361e840e79376b6a816408",
+   "sourceUrl": "https://talewiki.com/?Quest/%A5%AB%A5%F3%A5%BF%A5%D1%A5%EB%A5%B9",
+   "freshness": "資料（精度：高）",
+   "reach": "汎用",
+   "abolished": false,
+   "repeatable": false,
+   "nameMinLevel": null,
+   "annotation": null,
+   "name": "神をご存じですか？",
+   "condition": "Lv200以上\nQuest「カンタパルスの市長」達成後",
+   "stepsText": "①トデック（神殿）にてクエストを受ける\n②トデック（神殿）にてクエストを終了させる （報酬：12,000exp、名誉の証（神を知る者））",
+   "itemsText": "なし",
+   "rewardText": "経験値12,000、名誉の証（神を知る者）",
+   "steps": [
+    "①トデック（神殿）にてクエストを受ける",
+    "②トデック（神殿）にてクエストを終了させる （報酬：12,000exp、名誉の証（神を知る者））"
+   ],
+   "minLevel": 200,
+   "requiredItems": [],
+   "rewardSeed": null,
+   "rewardExp": 12000,
+   "extraText": [],
+   "extraTableCount": 0,
+   "hasTable": true
+  },
+  {
+   "rawName": "時の寺院",
+   "region": "カンタパルス",
+   "section": "カンタパルス",
+   "sourcePageId": "a3361e840e79376b6a816408",
+   "sourceUrl": "https://talewiki.com/?Quest/%A5%AB%A5%F3%A5%BF%A5%D1%A5%EB%A5%B9",
+   "freshness": "資料（精度：高）",
+   "reach": "汎用",
+   "abolished": false,
+   "repeatable": false,
+   "nameMinLevel": null,
+   "annotation": null,
+   "name": "時の寺院",
+   "condition": "Lv200以上\nQuest「神をご存じですか？」達成後",
+   "supplement": "Quest「神のお告げの現場」の先行クエスト",
+   "stepsText": "①トデック（神殿）にてクエストを受ける\n②アンタキア（時の寺院）にてクエストを終了させる （報酬：13,500exp）",
+   "itemsText": "なし",
+   "rewardText": "経験値13,500",
+   "steps": [
+    "①トデック（神殿）にてクエストを受ける",
+    "②アンタキア（時の寺院）にてクエストを終了させる （報酬：13,500exp）"
+   ],
+   "minLevel": 200,
+   "requiredItems": [],
+   "rewardSeed": null,
+   "rewardExp": 13500,
+   "extraText": [],
+   "extraTableCount": 0,
+   "hasTable": true
+  },
+  {
+   "rawName": "過度な虚栄心",
+   "region": "カンタパルス",
+   "section": "カンタパルス",
+   "sourcePageId": "a3361e840e79376b6a816408",
+   "sourceUrl": "https://talewiki.com/?Quest/%A5%AB%A5%F3%A5%BF%A5%D1%A5%EB%A5%B9",
+   "freshness": "資料（精度：高）",
+   "reach": "汎用",
+   "abolished": false,
+   "repeatable": false,
+   "nameMinLevel": null,
+   "annotation": null,
+   "name": "過度な虚栄心",
+   "condition": "Lv40以上",
+   "supplement": "†古風な文様はAF製造（ ）",
+   "stepsText": "タマラからクエストをうけ、終了させる †古風な文様x1をわたす （報酬：7,000exp、18,000seed）",
+   "itemsText": "†古風な文様",
+   "rewardText": "7,000exp、18,000seed",
+   "steps": [
+    "タマラからクエストをうけ、終了させる †古風な文様x1をわたす （報酬：7,000exp、18,000seed）"
+   ],
+   "minLevel": 40,
+   "requiredItems": [
+    {
+     "name": "†古風な文様",
+     "quantity": null,
+     "note": null,
+     "itemId": "c9e0e8470db7528c4dbab5ee",
+     "raw": "†古風な文様"
+    }
+   ],
+   "rewardSeed": 18000,
+   "rewardExp": null,
+   "extraText": [],
+   "extraTableCount": 0,
+   "hasTable": true
+  },
+  {
+   "rawName": "最高のカクテル",
+   "region": "カンタパルス",
+   "section": "カンタパルス",
+   "sourcePageId": "a3361e840e79376b6a816408",
+   "sourceUrl": "https://talewiki.com/?Quest/%A5%AB%A5%F3%A5%BF%A5%D1%A5%EB%A5%B9",
+   "freshness": "資料（精度：高）",
+   "reach": "汎用",
+   "abolished": false,
+   "repeatable": false,
+   "nameMinLevel": null,
+   "annotation": null,
+   "name": "最高のカクテル",
+   "condition": "Lv40以上",
+   "supplement": "正体不明の酒はビルドラク（ナルビク[ブルーホエール]）の闇商品",
+   "stepsText": "ポワル（旅館）からクエストをうける 正体不明の酒x1をわたす （報酬：経験値5,000、好感度500UP）",
+   "itemsText": "正体不明の酒x1",
+   "rewardText": "経験値5,000、好感度500UP",
+   "steps": [
+    "ポワル（旅館）からクエストをうける 正体不明の酒x1をわたす （報酬：経験値5,000、好感度500UP）"
+   ],
+   "minLevel": 40,
+   "requiredItems": [
+    {
+     "name": "正体不明の酒",
+     "quantity": "1",
+     "note": null,
+     "itemId": null,
+     "raw": "正体不明の酒x1"
+    }
+   ],
+   "rewardSeed": null,
+   "rewardExp": 5000,
+   "extraText": [],
+   "extraTableCount": 0,
+   "hasTable": true
+  },
+  {
+   "rawName": "ホットな爆弾酒材料（反復）",
+   "region": "カンタパルス",
+   "section": "カンタパルス",
+   "sourcePageId": "a3361e840e79376b6a816408",
+   "sourceUrl": "https://talewiki.com/?Quest/%A5%AB%A5%F3%A5%BF%A5%D1%A5%EB%A5%B9",
+   "freshness": "資料（精度：高）",
+   "reach": "汎用",
+   "abolished": false,
+   "repeatable": true,
+   "nameMinLevel": null,
+   "annotation": null,
+   "name": "ホットな爆弾酒材料",
+   "condition": "Lv100以上(Lv90でクエスト発生＆完了確認)\nゲーム内時間の夜間のみ発生",
+   "supplement": "",
+   "stepsText": "①ポワル（旅館）からクエストをうける\n②精霊の森(2)（555,555）の精霊湖に行き、イベントゾーンに入る⇒ 精霊湖の水入手\n③ポワルにてクエストを終了させる （報酬：経験値9,524、6,100seed、好感度1,000UP）",
+   "itemsText": "精霊湖の水x1",
+   "rewardText": "経験値9,524、6,100seed、好感度1,000UP",
+   "steps": [
+    "①ポワル（旅館）からクエストをうける",
+    "②精霊の森(2)（555,555）の精霊湖に行き、イベントゾーンに入る⇒ 精霊湖の水入手",
+    "③ポワルにてクエストを終了させる （報酬：経験値9,524、6,100seed、好感度1,000UP）"
+   ],
+   "minLevel": 100,
+   "requiredItems": [
+    {
+     "name": "精霊湖の水",
+     "quantity": "1",
+     "note": null,
+     "itemId": null,
+     "raw": "精霊湖の水x1"
+    }
+   ],
+   "rewardSeed": 6100,
+   "rewardExp": 9524,
+   "extraText": [],
+   "extraTableCount": 0,
+   "hasTable": true
+  },
+  {
+   "rawName": "特製カクテル材料（反復）",
+   "region": "カンタパルス",
+   "section": "カンタパルス",
+   "sourcePageId": "a3361e840e79376b6a816408",
+   "sourceUrl": "https://talewiki.com/?Quest/%A5%AB%A5%F3%A5%BF%A5%D1%A5%EB%A5%B9",
+   "freshness": "資料（精度：高）",
+   "reach": "汎用",
+   "abolished": false,
+   "repeatable": true,
+   "nameMinLevel": null,
+   "annotation": null,
+   "name": "特製カクテル材料",
+   "condition": "Lv100以上\n1日1回\nゲーム内時間の昼間のみ発生",
+   "supplement": "",
+   "stepsText": "①ポワル（旅館）からクエストをうける\n②精霊の森(2)の精霊湖（555,555）に行き、イベントゾーンに入る⇒ 精霊湖の実入手\n③ポワルにてクエストを終了させる⇒ 精霊湖の実をわたす （報酬：経験値9,524、6,100seed、好感度1,000UP）",
+   "itemsText": "精霊樹の実x1",
+   "rewardText": "経験値9,524、6,100seed、好感度1,000UP",
+   "steps": [
+    "①ポワル（旅館）からクエストをうける",
+    "②精霊の森(2)の精霊湖（555,555）に行き、イベントゾーンに入る⇒ 精霊湖の実入手",
+    "③ポワルにてクエストを終了させる⇒ 精霊湖の実をわたす （報酬：経験値9,524、6,100seed、好感度1,000UP）"
+   ],
+   "minLevel": 100,
+   "requiredItems": [
+    {
+     "name": "精霊樹の実",
+     "quantity": "1",
+     "note": null,
+     "itemId": null,
+     "raw": "精霊樹の実x1"
+    }
+   ],
+   "rewardSeed": 6100,
+   "rewardExp": 9524,
+   "extraText": [],
+   "extraTableCount": 0,
+   "hasTable": true
+  },
+  {
+   "rawName": "マルコの地図作成",
+   "region": "カンタパルス",
+   "section": "カンタパルス",
+   "sourcePageId": "a3361e840e79376b6a816408",
+   "sourceUrl": "https://talewiki.com/?Quest/%A5%AB%A5%F3%A5%BF%A5%D1%A5%EB%A5%B9",
+   "freshness": "資料（精度：高）",
+   "reach": "汎用",
+   "abolished": false,
+   "repeatable": false,
+   "nameMinLevel": null,
+   "annotation": null,
+   "name": "マルコの地図作成",
+   "condition": "Lv100以上(Lv90でクエスト発生＆完了確認)",
+   "supplement": "②では必ず訪問の順番を守ってください。",
+   "stepsText": "①マルコ（旅館）からクエストをうける ⇒ 羊皮紙の地図をわたす\n②20分以内に精霊の森(1)、(2)、時の寺院の順に訪れて戻る\n③マルコにてクエストを終了させる。 ⇒ 羊皮紙の地図をわたす （報酬：経験値12,000、12,600seed）",
+   "itemsText": "なし",
+   "rewardText": "経験値12,000、12,600seed",
+   "steps": [
+    "①マルコ（旅館）からクエストをうける ⇒ 羊皮紙の地図をわたす",
+    "②20分以内に精霊の森(1)、(2)、時の寺院の順に訪れて戻る",
+    "③マルコにてクエストを終了させる。 ⇒ 羊皮紙の地図をわたす （報酬：経験値12,000、12,600seed）"
+   ],
+   "minLevel": 100,
+   "requiredItems": [],
+   "rewardSeed": 12600,
+   "rewardExp": 12000,
+   "extraText": [],
+   "extraTableCount": 0,
+   "hasTable": true
+  },
+  {
+   "rawName": "ホームシック（反復）",
+   "region": "カンタパルス",
+   "section": "カンタパルス",
+   "sourcePageId": "a3361e840e79376b6a816408",
+   "sourceUrl": "https://talewiki.com/?Quest/%A5%AB%A5%F3%A5%BF%A5%D1%A5%EB%A5%B9",
+   "freshness": "資料（精度：高）",
+   "reach": "汎用",
+   "abolished": false,
+   "repeatable": true,
+   "nameMinLevel": null,
+   "annotation": null,
+   "name": "ホームシック",
+   "condition": "Lv100以上(Lv90でクエスト発生＆完了確認)\nQuest「マルコの地図作成」達成後",
+   "supplement": "",
+   "stepsText": "①マルコ（旅館）からクエストをうける\n②マルコにてクエストを終了させる。 爆弾酒x1を渡す （報酬：経験値10,500、マルコの好感度1,000up）",
+   "itemsText": "爆弾酒",
+   "rewardText": "経験値10,500、マルコ好感度1,000up",
+   "steps": [
+    "①マルコ（旅館）からクエストをうける",
+    "②マルコにてクエストを終了させる。 爆弾酒x1を渡す （報酬：経験値10,500、マルコの好感度1,000up）"
+   ],
+   "minLevel": 100,
+   "requiredItems": [
+    {
+     "name": "爆弾酒",
+     "quantity": null,
+     "note": null,
+     "itemId": null,
+     "raw": "爆弾酒"
+    }
+   ],
+   "rewardSeed": null,
+   "rewardExp": 10500,
+   "extraText": [],
+   "extraTableCount": 0,
+   "hasTable": true
+  },
+  {
+   "rawName": "荒れるミストラル海",
+   "region": "カンタパルス",
+   "section": "カンタパルス",
+   "sourcePageId": "a3361e840e79376b6a816408",
+   "sourceUrl": "https://talewiki.com/?Quest/%A5%AB%A5%F3%A5%BF%A5%D1%A5%EB%A5%B9",
+   "freshness": "資料（精度：高）",
+   "reach": "汎用",
+   "abolished": false,
+   "repeatable": false,
+   "nameMinLevel": null,
+   "annotation": null,
+   "name": "荒れるミストラル海",
+   "condition": "Lv200以上",
+   "supplement": "",
+   "stepsText": "①ヨウル（旅館）からクエストを受ける\n②サルート（神殿）にてクエストを終了させる （報酬：経験値11,000）",
+   "itemsText": "",
+   "rewardText": "11,000exp",
+   "steps": [
+    "①ヨウル（旅館）からクエストを受ける",
+    "②サルート（神殿）にてクエストを終了させる （報酬：経験値11,000）"
+   ],
+   "minLevel": 200,
+   "requiredItems": [],
+   "rewardSeed": null,
+   "rewardExp": null,
+   "extraText": [],
+   "extraTableCount": 0,
+   "hasTable": true
+  },
+  {
+   "rawName": "安全な航海祈願",
+   "region": "カンタパルス",
+   "section": "カンタパルス",
+   "sourcePageId": "a3361e840e79376b6a816408",
+   "sourceUrl": "https://talewiki.com/?Quest/%A5%AB%A5%F3%A5%BF%A5%D1%A5%EB%A5%B9",
+   "freshness": "資料（精度：高）",
+   "reach": "汎用",
+   "abolished": false,
+   "repeatable": false,
+   "nameMinLevel": null,
+   "annotation": null,
+   "name": "安全な航海祈願",
+   "condition": "Lv200以上",
+   "supplement": "風の精霊（精霊の森２）のドロップ品\n報酬の「風の守護符」はQuest「これで安心!」で使います",
+   "stepsText": "①サルート（神殿）からクエストを受ける\n②下記アイテムを持った状態でサルートにてクエストを終了させる 風の結晶x5、風のエレメントx5を渡す。 （報酬：経験値18,716、37,600、風の守護符）",
+   "itemsText": "風の結晶x5、風のエレメントx5",
+   "rewardText": "18,716exp、37,600seed、風の守護符",
+   "steps": [
+    "①サルート（神殿）からクエストを受ける",
+    "②下記アイテムを持った状態でサルートにてクエストを終了させる 風の結晶x5、風のエレメントx5を渡す。 （報酬：経験値18,716、37,600、風の守護符）"
+   ],
+   "minLevel": 200,
+   "requiredItems": [
+    {
+     "name": "風の結晶",
+     "quantity": "5",
+     "note": null,
+     "itemId": "87614d190b2d7425bba2fb94",
+     "raw": "風の結晶x5"
+    },
+    {
+     "name": "風のエレメント",
+     "quantity": "5",
+     "note": null,
+     "itemId": "e10c44c273942e8974f5394e",
+     "raw": "風のエレメントx5"
+    }
+   ],
+   "rewardSeed": 37600,
+   "rewardExp": null,
+   "extraText": [],
+   "extraTableCount": 0,
+   "hasTable": true
+  },
+  {
+   "rawName": "これで安心！",
+   "region": "カンタパルス",
+   "section": "カンタパルス",
+   "sourcePageId": "a3361e840e79376b6a816408",
+   "sourceUrl": "https://talewiki.com/?Quest/%A5%AB%A5%F3%A5%BF%A5%D1%A5%EB%A5%B9",
+   "freshness": "資料（精度：高）",
+   "reach": "汎用",
+   "abolished": false,
+   "repeatable": false,
+   "nameMinLevel": null,
+   "annotation": null,
+   "name": "これで安心！",
+   "condition": "Lv200以上\nQuest「安全な航海祈願」達成後",
+   "supplement": "「風の守護符」はQuest「安全な航海祈願」にて獲得できる",
+   "stepsText": "①サルート（神殿）からクエストを受ける\n②ヨウル（旅館）にてクエストを終了させる⇒ 風の守護符x1を渡す （報酬：経験値12,879、20,000seed）",
+   "itemsText": "なし",
+   "rewardText": "12,879exp、20,000seed",
+   "steps": [
+    "①サルート（神殿）からクエストを受ける",
+    "②ヨウル（旅館）にてクエストを終了させる⇒ 風の守護符x1を渡す （報酬：経験値12,879、20,000seed）"
+   ],
+   "minLevel": 200,
+   "requiredItems": [],
+   "rewardSeed": 20000,
+   "rewardExp": null,
+   "extraText": [],
+   "extraTableCount": 0,
+   "hasTable": true
+  },
+  {
+   "rawName": "ジンクス（反復）",
+   "region": "カンタパルス",
+   "section": "カンタパルス",
+   "sourcePageId": "a3361e840e79376b6a816408",
+   "sourceUrl": "https://talewiki.com/?Quest/%A5%AB%A5%F3%A5%BF%A5%D1%A5%EB%A5%B9",
+   "freshness": "資料（精度：高）",
+   "reach": "汎用",
+   "abolished": false,
+   "repeatable": true,
+   "nameMinLevel": null,
+   "annotation": null,
+   "name": "ジンクス",
+   "condition": "Lv200以上\nQuest「これで安心！達成後",
+   "supplement": "風の守護風は、①のあとQuest「風の守護符（反復）」で入手できます",
+   "stepsText": "①ヨウル（旅館）からクエストを受ける\n②ヨウルにてクエストを終了させる⇒ 風の守護符x1を渡す （報酬：経験値11,477、11,800seed）",
+   "itemsText": "風の守護符",
+   "rewardText": "経験値11,477、11,800seed",
+   "steps": [
+    "①ヨウル（旅館）からクエストを受ける",
+    "②ヨウルにてクエストを終了させる⇒ 風の守護符x1を渡す （報酬：経験値11,477、11,800seed）"
+   ],
+   "minLevel": 200,
+   "requiredItems": [
+    {
+     "name": "風の守護符",
+     "quantity": null,
+     "note": null,
+     "itemId": null,
+     "raw": "風の守護符"
+    }
+   ],
+   "rewardSeed": 11800,
+   "rewardExp": 11477,
+   "extraText": [],
+   "extraTableCount": 0,
+   "hasTable": true
+  },
+  {
+   "rawName": "風の守護符（反復）",
+   "region": "カンタパルス",
+   "section": "カンタパルス",
+   "sourcePageId": "a3361e840e79376b6a816408",
+   "sourceUrl": "https://talewiki.com/?Quest/%A5%AB%A5%F3%A5%BF%A5%D1%A5%EB%A5%B9",
+   "freshness": "資料（精度：高）",
+   "reach": "汎用",
+   "abolished": false,
+   "repeatable": true,
+   "nameMinLevel": null,
+   "annotation": null,
+   "name": "風の守護符",
+   "condition": "Lv200以上\nQuest「ジンクス（反復）開始後",
+   "supplement": "",
+   "stepsText": "サルート（神殿）からクエストを受け、終了させる 風の結晶x5、風のエレメントx5をわたす （報酬：風の守護符、12,509exp、17,600）",
+   "itemsText": "風の結晶x5、風のエレメントx5",
+   "rewardText": "風の守護符、12,509exp、17,600Seed",
+   "steps": [
+    "サルート（神殿）からクエストを受け、終了させる 風の結晶x5、風のエレメントx5をわたす （報酬：風の守護符、12,509exp、17,600）"
+   ],
+   "minLevel": 200,
+   "requiredItems": [
+    {
+     "name": "風の結晶",
+     "quantity": "5",
+     "note": null,
+     "itemId": "87614d190b2d7425bba2fb94",
+     "raw": "風の結晶x5"
+    },
+    {
+     "name": "風のエレメント",
+     "quantity": "5",
+     "note": null,
+     "itemId": "e10c44c273942e8974f5394e",
+     "raw": "風のエレメントx5"
+    }
+   ],
+   "rewardSeed": 17600,
+   "rewardExp": null,
+   "extraText": [],
+   "extraTableCount": 0,
+   "hasTable": true
+  },
+  {
+   "rawName": "少年の根性",
+   "region": "カンタパルス",
+   "section": "カンタパルス",
+   "sourcePageId": "a3361e840e79376b6a816408",
+   "sourceUrl": "https://talewiki.com/?Quest/%A5%AB%A5%F3%A5%BF%A5%D1%A5%EB%A5%B9",
+   "freshness": "資料（精度：高）",
+   "reach": "汎用",
+   "abolished": false,
+   "repeatable": false,
+   "nameMinLevel": null,
+   "annotation": null,
+   "name": "少年の根性",
+   "condition": "Lv200以上",
+   "supplement": "",
+   "stepsText": "①エルニック（290,290）からクエストを受ける\n②デルビア（魔法商店）でクエストを終了させる （報酬：経験値11,000）",
+   "itemsText": "なし",
+   "rewardText": "11,000exp",
+   "steps": [
+    "①エルニック（290,290）からクエストを受ける",
+    "②デルビア（魔法商店）でクエストを終了させる （報酬：経験値11,000）"
+   ],
+   "minLevel": 200,
+   "requiredItems": [],
+   "rewardSeed": null,
+   "rewardExp": null,
+   "extraText": [],
+   "extraTableCount": 0,
+   "hasTable": true
+  },
+  {
+   "rawName": "船酔いする船員?!",
+   "region": "カンタパルス",
+   "section": "カンタパルス",
+   "sourcePageId": "a3361e840e79376b6a816408",
+   "sourceUrl": "https://talewiki.com/?Quest/%A5%AB%A5%F3%A5%BF%A5%D1%A5%EB%A5%B9",
+   "freshness": "資料（精度：高）",
+   "reach": "汎用",
+   "abolished": false,
+   "repeatable": false,
+   "nameMinLevel": null,
+   "annotation": null,
+   "name": "船酔いする船員?!",
+   "condition": "Lv200以上\nクエスト「少年の根性」達成後",
+   "supplement": "採集SLv6が必要\nベアの肝はバイオレットベア(精霊の森(2))などが通常ドロップします\n報酬の酔い止め薬はクエスト「特効薬」にて使用します",
+   "stepsText": "①デルビア（魔法商店）からクエストを受ける\n②下記アイテムを持った状態でデルビア（魔法商店）にてクエストを終了させる。 スミレx3、ベアの肝x1 （報酬：経験値18,758、酔い止め薬）",
+   "itemsText": "スミレx3、ベアの肝x1",
+   "rewardText": "18,758exp、酔い止め薬",
+   "steps": [
+    "①デルビア（魔法商店）からクエストを受ける",
+    "②下記アイテムを持った状態でデルビア（魔法商店）にてクエストを終了させる。 スミレx3、ベアの肝x1 （報酬：経験値18,758、酔い止め薬）"
+   ],
+   "minLevel": 200,
+   "requiredItems": [
+    {
+     "name": "スミレ",
+     "quantity": "3",
+     "note": null,
+     "itemId": null,
+     "raw": "スミレx3"
+    },
+    {
+     "name": "ベアの肝",
+     "quantity": "1",
+     "note": null,
+     "itemId": "536ffa536d2298c68bcfa7ff",
+     "raw": "ベアの肝x1"
+    }
+   ],
+   "rewardSeed": null,
+   "rewardExp": null,
+   "extraText": [],
+   "extraTableCount": 0,
+   "hasTable": true
+  },
+  {
+   "rawName": "特効薬",
+   "region": "カンタパルス",
+   "section": "カンタパルス",
+   "sourcePageId": "a3361e840e79376b6a816408",
+   "sourceUrl": "https://talewiki.com/?Quest/%A5%AB%A5%F3%A5%BF%A5%D1%A5%EB%A5%B9",
+   "freshness": "資料（精度：高）",
+   "reach": "汎用",
+   "abolished": false,
+   "repeatable": false,
+   "nameMinLevel": null,
+   "annotation": null,
+   "name": "特効薬",
+   "condition": "Lv200以上\n船酔いする船員?!達成後",
+   "supplement": "",
+   "stepsText": "①デルビア（魔法商店）からクエストを受ける\n②エルニック（285,285）にてクエストを終了させる。 （報酬：経験値11,000、35,000seed）",
+   "itemsText": "なし",
+   "rewardText": "経験値11,000、35,000seed",
+   "steps": [
+    "①デルビア（魔法商店）からクエストを受ける",
+    "②エルニック（285,285）にてクエストを終了させる。 （報酬：経験値11,000、35,000seed）"
+   ],
+   "minLevel": 200,
+   "requiredItems": [],
+   "rewardSeed": 35000,
+   "rewardExp": 11000,
+   "extraText": [],
+   "extraTableCount": 0,
+   "hasTable": true
+  },
+  {
+   "rawName": "まだ良くならないのか？(反復)",
+   "region": "カンタパルス",
+   "section": "カンタパルス",
+   "sourcePageId": "a3361e840e79376b6a816408",
+   "sourceUrl": "https://talewiki.com/?Quest/%A5%AB%A5%F3%A5%BF%A5%D1%A5%EB%A5%B9",
+   "freshness": "資料（精度：高）",
+   "reach": "汎用",
+   "abolished": false,
+   "repeatable": true,
+   "nameMinLevel": null,
+   "annotation": null,
+   "name": "まだ良くならないのか？",
+   "condition": "Lv200以上\n特効薬達成後",
+   "supplement": "",
+   "stepsText": "①エルニック（285,285）からクエストを受ける\n②デルビア(魔法商店)からクエスト「酔いよさらば(反復)」を受諾し達成する。⇒ 酔い止め薬入手\n③エルニックにてクエストを終了させる。⇒ 酔い止め薬を渡す （報酬：経験値10,000、25,000seed、エルニック好感度1,000）",
+   "itemsText": "なし",
+   "rewardText": "経験値10,000、25,000seed、エルニック好感度1,000UP",
+   "steps": [
+    "①エルニック（285,285）からクエストを受ける",
+    "②デルビア(魔法商店)からクエスト「酔いよさらば(反復)」を受諾し達成する。⇒ 酔い止め薬入手",
+    "③エルニックにてクエストを終了させる。⇒ 酔い止め薬を渡す （報酬：経験値10,000、25,000seed、エルニック好感度1,000）"
+   ],
+   "minLevel": 200,
+   "requiredItems": [],
+   "rewardSeed": 25000,
+   "rewardExp": 10000,
+   "extraText": [],
+   "extraTableCount": 0,
+   "hasTable": true
+  },
+  {
+   "rawName": "酔いよさらば（反復）",
+   "region": "カンタパルス",
+   "section": "カンタパルス",
+   "sourcePageId": "a3361e840e79376b6a816408",
+   "sourceUrl": "https://talewiki.com/?Quest/%A5%AB%A5%F3%A5%BF%A5%D1%A5%EB%A5%B9",
+   "freshness": "資料（精度：高）",
+   "reach": "汎用",
+   "abolished": false,
+   "repeatable": true,
+   "nameMinLevel": null,
+   "annotation": null,
+   "name": "酔いよさらば",
+   "condition": "Lv200以上\nまだ良くならないのか？(反復)毎回受諾後",
+   "supplement": "",
+   "stepsText": "①デルビア（魔法商店）からクエストを受ける\n② デルビアにてクエストを終了させる。⇒ 酔い止め薬 スミレx3、ベアの肝x1をわたす （報酬：経験値10,000、25,000seed）?",
+   "itemsText": "なし",
+   "rewardText": "経験値10,000、25,000seed?、酔い止め薬",
+   "steps": [
+    "①デルビア（魔法商店）からクエストを受ける",
+    "② デルビアにてクエストを終了させる。⇒ 酔い止め薬 スミレx3、ベアの肝x1をわたす （報酬：経験値10,000、25,000seed）?"
+   ],
+   "minLevel": 200,
+   "requiredItems": [],
+   "rewardSeed": 25000,
+   "rewardExp": 10000,
+   "extraText": [],
+   "extraTableCount": 0,
+   "hasTable": true
+  },
+  {
+   "rawName": "ランドの依頼(Lv50以上)",
+   "region": "カンタパルス",
+   "section": "カンタパルス",
+   "sourcePageId": "a3361e840e79376b6a816408",
+   "sourceUrl": "https://talewiki.com/?Quest/%A5%AB%A5%F3%A5%BF%A5%D1%A5%EB%A5%B9",
+   "freshness": "資料（精度：高）",
+   "reach": "汎用",
+   "abolished": false,
+   "repeatable": false,
+   "nameMinLevel": 50,
+   "annotation": null,
+   "name": "ランドの依頼",
+   "condition": "Lv50以上",
+   "supplement": "フォアグラ料理にSlv6が必要\n材料のガチョウ1羽はシゼルの闇商品",
+   "stepsText": "ランド（宿屋）からクエストを受ける フォアグラx3を渡す。",
+   "itemsText": "フォアグラx3",
+   "rewardText": "exp6,000、ランド好感度500up",
+   "steps": [
+    "ランド（宿屋）からクエストを受ける フォアグラx3を渡す。"
+   ],
+   "minLevel": 50,
+   "requiredItems": [
+    {
+     "name": "フォアグラ",
+     "quantity": "3",
+     "note": null,
+     "itemId": null,
+     "raw": "フォアグラx3"
+    }
+   ],
+   "rewardSeed": null,
+   "rewardExp": null,
+   "extraText": [],
+   "extraTableCount": 0,
+   "hasTable": true
+  },
+  {
+   "rawName": "顧客感動サービス（１）",
+   "region": "カンタパルス",
+   "section": "カンタパルス",
+   "sourcePageId": "a3361e840e79376b6a816408",
+   "sourceUrl": "https://talewiki.com/?Quest/%A5%AB%A5%F3%A5%BF%A5%D1%A5%EB%A5%B9",
+   "freshness": "資料（精度：高）",
+   "reach": "汎用",
+   "abolished": false,
+   "repeatable": false,
+   "nameMinLevel": null,
+   "annotation": null,
+   "name": "顧客感動サービス（１）",
+   "condition": "Lv70以上",
+   "supplement": "ゲーム中でもLv70制限と書かれていますが、Lv68でクエスト受諾＆完了できました（ピンLv60で発生しました）",
+   "stepsText": "①ランド（宿屋）からクエストを受ける ⇒ エルカプの袋x1取得\n②エルカブ（武器屋）に話しかけクエストを終了させる ⇒ エルカプの袋を渡す。 （報酬：経験値5,000）",
+   "itemsText": "なし",
+   "rewardText": "経験値5,000",
+   "steps": [
+    "①ランド（宿屋）からクエストを受ける ⇒ エルカプの袋x1取得",
+    "②エルカブ（武器屋）に話しかけクエストを終了させる ⇒ エルカプの袋を渡す。 （報酬：経験値5,000）"
+   ],
+   "minLevel": 70,
+   "requiredItems": [],
+   "rewardSeed": null,
+   "rewardExp": 5000,
+   "extraText": [],
+   "extraTableCount": 0,
+   "hasTable": true
+  },
+  {
+   "rawName": "顧客感動サービス（２）",
+   "region": "カンタパルス",
+   "section": "カンタパルス",
+   "sourcePageId": "a3361e840e79376b6a816408",
+   "sourceUrl": "https://talewiki.com/?Quest/%A5%AB%A5%F3%A5%BF%A5%D1%A5%EB%A5%B9",
+   "freshness": "資料（精度：高）",
+   "reach": "汎用",
+   "abolished": false,
+   "repeatable": false,
+   "nameMinLevel": null,
+   "annotation": null,
+   "name": "顧客感動サービス（２）",
+   "condition": "Lv80以上（Lv70ランジエで発生確認。クエスト名は赤文字）",
+   "supplement": "消化剤は、デルビア（魔法商店)の闇商品\nQuest「ポーション試飲家」を１回達成するとすぐ闇商品が販売される。",
+   "stepsText": "ランド（宿屋）からクエストを受ける 消化剤x5を渡す。 （報酬：経験値6,000）",
+   "itemsText": "消化剤x5",
+   "rewardText": "6,000exp",
+   "steps": [
+    "ランド（宿屋）からクエストを受ける 消化剤x5を渡す。 （報酬：経験値6,000）"
+   ],
+   "minLevel": 80,
+   "requiredItems": [
+    {
+     "name": "消化剤",
+     "quantity": "5",
+     "note": null,
+     "itemId": null,
+     "raw": "消化剤x5"
+    }
+   ],
+   "rewardSeed": null,
+   "rewardExp": null,
+   "extraText": [],
+   "extraTableCount": 0,
+   "hasTable": true
+  },
+  {
+   "rawName": "顧客感動サービス(3)",
+   "region": "カンタパルス",
+   "section": "カンタパルス",
+   "sourcePageId": "a3361e840e79376b6a816408",
+   "sourceUrl": "https://talewiki.com/?Quest/%A5%AB%A5%F3%A5%BF%A5%D1%A5%EB%A5%B9",
+   "freshness": "資料（精度：高）",
+   "reach": "汎用",
+   "abolished": false,
+   "repeatable": false,
+   "nameMinLevel": null,
+   "annotation": null,
+   "name": "顧客感動サービス(3)",
+   "condition": "Lv90以上\nクエスト「顧客感動サービス(2)」達成後",
+   "supplement": "レシピはエクメック(サンスル[旅館])の闇商品 好感度1,000",
+   "stepsText": "ランド（旅館）からクエストを受ける レシピ「⇒ピリ辛ナテスコ煮x1」を渡す。 （報酬：経験値7,000）",
+   "itemsText": "⇒ピリ辛ナテスコ煮x1",
+   "rewardText": "7,000exp",
+   "steps": [
+    "ランド（旅館）からクエストを受ける レシピ「⇒ピリ辛ナテスコ煮x1」を渡す。 （報酬：経験値7,000）"
+   ],
+   "minLevel": 90,
+   "requiredItems": [
+    {
+     "name": "ピリ辛ナテスコ煮",
+     "quantity": "1",
+     "note": null,
+     "itemId": null,
+     "raw": "ピリ辛ナテスコ煮x1"
+    }
+   ],
+   "rewardSeed": null,
+   "rewardExp": null,
+   "extraText": [],
+   "extraTableCount": 0,
+   "hasTable": true
+  },
+  {
+   "rawName": "顧客感動サービス(4)",
+   "region": "カンタパルス",
+   "section": "カンタパルス",
+   "sourcePageId": "a3361e840e79376b6a816408",
+   "sourceUrl": "https://talewiki.com/?Quest/%A5%AB%A5%F3%A5%BF%A5%D1%A5%EB%A5%B9",
+   "freshness": "資料（精度：高）",
+   "reach": "汎用",
+   "abolished": false,
+   "repeatable": false,
+   "nameMinLevel": null,
+   "annotation": null,
+   "name": "顧客感動サービス(4)",
+   "condition": "Lv200以上\nクエスト「顧客感動サービス(3)」達成後",
+   "supplement": "報酬の称号の補正はall+1\n精霊の森のすべてのナテスコから肉が手に入ります",
+   "stepsText": "ランド（旅館）からクエストを受ける\nランドにナテスコの肉x5を渡す。 （報酬：経験値12,000、称号「サービスの最強者」）",
+   "itemsText": "ナテスコの肉x5",
+   "rewardText": "12,000exp、称号「サービスの最強者」",
+   "steps": [
+    "ランド（旅館）からクエストを受ける",
+    "ランドにナテスコの肉x5を渡す。 （報酬：経験値12,000、称号「サービスの最強者」）"
+   ],
+   "minLevel": 200,
+   "requiredItems": [
+    {
+     "name": "ナテスコの肉",
+     "quantity": "5",
+     "note": null,
+     "itemId": "1f33951f00099ad80ae67219",
+     "raw": "ナテスコの肉x5"
+    }
+   ],
+   "rewardSeed": null,
+   "rewardExp": null,
+   "extraText": [],
+   "extraTableCount": 0,
+   "hasTable": true
+  },
+  {
+   "rawName": "仲間の安全",
+   "region": "カンタパルス",
+   "section": "カンタパルス",
+   "sourcePageId": "a3361e840e79376b6a816408",
+   "sourceUrl": "https://talewiki.com/?Quest/%A5%AB%A5%F3%A5%BF%A5%D1%A5%EB%A5%B9",
+   "freshness": "資料（精度：高）",
+   "reach": "汎用",
+   "abolished": false,
+   "repeatable": false,
+   "nameMinLevel": null,
+   "annotation": null,
+   "name": "仲間の安全",
+   "condition": "Lv200以上\nQuest「女王の港湾都市」達成後",
+   "supplement": "",
+   "stepsText": "①アルケス(244,204付近)からクエストを受ける\n②サバンズ(精霊の森(1)1015,655)に話しかけクエストを終了させる",
+   "itemsText": "なし",
+   "rewardText": "経験値15,604",
+   "steps": [
+    "①アルケス(244,204付近)からクエストを受ける",
+    "②サバンズ(精霊の森(1)1015,655)に話しかけクエストを終了させる"
+   ],
+   "minLevel": 200,
+   "requiredItems": [],
+   "rewardSeed": null,
+   "rewardExp": 15604,
+   "extraText": [],
+   "extraTableCount": 0,
+   "hasTable": true
+  },
+  {
+   "rawName": "ビタミンポーションください",
+   "region": "カンタパルス",
+   "section": "カンタパルス",
+   "sourcePageId": "a3361e840e79376b6a816408",
+   "sourceUrl": "https://talewiki.com/?Quest/%A5%AB%A5%F3%A5%BF%A5%D1%A5%EB%A5%B9",
+   "freshness": "資料（精度：高）",
+   "reach": "汎用",
+   "abolished": false,
+   "repeatable": false,
+   "nameMinLevel": null,
+   "annotation": null,
+   "name": "ビタミンポーションください",
+   "condition": "Lv200以上",
+   "supplement": "SLv5で採取できました。Ver 5.48",
+   "stepsText": "デルビア（魔法商店）からクエストを受ける 野生チューリップx5を渡す。 （報酬：経験値18,516、ビタ７００x1）",
+   "itemsText": "野生チューリップx5",
+   "rewardText": "経験値18,516、ビタ７００x1",
+   "steps": [
+    "デルビア（魔法商店）からクエストを受ける 野生チューリップx5を渡す。 （報酬：経験値18,516、ビタ７００x1）"
+   ],
+   "minLevel": 200,
+   "requiredItems": [
+    {
+     "name": "野生チューリップ",
+     "quantity": "5",
+     "note": null,
+     "itemId": null,
+     "raw": "野生チューリップx5"
+    }
+   ],
+   "rewardSeed": null,
+   "rewardExp": 18516,
+   "extraText": [],
+   "extraTableCount": 0,
+   "hasTable": true
+  },
+  {
+   "rawName": "準備は終わった",
+   "region": "カンタパルス",
+   "section": "カンタパルス",
+   "sourcePageId": "a3361e840e79376b6a816408",
+   "sourceUrl": "https://talewiki.com/?Quest/%A5%AB%A5%F3%A5%BF%A5%D1%A5%EB%A5%B9",
+   "freshness": "資料（精度：高）",
+   "reach": "汎用",
+   "abolished": false,
+   "repeatable": false,
+   "nameMinLevel": null,
+   "annotation": null,
+   "name": "準備は終わった",
+   "condition": "Lv200以上\nQuest「ビタミンポーションください」 達成後",
+   "supplement": "",
+   "stepsText": "デルビア（魔法商店）からクエストを受ける。\nノアトゥーン船長にてクエストを終了させる。 （報酬：経験値9,323、37,000Seed）",
+   "itemsText": "なし",
+   "rewardText": "経験値9,323、37,000Seed",
+   "steps": [
+    "デルビア（魔法商店）からクエストを受ける。",
+    "ノアトゥーン船長にてクエストを終了させる。 （報酬：経験値9,323、37,000Seed）"
+   ],
+   "minLevel": 200,
+   "requiredItems": [],
+   "rewardSeed": 37000,
+   "rewardExp": 9323,
+   "extraText": [],
+   "extraTableCount": 0,
+   "hasTable": true
+  },
+  {
+   "rawName": "出港準備（反復）",
+   "region": "カンタパルス",
+   "section": "カンタパルス",
+   "sourcePageId": "a3361e840e79376b6a816408",
+   "sourceUrl": "https://talewiki.com/?Quest/%A5%AB%A5%F3%A5%BF%A5%D1%A5%EB%A5%B9",
+   "freshness": "資料（精度：高）",
+   "reach": "汎用",
+   "abolished": false,
+   "repeatable": true,
+   "nameMinLevel": null,
+   "annotation": null,
+   "name": "出港準備",
+   "condition": "Lv200以上\nQuest「準備は終わった」 達成後\n１日１回",
+   "supplement": "",
+   "stepsText": "①ノアトゥーン船長からクエストを受ける。\n②デルビア(魔法商店)にてクエスト「ビタ７００がほしい？」を受け達成する。⇒ ビタ７００x1を入手\n③ノアトゥーン船長にビタ７００x1を渡しクエスト終了させる。 （報酬：経験値10,807、ノアトゥーン船長の好感度1,000UP）",
+   "itemsText": "ビタ７００x1",
+   "rewardText": "経験値10,807、ノアトゥーン船長の好感度1,000UP",
+   "steps": [
+    "①ノアトゥーン船長からクエストを受ける。",
+    "②デルビア(魔法商店)にてクエスト「ビタ７００がほしい？」を受け達成する。⇒ ビタ７００x1を入手",
+    "③ノアトゥーン船長にビタ７００x1を渡しクエスト終了させる。 （報酬：経験値10,807、ノアトゥーン船長の好感度1,000UP）"
+   ],
+   "minLevel": 200,
+   "requiredItems": [
+    {
+     "name": "ビタ７００",
+     "quantity": "1",
+     "note": null,
+     "itemId": null,
+     "raw": "ビタ７００x1"
+    }
+   ],
+   "rewardSeed": null,
+   "rewardExp": 10807,
+   "extraText": [],
+   "extraTableCount": 0,
+   "hasTable": true
+  },
+  {
+   "rawName": "ビタ700がほしい？（反復）",
+   "region": "カンタパルス",
+   "section": "カンタパルス",
+   "sourcePageId": "a3361e840e79376b6a816408",
+   "sourceUrl": "https://talewiki.com/?Quest/%A5%AB%A5%F3%A5%BF%A5%D1%A5%EB%A5%B9",
+   "freshness": "資料（精度：高）",
+   "reach": "汎用",
+   "abolished": false,
+   "repeatable": true,
+   "nameMinLevel": null,
+   "annotation": null,
+   "name": "ビタ700がほしい？",
+   "condition": "Lv200以上\nQuest「出港準備（反復）」 受諾後",
+   "supplement": "",
+   "stepsText": "デルビア（魔法商店）からクエストを受ける。 野生チューリップx5を渡す。 （報酬：経験値13,019、ビタ700x1）",
+   "itemsText": "野生チューリップx5",
+   "rewardText": "経験値13,019、ビタ700x1",
+   "steps": [
+    "デルビア（魔法商店）からクエストを受ける。 野生チューリップx5を渡す。 （報酬：経験値13,019、ビタ700x1）"
+   ],
+   "minLevel": 200,
+   "requiredItems": [
+    {
+     "name": "野生チューリップ",
+     "quantity": "5",
+     "note": null,
+     "itemId": null,
+     "raw": "野生チューリップx5"
+    }
+   ],
+   "rewardSeed": null,
+   "rewardExp": 13019,
+   "extraText": [],
+   "extraTableCount": 0,
+   "hasTable": true
+  },
+  {
+   "rawName": "ポーション試飲家（反復）",
+   "region": "カンタパルス",
+   "section": "カンタパルス",
+   "sourcePageId": "a3361e840e79376b6a816408",
+   "sourceUrl": "https://talewiki.com/?Quest/%A5%AB%A5%F3%A5%BF%A5%D1%A5%EB%A5%B9",
+   "freshness": "資料（精度：高）",
+   "reach": "汎用",
+   "abolished": false,
+   "repeatable": true,
+   "nameMinLevel": null,
+   "annotation": null,
+   "name": "ポーション試飲家",
+   "condition": "Lv40以上",
+   "supplement": "1日1回進行可能\n正体不明のポーションを飲むと、何も起こらなかったり、状態異常(ミスティックタッチや暗黒)にかかったりする。何も起こらなかった時は、クエを一度キャンセルすると完了する。",
+   "stepsText": "①デルビア（魔法商店）からクエストを受ける ⇒ 正体不明のポーションx1\n②正体不明のポーションx1を使用する。\n③デルビアにてクエストを終了させる。（報酬 ： 5,000exp、4,000seed、デルビアの好感度1,000UP）",
+   "itemsText": "なし",
+   "rewardText": "5,000exp、4,000seed、デルビアの好感度1,000UP",
+   "steps": [
+    "①デルビア（魔法商店）からクエストを受ける ⇒ 正体不明のポーションx1",
+    "②正体不明のポーションx1を使用する。",
+    "③デルビアにてクエストを終了させる。（報酬 ： 5,000exp、4,000seed、デルビアの好感度1,000UP）"
+   ],
+   "minLevel": 40,
+   "requiredItems": [],
+   "rewardSeed": 4000,
+   "rewardExp": null,
+   "extraText": [],
+   "extraTableCount": 0,
+   "hasTable": true
+  },
+  {
+   "rawName": "試薬(1)(Lv120以上)",
+   "region": "カンタパルス",
+   "section": "カンタパルス",
+   "sourcePageId": "a3361e840e79376b6a816408",
+   "sourceUrl": "https://talewiki.com/?Quest/%A5%AB%A5%F3%A5%BF%A5%D1%A5%EB%A5%B9",
+   "freshness": "資料（精度：高）",
+   "reach": "汎用",
+   "abolished": false,
+   "repeatable": false,
+   "nameMinLevel": 120,
+   "annotation": null,
+   "name": "試薬(1)",
+   "condition": "Lv120以上\nQuest「ポーション試飲家」2回達成後",
+   "supplement": "採集 調合Slv6が必要",
+   "stepsText": "①デルビア（魔法商店）からクエストを受ける\n②水仙x3、精霊花x1、回転草x10を渡す。\n③デルビアにてクエストを終了させる。（報酬：7,000exp、⇒生命のかけら）",
+   "itemsText": "水仙x3、精霊花x1、回転草x10",
+   "rewardText": "7,000exp、⇒生命のかけら",
+   "steps": [
+    "①デルビア（魔法商店）からクエストを受ける",
+    "②水仙x3、精霊花x1、回転草x10を渡す。",
+    "③デルビアにてクエストを終了させる。（報酬：7,000exp、⇒生命のかけら）"
+   ],
+   "minLevel": 120,
+   "requiredItems": [
+    {
+     "name": "水仙",
+     "quantity": "3",
+     "note": null,
+     "itemId": null,
+     "raw": "水仙x3"
+    },
+    {
+     "name": "精霊花",
+     "quantity": "1",
+     "note": null,
+     "itemId": null,
+     "raw": "精霊花x1"
+    },
+    {
+     "name": "回転草",
+     "quantity": "10",
+     "note": null,
+     "itemId": "68ac22b5f573ef2a727f90d3",
+     "raw": "回転草x10"
+    }
+   ],
+   "rewardSeed": null,
+   "rewardExp": null,
+   "extraText": [],
+   "extraTableCount": 0,
+   "hasTable": true
+  },
+  {
+   "rawName": "試薬(2)",
+   "region": "カンタパルス",
+   "section": "カンタパルス",
+   "sourcePageId": "a3361e840e79376b6a816408",
+   "sourceUrl": "https://talewiki.com/?Quest/%A5%AB%A5%F3%A5%BF%A5%D1%A5%EB%A5%B9",
+   "freshness": "資料（精度：高）",
+   "reach": "汎用",
+   "abolished": false,
+   "repeatable": false,
+   "nameMinLevel": null,
+   "annotation": null,
+   "name": "試薬(2)",
+   "condition": "Lv120以上\nQuest「試薬(1)」達成後",
+   "supplement": "魔法草x10、黄金トゲx10はデリンセヒル地下１階に生えている",
+   "stepsText": "①デルビア（魔法商店）からクエストを受ける\n②魔法草x10、黄金トゲx10を渡す。\n③デルビアにてクエストを終了させる。（報酬：7,000exp、⇒マナの結晶）",
+   "itemsText": "魔法草x10、黄金トゲx10",
+   "rewardText": "7,000exp、⇒マナの結晶",
+   "steps": [
+    "①デルビア（魔法商店）からクエストを受ける",
+    "②魔法草x10、黄金トゲx10を渡す。",
+    "③デルビアにてクエストを終了させる。（報酬：7,000exp、⇒マナの結晶）"
+   ],
+   "minLevel": 120,
+   "requiredItems": [
+    {
+     "name": "魔法草",
+     "quantity": "10",
+     "note": null,
+     "itemId": null,
+     "raw": "魔法草x10"
+    },
+    {
+     "name": "黄金トゲ",
+     "quantity": "10",
+     "note": null,
+     "itemId": null,
+     "raw": "黄金トゲx10"
+    }
+   ],
+   "rewardSeed": null,
+   "rewardExp": null,
+   "extraText": [],
+   "extraTableCount": 0,
+   "hasTable": true
+  },
+  {
+   "rawName": "○○○退治依頼（反復）",
+   "region": "カンタパルス",
+   "section": "カンタパルス",
+   "sourcePageId": "a3361e840e79376b6a816408",
+   "sourceUrl": "https://talewiki.com/?Quest/%A5%AB%A5%F3%A5%BF%A5%D1%A5%EB%A5%B9",
+   "freshness": "資料（精度：高）",
+   "reach": "汎用",
+   "abolished": false,
+   "repeatable": true,
+   "nameMinLevel": null,
+   "annotation": null,
+   "name": "○○○退治依頼",
+   "condition": "Lv190以上",
+   "supplement": "",
+   "stepsText": "①カルハイ（クエストショップ）から退治依頼書を買い、ダブルクリックしてクエストを受ける。\n②各依頼書に対応したモンスターを倒す。\n・ベア退治依頼 ハングリーベア、ダーティベア、サベージベア、バイオレットベアを各20匹倒す。\n・ウルフ退治依頼 グレイウルフ、ハイウルフ、リッパーウルフ、スティールクロウウルフを各20匹倒す。\n・パンサー退治依頼 サーベルパンサー、アングリーパンサー、ファングパンサー、ハイファングパンサーを各20匹倒す。\n・火の精霊退治依頼 火の精霊、炎の精霊、烈火の精霊、業火の精霊を各20匹倒す。\n・土の精霊退治依頼 土の精霊、地の精霊、大地の精霊、雄大なる大地の精霊を各20匹倒す。\n・水の精霊退治依頼 水の精霊、清流の精霊、凍てつく水の精霊、氷河の精霊を各20匹倒す。\n・風の精霊退治依頼 風の精霊、暴風の精霊、烈風の精霊、吹き荒れる嵐の精霊を各20匹倒す。\n・グリフォンモドキ退治依頼 グリフォンモドキ、グリフォンモドキ成獣、暴れグリフォンモドキを各20匹倒す。\n・ナテスコ退治依頼 ナテスコ、湿地のナテスコ、精霊湖のナテスコを各20匹倒す。\n③カルハイにてクエストを終了させる （報酬：どの依頼書でも経験値を各18,406獲得）",
+   "itemsText": "各モンスター退治依頼書",
+   "rewardText": "各々の経験値18,406",
+   "steps": [
+    "①カルハイ（クエストショップ）から退治依頼書を買い、ダブルクリックしてクエストを受ける。",
+    "②各依頼書に対応したモンスターを倒す。",
+    "・ベア退治依頼 ハングリーベア、ダーティベア、サベージベア、バイオレットベアを各20匹倒す。",
+    "・ウルフ退治依頼 グレイウルフ、ハイウルフ、リッパーウルフ、スティールクロウウルフを各20匹倒す。",
+    "・パンサー退治依頼 サーベルパンサー、アングリーパンサー、ファングパンサー、ハイファングパンサーを各20匹倒す。",
+    "・火の精霊退治依頼 火の精霊、炎の精霊、烈火の精霊、業火の精霊を各20匹倒す。",
+    "・土の精霊退治依頼 土の精霊、地の精霊、大地の精霊、雄大なる大地の精霊を各20匹倒す。",
+    "・水の精霊退治依頼 水の精霊、清流の精霊、凍てつく水の精霊、氷河の精霊を各20匹倒す。",
+    "・風の精霊退治依頼 風の精霊、暴風の精霊、烈風の精霊、吹き荒れる嵐の精霊を各20匹倒す。",
+    "・グリフォンモドキ退治依頼 グリフォンモドキ、グリフォンモドキ成獣、暴れグリフォンモドキを各20匹倒す。",
+    "・ナテスコ退治依頼 ナテスコ、湿地のナテスコ、精霊湖のナテスコを各20匹倒す。",
+    "③カルハイにてクエストを終了させる （報酬：どの依頼書でも経験値を各18,406獲得）"
+   ],
+   "minLevel": 190,
+   "requiredItems": [
+    {
+     "name": "各モンスター退治依頼書",
+     "quantity": null,
+     "note": null,
+     "itemId": null,
+     "raw": "各モンスター退治依頼書"
+    }
+   ],
+   "rewardSeed": null,
+   "rewardExp": 18406,
+   "extraText": [],
+   "extraTableCount": 0,
+   "hasTable": true
+  },
+  {
+   "rawName": "何があったんだ？",
+   "region": "カンタパルス",
+   "section": "カンタパルス",
+   "sourcePageId": "a3361e840e79376b6a816408",
+   "sourceUrl": "https://talewiki.com/?Quest/%A5%AB%A5%F3%A5%BF%A5%D1%A5%EB%A5%B9",
+   "freshness": "資料（精度：高）",
+   "reach": "汎用",
+   "abolished": false,
+   "repeatable": false,
+   "nameMinLevel": null,
+   "annotation": null,
+   "name": "何があったんだ？",
+   "condition": "Lv205以上\nQuest「分析依頼」達成後",
+   "supplement": "",
+   "stepsText": "①トデック（神殿）よりクエストを受ける。⇒ 復元された精霊の記憶x1を入手。\n②復元された精霊の記憶x1をダブルクリックで使用する。⇒ イベント発生\n③トデックにてクエストを完了させる。 （報酬 ： 経験値16,774、名誉の証(流星の雨))",
+   "itemsText": "なし",
+   "rewardText": "経験値16,774、名誉の証(流星の雨)",
+   "steps": [
+    "①トデック（神殿）よりクエストを受ける。⇒ 復元された精霊の記憶x1を入手。",
+    "②復元された精霊の記憶x1をダブルクリックで使用する。⇒ イベント発生",
+    "③トデックにてクエストを完了させる。 （報酬 ： 経験値16,774、名誉の証(流星の雨))"
+   ],
+   "minLevel": 205,
+   "requiredItems": [],
+   "rewardSeed": null,
+   "rewardExp": 16774,
+   "extraText": [],
+   "extraTableCount": 0,
+   "hasTable": true
+  },
+  {
+   "rawName": "まだ遅くない",
+   "region": "カンタパルス",
+   "section": "カンタパルス",
+   "sourcePageId": "a3361e840e79376b6a816408",
+   "sourceUrl": "https://talewiki.com/?Quest/%A5%AB%A5%F3%A5%BF%A5%D1%A5%EB%A5%B9",
+   "freshness": "資料（精度：高）",
+   "reach": "汎用",
+   "abolished": false,
+   "repeatable": false,
+   "nameMinLevel": null,
+   "annotation": null,
+   "name": "まだ遅くない",
+   "condition": "Lv205以上\nQuest「何があったんだ？」達成後",
+   "supplement": "続きは、クエスト「精霊救出」",
+   "stepsText": "①トデック（神殿）よりクエストを受ける。⇒ トデックの箱を入手する。\n②アルファドル(精霊の森(2)375,395)にてクエストを終了する。⇒ トデックの箱を渡す。",
+   "itemsText": "なし",
+   "rewardText": "経験値16,774",
+   "steps": [
+    "①トデック（神殿）よりクエストを受ける。⇒ トデックの箱を入手する。",
+    "②アルファドル(精霊の森(2)375,395)にてクエストを終了する。⇒ トデックの箱を渡す。"
+   ],
+   "minLevel": 205,
+   "requiredItems": [],
+   "rewardSeed": null,
+   "rewardExp": 16774,
+   "extraText": [],
+   "extraTableCount": 0,
+   "hasTable": true
+  },
+  {
+   "rawName": "神の都”サンスル”",
+   "region": "サンスル",
+   "section": "サンスル (モーエン河下側)",
+   "sourcePageId": "0e2145c7438230af633359bb",
+   "sourceUrl": "https://talewiki.com/?Quest/%A5%B5%A5%F3%A5%B9%A5%EB",
+   "freshness": "資料（精度：高）",
+   "reach": "汎用",
+   "abolished": false,
+   "repeatable": false,
+   "nameMinLevel": null,
+   "annotation": null,
+   "name": "神の都”サンスル”",
+   "condition": "Lv40以上",
+   "supplement": "このクエストを達成しなければ一部のサンスルの他クエストが発生しない",
+   "stepsText": "①バタン（サンスル入口(精霊の森側)）からクエストを受ける\n②サンスルのいたるところにイベントゾーンが現れるので全部踏む雑貨店前,ヒョルド前,魔法商店前,間欠泉(セビヨル)前,花屋前,魚屋前,旅館内部,クエストショップ内部,病院内部\n①バタンにてクエストを終了させる （報酬：8,056exp、名誉の証（サンスル入城者））",
+   "itemsText": "なし",
+   "rewardText": "8,056exp、名誉の証（サンスル入城者）",
+   "steps": [
+    "①バタン（サンスル入口(精霊の森側)）からクエストを受ける",
+    "②サンスルのいたるところにイベントゾーンが現れるので全部踏む雑貨店前,ヒョルド前,魔法商店前,間欠泉(セビヨル)前,花屋前,魚屋前,旅館内部,クエストショップ内部,病院内部",
+    "①バタンにてクエストを終了させる （報酬：8,056exp、名誉の証（サンスル入城者））"
+   ],
+   "minLevel": 40,
+   "requiredItems": [],
+   "rewardSeed": null,
+   "rewardExp": null,
+   "extraText": [],
+   "extraTableCount": 0,
+   "hasTable": true
+  },
+  {
+   "rawName": "調合スキルクエスト(1)",
+   "region": "サンスル",
+   "section": "サンスル (モーエン河下側)",
+   "sourcePageId": "0e2145c7438230af633359bb",
+   "sourceUrl": "https://talewiki.com/?Quest/%A5%B5%A5%F3%A5%B9%A5%EB",
+   "freshness": "資料（精度：高）",
+   "reach": "汎用",
+   "abolished": false,
+   "repeatable": false,
+   "nameMinLevel": null,
+   "annotation": null,
+   "name": "調合スキルクエスト(1)",
+   "condition": "Lv40以上",
+   "supplement": "カオスP ＝ 影の実x1、闇のジュースx1、闇のカクテルx1、シャドウクイーンx1を調合\nシャドウクイーン ＝ 影の根x1、影の幹x1、影の花x1を合成",
+   "stepsText": "ヒエラ（魔法商店）からクエストを受けるカオスPx5を渡す。",
+   "itemsText": "カオスPx5",
+   "rewardText": "経験値5,000",
+   "steps": [
+    "ヒエラ（魔法商店）からクエストを受けるカオスPx5を渡す。"
+   ],
+   "minLevel": 40,
+   "requiredItems": [
+    {
+     "name": "カオスP",
+     "quantity": "5",
+     "note": null,
+     "itemId": "f946759b1c03ff3ba57a63ee",
+     "raw": "カオスPx5"
+    }
+   ],
+   "rewardSeed": null,
+   "rewardExp": 5000,
+   "extraText": [],
+   "extraTableCount": 0,
+   "hasTable": true
+  },
+  {
+   "rawName": "調合スキルクエスト(2)",
+   "region": "サンスル",
+   "section": "サンスル (モーエン河下側)",
+   "sourcePageId": "0e2145c7438230af633359bb",
+   "sourceUrl": "https://talewiki.com/?Quest/%A5%B5%A5%F3%A5%B9%A5%EB",
+   "freshness": "資料（精度：高）",
+   "reach": "汎用",
+   "abolished": false,
+   "repeatable": false,
+   "nameMinLevel": null,
+   "annotation": null,
+   "name": "調合スキルクエスト(2)",
+   "condition": "Lv40以上、調合スキルクエスト(1)クリア",
+   "supplement": "虞美人草花は精霊の森に生えている。採集にはレベル6採集スキルが必要。",
+   "stepsText": "ヒエラ（魔法商店）からクエストを受ける虞美人草花x5を渡す。",
+   "itemsText": "虞美人草花x5",
+   "rewardText": "経験値5,000、調合スキルレベル６、⇒グレートP、カオスP、虞美人草花",
+   "steps": [
+    "ヒエラ（魔法商店）からクエストを受ける虞美人草花x5を渡す。"
+   ],
+   "minLevel": 40,
+   "requiredItems": [
+    {
+     "name": "虞美人草花",
+     "quantity": "5",
+     "note": null,
+     "itemId": "5c065e456705ca14875dda37",
+     "raw": "虞美人草花x5"
+    }
+   ],
+   "rewardSeed": null,
+   "rewardExp": 5000,
+   "extraText": [],
+   "extraTableCount": 0,
+   "hasTable": true
+  },
+  {
+   "rawName": "古い遺物",
+   "region": "サンスル",
+   "section": "サンスル (モーエン河下側)",
+   "sourcePageId": "0e2145c7438230af633359bb",
+   "sourceUrl": "https://talewiki.com/?Quest/%A5%B5%A5%F3%A5%B9%A5%EB",
+   "freshness": "資料（精度：高）",
+   "reach": "汎用",
+   "abolished": false,
+   "repeatable": false,
+   "nameMinLevel": null,
+   "annotation": null,
+   "name": "古い遺物",
+   "condition": "Lv40以上\nQuest「神の都”サンスル”」達成後",
+   "supplement": "†古い遺物は、AF製造(アレネの骨x10、ゴーレムの石x5）",
+   "stepsText": "ヒエラ（魔法商店）からクエストを受け、終了させる†古い遺物x1をわたす",
+   "itemsText": "†古い遺物x1(AF製造：アレネの骨x10、ゴーレムの石x5)",
+   "rewardText": "経験値10,000、⇒†粗悪な文様",
+   "steps": [
+    "ヒエラ（魔法商店）からクエストを受け、終了させる†古い遺物x1をわたす"
+   ],
+   "minLevel": 40,
+   "requiredItems": [
+    {
+     "name": "†古い遺物",
+     "quantity": "1",
+     "note": "AF製造：アレネの骨x10、ゴーレムの石x5",
+     "itemId": "45b20516c72b3a725d95e063",
+     "raw": "†古い遺物x1(AF製造：アレネの骨x10、ゴーレムの石x5)"
+    }
+   ],
+   "rewardSeed": null,
+   "rewardExp": 10000,
+   "extraText": [],
+   "extraTableCount": 0,
+   "hasTable": true
+  },
+  {
+   "rawName": "水仙の花言葉(2)",
+   "region": "サンスル",
+   "section": "サンスル (モーエン河下側)",
+   "sourcePageId": "0e2145c7438230af633359bb",
+   "sourceUrl": "https://talewiki.com/?Quest/%A5%B5%A5%F3%A5%B9%A5%EB",
+   "freshness": "資料（精度：高）",
+   "reach": "汎用",
+   "abolished": false,
+   "repeatable": false,
+   "nameMinLevel": null,
+   "annotation": null,
+   "name": "水仙の花言葉(2)",
+   "condition": "Lv150以上\nQuest「水仙の花言葉(1)」達成後",
+   "supplement": "前提クエストに採集Ｌｖ６が必要",
+   "stepsText": "①ヘリエル（ヘリエルの家）からクエストを受ける。②アイシャ（花屋の左側）にてクエストを終了させる。",
+   "itemsText": "なし",
+   "rewardText": "exp9,000、アイシャ好感度500up",
+   "steps": [
+    "①ヘリエル（ヘリエルの家）からクエストを受ける。",
+    "②アイシャ（花屋の左側）にてクエストを終了させる。"
+   ],
+   "minLevel": 150,
+   "requiredItems": [],
+   "rewardSeed": null,
+   "rewardExp": null,
+   "extraText": [],
+   "extraTableCount": 0,
+   "hasTable": true
+  },
+  {
+   "rawName": "花嫁の悩み",
+   "region": "サンスル",
+   "section": "サンスル (モーエン河下側)",
+   "sourcePageId": "0e2145c7438230af633359bb",
+   "sourceUrl": "https://talewiki.com/?Quest/%A5%B5%A5%F3%A5%B9%A5%EB",
+   "freshness": "資料（精度：高）",
+   "reach": "汎用",
+   "abolished": false,
+   "repeatable": false,
+   "nameMinLevel": null,
+   "annotation": null,
+   "name": "花嫁の悩み",
+   "condition": "Lv215以上",
+   "supplement": "",
+   "stepsText": "①イェニ(260.290)からクエストをうける\n②ヘリエル(ヘリエルおばあさんの家)にてクエスト終了させる （報酬：17,038exp）",
+   "itemsText": "なし",
+   "rewardText": "17,038exp",
+   "steps": [
+    "①イェニ(260.290)からクエストをうける",
+    "②ヘリエル(ヘリエルおばあさんの家)にてクエスト終了させる （報酬：17,038exp）"
+   ],
+   "minLevel": 215,
+   "requiredItems": [],
+   "rewardSeed": null,
+   "rewardExp": null,
+   "extraText": [],
+   "extraTableCount": 0,
+   "hasTable": true
+  },
+  {
+   "rawName": "守護符製作依頼",
+   "region": "サンスル",
+   "section": "サンスル (モーエン河下側)",
+   "sourcePageId": "0e2145c7438230af633359bb",
+   "sourceUrl": "https://talewiki.com/?Quest/%A5%B5%A5%F3%A5%B9%A5%EB",
+   "freshness": "資料（精度：高）",
+   "reach": "汎用",
+   "abolished": false,
+   "repeatable": false,
+   "nameMinLevel": null,
+   "annotation": null,
+   "name": "守護符製作依頼",
+   "condition": "Lv215以上\nクエスト「花嫁の悩み」達成後",
+   "supplement": "",
+   "stepsText": "ヘリエル(ヘリエルおばあさんの家)からクエストをうける\nコンドルの羽x5、聖水x5をわたす （報酬：20,471exp、44,200seed、サンスル守護符）",
+   "itemsText": "コンドルの羽x5（岩石高原のコンドルから）、聖水x5（店買い※忍桜の里の池神540seed最安）",
+   "rewardText": "20,471exp、44,200seed、サンスル守護符",
+   "steps": [
+    "ヘリエル(ヘリエルおばあさんの家)からクエストをうける",
+    "コンドルの羽x5、聖水x5をわたす （報酬：20,471exp、44,200seed、サンスル守護符）"
+   ],
+   "minLevel": 215,
+   "requiredItems": [
+    {
+     "name": "コンドルの羽",
+     "quantity": "5",
+     "note": "岩石高原のコンドルから",
+     "itemId": "b9ac94fa2a5c5e2ea447a63b",
+     "raw": "コンドルの羽x5（岩石高原のコンドルから）"
+    },
+    {
+     "name": "聖水",
+     "quantity": "5",
+     "note": "店買い※忍桜の里の池神540seed最安",
+     "itemId": "319647bf4610f4cffff2878e",
+     "raw": "聖水x5（店買い※忍桜の里の池神540seed最安）"
+    }
+   ],
+   "rewardSeed": 44200,
+   "rewardExp": null,
+   "extraText": [],
+   "extraTableCount": 0,
+   "hasTable": true
+  },
+  {
+   "rawName": "小さな安らぎ",
+   "region": "サンスル",
+   "section": "サンスル (モーエン河下側)",
+   "sourcePageId": "0e2145c7438230af633359bb",
+   "sourceUrl": "https://talewiki.com/?Quest/%A5%B5%A5%F3%A5%B9%A5%EB",
+   "freshness": "資料（精度：高）",
+   "reach": "汎用",
+   "abolished": false,
+   "repeatable": false,
+   "nameMinLevel": null,
+   "annotation": null,
+   "name": "小さな安らぎ",
+   "condition": "Lv215以上\nクエスト「守護符製作依頼」達成後",
+   "supplement": "",
+   "stepsText": "①ヘリエル(ヘリエルおばあさんの家)からクエストをうける\n②イェニ(270,290)にサンスル守護符をわたしてクエスト終了させる （報酬：17,038exp)",
+   "itemsText": "サンスル守護符",
+   "rewardText": "20,471exp、44,200seed、サンスル守護符",
+   "steps": [
+    "①ヘリエル(ヘリエルおばあさんの家)からクエストをうける",
+    "②イェニ(270,290)にサンスル守護符をわたしてクエスト終了させる （報酬：17,038exp)"
+   ],
+   "minLevel": 215,
+   "requiredItems": [
+    {
+     "name": "サンスル守護符",
+     "quantity": null,
+     "note": null,
+     "itemId": null,
+     "raw": "サンスル守護符"
+    }
+   ],
+   "rewardSeed": 44200,
+   "rewardExp": null,
+   "extraText": [],
+   "extraTableCount": 0,
+   "hasTable": true
+  },
+  {
+   "rawName": "あの人によろしく",
+   "region": "サンスル",
+   "section": "サンスル (モーエン河下側)",
+   "sourcePageId": "0e2145c7438230af633359bb",
+   "sourceUrl": "https://talewiki.com/?Quest/%A5%B5%A5%F3%A5%B9%A5%EB",
+   "freshness": "資料（精度：高）",
+   "reach": "汎用",
+   "abolished": false,
+   "repeatable": false,
+   "nameMinLevel": null,
+   "annotation": null,
+   "name": "あの人によろしく",
+   "condition": "Lv215以上\nクエスト「小さな安らぎ」達成後",
+   "supplement": "",
+   "stepsText": "①イェニ(270,290)からクエストをうける⇒ サンスル守護符取得\n②ヤイロ(精霊の森(2)650,645)にサンスル守護符をわたしてクエスト終了させる （報酬：17,038exp)",
+   "itemsText": "サンスル守護符",
+   "rewardText": "17,038exp",
+   "steps": [
+    "①イェニ(270,290)からクエストをうける⇒ サンスル守護符取得",
+    "②ヤイロ(精霊の森(2)650,645)にサンスル守護符をわたしてクエスト終了させる （報酬：17,038exp)"
+   ],
+   "minLevel": 215,
+   "requiredItems": [
+    {
+     "name": "サンスル守護符",
+     "quantity": null,
+     "note": null,
+     "itemId": null,
+     "raw": "サンスル守護符"
+    }
+   ],
+   "rewardSeed": null,
+   "rewardExp": null,
+   "extraText": [],
+   "extraTableCount": 0,
+   "hasTable": true
+  },
+  {
+   "rawName": "主人の安全のための贈り物",
+   "region": "サンスル",
+   "section": "サンスル (モーエン河下側)",
+   "sourcePageId": "0e2145c7438230af633359bb",
+   "sourceUrl": "https://talewiki.com/?Quest/%A5%B5%A5%F3%A5%B9%A5%EB",
+   "freshness": "資料（精度：高）",
+   "reach": "汎用",
+   "abolished": false,
+   "repeatable": false,
+   "nameMinLevel": null,
+   "annotation": null,
+   "name": "主人の安全のための贈り物",
+   "condition": "Lv70以上",
+   "supplement": "†安全の文様は武闘白虎の牙x5、溶けたロウソクx1のAF製造",
+   "stepsText": "①イェニ(270,290)からクエストをうける\n②イェニ(270,290)にて†安全の文様x1を渡しクエスト終了させる （報酬：5,000exp、20,000seed)",
+   "itemsText": "†安全の文様x1",
+   "rewardText": "5,000exp、20,000seed",
+   "steps": [
+    "①イェニ(270,290)からクエストをうける",
+    "②イェニ(270,290)にて†安全の文様x1を渡しクエスト終了させる （報酬：5,000exp、20,000seed)"
+   ],
+   "minLevel": 70,
+   "requiredItems": [
+    {
+     "name": "†安全の文様",
+     "quantity": "1",
+     "note": null,
+     "itemId": "97ab6607b652ca2ff4a62e30",
+     "raw": "†安全の文様x1"
+    }
+   ],
+   "rewardSeed": 20000,
+   "rewardExp": null,
+   "extraText": [],
+   "extraTableCount": 0,
+   "hasTable": true
+  },
+  {
+   "rawName": "新妻の不安を取り除く",
+   "region": "サンスル",
+   "section": "サンスル (モーエン河下側)",
+   "sourcePageId": "0e2145c7438230af633359bb",
+   "sourceUrl": "https://talewiki.com/?Quest/%A5%B5%A5%F3%A5%B9%A5%EB",
+   "freshness": "資料（精度：高）",
+   "reach": "汎用",
+   "abolished": false,
+   "repeatable": false,
+   "nameMinLevel": null,
+   "annotation": null,
+   "name": "新妻の不安を取り除く",
+   "condition": "Lv70以上\nクエスト「主人の安全のための贈り物」達成後",
+   "supplement": "特大野菜サラダの料理にSlv6が必要\n特大野菜サラダはクエスト「料理スキルクエスト（2）」の報酬で貰えます",
+   "stepsText": "①イェニ(270,290)からクエストをうける\n②イェニ(270,290)にて特大野菜サラダx1を渡しクエスト終了させる （報酬：5,000exp、20,000seed)",
+   "itemsText": "特大野菜サラダx1",
+   "rewardText": "5,000exp、20,000seed",
+   "steps": [
+    "①イェニ(270,290)からクエストをうける",
+    "②イェニ(270,290)にて特大野菜サラダx1を渡しクエスト終了させる （報酬：5,000exp、20,000seed)"
+   ],
+   "minLevel": 70,
+   "requiredItems": [
+    {
+     "name": "特大野菜サラダ",
+     "quantity": "1",
+     "note": null,
+     "itemId": null,
+     "raw": "特大野菜サラダx1"
+    }
+   ],
+   "rewardSeed": 20000,
+   "rewardExp": null,
+   "extraText": [],
+   "extraTableCount": 0,
+   "hasTable": true
+  },
+  {
+   "rawName": "民間療法(1)",
+   "region": "サンスル",
+   "section": "サンスル (モーエン河下側)",
+   "sourcePageId": "0e2145c7438230af633359bb",
+   "sourceUrl": "https://talewiki.com/?Quest/%A5%B5%A5%F3%A5%B9%A5%EB",
+   "freshness": "資料（精度：高）",
+   "reach": "汎用",
+   "abolished": false,
+   "repeatable": false,
+   "nameMinLevel": null,
+   "annotation": null,
+   "name": "民間療法(1)",
+   "condition": "Lv150以上",
+   "supplement": "",
+   "stepsText": "シャンル（病院）からクエストをうける\n虞美人草の根をわたす",
+   "itemsText": "虞美人草の根x1",
+   "rewardText": "経験値7,000",
+   "steps": [
+    "シャンル（病院）からクエストをうける",
+    "虞美人草の根をわたす"
+   ],
+   "minLevel": 150,
+   "requiredItems": [
+    {
+     "name": "虞美人草の根",
+     "quantity": "1",
+     "note": null,
+     "itemId": "f934e7feb979521d064045f7",
+     "raw": "虞美人草の根x1"
+    }
+   ],
+   "rewardSeed": null,
+   "rewardExp": 7000,
+   "extraText": [],
+   "extraTableCount": 0,
+   "hasTable": true
+  },
+  {
+   "rawName": "民間療法(2)",
+   "region": "サンスル",
+   "section": "サンスル (モーエン河下側)",
+   "sourcePageId": "0e2145c7438230af633359bb",
+   "sourceUrl": "https://talewiki.com/?Quest/%A5%B5%A5%F3%A5%B9%A5%EB",
+   "freshness": "資料（精度：高）",
+   "reach": "汎用",
+   "abolished": false,
+   "repeatable": false,
+   "nameMinLevel": null,
+   "annotation": null,
+   "name": "民間療法(2)",
+   "condition": "Lv150以上",
+   "supplement": "「岩石高原にある洞窟苔」とクエストの説明にあるが、実際には岩石高原にあるデリンセヒル内にあります。",
+   "stepsText": "①シャンル（病院）からクエストをうける\n②洞窟苔x5をわたす (報酬：経験値9,000、サンスルウルトラPx3）",
+   "itemsText": "洞窟苔x5",
+   "rewardText": "経験値9,000、サンスルウルトラPx3",
+   "steps": [
+    "①シャンル（病院）からクエストをうける",
+    "②洞窟苔x5をわたす (報酬：経験値9,000、サンスルウルトラPx3）"
+   ],
+   "minLevel": 150,
+   "requiredItems": [
+    {
+     "name": "洞窟苔",
+     "quantity": "5",
+     "note": null,
+     "itemId": null,
+     "raw": "洞窟苔x5"
+    }
+   ],
+   "rewardSeed": null,
+   "rewardExp": 9000,
+   "extraText": [],
+   "extraTableCount": 0,
+   "hasTable": true
+  },
+  {
+   "rawName": "感謝の気持ち",
+   "region": "サンスル",
+   "section": "サンスル (モーエン河下側)",
+   "sourcePageId": "0e2145c7438230af633359bb",
+   "sourceUrl": "https://talewiki.com/?Quest/%A5%B5%A5%F3%A5%B9%A5%EB",
+   "freshness": "資料（精度：高）",
+   "reach": "汎用",
+   "abolished": false,
+   "repeatable": false,
+   "nameMinLevel": null,
+   "annotation": null,
+   "name": "感謝の気持ち",
+   "condition": "Lv150以上",
+   "supplement": "",
+   "stepsText": "セキズ（病院）からクエストをうける\n野生チューリップx10をわたす （報酬：8,000exp、セキズの好感度500UP）",
+   "itemsText": "野生チューリップx10",
+   "rewardText": "8,000exp、セキズの好感度500UP",
+   "steps": [
+    "セキズ（病院）からクエストをうける",
+    "野生チューリップx10をわたす （報酬：8,000exp、セキズの好感度500UP）"
+   ],
+   "minLevel": 150,
+   "requiredItems": [
+    {
+     "name": "野生チューリップ",
+     "quantity": "10",
+     "note": null,
+     "itemId": null,
+     "raw": "野生チューリップx10"
+    }
+   ],
+   "rewardSeed": null,
+   "rewardExp": null,
+   "extraText": [],
+   "extraTableCount": 0,
+   "hasTable": true
+  },
+  {
+   "rawName": "大丈夫",
+   "region": "サンスル",
+   "section": "サンスル (モーエン河下側)",
+   "sourcePageId": "0e2145c7438230af633359bb",
+   "sourceUrl": "https://talewiki.com/?Quest/%A5%B5%A5%F3%A5%B9%A5%EB",
+   "freshness": "資料（精度：高）",
+   "reach": "汎用",
+   "abolished": false,
+   "repeatable": false,
+   "nameMinLevel": null,
+   "annotation": null,
+   "name": "大丈夫",
+   "condition": "Lv215以上\nクエスト「お見舞い」達成後",
+   "supplement": "",
+   "stepsText": "①セキズ（病院）からクエストをうける\n②トクツ(岩石高原(2)730,460)にてクエスト終了させる（報酬：18,801exp）",
+   "itemsText": "なし",
+   "rewardText": "18,801exp",
+   "steps": [
+    "①セキズ（病院）からクエストをうける",
+    "②トクツ(岩石高原(2)730,460)にてクエスト終了させる（報酬：18,801exp）"
+   ],
+   "minLevel": 215,
+   "requiredItems": [],
+   "rewardSeed": null,
+   "rewardExp": null,
+   "extraText": [],
+   "extraTableCount": 0,
+   "hasTable": true
+  },
+  {
+   "rawName": "救護用品",
+   "region": "サンスル",
+   "section": "サンスル (モーエン河下側)",
+   "sourcePageId": "0e2145c7438230af633359bb",
+   "sourceUrl": "https://talewiki.com/?Quest/%A5%B5%A5%F3%A5%B9%A5%EB",
+   "freshness": "資料（精度：高）",
+   "reach": "汎用",
+   "abolished": false,
+   "repeatable": false,
+   "nameMinLevel": null,
+   "annotation": null,
+   "name": "救護用品",
+   "condition": "Lv215以上",
+   "supplement": "",
+   "stepsText": "①ハスタル（病院）からクエストをうける⇒ 救護用品\n②テオパニ（精霊森(2)380.300)にてクエスト終了させる⇒ 救護用品わたす(経験値：18,801exp)",
+   "itemsText": "",
+   "rewardText": "18,801exp",
+   "steps": [
+    "①ハスタル（病院）からクエストをうける⇒ 救護用品",
+    "②テオパニ（精霊森(2)380.300)にてクエスト終了させる⇒ 救護用品わたす(経験値：18,801exp)"
+   ],
+   "minLevel": 215,
+   "requiredItems": [],
+   "rewardSeed": null,
+   "rewardExp": null,
+   "extraText": [],
+   "extraTableCount": 0,
+   "hasTable": true
+  },
+  {
+   "rawName": "薬草配達依頼（１）",
+   "region": "サンスル",
+   "section": "サンスル (モーエン河下側)",
+   "sourcePageId": "0e2145c7438230af633359bb",
+   "sourceUrl": "https://talewiki.com/?Quest/%A5%B5%A5%F3%A5%B9%A5%EB",
+   "freshness": "資料（精度：高）",
+   "reach": "汎用",
+   "abolished": false,
+   "repeatable": false,
+   "nameMinLevel": null,
+   "annotation": null,
+   "name": "薬草配達依頼（１）",
+   "condition": "Lv150以上",
+   "supplement": "",
+   "stepsText": "ハスタル(病院)からクエストを受ける\n千年蕉x5アロエx5わたす（報酬9,000exp）",
+   "itemsText": "千年蕉x5アロエx5",
+   "rewardText": "9,000exp",
+   "steps": [
+    "ハスタル(病院)からクエストを受ける",
+    "千年蕉x5アロエx5わたす（報酬9,000exp）"
+   ],
+   "minLevel": 150,
+   "requiredItems": [
+    {
+     "name": "千年蕉x5アロエ",
+     "quantity": "5",
+     "note": null,
+     "itemId": null,
+     "raw": "千年蕉x5アロエx5"
+    }
+   ],
+   "rewardSeed": null,
+   "rewardExp": null,
+   "extraText": [],
+   "extraTableCount": 0,
+   "hasTable": true
+  },
+  {
+   "rawName": "薬草配達依頼(2)",
+   "region": "サンスル",
+   "section": "サンスル (モーエン河下側)",
+   "sourcePageId": "0e2145c7438230af633359bb",
+   "sourceUrl": "https://talewiki.com/?Quest/%A5%B5%A5%F3%A5%B9%A5%EB",
+   "freshness": "資料（精度：高）",
+   "reach": "汎用",
+   "abolished": false,
+   "repeatable": false,
+   "nameMinLevel": null,
+   "annotation": null,
+   "name": "薬草配達依頼(2)",
+   "condition": "Lv150以上\nクエスト「薬草配達依頼(1)達成後",
+   "supplement": "",
+   "stepsText": "ハスタル(病院)からクエストを受ける⇒ 包装された薬受領\nサルート(カンタパルス[神殿])にてクエストを終了させる⇒ 包装された薬をわたす（報酬 : 12,000exp、サルートの好感度500UP）",
+   "itemsText": "なし",
+   "rewardText": "12,000exp、サルートの好感度500UP",
+   "steps": [
+    "ハスタル(病院)からクエストを受ける⇒ 包装された薬受領",
+    "サルート(カンタパルス[神殿])にてクエストを終了させる⇒ 包装された薬をわたす（報酬 : 12,000exp、サルートの好感度500UP）"
+   ],
+   "minLevel": 150,
+   "requiredItems": [],
+   "rewardSeed": null,
+   "rewardExp": null,
+   "extraText": [],
+   "extraTableCount": 0,
+   "hasTable": true
+  },
+  {
+   "rawName": "薬草が必要です(反復)",
+   "region": "サンスル",
+   "section": "サンスル (モーエン河下側)",
+   "sourcePageId": "0e2145c7438230af633359bb",
+   "sourceUrl": "https://talewiki.com/?Quest/%A5%B5%A5%F3%A5%B9%A5%EB",
+   "freshness": "資料（精度：高）",
+   "reach": "汎用",
+   "abolished": false,
+   "repeatable": true,
+   "nameMinLevel": null,
+   "annotation": null,
+   "name": "薬草が必要です",
+   "condition": "Lv150以上\nクエスト「薬草配達依頼(2)達成後",
+   "supplement": "",
+   "stepsText": "ハスタル(病院)からクエストを受ける\nハスタルに虞美人草花x10を渡しクエストを終了させる（報酬 : 10,000exp）",
+   "itemsText": "虞美人草花x10",
+   "rewardText": "10,000exp",
+   "steps": [
+    "ハスタル(病院)からクエストを受ける",
+    "ハスタルに虞美人草花x10を渡しクエストを終了させる（報酬 : 10,000exp）"
+   ],
+   "minLevel": 150,
+   "requiredItems": [
+    {
+     "name": "虞美人草花",
+     "quantity": "10",
+     "note": null,
+     "itemId": "5c065e456705ca14875dda37",
+     "raw": "虞美人草花x10"
+    }
+   ],
+   "rewardSeed": null,
+   "rewardExp": null,
+   "extraText": [],
+   "extraTableCount": 0,
+   "hasTable": true
+  },
+  {
+   "rawName": "ご飯の時間だよ(反復)",
+   "region": "サンスル",
+   "section": "サンスル (モーエン河下側)",
+   "sourcePageId": "0e2145c7438230af633359bb",
+   "sourceUrl": "https://talewiki.com/?Quest/%A5%B5%A5%F3%A5%B9%A5%EB",
+   "freshness": "資料（精度：高）",
+   "reach": "汎用",
+   "abolished": false,
+   "repeatable": true,
+   "nameMinLevel": null,
+   "annotation": null,
+   "name": "ご飯の時間だよ",
+   "condition": "Lv40以上",
+   "supplement": "実時間の偶数時(0時､2時､4時､6時～…)の45～55分の間のみ発生",
+   "stepsText": "①マイニア(アメタットの家)からクエストをうける\n②アイヌル(ヘリエルおばあさん家)にてクエスト終了させる （経験値5,000）",
+   "itemsText": "なし",
+   "rewardText": "経験値5,000",
+   "steps": [
+    "①マイニア(アメタットの家)からクエストをうける",
+    "②アイヌル(ヘリエルおばあさん家)にてクエスト終了させる （経験値5,000）"
+   ],
+   "minLevel": 40,
+   "requiredItems": [],
+   "rewardSeed": null,
+   "rewardExp": 5000,
+   "extraText": [],
+   "extraTableCount": 0,
+   "hasTable": true
+  },
+  {
+   "rawName": "金魚が欲しい子ども",
+   "region": "サンスル",
+   "section": "サンスル (モーエン河下側)",
+   "sourcePageId": "0e2145c7438230af633359bb",
+   "sourceUrl": "https://talewiki.com/?Quest/%A5%B5%A5%F3%A5%B9%A5%EB",
+   "freshness": "資料（精度：高）",
+   "reach": "汎用",
+   "abolished": false,
+   "repeatable": false,
+   "nameMinLevel": null,
+   "annotation": null,
+   "name": "金魚が欲しい子ども",
+   "condition": "Lv40以上",
+   "supplement": "",
+   "stepsText": "①ドレク（ヘリエルの家）からクエストを受ける。②ドレクに出目金x1を渡す。",
+   "itemsText": "出目金x1",
+   "rewardText": "exp5,000、ドレク好感度500up",
+   "steps": [
+    "①ドレク（ヘリエルの家）からクエストを受ける。",
+    "②ドレクに出目金x1を渡す。"
+   ],
+   "minLevel": 40,
+   "requiredItems": [
+    {
+     "name": "出目金",
+     "quantity": "1",
+     "note": null,
+     "itemId": null,
+     "raw": "出目金x1"
+    }
+   ],
+   "rewardSeed": null,
+   "rewardExp": null,
+   "extraText": [],
+   "extraTableCount": 0,
+   "hasTable": true
+  },
+  {
+   "rawName": "お子様の買い食い",
+   "region": "サンスル",
+   "section": "サンスル (モーエン河下側)",
+   "sourcePageId": "0e2145c7438230af633359bb",
+   "sourceUrl": "https://talewiki.com/?Quest/%A5%B5%A5%F3%A5%B9%A5%EB",
+   "freshness": "資料（精度：高）",
+   "reach": "汎用",
+   "abolished": false,
+   "repeatable": false,
+   "nameMinLevel": null,
+   "annotation": null,
+   "name": "お子様の買い食い",
+   "condition": "Lv150以上",
+   "supplement": "グリフォンモドキの足揚げ=グリフォン足肉x1+ワインペーストx1+オリーブ油x1 (料理レベル6)",
+   "stepsText": "①ドレク（ヘリエルの家）からクエストを受ける。②ドレクにグリフォンモドキの足揚げx1を渡す。 (報酬：exp8,000、ドレク好感度500up)",
+   "itemsText": "グリフォンモドキの足揚げx1",
+   "rewardText": "exp8,000、ドレク好感度500up",
+   "steps": [
+    "①ドレク（ヘリエルの家）からクエストを受ける。",
+    "②ドレクにグリフォンモドキの足揚げx1を渡す。 (報酬：exp8,000、ドレク好感度500up)"
+   ],
+   "minLevel": 150,
+   "requiredItems": [
+    {
+     "name": "グリフォンモドキの足揚げ",
+     "quantity": "1",
+     "note": null,
+     "itemId": null,
+     "raw": "グリフォンモドキの足揚げx1"
+    }
+   ],
+   "rewardSeed": null,
+   "rewardExp": null,
+   "extraText": [],
+   "extraTableCount": 0,
+   "hasTable": true
+  },
+  {
+   "rawName": "おばあさんの物忘れ",
+   "region": "サンスル",
+   "section": "サンスル (モーエン河下側)",
+   "sourcePageId": "0e2145c7438230af633359bb",
+   "sourceUrl": "https://talewiki.com/?Quest/%A5%B5%A5%F3%A5%B9%A5%EB",
+   "freshness": "資料（精度：高）",
+   "reach": "汎用",
+   "abolished": false,
+   "repeatable": false,
+   "nameMinLevel": null,
+   "annotation": null,
+   "name": "おばあさんの物忘れ",
+   "condition": "Lv40以上\nQuest「神の都”サンスル”」達成後",
+   "supplement": "",
+   "stepsText": "ヘリエルからクエストを受ける。 WP付近の鉢の脇にある本(470,135)に接触し、ヘリエルに失くした本を渡す。 クリア後は反復クエストとなり、報酬が変わる。",
+   "itemsText": "",
+   "rewardText": "1回目：経験値6,500",
+   "steps": [
+    "ヘリエルからクエストを受ける。 WP付近の鉢の脇にある本(470,135)に接触し、ヘリエルに失くした本を渡す。 クリア後は反復クエストとなり、報酬が変わる。"
+   ],
+   "minLevel": 40,
+   "requiredItems": [],
+   "rewardSeed": null,
+   "rewardExp": 6500,
+   "extraText": [],
+   "extraTableCount": 0,
+   "hasTable": true
+  },
+  {
+   "rawName": "おばあさんの物忘れ（反復）",
+   "region": "サンスル",
+   "section": "サンスル (モーエン河下側)",
+   "sourcePageId": "0e2145c7438230af633359bb",
+   "sourceUrl": "https://talewiki.com/?Quest/%A5%B5%A5%F3%A5%B9%A5%EB",
+   "freshness": "資料（精度：高）",
+   "reach": "汎用",
+   "abolished": false,
+   "repeatable": true,
+   "nameMinLevel": null,
+   "annotation": null,
+   "name": "おばあさんの物忘れ",
+   "condition": "Lv40以上\nQuest「おばあさんの物忘れ」達成後",
+   "supplement": "",
+   "stepsText": "①ヘリエル(ヘリエルおばあさんの家)からクエストを受ける。\n②WP付近の鉢の脇にある本(470,135)に接触する。⇒ メッセ表示あり\n③ヘリエルにてクエストを終了させる。",
+   "itemsText": "なし",
+   "rewardText": "経験値5,000、ヘリエルの好感度1,000UP",
+   "steps": [
+    "①ヘリエル(ヘリエルおばあさんの家)からクエストを受ける。",
+    "②WP付近の鉢の脇にある本(470,135)に接触する。⇒ メッセ表示あり",
+    "③ヘリエルにてクエストを終了させる。"
+   ],
+   "minLevel": 40,
+   "requiredItems": [],
+   "rewardSeed": null,
+   "rewardExp": 5000,
+   "extraText": [],
+   "extraTableCount": 0,
+   "hasTable": true
+  },
+  {
+   "rawName": "モンスターは我が仇！",
+   "region": "サンスル",
+   "section": "サンスル (モーエン河下側)",
+   "sourcePageId": "0e2145c7438230af633359bb",
+   "sourceUrl": "https://talewiki.com/?Quest/%A5%B5%A5%F3%A5%B9%A5%EB",
+   "freshness": "資料（精度：高）",
+   "reach": "汎用",
+   "abolished": false,
+   "repeatable": false,
+   "nameMinLevel": null,
+   "annotation": null,
+   "name": "モンスターは我が仇！",
+   "condition": "Lv200以上190より受諾は可能？",
+   "supplement": "",
+   "stepsText": "プナル(雑貨)からクエストを受ける。プナルにヒョウの犬歯x20を渡す。",
+   "itemsText": "ヒョウの犬歯x20",
+   "rewardText": "経験値13,000、30,000seed",
+   "steps": [
+    "プナル(雑貨)からクエストを受ける。プナルにヒョウの犬歯x20を渡す。"
+   ],
+   "minLevel": 200,
+   "requiredItems": [
+    {
+     "name": "ヒョウの犬歯",
+     "quantity": "20",
+     "note": null,
+     "itemId": "091237967ff075fd5b1dbd18",
+     "raw": "ヒョウの犬歯x20"
+    }
+   ],
+   "rewardSeed": 30000,
+   "rewardExp": 13000,
+   "extraText": [],
+   "extraTableCount": 0,
+   "hasTable": true
+  },
+  {
+   "rawName": "熱気球を見たことあるか？",
+   "region": "サンスル",
+   "section": "サンスル (モーエン河下側)",
+   "sourcePageId": "0e2145c7438230af633359bb",
+   "sourceUrl": "https://talewiki.com/?Quest/%A5%B5%A5%F3%A5%B9%A5%EB",
+   "freshness": "資料（精度：高）",
+   "reach": "汎用",
+   "abolished": false,
+   "repeatable": false,
+   "nameMinLevel": null,
+   "annotation": null,
+   "name": "熱気球を見たことあるか？",
+   "condition": "Lv220以上\nQuest「神の都”サンスル”」達成後",
+   "supplement": "",
+   "stepsText": "①プナル(雑貨)からクエストを受ける。②プナルにてクエストを終了させる。",
+   "itemsText": "なし",
+   "rewardText": "経験値16,339",
+   "steps": [
+    "①プナル(雑貨)からクエストを受ける。",
+    "②プナルにてクエストを終了させる。"
+   ],
+   "minLevel": 220,
+   "requiredItems": [],
+   "rewardSeed": null,
+   "rewardExp": 16339,
+   "extraText": [],
+   "extraTableCount": 0,
+   "hasTable": true
+  },
+  {
+   "rawName": "熱気球材料収集（反復）",
+   "region": "サンスル",
+   "section": "サンスル (モーエン河下側)",
+   "sourcePageId": "0e2145c7438230af633359bb",
+   "sourceUrl": "https://talewiki.com/?Quest/%A5%B5%A5%F3%A5%B9%A5%EB",
+   "freshness": "資料（精度：高）",
+   "reach": "汎用",
+   "abolished": false,
+   "repeatable": true,
+   "nameMinLevel": null,
+   "annotation": null,
+   "name": "熱気球材料収集",
+   "condition": "Lv220以上",
+   "supplement": "",
+   "stepsText": "プナル(雑貨)からクエストを受けるグリフォンモドキの羽x5、火のエレメントx5、ウィングx5、神鳥の羽x1（リモナード雑貨店orフォレスト）を渡す。",
+   "itemsText": "なし",
+   "rewardText": "経験値20,471、44,200seed、魔力の結晶x1",
+   "steps": [
+    "プナル(雑貨)からクエストを受けるグリフォンモドキの羽x5、火のエレメントx5、ウィングx5、神鳥の羽x1（リモナード雑貨店orフォレスト）を渡す。"
+   ],
+   "minLevel": 220,
+   "requiredItems": [],
+   "rewardSeed": 44200,
+   "rewardExp": 20471,
+   "extraText": [],
+   "extraTableCount": 0,
+   "hasTable": true
+  },
+  {
+   "rawName": "新しい移動手段（反復）",
+   "region": "サンスル",
+   "section": "サンスル (モーエン河下側)",
+   "sourcePageId": "0e2145c7438230af633359bb",
+   "sourceUrl": "https://talewiki.com/?Quest/%A5%B5%A5%F3%A5%B9%A5%EB",
+   "freshness": "資料（精度：高）",
+   "reach": "汎用",
+   "abolished": false,
+   "repeatable": true,
+   "nameMinLevel": null,
+   "annotation": null,
+   "name": "新しい移動手段",
+   "condition": "Lv220以上",
+   "supplement": "魔力の結晶は、Quest「熱気球材料収集」で得られる\n報酬の風船気球は10日の期限付き乗り物",
+   "stepsText": "プナル(雑貨)からクエストをうける 魔力の結晶x5を渡す。 （報酬：経験値21,091、プナルの好感度1,000UP、風船気球）\n風船気球に乗ると、サンスル(270,200)にイベントゾーンが現れる 入るとサンスル上空にいくことができる(現在は何もなし) サンスルにもどりたいときは、乗り物を装備から外す",
+   "itemsText": "なし",
+   "rewardText": "経験値21,091、プナルの好感度1,000UP、風船気球（乗り物）",
+   "steps": [
+    "プナル(雑貨)からクエストをうける 魔力の結晶x5を渡す。 （報酬：経験値21,091、プナルの好感度1,000UP、風船気球）",
+    "風船気球に乗ると、サンスル(270,200)にイベントゾーンが現れる 入るとサンスル上空にいくことができる(現在は何もなし) サンスルにもどりたいときは、乗り物を装備から外す"
+   ],
+   "minLevel": 220,
+   "requiredItems": [],
+   "rewardSeed": null,
+   "rewardExp": 21091,
+   "extraText": [],
+   "extraTableCount": 0,
+   "hasTable": true
+  },
+  {
+   "rawName": "特別な武器材料",
+   "region": "サンスル",
+   "section": "サンスル (モーエン河下側)",
+   "sourcePageId": "0e2145c7438230af633359bb",
+   "sourceUrl": "https://talewiki.com/?Quest/%A5%B5%A5%F3%A5%B9%A5%EB",
+   "freshness": "資料（精度：高）",
+   "reach": "汎用",
+   "abolished": false,
+   "repeatable": false,
+   "nameMinLevel": null,
+   "annotation": null,
+   "name": "特別な武器材料",
+   "condition": "Lv40以上",
+   "supplement": "†未完成お守りはAF製造（レッドミネの爪x10、アジダハカの羽x1、腐った包帯x1）",
+   "stepsText": "ヒョルド（武器屋）からクエストを受け、終了させる。†未完成お守りx3を渡す",
+   "itemsText": "†未完成お守りx3",
+   "rewardText": "経験値10,000、ヒョルドの好感度500UP",
+   "steps": [
+    "ヒョルド（武器屋）からクエストを受け、終了させる。†未完成お守りx3を渡す"
+   ],
+   "minLevel": 40,
+   "requiredItems": [
+    {
+     "name": "†未完成お守り",
+     "quantity": "3",
+     "note": null,
+     "itemId": "d3a7031278fe1387d76921b9",
+     "raw": "†未完成お守りx3"
+    }
+   ],
+   "rewardSeed": null,
+   "rewardExp": 10000,
+   "extraText": [],
+   "extraTableCount": 0,
+   "hasTable": true
+  },
+  {
+   "rawName": "キバルの練習材料",
+   "region": "サンスル",
+   "section": "サンスル (モーエン河下側)",
+   "sourcePageId": "0e2145c7438230af633359bb",
+   "sourceUrl": "https://talewiki.com/?Quest/%A5%B5%A5%F3%A5%B9%A5%EB",
+   "freshness": "資料（精度：高）",
+   "reach": "汎用",
+   "abolished": false,
+   "repeatable": false,
+   "nameMinLevel": null,
+   "annotation": null,
+   "name": "キバルの練習材料",
+   "condition": "Lv40以上\nQuest「特別な武器材料」達成後",
+   "supplement": "†粗悪な文様はAF製造（スカルウォーリアの角x10、ウィッキドのロウx1、ドグサの皮x1）",
+   "stepsText": "キバル（武器屋）からクエストを受け、終了させる。†粗悪な文様x3を渡す。",
+   "itemsText": "†粗悪な文様x3",
+   "rewardText": "経験値10,000、キバルの好感度500UP",
+   "steps": [
+    "キバル（武器屋）からクエストを受け、終了させる。†粗悪な文様x3を渡す。"
+   ],
+   "minLevel": 40,
+   "requiredItems": [
+    {
+     "name": "†粗悪な文様",
+     "quantity": "3",
+     "note": null,
+     "itemId": "9210fb5ef5058349576ce60b",
+     "raw": "†粗悪な文様x3"
+    }
+   ],
+   "rewardSeed": null,
+   "rewardExp": 10000,
+   "extraText": [],
+   "extraTableCount": 0,
+   "hasTable": true
+  },
+  {
+   "rawName": "武器商店通信？",
+   "region": "サンスル",
+   "section": "サンスル (モーエン河下側)",
+   "sourcePageId": "0e2145c7438230af633359bb",
+   "sourceUrl": "https://talewiki.com/?Quest/%A5%B5%A5%F3%A5%B9%A5%EB",
+   "freshness": "資料（精度：高）",
+   "reach": "汎用",
+   "abolished": false,
+   "repeatable": false,
+   "nameMinLevel": null,
+   "annotation": null,
+   "name": "武器商店通信？",
+   "condition": "Lv40以上\nQuest「神の都”サンスル”」達成後",
+   "supplement": "",
+   "stepsText": "①ヒョルド（武器商店）からクエストをうける。②チェドロ（ライディア武器商店）にてクエストを終了させる。",
+   "itemsText": "なし",
+   "rewardText": "経験値5,600、4,600seed",
+   "steps": [
+    "①ヒョルド（武器商店）からクエストをうける。",
+    "②チェドロ（ライディア武器商店）にてクエストを終了させる。"
+   ],
+   "minLevel": 40,
+   "requiredItems": [],
+   "rewardSeed": 4600,
+   "rewardExp": 5600,
+   "extraText": [],
+   "extraTableCount": 0,
+   "hasTable": true
+  },
+  {
+   "rawName": "鉱物採掘",
+   "region": "サンスル",
+   "section": "サンスル (モーエン河下側)",
+   "sourcePageId": "0e2145c7438230af633359bb",
+   "sourceUrl": "https://talewiki.com/?Quest/%A5%B5%A5%F3%A5%B9%A5%EB",
+   "freshness": "資料（精度：高）",
+   "reach": "汎用",
+   "abolished": false,
+   "repeatable": false,
+   "nameMinLevel": null,
+   "annotation": null,
+   "name": "鉱物採掘",
+   "condition": "Lv215以上 イソレット、ベンヤ、ロアミニ、ノクターンは進行不可\nQuest「読者は大歓迎」達成後",
+   "supplement": "クエスト受諾後に鉱脈をクリックすると最大5個まで採れます。\nクエスト受諾前、達成後、5個上限保有中は鉱石は採掘できない。",
+   "stepsText": "①ヒョルド（武器店）からクエストをうける\n②Field上にあるアクティニウム鉱脈をクリックして採掘する⇒ 強度の高いアクティニウム鉱石採掘\n③ヒョルドにてクエストを終了させる 強度の高いアクティニウム鉱石x5をわたす",
+   "itemsText": "なし",
+   "rewardText": "経験値20,226、40,000seed",
+   "steps": [
+    "①ヒョルド（武器店）からクエストをうける",
+    "②Field上にあるアクティニウム鉱脈をクリックして採掘する⇒ 強度の高いアクティニウム鉱石採掘",
+    "③ヒョルドにてクエストを終了させる 強度の高いアクティニウム鉱石x5をわたす"
+   ],
+   "minLevel": 215,
+   "requiredItems": [],
+   "rewardSeed": 40000,
+   "rewardExp": 20226,
+   "extraText": [],
+   "extraTableCount": 0,
+   "hasTable": true
+  },
+  {
+   "rawName": "鉱物採掘（反復）",
+   "region": "サンスル",
+   "section": "サンスル (モーエン河下側)",
+   "sourcePageId": "0e2145c7438230af633359bb",
+   "sourceUrl": "https://talewiki.com/?Quest/%A5%B5%A5%F3%A5%B9%A5%EB",
+   "freshness": "資料（精度：高）",
+   "reach": "汎用",
+   "abolished": false,
+   "repeatable": true,
+   "nameMinLevel": null,
+   "annotation": null,
+   "name": "鉱物採掘",
+   "condition": "Lv215以上 イソレット、ベンヤ、ロアミニ、ノクターンは進行不可\nQuest「鉱物採掘 」達成後",
+   "supplement": "クエスト受諾中に鉱石をクリックすると5個まで採掘できる。クエスト受諾前、達成後、上限5個保有中は採掘できない。\n月~木は純白のムーンストーン、金~日は真紅のムーンストーンを頼まれる。それぞれ別の曜日に採掘することはできない。\nヒョルドの好感度 以上になると、ヒョルドの勲章x5と補助武器(レンタル)を交換できる",
+   "stepsText": "①ヒョルド（武器商店）からクエストを受ける。\n②フィールド上にあるムーンストーン鉱脈をクリックする。⇒各種ムーンストーン採掘\n③ヒョルドに純白/真紅のムーンストーンx5を渡す。 ※木曜日にクエストを受諾すると純白を請求されますが、翌日の金曜にムーンストーン鉱脈をクリックすると真紅が採掘されます",
+   "itemsText": "純白/真紅のムーンストーンx5",
+   "rewardText": "経験値17,606、32,000seed、ヒョルドの好感度1,000up、ヒョルドの勲章",
+   "steps": [
+    "①ヒョルド（武器商店）からクエストを受ける。",
+    "②フィールド上にあるムーンストーン鉱脈をクリックする。⇒各種ムーンストーン採掘",
+    "③ヒョルドに純白/真紅のムーンストーンx5を渡す。 ※木曜日にクエストを受諾すると純白を請求されますが、翌日の金曜にムーンストーン鉱脈をクリックすると真紅が採掘されます"
+   ],
+   "minLevel": 215,
+   "requiredItems": [
+    {
+     "name": "純白/真紅のムーンストーン",
+     "quantity": "5",
+     "note": null,
+     "itemId": null,
+     "raw": "純白/真紅のムーンストーンx5"
+    }
+   ],
+   "rewardSeed": 32000,
+   "rewardExp": 17606,
+   "extraText": [],
+   "extraTableCount": 0,
+   "hasTable": true
+  },
+  {
+   "rawName": "職人の技（反復）",
+   "region": "サンスル",
+   "section": "サンスル (モーエン河下側)",
+   "sourcePageId": "0e2145c7438230af633359bb",
+   "sourceUrl": "https://talewiki.com/?Quest/%A5%B5%A5%F3%A5%B9%A5%EB",
+   "freshness": "資料（精度：高）",
+   "reach": "汎用",
+   "abolished": false,
+   "repeatable": true,
+   "nameMinLevel": null,
+   "annotation": null,
+   "name": "職人の技",
+   "condition": "Lv215以上 イソレット、ベンヤ、ロアミニ、ノクターンは進行不可\nQuest「鉱物採掘 」達成後",
+   "supplement": "NPCヒョルド好感度20,000で発生。\nキャラクターによってレンタルできる装備が違う。\nジョシュア、ランジエは2種類のうちどちらかを選択する事が出来る。",
+   "stepsText": "ヒョルドの勲章x5とサブアーム（7日期限）を交換。",
+   "itemsText": "ヒョルドの勲章x5",
+   "rewardText": "経験値19,995、Lv235サブアーム（7日期限）",
+   "steps": [
+    "ヒョルドの勲章x5とサブアーム（7日期限）を交換。"
+   ],
+   "minLevel": 215,
+   "requiredItems": [
+    {
+     "name": "ヒョルドの勲章",
+     "quantity": "5",
+     "note": null,
+     "itemId": null,
+     "raw": "ヒョルドの勲章x5"
+    }
+   ],
+   "rewardSeed": null,
+   "rewardExp": 19995,
+   "extraText": [],
+   "extraTableCount": 0,
+   "hasTable": true
+  },
+  {
+   "rawName": "○○○退治依頼（反復）",
+   "region": "サンスル",
+   "section": "サンスル (モーエン河下側)",
+   "sourcePageId": "0e2145c7438230af633359bb",
+   "sourceUrl": "https://talewiki.com/?Quest/%A5%B5%A5%F3%A5%B9%A5%EB",
+   "freshness": "資料（精度：高）",
+   "reach": "汎用",
+   "abolished": false,
+   "repeatable": true,
+   "nameMinLevel": null,
+   "annotation": null,
+   "name": "○○○退治依頼",
+   "condition": "Lv200以上",
+   "supplement": "",
+   "stepsText": "①エベス（クエストショップ）から退治依頼書を買い、ダブルクリックしてクエストを受ける。\n②各依頼書に対応したモンスターを倒す。\n・コンドル退治依頼 飢えたコンドル、巨翼のコンドル、鉄爪のコンドル、鋼嘴のコンドルを各20匹倒す。\n・リザード退治依頼 リザードマン、ハイリザードマン、リザードスカウト、ハイリザードスカウトを各20匹倒す。\n・キマイラ退治依頼 キマイラ、キマイラゲノム、キマイラジーン、キマイラミュータントを各20匹倒す。\n・デザートワーム退治依頼 デザートワーム、変異デザートワーム、ボスデザートワームを各20匹倒す。\n・アースワーム退治依頼 アースワーム、変異アースワーム、ボスアースワームを各20匹倒す。\n・デスワーム退治依頼 デスワーム、変異デスワーム、ボスデスワームを各20匹倒す。\n・スコーピオン退治依頼 黄金スコーピオン、猛毒スコーピオンを各20匹倒す。\n・ゴレーム退治依頼 高原ゴーレム、石拳ゴーレム、火山岩ゴーレム、邪火山岩ゴーレムを各20匹倒す。\n・スパイダー退治依頼 高原スパイダー、猛毒スパイダーを各20匹倒す。\n・ガーゴイル退治依頼 高原ガーゴイル、邪高原ガーゴイルを各20匹倒す。\n③エベスにてクエストを終了させる （報酬：どの依頼書でも経験値を各19,227獲得）",
+   "itemsText": "各モンスター退治依頼書",
+   "rewardText": "各々の経験値19,227",
+   "steps": [
+    "①エベス（クエストショップ）から退治依頼書を買い、ダブルクリックしてクエストを受ける。",
+    "②各依頼書に対応したモンスターを倒す。",
+    "・コンドル退治依頼 飢えたコンドル、巨翼のコンドル、鉄爪のコンドル、鋼嘴のコンドルを各20匹倒す。",
+    "・リザード退治依頼 リザードマン、ハイリザードマン、リザードスカウト、ハイリザードスカウトを各20匹倒す。",
+    "・キマイラ退治依頼 キマイラ、キマイラゲノム、キマイラジーン、キマイラミュータントを各20匹倒す。",
+    "・デザートワーム退治依頼 デザートワーム、変異デザートワーム、ボスデザートワームを各20匹倒す。",
+    "・アースワーム退治依頼 アースワーム、変異アースワーム、ボスアースワームを各20匹倒す。",
+    "・デスワーム退治依頼 デスワーム、変異デスワーム、ボスデスワームを各20匹倒す。",
+    "・スコーピオン退治依頼 黄金スコーピオン、猛毒スコーピオンを各20匹倒す。",
+    "・ゴレーム退治依頼 高原ゴーレム、石拳ゴーレム、火山岩ゴーレム、邪火山岩ゴーレムを各20匹倒す。",
+    "・スパイダー退治依頼 高原スパイダー、猛毒スパイダーを各20匹倒す。",
+    "・ガーゴイル退治依頼 高原ガーゴイル、邪高原ガーゴイルを各20匹倒す。",
+    "③エベスにてクエストを終了させる （報酬：どの依頼書でも経験値を各19,227獲得）"
+   ],
+   "minLevel": 200,
+   "requiredItems": [
+    {
+     "name": "各モンスター退治依頼書",
+     "quantity": null,
+     "note": null,
+     "itemId": null,
+     "raw": "各モンスター退治依頼書"
+    }
+   ],
+   "rewardSeed": null,
+   "rewardExp": 19227,
+   "extraText": [],
+   "extraTableCount": 0,
+   "hasTable": true
+  },
+  {
+   "rawName": "モーエン川掃除(1),(2),(3)",
+   "region": "サンスル",
+   "section": "サンスル (モーエン河下側)",
+   "sourcePageId": "0e2145c7438230af633359bb",
+   "sourceUrl": "https://talewiki.com/?Quest/%A5%B5%A5%F3%A5%B9%A5%EB",
+   "freshness": "資料（精度：高）",
+   "reach": "汎用",
+   "abolished": false,
+   "repeatable": false,
+   "nameMinLevel": null,
+   "annotation": null,
+   "name": "モーエン川掃除(1),(2),(3)",
+   "condition": "Lv40以上",
+   "supplement": "11回ほど達成すると称号獲得。\n依頼書は各々1日1回報告可能。",
+   "stepsText": "①エベス（クエストショップ）からモーエン川掃除 依頼書を買い、ダブルクリックしてクエストを受ける。\n②各依頼書に対応したアイテムを集める。\n・モーエン川掃除(1) 穴があいた長靴x3\n・モーエン川掃除(2) わからないゴミx3\n・モーエン川掃除(3) 死んだ魚x3\n③エベスにてクエストを終了させる （報酬：どの依頼書でも経験値を各5,000 古い銀貨x1 獲得）",
+   "itemsText": "各モーエン川掃除 依頼書",
+   "rewardText": "各々の経験値5,000 古い銀貨x1",
+   "steps": [
+    "①エベス（クエストショップ）からモーエン川掃除 依頼書を買い、ダブルクリックしてクエストを受ける。",
+    "②各依頼書に対応したアイテムを集める。",
+    "・モーエン川掃除(1) 穴があいた長靴x3",
+    "・モーエン川掃除(2) わからないゴミx3",
+    "・モーエン川掃除(3) 死んだ魚x3",
+    "③エベスにてクエストを終了させる （報酬：どの依頼書でも経験値を各5,000 古い銀貨x1 獲得）"
+   ],
+   "minLevel": 40,
+   "requiredItems": [
+    {
+     "name": "各モーエン川掃除 依頼書",
+     "quantity": null,
+     "note": null,
+     "itemId": null,
+     "raw": "各モーエン川掃除 依頼書"
+    }
+   ],
+   "rewardSeed": null,
+   "rewardExp": 5000,
+   "extraText": [],
+   "extraTableCount": 0,
+   "hasTable": true
+  },
+  {
+   "rawName": "デリンセヒル地下○階掃討依頼（反復）",
+   "region": "サンスル",
+   "section": "サンスル (モーエン河下側)",
+   "sourcePageId": "0e2145c7438230af633359bb",
+   "sourceUrl": "https://talewiki.com/?Quest/%A5%B5%A5%F3%A5%B9%A5%EB",
+   "freshness": "資料（精度：高）",
+   "reach": "汎用",
+   "abolished": false,
+   "repeatable": true,
+   "nameMinLevel": null,
+   "annotation": null,
+   "name": "デリンセヒル地下○階掃討依頼",
+   "condition": "Lv215以上",
+   "supplement": "各階1日1回のみ進行可能。エベスの好感度15,000→不要、討伐数40匹→20匹、ハードモードのクエが実装されました",
+   "stepsText": "①エベス（クエストショップ）から掃討依頼書を買い、ダブルクリックしてクエストを受ける。\n②各依頼書に対応したモンスターを倒す。\n・デリンセヒルノーマル/ハードモード地下1階掃討依頼 コボルト兵士、捕らわれたスカーブロウ、ガーゴイルを各20匹倒す。\n・デリンセヒルノーマル/ハードモード地下2階掃討依頼 コボルト魔術師、採鉱ロボット、捕らわれたウィキディを各20匹倒す。\n・デリンセヒルノーマル/ハードモード地下3階掃討依頼 コボルト闘士、採掘ロボット、コボルト槍兵を各20匹倒す。\n・デリンセヒルノーマル/ハードモード地下4階掃討依頼 コボルト剣闘士、鋳掛ロボット、捕らわれたビシャスを各20匹倒す。\n・デリンセヒルノーマル/ハードモード地下5階掃討依頼 コボルト精鋭兵、コボルト大魔導士、コボルト弓兵を各20匹倒す。\n③エベスにてクエストを終了させる",
+   "itemsText": "各デリンセヒル掃討依頼書",
+   "rewardText": "ノーマルモード経験値29,227、各々の鍵(有効期限:1日)",
+   "steps": [
+    "①エベス（クエストショップ）から掃討依頼書を買い、ダブルクリックしてクエストを受ける。",
+    "②各依頼書に対応したモンスターを倒す。",
+    "・デリンセヒルノーマル/ハードモード地下1階掃討依頼 コボルト兵士、捕らわれたスカーブロウ、ガーゴイルを各20匹倒す。",
+    "・デリンセヒルノーマル/ハードモード地下2階掃討依頼 コボルト魔術師、採鉱ロボット、捕らわれたウィキディを各20匹倒す。",
+    "・デリンセヒルノーマル/ハードモード地下3階掃討依頼 コボルト闘士、採掘ロボット、コボルト槍兵を各20匹倒す。",
+    "・デリンセヒルノーマル/ハードモード地下4階掃討依頼 コボルト剣闘士、鋳掛ロボット、捕らわれたビシャスを各20匹倒す。",
+    "・デリンセヒルノーマル/ハードモード地下5階掃討依頼 コボルト精鋭兵、コボルト大魔導士、コボルト弓兵を各20匹倒す。",
+    "③エベスにてクエストを終了させる"
+   ],
+   "minLevel": 215,
+   "requiredItems": [
+    {
+     "name": "各デリンセヒル掃討依頼書",
+     "quantity": null,
+     "note": null,
+     "itemId": null,
+     "raw": "各デリンセヒル掃討依頼書"
+    }
+   ],
+   "rewardSeed": null,
+   "rewardExp": 29227,
+   "extraText": [],
+   "extraTableCount": 0,
+   "hasTable": true
+  },
+  {
+   "rawName": "【廃止】武器進化の道へ（反復）",
+   "region": "サンスル",
+   "section": "サンスル (モーエン河下側)",
+   "sourcePageId": "0e2145c7438230af633359bb",
+   "sourceUrl": "https://talewiki.com/?Quest/%A5%B5%A5%F3%A5%B9%A5%EB",
+   "freshness": "資料（精度：高）",
+   "reach": "汎用",
+   "abolished": true,
+   "repeatable": true,
+   "nameMinLevel": null,
+   "annotation": null,
+   "name": "武器進化の道へ",
+   "stepsText": "装備システムの「進化」からベイラス武器を作成するように変更。必要な材料は武器作成を参照",
+   "steps": [
+    "装備システムの「進化」からベイラス武器を作成するように変更。必要な材料は武器作成を参照"
+   ],
+   "minLevel": null,
+   "requiredItems": [],
+   "rewardSeed": null,
+   "rewardExp": null,
+   "extraText": [],
+   "extraTableCount": 0,
+   "hasTable": true
+  },
+  {
+   "rawName": "【廃止】精錬の達人（反復）",
+   "region": "サンスル",
+   "section": "サンスル (モーエン河下側)",
+   "sourcePageId": "0e2145c7438230af633359bb",
+   "sourceUrl": "https://talewiki.com/?Quest/%A5%B5%A5%F3%A5%B9%A5%EB",
+   "freshness": "資料（精度：高）",
+   "reach": "汎用",
+   "abolished": true,
+   "repeatable": true,
+   "nameMinLevel": null,
+   "annotation": null,
+   "name": "精錬の達人",
+   "stepsText": "装備システムの「進化」から真・ベイラス武器を作成するように変更。必要な材料は武器作成を参照",
+   "steps": [
+    "装備システムの「進化」から真・ベイラス武器を作成するように変更。必要な材料は武器作成を参照"
+   ],
+   "minLevel": null,
+   "requiredItems": [],
+   "rewardSeed": null,
+   "rewardExp": null,
+   "extraText": [],
+   "extraTableCount": 0,
+   "hasTable": true
+  },
+  {
+   "rawName": "【廃止】武器職人の腕前（反復）",
+   "region": "サンスル",
+   "section": "サンスル (モーエン河下側)",
+   "sourcePageId": "0e2145c7438230af633359bb",
+   "sourceUrl": "https://talewiki.com/?Quest/%A5%B5%A5%F3%A5%B9%A5%EB",
+   "freshness": "資料（精度：高）",
+   "reach": "汎用",
+   "abolished": true,
+   "repeatable": true,
+   "nameMinLevel": null,
+   "annotation": null,
+   "name": "武器職人の腕前",
+   "stepsText": "装備システムの「進化」からシエナ武器を作成するように変更。必要な材料は武器作成を参照",
+   "steps": [
+    "装備システムの「進化」からシエナ武器を作成するように変更。必要な材料は武器作成を参照"
+   ],
+   "minLevel": null,
+   "requiredItems": [],
+   "rewardSeed": null,
+   "rewardExp": null,
+   "extraText": [],
+   "extraTableCount": 0,
+   "hasTable": true
+  },
+  {
+   "rawName": "【廃止】鍛冶王、ヒョルド（反復）",
+   "region": "サンスル",
+   "section": "サンスル (モーエン河下側)",
+   "sourcePageId": "0e2145c7438230af633359bb",
+   "sourceUrl": "https://talewiki.com/?Quest/%A5%B5%A5%F3%A5%B9%A5%EB",
+   "freshness": "資料（精度：高）",
+   "reach": "汎用",
+   "abolished": true,
+   "repeatable": true,
+   "nameMinLevel": null,
+   "annotation": null,
+   "name": "鍛冶王、ヒョルド",
+   "stepsText": "装備システムの「進化」から真・シエナ武器を作成するように変更。必要な材料は武器作成を参照",
+   "steps": [
+    "装備システムの「進化」から真・シエナ武器を作成するように変更。必要な材料は武器作成を参照"
+   ],
+   "minLevel": null,
+   "requiredItems": [],
+   "rewardSeed": null,
+   "rewardExp": null,
+   "extraText": [],
+   "extraTableCount": 0,
+   "hasTable": true
+  },
+  {
+   "rawName": "料理スキルクエスト（１）",
+   "region": "サンスル",
+   "section": "サンスル (モーエン河上側)",
+   "sourcePageId": "0e2145c7438230af633359bb",
+   "sourceUrl": "https://talewiki.com/?Quest/%A5%B5%A5%F3%A5%B9%A5%EB",
+   "freshness": "資料（精度：高）",
+   "reach": "汎用",
+   "abolished": false,
+   "repeatable": false,
+   "nameMinLevel": null,
+   "annotation": null,
+   "name": "料理スキルクエスト（１）",
+   "condition": "Lv40以上",
+   "supplement": "四味仙霊芝草 ＝ 古臭いキノコx1、ビターソースx1、精製された炭x1を料理（SLv5） 古臭いキノコはペットフードボックス（レベル２）から、精製された炭はビターソースを1個ずつ 作成して低確率で入手",
+   "stepsText": "エクメック(旅館)からクエストを受ける四味仙霊芝草x5を渡す。＜料理素材＞ 古臭いキノコx5,精製された炭x5,リバイブパウダーx5,ワインx5,牛乳x5,ココアx15＜レ シ ピ＞ 四味仙霊芝草,ビターソース,ワインペースト,ワインソース,チョコソース,チョコ",
+   "itemsText": "四味仙霊芝草x5",
+   "rewardText": "経験値5,000",
+   "steps": [
+    "エクメック(旅館)からクエストを受ける四味仙霊芝草x5を渡す。＜料理素材＞ 古臭いキノコx5,精製された炭x5,リバイブパウダーx5,ワインx5,牛乳x5,ココアx15＜レ シ ピ＞ 四味仙霊芝草,ビターソース,ワインペースト,ワインソース,チョコソース,チョコ"
+   ],
+   "minLevel": 40,
+   "requiredItems": [
+    {
+     "name": "四味仙霊芝草",
+     "quantity": "5",
+     "note": null,
+     "itemId": null,
+     "raw": "四味仙霊芝草x5"
+    }
+   ],
+   "rewardSeed": null,
+   "rewardExp": 5000,
+   "extraText": [],
+   "extraTableCount": 0,
+   "hasTable": true
+  },
+  {
+   "rawName": "料理スキルクエスト(2)",
+   "region": "サンスル",
+   "section": "サンスル (モーエン河上側)",
+   "sourcePageId": "0e2145c7438230af633359bb",
+   "sourceUrl": "https://talewiki.com/?Quest/%A5%B5%A5%F3%A5%B9%A5%EB",
+   "freshness": "資料（精度：高）",
+   "reach": "汎用",
+   "abolished": false,
+   "repeatable": false,
+   "nameMinLevel": null,
+   "annotation": null,
+   "name": "料理スキルクエスト(2)",
+   "condition": "Lv40以上\nクエスト「料理スキルクエスト（1)」達成後\n報酬の特大野菜サラダは他のクエスト「新妻の不安を取り除く」で使えます",
+   "supplement": "水仙=精霊の森で採取 オリーブ油=エクメックから購入 マスタード=料理\nペットの卵ボックス(栄養)からポイズンゼリーと蜂蜜を入手できます\n材料の水仙が採集Lv6アイテムのため、他人から買うかデリンセヒルへの侵入（Lv205以上）が必要になります",
+   "stepsText": "①エクメック(旅館)からクエストを受ける\n②エクメックに水仙x5 オリーブ油x5 マスタードx5をわたす （報酬：料理スキルLv6、特大野菜サラダ、⇒特大野菜サラダ） ＜料理素材＞ 蜂蜜x15,ポイズンゼリーx15 ＜レ シ ピ＞ マスタード（濃縮蜂蜜＋ポイズンゼリー）",
+   "itemsText": "水仙x5 オリーブ油x5 マスタードx5",
+   "rewardText": "料理スキルLv6、特大野菜サラダ、⇒特大野菜サラダ",
+   "steps": [
+    "①エクメック(旅館)からクエストを受ける",
+    "②エクメックに水仙x5 オリーブ油x5 マスタードx5をわたす （報酬：料理スキルLv6、特大野菜サラダ、⇒特大野菜サラダ） ＜料理素材＞ 蜂蜜x15,ポイズンゼリーx15 ＜レ シ ピ＞ マスタード（濃縮蜂蜜＋ポイズンゼリー）"
+   ],
+   "minLevel": 40,
+   "requiredItems": [
+    {
+     "name": "水仙x5 オリーブ油x5 マスタード",
+     "quantity": "5",
+     "note": null,
+     "itemId": null,
+     "raw": "水仙x5 オリーブ油x5 マスタードx5"
+    }
+   ],
+   "rewardSeed": null,
+   "rewardExp": null,
+   "extraText": [],
+   "extraTableCount": 0,
+   "hasTable": true
+  },
+  {
+   "rawName": "サンスルの珍味",
+   "region": "サンスル",
+   "section": "サンスル (モーエン河上側)",
+   "sourcePageId": "0e2145c7438230af633359bb",
+   "sourceUrl": "https://talewiki.com/?Quest/%A5%B5%A5%F3%A5%B9%A5%EB",
+   "freshness": "資料（精度：高）",
+   "reach": "汎用",
+   "abolished": false,
+   "repeatable": false,
+   "nameMinLevel": null,
+   "annotation": null,
+   "name": "サンスルの珍味",
+   "condition": "Lv150以上\nクエスト「料理スキルクエスト(2)」達成後",
+   "supplement": "甲殻カタツムリは岩石高原で釣りをすると釣れます。餌はユペルから擬似餌を買う",
+   "stepsText": "①エクメック(旅館)からクエストを受ける\n②エクメックに甲殻カタツムリx5をわたす （報酬：5,000exp、⇒エスカルゴ)",
+   "itemsText": "甲殻カタツムリx5",
+   "rewardText": "5,000exp、⇒エスカルゴ",
+   "steps": [
+    "①エクメック(旅館)からクエストを受ける",
+    "②エクメックに甲殻カタツムリx5をわたす （報酬：5,000exp、⇒エスカルゴ)"
+   ],
+   "minLevel": 150,
+   "requiredItems": [
+    {
+     "name": "甲殻カタツムリ",
+     "quantity": "5",
+     "note": null,
+     "itemId": null,
+     "raw": "甲殻カタツムリx5"
+    }
+   ],
+   "rewardSeed": null,
+   "rewardExp": null,
+   "extraText": [],
+   "extraTableCount": 0,
+   "hasTable": true
+  },
+  {
+   "rawName": "採集スキルクエスト",
+   "region": "サンスル",
+   "section": "サンスル (モーエン河上側)",
+   "sourcePageId": "0e2145c7438230af633359bb",
+   "sourceUrl": "https://talewiki.com/?Quest/%A5%B5%A5%F3%A5%B9%A5%EB",
+   "freshness": "資料（精度：高）",
+   "reach": "汎用",
+   "abolished": false,
+   "repeatable": false,
+   "nameMinLevel": null,
+   "annotation": null,
+   "name": "採集スキルクエスト",
+   "condition": "Lv40以上",
+   "supplement": "石鹸の木は岩石高原に、洞窟苔はデリンセヒルに生えている。",
+   "stepsText": "シャフメ（花屋[アネモネ](460,260)）クエストを受ける石鹸の木x5、洞窟苔x5を渡す。",
+   "itemsText": "石鹸の木x5、洞窟苔x5",
+   "rewardText": "経験値5,000、採集スキルレベル６",
+   "steps": [
+    "シャフメ（花屋[アネモネ](460,260)）クエストを受ける石鹸の木x5、洞窟苔x5を渡す。"
+   ],
+   "minLevel": 40,
+   "requiredItems": [
+    {
+     "name": "石鹸の木",
+     "quantity": "5",
+     "note": null,
+     "itemId": null,
+     "raw": "石鹸の木x5"
+    },
+    {
+     "name": "洞窟苔",
+     "quantity": "5",
+     "note": null,
+     "itemId": null,
+     "raw": "洞窟苔x5"
+    }
+   ],
+   "rewardSeed": null,
+   "rewardExp": 5000,
+   "extraText": [],
+   "extraTableCount": 0,
+   "hasTable": true
+  },
+  {
+   "rawName": "その女（反復）",
+   "region": "サンスル",
+   "section": "サンスル (モーエン河上側)",
+   "sourcePageId": "0e2145c7438230af633359bb",
+   "sourceUrl": "https://talewiki.com/?Quest/%A5%B5%A5%F3%A5%B9%A5%EB",
+   "freshness": "資料（精度：高）",
+   "reach": "汎用",
+   "abolished": false,
+   "repeatable": true,
+   "nameMinLevel": null,
+   "annotation": null,
+   "name": "その女",
+   "condition": "Lv40以上\nQuest「神の都”サンスル”」達成後",
+   "supplement": "隣の旅館のエクメックがケーキと珈琲を販売しています",
+   "stepsText": "カイセリ(380,140)からクエストを受ける。コーヒーx1、クリームケーキx1を渡す。",
+   "itemsText": "コーヒー、クリームケーキ",
+   "rewardText": "経験値6,694、カイセリの好感度1,000UP",
+   "steps": [
+    "カイセリ(380,140)からクエストを受ける。コーヒーx1、クリームケーキx1を渡す。"
+   ],
+   "minLevel": 40,
+   "requiredItems": [
+    {
+     "name": "コーヒー",
+     "quantity": null,
+     "note": null,
+     "itemId": "c057d5a574fd6d7d0b627302",
+     "raw": "コーヒー"
+    },
+    {
+     "name": "クリームケーキ",
+     "quantity": null,
+     "note": null,
+     "itemId": "698ca2bcc522e13ca5974d3c",
+     "raw": "クリームケーキ"
+    }
+   ],
+   "rewardSeed": null,
+   "rewardExp": 6694,
+   "extraText": [],
+   "extraTableCount": 0,
+   "hasTable": true
+  },
+  {
+   "rawName": "気難しい彼女の趣向（反復）",
+   "region": "サンスル",
+   "section": "サンスル (モーエン河上側)",
+   "sourcePageId": "0e2145c7438230af633359bb",
+   "sourceUrl": "https://talewiki.com/?Quest/%A5%B5%A5%F3%A5%B9%A5%EB",
+   "freshness": "資料（精度：高）",
+   "reach": "汎用",
+   "abolished": false,
+   "repeatable": true,
+   "nameMinLevel": null,
+   "annotation": null,
+   "name": "気難しい彼女の趣向",
+   "condition": "Lv40?以上\nQuest「その女」達成後",
+   "supplement": "表記のハーブココナッツパイと違う",
+   "stepsText": "カイセリ(380,140)からクエストを受ける。ココアx1、チーズサンドx1を渡す。 (報酬：7,000exp、20,000seed）",
+   "itemsText": "ココアx1、チーズサンドx1",
+   "rewardText": "7,000exp、20,000seed",
+   "steps": [
+    "カイセリ(380,140)からクエストを受ける。ココアx1、チーズサンドx1を渡す。 (報酬：7,000exp、20,000seed）"
+   ],
+   "minLevel": null,
+   "requiredItems": [
+    {
+     "name": "ココア",
+     "quantity": "1",
+     "note": null,
+     "itemId": "ffe9830dc34108a829baed7a",
+     "raw": "ココアx1"
+    },
+    {
+     "name": "チーズサンド",
+     "quantity": "1",
+     "note": null,
+     "itemId": null,
+     "raw": "チーズサンドx1"
+    }
+   ],
+   "rewardSeed": 20000,
+   "rewardExp": null,
+   "extraText": [],
+   "extraTableCount": 0,
+   "hasTable": true
+  },
+  {
+   "rawName": "その男（反復）",
+   "region": "サンスル",
+   "section": "サンスル (モーエン河上側)",
+   "sourcePageId": "0e2145c7438230af633359bb",
+   "sourceUrl": "https://talewiki.com/?Quest/%A5%B5%A5%F3%A5%B9%A5%EB",
+   "freshness": "資料（精度：高）",
+   "reach": "汎用",
+   "abolished": false,
+   "repeatable": true,
+   "nameMinLevel": null,
+   "annotation": null,
+   "name": "その男",
+   "condition": "Lv40以上\nQuest「神の都”サンスル”」達成後",
+   "supplement": "同じ女性を5枚撮影してもかまいません",
+   "stepsText": "①センウク（噴水の左側）からクエストを受ける。⇒ センクウのカメラ取得②センウクのカメラをダブルクリックまたはクイックスロットから使用し、 サンスル内の女性NPCをクリックする（幼女不可、老婆可）③センウクにサンスル女性の写真x5を渡す⇒ センクウのカメラ返却",
+   "itemsText": "",
+   "rewardText": "経験値5,600、4,600seed、NPC好感度1000",
+   "steps": [
+    "①センウク（噴水の左側）からクエストを受ける。⇒ センクウのカメラ取得",
+    "②センウクのカメラをダブルクリックまたはクイックスロットから使用し、 サンスル内の女性NPCをクリックする（幼女不可、老婆可）",
+    "③センウクにサンスル女性の写真x5を渡す⇒ センクウのカメラ返却"
+   ],
+   "minLevel": 40,
+   "requiredItems": [],
+   "rewardSeed": 4600,
+   "rewardExp": 5600,
+   "extraText": [],
+   "extraTableCount": 0,
+   "hasTable": true
+  },
+  {
+   "rawName": "シティーボーイのしおり",
+   "region": "サンスル",
+   "section": "サンスル (モーエン河上側)",
+   "sourcePageId": "0e2145c7438230af633359bb",
+   "sourceUrl": "https://talewiki.com/?Quest/%A5%B5%A5%F3%A5%B9%A5%EB",
+   "freshness": "資料（精度：高）",
+   "reach": "汎用",
+   "abolished": false,
+   "repeatable": false,
+   "nameMinLevel": null,
+   "annotation": null,
+   "name": "シティーボーイのしおり",
+   "condition": "Lv150以上",
+   "supplement": "スミレは採集スキルレベル6必要",
+   "stepsText": "①センウク（噴水の左側）からクエストを受ける。②センウクにスミレx10を渡す。",
+   "itemsText": "スミレx10",
+   "rewardText": "経験値8,000、20,000SEED",
+   "steps": [
+    "①センウク（噴水の左側）からクエストを受ける。",
+    "②センウクにスミレx10を渡す。"
+   ],
+   "minLevel": 150,
+   "requiredItems": [
+    {
+     "name": "スミレ",
+     "quantity": "10",
+     "note": null,
+     "itemId": null,
+     "raw": "スミレx10"
+    }
+   ],
+   "rewardSeed": 20000,
+   "rewardExp": 8000,
+   "extraText": [],
+   "extraTableCount": 0,
+   "hasTable": true
+  },
+  {
+   "rawName": "しおり収集（反復）",
+   "region": "サンスル",
+   "section": "サンスル (モーエン河上側)",
+   "sourcePageId": "0e2145c7438230af633359bb",
+   "sourceUrl": "https://talewiki.com/?Quest/%A5%B5%A5%F3%A5%B9%A5%EB",
+   "freshness": "資料（精度：高）",
+   "reach": "汎用",
+   "abolished": false,
+   "repeatable": true,
+   "nameMinLevel": null,
+   "annotation": null,
+   "name": "しおり収集",
+   "condition": "Lv150以上\nQuest「シティーボーイのしおり」達成後",
+   "supplement": "野生チューリップは精霊の森にて採集スキルレベル5、黄金クローバーはデリンセヒル(一般フィールド)にて採集スキルレベル6必要",
+   "stepsText": "①センウク（噴水の左側）からクエストを受ける。②センウクに野生チューリップx5、黄金クローバーx5を渡す。",
+   "itemsText": "野生チューリップx5、黄金クローバーx5",
+   "rewardText": "経験値8,000、10,000SEED",
+   "steps": [
+    "①センウク（噴水の左側）からクエストを受ける。",
+    "②センウクに野生チューリップx5、黄金クローバーx5を渡す。"
+   ],
+   "minLevel": 150,
+   "requiredItems": [
+    {
+     "name": "野生チューリップ",
+     "quantity": "5",
+     "note": null,
+     "itemId": null,
+     "raw": "野生チューリップx5"
+    },
+    {
+     "name": "黄金クローバー",
+     "quantity": "5",
+     "note": null,
+     "itemId": null,
+     "raw": "黄金クローバーx5"
+    }
+   ],
+   "rewardSeed": 10000,
+   "rewardExp": 8000,
+   "extraText": [],
+   "extraTableCount": 0,
+   "hasTable": true
+  },
+  {
+   "rawName": "花好きアイシャ",
+   "region": "サンスル",
+   "section": "サンスル (モーエン河上側)",
+   "sourcePageId": "0e2145c7438230af633359bb",
+   "sourceUrl": "https://talewiki.com/?Quest/%A5%B5%A5%F3%A5%B9%A5%EB",
+   "freshness": "資料（精度：高）",
+   "reach": "汎用",
+   "abolished": false,
+   "repeatable": false,
+   "nameMinLevel": null,
+   "annotation": null,
+   "name": "花好きアイシャ",
+   "condition": "Lv150以上",
+   "supplement": "採集Ｌｖ６が必要",
+   "stepsText": "①アイシャ（花屋の左側）からクエストを受ける。②アイシャに水仙x10を渡す。",
+   "itemsText": "水仙x10",
+   "rewardText": "exp7,000、アイシャ好感度500up",
+   "steps": [
+    "①アイシャ（花屋の左側）からクエストを受ける。",
+    "②アイシャに水仙x10を渡す。"
+   ],
+   "minLevel": 150,
+   "requiredItems": [
+    {
+     "name": "水仙",
+     "quantity": "10",
+     "note": null,
+     "itemId": null,
+     "raw": "水仙x10"
+    }
+   ],
+   "rewardSeed": null,
+   "rewardExp": null,
+   "extraText": [],
+   "extraTableCount": 0,
+   "hasTable": true
+  },
+  {
+   "rawName": "水仙の花言葉(1)",
+   "region": "サンスル",
+   "section": "サンスル (モーエン河上側)",
+   "sourcePageId": "0e2145c7438230af633359bb",
+   "sourceUrl": "https://talewiki.com/?Quest/%A5%B5%A5%F3%A5%B9%A5%EB",
+   "freshness": "資料（精度：高）",
+   "reach": "汎用",
+   "abolished": false,
+   "repeatable": false,
+   "nameMinLevel": null,
+   "annotation": null,
+   "name": "水仙の花言葉(1)",
+   "condition": "Lv150以上\nQuest「花好きアイシャ」達成後",
+   "supplement": "",
+   "stepsText": "①アイシャ（花屋の左側）からクエストを受ける。②ヘリエル（ヘリエルの家）にてクエストを終了させる。",
+   "itemsText": "なし",
+   "rewardText": "exp8,000",
+   "steps": [
+    "①アイシャ（花屋の左側）からクエストを受ける。",
+    "②ヘリエル（ヘリエルの家）にてクエストを終了させる。"
+   ],
+   "minLevel": 150,
+   "requiredItems": [],
+   "rewardSeed": null,
+   "rewardExp": null,
+   "extraText": [],
+   "extraTableCount": 0,
+   "hasTable": true
+  },
+  {
+   "rawName": "花屋のお嬢さん",
+   "region": "サンスル",
+   "section": "サンスル (モーエン河上側)",
+   "sourcePageId": "0e2145c7438230af633359bb",
+   "sourceUrl": "https://talewiki.com/?Quest/%A5%B5%A5%F3%A5%B9%A5%EB",
+   "freshness": "資料（精度：高）",
+   "reach": "汎用",
+   "abolished": false,
+   "repeatable": false,
+   "nameMinLevel": null,
+   "annotation": null,
+   "name": "花屋のお嬢さん",
+   "condition": "Lv215以上\nQuest「神の都”サンスル”」達成後？",
+   "supplement": "",
+   "stepsText": "①カイナック（花屋の左側）からクエストを受ける。②シャフメ（花屋）にてクエストを終了させる。",
+   "itemsText": "なし",
+   "rewardText": "exp16,339",
+   "steps": [
+    "①カイナック（花屋の左側）からクエストを受ける。",
+    "②シャフメ（花屋）にてクエストを終了させる。"
+   ],
+   "minLevel": 215,
+   "requiredItems": [],
+   "rewardSeed": null,
+   "rewardExp": null,
+   "extraText": [],
+   "extraTableCount": 0,
+   "hasTable": true
+  },
+  {
+   "rawName": "彼女の好きなモノ？",
+   "region": "サンスル",
+   "section": "サンスル (モーエン河上側)",
+   "sourcePageId": "0e2145c7438230af633359bb",
+   "sourceUrl": "https://talewiki.com/?Quest/%A5%B5%A5%F3%A5%B9%A5%EB",
+   "freshness": "資料（精度：高）",
+   "reach": "汎用",
+   "abolished": false,
+   "repeatable": false,
+   "nameMinLevel": null,
+   "annotation": null,
+   "name": "彼女の好きなモノ？",
+   "condition": "Lv215以上\nQuest「花屋のお嬢さん」達成後",
+   "supplement": "",
+   "stepsText": "①シャフメ（花屋）からクエストを受ける。②シャフメに精霊花x3を渡す。",
+   "itemsText": "精霊花x3",
+   "rewardText": "exp20,226、40,000seed",
+   "steps": [
+    "①シャフメ（花屋）からクエストを受ける。",
+    "②シャフメに精霊花x3を渡す。"
+   ],
+   "minLevel": 215,
+   "requiredItems": [
+    {
+     "name": "精霊花",
+     "quantity": "3",
+     "note": null,
+     "itemId": null,
+     "raw": "精霊花x3"
+    }
+   ],
+   "rewardSeed": 40000,
+   "rewardExp": null,
+   "extraText": [],
+   "extraTableCount": 0,
+   "hasTable": true
+  },
+  {
+   "rawName": "ストーカーなんかじゃない",
+   "region": "サンスル",
+   "section": "サンスル (モーエン河上側)",
+   "sourcePageId": "0e2145c7438230af633359bb",
+   "sourceUrl": "https://talewiki.com/?Quest/%A5%B5%A5%F3%A5%B9%A5%EB",
+   "freshness": "資料（精度：高）",
+   "reach": "汎用",
+   "abolished": false,
+   "repeatable": false,
+   "nameMinLevel": null,
+   "annotation": null,
+   "name": "ストーカーなんかじゃない",
+   "condition": "Lv215以上\nQuest「彼女の好きなモノ？」達成後",
+   "supplement": "赤いチューリップは花屋で買うことができます",
+   "stepsText": "①カイナック(455,225)からクエストをうける\n②カイナックにてクエストを終了させる 赤いチューリップx1をわたす （報酬 : 20,226exp、40,000seed）",
+   "itemsText": "赤いチューリップx1",
+   "rewardText": "20,226exp、40,000seed",
+   "steps": [
+    "①カイナック(455,225)からクエストをうける",
+    "②カイナックにてクエストを終了させる 赤いチューリップx1をわたす （報酬 : 20,226exp、40,000seed）"
+   ],
+   "minLevel": 215,
+   "requiredItems": [
+    {
+     "name": "赤いチューリップ",
+     "quantity": "1",
+     "note": null,
+     "itemId": null,
+     "raw": "赤いチューリップx1"
+    }
+   ],
+   "rewardSeed": 40000,
+   "rewardExp": null,
+   "extraText": [],
+   "extraTableCount": 0,
+   "hasTable": true
+  },
+  {
+   "rawName": "赤いチューリップの花言葉（反復）",
+   "region": "サンスル",
+   "section": "サンスル (モーエン河上側)",
+   "sourcePageId": "0e2145c7438230af633359bb",
+   "sourceUrl": "https://talewiki.com/?Quest/%A5%B5%A5%F3%A5%B9%A5%EB",
+   "freshness": "資料（精度：高）",
+   "reach": "汎用",
+   "abolished": false,
+   "repeatable": true,
+   "nameMinLevel": null,
+   "annotation": null,
+   "name": "赤いチューリップの花言葉",
+   "condition": "Lv215以上\nクエスト「ストーカーなんかじゃない」達成後",
+   "supplement": "赤いチューリップは花屋で買うことができます",
+   "stepsText": "①カイナック(455,225)からクエストをうける\n②カイナックにてクエストを終了させる 赤いチューリップx1をわたす （報酬 : 17,606exp、32,000seed、好感度1,000UP）",
+   "itemsText": "赤いチューリップx1",
+   "rewardText": "17,606exp、32,000seed、好感度1,000UP",
+   "steps": [
+    "①カイナック(455,225)からクエストをうける",
+    "②カイナックにてクエストを終了させる 赤いチューリップx1をわたす （報酬 : 17,606exp、32,000seed、好感度1,000UP）"
+   ],
+   "minLevel": 215,
+   "requiredItems": [
+    {
+     "name": "赤いチューリップ",
+     "quantity": "1",
+     "note": null,
+     "itemId": null,
+     "raw": "赤いチューリップx1"
+    }
+   ],
+   "rewardSeed": 32000,
+   "rewardExp": null,
+   "extraText": [],
+   "extraTableCount": 0,
+   "hasTable": true
+  },
+  {
+   "rawName": "先人のお手本",
+   "region": "サンスル",
+   "section": "サンスル (モーエン河上側)",
+   "sourcePageId": "0e2145c7438230af633359bb",
+   "sourceUrl": "https://talewiki.com/?Quest/%A5%B5%A5%F3%A5%B9%A5%EB",
+   "freshness": "資料（精度：高）",
+   "reach": "汎用",
+   "abolished": false,
+   "repeatable": false,
+   "nameMinLevel": null,
+   "annotation": null,
+   "name": "先人のお手本",
+   "condition": "Lv205以上",
+   "supplement": "",
+   "stepsText": "",
+   "itemsText": "",
+   "rewardText": "",
+   "steps": [],
+   "minLevel": 205,
+   "requiredItems": [],
+   "rewardSeed": null,
+   "rewardExp": null,
+   "extraText": [],
+   "extraTableCount": 0,
+   "hasTable": true
+  },
+  {
+   "rawName": "神秘の金貨（反復）",
+   "region": "サンスル",
+   "section": "サンスル (モーエン河上側)",
+   "sourcePageId": "0e2145c7438230af633359bb",
+   "sourceUrl": "https://talewiki.com/?Quest/%A5%B5%A5%F3%A5%B9%A5%EB",
+   "freshness": "資料（精度：高）",
+   "reach": "汎用",
+   "abolished": false,
+   "repeatable": true,
+   "nameMinLevel": null,
+   "annotation": null,
+   "name": "神秘の金貨",
+   "condition": "Lv40以上",
+   "supplement": "古い金貨をサンスル中央にある噴水の周りの泉に投げ入れると、以下の状態異常がランダムで1～3つ掛かる。・活力(スキルによるSP消費無し)：20分・集中(スキルの使用MPを20％軽減)：20分・高速(移動速度増加)：20分・加速(ディレイ減少)：20分・ブレス(ステータス10％増加)：20分・カウンター(被ダメージの1/2を反撃)：10分・リバイバル(1度だけ気絶から自動回復)：10分・エンチャント電撃(攻撃に感電効果)：10分・シルフウィンド(移動速度＋回避率増加)：5分",
+   "stepsText": "タコズ（中央の釣り男）からクエストを受け、終了させる。",
+   "itemsText": "なし",
+   "rewardText": "古い金貨",
+   "steps": [
+    "タコズ（中央の釣り男）からクエストを受け、終了させる。"
+   ],
+   "minLevel": 40,
+   "requiredItems": [],
+   "rewardSeed": null,
+   "rewardExp": null,
+   "extraText": [],
+   "extraTableCount": 0,
+   "hasTable": true
+  },
+  {
+   "rawName": "妻の愚痴",
+   "region": "サンスル",
+   "section": "サンスル (モーエン河上側)",
+   "sourcePageId": "0e2145c7438230af633359bb",
+   "sourceUrl": "https://talewiki.com/?Quest/%A5%B5%A5%F3%A5%B9%A5%EB",
+   "freshness": "資料（精度：高）",
+   "reach": "汎用",
+   "abolished": false,
+   "repeatable": false,
+   "nameMinLevel": null,
+   "annotation": null,
+   "name": "妻の愚痴",
+   "condition": "Lv40以上",
+   "supplement": "",
+   "stepsText": "①タコズからクエストを受ける②大きな魚x5を持って行く",
+   "itemsText": "大きな魚x5",
+   "rewardText": "経験値5,000、タコズの好感度500UP",
+   "steps": [
+    "①タコズからクエストを受ける",
+    "②大きな魚x5を持って行く"
+   ],
+   "minLevel": 40,
+   "requiredItems": [
+    {
+     "name": "大きな魚",
+     "quantity": "5",
+     "note": null,
+     "itemId": null,
+     "raw": "大きな魚x5"
+    }
+   ],
+   "rewardSeed": null,
+   "rewardExp": 5000,
+   "extraText": [],
+   "extraTableCount": 0,
+   "hasTable": true
+  },
+  {
+   "rawName": "間欠泉に住む生物",
+   "region": "サンスル",
+   "section": "サンスル (モーエン河上側)",
+   "sourcePageId": "0e2145c7438230af633359bb",
+   "sourceUrl": "https://talewiki.com/?Quest/%A5%B5%A5%F3%A5%B9%A5%EB",
+   "freshness": "資料（精度：高）",
+   "reach": "汎用",
+   "abolished": false,
+   "repeatable": false,
+   "nameMinLevel": null,
+   "annotation": null,
+   "name": "間欠泉に住む生物",
+   "condition": "Lv150以上",
+   "supplement": "[岩石高原(1),(2)]の大きめの水のあるクレータ（間欠泉）にてどちらも釣れる釣り餌はサンスルの魚屋ユぺルの疑似餌のみ有効(課金餌は確認なし)",
+   "stepsText": "①レベント(噴水付近)からクエストを受ける②アツアツ魚x1、幽霊くらげx1を持って行く",
+   "itemsText": "アツアツ魚x1、幽霊くらげx1",
+   "rewardText": "経験値6,000,好感度500",
+   "steps": [
+    "①レベント(噴水付近)からクエストを受ける",
+    "②アツアツ魚x1、幽霊くらげx1を持って行く"
+   ],
+   "minLevel": 150,
+   "requiredItems": [
+    {
+     "name": "アツアツ魚",
+     "quantity": "1",
+     "note": null,
+     "itemId": null,
+     "raw": "アツアツ魚x1"
+    },
+    {
+     "name": "幽霊くらげ",
+     "quantity": "1",
+     "note": null,
+     "itemId": null,
+     "raw": "幽霊くらげx1"
+    }
+   ],
+   "rewardSeed": null,
+   "rewardExp": 6000,
+   "extraText": [],
+   "extraTableCount": 0,
+   "hasTable": true
+  },
+  {
+   "rawName": "神秘なホタル(反復)",
+   "region": "サンスル",
+   "section": "サンスル (モーエン河上側)",
+   "sourcePageId": "0e2145c7438230af633359bb",
+   "sourceUrl": "https://talewiki.com/?Quest/%A5%B5%A5%F3%A5%B9%A5%EB",
+   "freshness": "資料（精度：高）",
+   "reach": "汎用",
+   "abolished": false,
+   "repeatable": true,
+   "nameMinLevel": null,
+   "annotation": null,
+   "name": "神秘なホタル",
+   "condition": "Lv215以上\nQuest「神の都”サンスル”」達成後",
+   "supplement": "クエスト受諾後に、ホタルを捕獲できます",
+   "stepsText": "①セビヨル（噴水中央(430,210))からクエストをうける\n②精霊の森(2)(900，1000)にいるホタルをクリックして5匹捕まえる\n③セビヨルにてクエストを終了させる （報酬：経験値18,710、セビヨルの好感度1,000UP）",
+   "itemsText": "なし",
+   "rewardText": "経験値18,710、セビヨルの好感度1,000UP",
+   "steps": [
+    "①セビヨル（噴水中央(430,210))からクエストをうける",
+    "②精霊の森(2)(900，1000)にいるホタルをクリックして5匹捕まえる",
+    "③セビヨルにてクエストを終了させる （報酬：経験値18,710、セビヨルの好感度1,000UP）"
+   ],
+   "minLevel": 215,
+   "requiredItems": [],
+   "rewardSeed": null,
+   "rewardExp": 18710,
+   "extraText": [],
+   "extraTableCount": 0,
+   "hasTable": true
+  },
+  {
+   "rawName": "魚の骨コレクション",
+   "region": "サンスル",
+   "section": "サンスル (モーエン河上側)",
+   "sourcePageId": "0e2145c7438230af633359bb",
+   "sourceUrl": "https://talewiki.com/?Quest/%A5%B5%A5%F3%A5%B9%A5%EB",
+   "freshness": "資料（精度：高）",
+   "reach": "汎用",
+   "abolished": false,
+   "repeatable": false,
+   "nameMinLevel": null,
+   "annotation": null,
+   "name": "魚の骨コレクション",
+   "condition": "Lv150以上",
+   "supplement": "",
+   "stepsText": "①ユぺル([魚屋]赤鮭（405,275付近))からクエストを受ける\n②鉄甲鮫x1、アツアツ魚x1を持っていく",
+   "itemsText": "鉄甲鮫x1、アツアツ魚x1",
+   "rewardText": "経験値9,000、25,000SEED",
+   "steps": [
+    "①ユぺル([魚屋]赤鮭（405,275付近))からクエストを受ける",
+    "②鉄甲鮫x1、アツアツ魚x1を持っていく"
+   ],
+   "minLevel": 150,
+   "requiredItems": [
+    {
+     "name": "鉄甲鮫",
+     "quantity": "1",
+     "note": null,
+     "itemId": null,
+     "raw": "鉄甲鮫x1"
+    },
+    {
+     "name": "アツアツ魚",
+     "quantity": "1",
+     "note": null,
+     "itemId": null,
+     "raw": "アツアツ魚x1"
+    }
+   ],
+   "rewardSeed": 25000,
+   "rewardExp": 9000,
+   "extraText": [],
+   "extraTableCount": 0,
+   "hasTable": true
+  },
+  {
+   "rawName": "アシュルの金庫",
+   "region": "サンスル",
+   "section": "サンスル (モーエン河上側)",
+   "sourcePageId": "0e2145c7438230af633359bb",
+   "sourceUrl": "https://talewiki.com/?Quest/%A5%B5%A5%F3%A5%B9%A5%EB",
+   "freshness": "資料（精度：高）",
+   "reach": "汎用",
+   "abolished": false,
+   "repeatable": false,
+   "nameMinLevel": null,
+   "annotation": null,
+   "name": "アシュルの金庫",
+   "condition": "Quest Lv215",
+   "supplement": "レベル205以上でアシュルの金庫とサンスルワープカードを自動的に入手（ver.7.32 遠隔クエからスタート）",
+   "stepsText": "①アシュル（サンスル490.190）でクエストを受ける②アシュルからQuest「最前線の状況」を受託する。終了している場合は不要③アシュルでクエストを終了させる(アシュルの金庫を消費)",
+   "itemsText": "アシュルの金庫",
+   "rewardText": "500,000seed",
+   "steps": [
+    "①アシュル（サンスル490.190）でクエストを受ける",
+    "②アシュルからQuest「最前線の状況」を受託する。終了している場合は不要",
+    "③アシュルでクエストを終了させる(アシュルの金庫を消費)"
+   ],
+   "minLevel": null,
+   "requiredItems": [
+    {
+     "name": "アシュルの金庫",
+     "quantity": null,
+     "note": null,
+     "itemId": null,
+     "raw": "アシュルの金庫"
+    }
+   ],
+   "rewardSeed": 500000,
+   "rewardExp": null,
+   "extraText": [],
+   "extraTableCount": 0,
+   "hasTable": true
+  },
+  {
+   "rawName": "最前線の状況",
+   "region": "サンスル",
+   "section": "サンスル (モーエン河上側)",
+   "sourcePageId": "0e2145c7438230af633359bb",
+   "sourceUrl": "https://talewiki.com/?Quest/%A5%B5%A5%F3%A5%B9%A5%EB",
+   "freshness": "資料（精度：高）",
+   "reach": "汎用",
+   "abolished": false,
+   "repeatable": false,
+   "nameMinLevel": null,
+   "annotation": null,
+   "name": "最前線の状況",
+   "stepsText": "デリンセヒル進入クエスト。詳細は岩石高原を参照",
+   "steps": [
+    "デリンセヒル進入クエスト。詳細は岩石高原を参照"
+   ],
+   "minLevel": null,
+   "requiredItems": [],
+   "rewardSeed": null,
+   "rewardExp": null,
+   "extraText": [],
+   "extraTableCount": 0,
+   "hasTable": true
+  },
+  {
+   "rawName": "勇士の勲章交換",
+   "region": "サンスル",
+   "section": "サンスル (モーエン河上側)",
+   "sourcePageId": "0e2145c7438230af633359bb",
+   "sourceUrl": "https://talewiki.com/?Quest/%A5%B5%A5%F3%A5%B9%A5%EB",
+   "freshness": "資料（精度：高）",
+   "reach": "汎用",
+   "abolished": false,
+   "repeatable": false,
+   "nameMinLevel": null,
+   "annotation": null,
+   "name": "勇士の勲章交換",
+   "stepsText": "勇士の勲章による報酬交換クエスト。勲章交換を参照",
+   "steps": [
+    "勇士の勲章による報酬交換クエスト。勲章交換を参照"
+   ],
+   "minLevel": null,
+   "requiredItems": [],
+   "rewardSeed": null,
+   "rewardExp": null,
+   "extraText": [],
+   "extraTableCount": 0,
+   "hasTable": true
+  },
+  {
+   "rawName": "守護者の勲章交換",
+   "region": "サンスル",
+   "section": "サンスル (モーエン河上側)",
+   "sourcePageId": "0e2145c7438230af633359bb",
+   "sourceUrl": "https://talewiki.com/?Quest/%A5%B5%A5%F3%A5%B9%A5%EB",
+   "freshness": "資料（精度：高）",
+   "reach": "汎用",
+   "abolished": false,
+   "repeatable": false,
+   "nameMinLevel": null,
+   "annotation": null,
+   "name": "守護者の勲章交換",
+   "stepsText": "守護者の勲章による報酬交換クエスト。勲章交換を参照",
+   "steps": [
+    "守護者の勲章による報酬交換クエスト。勲章交換を参照"
+   ],
+   "minLevel": null,
+   "requiredItems": [],
+   "rewardSeed": null,
+   "rewardExp": null,
+   "extraText": [],
+   "extraTableCount": 0,
+   "hasTable": true
+  },
+  {
+   "rawName": "特殊な薬品(反復)",
+   "region": "サンスル",
+   "section": "サン・パシアドル神殿",
+   "sourcePageId": "0e2145c7438230af633359bb",
+   "sourceUrl": "https://talewiki.com/?Quest/%A5%B5%A5%F3%A5%B9%A5%EB",
+   "freshness": "資料（精度：高）",
+   "reach": "汎用",
+   "abolished": false,
+   "repeatable": true,
+   "nameMinLevel": null,
+   "annotation": null,
+   "name": "特殊な薬品",
+   "condition": "チャプター外伝クリア",
+   "supplement": "10回目以降は毎回追加報酬が貰える",
+   "stepsText": "①サン・パシアドル神殿[外部]NPC「ヘア」より受注可能。\n②亡霊草x10、地獄蔓x10、千年蕉x10、闇のカクテルx5、魔力強化剤(中)x3を渡す。",
+   "itemsText": "亡霊草x10、地獄蔓x10、千年蕉x10、闇のカクテルx5、魔力強化剤(中)x3",
+   "rewardText": "基本報酬：19,395exp 39,700seed\n10回目以降追加報酬：⇒陽月の霊薬 (レシピ・交換可能)",
+   "steps": [
+    "①サン・パシアドル神殿[外部]NPC「ヘア」より受注可能。",
+    "②亡霊草x10、地獄蔓x10、千年蕉x10、闇のカクテルx5、魔力強化剤(中)x3を渡す。"
+   ],
+   "minLevel": null,
+   "requiredItems": [
+    {
+     "name": "亡霊草",
+     "quantity": "10",
+     "note": null,
+     "itemId": "0d86741f7d0034ebfdff0e3e",
+     "raw": "亡霊草x10"
+    },
+    {
+     "name": "地獄蔓",
+     "quantity": "10",
+     "note": null,
+     "itemId": "fe12277c37d0078602dd760e",
+     "raw": "地獄蔓x10"
+    },
+    {
+     "name": "千年蕉",
+     "quantity": "10",
+     "note": null,
+     "itemId": "26bbe3002fca203dd4b5d325",
+     "raw": "千年蕉x10"
+    },
+    {
+     "name": "闇のカクテル",
+     "quantity": "5",
+     "note": null,
+     "itemId": "f7dc34746835b2ed4263ae7b",
+     "raw": "闇のカクテルx5"
+    },
+    {
+     "name": "魔力強化剤(中)",
+     "quantity": "3",
+     "note": null,
+     "itemId": "fcf1edb59af482871794fac0",
+     "raw": "魔力強化剤(中)x3"
+    }
+   ],
+   "rewardSeed": 39700,
+   "rewardExp": null,
+   "extraText": [],
+   "extraTableCount": 0,
+   "hasTable": true
+  },
+  {
+   "rawName": "【共通スキル】 キュアレイション/ディスペル",
+   "region": "サンスル",
+   "section": "サン・パシアドル神殿",
+   "sourcePageId": "0e2145c7438230af633359bb",
+   "sourceUrl": "https://talewiki.com/?Quest/%A5%B5%A5%F3%A5%B9%A5%EB",
+   "freshness": "資料（精度：高）",
+   "reach": "汎用",
+   "abolished": false,
+   "repeatable": false,
+   "nameMinLevel": null,
+   "annotation": null,
+   "name": "【共通スキル】 キュアレイション/ディスペル",
+   "condition": "チャプター外伝クリア",
+   "supplement": "「シルバースカル」の景品だったが、ver.5.50から習得方法を変更して再実装",
+   "stepsText": "サン・パシアドル神殿のノボデビチに話しかける｡",
+   "rewardText": "共通系スキル｢キュアレイション｣｢ディスペル｣",
+   "steps": [
+    "サン・パシアドル神殿のノボデビチに話しかける｡"
+   ],
+   "minLevel": null,
+   "requiredItems": [],
+   "rewardSeed": null,
+   "rewardExp": null,
+   "extraText": [],
+   "extraTableCount": 0,
+   "hasTable": true
+  },
+  {
+   "rawName": "白豆(ホワズ)の伯父",
+   "region": "龍泉郷",
+   "section": "龍泉郷",
+   "sourcePageId": "fb5370d43eb4866e8bb7ff00",
+   "sourceUrl": "https://talewiki.com/?Quest/%CE%B6%C0%F4%B6%BF",
+   "freshness": "資料（精度：高）",
+   "reach": "汎用",
+   "abolished": false,
+   "repeatable": false,
+   "nameMinLevel": null,
+   "annotation": null,
+   "name": "白豆(ホワズ)の伯父",
+   "condition": "なし",
+   "supplement": "Quest｢捕らわれし者｣を達成していなくても発生する｡\nダイエット薬の合成は､Lvが低いほど成功しやすくなります｡",
+   "stepsText": "①白豆(ホワズ《茶山大人の家の前》)に話しかける｡⇒ 手紙を入手｡\n②グリンズ(ナルビクの宿屋)に話しかける｡ ⇒ 手紙と海の幸ソーセージを獲得｡ 手紙を渡す｡\n③白豆(ホワズ)に話しかける｡ 手紙と海の幸ソーセージを渡す｡\n④白豆(ホワズ)にもう一度話しかける\n⑤グリンズ(ナルビク宿屋)に話し､ダイエット薬を渡す｡⇒ [手紙]を獲得｡ ﾀﾞｲｴｯﾄ薬⇒ﾌﾞﾙｰﾍﾞﾘｰx30､ﾚｯﾄﾞﾍﾞﾘｰx20､ﾎﾜｲﾄﾍﾞﾘｰx10､ﾎﾟｲｽﾞﾝｾﾞﾘｰx10合成する｡\n⑥白豆(ホワズ)に[手紙]を渡す",
+   "itemsText": "ダイエット薬",
+   "rewardText": "経験値 1,000+3,000､15,000seed",
+   "steps": [
+    "①白豆(ホワズ《茶山大人の家の前》)に話しかける｡⇒ 手紙を入手｡",
+    "②グリンズ(ナルビクの宿屋)に話しかける｡ ⇒ 手紙と海の幸ソーセージを獲得｡ 手紙を渡す｡",
+    "③白豆(ホワズ)に話しかける｡ 手紙と海の幸ソーセージを渡す｡",
+    "④白豆(ホワズ)にもう一度話しかける",
+    "⑤グリンズ(ナルビク宿屋)に話し､ダイエット薬を渡す｡⇒ [手紙]を獲得｡ ﾀﾞｲｴｯﾄ薬⇒ﾌﾞﾙｰﾍﾞﾘｰx30､ﾚｯﾄﾞﾍﾞﾘｰx20､ﾎﾜｲﾄﾍﾞﾘｰx10､ﾎﾟｲｽﾞﾝｾﾞﾘｰx10合成する｡",
+    "⑥白豆(ホワズ)に[手紙]を渡す"
+   ],
+   "minLevel": null,
+   "requiredItems": [
+    {
+     "name": "ダイエット薬",
+     "quantity": null,
+     "note": null,
+     "itemId": "ceda9261ff2ef964d0e785ba",
+     "raw": "ダイエット薬"
+    }
+   ],
+   "rewardSeed": 15000,
+   "rewardExp": 1000,
+   "extraText": [],
+   "extraTableCount": 0,
+   "hasTable": true
+  },
+  {
+   "rawName": "千枝(チエ)の金魚 (Lv40以上）",
+   "region": "龍泉郷",
+   "section": "龍泉郷",
+   "sourcePageId": "fb5370d43eb4866e8bb7ff00",
+   "sourceUrl": "https://talewiki.com/?Quest/%CE%B6%C0%F4%B6%BF",
+   "freshness": "資料（精度：高）",
+   "reach": "汎用",
+   "abolished": false,
+   "repeatable": false,
+   "nameMinLevel": 40,
+   "annotation": null,
+   "name": "千枝(チエ)の金魚",
+   "condition": "Lv40以上",
+   "supplement": "Quest｢捕らわれし者｣を達成していなくても発生する｡",
+   "stepsText": "龍泉郷に居る｢千枝｣に話しかける｡ サンドワームのエサx10を渡す｡",
+   "itemsText": "サンドワームのエサx10（流浪平原北東・レアドロップ）※Ver3.34～必要個数が30→10へ変更",
+   "rewardText": "経験値 5,000､20,000seed",
+   "steps": [
+    "龍泉郷に居る｢千枝｣に話しかける｡ サンドワームのエサx10を渡す｡"
+   ],
+   "minLevel": 40,
+   "requiredItems": [
+    {
+     "name": "サンドワームのエサx10（流浪平原北東・レアドロップ）※Ver3.34～必要個数が30→10へ変更",
+     "quantity": null,
+     "note": null,
+     "itemId": null,
+     "raw": "サンドワームのエサx10（流浪平原北東・レアドロップ）※Ver3.34～必要個数が30→10へ変更"
+    }
+   ],
+   "rewardSeed": 20000,
+   "rewardExp": 5000,
+   "extraText": [],
+   "extraTableCount": 0,
+   "hasTable": true
+  },
+  {
+   "rawName": "武器婆婆(ウキポポ)と賢威 （Lv70以上）",
+   "region": "龍泉郷",
+   "section": "龍泉郷",
+   "sourcePageId": "fb5370d43eb4866e8bb7ff00",
+   "sourceUrl": "https://talewiki.com/?Quest/%CE%B6%C0%F4%B6%BF",
+   "freshness": "資料（精度：高）",
+   "reach": "汎用",
+   "abolished": false,
+   "repeatable": false,
+   "nameMinLevel": 70,
+   "annotation": null,
+   "name": "武器婆婆(ウキポポ)と賢威",
+   "condition": "Lv70以上(開始レベルが40→70に変更されています）必要アイテムが減少しています",
+   "supplement": "Quest｢捕らわれし者｣を達成しなくても発生しました｡",
+   "stepsText": "①賢威(龍泉郷の武器商店)に話しかけ､収集依頼を受ける(1回目) 火血石x5,発火粉x5,竹筒x10を渡す｡\n②賢威に話し掛け､収集依頼を受ける(2回目) 溶けたロウソクx5,丈夫な布x10を渡す｡",
+   "itemsText": "火血石x5（紅玉の洞窟・スピケル）,発火粉x5（紅玉の洞窟・ボルケイノプラバ(強)）,竹筒x10,溶けたロウソクx5,丈夫な布x10",
+   "rewardText": "1回目: パッチキット中x2､経験値 5,000､2,000seed\n2回目: リペアキット小x1､経験値 10,000､3,000seed",
+   "steps": [
+    "①賢威(龍泉郷の武器商店)に話しかけ､収集依頼を受ける(1回目) 火血石x5,発火粉x5,竹筒x10を渡す｡",
+    "②賢威に話し掛け､収集依頼を受ける(2回目) 溶けたロウソクx5,丈夫な布x10を渡す｡"
+   ],
+   "minLevel": 70,
+   "requiredItems": [
+    {
+     "name": "火血石",
+     "quantity": "5",
+     "note": "紅玉の洞窟・スピケル",
+     "itemId": "9852e8e5f698ac8096840bb3",
+     "raw": "火血石x5（紅玉の洞窟・スピケル）"
+    },
+    {
+     "name": "発火粉x5（紅玉の洞窟・ボルケイノプラバ(強)）",
+     "quantity": null,
+     "note": null,
+     "itemId": null,
+     "raw": "発火粉x5（紅玉の洞窟・ボルケイノプラバ(強)）"
+    },
+    {
+     "name": "竹筒",
+     "quantity": "10",
+     "note": null,
+     "itemId": "b8daf3c9d02b3a491c94864b",
+     "raw": "竹筒x10"
+    },
+    {
+     "name": "溶けたロウソク",
+     "quantity": "5",
+     "note": null,
+     "itemId": "2802489b27e1eca3bc933d57",
+     "raw": "溶けたロウソクx5"
+    },
+    {
+     "name": "丈夫な布",
+     "quantity": "10",
+     "note": null,
+     "itemId": "905aae640b48f4f3ba211534",
+     "raw": "丈夫な布x10"
+    }
+   ],
+   "rewardSeed": 2000,
+   "rewardExp": 5000,
+   "extraText": [],
+   "extraTableCount": 0,
+   "hasTable": true
+  },
+  {
+   "rawName": "スペシャルチヂミ （Lv25以上）",
+   "region": "龍泉郷",
+   "section": "龍泉郷",
+   "sourcePageId": "fb5370d43eb4866e8bb7ff00",
+   "sourceUrl": "https://talewiki.com/?Quest/%CE%B6%C0%F4%B6%BF",
+   "freshness": "資料（精度：高）",
+   "reach": "汎用",
+   "abolished": false,
+   "repeatable": false,
+   "nameMinLevel": 25,
+   "annotation": null,
+   "name": "スペシャルチヂミ",
+   "condition": "Lv25以上",
+   "supplement": "ハニーパンを料理するために料理スキルLv1を要す",
+   "stepsText": "朱蘭(龍泉郷の酒場)に話し掛け､収集依頼を受ける｡ 竹筒x30､ハニーパンx20を渡す｡",
+   "itemsText": "竹筒x30､ハニーパンx20",
+   "rewardText": "スペシャルチヂミx5､経験値 3,500､25,000seed",
+   "steps": [
+    "朱蘭(龍泉郷の酒場)に話し掛け､収集依頼を受ける｡ 竹筒x30､ハニーパンx20を渡す｡"
+   ],
+   "minLevel": 25,
+   "requiredItems": [
+    {
+     "name": "竹筒",
+     "quantity": "30",
+     "note": null,
+     "itemId": "b8daf3c9d02b3a491c94864b",
+     "raw": "竹筒x30"
+    },
+    {
+     "name": "ハニーパン",
+     "quantity": "20",
+     "note": null,
+     "itemId": "60ebd8d1060a2890d3a07d1d",
+     "raw": "ハニーパンx20"
+    }
+   ],
+   "rewardSeed": 25000,
+   "rewardExp": 3500,
+   "extraText": [],
+   "extraTableCount": 0,
+   "hasTable": true
+  },
+  {
+   "rawName": "黄泉の名簿",
+   "region": "龍泉郷",
+   "section": "龍泉郷",
+   "sourcePageId": "fb5370d43eb4866e8bb7ff00",
+   "sourceUrl": "https://talewiki.com/?Quest/%CE%B6%C0%F4%B6%BF",
+   "freshness": "資料（精度：高）",
+   "reach": "汎用",
+   "abolished": false,
+   "repeatable": false,
+   "nameMinLevel": null,
+   "annotation": null,
+   "name": "黄泉の名簿",
+   "condition": "無し",
+   "stepsText": "①茶山(龍泉郷の茶山大人の家)に話しかける｡⇒ お餅を獲得｡\n②黄千(茶山大人の家の2階)にお餅を渡す｡ ※2階へは 1階の座標120,144 付近へ行くと移動します｡\n③巫人(ワープポイントの右側)に話しかけると寄付10,000SEEDを求められる｡\n④黄千に話しかける｡｢払いたくない｣と言われる｡\n⑤巫人に話しかける｡ 10,000Seedを渡す｡\n⑥黄千に話しかける｡\n⑦茶山に話しかける｡",
+   "itemsText": "10,000seed",
+   "rewardText": "迅速の実x3､20,000seed",
+   "steps": [
+    "①茶山(龍泉郷の茶山大人の家)に話しかける｡⇒ お餅を獲得｡",
+    "②黄千(茶山大人の家の2階)にお餅を渡す｡ ※2階へは 1階の座標120,144 付近へ行くと移動します｡",
+    "③巫人(ワープポイントの右側)に話しかけると寄付10,000SEEDを求められる｡",
+    "④黄千に話しかける｡｢払いたくない｣と言われる｡",
+    "⑤巫人に話しかける｡ 10,000Seedを渡す｡",
+    "⑥黄千に話しかける｡",
+    "⑦茶山に話しかける｡"
+   ],
+   "minLevel": null,
+   "requiredItems": [
+    {
+     "name": "10",
+     "quantity": null,
+     "note": null,
+     "itemId": null,
+     "raw": "10"
+    },
+    {
+     "name": "000seed",
+     "quantity": null,
+     "note": null,
+     "itemId": null,
+     "raw": "000seed"
+    }
+   ],
+   "rewardSeed": 20000,
+   "rewardExp": null,
+   "extraText": [],
+   "extraTableCount": 0,
+   "hasTable": true
+  },
+  {
+   "rawName": "意地悪ババアに花束を",
+   "region": "龍泉郷",
+   "section": "龍泉郷",
+   "sourcePageId": "fb5370d43eb4866e8bb7ff00",
+   "sourceUrl": "https://talewiki.com/?Quest/%CE%B6%C0%F4%B6%BF",
+   "freshness": "資料（精度：高）",
+   "reach": "汎用",
+   "abolished": false,
+   "repeatable": false,
+   "nameMinLevel": null,
+   "annotation": null,
+   "name": "意地悪ババアに花束を",
+   "condition": "Lv制限無し(5.28以降)\nVer5.28で新方式に移行",
+   "supplement": "Quest｢捕らわれし者｣を達成していなくても進行できます｡\nQuest｢採取習得｣が進行中でも発生します｡",
+   "stepsText": "1)瀬(龍泉郷の魔法商店)に話しかけ､依頼を受ける｡\n2)武器婆婆(龍泉郷の武器商店)に話しかける｡\n3)瀬に話しかけ､依頼を受ける｡⇒ ｢総合感冒薬｣を獲得\n4)武器婆婆に話しかけ､｢総合感冒薬｣を渡す｡\n5)瀬に話しかける｡(ここでアイテムスロット5以上空きが無いと進みません)",
+   "itemsText": "なし",
+   "rewardText": "万能薬x5､経験値 3,000",
+   "steps": [
+    "1)瀬(龍泉郷の魔法商店)に話しかけ､依頼を受ける｡",
+    "2)武器婆婆(龍泉郷の武器商店)に話しかける｡",
+    "3)瀬に話しかけ､依頼を受ける｡⇒ ｢総合感冒薬｣を獲得",
+    "4)武器婆婆に話しかけ､｢総合感冒薬｣を渡す｡",
+    "5)瀬に話しかける｡(ここでアイテムスロット5以上空きが無いと進みません)"
+   ],
+   "minLevel": null,
+   "requiredItems": [],
+   "rewardSeed": null,
+   "rewardExp": 3000,
+   "extraText": [],
+   "extraTableCount": 0,
+   "hasTable": true
+  },
+  {
+   "rawName": "栄光を夢見る者のためのメッセージ(反復)",
+   "region": "龍泉郷",
+   "section": "龍泉郷",
+   "sourcePageId": "fb5370d43eb4866e8bb7ff00",
+   "sourceUrl": "https://talewiki.com/?Quest/%CE%B6%C0%F4%B6%BF",
+   "freshness": "資料（精度：高）",
+   "reach": "汎用",
+   "abolished": false,
+   "repeatable": true,
+   "nameMinLevel": null,
+   "annotation": null,
+   "name": "栄光を夢見る者のためのメッセージ",
+   "condition": "Lv.60以上",
+   "supplement": "2012/02/22追加フリークエスト\nクエスト内容はランダムです。\n1日に1回だけ受諾可能です。\n紅玉の洞窟(1)から(2)への侵入はLv.70以上が必要です。Lv.70未満の場合はカーディフ フリマから転送してもらう必要があります。\n1度受諾した概要は何度キャンセルしても別の概要に替わることはありません。日時を跨いでも替わりません。別の概要で受けるには現在受諾している概要を達成する必要があります。",
+   "stepsText": "①龍泉郷クエスト掲示板に話しかける。\n②クエスト受諾後に下記の内容のクエストが1つ発生するので該当マップのモンスターを倒す。\n(1)地獄の門番(反復)Lv.64以上 紅玉の洞窟(2)でレッドウィッキド(弱)を20匹倒す。\n(2)竹森の巨体(反復)Lv.69以上 山麓の竹藪でブリーズミラクルを20匹倒す。\n(3)竹飽食者(反復)Lv.69以上 山麓の竹藪でピンキーミラクルを20匹倒す。\n(4)森を守る部隊(反復)Lv.69以上 ペナイン森(6)でシャベル上等兵を20匹倒す。\n(5)ウィングライザーの安息地(反復)Lv.69以上 水晶洞窟(2)でウィングライザーを20匹倒す。\n(6)二等兵生活の見本(反復)Lv.69以上 ペナイン森(6)でシクルレンサー二等兵を20匹倒す。\n(7)硬さの結晶体(反復)Lv.69以上 水晶洞窟(2)でクリスタルゴーレムを20匹倒す。",
+   "itemsText": "なし",
+   "rewardText": "②(1)経験値9,000、20,000Seed ②(2)経験地9,000、11,500Seed②(3)経験地9,000、11,500Seed ②(4)経験値11,700、8,500Seed②(5)経験値11,700、9,500Seed ②(6)経験値11,700、11,500Seed②(7)経験値11,700、13,000Seed",
+   "steps": [
+    "①龍泉郷クエスト掲示板に話しかける。",
+    "②クエスト受諾後に下記の内容のクエストが1つ発生するので該当マップのモンスターを倒す。",
+    "(1)地獄の門番(反復)Lv.64以上 紅玉の洞窟(2)でレッドウィッキド(弱)を20匹倒す。",
+    "(2)竹森の巨体(反復)Lv.69以上 山麓の竹藪でブリーズミラクルを20匹倒す。",
+    "(3)竹飽食者(反復)Lv.69以上 山麓の竹藪でピンキーミラクルを20匹倒す。",
+    "(4)森を守る部隊(反復)Lv.69以上 ペナイン森(6)でシャベル上等兵を20匹倒す。",
+    "(5)ウィングライザーの安息地(反復)Lv.69以上 水晶洞窟(2)でウィングライザーを20匹倒す。",
+    "(6)二等兵生活の見本(反復)Lv.69以上 ペナイン森(6)でシクルレンサー二等兵を20匹倒す。",
+    "(7)硬さの結晶体(反復)Lv.69以上 水晶洞窟(2)でクリスタルゴーレムを20匹倒す。"
+   ],
+   "minLevel": null,
+   "requiredItems": [],
+   "rewardSeed": 20000,
+   "rewardExp": 9000,
+   "extraText": [],
+   "extraTableCount": 0,
+   "hasTable": true
+  },
+  {
+   "rawName": "黄泉のお願い",
+   "region": "龍泉郷",
+   "section": "龍泉郷",
+   "sourcePageId": "fb5370d43eb4866e8bb7ff00",
+   "sourceUrl": "https://talewiki.com/?Quest/%CE%B6%C0%F4%B6%BF",
+   "freshness": "資料（精度：高）",
+   "reach": "汎用",
+   "abolished": false,
+   "repeatable": false,
+   "nameMinLevel": null,
+   "annotation": null,
+   "name": "黄泉のお願い",
+   "condition": "Lv制限なし\n黄泉への片道切符を所持していること",
+   "stepsText": "①黄泉への片道切符を持った状態で巫人(龍泉郷)に話しかける｡\n②黄千(茶山大人の家の2階)に話しかけると1回目のアイテムの収集依頼を受ける｡ 呪われた帽子x3､墓碑のかけらx10､妖華の笠x10を渡す｡\n②黄千に話しかけると2回目のアイテムの収集依頼を受ける(2回目は何度でも繰り返せます。)｡ 黄水の名簿x1 or 墓碑x3 or 妖華の飾りx3 のうちいずれか1種を渡す｡",
+   "itemsText": "呪われた帽子x3､墓碑のかけらx10､妖華の笠x10､ (黄水の名簿x1 or 墓碑x3 or 妖華の飾りx3 )のいずれか",
+   "rewardText": "1 回 目 ) 100,000Seed\n2回目以降) 黄水の名簿x1 → 回避のクッキーx5､30,000seed 墓碑x3 → 的中のプリンx5､50,000seed 妖華の飾りx3 → 疾風の薬草x5､50,000seed",
+   "steps": [
+    "①黄泉への片道切符を持った状態で巫人(龍泉郷)に話しかける｡",
+    "②黄千(茶山大人の家の2階)に話しかけると1回目のアイテムの収集依頼を受ける｡ 呪われた帽子x3､墓碑のかけらx10､妖華の笠x10を渡す｡",
+    "②黄千に話しかけると2回目のアイテムの収集依頼を受ける(2回目は何度でも繰り返せます。)｡ 黄水の名簿x1 or 墓碑x3 or 妖華の飾りx3 のうちいずれか1種を渡す｡"
+   ],
+   "minLevel": null,
+   "requiredItems": [
+    {
+     "name": "呪われた帽子",
+     "quantity": "3",
+     "note": null,
+     "itemId": "732381ad0381ff37b23bb740",
+     "raw": "呪われた帽子x3"
+    },
+    {
+     "name": "墓碑のかけら",
+     "quantity": "10",
+     "note": null,
+     "itemId": "ec188fc304876828ae685dd3",
+     "raw": "墓碑のかけらx10"
+    },
+    {
+     "name": "妖華の笠",
+     "quantity": "10",
+     "note": null,
+     "itemId": "d7a5edd280e71f1d872deb20",
+     "raw": "妖華の笠x10"
+    },
+    {
+     "name": "(黄水の名簿x1 or 墓碑x3 or 妖華の飾りx3 )のいずれか",
+     "quantity": null,
+     "note": null,
+     "itemId": null,
+     "raw": "(黄水の名簿x1 or 墓碑x3 or 妖華の飾りx3 )のいずれか"
+    }
+   ],
+   "rewardSeed": 100000,
+   "rewardExp": null,
+   "extraText": [],
+   "extraTableCount": 0,
+   "hasTable": true
+  },
+  {
+   "rawName": "黄泉のお願い(2)･(3)",
+   "region": "龍泉郷",
+   "section": "龍泉郷",
+   "sourcePageId": "fb5370d43eb4866e8bb7ff00",
+   "sourceUrl": "https://talewiki.com/?Quest/%CE%B6%C0%F4%B6%BF",
+   "freshness": "資料（精度：高）",
+   "reach": "汎用",
+   "abolished": false,
+   "repeatable": false,
+   "nameMinLevel": null,
+   "annotation": null,
+   "name": "黄泉のお願い(2)･(3)",
+   "condition": "Lv:不明\nQuest｢黄泉のお願い｣の2回目を一度クリアしていること",
+   "stepsText": "①黄千(茶山大人の家の2階)に話しかける｡ 小鬼の服の切れ端x5､虜囚鬼の鉄球x5､棍棒鬼の腕x5､キョンシーのお札x5､金の鈴x5 を渡す｡\n②黄千(茶山大人の家の2階)に話しかける(2回目は何度でも繰り返せます)｡ 腐った帽子x2､棍棒鬼の仮面x2､しっとりした目玉x2を渡す｡",
+   "itemsText": "小鬼の服の切れ端x5､虜囚鬼の鉄球x5､棍棒鬼の腕x5､キョンシーのお札x5､金の鈴x5､腐った帽子x2､棍棒鬼の仮面x2､しっとりした目玉x2",
+   "rewardText": "1回目:敏捷の秘薬(小)x2､50,000seed\n2回目:集中の秘薬(小)x2､110,000seed",
+   "steps": [
+    "①黄千(茶山大人の家の2階)に話しかける｡ 小鬼の服の切れ端x5､虜囚鬼の鉄球x5､棍棒鬼の腕x5､キョンシーのお札x5､金の鈴x5 を渡す｡",
+    "②黄千(茶山大人の家の2階)に話しかける(2回目は何度でも繰り返せます)｡ 腐った帽子x2､棍棒鬼の仮面x2､しっとりした目玉x2を渡す｡"
+   ],
+   "minLevel": null,
+   "requiredItems": [
+    {
+     "name": "小鬼の服の切れ端",
+     "quantity": "5",
+     "note": null,
+     "itemId": "5136cab2ab511d7f5c1928a2",
+     "raw": "小鬼の服の切れ端x5"
+    },
+    {
+     "name": "虜囚鬼の鉄球",
+     "quantity": "5",
+     "note": null,
+     "itemId": "d4f3e235d9bbb23e9c8306ba",
+     "raw": "虜囚鬼の鉄球x5"
+    },
+    {
+     "name": "棍棒鬼の腕",
+     "quantity": "5",
+     "note": null,
+     "itemId": "6a0e0f623066e6c8698e8b54",
+     "raw": "棍棒鬼の腕x5"
+    },
+    {
+     "name": "キョンシーのお札",
+     "quantity": "5",
+     "note": null,
+     "itemId": "7d79c820fb72af684d43cddb",
+     "raw": "キョンシーのお札x5"
+    },
+    {
+     "name": "金の鈴",
+     "quantity": "5",
+     "note": null,
+     "itemId": "b9301cdd9bbb92221aab3b5e",
+     "raw": "金の鈴x5"
+    },
+    {
+     "name": "腐った帽子",
+     "quantity": "2",
+     "note": null,
+     "itemId": "4146db256731afbde9739c66",
+     "raw": "腐った帽子x2"
+    },
+    {
+     "name": "棍棒鬼の仮面",
+     "quantity": "2",
+     "note": null,
+     "itemId": "6967ddd998767821f271e52e",
+     "raw": "棍棒鬼の仮面x2"
+    },
+    {
+     "name": "しっとりした目玉",
+     "quantity": "2",
+     "note": null,
+     "itemId": "af02e5849cccf2a6ae5325d4",
+     "raw": "しっとりした目玉x2"
+    }
+   ],
+   "rewardSeed": 50000,
+   "rewardExp": null,
+   "extraText": [],
+   "extraTableCount": 0,
+   "hasTable": true
+  },
+  {
+   "rawName": "カエル王子(仮称)",
+   "region": "龍泉郷",
+   "section": "龍泉郷",
+   "sourcePageId": "fb5370d43eb4866e8bb7ff00",
+   "sourceUrl": "https://talewiki.com/?Quest/%CE%B6%C0%F4%B6%BF",
+   "freshness": "資料（精度：高）",
+   "reach": "汎用",
+   "abolished": false,
+   "repeatable": false,
+   "nameMinLevel": null,
+   "annotation": null,
+   "name": "カエル王子(仮称)",
+   "condition": "なし",
+   "supplement": "50回ジャストで成功します",
+   "stepsText": "①蛙(龍泉郷の泉《座標410,430》)に50回話しかける｡",
+   "itemsText": "なし",
+   "rewardText": "根性のウズラ卵",
+   "steps": [
+    "①蛙(龍泉郷の泉《座標410,430》)に50回話しかける｡"
+   ],
+   "minLevel": null,
+   "requiredItems": [],
+   "rewardSeed": null,
+   "rewardExp": null,
+   "extraText": [],
+   "extraTableCount": 0,
+   "hasTable": true
+  },
+  {
+   "rawName": "賢威の研究 （Lv100以上）",
+   "region": "龍泉郷",
+   "section": "龍泉郷",
+   "sourcePageId": "fb5370d43eb4866e8bb7ff00",
+   "sourceUrl": "https://talewiki.com/?Quest/%CE%B6%C0%F4%B6%BF",
+   "freshness": "資料（精度：高）",
+   "reach": "汎用",
+   "abolished": false,
+   "repeatable": false,
+   "nameMinLevel": 100,
+   "annotation": null,
+   "name": "賢威の研究",
+   "condition": "Lv100以上\nQuest｢武器婆婆と賢威｣達成後",
+   "supplement": "",
+   "stepsText": "①賢威に話しかける｡ デーモンの角x10､ガーゴイルの歯x10を渡す｡\n②賢威に話しかける｡ 石粉x10､刀のさやx10を渡す｡",
+   "itemsText": "デーモンの角x10､ガーゴイルの歯x10､石粉x10､刀のさやx10",
+   "rewardText": "好奇心箱x1､守護の秘薬(小)x2､300,000seed､経験値 60,000",
+   "steps": [
+    "①賢威に話しかける｡ デーモンの角x10､ガーゴイルの歯x10を渡す｡",
+    "②賢威に話しかける｡ 石粉x10､刀のさやx10を渡す｡"
+   ],
+   "minLevel": 100,
+   "requiredItems": [
+    {
+     "name": "デーモンの角",
+     "quantity": "10",
+     "note": null,
+     "itemId": "ebc319e58e182970544df8ee",
+     "raw": "デーモンの角x10"
+    },
+    {
+     "name": "ガーゴイルの歯",
+     "quantity": "10",
+     "note": null,
+     "itemId": "aaf87fe91966398dff8ea2e9",
+     "raw": "ガーゴイルの歯x10"
+    },
+    {
+     "name": "石粉",
+     "quantity": "10",
+     "note": null,
+     "itemId": "442825c22d39524a718159b6",
+     "raw": "石粉x10"
+    },
+    {
+     "name": "刀のさや",
+     "quantity": "10",
+     "note": null,
+     "itemId": "8bfa2bc05c236a0456d03512",
+     "raw": "刀のさやx10"
+    }
+   ],
+   "rewardSeed": 300000,
+   "rewardExp": 60000,
+   "extraText": [],
+   "extraTableCount": 0,
+   "hasTable": true
+  },
+  {
+   "rawName": "瀬の研究 (Lv200以上）",
+   "region": "龍泉郷",
+   "section": "龍泉郷",
+   "sourcePageId": "fb5370d43eb4866e8bb7ff00",
+   "sourceUrl": "https://talewiki.com/?Quest/%CE%B6%C0%F4%B6%BF",
+   "freshness": "資料（精度：高）",
+   "reach": "汎用",
+   "abolished": false,
+   "repeatable": false,
+   "nameMinLevel": 200,
+   "annotation": null,
+   "name": "瀬の研究",
+   "condition": "Lv200以上\nQuest｢瀬のおつかい｣｢野に咲く宝｣完了?",
+   "supplement": "トナカイの角は装備品の†トナカイの角でなく､狂戦士トナカイのドロップなので注意｡",
+   "stepsText": "①瀬に話しかける｡\n②瀬に話しかける｡ トナカイの角x20､くるみのかけらx20を瀬に渡す｡",
+   "itemsText": "トナカイの角x20､くるみのかけらx20",
+   "rewardText": "好奇心箱x1､知識の秘薬(小)x3､100,000seed､経験値 70,000",
+   "steps": [
+    "①瀬に話しかける｡",
+    "②瀬に話しかける｡ トナカイの角x20､くるみのかけらx20を瀬に渡す｡"
+   ],
+   "minLevel": 200,
+   "requiredItems": [
+    {
+     "name": "トナカイの角",
+     "quantity": "20",
+     "note": null,
+     "itemId": "d3fdf45e809c389a01a12c23",
+     "raw": "トナカイの角x20"
+    },
+    {
+     "name": "くるみのかけら",
+     "quantity": "20",
+     "note": null,
+     "itemId": "890a2b14de94c81faba76a2d",
+     "raw": "くるみのかけらx20"
+    }
+   ],
+   "rewardSeed": 100000,
+   "rewardExp": 70000,
+   "extraText": [],
+   "extraTableCount": 0,
+   "hasTable": true
+  },
+  {
+   "rawName": "文里のコレクション（Lv140以上）",
+   "region": "龍泉郷",
+   "section": "龍泉郷",
+   "sourcePageId": "fb5370d43eb4866e8bb7ff00",
+   "sourceUrl": "https://talewiki.com/?Quest/%CE%B6%C0%F4%B6%BF",
+   "freshness": "資料（精度：高）",
+   "reach": "汎用",
+   "abolished": false,
+   "repeatable": false,
+   "nameMinLevel": 140,
+   "annotation": null,
+   "name": "文里のコレクション",
+   "condition": "Lv140以上",
+   "supplement": "2007/10/31追加フリークエスト",
+   "stepsText": "①文里(龍泉郷の雑貨店)に話しかける｡ 小さな手紙x1を渡す｡\n②文里に話しかける｡ 金粉x30を渡す｡",
+   "itemsText": "小さな手紙x1､金粉x30",
+   "rewardText": "400,000seed､経験値 60,000､斬撃の秘薬(小)x2､好奇心の箱x1",
+   "steps": [
+    "①文里(龍泉郷の雑貨店)に話しかける｡ 小さな手紙x1を渡す｡",
+    "②文里に話しかける｡ 金粉x30を渡す｡"
+   ],
+   "minLevel": 140,
+   "requiredItems": [
+    {
+     "name": "小さな手紙",
+     "quantity": "1",
+     "note": null,
+     "itemId": "a640dbc0b3cd9be252bd6b22",
+     "raw": "小さな手紙x1"
+    },
+    {
+     "name": "金粉",
+     "quantity": "30",
+     "note": null,
+     "itemId": "fe864bfb2a895fae7fdd5cce",
+     "raw": "金粉x30"
+    }
+   ],
+   "rewardSeed": 400000,
+   "rewardExp": 60000,
+   "extraText": [],
+   "extraTableCount": 0,
+   "hasTable": true
+  },
+  {
+   "rawName": "四芦(ネッシ)の贈り物作り （Lv200以上）",
+   "region": "龍泉郷",
+   "section": "龍泉郷",
+   "sourcePageId": "fb5370d43eb4866e8bb7ff00",
+   "sourceUrl": "https://talewiki.com/?Quest/%CE%B6%C0%F4%B6%BF",
+   "freshness": "資料（精度：高）",
+   "reach": "汎用",
+   "abolished": false,
+   "repeatable": false,
+   "nameMinLevel": 200,
+   "annotation": null,
+   "name": "四芦(ネッシ)の贈り物作り",
+   "condition": "Lv200以上",
+   "supplement": "2007/10/31追加フリークエスト",
+   "stepsText": "①四芦に話しかける｡ 道着の切れ端x20､包装用リボンx20を渡す｡\n②再度､四芦に話しかける｡ パンプキンの帽子x20､小さなターバンx20､クリスマス中折れ帽子x20を渡す｡",
+   "itemsText": "パンプキンの帽子x20､道着の切れ端x20､小さなターバンx20､包装用リボンx20､クリスマス中折れ帽x20",
+   "rewardText": "100,000Seed､経験値80,000､集中の秘薬(小)x3､好奇心の箱x1",
+   "steps": [
+    "①四芦に話しかける｡ 道着の切れ端x20､包装用リボンx20を渡す｡",
+    "②再度､四芦に話しかける｡ パンプキンの帽子x20､小さなターバンx20､クリスマス中折れ帽子x20を渡す｡"
+   ],
+   "minLevel": 200,
+   "requiredItems": [
+    {
+     "name": "パンプキンの帽子",
+     "quantity": "20",
+     "note": null,
+     "itemId": "778513dac63c755447e38ade",
+     "raw": "パンプキンの帽子x20"
+    },
+    {
+     "name": "道着の切れ端",
+     "quantity": "20",
+     "note": null,
+     "itemId": "1e0e2c7c3428406abfac9423",
+     "raw": "道着の切れ端x20"
+    },
+    {
+     "name": "小さなターバン",
+     "quantity": "20",
+     "note": null,
+     "itemId": "d1a1b64dd51676bc1aa2b6ca",
+     "raw": "小さなターバンx20"
+    },
+    {
+     "name": "包装用リボン",
+     "quantity": "20",
+     "note": null,
+     "itemId": "85e7b98a3f748422922dbcdf",
+     "raw": "包装用リボンx20"
+    },
+    {
+     "name": "クリスマス中折れ帽",
+     "quantity": "20",
+     "note": null,
+     "itemId": "62282cef26e5ab9880d96b9f",
+     "raw": "クリスマス中折れ帽x20"
+    }
+   ],
+   "rewardSeed": 100000,
+   "rewardExp": 80000,
+   "extraText": [],
+   "extraTableCount": 0,
+   "hasTable": true
+  },
+  {
+   "rawName": "姜太公(カンタイコウ)と釣り対決",
+   "region": "龍泉郷",
+   "section": "龍泉郷",
+   "sourcePageId": "fb5370d43eb4866e8bb7ff00",
+   "sourceUrl": "https://talewiki.com/?Quest/%CE%B6%C0%F4%B6%BF",
+   "freshness": "資料（精度：高）",
+   "reach": "汎用",
+   "abolished": false,
+   "repeatable": false,
+   "nameMinLevel": null,
+   "annotation": null,
+   "name": "姜太公(カンタイコウ)と釣り対決",
+   "condition": "金曜日限定｡釣りスキルがLV3以上｡Quest｢魚の配達｣を受けている時は発生しない?",
+   "supplement": "2007/11/14追加フリークエスト",
+   "stepsText": "①姜太公に話しかける｡アイテム収集の依頼をうける\n②i)トゲある魚x10､大きな魚x10､人面魚x10 を渡す ii)トゲある魚x30､大きな魚x30､人面魚x30 を渡す iii)トゲある魚x50､大きな魚x50､人面魚x50 を渡す",
+   "itemsText": "トゲある魚､大きな魚､人面魚 それぞれx10orx30orx50",
+   "rewardText": "i)13,000seed､経験値2,500ii)40,000seed､経験値7,500iii)65,000seed､経験値12,000",
+   "steps": [
+    "①姜太公に話しかける｡アイテム収集の依頼をうける",
+    "②i)トゲある魚x10､大きな魚x10､人面魚x10 を渡す ii)トゲある魚x30､大きな魚x30､人面魚x30 を渡す iii)トゲある魚x50､大きな魚x50､人面魚x50 を渡す"
+   ],
+   "minLevel": null,
+   "requiredItems": [
+    {
+     "name": "トゲある魚",
+     "quantity": null,
+     "note": null,
+     "itemId": null,
+     "raw": "トゲある魚"
+    },
+    {
+     "name": "大きな魚",
+     "quantity": null,
+     "note": null,
+     "itemId": null,
+     "raw": "大きな魚"
+    },
+    {
+     "name": "人面魚 それぞれx10orx30or",
+     "quantity": "50",
+     "note": null,
+     "itemId": null,
+     "raw": "人面魚 それぞれx10orx30orx50"
+    }
+   ],
+   "rewardSeed": 13000,
+   "rewardExp": 2500,
+   "extraText": [],
+   "extraTableCount": 0,
+   "hasTable": true
+  },
+  {
+   "rawName": "魚の配達",
+   "region": "龍泉郷",
+   "section": "龍泉郷",
+   "sourcePageId": "fb5370d43eb4866e8bb7ff00",
+   "sourceUrl": "https://talewiki.com/?Quest/%CE%B6%C0%F4%B6%BF",
+   "freshness": "資料（精度：高）",
+   "reach": "汎用",
+   "abolished": false,
+   "repeatable": false,
+   "nameMinLevel": null,
+   "annotation": null,
+   "name": "魚の配達",
+   "condition": "火曜日限定｡釣りスキルがLV1以上｡Quest｢姜太公(カンタイコウ)との釣り対決｣を受けている時は発生しない?",
+   "supplement": "2007/11/14追加フリークエスト",
+   "stepsText": "①白豆に話しかける｡アイテム配達の依頼をうける｡\n②小さな魚x10を佳実に渡す\n③佳実から小さな魚x10､かわいい魚x30､太った魚x30と言われるので､白豆に確認に行く\n④白豆と話すと､経験値1,000と2,000seed獲得｡ かわいい魚x30､太った魚x30を追加で依頼される｡\n⑤佳実に話す\n⑥佳実にもう一度話しかけて､かわいい魚x30､太った魚x30を渡す｡\n⑦白豆に報告すると､経験値5,000と20,000seed獲得してクエ終了｡",
+   "itemsText": "小さな魚x10､かわいい魚x30､太った魚x30",
+   "rewardText": "22,000seed､経験値 6,000",
+   "steps": [
+    "①白豆に話しかける｡アイテム配達の依頼をうける｡",
+    "②小さな魚x10を佳実に渡す",
+    "③佳実から小さな魚x10､かわいい魚x30､太った魚x30と言われるので､白豆に確認に行く",
+    "④白豆と話すと､経験値1,000と2,000seed獲得｡ かわいい魚x30､太った魚x30を追加で依頼される｡",
+    "⑤佳実に話す",
+    "⑥佳実にもう一度話しかけて､かわいい魚x30､太った魚x30を渡す｡",
+    "⑦白豆に報告すると､経験値5,000と20,000seed獲得してクエ終了｡"
+   ],
+   "minLevel": null,
+   "requiredItems": [
+    {
+     "name": "小さな魚",
+     "quantity": "10",
+     "note": null,
+     "itemId": null,
+     "raw": "小さな魚x10"
+    },
+    {
+     "name": "かわいい魚",
+     "quantity": "30",
+     "note": null,
+     "itemId": "4c254869af6c9b0a74372ed2",
+     "raw": "かわいい魚x30"
+    },
+    {
+     "name": "太った魚",
+     "quantity": "30",
+     "note": null,
+     "itemId": null,
+     "raw": "太った魚x30"
+    }
+   ],
+   "rewardSeed": 22000,
+   "rewardExp": 6000,
+   "extraText": [],
+   "extraTableCount": 0,
+   "hasTable": true
+  },
+  {
+   "rawName": "消えた4人を追え!(西遊記マップ進入クエスト)",
+   "region": "龍泉郷",
+   "section": "龍泉郷",
+   "sourcePageId": "fb5370d43eb4866e8bb7ff00",
+   "sourceUrl": "https://talewiki.com/?Quest/%CE%B6%C0%F4%B6%BF",
+   "freshness": "資料（精度：高）",
+   "reach": "汎用",
+   "abolished": false,
+   "repeatable": false,
+   "nameMinLevel": null,
+   "annotation": "西遊記マップ進入クエスト",
+   "name": "消えた4人を追え!",
+   "condition": "レベル制限なし\nNPC巫人の好感度を200まであげる｡※イチゴジュース200個推奨。",
+   "supplement": "西遊記クエストの前提クエスト",
+   "stepsText": "①巫人に話しかける｡\n②高麗人参の花x30を渡す｡",
+   "itemsText": "高麗人参の花x30",
+   "rewardText": "73,000seed､経験値 29,000",
+   "steps": [
+    "①巫人に話しかける｡",
+    "②高麗人参の花x30を渡す｡"
+   ],
+   "minLevel": null,
+   "requiredItems": [
+    {
+     "name": "高麗人参の花",
+     "quantity": "30",
+     "note": null,
+     "itemId": "c4b88a5b78436e5f7e380360",
+     "raw": "高麗人参の花x30"
+    }
+   ],
+   "rewardSeed": 73000,
+   "rewardExp": 29000,
+   "extraText": [
+    "実際に､西遊記マップでプレイしよう → 【こちら】"
+   ],
+   "extraTableCount": 0,
+   "hasTable": true
+  },
+  {
+   "rawName": "龍泉郷釣り大会クエスト",
+   "region": "龍泉郷",
+   "section": "龍泉郷",
+   "sourcePageId": "fb5370d43eb4866e8bb7ff00",
+   "sourceUrl": "https://talewiki.com/?Quest/%CE%B6%C0%F4%B6%BF",
+   "freshness": "資料（精度：高）",
+   "reach": "汎用",
+   "abolished": false,
+   "repeatable": false,
+   "nameMinLevel": null,
+   "annotation": null,
+   "name": "龍泉郷釣り大会クエスト",
+   "steps": [],
+   "minLevel": null,
+   "requiredItems": [],
+   "rewardSeed": null,
+   "rewardExp": null,
+   "extraText": [
+    "龍泉郷釣り大会クエスト"
+   ],
+   "extraTableCount": 0,
+   "hasTable": false
+  },
+  {
+   "rawName": "釣り針を求めて (釣りスキル習得)",
+   "region": "龍泉郷",
+   "section": "生産スキル（ライセンススキル）習得",
+   "sourcePageId": "fb5370d43eb4866e8bb7ff00",
+   "sourceUrl": "https://talewiki.com/?Quest/%CE%B6%C0%F4%B6%BF",
+   "freshness": "資料（精度：高）",
+   "reach": "汎用",
+   "abolished": false,
+   "repeatable": false,
+   "nameMinLevel": null,
+   "annotation": "釣りスキル習得",
+   "name": "釣り針を求めて",
+   "condition": "Quest Lv:70(Lv67以下で発生65?)",
+   "supplement": "⑤で戦闘するスクープはグリンツ1のより強いです｡最低Lv20～30程度必要｡\n詳しくは欄外を参考に｡",
+   "stepsText": "①佳実 (龍泉郷の泉の上側《座標430,320》)に話しかける｡\n②姜太公 (泉中央《座標380,400》)に話しかける｡\n③千枝 (姜太公の左《座標350,400》)に話しかけ､アイテム収集依頼を受ける 精霊草x1（グリンツ鉱山）を渡す。青い薔薇x3を獲得。(⑧で使用する)\n④粉伊 (武器屋の手前《座標590,480》)に話しかけクイズに答える｡ ＜答 え＞ (1問目) 選択肢①コマセ (2問目) 選択肢①あたり\n⑤文里 (道具屋)に話しかけるとイベントゾーンの発生｡ スクープ(強)*x5をすべて倒す｡ ※イベントゾーンに入ると､メッセージ表示中でもバシバシ攻撃されます｡ イベントゾーン内はFCのマップ(PKゾーン扱い)｡中に入ると回避のクッキー等が使えません｡ 先に､森の小道などで補助をかけてから行きましょう｡ DEF150で被ダメほぼ1桁でした｡\n⑥再度､文里に話しかける｡ ⇒経験値3,000､チョコを獲得｡ ※右クリックしても会話メニューが出ない場合リログすると直ります\n⑦武器婆婆(武器屋)に話しかけチョコを渡す｡\n⑧賢威 (武器屋)に話しかけ青い薔薇x3を渡す｡⇒ 35,000SEEDと釣り針を入手｡\n⑨姜太公 に話しかける｡ ⇒ 釣り針を渡す｡\n⑩佳実 に話しかける｡",
+   "itemsText": "精霊草x1",
+   "rewardText": "経験値 6,500､50,000seed､青い薔薇x3､疾風の薬草x10､釣りざお､｢釣りスキル｣を習得(Lv1)",
+   "steps": [
+    "①佳実 (龍泉郷の泉の上側《座標430,320》)に話しかける｡",
+    "②姜太公 (泉中央《座標380,400》)に話しかける｡",
+    "③千枝 (姜太公の左《座標350,400》)に話しかけ､アイテム収集依頼を受ける 精霊草x1（グリンツ鉱山）を渡す。青い薔薇x3を獲得。(",
+    "⑧で使用する)",
+    "④粉伊 (武器屋の手前《座標590,480》)に話しかけクイズに答える｡ ＜答 え＞ (1問目) 選択肢",
+    "①コマセ (2問目) 選択肢",
+    "①あたり",
+    "⑤文里 (道具屋)に話しかけるとイベントゾーンの発生｡ スクープ(強)*x5をすべて倒す｡ ※イベントゾーンに入ると､メッセージ表示中でもバシバシ攻撃されます｡ イベントゾーン内はFCのマップ(PKゾーン扱い)｡中に入ると回避のクッキー等が使えません｡ 先に､森の小道などで補助をかけてから行きましょう｡ DEF150で被ダメほぼ1桁でした｡",
+    "⑥再度､文里に話しかける｡ ⇒経験値3,000､チョコを獲得｡ ※右クリックしても会話メニューが出ない場合リログすると直ります",
+    "⑦武器婆婆(武器屋)に話しかけチョコを渡す｡",
+    "⑧賢威 (武器屋)に話しかけ青い薔薇x3を渡す｡⇒ 35,000SEEDと釣り針を入手｡",
+    "⑨姜太公 に話しかける｡ ⇒ 釣り針を渡す｡",
+    "⑩佳実 に話しかける｡"
+   ],
+   "minLevel": null,
+   "requiredItems": [
+    {
+     "name": "精霊草",
+     "quantity": "1",
+     "note": null,
+     "itemId": "c1b325364f0590de62ed7438",
+     "raw": "精霊草x1"
+    }
+   ],
+   "rewardSeed": 50000,
+   "rewardExp": 6500,
+   "extraText": [
+    "スキルを習得して､実際に釣りをしたい!!【釣りをしよう】",
+    "攻撃力と命中がかなりないと低レベルでのクリアは困難｡"
+   ],
+   "extraTableCount": 0,
+   "hasTable": true
+  },
+  {
+   "rawName": "回る回る口車 (料理スキル習得)",
+   "region": "龍泉郷",
+   "section": "生産スキル（ライセンススキル）習得",
+   "sourcePageId": "fb5370d43eb4866e8bb7ff00",
+   "sourceUrl": "https://talewiki.com/?Quest/%CE%B6%C0%F4%B6%BF",
+   "freshness": "資料（精度：高）",
+   "reach": "汎用",
+   "abolished": false,
+   "repeatable": false,
+   "nameMinLevel": null,
+   "annotation": "料理スキル習得",
+   "name": "回る回る口車",
+   "condition": "Quest Lv:70(Lv67以下で発生65?)",
+   "supplement": "クイズは1回毎のクエストなので連続正解でなくて良い",
+   "stepsText": "龍泉郷の親方《座標250,550》から受けられる、以下の一連のクエストをクリアしていく事で料理スキルを習得できる",
+   "itemsText": "55,000seed ワインx10",
+   "rewardText": "経験値 5,000 ｢料理スキル｣を習得(Lv1)､⇒ワインソース､料理書",
+   "otherFields": {
+    "<1>": "5,000seed を用意してクエスト完了",
+    "<2>": "20,000seed を用意してクエスト完了",
+    "<3>": "30,000seed を用意してクエスト完了",
+    "<4～6>": "出題されるクイズに3回正解する ※下記クイズQ&Aを参照",
+    "<7>": "ワインx10 を用意してクエスト完了"
+   },
+   "steps": [
+    "龍泉郷の親方《座標250,550》から受けられる、以下の一連のクエストをクリアしていく事で料理スキルを習得できる"
+   ],
+   "minLevel": null,
+   "requiredItems": [
+    {
+     "name": "55",
+     "quantity": null,
+     "note": null,
+     "itemId": null,
+     "raw": "55"
+    },
+    {
+     "name": "000seed ワイン",
+     "quantity": "10",
+     "note": null,
+     "itemId": null,
+     "raw": "000seed ワインx10"
+    }
+   ],
+   "rewardSeed": null,
+   "rewardExp": 5000,
+   "extraText": [
+    "スキルを習得して､実際に料理がしたい!!【料理をしよう】"
+   ],
+   "extraTableCount": 1,
+   "hasTable": true
+  },
+  {
+   "rawName": "瀬のおつかい (採集スキル習得)",
+   "region": "龍泉郷",
+   "section": "生産スキル（ライセンススキル）習得",
+   "sourcePageId": "fb5370d43eb4866e8bb7ff00",
+   "sourceUrl": "https://talewiki.com/?Quest/%CE%B6%C0%F4%B6%BF",
+   "freshness": "資料（精度：高）",
+   "reach": "汎用",
+   "abolished": false,
+   "repeatable": false,
+   "nameMinLevel": null,
+   "annotation": "採集スキル習得",
+   "name": "瀬のおつかい",
+   "condition": "Quest Lv:70(Lv67以下で発生65?)",
+   "supplement": "",
+   "stepsText": "龍泉郷の魔法商店「瀬」のクエストで依頼を受け、要求されたアイテムを集めて順番に完了させる",
+   "itemsText": "竹筒x10,のどあめx10,万能薬x10,河童のくちばしx10",
+   "rewardText": "245,000seed 経験値 6,000 採集スキルLv1習得(Lv1)\n補足 ： 採集スキル",
+   "otherFields": {
+    "1": "竹筒x10 → 山麓の竹薮など(ブルームバンブー)完了で10,000seed取得",
+    "2": "のどアメx10→カウル魔法商店(ジャバライ)完了で15,000seed取得",
+    "3": "万能薬x10完了で20,000seed取得",
+    "4": "河童のくちばしx10 → 山麓の竹薮（河童）完了で200,000seed・経験値6,000取得・採集スキルLv1習得"
+   },
+   "steps": [
+    "龍泉郷の魔法商店「瀬」のクエストで依頼を受け、要求されたアイテムを集めて順番に完了させる"
+   ],
+   "minLevel": null,
+   "requiredItems": [
+    {
+     "name": "竹筒",
+     "quantity": "10",
+     "note": null,
+     "itemId": "b8daf3c9d02b3a491c94864b",
+     "raw": "竹筒x10"
+    },
+    {
+     "name": "のどあめ",
+     "quantity": "10",
+     "note": null,
+     "itemId": null,
+     "raw": "のどあめx10"
+    },
+    {
+     "name": "万能薬",
+     "quantity": "10",
+     "note": null,
+     "itemId": "8cc2f94e5bb8899a17a55359",
+     "raw": "万能薬x10"
+    },
+    {
+     "name": "河童のくちばし",
+     "quantity": "10",
+     "note": null,
+     "itemId": "5627bc1ebea0e6c30434c35e",
+     "raw": "河童のくちばしx10"
+    }
+   ],
+   "rewardSeed": 245000,
+   "rewardExp": 6000,
+   "extraText": [],
+   "extraTableCount": 0,
+   "hasTable": true
+  },
+  {
+   "rawName": "月兒の試薬 (調合スキル習得)",
+   "region": "龍泉郷",
+   "section": "生産スキル（ライセンススキル）習得",
+   "sourcePageId": "fb5370d43eb4866e8bb7ff00",
+   "sourceUrl": "https://talewiki.com/?Quest/%CE%B6%C0%F4%B6%BF",
+   "freshness": "資料（精度：高）",
+   "reach": "汎用",
+   "abolished": false,
+   "repeatable": false,
+   "nameMinLevel": null,
+   "annotation": "調合スキル習得",
+   "name": "月兒の試薬",
+   "condition": "Quest Lv:70(Lv67以下で発生65?)",
+   "supplement": "薬草は採取スキルで採取するほか､フリマで購入してもかまいません｡\nVer5.28で新方式に移行。",
+   "stepsText": "①月兒(龍泉郷の魔法商店)に話しかける｡ 夜光草x10を渡す｡ (報酬20,000SEED獲得)\n②佳実(龍泉郷の釣堀上)に話しかける｡\n③ピニャー(ライディアの魔法商店)に話しかける｡⇒ 活力草x10を入手 5,000SEEDを渡す｡ ※必ず購入する必要があります｡\n④佳実に話しかけ､活力草x5を渡す｡ ※ver3.69では活力草を10個持った状態で話さないと進みませんでした｡\n⑤月兒に話しかけ､活力草x5を渡す｡ (選択肢1)｢調合を学ぶ｣を選択する｡\n⑥月兒に話しかける｡ 生命草を10個渡す｡",
+   "itemsText": "夜光草10個､生命草10個､5,000SEED ｢薬草採取場所(クリック)｣",
+   "rewardText": "(佳実)精霊草10個､忘れ草10個\n(月兒)｢調合スキル｣を習得(Lv1)､ ⇒ヒールＰ(小)､⇒龍泉Ｐ(小)､調合書､祝福の聖水3個､20,000SEED､経験値5,000",
+   "steps": [
+    "①月兒(龍泉郷の魔法商店)に話しかける｡ 夜光草x10を渡す｡ (報酬20,000SEED獲得)",
+    "②佳実(龍泉郷の釣堀上)に話しかける｡",
+    "③ピニャー(ライディアの魔法商店)に話しかける｡⇒ 活力草x10を入手 5,000SEEDを渡す｡ ※必ず購入する必要があります｡",
+    "④佳実に話しかけ､活力草x5を渡す｡ ※ver3.69では活力草を10個持った状態で話さないと進みませんでした｡",
+    "⑤月兒に話しかけ､活力草x5を渡す｡ (選択肢1)｢調合を学ぶ｣を選択する｡",
+    "⑥月兒に話しかける｡ 生命草を10個渡す｡"
+   ],
+   "minLevel": null,
+   "requiredItems": [
+    {
+     "name": "夜光草10個",
+     "quantity": null,
+     "note": null,
+     "itemId": null,
+     "raw": "夜光草10個"
+    },
+    {
+     "name": "生命草10個",
+     "quantity": null,
+     "note": null,
+     "itemId": null,
+     "raw": "生命草10個"
+    },
+    {
+     "name": "5",
+     "quantity": null,
+     "note": null,
+     "itemId": null,
+     "raw": "5"
+    },
+    {
+     "name": "000SEED ｢薬草採取場所(クリック)｣",
+     "quantity": null,
+     "note": null,
+     "itemId": null,
+     "raw": "000SEED ｢薬草採取場所(クリック)｣"
+    }
+   ],
+   "rewardSeed": 20000,
+   "rewardExp": 5000,
+   "extraText": [
+    "スキルを習得して､実際に調合したい!!【調合をしよう】"
+   ],
+   "extraTableCount": 0,
+   "hasTable": true
+  },
+  {
+   "rawName": "あわてないあわてない (釣りスキルレベルアップ)",
+   "region": "龍泉郷",
+   "section": "生産スキル（ライセンススキル)レベルアップ",
+   "sourcePageId": "fb5370d43eb4866e8bb7ff00",
+   "sourceUrl": "https://talewiki.com/?Quest/%CE%B6%C0%F4%B6%BF",
+   "freshness": "資料（精度：高）",
+   "reach": "汎用",
+   "abolished": false,
+   "repeatable": false,
+   "nameMinLevel": null,
+   "annotation": "釣りスキルレベルアップ",
+   "name": "あわてないあわてない",
+   "condition": "Quest｢釣り習得｣を達成していること",
+   "supplement": "猛魚は釣り(餌:派手な魚)で、他は漁獲で集めるとよい。",
+   "stepsText": "姜大公(龍泉郷の泉の中央)に話しかけ､必要なアイテムを渡す｡ (Lv1→2) かわいい魚x3 (Lv2→3) 派手な魚x3 (Lv3→4) 猛魚x3 (Lv4→5) 進化した魚x3※魚の入手方法はこちらをクリック｢釣りスキル｣｢魚をドロップするモンスター｣",
+   "itemsText": "かわいい魚x3､派手な魚x3､猛魚x3､進化した魚x3",
+   "rewardText": "釣りスキルLvUP",
+   "note": "カンタパルスにてLv6釣りスキル習得クエストあり",
+   "steps": [
+    "姜大公(龍泉郷の泉の中央)に話しかけ､必要なアイテムを渡す｡ (Lv1→2) かわいい魚x3 (Lv2→3) 派手な魚x3 (Lv3→4) 猛魚x3 (Lv4→5) 進化した魚x3※魚の入手方法はこちらをクリック｢釣りスキル｣｢魚をドロップするモンスター｣"
+   ],
+   "minLevel": null,
+   "requiredItems": [
+    {
+     "name": "かわいい魚",
+     "quantity": "3",
+     "note": null,
+     "itemId": "4c254869af6c9b0a74372ed2",
+     "raw": "かわいい魚x3"
+    },
+    {
+     "name": "派手な魚",
+     "quantity": "3",
+     "note": null,
+     "itemId": "0b30cec8050f5dfda39d9064",
+     "raw": "派手な魚x3"
+    },
+    {
+     "name": "猛魚",
+     "quantity": "3",
+     "note": null,
+     "itemId": null,
+     "raw": "猛魚x3"
+    },
+    {
+     "name": "進化した魚",
+     "quantity": "3",
+     "note": null,
+     "itemId": "1b47ff4fe77dc56d8aad93bc",
+     "raw": "進化した魚x3"
+    }
+   ],
+   "rewardSeed": null,
+   "rewardExp": null,
+   "extraText": [],
+   "extraTableCount": 0,
+   "hasTable": true
+  },
+  {
+   "rawName": "料理道 (料理スキルレベルアップ)",
+   "region": "龍泉郷",
+   "section": "生産スキル（ライセンススキル)レベルアップ",
+   "sourcePageId": "fb5370d43eb4866e8bb7ff00",
+   "sourceUrl": "https://talewiki.com/?Quest/%CE%B6%C0%F4%B6%BF",
+   "freshness": "資料（精度：高）",
+   "reach": "汎用",
+   "abolished": false,
+   "repeatable": false,
+   "nameMinLevel": null,
+   "annotation": "料理スキルレベルアップ",
+   "name": "料理道",
+   "condition": "Quest｢料理習得｣を達成後",
+   "supplement": "・忘れ草はカンタパルスのデルビアの闇商品で販売｡好感度250。・ワイン,牛乳,ココアはナルビクのマグノリアワイン等で一度に購入可能",
+   "stepsText": "龍泉郷に居る親方に話しかけ､LvUPに必要なアイテムを渡す｡ (Lv1→2) ワインソースx5 ＜料理素材＞ ワインx5,牛乳x5 ＜レ シ ピ＞ ワインソース\n(Lv2→3) チョコソースx5 ＜料理素材＞ ココアx15 ＜レ シ ピ＞ チョコ,チョコソース\n(Lv3→4) ワインペーストx5 ＜料理素材＞ ワインx5,牛乳x5,ココアx15 ＜レ シ ピ＞ チョコ,チョコソース,ワインソース,ワインペースト\n(Lv4→5) 天涼香x5 ＜料理素材＞ ワインx5,牛乳x5,ココアx15,忘れ草x5 ＜レ シ ピ＞ チョコ,チョコソース,ワインソース,ワインペースト※料理の作成方法はこちらをクリック｢料理スキル｣",
+   "itemsText": "ワインソースx5,チョコソースx5,ワインペーストx5,天涼香x5\n(料理素材)ワインx15,牛乳x15,ココアx45,忘れ草x5",
+   "rewardText": "料理スキルLvUP",
+   "note": "サンスルにてLv6料理スキル習得クエストあり",
+   "steps": [
+    "龍泉郷に居る親方に話しかけ､LvUPに必要なアイテムを渡す｡ (Lv1→2) ワインソースx5 ＜料理素材＞ ワインx5,牛乳x5 ＜レ シ ピ＞ ワインソース",
+    "(Lv2→3) チョコソースx5 ＜料理素材＞ ココアx15 ＜レ シ ピ＞ チョコ,チョコソース",
+    "(Lv3→4) ワインペーストx5 ＜料理素材＞ ワインx5,牛乳x5,ココアx15 ＜レ シ ピ＞ チョコ,チョコソース,ワインソース,ワインペースト",
+    "(Lv4→5) 天涼香x5 ＜料理素材＞ ワインx5,牛乳x5,ココアx15,忘れ草x5 ＜レ シ ピ＞ チョコ,チョコソース,ワインソース,ワインペースト※料理の作成方法はこちらをクリック｢料理スキル｣"
+   ],
+   "minLevel": null,
+   "requiredItems": [
+    {
+     "name": "ワインソース",
+     "quantity": "5",
+     "note": null,
+     "itemId": null,
+     "raw": "ワインソースx5"
+    },
+    {
+     "name": "チョコソース",
+     "quantity": "5",
+     "note": null,
+     "itemId": null,
+     "raw": "チョコソースx5"
+    },
+    {
+     "name": "ワインペースト",
+     "quantity": "5",
+     "note": null,
+     "itemId": null,
+     "raw": "ワインペーストx5"
+    },
+    {
+     "name": "天涼香x5\n(料理素材)ワインx15",
+     "quantity": null,
+     "note": null,
+     "itemId": null,
+     "raw": "天涼香x5\n(料理素材)ワインx15"
+    },
+    {
+     "name": "牛乳",
+     "quantity": "15",
+     "note": null,
+     "itemId": "28ce0f82ae23141ca967d8d1",
+     "raw": "牛乳x15"
+    },
+    {
+     "name": "ココア",
+     "quantity": "45",
+     "note": null,
+     "itemId": "ffe9830dc34108a829baed7a",
+     "raw": "ココアx45"
+    },
+    {
+     "name": "忘れ草",
+     "quantity": "5",
+     "note": null,
+     "itemId": "37cbdb63f19cc424d4fd54d1",
+     "raw": "忘れ草x5"
+    }
+   ],
+   "rewardSeed": null,
+   "rewardExp": null,
+   "extraText": [],
+   "extraTableCount": 0,
+   "hasTable": true
+  },
+  {
+   "rawName": "野に咲く宝 (採集スキルレベルアップ)",
+   "region": "龍泉郷",
+   "section": "生産スキル（ライセンススキル)レベルアップ",
+   "sourcePageId": "fb5370d43eb4866e8bb7ff00",
+   "sourceUrl": "https://talewiki.com/?Quest/%CE%B6%C0%F4%B6%BF",
+   "freshness": "資料（精度：高）",
+   "reach": "汎用",
+   "abolished": false,
+   "repeatable": false,
+   "nameMinLevel": null,
+   "annotation": "採集スキルレベルアップ",
+   "name": "野に咲く宝",
+   "condition": "Quest｢採取習得｣達成後",
+   "stepsText": "瀬(龍泉郷の魔法商店)に話しかけ､必要なアイテムを渡す｡ (Lv1→2) 活力草x10 (Lv2→3) 生命草x10 (Lv3→4) 蘇生草x10 (Lv4→5) 空の花x10※薬草の採取場所はこちらをクリック｢採取場所｣",
+   "itemsText": "活力草x10､生命草x10､蘇生草x10､空の花x10",
+   "rewardText": "採集スキルLvUP",
+   "note": "サンスルにてLv6採集スキル習得クエストあり",
+   "steps": [
+    "瀬(龍泉郷の魔法商店)に話しかけ､必要なアイテムを渡す｡ (Lv1→2) 活力草x10 (Lv2→3) 生命草x10 (Lv3→4) 蘇生草x10 (Lv4→5) 空の花x10※薬草の採取場所はこちらをクリック｢採取場所｣"
+   ],
+   "minLevel": null,
+   "requiredItems": [
+    {
+     "name": "活力草",
+     "quantity": "10",
+     "note": null,
+     "itemId": "f01e6bdce75fd36fef63bd22",
+     "raw": "活力草x10"
+    },
+    {
+     "name": "生命草",
+     "quantity": "10",
+     "note": null,
+     "itemId": "b66f3841c5856b245d11e1e0",
+     "raw": "生命草x10"
+    },
+    {
+     "name": "蘇生草",
+     "quantity": "10",
+     "note": null,
+     "itemId": "2ece427ca2dfcccf3bd6c1ae",
+     "raw": "蘇生草x10"
+    },
+    {
+     "name": "空の花",
+     "quantity": "10",
+     "note": null,
+     "itemId": "da50c0ff3e70a595def89b3c",
+     "raw": "空の花x10"
+    }
+   ],
+   "rewardSeed": null,
+   "rewardExp": null,
+   "extraText": [],
+   "extraTableCount": 0,
+   "hasTable": true
+  },
+  {
+   "rawName": "薬師の草道 (調合スキルレベルアップ)",
+   "region": "龍泉郷",
+   "section": "生産スキル（ライセンススキル)レベルアップ",
+   "sourcePageId": "fb5370d43eb4866e8bb7ff00",
+   "sourceUrl": "https://talewiki.com/?Quest/%CE%B6%C0%F4%B6%BF",
+   "freshness": "資料（精度：高）",
+   "reach": "汎用",
+   "abolished": false,
+   "repeatable": false,
+   "nameMinLevel": null,
+   "annotation": "調合スキルレベルアップ",
+   "name": "薬師の草道",
+   "condition": "Quest｢調合習得｣を達成後｡",
+   "supplement": "調合スキルLvUPに必要なレシピは､月兒に話しかけるとその都度もらうことができます｡",
+   "stepsText": "月兒(龍泉郷の魔法商店)に話しかけ､必要なアイテムを渡す｡ (Lv1→2) 龍泉P(小)x10 ⇒ ヒールP(小)x10,活力草x10を調合 (Lv2→3) 龍泉P(中)x10 ⇒ ヒールP(中)x10,生命草x10を調合 (Lv3→4) 龍泉P(大)x10 ⇒ ヒールP(大)x10,蘇生草x10を調合 (Lv4→5) 龍泉Ｐ(特)x10 ⇒ ヒールP(大)x10,空の花x10を調合※調合はこちらをクリック｢薬の調合｣",
+   "itemsText": "龍泉Ｐ(小)x10,龍泉Ｐ(中)x10,龍泉Ｐ(大)x10,龍泉Ｐ(特)x10\n(調合材料)ヒールP(小)x10,ヒールP(中)x10,ヒールP(大)x20,活力草x10,生命草x10,蘇生草x10, 空の花x10",
+   "rewardText": "調合スキルLvUP\n(調合レシピ):⇒龍泉P(小)､⇒龍泉P(中)､⇒龍泉P(大)､⇒龍泉P(特)⇒ヒールP(中)､⇒ヒールP(大)､⇒ライフP(中)",
+   "note": "サンスルにてLv6調合スキル習得クエストあり",
+   "steps": [
+    "月兒(龍泉郷の魔法商店)に話しかけ､必要なアイテムを渡す｡ (Lv1→2) 龍泉P(小)x10 ⇒ ヒールP(小)x10,活力草x10を調合 (Lv2→3) 龍泉P(中)x10 ⇒ ヒールP(中)x10,生命草x10を調合 (Lv3→4) 龍泉P(大)x10 ⇒ ヒールP(大)x10,蘇生草x10を調合 (Lv4→5) 龍泉Ｐ(特)x10 ⇒ ヒールP(大)x10,空の花x10を調合※調合はこちらをクリック｢薬の調合｣"
+   ],
+   "minLevel": null,
+   "requiredItems": [
+    {
+     "name": "龍泉Ｐ(小)",
+     "quantity": "10",
+     "note": null,
+     "itemId": "146e410d29ce5b994814eed6",
+     "raw": "龍泉Ｐ(小)x10"
+    },
+    {
+     "name": "龍泉Ｐ(中)",
+     "quantity": "10",
+     "note": null,
+     "itemId": "93af4f1140508b64ececb721",
+     "raw": "龍泉Ｐ(中)x10"
+    },
+    {
+     "name": "龍泉Ｐ(大)",
+     "quantity": "10",
+     "note": null,
+     "itemId": "1d79a90e0297e3c719f80a73",
+     "raw": "龍泉Ｐ(大)x10"
+    },
+    {
+     "name": "龍泉Ｐ(特)x10\n(調合材料)ヒールP(小)x10",
+     "quantity": null,
+     "note": null,
+     "itemId": null,
+     "raw": "龍泉Ｐ(特)x10\n(調合材料)ヒールP(小)x10"
+    },
+    {
+     "name": "ヒールP(中)",
+     "quantity": "10",
+     "note": null,
+     "itemId": "3eb7da7768c2adb976d5a76c",
+     "raw": "ヒールP(中)x10"
+    },
+    {
+     "name": "ヒールP(大)",
+     "quantity": "20",
+     "note": null,
+     "itemId": "6d9894613d9a94c91ced6693",
+     "raw": "ヒールP(大)x20"
+    },
+    {
+     "name": "活力草",
+     "quantity": "10",
+     "note": null,
+     "itemId": "f01e6bdce75fd36fef63bd22",
+     "raw": "活力草x10"
+    },
+    {
+     "name": "生命草",
+     "quantity": "10",
+     "note": null,
+     "itemId": "b66f3841c5856b245d11e1e0",
+     "raw": "生命草x10"
+    },
+    {
+     "name": "蘇生草",
+     "quantity": "10",
+     "note": null,
+     "itemId": "2ece427ca2dfcccf3bd6c1ae",
+     "raw": "蘇生草x10"
+    },
+    {
+     "name": "空の花",
+     "quantity": "10",
+     "note": null,
+     "itemId": "da50c0ff3e70a595def89b3c",
+     "raw": "空の花x10"
+    }
+   ],
+   "rewardSeed": null,
+   "rewardExp": null,
+   "extraText": [],
+   "extraTableCount": 0,
+   "hasTable": true
+  }
+ ]
+}

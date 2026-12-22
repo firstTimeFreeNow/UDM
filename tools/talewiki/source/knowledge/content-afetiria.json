@@ -1,0 +1,92 @@
+{
+  "entity": {
+    "id": "content:afetiria",
+    "type": "content",
+    "name": "アフェティリア",
+    "aliases": [
+      "アフェティリアダンジョン",
+      "アフェティリアノーマル",
+      "アフェティリアハード",
+      "アフェティリアEX"
+    ],
+    "summary": "エクリプスダンジョンの本編で、Lv310から参加できる。難易度はノーマル／ハード／EX。エクリプス装備素材とエクリプスコアの入手先。",
+    "freshness": "現行",
+    "reach": "主流層",
+    "reachNote": "ノーマル/ハードは主流層、EXはエタ41要求で最上位層寄り",
+    "sources": [
+      {
+        "name": "ミニゲーム/エクリプスダンジョン",
+        "type": "talewiki",
+        "snapshot": "2026-11-04",
+        "url": "https://talewiki.com/?%A5%DF%A5%CB%A5%B2%A1%BC%A5%E0/%A5%A8%A5%AF%A5%EA%A5%D7%A5%B9%A5%C0%A5%F3%A5%B8%A5%E7%A5%F3"
+      }
+    ]
+  },
+  "entry": {
+    "place": "喪失の島（記憶の森 前哨基地NPCヘクトール）",
+    "level": "Lv310～",
+    "players": "ソロ/チーム2～8（EXはソロ）",
+    "difficulties": [
+      {
+        "name": "ノーマル",
+        "eta": 5,
+        "tesiscore": null,
+        "equipment": "HACK/INT/STAB 1600～、MR 1800～、HACK+INT/HACK+STAB 2350～"
+      },
+      {
+        "name": "ハード",
+        "eta": 10,
+        "tesiscore": 120,
+        "equipment": "HACK/INT/STAB 1700～、MR 1900～、HACK+INT/HACK+STAB 2900～"
+      },
+      {
+        "name": "EX",
+        "eta": 41,
+        "tesiscore": 480,
+        "equipment": "HACK/INT/STAB 2500～、MR 3000～、HACK+INT/HACK+STAB 4000～"
+      }
+    ]
+  },
+  "progression": [
+    "5区画：境界破壊→セリニアコス（石像ギミック）→魂100体防衛→ゴイティアHP33%以下→キシニク討伐",
+    "入場時デバフ［不安定なマナ］",
+    "特殊ボス回避アイテム3種（首輪/櫃/メダル、EX不可）"
+  ],
+  "rewards": [
+    {
+      "difficulty": "ノーマル",
+      "base": "3500万SEED、月の女王の軍勲章、エクリプスコアボックスx20、各ボスの持ち物袋"
+    },
+    {
+      "difficulty": "ハード",
+      "base": "4000万SEED、月の女王の軍勲章x2、エクリプスコアボックスx20、ハード報酬ボックス"
+    },
+    {
+      "difficulty": "EX",
+      "base": "月の女王の軍勲章x10、ヒンデンの粉x10、EX宝箱（エクリプス装備含む）"
+    }
+  ],
+  "cycle": {
+    "weekly": "NEXON IDごとに週7回まで無料でクリアできる（難易度共通）。追加分は課金／ムーンストーンで、週最大420回まで",
+    "daily": "EXは1日1回＋追加TP1回"
+  },
+  "relations": [
+    {
+      "kind": "rewards",
+      "to": "偽・月の女王の軍の装備破片（エクリプス装備素材）"
+    },
+    {
+      "kind": "rewards",
+      "to": "エクリプスコア"
+    },
+    {
+      "kind": "part_of",
+      "to": "エクリプスダンジョン"
+    }
+  ],
+  "gaps": [
+    "アフェティリア単独ページはなく、エクリプスダンジョンページ内の節に含まれている。軍営ボス（エクリプスボス）とアフェティリアの境界は、実体を分ける判断が必要である",
+    "通常ボスのSEED報酬がエタLv1以上だけという注記と、ノーマル入場条件エタ5以上の関係は元データでは整理されていない",
+    "ボスHPは一部だけ記載（マティア等）、被ダメージカット率は??%表記のまま"
+  ]
+}
