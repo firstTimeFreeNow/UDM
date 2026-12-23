@@ -107,6 +107,10 @@ export default function BffAsk({ initialTurns = [], onTurnsChange, visible = tru
   const [feedback, setFeedback] = useState<Record<number, FeedbackState>>({});
   const abortRef = useRef<AbortController | null>(null);
   const pendingQuestionRef = useRef<string | null>(null);
+  // Continuations stay in memory, scoped to this mounted chat and account.
+  // They never enter saved turns, LocalStorage, feedback or transcript history.
+  const continuationsRef = useRef(new Map<number,string>());
+  useEffect(() => { continuationsRef.current.clear(); }, [auth.user?.uid]);
 
   const previousTurnsRef = useRef(initialTurns);
   const transcriptRef = useRef<HTMLDivElement>(null);
@@ -142,6 +146,7 @@ export default function BffAsk({ initialTurns = [], onTurnsChange, visible = tru
       options: {
         inputs?: Record<string, string | number>;
         replaceIndex?: number;
+        continuationToken?: string;
       } = {},
     ) => {
       if (!q || busy) return;
@@ -188,7 +193,7 @@ export default function BffAsk({ initialTurns = [], onTurnsChange, visible = tru
       };
       try {
         await askTalewiki(
-          { question: q, history, inputs: options.inputs },
+          { question: q, history, inputs: options.inputs, continuationToken:options.continuationToken },
           auth.getIdToken,
           (event) => {
             switch (event.type) {
@@ -208,9 +213,12 @@ export default function BffAsk({ initialTurns = [], onTurnsChange, visible = tru
                 }));
                 break;
               case "missing_inputs":
+                if (event.continuationToken) continuationsRef.current.set(turnIndex,event.continuationToken);
                 patchTurn({ missingInputs: event.inputs });
                 break;
               case "done":
+                if (event.continuationToken) continuationsRef.current.set(turnIndex,event.continuationToken);
+                else continuationsRef.current.delete(turnIndex);
                 patchTurn({
                   datasetVersion: event.datasetVersion,
                   degraded: event.degraded,
@@ -283,7 +291,9 @@ export default function BffAsk({ initialTurns = [], onTurnsChange, visible = tru
       return;
     }
     setQuestion("");
-    await submit(q);
+    const token=continuationsRef.current.get(turns.length-1);
+    continuationsRef.current.clear();
+    await submit(q,{continuationToken:token});
   };
 
   const latestIndex = turns.length - 1;
@@ -311,7 +321,9 @@ export default function BffAsk({ initialTurns = [], onTurnsChange, visible = tru
     }
     if (Object.keys(inputs).length === 0) return;
     // 同じ質問へ入力値を付けて再送し、回答を差し替える
-    await submit(latestTurn.question, { inputs, replaceIndex: latestIndex });
+    const token=continuationsRef.current.get(latestIndex);
+    continuationsRef.current.delete(latestIndex);
+    await submit(latestTurn.question, { inputs, replaceIndex: latestIndex,continuationToken:token });
   };
 
   const sendFeedback = async (turnIndex: number, rating: "good" | "bad") => {

@@ -12,6 +12,10 @@ import (
 
 // Options contains policy only; credentials remain in the composition root.
 type Options struct {
+	CalculationEnabled                    bool
+	CalculationMaxContinuations           int
+	CalculationTTL                        time.Duration
+	CalculationMaxRandomTrials            int
 	Enabled, QuestionEnabled              bool
 	GeminiModel, EmbeddingModel           string
 	Limits                                knowledge.Limits
@@ -21,6 +25,9 @@ type Service struct {
 	cfg                   Options
 	store                 Store
 	calculations          CalculationStore
+	calculationSessions   CalculationSessionStore
+	calculationExtractor  CalculationExtractor
+	now                   func() time.Time
 	gen                   Generator
 	verify                Verifier
 	mu                    sync.Mutex
@@ -29,7 +36,17 @@ type Service struct {
 }
 
 func New(cfg Options, store Store, gen Generator, verify Verifier) *Service {
+	if cfg.CalculationMaxContinuations == 0 {
+		cfg.CalculationMaxContinuations = DefaultCalculationMaxContinuations
+	}
+	if cfg.CalculationTTL == 0 {
+		cfg.CalculationTTL = DefaultCalculationTTLMinutes * time.Minute
+	}
+	if cfg.CalculationMaxRandomTrials == 0 {
+		cfg.CalculationMaxRandomTrials = DefaultCalculationMaxRandomTrials
+	}
 	return &Service{cfg: cfg, store: store, gen: gen, verify: verify, inflight: map[string]bool{},
+		now:        time.Now,
 		ipLimiter:  newWindowLimiter(cfg.SearchRatePerMinute, time.Minute, time.Now),
 		askLimiter: newWindowLimiter(cfg.AskRatePerMinute, time.Minute, time.Now)}
 }

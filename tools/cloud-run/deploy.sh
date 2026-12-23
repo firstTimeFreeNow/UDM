@@ -17,6 +17,10 @@ for origin in os.environ.get('UDM_ALLOWED_ORIGINS','').split(','):
 # the database URL and Gemini key are Secret Manager references only and
 # must never be provided as plain environment variables here.
 optional={'UDM_TALEWIKI_ENABLED':r'true|false','UDM_TALEWIKI_QUESTION_ENABLED':r'true|false',
+ 'UDM_TALEWIKI_CALCULATION_ENABLED':r'true|false',
+ 'UDM_TALEWIKI_CALCULATION_MAX_CONTINUATIONS':r'[0-9]{1,3}',
+ 'UDM_TALEWIKI_CALCULATION_TTL_MINUTES':r'[0-9]{1,4}',
+ 'UDM_TALEWIKI_CALCULATION_MAX_RANDOM_TRIALS':r'[0-9]{1,7}',
  'UDM_TALEWIKI_GEMINI_MODEL':r'[A-Za-z0-9][A-Za-z0-9._-]{0,127}',
  'UDM_TALEWIKI_EMBEDDING_MODEL':r'[A-Za-z0-9][A-Za-z0-9._-]{0,127}',
  'UDM_TALEWIKI_GLOBAL_DAILY_LIMIT':r'[0-9]{1,6}','UDM_TALEWIKI_USER_DAILY_LIMIT':r'[0-9]{1,6}',
@@ -27,6 +31,10 @@ optional={'UDM_TALEWIKI_ENABLED':r'true|false','UDM_TALEWIKI_QUESTION_ENABLED':r
 for name,pattern in optional.items():
  value=os.environ.get(name,'')
  if value and not re.fullmatch(pattern,value):sys.exit('Invalid '+name)
+for name,maximum in {'UDM_TALEWIKI_CALCULATION_MAX_CONTINUATIONS':100,
+ 'UDM_TALEWIKI_CALCULATION_TTL_MINUTES':1440,'UDM_TALEWIKI_CALCULATION_MAX_RANDOM_TRIALS':1000000}.items():
+ value=os.environ.get(name,'')
+ if value and not 1<=int(value)<=maximum:sys.exit('Invalid '+name)
 PY
 UDM_DEPLOY_ROOT=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/../.." && pwd)
 UDM_IMAGE="${UDM_BFF_REGION}-docker.pkg.dev/${GOOGLE_CLOUD_PROJECT}/udm-bff/bff:v${UDM_BFF_RELEASE_VERSION}-${GITHUB_SHA}"
@@ -38,6 +46,8 @@ import json,os,sys
 with open(sys.argv[1],'w',opener=lambda path,flags:os.open(path,flags,0o600)) as out:
  names=['UDM_FIREBASE_PROJECT_ID','UDM_ALLOWED_ORIGINS','AF_EXEC_URL',
   'UDM_TALEWIKI_ENABLED','UDM_TALEWIKI_QUESTION_ENABLED','UDM_TALEWIKI_GEMINI_MODEL',
+  'UDM_TALEWIKI_CALCULATION_ENABLED','UDM_TALEWIKI_CALCULATION_MAX_CONTINUATIONS',
+  'UDM_TALEWIKI_CALCULATION_TTL_MINUTES','UDM_TALEWIKI_CALCULATION_MAX_RANDOM_TRIALS',
   'UDM_TALEWIKI_EMBEDDING_MODEL','UDM_TALEWIKI_GLOBAL_DAILY_LIMIT','UDM_TALEWIKI_USER_DAILY_LIMIT',
   'UDM_TALEWIKI_TRUSTED_DAILY_LIMIT','UDM_TALEWIKI_ADMIN_DAILY_LIMIT',
   'UDM_TALEWIKI_SEARCH_RATE_PER_MINUTE','UDM_TALEWIKI_ASK_RATE_PER_MINUTE']

@@ -12,15 +12,17 @@ import (
 )
 
 type AskSession struct {
-	service        *Service
-	uid            string
-	request        AskRequest
-	candidates     []knowledge.Candidate
-	datasetVersion string
-	usage          *knowledge.Usage
-	includeOld     bool
-	release        func()
-	once           sync.Once
+	calculationContext context.Context
+	calculation        *chatCalculation
+	service            *Service
+	uid                string
+	request            AskRequest
+	candidates         []knowledge.Candidate
+	datasetVersion     string
+	usage              *knowledge.Usage
+	includeOld         bool
+	release            func()
+	once               sync.Once
 }
 
 func (a *AskSession) Close() { a.once.Do(a.release) }
@@ -56,9 +58,42 @@ func (s *Service) PrepareAsk(ctx context.Context, uid string, req AskRequest) (*
 	if !s.askLimiter.Allow(uid) {
 		return nil, knowledge.Fail("RATE_LIMITED")
 	}
-	usage, err := s.store.ReserveAsk(ctx, uid, s.cfg.Limits)
+	var usage *knowledge.Usage
+	var err error
+	if s.cfg.CalculationEnabled || req.ContinuationToken != "" {
+		// Leave room for authentication and response delivery under the existing
+		// server write timeout. The session owns cancellation through Close.
+		var cancel context.CancelFunc
+		ctx, cancel = context.WithTimeout(ctx, 40*time.Second)
+		previousRelease := release
+		release = func() { cancel(); previousRelease() }
+	}
+	if req.ContinuationToken != "" {
+		var calculation *chatCalculation
+		calculation, usage, err = s.continueCalculation(ctx, uid, req)
+		if err != nil {
+			return nil, err
+		}
+		if calculation != nil {
+			prepared = true
+			return &AskSession{service: s, uid: uid, request: req, usage: usage, calculation: calculation, calculationContext: ctx, release: release}, nil
+		}
+	}
+	if usage == nil {
+		usage, err = s.store.ReserveAsk(ctx, uid, s.cfg.Limits)
+	}
 	if err != nil {
 		return nil, err
+	}
+	if s.cfg.CalculationEnabled && req.ContinuationToken == "" {
+		calculation, err := s.prepareCalculation(ctx, uid, req)
+		if err != nil {
+			return nil, err
+		}
+		if calculation != nil {
+			prepared = true
+			return &AskSession{service: s, uid: uid, request: req, usage: usage, calculation: calculation, calculationContext: ctx, release: release}, nil
+		}
 	}
 	includeOld := knowledge.WantsHistory(req.Question)
 	for _, item := range req.History {
@@ -86,6 +121,10 @@ func (s *Service) PrepareAsk(ctx context.Context, uid string, req AskRequest) (*
 }
 func (a *AskSession) Stream(ctx context.Context, send func(Event) error) {
 	defer a.Close()
+	if a.calculation != nil {
+		a.streamCalculation(a.calculationContext, send)
+		return
+	}
 	s := a.service
 	req := a.request
 	candidates := a.candidates

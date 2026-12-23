@@ -2477,6 +2477,11 @@
             "type": "object",
             "additionalProperties": true,
             "description": "Values for previously requested missing inputs, keyed by input id"
+          },
+          "continuationToken": {
+            "type": "string",
+            "maxLength": 16384,
+            "description": "Opaque single-use calculation continuation state; do not persist or log."
           }
         },
         "required": [
@@ -2569,12 +2574,20 @@
           },
           "message": {
             "type": "string"
+          },
+          "continuationToken": {
+            "type": "string",
+            "maxLength": 16384,
+            "description": "Opaque single-use calculation continuation state; do not persist or log."
+          },
+          "calculation": {
+            "$ref": "#/components/schemas/TalewikiCalculation"
           }
         },
         "required": [
           "type"
         ],
-        "description": "One SSE event payload. Fields present depend on type: status->status, sources->sources, answer_delta->text, missing_inputs->missingInputs, done->datasetVersion/model/remainingToday, error->errorCode/message."
+        "description": "One SSE event payload. Fields present depend on type: status->status, sources->sources, answer_delta->text, missing_inputs->missingInputs, done->datasetVersion/model/remainingToday, error->errorCode/message. Calculation fields are optional; missing_inputs and done may carry a continuationToken. done may carry a calculation result. Existing event types and fields retain their meaning."
       },
       "TalewikiUsageData": {
         "type": "object",
@@ -2743,6 +2756,48 @@
           "requestId",
           "ok",
           "data"
+        ]
+      },
+      "TalewikiCalculation": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": [
+              "ok",
+              "blocked",
+              "invalid_input",
+              "unavailable"
+            ]
+          },
+          "rule_id": {
+            "type": "string"
+          },
+          "version": {
+            "type": "string"
+          },
+          "sha256": {
+            "type": "string"
+          },
+          "outputs": {
+            "type": "object",
+            "additionalProperties": true,
+            "description": "Display decimal strings, material records, or explicit infinity. Empty unless status is ok."
+          },
+          "reasons": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "status",
+          "rule_id",
+          "version",
+          "sha256",
+          "outputs",
+          "reasons"
         ]
       }
     },

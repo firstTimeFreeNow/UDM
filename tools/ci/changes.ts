@@ -14,6 +14,7 @@ export function affectedTargets(paths: string[]): Targets {
     if (/^(apps\/apps-script\/|tools\/apps-script\/|tests\/apps-script\/|tests\/sheets-transport\/|tools\/sheets-transport\/|tests\/helpers\/|\.github\/workflows\/apps-script\.yml)/.test(path)) targets.apps_script = true;
     if (/^(\.github\/scripts\/|\.github\/workflows\/|apps\/(web|bff|apps-script)\/RELEASE$|tools\/talewiki\/|tests\/talewiki\/|tests\/ci\/|infra\/terraform\/|tests\/terraform\/)/.test(path)) targets.tooling = true;
     // Calculation declarations and the shared fixture feed both interpreters.
+    if (/^tests\/talewiki\/calculation_questions\.json$/.test(path)) { targets.bff = true; targets.tooling = true; }
     if (/^(tools\/talewiki\/(data\/calc\/|calc_definitions\.py$)|tests\/talewiki\/calculation_fixture\.py$)/.test(path)) {
       targets.web = true; targets.bff = true; targets.tooling = true;
     }

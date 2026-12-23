@@ -3,8 +3,10 @@
 // 接続先は既存BFFと同じ NEXT_PUBLIC_UDM_API_URL（オリジンのみ）を再利用する。
 // 検索・ビューは公開、質問・利用状況・フィードバックは Firebase IDトークン必須。
 // APIキーの入力・保存はこの経路では一切行わない。
+import type { TalewikiAskRequest } from "@udm/contracts/talewiki";
 
 import type {
+  BffCalculation,
   BffAskEvent,
   BffAskSource,
   BffBlock,
@@ -670,8 +672,17 @@ export function splitSseEvents(buffer: string): {
   return { events, rest };
 }
 
+function normalizeCalculation(value: unknown): BffCalculation | undefined {
+  if (!isRecord(value) || !["ok","blocked","invalid_input","unavailable"].includes(String(value.status)) ||
+      typeof value.rule_id!=="string" || typeof value.version!=="string" || typeof value.sha256!=="string" ||
+      !isRecord(value.outputs) || !Array.isArray(value.reasons) || !value.reasons.every(r=>typeof r==="string") ||
+      value.status!=="ok" && Object.keys(value.outputs).length>0) return undefined;
+  return value as BffCalculation;
+}
 export function toAskEvent(event: string, data: unknown): BffAskEvent | null {
   const record = isRecord(data) ? data : {};
+  const continuationToken=str(record.continuationToken);
+  const calculation=normalizeCalculation(record.calculation);
   // 契約ではイベント種別は data 内の type に入る。SSEの event 名でも受ける。
   const kind = str(record.type) ?? event;
   switch (kind) {
@@ -694,6 +705,7 @@ export function toAskEvent(event: string, data: unknown): BffAskEvent | null {
       return {
         type: "missing_inputs",
         inputs: normalizeMissingInputs(record.missingInputs ?? data),
+        ...(continuationToken ? {continuationToken} : {}),
       };
     case "done": {
       const usage = isRecord(record.usage) ? record.usage : {};
@@ -706,6 +718,8 @@ export function toAskEvent(event: string, data: unknown): BffAskEvent | null {
           num(record.remaining) ??
           num(usage.remaining),
         degraded: record.degraded === true || record.sourcesOnly === true,
+        ...(calculation ? {calculation} : {}),
+        ...(continuationToken ? {continuationToken} : {}),
       };
     }
     case "error": {
@@ -870,7 +884,7 @@ export async function postTalewikiFeedback(
   }
 }
 
-export type AskRequest = {
+export type AskRequest = Pick<TalewikiAskRequest,"continuationToken"> & {
   question: string;
   history: BffHistoryMessage[];
   inputs?: Record<string, string | number>;
@@ -909,6 +923,7 @@ export async function askTalewiki(
       body: JSON.stringify({
         question: request.question.slice(0, 1000),
         history: request.history,
+        ...(request.continuationToken ? {continuationToken:request.continuationToken} : {}),
         ...(request.inputs && Object.keys(request.inputs).length > 0
           ? { inputs: request.inputs }
           : {}),
