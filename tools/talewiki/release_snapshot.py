@@ -18,6 +18,9 @@ import subprocess
 import sys
 import tarfile
 import tempfile
+import urllib.error
+import urllib.parse
+import urllib.request
 from pathlib import Path
 
 from ingest import fetch_snapshot, redact, IngestError
@@ -39,11 +42,34 @@ def release_context(tag, sha):
 
 
 def cloud_copy(source, destination, create=False):
-    args = ["gcloud", "storage", "cp"]
-    if create:
-        args.append("--if-generation-match=0")
-    return subprocess.run([*args, str(source), str(destination)],
+    if not create:
+        return subprocess.run(["gcloud", "storage", "cp", str(source), str(destination)],
+                              capture_output=True, text=True)
+    # gcloud cp probes whether an absent destination is a folder using LIST.
+    # Use objects.insert with the exact name instead; publisher cannot list.
+    target = urllib.parse.urlsplit(str(destination))
+    if target.scheme != "gs" or target.netloc != BUCKET.removeprefix("gs://") or \
+            not target.path.lstrip("/") or target.query or target.fragment:
+        raise IngestError("invalid immutable output object URL")
+    command = ["gcs-objects-insert", str(source), str(destination)]
+    auth = subprocess.run(["gcloud", "auth", "print-access-token"],
                           capture_output=True, text=True)
+    if auth.returncode or not auth.stdout.strip():
+        return subprocess.CompletedProcess(command, 1, "", "could not obtain upload credentials")
+    token = auth.stdout.strip()
+    query = urllib.parse.urlencode({"uploadType": "media", "name": target.path[1:],
+                                    "ifGenerationMatch": "0"})
+    request = urllib.request.Request(
+        f"https://storage.googleapis.com/upload/storage/v1/b/{target.netloc}/o?{query}",
+        data=Path(source).read_bytes(), method="POST",
+        headers={"Authorization": f"Bearer {token}",
+                 "Content-Type": "application/octet-stream"})
+    try:
+        with urllib.request.urlopen(request, timeout=300) as response:
+            response.read()
+        return subprocess.CompletedProcess(command, 0, "", "")
+    except (urllib.error.URLError, OSError) as exc:
+        return subprocess.CompletedProcess(command, 1, "", redact(str(exc), token))
 
 
 def checked_manifest(directory):

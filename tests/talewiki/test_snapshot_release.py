@@ -10,6 +10,8 @@ import subprocess
 import sys
 import tempfile
 import unittest
+import urllib.error
+import urllib.parse
 from unittest import mock
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -85,10 +87,34 @@ class ReleaseTest(unittest.TestCase):
                     release.check_generation_coverage(work, work)
 
     def test_cloud_upload_uses_creation_precondition(self):
-        with mock.patch.object(release.subprocess, "run") as run:
-            release.cloud_copy("local", "gs://fixture/object", create=True)
-        self.assertEqual(run.call_args.args[0],
-                         ["gcloud", "storage", "cp", "--if-generation-match=0", "local", "gs://fixture/object"])
+        with tempfile.TemporaryDirectory() as tmp:
+            source = Path(tmp) / "archive"
+            source.write_bytes(b"snapshot")
+            with mock.patch.object(release.subprocess, "run", return_value=
+                                   subprocess.CompletedProcess([], 0, "fixture-token\n", "")) as run, \
+                    mock.patch.object(release.urllib.request, "urlopen") as upload:
+                result = release.cloud_copy(source, release.BUCKET + "/snapshots/0.2.1/archive", create=True)
+            self.assertEqual(result.returncode, 0)
+            self.assertEqual(run.call_args.args[0], ["gcloud", "auth", "print-access-token"])
+            request = upload.call_args.args[0]
+            self.assertEqual(request.get_method(), "POST")
+            self.assertEqual(request.data, b"snapshot")
+            parsed = urllib.parse.urlsplit(request.full_url)
+            self.assertEqual(parsed.path, "/upload/storage/v1/b/udm-talewiki-snapshots/o")
+            self.assertEqual(urllib.parse.parse_qs(parsed.query), {
+                "uploadType": ["media"], "name": ["snapshots/0.2.1/archive"], "ifGenerationMatch": ["0"]})
+
+    def test_failed_upload_never_exposes_bearer_token(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            source = Path(tmp) / "archive"
+            source.write_bytes(b"snapshot")
+            with mock.patch.object(release.subprocess, "run", return_value=
+                                   subprocess.CompletedProcess([], 0, "fixture-token\n", "")), \
+                    mock.patch.object(release.urllib.request, "urlopen", side_effect=
+                                      urllib.error.URLError("fixture-token")):
+                result = release.cloud_copy(source, release.BUCKET + "/snapshots/0.2.1/archive", create=True)
+            self.assertNotEqual(result.returncode, 0)
+            self.assertNotIn("fixture-token", result.stderr)
 
     def test_fingerprint_ignores_release_and_time_but_detects_vocabulary(self):
         manifest, _ = load_snapshot(FIXTURE)
