@@ -38,9 +38,6 @@ override_resource {
   target = google_project_iam_member.deployer
 }
 
-override_resource {
-  target = google_storage_bucket_iam_member.deployer
-}
 
 override_resource {
   target = google_artifact_registry_repository_iam_member.deployer

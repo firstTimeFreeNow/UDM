@@ -10,7 +10,8 @@ lock files are committed; state, binary plans and provider caches are ignored.
 
 The initial `udm` configuration preserves existing settings and IAM grants.
 Dedicated web and TaleWiki identities restrict object access and release workflow
-trust. Existing BFF storage grants remain until the new paths are verified. Cloud Run releases remain managed by the existing
+trust. The BFF deployer has no snapshot bucket grants; application storage access uses
+only the dedicated workload identities. Cloud Run releases remain managed by the existing
 deployment workflow. Firebase Auth users, sign-in methods, Secret payloads,
 snapshot data and FCM keys are not Terraform resources in this configuration.
 

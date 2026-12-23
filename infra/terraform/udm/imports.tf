@@ -40,11 +40,6 @@ import {
   id       = "udm-2319d ${each.key} ${local.deployer}"
 }
 import {
-  for_each = toset(["roles/storage.objectCreator", "roles/storage.objectViewer"])
-  to       = google_storage_bucket_iam_member.deployer[each.key]
-  id       = "b/udm-talewiki-snapshots ${each.key} ${local.deployer}"
-}
-import {
   to = google_artifact_registry_repository_iam_member.deployer
   id = "projects/udm-2319d/locations/us-central1/repositories/udm-bff roles/artifactregistry.writer ${local.deployer}"
 }
