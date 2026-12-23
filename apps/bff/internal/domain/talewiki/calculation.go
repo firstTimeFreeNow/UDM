@@ -270,9 +270,56 @@ func (e *CalculationEngine) Calculate(ruleID string, inputs map[string]any) Calc
 }
 
 type calculationValue struct {
-	scalar   *big.Rat
-	record   map[string]*big.Rat
-	infinity bool
+	scalar      *big.Rat
+	record      map[string]*big.Rat
+	infinity    bool
+	probability *big.Rat
+	trials      uint64
+}
+
+// formatCumulative certifies the final rounding with outward integer bounds.
+// There is no floating-point approximation or intermediate rounded result.
+func formatCumulative(p *big.Rat, trials uint64, digits int) string {
+	one := big.NewInt(1)
+	if trials == 0 || p.Sign() == 0 {
+		return new(big.Rat).FloatString(digits)
+	}
+	if p.Cmp(big.NewRat(1, 1)) == 0 {
+		return big.NewRat(1, 1).FloatString(digits)
+	}
+	q := new(big.Int).Sub(p.Denom(), p.Num())
+	if trials <= uint64(digits+1) {
+		// For decimal p, a midpoint's reduced denominator divides 2*10^digits.
+		// Thus an exact midpoint requires n <= digits+1. Handle every tie exactly.
+		n := new(big.Int).SetUint64(trials)
+		d := new(big.Int).Exp(p.Denom(), n, nil)
+		numerator := new(big.Int).Sub(d, new(big.Int).Exp(q, n, nil))
+		return new(big.Rat).SetFrac(numerator, d).FloatString(digits)
+	}
+	for precision := int64(32); ; precision *= 2 {
+		scale := new(big.Int).Exp(big.NewInt(10), big.NewInt(precision), nil)
+		ceil := func(a, divisor *big.Int) *big.Int {
+			return new(big.Int).Quo(new(big.Int).Add(a, new(big.Int).Sub(divisor, one)), divisor)
+		}
+		base := new(big.Int).Mul(q, scale)
+		lower, upper := new(big.Int).Quo(base, p.Denom()), ceil(base, p.Denom())
+		low, high := new(big.Int).Set(scale), new(big.Int).Set(scale)
+		for exponent := trials; exponent > 0; exponent /= 2 {
+			if exponent%2 != 0 {
+				low = new(big.Int).Quo(new(big.Int).Mul(low, lower), scale)
+				high = ceil(new(big.Int).Mul(high, upper), scale)
+			}
+			lower = new(big.Int).Quo(new(big.Int).Mul(lower, lower), scale)
+			upper = ceil(new(big.Int).Mul(upper, upper), scale)
+		}
+		a := new(big.Rat).SetFrac(new(big.Int).Sub(scale, high), scale).FloatString(digits)
+		b := new(big.Rat).SetFrac(new(big.Int).Sub(scale, low), scale).FloatString(digits)
+		if a == b {
+			return a
+		}
+		// The exact result is enclosed. Outside the ties handled above,
+		// refining the bounds eventually determines a unique rounded value.
+	}
 }
 
 func (e *CalculationEngine) calculateRule(rule calculationRule, inputs map[string]any) (map[string]any, error) {
@@ -324,22 +371,11 @@ func (e *CalculationEngine) calculateRule(rule calculationRule, inputs map[strin
 				if err != nil || n < 0 || n != math.Trunc(n) {
 					return nil, fail
 				}
-				v := 0.0
-				if n > 0 && p > 0 {
-					switch {
-					case p == 1:
-						v = 1
-					case n == 1:
-						v = p
-					default:
-						v = -math.Expm1(n * math.Log1p(-p))
-					}
-				}
-				q, err := rational(v)
+				q, err := rational(p)
 				if err != nil {
 					return nil, err
 				}
-				values[b.Output] = calculationValue{scalar: q}
+				values[b.Output] = calculationValue{probability: q, trials: uint64(n)}
 			}
 		case "table_lookup", "level_transition":
 			if len(m.ParameterRefs) != 1 {
@@ -492,6 +528,8 @@ func (e *CalculationEngine) calculateRule(rule calculationRule, inputs map[strin
 			return nil, fail
 		}
 		switch {
+		case value.probability != nil:
+			outputs[port.Name] = formatCumulative(value.probability, value.trials, *r.Digits)
 		case value.infinity:
 			if port.Type != "decimal_or_infinity" {
 				return nil, fail

@@ -8,6 +8,7 @@ type Payload = { registry: unknown[]; rules: Rule[]; parameter_sets: Parameter[]
 export type CalculationResult = { status: "ok" | "blocked" | "invalid_input" | "unavailable"; rule_id: string; version: string; sha256: string; outputs: Record<string, unknown>; reasons: string[] };
 const ZERO = BigInt(0), ONE = BigInt(1), TEN = BigInt(10);
 type Rational = [bigint, bigint];
+type Cumulative = { probability: Rational; trials: number };
 function rational(value: number | string): Rational {
   const text = String(value);
   const match = /^([+-]?)(\d+)(?:\.(\d+))?(?:e([+-]?\d+))?$/i.exec(text);
@@ -26,6 +27,37 @@ function format(value: Rational, digits: number): string {
   const rounded = n / value[1] + ((n % value[1]) * BigInt(2) >= value[1] ? ONE : ZERO);
   const text = rounded.toString().padStart(digits + 1, "0");
   return digits ? text.slice(0, -digits) + "." + text.slice(-digits) : text;
+}
+/** Round only when rigorous bounds agree. All operands use their decimal
+ * representation, as in the other methods; binary floating point never decides
+ * which side of a half-up boundary the result lies on. */
+function formatCumulative({probability: [p, d], trials}: Cumulative, digits: number): string {
+  if (trials === 0 || p === ZERO) return format([ZERO, ONE], digits);
+  if (p === d) return format([ONE, ONE], digits);
+  const n = BigInt(trials), q = d-p;
+  // A decimal rational raised to n can equal a rounding midpoint only if
+  // n <= digits+1: its reduced denominator's powers of 2/5 must divide
+  // 2*10^digits. Evaluate those small powers exactly, including every tie.
+  if (trials <= digits+1) {
+    const denominator = d ** n;
+    return format([denominator-q ** n, denominator], digits);
+  }
+  for (let precision = 32; ; precision *= 2) {
+    const scale = TEN ** BigInt(precision);
+    const ceil = (a: bigint) => (a+scale-ONE)/scale;
+    let lower = q*scale/d, upper = (q*scale+d-ONE)/d;
+    let low = scale, high = scale;
+    for (let exponent = n; exponent > ZERO; exponent /= BigInt(2)) {
+      if (exponent % BigInt(2) !== ZERO) {
+        low = low*lower/scale; high = ceil(high*upper);
+      }
+      lower = lower*lower/scale; upper = ceil(upper*upper);
+    }
+    const a = format([scale-high, scale], digits), b = format([scale-low, scale], digits);
+    if (a === b) return a;
+    // Outward integer bounds contain the exact result. Refinement terminates
+    // since the only possible exact midpoints were handled above.
+  }
 }
 function object(value: unknown): Record<string, unknown> {
   if (!value || typeof value !== "object" || Array.isArray(value)) throw Error("expected object");
@@ -83,7 +115,7 @@ export function createCalculationEngine(document: CalculationDocument): (ruleId:
     } catch { result.status = "invalid_input"; result.reasons = ["invalid_input"]; return result; }
     try {
       if (rule.assumption || !rule.methods.length || !rule.prerequisites.length) throw Error("unknown_premise");
-      const outputs = new Map<string, Rational | Map<string, Rational> | "infinity">();
+      const outputs = new Map<string, Rational | Cumulative | Map<string, Rational> | "infinity">();
       for (const method of rule.methods) {
         if (!supported.has(method.type) || method.formula_refs.length) throw Error("unsupported_method");
         const b = object(method.bindings);
@@ -101,8 +133,7 @@ export function createCalculationEngine(document: CalculationDocument): (ruleId:
           } else {
             const n = resolve(b.trials, inputs);
             if (!Number.isSafeInteger(n) || n < 0) throw Error("invalid_trials");
-            const value = n === 0 || p === 0 ? 0 : p === 1 ? 1 : n === 1 ? p : -Math.expm1(n * Math.log1p(-p));
-            outputs.set(text(b.output), rational(value));
+            outputs.set(text(b.output), {probability:rational(p), trials:n});
           }
         } else {
           if (method.parameter_refs.length !== 1) throw Error("invalid_table");
@@ -155,6 +186,7 @@ export function createCalculationEngine(document: CalculationDocument): (ruleId:
           return [port.name,{kind:"infinity"}];
         }
         if (value instanceof Map) return [port.name,Object.fromEntries([...value].sort(([a],[b])=>a < b ? -1 : a > b ? 1 : 0).map(([name,q])=>[name,format(q,rounding.digits!)]))];
+        if (!Array.isArray(value)) return [port.name,formatCumulative(value,rounding.digits)];
         return [port.name,format(value,rounding.digits)];
       });
       result.outputs = Object.fromEntries(formatted); result.status = "ok";

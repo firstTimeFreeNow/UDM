@@ -53,6 +53,12 @@ func TestCalculationSharedVectors(t *testing.T) {
 			if r.Status != c.Status {
 				t.Fatalf("status %s != %s (%v)", r.Status, c.Status, r.Reasons)
 			}
+			if r.Status != "ok" && len(r.Reasons) == 0 {
+				t.Fatal("missing reason")
+			}
+			if r.Status == "blocked" && !reflect.DeepEqual(r.Reasons, engine.rules[c.RuleID].BlockedReasons) {
+				t.Fatal("blocked reason changed")
+			}
 			a, _ := json.Marshal(r.Outputs)
 			b, _ := json.Marshal(c.Outputs)
 			if string(a) != string(b) {
