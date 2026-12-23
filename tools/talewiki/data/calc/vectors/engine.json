@@ -1,0 +1,589 @@
+{
+ "cases": [
+  {
+   "id": "probability-0-0",
+   "rule_id": "term:cumulative-probability",
+   "inputs": {
+    "probability": 0.0,
+    "trial_count": 0
+   },
+   "status": "ok",
+   "outputs": {
+    "cumulative_probability": "0.000000",
+    "expected_trials": {
+     "kind": "infinity"
+    }
+   }
+  },
+  {
+   "id": "probability-0-100",
+   "rule_id": "term:cumulative-probability",
+   "inputs": {
+    "probability": 0.0,
+    "trial_count": 100
+   },
+   "status": "ok",
+   "outputs": {
+    "cumulative_probability": "0.000000",
+    "expected_trials": {
+     "kind": "infinity"
+    }
+   }
+  },
+  {
+   "id": "probability-1-0",
+   "rule_id": "term:cumulative-probability",
+   "inputs": {
+    "probability": 1.0,
+    "trial_count": 0
+   },
+   "status": "ok",
+   "outputs": {
+    "cumulative_probability": "0.000000",
+    "expected_trials": "1.00"
+   }
+  },
+  {
+   "id": "probability-1-1",
+   "rule_id": "term:cumulative-probability",
+   "inputs": {
+    "probability": 1.0,
+    "trial_count": 1
+   },
+   "status": "ok",
+   "outputs": {
+    "cumulative_probability": "1.000000",
+    "expected_trials": "1.00"
+   }
+  },
+  {
+   "id": "probability-0.5-2",
+   "rule_id": "term:cumulative-probability",
+   "inputs": {
+    "probability": 0.5,
+    "trial_count": 2
+   },
+   "status": "ok",
+   "outputs": {
+    "cumulative_probability": "0.750000",
+    "expected_trials": "2.00"
+   }
+  },
+  {
+   "id": "probability-0.0001-10000",
+   "rule_id": "term:cumulative-probability",
+   "inputs": {
+    "probability": 0.0001,
+    "trial_count": 10000
+   },
+   "status": "ok",
+   "outputs": {
+    "cumulative_probability": "0.632139",
+    "expected_trials": "10000.00"
+   }
+  },
+  {
+   "id": "probability-0.000000000001-1000000000000",
+   "rule_id": "term:cumulative-probability",
+   "inputs": {
+    "probability": 1e-12,
+    "trial_count": 1000000000000
+   },
+   "status": "ok",
+   "outputs": {
+    "cumulative_probability": "0.632121",
+    "expected_trials": "1000000000000.00"
+   }
+  },
+  {
+   "id": "probability-0.0000005-1",
+   "rule_id": "term:cumulative-probability",
+   "inputs": {
+    "probability": 5e-07,
+    "trial_count": 1
+   },
+   "status": "ok",
+   "outputs": {
+    "cumulative_probability": "0.000001",
+    "expected_trials": "2000000.00"
+   }
+  },
+  {
+   "id": "probability-0.9999995-1",
+   "rule_id": "term:cumulative-probability",
+   "inputs": {
+    "probability": 0.9999995,
+    "trial_count": 1
+   },
+   "status": "ok",
+   "outputs": {
+    "cumulative_probability": "1.000000",
+    "expected_trials": "1.00"
+   }
+  },
+  {
+   "id": "probability-0.5-9007199254740991",
+   "rule_id": "term:cumulative-probability",
+   "inputs": {
+    "probability": 0.5,
+    "trial_count": 9007199254740991
+   },
+   "status": "ok",
+   "outputs": {
+    "cumulative_probability": "1.000000",
+    "expected_trials": "2.00"
+   }
+  },
+  {
+   "id": "eta-1-1",
+   "rule_id": "calculator:eta",
+   "inputs": {
+    "current_level": 1,
+    "target_level": 1
+   },
+   "status": "ok",
+   "outputs": {
+    "experience": "0",
+    "seed_cost": "0",
+    "materials": {}
+   }
+  },
+  {
+   "id": "eta-100-100",
+   "rule_id": "calculator:eta",
+   "inputs": {
+    "current_level": 100,
+    "target_level": 100
+   },
+   "status": "ok",
+   "outputs": {
+    "experience": "0",
+    "seed_cost": "0",
+    "materials": {}
+   }
+  },
+  {
+   "id": "eta-1-2",
+   "rule_id": "calculator:eta",
+   "inputs": {
+    "current_level": 1,
+    "target_level": 2
+   },
+   "status": "ok",
+   "outputs": {
+    "experience": "5000000000",
+    "seed_cost": "300000000",
+    "materials": {
+     "経験の聖水": "100"
+    }
+   }
+  },
+  {
+   "id": "eta-19-22",
+   "rule_id": "calculator:eta",
+   "inputs": {
+    "current_level": 19,
+    "target_level": 22
+   },
+   "status": "ok",
+   "outputs": {
+    "experience": "15000000000",
+    "seed_cost": "900000000",
+    "materials": {
+     "経験の聖水": "325",
+     "ルイナ・ラピス": "120",
+     "エオニス・ラピス": "1",
+     "ルイナ・ジェマ": "25"
+    }
+   }
+  },
+  {
+   "id": "eta-99-100",
+   "rule_id": "calculator:eta",
+   "inputs": {
+    "current_level": 99,
+    "target_level": 100
+   },
+   "status": "ok",
+   "outputs": {
+    "experience": "10000000000",
+    "seed_cost": "1000000000",
+    "materials": {
+     "経験の聖水": "500",
+     "ジェネロ・ジェマ": "40",
+     "レイティアの枯れた花": "40"
+    }
+   }
+  },
+  {
+   "id": "eta-1-100",
+   "rule_id": "calculator:eta",
+   "inputs": {
+    "current_level": 1,
+    "target_level": 100
+   },
+   "status": "ok",
+   "outputs": {
+    "experience": "690000000000",
+    "seed_cost": "49000000000",
+    "materials": {
+     "経験の聖水": "23000",
+     "ルイナ・ラピス": "960",
+     "エオニス・ラピス": "15",
+     "ルイナ・ジェマ": "500",
+     "ジェネロ・ジェマ": "1960",
+     "レイティアの枯れた花": "760",
+     "設計者の指輪": "1"
+    }
+   }
+  },
+  {
+   "id": "enhance-12-12",
+   "rule_id": "simulator:enhance",
+   "inputs": {
+    "current_stage": 12,
+    "target_stage": 12
+   },
+   "status": "ok",
+   "outputs": {
+    "expected_trials": "0.00",
+    "expected_seed_cost": "0.00",
+    "expected_stones": "0.00"
+   }
+  },
+  {
+   "id": "enhance-15-15",
+   "rule_id": "simulator:enhance",
+   "inputs": {
+    "current_stage": 15,
+    "target_stage": 15
+   },
+   "status": "ok",
+   "outputs": {
+    "expected_trials": "0.00",
+    "expected_seed_cost": "0.00",
+    "expected_stones": "0.00"
+   }
+  },
+  {
+   "id": "enhance-12-13",
+   "rule_id": "simulator:enhance",
+   "inputs": {
+    "current_stage": 12,
+    "target_stage": 13
+   },
+   "status": "ok",
+   "outputs": {
+    "expected_trials": "10000.00",
+    "expected_seed_cost": "93000000000.00",
+    "expected_stones": "10000.00"
+   }
+  },
+  {
+   "id": "enhance-13-14",
+   "rule_id": "simulator:enhance",
+   "inputs": {
+    "current_stage": 13,
+    "target_stage": 14
+   },
+   "status": "ok",
+   "outputs": {
+    "expected_trials": "11111.11",
+    "expected_seed_cost": "111944444444.44",
+    "expected_stones": "22222.22"
+   }
+  },
+  {
+   "id": "enhance-14-15",
+   "rule_id": "simulator:enhance",
+   "inputs": {
+    "current_stage": 14,
+    "target_stage": 15
+   },
+   "status": "ok",
+   "outputs": {
+    "expected_trials": "12500.00",
+    "expected_seed_cost": "135625000000.00",
+    "expected_stones": "37500.00"
+   }
+  },
+  {
+   "id": "enhance-12-15",
+   "rule_id": "simulator:enhance",
+   "inputs": {
+    "current_stage": 12,
+    "target_stage": 15
+   },
+   "status": "ok",
+   "outputs": {
+    "expected_trials": "33611.11",
+    "expected_seed_cost": "340569444444.44",
+    "expected_stones": "69722.22"
+   }
+  },
+  {
+   "id": "invalid-probability-0",
+   "rule_id": "term:cumulative-probability",
+   "inputs": {},
+   "status": "invalid_input",
+   "outputs": {}
+  },
+  {
+   "id": "invalid-probability-1",
+   "rule_id": "term:cumulative-probability",
+   "inputs": {
+    "probability": "0.5",
+    "trial_count": 10
+   },
+   "status": "invalid_input",
+   "outputs": {}
+  },
+  {
+   "id": "invalid-probability-2",
+   "rule_id": "term:cumulative-probability",
+   "inputs": {
+    "probability": true,
+    "trial_count": 10
+   },
+   "status": "invalid_input",
+   "outputs": {}
+  },
+  {
+   "id": "invalid-probability-3",
+   "rule_id": "term:cumulative-probability",
+   "inputs": {
+    "probability": null,
+    "trial_count": 10
+   },
+   "status": "invalid_input",
+   "outputs": {}
+  },
+  {
+   "id": "invalid-probability-4",
+   "rule_id": "term:cumulative-probability",
+   "inputs": {
+    "probability": -0.1,
+    "trial_count": 10
+   },
+   "status": "invalid_input",
+   "outputs": {}
+  },
+  {
+   "id": "invalid-probability-5",
+   "rule_id": "term:cumulative-probability",
+   "inputs": {
+    "probability": 1.1,
+    "trial_count": 10
+   },
+   "status": "invalid_input",
+   "outputs": {}
+  },
+  {
+   "id": "invalid-probability-6",
+   "rule_id": "term:cumulative-probability",
+   "inputs": {
+    "probability": 0.5,
+    "trial_count": -1
+   },
+   "status": "invalid_input",
+   "outputs": {}
+  },
+  {
+   "id": "invalid-probability-7",
+   "rule_id": "term:cumulative-probability",
+   "inputs": {
+    "probability": 0.5,
+    "trial_count": 1.5
+   },
+   "status": "invalid_input",
+   "outputs": {}
+  },
+  {
+   "id": "invalid-probability-8",
+   "rule_id": "term:cumulative-probability",
+   "inputs": {
+    "probability": 0.5,
+    "trial_count": 9007199254740992
+   },
+   "status": "invalid_input",
+   "outputs": {}
+  },
+  {
+   "id": "invalid-probability-9",
+   "rule_id": "term:cumulative-probability",
+   "inputs": {
+    "probability": 0.5,
+    "trial_count": 10,
+    "extra": 1
+   },
+   "status": "invalid_input",
+   "outputs": {}
+  },
+  {
+   "id": "invalid-range-32",
+   "rule_id": "calculator:eta",
+   "inputs": {
+    "current_level": 100,
+    "target_level": 101
+   },
+   "status": "invalid_input",
+   "outputs": {}
+  },
+  {
+   "id": "invalid-range-33",
+   "rule_id": "calculator:eta",
+   "inputs": {
+    "current_level": 2,
+    "target_level": 1
+   },
+   "status": "invalid_input",
+   "outputs": {}
+  },
+  {
+   "id": "invalid-range-34",
+   "rule_id": "simulator:enhance",
+   "inputs": {
+    "current_stage": 11,
+    "target_stage": 13
+   },
+   "status": "invalid_input",
+   "outputs": {}
+  },
+  {
+   "id": "invalid-range-35",
+   "rule_id": "simulator:enhance",
+   "inputs": {
+    "current_stage": 15,
+    "target_stage": 12
+   },
+   "status": "invalid_input",
+   "outputs": {}
+  },
+  {
+   "id": "blocked-calculator:equipment",
+   "rule_id": "calculator:equipment",
+   "inputs": {},
+   "status": "blocked",
+   "outputs": {}
+  },
+  {
+   "id": "blocked-calculator:inherit",
+   "rule_id": "calculator:inherit",
+   "inputs": {},
+   "status": "blocked",
+   "outputs": {}
+  },
+  {
+   "id": "blocked-calculator:encrypt",
+   "rule_id": "calculator:encrypt",
+   "inputs": {},
+   "status": "blocked",
+   "outputs": {}
+  },
+  {
+   "id": "blocked-simulator:encrypt",
+   "rule_id": "simulator:encrypt",
+   "inputs": {},
+   "status": "blocked",
+   "outputs": {}
+  },
+  {
+   "id": "blocked-calculator:weapon",
+   "rule_id": "calculator:weapon",
+   "inputs": {},
+   "status": "blocked",
+   "outputs": {}
+  },
+  {
+   "id": "blocked-calculator:damage",
+   "rule_id": "calculator:damage",
+   "inputs": {},
+   "status": "blocked",
+   "outputs": {}
+  },
+  {
+   "id": "blocked-calculator:hit",
+   "rule_id": "calculator:hit",
+   "inputs": {},
+   "status": "blocked",
+   "outputs": {}
+  },
+  {
+   "id": "blocked-calculator:onekill",
+   "rule_id": "calculator:onekill",
+   "inputs": {},
+   "status": "blocked",
+   "outputs": {}
+  },
+  {
+   "id": "blocked-calculator:exp",
+   "rule_id": "calculator:exp",
+   "inputs": {},
+   "status": "blocked",
+   "outputs": {}
+  },
+  {
+   "id": "blocked-calculator:rare",
+   "rule_id": "calculator:rare",
+   "inputs": {},
+   "status": "blocked",
+   "outputs": {}
+  },
+  {
+   "id": "blocked-simulator:redistribution",
+   "rule_id": "simulator:redistribution",
+   "inputs": {},
+   "status": "blocked",
+   "outputs": {}
+  },
+  {
+   "id": "blocked-simulator:core",
+   "rule_id": "simulator:core",
+   "inputs": {},
+   "status": "blocked",
+   "outputs": {}
+  },
+  {
+   "id": "blocked-simulator:relic",
+   "rule_id": "simulator:relic",
+   "inputs": {},
+   "status": "blocked",
+   "outputs": {}
+  },
+  {
+   "id": "blocked-simulator:siena",
+   "rule_id": "simulator:siena",
+   "inputs": {},
+   "status": "blocked",
+   "outputs": {}
+  },
+  {
+   "id": "blocked-simulator:sienaaura",
+   "rule_id": "simulator:sienaaura",
+   "inputs": {},
+   "status": "blocked",
+   "outputs": {}
+  },
+  {
+   "id": "blocked-simulator:hammer",
+   "rule_id": "simulator:hammer",
+   "inputs": {},
+   "status": "blocked",
+   "outputs": {}
+  },
+  {
+   "id": "blocked-simulator:kit",
+   "rule_id": "simulator:kit",
+   "inputs": {},
+   "status": "blocked",
+   "outputs": {}
+  },
+  {
+   "id": "unknown-rule",
+   "rule_id": "simulator:avatar",
+   "inputs": {},
+   "status": "unavailable",
+   "outputs": {}
+  }
+ ]
+}

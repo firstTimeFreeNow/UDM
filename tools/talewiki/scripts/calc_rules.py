@@ -328,4 +328,4 @@ def verify_rules(data_dir, root_dir):
     return {'ok': True, 'rules': len(rules), 'by_kind': dict(Counter(r['registry_key'].split(':')[0] for r in rules)),
             'ready_definitions': [r['id'] for r in rules if r['status'] == 'ready'],
             'blocked': {r['id']: r['blocked_reasons'] for r in rules if r['status'] == 'blocked'},
-            'engines_implemented': False}
+            'engines_implemented': True}

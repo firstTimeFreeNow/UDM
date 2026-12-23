@@ -1245,7 +1245,7 @@ def alias_file_records(specs, resolver, report):
 
 def build_snapshot(entities_dir, out_dir, dataset_version,
                    vocabulary_path=None, force=False,
-                   strict_relations=False, validate=True):
+                   strict_relations=False, validate=True, calculations_path=None):
     """Generate a snapshot from entity documents; return a report dict."""
     entities_dir, out_dir = Path(entities_dir), Path(out_dir)
     if not dataset_version:
@@ -1466,6 +1466,12 @@ def build_snapshot(entities_dir, out_dir, dataset_version,
         "views.jsonl": sorted(views, key=lambda r: r["entity_key"]),
         "vocabulary.jsonl": vocabulary,
     }
+    if calculations_path is not None:
+        from calc_definitions import KEY, validate_document
+        calculations = json.loads(Path(calculations_path).read_text(encoding="utf-8"))
+        validate_document(calculations)
+        records["calc_definitions.jsonl"] = [{"definition_key": KEY, "document": calculations,
+                                              "content_hash": content_hash(calculations)}]
     manifest = write_snapshot(out_dir, records, {
         "dataset_version": dataset_version,
         # No generated_at: determinism (design 6.4).  Provenance only.
@@ -1513,6 +1519,7 @@ def main(argv=None):
                         help="search-vocabulary JSON file to embed "
                              "(default: search-vocabulary.json in the "
                              "entities directory, if present)")
+    parser.add_argument("--calculations", help="verified shared calculation document")
     parser.add_argument("--force", action="store_true",
                         help="overwrite an existing snapshot in --out")
     parser.add_argument("--strict-relations", action="store_true",
@@ -1526,7 +1533,7 @@ def main(argv=None):
             args.entities_dir, args.out, args.dataset_version,
             vocabulary_path=args.vocabulary, force=args.force,
             strict_relations=args.strict_relations,
-            validate=not args.no_validate)
+            validate=not args.no_validate, calculations_path=args.calculations)
     except ValueError as exc:
         parser.error(str(exc))
     print(json.dumps(report, ensure_ascii=False, indent=2, sort_keys=True))

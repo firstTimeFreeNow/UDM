@@ -31,7 +31,7 @@ class PackedArtifactTest(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
             archive = root / "archive"
-            self.archive(archive, sorted(packed.FILES))
+            self.archive(archive, sorted(packed.LEGACY_FILES))
             manifest = {"bucket": "udm-talewiki-snapshots", "version": "a" * 40,
                         "key": "packed/" + "a" * 40 + "/packed.tar.gz",
                         "bytes": archive.stat().st_size,
@@ -48,13 +48,13 @@ class PackedArtifactTest(unittest.TestCase):
                     return run.return_value
                 run.side_effect = copy
                 packed.fetch(path, destination, root / "cache")
-            self.assertEqual({p.relative_to(destination).as_posix() for p in destination.rglob('*') if p.is_file()}, packed.FILES)
+            self.assertEqual({p.relative_to(destination).as_posix() for p in destination.rglob('*') if p.is_file()}, packed.LEGACY_FILES)
 
     def test_bad_member_sets_and_links_leave_existing_data_untouched(self):
-        cases = [(list(packed.FILES) + ["../escape"], False),
-                 (list(packed.FILES)[:-1], False),
-                 ([*packed.FILES, next(iter(packed.FILES))], False),
-                 (list(packed.FILES), True)]
+        cases = [(list(packed.LEGACY_FILES) + ["../escape"], False),
+                 (list(packed.LEGACY_FILES)[:-1], False),
+                 ([*packed.LEGACY_FILES, next(iter(packed.LEGACY_FILES))], False),
+                 (list(packed.LEGACY_FILES), True)]
         for names, link in cases:
             with self.subTest(names=names, link=link), tempfile.TemporaryDirectory() as tmp:
                 root = Path(tmp)

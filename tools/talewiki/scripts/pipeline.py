@@ -296,6 +296,24 @@ def main():
     shutil.copyfile(KNOWLEDGE / "views" / "search-vocabulary.json",
                     packed_dir / "search-vocabulary.json")
 
+    # Both consumers receive the same immutable calculation payload.
+    from calc_definitions import FILE as CALC_FILE, build_document, write_document
+    calculations = build_document(DATA, BUILD)
+    if calculations != build_document(DATA, BUILD):
+        raise SystemExit("計算定義の生成が決定的でない")
+    write_document(packed_dir / CALC_FILE, calculations)
+    packed_files = sorted(p for p in packed_dir.rglob("*") if p.is_file())
+    combined = hashlib.sha256()
+    for path in packed_files:
+        combined.update(path.relative_to(packed_dir).as_posix().encode("utf-8"))
+        combined.update(path.read_bytes())
+    report["packed"].update(files=[p.relative_to(packed_dir).as_posix() for p in packed_files],
+                            bytes=sum(p.stat().st_size for p in packed_files), sha256=combined.hexdigest())
+    report["calculations"] = {k: calculations[k] for k in ("version", "sha256")}
+    report["calculations"]["rules"] = len(json.loads(calculations["payload"])["rules"])
+    if report["calculations"]["rules"] == 0:
+        raise SystemExit("計算規則の配布件数が0")
+
     # 9-10. snapshot生成と検証
     snap_out = BUILD / "snapshot"
     if snap_out.exists():
@@ -304,7 +322,7 @@ def main():
         [sys.executable, str(STAGES_DIR / "snapshot_from_entities.py"),
          "--entities-dir", str(KNOWLEDGE / "views"),
          "--out", str(snap_out),
-         "--dataset-version", args.dataset_version, "--force"],
+         "--dataset-version", args.dataset_version, "--calculations", str(packed_dir / CALC_FILE), "--force"],
         env=env(), capture_output=True, text=True)
     if proc.returncode != 0:
         sys.stderr.write(proc.stdout[-4000:] + proc.stderr[-4000:])
@@ -313,6 +331,8 @@ def main():
         report["snapshot"] = json.loads(proc.stdout)
     except Exception:
         report["snapshot"] = {"stdout_tail": proc.stdout[-2000:]}
+    from verify import verify_calculation_distribution
+    report["calculation_distribution"] = verify_calculation_distribution(packed_dir, snap_out, DATA)
     if provenance:
         manifest_path = snap_out / "manifest.json"
         manifest = json.loads(manifest_path.read_text(encoding="utf-8"))

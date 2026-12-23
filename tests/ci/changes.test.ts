@@ -43,3 +43,9 @@ test('Terraform definitions, lock files and orchestration run tooling checks', (
     assert.deepEqual(affectedTargets([path]), {...none, tooling:true});
   }
 });
+
+
+test('calculation source and shared fixtures validate both engines', () => {
+  for (const path of ['tools/talewiki/data/calc/rules/entries.json', 'tools/talewiki/data/calc/parameters/sets.json', 'tools/talewiki/data/calc/vectors/engine.json', 'tools/talewiki/calc_definitions.py', 'tests/talewiki/calculation_fixture.py'])
+    assert.deepEqual(affectedTargets([path]), {...none, web:true, bff:true, tooling:true});
+});
