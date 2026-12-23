@@ -13,8 +13,9 @@ import tempfile
 from external_inputs import InputError, fetch_object
 
 ROOT = Path(__file__).resolve().parents[2]
-FILES = frozenset(["knowledge-index.txt", "search-vocabulary.json"] +
+LEGACY_FILES = frozenset(["knowledge-index.txt", "search-vocabulary.json"] +
                   [f"knowledge/bundle-{i:03}.txt" for i in range(4)])
+FILES = LEGACY_FILES | {"calc-definitions.json"}
 MAX_BYTES = 64 * 1024 * 1024
 
 
@@ -28,10 +29,17 @@ def read_manifest(path):
             not 0 < manifest["bytes"] <= MAX_BYTES or \
             not re.fullmatch(r"[a-f0-9]{64}", manifest.get("sha256", "")):
         raise InputError("invalid packed manifest identity, size or SHA-256")
+    calculations = manifest.get("calculations")
+    if calculations is not None and (not isinstance(calculations, dict)
+            or set(calculations) != {"version", "sha256"}
+            or not isinstance(calculations["version"], str) or not calculations["version"]
+            or not isinstance(calculations["sha256"], str)
+            or not re.fullmatch(r"[a-f0-9]{64}", calculations["sha256"])):
+        raise InputError("invalid packed calculation identity")
     return manifest
 
 
-def install_archive(archive, destination):
+def install_archive(archive, destination, calculations=None):
     destination = Path(destination)
     if destination.is_symlink() or (destination.exists() and not destination.is_dir()):
         raise InputError("packed destination must be a directory, not a symlink")
@@ -42,15 +50,24 @@ def install_archive(archive, destination):
         with tarfile.open(archive, "r:gz") as bundle:
             members = bundle.getmembers()
             names = [m.name for m in members]
-            if len(names) != len(FILES) or set(names) != FILES or \
+            if len(names) != len(set(names)) or set(names) not in ((FILES,) if calculations is not None else (LEGACY_FILES, FILES)) or \
                     any(not m.isfile() or m.size < 0 for m in members) or \
                     sum(m.size for m in members) > MAX_BYTES:
-                raise InputError("packed archive must contain exactly the six expected regular files")
+                raise InputError("packed archive must contain the six legacy or seven calculation regular files")
             for member in members:
                 target = staging / member.name
                 target.parent.mkdir(parents=True, exist_ok=True)
                 with bundle.extractfile(member) as source, target.open("wb") as output:
                     shutil.copyfileobj(source, output)
+        if (staging / "calc-definitions.json").exists():
+            from calc_definitions import validate_document
+            try:
+                document = json.loads((staging / "calc-definitions.json").read_text(encoding="utf-8"))
+                validate_document(document)
+                if calculations is not None and calculations != {k: document[k] for k in ("version", "sha256")}:
+                    raise ValueError("packed calculation identity mismatch")
+            except (ValueError, OSError) as exc:
+                raise InputError("invalid packed calculation document") from exc
         # Keep the previous directory intact until every file has been checked.
         previous = Path(tmp) / "previous"
         if destination.exists():
@@ -66,7 +83,7 @@ def install_archive(archive, destination):
 def fetch(manifest_path, destination, cache):
     manifest = read_manifest(manifest_path)
     archive = fetch_object(manifest["bucket"], manifest, cache)
-    install_archive(archive, destination)
+    install_archive(archive, destination, manifest.get("calculations"))
     return manifest
 
 

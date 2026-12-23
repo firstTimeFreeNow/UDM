@@ -97,5 +97,5 @@ func taleWikiHandler(verifier interface {
 		gen = talewikigemini.NewGeminiClient(cfg.GeminiAPIKey, cfg.GeminiModel, cfg.EmbeddingModel,
 			&http.Client{Timeout: 55 * time.Second})
 	}
-	return talewikihttp.New(talewikiapp.New(cfg.Options(), store, gen, verifier.VerifyWithProvider))
+	return talewikihttp.New(talewikiapp.New(cfg.Options(), store, gen, verifier.VerifyWithProvider).WithCalculations(store))
 }

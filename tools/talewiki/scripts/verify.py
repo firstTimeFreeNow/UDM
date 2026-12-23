@@ -96,6 +96,27 @@ def verify(knowledge_dir, ingestion_counts, data_dir=None, root_dir=None):
     return result
 
 
+def verify_calculation_distribution(packed_dir, snapshot_dir, data_dir=None):
+    """Post-generation gate: both consumers must receive the identical document."""
+    from calc_definitions import FILE, validate_document
+    from talewiki_snapshot import load_snapshot
+    packed = json.loads((Path(packed_dir) / FILE).read_text(encoding='utf-8'))
+    validate_document(packed)
+    manifest, records = load_snapshot(snapshot_dir)
+    rows = records['calc_definitions.jsonl']
+    if len(rows) != 1 or rows[0]['document'] != packed \
+            or manifest.get('calculations') != {k: packed[k] for k in ('version', 'sha256')}:
+        raise ValueError('packed/snapshot calculation definitions differ or have zero rows')
+    if data_dir is not None:
+        from calc_registry import read_registry, forbidden_occurrences
+        occurrences = forbidden_occurrences(read_registry(data_dir),
+            [Path(packed_dir) / FILE, Path(snapshot_dir) / 'calc_definitions.jsonl'])
+        if occurrences:
+            raise ValueError('forbidden wording in calculation artifacts')
+    return {'ok': True, 'packed_files': 1, 'snapshot_rows': 1,
+            'version': packed['version'], 'sha256': packed['sha256']}
+
+
 if __name__ == "__main__":
     import sys
     knowledge = sys.argv[1] if len(sys.argv) > 1 else "build/knowledge"

@@ -13,6 +13,10 @@ export function affectedTargets(paths: string[]): Targets {
     if (/^(\.dockerignore$|apps\/bff\/|tools\/cloud-run\/|tests\/cloud-run\/|\.github\/workflows\/bff\.yml)/.test(path)) targets.bff = true;
     if (/^(apps\/apps-script\/|tools\/apps-script\/|tests\/apps-script\/|tests\/sheets-transport\/|tools\/sheets-transport\/|tests\/helpers\/|\.github\/workflows\/apps-script\.yml)/.test(path)) targets.apps_script = true;
     if (/^(\.github\/scripts\/|\.github\/workflows\/|apps\/(web|bff|apps-script)\/RELEASE$|tools\/talewiki\/|tests\/talewiki\/|tests\/ci\/|infra\/terraform\/|tests\/terraform\/)/.test(path)) targets.tooling = true;
+    // Calculation declarations and the shared fixture feed both interpreters.
+    if (/^(tools\/talewiki\/(data\/calc\/|calc_definitions\.py$)|tests\/talewiki\/calculation_fixture\.py$)/.test(path)) {
+      targets.web = true; targets.bff = true; targets.tooling = true;
+    }
     // Shared browser/Apps Script signing fixtures and transport helpers cross boundaries.
     if (/^(tests\/helpers\/|tests\/bff\/signature-parity|apps\/web\/lib\/sheets-transport\/)/.test(path)) { targets.bff = true; targets.apps_script = true; targets.web = true; }
     // New code outside the known components must never silently skip validation.

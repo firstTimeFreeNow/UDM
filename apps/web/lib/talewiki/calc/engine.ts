@@ -1,0 +1,164 @@
+/** Pure interpretation of shared declarations; no feature IDs or game values. */
+export type CalculationDocument = { schema_version: number; version: string; sha256: string; payload: string };
+type Port = { name: string; type: string; unit: string; range?: { min: number | null; max: number | null }; required?: boolean; default?: unknown; repeated?: boolean; rounding?: { mode: string; digits: number | null } };
+type Method = { type: string; parameter_refs: string[]; formula_refs: string[]; bindings: Record<string, unknown> };
+type Rule = { id: string; status: string; blocked_reasons: string[]; assumption: boolean; inputs: Port[]; outputs: Port[]; prerequisites: {status: string; condition: {type: string; left?: string; right?: string}}[]; methods: Method[] };
+type Parameter = { id: string; rule_id: string; region: string; status: string; confidence: string; field_confidence: Record<string, string | null>; values: Record<string, unknown> };
+type Payload = { registry: unknown[]; rules: Rule[]; parameter_sets: Parameter[]; formulas: unknown[] };
+export type CalculationResult = { status: "ok" | "blocked" | "invalid_input" | "unavailable"; rule_id: string; version: string; sha256: string; outputs: Record<string, unknown>; reasons: string[] };
+const ZERO = BigInt(0), ONE = BigInt(1), TEN = BigInt(10);
+type Rational = [bigint, bigint];
+function rational(value: number | string): Rational {
+  const text = String(value);
+  const match = /^([+-]?)(\d+)(?:\.(\d+))?(?:e([+-]?\d+))?$/i.exec(text);
+  if (!match || text.length > 400) throw Error("invalid number");
+  const exponent = Number(match[4] || 0) - (match[3]?.length || 0);
+  if (Math.abs(exponent) > 400) throw Error("invalid exponent");
+  let n = BigInt(match[2] + (match[3] || "")) * (match[1] === "-" ? -ONE : ONE), d = ONE;
+  if (exponent >= 0) n *= TEN ** BigInt(exponent); else d = TEN ** BigInt(-exponent);
+  return [n, d];
+}
+function gcd(a: bigint, b: bigint): bigint { while (b !== ZERO) [a, b] = [b, a % b]; return a < ZERO ? -a : a; }
+function add(a: Rational, b: Rational): Rational { const n = a[0]*b[1]+b[0]*a[1], d=a[1]*b[1], g=gcd(n,d); return [n/g,d/g]; }
+function format(value: Rational, digits: number): string {
+  const scale = TEN ** BigInt(digits), n = value[0] * scale;
+  if (n < ZERO || value[1] <= ZERO) throw Error("negative/nonfinite result");
+  const rounded = n / value[1] + ((n % value[1]) * BigInt(2) >= value[1] ? ONE : ZERO);
+  const text = rounded.toString().padStart(digits + 1, "0");
+  return digits ? text.slice(0, -digits) + "." + text.slice(-digits) : text;
+}
+function object(value: unknown): Record<string, unknown> {
+  if (!value || typeof value !== "object" || Array.isArray(value)) throw Error("expected object");
+  return value as Record<string, unknown>;
+}
+function numeric(value: unknown): number {
+  if (typeof value !== "number" || !Number.isFinite(value) || Math.abs(value) > Number.MAX_SAFE_INTEGER) throw Error("invalid numeric input");
+  return value;
+}
+function text(value: unknown): string { if (typeof value !== "string") throw Error("invalid reference"); return value; }
+function resolve(reference: unknown, inputs: Record<string, unknown>): number {
+  const ref = text(reference);
+  if (!ref.startsWith("input:") || !Object.hasOwn(inputs, ref.slice(6))) throw Error("missing operand");
+  return numeric(inputs[ref.slice(6)]);
+}
+const supported = new Set(["table_lookup", "level_transition", "cumulative_probability", "expectation"]);
+
+/** Create only after the loader has checked payload SHA-256. Kept separately so
+ * pure tests and the engine have no dependency on fetch, crypto or the clock. */
+export function createCalculationEngine(document: CalculationDocument): (ruleId: string, inputs: Record<string, unknown>) => CalculationResult {
+  if (document.schema_version !== 1 || !document.version || !/^[a-f0-9]{64}$/.test(document.sha256)) throw Error("invalid definitions");
+  const payload = JSON.parse(document.payload) as Payload;
+  if (!Array.isArray(payload.rules) || !payload.rules.length || !Array.isArray(payload.parameter_sets)) throw Error("empty definitions");
+  const parameters = new Map<string, Parameter>();
+  for (const p of payload.parameter_sets) {
+    if (p.region !== "jp" || !p.id.startsWith("jp:") || parameters.has(p.id)) throw Error("non-JP/duplicate parameters");
+    parameters.set(p.id, p);
+  }
+  const rules = new Map<string, Rule>();
+  for (const rule of payload.rules) {
+    if (rules.has(rule.id) || !["ready", "blocked"].includes(rule.status) || Boolean(rule.blocked_reasons.length) !== (rule.status === "blocked")) throw Error("invalid rule");
+    rules.set(rule.id, rule);
+  }
+  return (ruleId, inputs) => {
+    const result: CalculationResult = { status: "unavailable", rule_id: ruleId, version: document.version, sha256: document.sha256, outputs: {}, reasons: [] };
+    const rule = rules.get(ruleId);
+    if (!rule) { result.reasons = ["unknown_rule"]; return result; }
+    if (rule.status !== "ready") { result.status = "blocked"; result.reasons = [...rule.blocked_reasons]; return result; }
+    try {
+      object(inputs);
+      const allowed = new Set(rule.inputs.map(p => p.name));
+      if (Object.keys(inputs).some(key => !allowed.has(key))) throw Error("unknown_input");
+      for (const port of rule.inputs) {
+        if (!Object.hasOwn(inputs, port.name)) throw Error("missing_input");
+        const value = numeric(inputs[port.name]);
+        if (!["integer", "decimal"].includes(port.type) || port.repeated || port.default !== null || (port.type === "integer" && !Number.isSafeInteger(value)) ||
+            !port.range || (port.range.min !== null && value < port.range.min) || (port.range.max !== null && value > port.range.max)) throw Error("invalid_input");
+      }
+      for (const p of rule.prerequisites) {
+        if (p.status !== "required") throw Error("unknown_premise");
+        if (p.condition.type === "less_than_or_equal") {
+          if (resolve(p.condition.left, inputs) > resolve(p.condition.right, inputs)) throw Error("reversed_range");
+        } else if (p.condition.type !== "independent_constant_probability") throw Error("unknown_premise");
+      }
+    } catch { result.status = "invalid_input"; result.reasons = ["invalid_input"]; return result; }
+    try {
+      if (rule.assumption || !rule.methods.length || !rule.prerequisites.length) throw Error("unknown_premise");
+      const outputs = new Map<string, Rational | Map<string, Rational> | "infinity">();
+      for (const method of rule.methods) {
+        if (!supported.has(method.type) || method.formula_refs.length) throw Error("unsupported_method");
+        const b = object(method.bindings);
+        for (const ref of method.parameter_refs) {
+          const p = parameters.get(ref);
+          if (!p || p.rule_id !== rule.id || p.status !== "ready" || !["confirmed", "observed"].includes(p.confidence) || Object.values(p.field_confidence).some(v => !["confirmed", "observed"].includes(v || ""))) throw Error("unverified_parameters");
+        }
+        if (method.type === "cumulative_probability" || method.type === "expectation") {
+          if (method.parameter_refs.length) throw Error("invalid_probability_method");
+          const p = resolve(b.probability, inputs);
+          if (p < 0 || p > 1) throw Error("invalid_probability");
+          if (method.type === "expectation") {
+            if (b.distribution !== "geometric" || b.zero_probability !== "infinity") throw Error("unsupported_expectation");
+            const [n,d] = rational(p); outputs.set(text(b.output), p === 0 ? "infinity" : [d,n]);
+          } else {
+            const n = resolve(b.trials, inputs);
+            if (!Number.isSafeInteger(n) || n < 0) throw Error("invalid_trials");
+            const value = n === 0 || p === 0 ? 0 : p === 1 ? 1 : n === 1 ? p : -Math.expm1(n * Math.log1p(-p));
+            outputs.set(text(b.output), rational(value));
+          }
+        } else {
+          if (method.parameter_refs.length !== 1) throw Error("invalid_table");
+          const parameter = parameters.get(method.parameter_refs[0])!;
+          if (b.rows !== parameter.id + "#/values/rows" || b.interval !== "from_inclusive_to_exclusive") throw Error("invalid_table_pointer");
+          const values = parameter.values;
+          const rows = values.rows as Record<string, unknown>[];
+          if (!Array.isArray(rows) || !rows.length) throw Error("empty_table");
+          const from = resolve(b.from, inputs), to = resolve(b.to, inputs);
+          if (from > to || from < numeric(rows[0].from) || to > numeric(rows.at(-1)!.to)) throw Error("uncovered_range");
+          const selected = rows.filter(r => numeric(r.from) >= from && numeric(r.to) <= to);
+          if (selected.length !== to-from || selected.some((r,i) => numeric(r.from) !== from+i || numeric(r.to) !== from+i+1)) throw Error("table_gap");
+          if (method.type === "table_lookup") {
+            if (values.type !== "eta_growth" || values.failure_behavior !== "not_applicable") throw Error("unknown_table");
+            const aggregate = b.aggregate as string[];
+            if (!Array.isArray(aggregate) || JSON.stringify(aggregate) !== JSON.stringify(b.outputs)) throw Error("invalid_aggregate");
+            for (const field of aggregate) {
+              if (selected.some(r => typeof r[field] === "object")) {
+                const totals = new Map<string,Rational>();
+                for (const row of selected) for (const [name,value] of Object.entries(object(row[field]))) totals.set(name, add(totals.get(name) || [ZERO,ONE], rational(numeric(value))));
+                outputs.set(field, totals);
+              } else outputs.set(field, selected.reduce<Rational>((sum,row)=>add(sum,rational(numeric(row[field]))), [ZERO,ONE]));
+            }
+            // Preserve the material record's type for the zero-length interval.
+            if (!selected.length) for (const port of rule.outputs) if (port.type === "record") outputs.set(port.name, new Map());
+          } else {
+            if (values.type !== "equipment_enhancement" || values.failure_behavior !== "retain_level" || b.failure_behavior !== parameter.id + "#/values/failure_behavior" || b.consume_on_failure !== true || b.discount !== "none" || b.aggregate !== "sum_geometric_expectations") throw Error("unknown_transition");
+            const costs = object(b.cost_fields), attempts = text(b.attempts_output);
+            outputs.set(attempts,[ZERO,ONE]);
+            for (const name of Object.keys(costs)) outputs.set(name,[ZERO,ONE]);
+            for (const row of selected) {
+              const probability = text(row[text(b.probability_field)]), [n,d] = rational(probability);
+              if (n <= ZERO || n > d) throw Error("invalid_probability");
+              outputs.set(attempts,add(outputs.get(attempts) as Rational,[d,n]));
+              for (const [name,field] of Object.entries(costs)) {
+                const cost = numeric(row[text(field)]);
+                if (!Number.isSafeInteger(cost) || cost < 0) throw Error("invalid_cost");
+                outputs.set(name,add(outputs.get(name) as Rational,[BigInt(cost)*d,n]));
+              }
+            }
+          }
+        }
+      }
+      if (outputs.size !== rule.outputs.length) throw Error("output_mismatch");
+      const formatted = rule.outputs.map(port => {
+        const value = outputs.get(port.name), rounding = port.rounding;
+        if (!value || rounding?.mode !== "half_up" || rounding.digits === null || !Number.isInteger(rounding.digits) || rounding.digits < 0 || rounding.digits > 12) throw Error("invalid_output");
+        if (value === "infinity") {
+          if (port.type !== "decimal_or_infinity") throw Error("unexpected_infinity");
+          return [port.name,{kind:"infinity"}];
+        }
+        if (value instanceof Map) return [port.name,Object.fromEntries([...value].sort(([a],[b])=>a < b ? -1 : a > b ? 1 : 0).map(([name,q])=>[name,format(q,rounding.digits!)]))];
+        return [port.name,format(value,rounding.digits)];
+      });
+      result.outputs = Object.fromEntries(formatted); result.status = "ok";
+    } catch { result.status = "blocked"; result.outputs = {}; result.reasons = ["unsupported_or_unverified_definition"]; }
+    return result;
+  };
+}

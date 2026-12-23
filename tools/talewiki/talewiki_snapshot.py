@@ -73,6 +73,7 @@ FILES = {
     # Search vocabulary: concept/abbreviation terms that do not belong to
     # one entity (N = normal difficulty, EX = EX mode, ...). The BFF
     # expands them into search terms before candidate selection.
+    "calc_definitions.jsonl": (("definition_key", "document", "content_hash"), {}),
     "vocabulary.jsonl": (
         ("term", "normalized_term", "expansion", "confidence", "source_keys"),
         {"confidence": VOCABULARY_CONFIDENCE},
@@ -83,7 +84,7 @@ FILES = {
 # A snapshot without an optional file (and without a manifest entry for
 # it) is still valid and loads as empty; new snapshots always write the
 # file, possibly empty, so absence stays distinguishable from truncation.
-OPTIONAL_FILES = frozenset({"vocabulary.jsonl"})
+OPTIONAL_FILES = frozenset({"vocabulary.jsonl", "calc_definitions.jsonl"})
 
 # Phrases that must never appear in publicly visible view/chunk text: views
 # show current information only; old-spec notes stay in internal data.
@@ -158,6 +159,9 @@ def write_snapshot(directory, records: dict, manifest_meta: dict) -> dict:
             "bytes": len(data),
             "sha256": hashlib.sha256(data).hexdigest(),
         }
+    calc_rows = records.get("calc_definitions.jsonl", [])
+    if calc_rows:
+        manifest_meta = {**manifest_meta, "calculations": {k: calc_rows[0]["document"][k] for k in ("version", "sha256")}}
     manifest = {
         "format_version": FORMAT_VERSION,
         "embedding": {"dimensions": EMBEDDING_DIMENSIONS},
@@ -332,6 +336,27 @@ def validate_snapshot(directory, warn_bytes=250 * 1024 * 1024,
     type_slug = [(row.get("type"), row.get("slug")) for row in entities]
     if len(set(type_slug)) != len(type_slug):
         error("duplicate (type, slug) in entities.jsonl")
+    calc_rows = records["calc_definitions.jsonl"]
+    if len(calc_rows) > 1:
+        error("calc_definitions must contain at most one shared document")
+    for row in calc_rows:
+        try:
+            from calc_definitions import KEY, validate_document
+            if row["definition_key"] != KEY or row["content_hash"] != content_hash(row["document"]):
+                raise ValueError("calculation record identity/hash mismatch")
+            payload = validate_document(row["document"])
+            for definition in payload["rules"]:
+                if any(key not in entity_keys for key in definition["entity_refs"]):
+                    raise ValueError("calculation rule references an unknown entity")
+            for parameter in payload["parameter_sets"]:
+                if any(key not in entity_keys for key in parameter["entity_refs"]):
+                    raise ValueError("calculation parameter references an unknown entity")
+            if manifest.get("calculations") != {k: row["document"][k] for k in ("version", "sha256")}:
+                raise ValueError("calculation manifest version/hash mismatch")
+        except (ValueError, KeyError, TypeError) as exc:
+            error(str(exc))
+    if manifest.get("calculations") and not calc_rows:
+        error("calculation manifest points to empty/missing definitions")
     source_set, entity_set = set(source_keys), set(entity_keys)
     entity_by_key = {row.get("stable_key"): row for row in entities}
 

@@ -359,6 +359,10 @@ def build_copy_payloads(records, embeddings, embedding_model):
             "entity_id, alias, normalized_alias, alias_type",
             [[entity_id[r["entity_key"]], r["alias"], r["normalized_alias"],
               r["alias_type"]] for r in records["aliases.jsonl"]]),
+        "calc_definitions": (
+            "definition_key, document, content_hash",
+            [[r["definition_key"], _json_value(r["document"]), r["content_hash"]]
+             for r in records.get("calc_definitions.jsonl") or []]),
         "search_vocabulary": (
             "term, normalized_term, expansion, confidence, source_keys",
             [[r["term"], r["normalized_term"], r["expansion"],
@@ -496,11 +500,12 @@ def sql_literal(value) -> str:
 
 def load_staging(records, manifest, snapshot_uri, embeddings, embedding_model,
                  migrations_dir: Path, workdir: Path):
-    for name in ("0001_extensions_and_app.sql", "0002_knowledge_schema.sql"):
+    for name in ("0001_extensions_and_app.sql", "0002_knowledge_schema.sql", "0003_calculation_definitions.sql"):
         run_psql((migrations_dir / name).read_text(encoding="utf-8"))
     run_psql(
         "DROP SCHEMA IF EXISTS talewiki_staging CASCADE;\n"
-        "SELECT talewiki_admin.create_knowledge_schema('talewiki_staging');\n")
+        "SELECT talewiki_admin.create_knowledge_schema('talewiki_staging');\n"
+        "SELECT talewiki_admin.create_calculation_schema('talewiki_staging');\n")
 
     payloads = build_copy_payloads(records, embeddings, embedding_model)
     script = ["BEGIN;"]
@@ -552,6 +557,9 @@ def validate_staging(manifest, expected_embeddings, max_schema_mb):
       'chunks', (SELECT count(*) FROM talewiki_staging.chunks),
       'views', (SELECT count(*) FROM talewiki_staging.view_projections),
       'vocabulary', (SELECT count(*) FROM talewiki_staging.search_vocabulary),
+      'calc_definitions', (SELECT count(*) FROM talewiki_staging.calc_definitions),
+      'calculations', (SELECT json_build_object('version', document->>'version',
+                       'sha256', document->>'sha256') FROM talewiki_staging.calc_definitions),
       'embeddings', (SELECT count(*) FROM talewiki_staging.entity_embeddings),
       'public_old', (SELECT count(*) FROM talewiki_staging.entities
                      WHERE visibility = 'public'
@@ -576,6 +584,9 @@ def validate_staging(manifest, expected_embeddings, max_schema_mb):
         if stats.get(key) != expected[key]:
             raise IngestError(
                 f"staging {key} count {stats.get(key)} != manifest {expected[key]}")
+    if stats.get("calc_definitions", 0) != counts.get("calc_definitions", 0) \
+            or stats.get("calculations") != manifest.get("calculations"):
+        raise IngestError("staging calculation count/version/hash does not match manifest")
     if stats.get("embeddings") != expected_embeddings:
         raise IngestError(
             f"staging embedding count {stats.get('embeddings')} "

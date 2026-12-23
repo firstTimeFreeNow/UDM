@@ -133,3 +133,38 @@ snapshotの既存attributes・facts経路で保持するが、新しいテーブ
 `validate_calc_parameters` の後、既存の補足処理の前に `validate_calc_rules` を実行する。パラメータは既存の原文ハッシュ・セル照合も経て読み、入力範囲が表の収録範囲内であること、失敗時挙動、費用列、出力参照、確度を検査する。取り込み件数は計算機・シミュレータ・一般式に分け、0件を許さない。`verify.py` は校正後にも同じ定義を再検証し、ready定義とblocked理由を報告する。禁止表記検査には配布前の規則JSONも含める。
 
 packed・snapshotテーブルへの規則配布、Go/TypeScriptエンジン、API、乱数上限定数、セッション、画面、案内の描画は段階4以降で扱う。この段階では既存のpacked6件・snapshot10件の契約を変えない。
+
+## 計算エンジンと配布（段階4）
+
+`apps/bff/internal/domain/talewiki/calculation.go` と `apps/web/lib/talewiki/calc/engine.ts` が同じ宣言を解釈する。機能IDごとの式・確率・費用はコードに置かず、方式ごとの解釈だけを持つ。今回の対象はreadyの3件で、17件のblockedは結果を返さない。乱数モード・チャット意図抽出・セッション・API応答拡張・画面は未実装であり、既存の質問動作は変えない。
+
+入力は規則で定義した名前・型・範囲だけを受け、余分な項目・必須欠落・文字列で渡された数値・非有限数・逆向き区間を拒否する。JSON数値はGo/JavaScriptで共通に正確な整数範囲（±9,007,199,254,740,991）までとする。費用・材料・期待回数は有理数として計算し、表示時にだけhalf_upで十進文字列へ変換する。累積確率の指数部分は標準のlog1p/expm1で計算して微小確率の桁落ちを避ける。確率0・1と試行0・1回は明示的に扱う。無限大の期待回数は `{ "kind": "infinity" }` とし、JSONの非有限数値を出さない。
+
+エンジンは入力を変更せず、同じ定義・入力に同じ結果を返す。結果はstatus、rule_id、version、sha256、outputs、reasonsを持つ。入力不足・不正はinvalid_input、保留はblocked、旧データや未登録規則はunavailableである。これらは計算ユースケースの通常分岐であり、HTTPエラーや質問回数の消費には接続しない。
+
+### 共通の配布文書
+
+`tools/talewiki/calc_definitions.py` が検証済み正データから一つの文書を作り、packedの7ファイル目 `calc-definitions.json` と、snapshotの `calc_definitions.jsonl`（1行）のdocumentへ同じ内容を出力する。公開用登録簿は正式名称・stable_key・既存参照だけに絞り、作業ラベル・禁止語定義は配布しない。パラメータは日本版8セットだけを含め、韓国参考値を既定計算に入れない。既存式は正本から参照対象を投影するだけで、別の正データにしない。
+
+文書はschema_version（現在1）、version（正データのgeneratedAt）、sha256、payloadを持つ。payloadはcanonical_jsonで直列化したJSON文字列であり、そのUTF-8バイト列をSHA-256で照合する。JSONBが外側のキー順や空白を変えても、文字列内部のバイト列とハッシュを維持する。versionが同日でも更新はsha256で区別し、版比較では両方を照合する。
+
+snapshot行はdefinition_key（default）、document、content_hash。manifestのcalculationsへversion・sha256を載せる。投入先も `calc_definitions` 1テーブルとし、`0003_calculation_definitions.sql` が次のstagingだけへ作成する。既存activeを書き換えず、既存の件数・容量検証と原子的切り替えに乗る。投入検証で件数・版・ハッシュの不一致を拒否する。
+
+BFFはapplicationのCalculationStoreポートをPostgreSQL adapterで実装し、main.goで組み立てる。読み取りは現在のtalewiki_activeだけから行い、定義を検証して純粋エンジンへ渡す。旧snapshotのテーブル未存在・空データはunavailableとし、他のDB障害は既存のエラー経路へ返す。Webは既存の `/UDM/talewiki-data/` から取得し、SHA-256と必要なら期待する版・ハッシュを照合する。新規ルート・認証・環境変数は追加しない。
+
+新しい生成は7ファイル・11 JSONLだが、配信済みの6ファイルpackedと計算定義なしのsnapshotは読み取り互換を維持する。旧配布物に計算定義がない場合、別版やコード内定数へフォールバックして計算しない。現在Gitに固定されているpacked-manifestは公開済みの版を維持し、今回アップロード・本番データ切り替えは行わない。計算機能を公開するリリースでは、新しい生成packedの保存・マニフェスト固定とsnapshotリリースを両方行い、版・ハッシュを照合する。
+
+`verify.py` の生成後検査は、両配布物の定義件数が0でないことと、文書・版・ハッシュが完全一致することを検証する。packed-manifestに任意のcalculations（version・sha256）を指定した場合は7件を必須とし、その版・ハッシュも照合する。アーカイブ取得では従来6件または追加JSONを持つ7件だけを許可し、新しいJSONも検証し終えてから配信先を置換する。
+
+### 共通ベクタと実行
+
+`vectors/engine.json` は両エンジンで使う初期54ケース。期待値は正データと独立したDecimal/Fraction計算から作り、確率の端点、微小確率、大きい試行数、表示丸め、段階区間、材料の種類の切り替え、全blocked規則、誤入力を含める。`tests/talewiki/calculation_fixture.py` はGit内の入力からテスト文書を投影し、原文や外部サービスへアクセスしない。原文のハッシュ・表セル照合は通常生成とパラメータ検証で別途行う。
+
+```sh
+python3 -m unittest discover -s tests/talewiki -v
+pnpm run test:api-client
+go -C apps/bff test ./...
+pnpm --filter @udm/web typecheck
+```
+
+次段階の検証データでは、日本版の実例・既存計算結果との独立比較を拡充する。チャットとUIでの表示、実際の乱数試行・負荷、実ユーザーのセッション回数・時間の実測はまだ検証していない。

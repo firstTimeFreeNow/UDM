@@ -20,6 +20,7 @@ type Options struct {
 type Service struct {
 	cfg                   Options
 	store                 Store
+	calculations          CalculationStore
 	gen                   Generator
 	verify                Verifier
 	mu                    sync.Mutex

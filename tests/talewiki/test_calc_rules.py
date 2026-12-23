@@ -50,7 +50,7 @@ class CalcRulesTest(unittest.TestCase):
         self.assertEqual(result['by_kind'], {'calculator': 10, 'simulator': 9, 'term': 1})
         self.assertEqual(result['ready_definitions'], ['calculator:eta', 'simulator:enhance', 'term:cumulative-probability'])
         self.assertEqual(len(result['blocked']), 17)
-        self.assertFalse(result['engines_implemented'])
+        self.assertTrue(result['engines_implemented'])
         by_key = {r['id']: r for r in self.check()}
         self.assertNotIn('simulator:avatar', by_key)
         self.assertNotIn('simulator:simstats', by_key)
