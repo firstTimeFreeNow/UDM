@@ -58,7 +58,7 @@ resource "google_storage_bucket_iam_member" "web_packed" {
   condition {
     title       = "web-packed-only"
     description = "Known packed object reads; no bucket listing or input data"
-    expression  = "resource.name.startsWith('${local.object_root}packed/') || resource.name.matches('${local.object_root}snapshots/[^/]+/packed[.]tar[.]gz')"
+    expression  = "resource.name.startsWith('${local.object_root}packed/') || (resource.name.startsWith('${local.object_root}snapshots/') && resource.name.extract('/objects/snapshots/{remainder}').extract('/{file}') == 'packed.tar.gz')"
   }
 }
 
