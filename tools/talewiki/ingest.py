@@ -500,7 +500,7 @@ def sql_literal(value) -> str:
 
 def load_staging(records, manifest, snapshot_uri, embeddings, embedding_model,
                  migrations_dir: Path, workdir: Path):
-    for name in ("0001_extensions_and_app.sql", "0002_knowledge_schema.sql", "0003_calculation_definitions.sql"):
+    for name in ("0001_extensions_and_app.sql", "0002_knowledge_schema.sql", "0003_calculation_definitions.sql", "0004_calculation_sessions.sql"):
         run_psql((migrations_dir / name).read_text(encoding="utf-8"))
     run_psql(
         "DROP SCHEMA IF EXISTS talewiki_staging CASCADE;\n"

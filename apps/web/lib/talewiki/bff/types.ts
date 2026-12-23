@@ -94,7 +94,9 @@ export type BffUsage = {
 
 export type BffHistoryMessage = { role: "user" | "assistant"; text: string };
 
-export type BffAskEvent =
+import type { TalewikiAskEvent } from "@udm/contracts/talewiki";
+export type BffCalculation = NonNullable<TalewikiAskEvent["calculation"]>;
+export type BffAskEvent = (
   | { type: "status"; stage?: string; message?: string }
   | { type: "sources"; sources: BffAskSource[] }
   | { type: "answer_delta"; text: string }
@@ -106,7 +108,7 @@ export type BffAskEvent =
       remaining?: number;
       degraded: boolean;
     }
-  | { type: "error"; code: string; message?: string };
+  | { type: "error"; code: string; message?: string }) & Pick<TalewikiAskEvent,"continuationToken"|"calculation">;
 
 export type BffFeedbackCategory = "missing" | "wrong" | "old" | "citation" | "other";
 

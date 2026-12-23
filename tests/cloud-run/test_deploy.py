@@ -71,6 +71,17 @@ class DeploymentTest(unittest.TestCase):
    with self.subTest(changes=changes):
     result,calls=self.invoke(changes);self.assertNotEqual(result.returncode,0);self.assertEqual(calls,[])
 
+ def test_calculation_policy_passes_through_and_invalid_bounds_stop_before_cloud_calls(self):
+  values={'UDM_TALEWIKI_CALCULATION_ENABLED':'true','UDM_TALEWIKI_CALCULATION_MAX_CONTINUATIONS':'10',
+   'UDM_TALEWIKI_CALCULATION_TTL_MINUTES':'60','UDM_TALEWIKI_CALCULATION_MAX_RANDOM_TRIALS':'10000'}
+  result,calls=self.invoke(values);self.assertEqual(result.returncode,0,result.stderr)
+  deploy=next(c for c in calls if c['args'][:2]==['run','deploy'])
+  for key,value in values.items():self.assertEqual(deploy['env'][key],value)
+  for key,value in [('UDM_TALEWIKI_CALCULATION_ENABLED','yes'),('UDM_TALEWIKI_CALCULATION_MAX_CONTINUATIONS','0'),
+   ('UDM_TALEWIKI_CALCULATION_MAX_CONTINUATIONS','101'),('UDM_TALEWIKI_CALCULATION_TTL_MINUTES','1441'),
+   ('UDM_TALEWIKI_CALCULATION_MAX_RANDOM_TRIALS','1000001')]:
+   result,calls=self.invoke({key:value});self.assertNotEqual(result.returncode,0);self.assertEqual(calls,[])
+
  def test_hotfix_image_tag_identifies_release_and_commit(self):
   result,calls=self.invoke({'UDM_BFF_RELEASE_VERSION':'1.2.3-hotfix.2'})
   self.assertEqual(result.returncode,0,result.stderr)

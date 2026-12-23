@@ -8,12 +8,16 @@ import (
 )
 
 type AskRequest struct {
-	Question string                  `json:"question"`
-	History  []knowledge.HistoryItem `json:"history"`
-	Inputs   map[string]any          `json:"inputs"`
+	ContinuationToken string                  `json:"continuationToken,omitempty"`
+	Question          string                  `json:"question"`
+	History           []knowledge.HistoryItem `json:"history"`
+	Inputs            map[string]any          `json:"inputs"`
 }
 
 func (req *AskRequest) validate() bool {
+	if len(req.ContinuationToken) > 16384 {
+		return false
+	}
 	req.Question = strings.TrimSpace(req.Question)
 	if req.Question == "" || utf8.RuneCountInString(req.Question) > 1000 {
 		return false
@@ -52,16 +56,18 @@ func (req *AskRequest) validate() bool {
 }
 
 type Event struct {
-	Type           string                   `json:"type"`
-	Status         string                   `json:"status,omitempty"`
-	Sources        []knowledge.EntityRef    `json:"sources,omitempty"`
-	Text           string                   `json:"text,omitempty"`
-	MissingInputs  []knowledge.MissingInput `json:"missingInputs,omitempty"`
-	DatasetVersion string                   `json:"datasetVersion,omitempty"`
-	Model          string                   `json:"model,omitempty"`
-	RemainingToday *int                     `json:"remainingToday,omitempty"`
-	ErrorCode      string                   `json:"errorCode,omitempty"`
-	Message        string                   `json:"message,omitempty"`
+	ContinuationToken string                       `json:"continuationToken,omitempty"`
+	Calculation       *knowledge.CalculationResult `json:"calculation,omitempty"`
+	Type              string                       `json:"type"`
+	Status            string                       `json:"status,omitempty"`
+	Sources           []knowledge.EntityRef        `json:"sources,omitempty"`
+	Text              string                       `json:"text,omitempty"`
+	MissingInputs     []knowledge.MissingInput     `json:"missingInputs,omitempty"`
+	DatasetVersion    string                       `json:"datasetVersion,omitempty"`
+	Model             string                       `json:"model,omitempty"`
+	RemainingToday    *int                         `json:"remainingToday,omitempty"`
+	ErrorCode         string                       `json:"errorCode,omitempty"`
+	Message           string                       `json:"message,omitempty"`
 }
 
 type FeedbackRequest struct {

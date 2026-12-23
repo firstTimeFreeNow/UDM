@@ -2,6 +2,28 @@ package config
 
 import "testing"
 
+func TestCalculationPolicyDefaultsAndOverrides(t *testing.T) {
+	cfg, ok := LoadTaleWiki(func(string) string { return "" })
+	if !ok || cfg.CalculationEnabled || cfg.CalculationMaxContinuations != 10 || cfg.CalculationTTLMinutes != 60 || cfg.CalculationMaxRandomTrials != 10000 {
+		t.Fatal(cfg, ok)
+	}
+	values := map[string]string{"UDM_TALEWIKI_CALCULATION_ENABLED": "true", "UDM_TALEWIKI_CALCULATION_MAX_CONTINUATIONS": "2", "UDM_TALEWIKI_CALCULATION_TTL_MINUTES": "5", "UDM_TALEWIKI_CALCULATION_MAX_RANDOM_TRIALS": "100"}
+	cfg, ok = LoadTaleWiki(func(key string) string { return values[key] })
+	if !ok || !cfg.CalculationEnabled || cfg.Options().CalculationMaxContinuations != 2 || cfg.Options().CalculationTTL.Minutes() != 5 || cfg.CalculationMaxRandomTrials != 100 {
+		t.Fatal(cfg, ok)
+	}
+	for _, key := range []string{"UDM_TALEWIKI_CALCULATION_MAX_CONTINUATIONS", "UDM_TALEWIKI_CALCULATION_TTL_MINUTES", "UDM_TALEWIKI_CALCULATION_MAX_RANDOM_TRIALS"} {
+		if _, ok := LoadTaleWiki(func(name string) string {
+			if name == key {
+				return "0"
+			}
+			return ""
+		}); ok {
+			t.Fatal("accepted zero", key)
+		}
+	}
+}
+
 func TestLoadTaleWikiDefaults(t *testing.T) {
 	cfg, ok := LoadTaleWiki(func(string) string { return "" })
 	if !ok || cfg.Enabled || cfg.Active() {

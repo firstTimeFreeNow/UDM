@@ -1,0 +1,212 @@
+{
+  "cases": [
+    {
+      "id": "expected-trials",
+      "question": "成功率25%の期待回数を計算してください",
+      "extraction": {
+        "rule_id": "term:cumulative-probability",
+        "inputs": {
+          "probability": 0.25
+        },
+        "evidence": {
+          "probability": "25%"
+        }
+      },
+      "expected_status": "invalid_input",
+      "expected_outputs": {}
+    },
+    {
+      "id": "cumulative",
+      "question": "成功確率1%を100回試す累積確率を計算",
+      "extraction": {
+        "rule_id": "term:cumulative-probability",
+        "inputs": {
+          "probability": 0.01,
+          "trial_count": 100
+        },
+        "evidence": {
+          "probability": "1%",
+          "trial_count": "100"
+        }
+      },
+      "expected_status": "ok",
+      "expected_outputs": {
+        "cumulative_probability": "0.633968",
+        "expected_trials": "100.00"
+      }
+    },
+    {
+      "id": "missing-inputs",
+      "question": "エタの意志の必要材料を計算",
+      "extraction": {
+        "rule_id": "calculator:eta",
+        "inputs": {},
+        "evidence": {}
+      },
+      "expected_status": "invalid_input",
+      "expected_outputs": {}
+    },
+    {
+      "id": "eta-materials",
+      "question": "エタの意志をレベル1から2にする素材と費用を計算",
+      "extraction": {
+        "rule_id": "calculator:eta",
+        "inputs": {
+          "current_level": 1,
+          "target_level": 2
+        },
+        "evidence": {
+          "current_level": "1",
+          "target_level": "2"
+        }
+      },
+      "expected_status": "ok",
+      "expected_outputs": {
+        "experience": "5000000000",
+        "seed_cost": "300000000",
+        "materials": {
+          "経験の聖水": "100"
+        }
+      }
+    },
+    {
+      "id": "enhancement-cost",
+      "question": "装備強化を12から13にする期待費用を計算",
+      "extraction": {
+        "rule_id": "simulator:enhance",
+        "inputs": {
+          "current_stage": 12,
+          "target_stage": 13
+        },
+        "evidence": {
+          "current_stage": "12",
+          "target_stage": "13"
+        }
+      },
+      "expected_status": "ok",
+      "expected_outputs": {
+        "expected_trials": "10000.00",
+        "expected_seed_cost": "93000000000.00",
+        "expected_stones": "10000.00"
+      }
+    },
+    {
+      "id": "blocked-options",
+      "question": "シエナのオーラ追加オプションの必要回数を計算",
+      "extraction": {
+        "rule_id": "simulator:sienaaura",
+        "inputs": {},
+        "evidence": {}
+      },
+      "expected_status": "blocked",
+      "expected_outputs": {}
+    },
+    {
+      "id": "blocked-core",
+      "question": "テシスコアの必要材料を計算",
+      "extraction": {
+        "rule_id": "simulator:core",
+        "inputs": {},
+        "evidence": {}
+      },
+      "expected_status": "blocked",
+      "expected_outputs": {}
+    },
+    {
+      "id": "korean-reference",
+      "question": "テシスコアを韓国参考値で期待費用を計算",
+      "extraction": {
+        "rule_id": "simulator:core",
+        "inputs": {},
+        "evidence": {}
+      },
+      "expected_status": "unavailable",
+      "expected_outputs": {}
+    },
+    {
+      "id": "unknown-target",
+      "question": "存在しない装備XYZの必要材料を計算",
+      "extraction": {
+        "rule_id": "",
+        "inputs": {},
+        "evidence": {}
+      },
+      "expected_status": "rag",
+      "expected_outputs": {}
+    },
+    {
+      "id": "mixed-knowledge",
+      "question": "成功率10%で2回の累積確率を計算し、独立試行の意味も説明して",
+      "extraction": {
+        "rule_id": "term:cumulative-probability",
+        "inputs": {
+          "probability": 0.1,
+          "trial_count": 2
+        },
+        "evidence": {
+          "probability": "10%",
+          "trial_count": "2"
+        }
+      },
+      "expected_status": "ok",
+      "expected_outputs": {
+        "cumulative_probability": "0.190000",
+        "expected_trials": "10.00"
+      }
+    },
+    {
+      "id": "random-unavailable",
+      "question": "成功率10%で2回の乱数試行を計算",
+      "extraction": {
+        "rule_id": "term:cumulative-probability",
+        "inputs": {},
+        "evidence": {}
+      },
+      "expected_status": "unavailable",
+      "expected_outputs": {}
+    },
+    {
+      "id": "invented-value",
+      "question": "成功率10%の累積確率を計算",
+      "extraction": {
+        "rule_id": "term:cumulative-probability",
+        "inputs": {
+          "probability": 0.9
+        },
+        "evidence": {
+          "probability": "10%"
+        }
+      },
+      "expected_status": "unavailable",
+      "expected_outputs": {}
+    },
+    {
+      "id": "all-users-excluded",
+      "question": "全利用者の累積確率を計算",
+      "extraction": {
+        "rule_id": "",
+        "inputs": {},
+        "evidence": {}
+      },
+      "expected_status": "unavailable",
+      "expected_outputs": {}
+    },
+    {
+      "id": "ordered-range-correction",
+      "question": "エタの意志をレベル2から1までの材料を計算",
+      "extraction": {
+        "rule_id": "calculator:eta",
+        "inputs": {
+          "current_level": 2,
+          "target_level": 1
+        },
+        "evidence": {
+          "current_level": "2",
+          "target_level": "1"
+        }
+      },
+      "expected_status": "invalid_input",
+      "expected_outputs": {}
+    }
+  ]
+}
