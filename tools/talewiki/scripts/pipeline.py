@@ -6,8 +6,8 @@
 
 段階は下の STAGES 宣言の順序で実行する。各段階の入力と出力は宣言に書く。
 入力（data/ 配下の正データ）は書き換えない。作業領域は tools/talewiki/build/
-（Gitへ入れない）。クロール原文だけがリポジトリ外の入力で、版とSHA-256を
-設計書付録に記録し、--crawl-zip で渡された場合に照合する。
+（Gitへ入れない）。通常は --external-manifest data/external-manifest.json
+でクロール原文・seed・大きい正データを取得し、版とSHA-256を照合する。
 
 初期状態（build/knowledge）が無い場合は、--seed-knowledge で既存の知識ビュー
 作業領域を渡すか、--initial で初期生成8件を実行する（旧生成物 generated/ が
@@ -66,7 +66,7 @@ STAGES = [
     ("6. 描画", "実体ドキュメント", "build/knowledge/views/のHTML", []),
     ("7. 検証", "実体ドキュメント、HTML", "検証結果", []),
     ("8. packed生成", "実体ドキュメント、HTML",
-     "apps/web/public/talewiki-data/", ["pack_knowledge_rag"]),
+     "build/generated/packed/", ["pack_knowledge_rag"]),
     ("9. snapshot生成", "実体ドキュメント", "build/snapshot/",
      ["snapshot_from_entities"]),
     ("10. snapshot検証", "snapshot", "検証結果", []),
@@ -132,7 +132,12 @@ def ingestion_counts_from_data():
 
 
 def main():
+    global BUILD, KNOWLEDGE, DATA
     ap = argparse.ArgumentParser()
+    ap.add_argument("--external-manifest", type=Path,
+                    help="版とハッシュを固定した外部入力マニフェスト")
+    ap.add_argument("--build-dir", type=Path, default=BUILD,
+                    help="生成作業領域（Git外の生成先）")
     ap.add_argument("--crawl-zip", help="クロール原文zipのパス（照合して展開）")
     ap.add_argument("--seed-knowledge",
                     help="既存の知識ビュー作業領域（views/と*-skill-view.htmlを含む）")
@@ -144,8 +149,34 @@ def main():
     ap.add_argument("--skip-apply", action="store_true",
                     help="取り込み・校正段階を省略する（検証のみの確認用）")
     args = ap.parse_args()
+    BUILD = args.build_dir.resolve()
+    if BUILD == REPO or REPO.is_relative_to(BUILD) or BUILD == TOOL:
+        raise SystemExit("作業領域にリポジトリやツールの親を指定できない")
+    if BUILD.is_relative_to(REPO) and not BUILD.is_relative_to(TOOL / "build"):
+        raise SystemExit("リポジトリ内の作業領域はtools/talewiki/build配下に限定する")
+    KNOWLEDGE = BUILD / "knowledge"
+    provenance = None
+    if args.external_manifest:
+        if args.crawl_zip or args.seed_knowledge or args.seed_generated:
+            raise SystemExit("外部入力マニフェストと手動入力は併用できない")
+        sys.path.insert(0, str(TOOL))
+        from external_inputs import stage_inputs
+        provenance = stage_inputs(args.external_manifest, DATA, BUILD,
+                                  TOOL / "build" / "external")
+        DATA = BUILD / "data"
+        os.environ["TALWIKI_REFERENCE_DATE"] = provenance["reference_date"]
+    else:
+        # Legacy local inputs also run on a copy: one existing index-building
+        # stage writes to TALWIKI_DATA_DIR, which must never modify Git inputs.
+        staged_data = BUILD / "data"
+        if staged_data.exists():
+            shutil.rmtree(staged_data)
+        shutil.copytree(DATA, staged_data)
+        DATA = staged_data
 
     report = {"stages": [s[0] for s in STAGES]}
+    if provenance:
+        report["inputs"] = provenance
 
     # 1. 取得確認
     if args.crawl_zip:
@@ -157,7 +188,7 @@ def main():
         BUILD.mkdir(parents=True, exist_ok=True)
         with zipfile.ZipFile(args.crawl_zip) as z:
             z.extractall(BUILD / "crawl")
-    else:
+    elif not provenance:
         report["crawl"] = {"file": CRAWL_ZIP_NAME, "sha256": CRAWL_SHA256,
                            "match": None, "note": "未取得（--crawl-zip未指定）"}
 
@@ -170,15 +201,9 @@ def main():
         shutil.copytree(src / "views", KNOWLEDGE / "views")
         for p in src.glob("*-skill-view.*"):
             shutil.copy2(p, KNOWLEDGE / p.name)
+        for p in src.glob("*-skill.json"):
+            shutil.copy2(p, KNOWLEDGE / p.name)
         report["seed"] = str(src)
-    if not (KNOWLEDGE / "views").exists():
-        raise SystemExit(
-            "build/knowledge/views が無い。--seed-knowledge か --initial が必要")
-    if args.initial:
-        for name in INITIAL_ORDER:
-            run_stage_script(name)
-        report["initial"] = INITIAL_ORDER
-
     if args.seed_generated:
         dst = BUILD / "generated"
         if dst.exists():
@@ -186,6 +211,15 @@ def main():
         shutil.copytree(args.seed_generated, dst,
                         ignore=shutil.ignore_patterns("packed"))
         report["seed_generated"] = args.seed_generated
+    if not (KNOWLEDGE / "views").exists() and not args.initial:
+        raise SystemExit(
+            "build/knowledge/views が無い。--seed-knowledge か --initial が必要")
+    if args.initial:
+        (KNOWLEDGE / "views").mkdir(parents=True, exist_ok=True)
+        for name in INITIAL_ORDER:
+            run_stage_script(name)
+        report["initial"] = INITIAL_ORDER
+
     if not args.skip_apply and not (BUILD / "generated" / "index.json").exists():
         raise SystemExit(
             "build/generated/index.json が無い。欠損実体の取り込みは旧生成物を"
@@ -225,6 +259,8 @@ def main():
 
     # 8. packed生成（決定性: 2回生成してハッシュ一致を確認）
     packed_dir = BUILD / "generated" / "packed"
+    if packed_dir.exists():
+        shutil.rmtree(packed_dir)
     hashes = []
     for _ in range(2):
         run_stage_script("pack_knowledge_rag")
@@ -242,6 +278,8 @@ def main():
     }
     if not report["packed"]["deterministic"]:
         raise SystemExit("packed生成が決定的でない")
+    shutil.copyfile(KNOWLEDGE / "views" / "search-vocabulary.json",
+                    packed_dir / "search-vocabulary.json")
 
     # 9-10. snapshot生成と検証
     snap_out = BUILD / "snapshot"
@@ -260,6 +298,13 @@ def main():
         report["snapshot"] = json.loads(proc.stdout)
     except Exception:
         report["snapshot"] = {"stdout_tail": proc.stdout[-2000:]}
+    if provenance:
+        manifest_path = snap_out / "manifest.json"
+        manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+        manifest["generation"] = provenance
+        manifest_path.write_text(json.dumps(manifest, ensure_ascii=False,
+                                            sort_keys=True, indent=2) + "\n",
+                                 encoding="utf-8")
 
     print(json.dumps(report, ensure_ascii=False, indent=1))
 

@@ -32,27 +32,57 @@ class ReleaseTest(unittest.TestCase):
             with self.assertRaises(ingest.IngestError):
                 release.release_context(tag, sha)
 
-    def test_generation_includes_vocabulary_and_release_metadata_without_cloud(self):
+    def test_generation_uses_pinned_inputs_and_direct_pipeline_without_cloud(self):
         with tempfile.TemporaryDirectory() as tmp:
             work = Path(tmp)
-            data = work / "data"
-            (data / "knowledge").mkdir(parents=True)
-            def packed(path, payload):
-                path.write_bytes(base64.b64encode(gzip.compress(json.dumps(payload, ensure_ascii=False).encode())))
-            packed(data / "knowledge-index.txt", {"snapshot": "2026-11-04", "pages": [
-                {"id": "fixture", "title": "調合スキル", "kind": "ライセンススキル", "freshness": "現行", "description": "説明"}]})
-            packed(data / "knowledge/bundle-000.txt", {"pages": {
-                "fixture": {"bodyHtml": "<h1>調合スキル</h1><p>説明</p>"}}})
-            (data / "search-vocabulary.json").write_text(json.dumps({
-                "sources": {"fixture": {"name": "Fixture", "url": "https://example.test"}},
-                "vocabulary": [{"term": "EX", "expansion": "EXモード", "confidence": "multi", "sources": ["fixture"]}]}))
-            archive, manifest = release.generate(work, release.release_context(TAG, SHA), data)
-            self.assertTrue(archive.is_file())
-            self.assertEqual(manifest["dataset_version"], "0.0.1")
-            self.assertEqual(manifest["release"], {"tag": TAG, "sha": SHA})
-            self.assertEqual(manifest["counts"]["vocabulary"], 1)
+            source = work / "inputs.json"
+            source.write_text("fixture input manifest")
+            manifest, _ = load_snapshot(FIXTURE)
+            manifest["dataset_version"] = "0.0.1"
+            manifest["generation"] = {"input_manifest_sha256": "digest",
+                                      "reference_date": "2026-12-22"}
+            def pipeline(command, **kwargs):
+                self.assertIn("scripts/pipeline.py", command[1])
+                self.assertIn("--external-manifest", command)
+                self.assertNotIn("convert_packed.py", command)
+                output = work / "build/snapshot"
+                shutil.copytree(FIXTURE, output)
+                (output / "manifest.json").write_text(json.dumps(manifest))
+                packed = work / "build/generated/packed"
+                packed.mkdir(parents=True)
+                (packed / "knowledge-index.txt").write_text("fixture")
+                return subprocess.CompletedProcess(command, 0, "", "")
+            with mock.patch("external_inputs.read_manifest", return_value=({}, "digest")), \
+                    mock.patch.object(release, "check_generation_coverage"), \
+                    mock.patch.object(release.subprocess, "run", side_effect=pipeline):
+                archive, result = release.generate(work, release.release_context(TAG, SHA), source)
+            self.assertEqual(result["release"], {"tag": TAG, "sha": SHA})
+            self.assertTrue((work / "packed.tar.gz").is_file())
             report = ingest.ingest(str(archive), dataset_version="0.0.1", dry_run=True)
-            self.assertEqual(report["counts"]["vocabulary"], 1)
+            self.assertTrue(report["dry_run"])
+
+    def test_archive_identity_ignores_file_mtime(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            work = Path(tmp)
+            source = work / "source"
+            source.mkdir()
+            data = source / "data.json"
+            data.write_text("{}")
+            release.deterministic_archive(source, work / "first.tar.gz")
+            os.utime(data, (10, 10))
+            release.deterministic_archive(source, work / "second.tar.gz")
+            self.assertEqual((work / "first.tar.gz").read_bytes(),
+                             (work / "second.tar.gz").read_bytes())
+
+    def test_missing_entities_stop_release_before_publication(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            work = Path(tmp)
+            (work / "entities.jsonl").write_text('{"stable_key":"recipe:present"}\n')
+            expected = {"entities.jsonl": [{"stable_key": "recipe:present"},
+                                          {"stable_key": "recipe:missing"}]}
+            with mock.patch("convert_packed.convert", return_value=(expected, "date")):
+                with self.assertRaisesRegex(ingest.IngestError, "missing=1.*refusing to publish"):
+                    release.check_generation_coverage(work, work)
 
     def test_cloud_upload_uses_creation_precondition(self):
         with mock.patch.object(release.subprocess, "run") as run:
@@ -79,6 +109,7 @@ class ReleaseTest(unittest.TestCase):
                     mock.patch.object(release, "generate", return_value=(Path(tmp)/"archive", manifest)), \
                     mock.patch.object(release, "cloud_copy", return_value=subprocess.CompletedProcess([], 1)), \
                     mock.patch.object(release, "fetch_snapshot", return_value=Path(tmp)), \
+                    mock.patch.object(release, "immutable_file"), \
                     mock.patch.object(release, "checked_manifest", return_value=old):
                 if different:
                     with self.assertRaisesRegex(ingest.IngestError, "refusing to overwrite"):
