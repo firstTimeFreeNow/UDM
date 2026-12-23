@@ -37,6 +37,7 @@ CRAWL_SHA256 = "44b7ae115c52295a941005df53d4abfd1c6741e03203efebfa2ddd8c004da191
 
 # 段階宣言: (段階名, 入力, 出力, 処理スクリプト列)
 APPLY_ORDER = [
+    "validate_calc_registry",
     "apply_kanjo_wave", "apply_encrypt_probability", "apply_talesdb_context",
     "apply_talesdb_tables", "apply_talesdb_simulators", "apply_talesdb_pages",
     "apply_talesdb_ability", "apply_talesdb_equipment", "apply_talesdb_bonus",
@@ -104,7 +105,8 @@ def sha256_file(path):
 
 def ingestion_counts_from_data():
     """正データの種類別件数。0件の種類があれば生成を失敗させる。"""
-    counts = {}
+    from calc_registry import read_registry
+    counts = {"calc_registry": len(read_registry(DATA))}
     counts["boss_supplements_files"] = len(
         list((DATA / "supplements" / "boss").glob("*.json")))
     counts["formulas"] = len(json.loads(
@@ -251,7 +253,7 @@ def main():
     from verify import verify
     matched = {k: v for k, v in supplement_counts.items()
                if k.endswith("_matched")}
-    verification = verify(KNOWLEDGE, matched)
+    verification = verify(KNOWLEDGE, matched, data_dir=DATA)
     report["verification"] = verification
     if not verification["ok"]:
         print(json.dumps(report, ensure_ascii=False, indent=1))
