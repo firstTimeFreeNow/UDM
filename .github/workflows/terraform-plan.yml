@@ -34,8 +34,9 @@ jobs:
         env:
           TF_ROOT: ${{ matrix.root }}
       - run: python3 -m unittest discover -s tests/terraform -v
-      - if: matrix.root == 'bootstrap'
-        run: terraform -chdir=infra/terraform/bootstrap test -no-color
+      - run: terraform -chdir="infra/terraform/$TF_ROOT" test -no-color
+        env:
+          TF_ROOT: ${{ matrix.root }}
 
   plan:
     needs: validate
