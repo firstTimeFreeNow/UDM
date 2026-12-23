@@ -9,8 +9,8 @@ lock files are committed; state, binary plans and provider caches are ignored.
 | `udm` | Adoption of existing GCS, BFF IAM, Firebase, Artifact Registry and Secret containers |
 
 The initial `udm` configuration preserves existing settings and IAM grants.
-Workload isolation and removal of the BFF deployer's GCS permissions follow a
-verified no-change baseline. Cloud Run releases remain managed by the existing
+Dedicated web and TaleWiki identities restrict object access and release workflow
+trust. Existing BFF storage grants remain until the new paths are verified. Cloud Run releases remain managed by the existing
 deployment workflow. Firebase Auth users, sign-in methods, Secret payloads,
 snapshot data and FCM keys are not Terraform resources in this configuration.
 
