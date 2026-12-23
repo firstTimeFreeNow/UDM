@@ -19,7 +19,9 @@
    ],
    "confidence": null,
    "simulator_id": null,
-   "calc_rule_ids": [],
+   "calc_rule_ids": [
+    "calculator:equipment"
+   ],
    "formula_refs": [],
    "note": "名称対応は未確定。labelは登録対象を識別する作業用名称であり、日本版正式名称ではない。"
   },
@@ -43,7 +45,9 @@
    ],
    "confidence": null,
    "simulator_id": null,
-   "calc_rule_ids": [],
+   "calc_rule_ids": [
+    "calculator:inherit"
+   ],
    "formula_refs": [],
    "note": "名称対応は未確定。labelは登録対象を識別する作業用名称であり、日本版正式名称ではない。"
   },
@@ -67,7 +71,9 @@
    ],
    "confidence": null,
    "simulator_id": null,
-   "calc_rule_ids": [],
+   "calc_rule_ids": [
+    "calculator:encrypt"
+   ],
    "formula_refs": [],
    "note": "名称対応は未確定。labelは登録対象を識別する作業用名称であり、日本版正式名称ではない。"
   },
@@ -89,7 +95,9 @@
    ],
    "confidence": null,
    "simulator_id": null,
-   "calc_rule_ids": [],
+   "calc_rule_ids": [
+    "calculator:weapon"
+   ],
    "formula_refs": [],
    "note": "名称対応は未確定。labelは登録対象を識別する作業用名称であり、日本版正式名称ではない。"
   },
@@ -111,7 +119,9 @@
    ],
    "confidence": null,
    "simulator_id": null,
-   "calc_rule_ids": [],
+   "calc_rule_ids": [
+    "calculator:eta"
+   ],
    "formula_refs": [],
    "note": "名称対応は未確定。labelは登録対象を識別する作業用名称であり、日本版正式名称ではない。"
   },
@@ -133,7 +143,9 @@
    ],
    "confidence": null,
    "simulator_id": null,
-   "calc_rule_ids": [],
+   "calc_rule_ids": [
+    "calculator:damage"
+   ],
    "formula_refs": [
     "damage"
    ],
@@ -157,7 +169,9 @@
    ],
    "confidence": null,
    "simulator_id": null,
-   "calc_rule_ids": [],
+   "calc_rule_ids": [
+    "calculator:hit"
+   ],
    "formula_refs": [
     "hit-rate",
     "hit-point"
@@ -182,7 +196,9 @@
    ],
    "confidence": null,
    "simulator_id": null,
-   "calc_rule_ids": [],
+   "calc_rule_ids": [
+    "calculator:onekill"
+   ],
    "formula_refs": [],
    "note": "名称対応は未確定。labelは登録対象を識別する作業用名称であり、日本版正式名称ではない。"
   },
@@ -204,7 +220,9 @@
    ],
    "confidence": null,
    "simulator_id": null,
-   "calc_rule_ids": [],
+   "calc_rule_ids": [
+    "calculator:exp"
+   ],
    "formula_refs": [
     "experience"
    ],
@@ -228,7 +246,9 @@
    ],
    "confidence": null,
    "simulator_id": null,
-   "calc_rule_ids": [],
+   "calc_rule_ids": [
+    "calculator:rare"
+   ],
    "formula_refs": [
     "rare-drop-rate"
    ],
@@ -254,7 +274,9 @@
    ],
    "confidence": null,
    "simulator_id": "redistribution",
-   "calc_rule_ids": [],
+   "calc_rule_ids": [
+    "simulator:redistribution"
+   ],
    "formula_refs": [],
    "note": "名称対応は未確定。labelは登録対象を識別する作業用名称であり、日本版正式名称ではない。"
   },
@@ -300,7 +322,9 @@
    ],
    "confidence": null,
    "simulator_id": "encrypt",
-   "calc_rule_ids": [],
+   "calc_rule_ids": [
+    "simulator:encrypt"
+   ],
    "formula_refs": [],
    "note": "名称対応は未確定。labelは登録対象を識別する作業用名称であり、日本版正式名称ではない。"
   },
@@ -322,7 +346,9 @@
    ],
    "confidence": null,
    "simulator_id": "core",
-   "calc_rule_ids": [],
+   "calc_rule_ids": [
+    "simulator:core"
+   ],
    "formula_refs": [],
    "note": "名称対応は未確定。labelは登録対象を識別する作業用名称であり、日本版正式名称ではない。"
   },
@@ -346,7 +372,9 @@
    ],
    "confidence": null,
    "simulator_id": "relic",
-   "calc_rule_ids": [],
+   "calc_rule_ids": [
+    "simulator:relic"
+   ],
    "formula_refs": [],
    "note": "名称対応は未確定。labelは登録対象を識別する作業用名称であり、日本版正式名称ではない。"
   },
@@ -368,7 +396,9 @@
    ],
    "confidence": null,
    "simulator_id": "enhance",
-   "calc_rule_ids": [],
+   "calc_rule_ids": [
+    "simulator:enhance"
+   ],
    "formula_refs": [],
    "note": "名称対応は未確定。labelは登録対象を識別する作業用名称であり、日本版正式名称ではない。"
   },
@@ -390,7 +420,9 @@
    ],
    "confidence": null,
    "simulator_id": "siena",
-   "calc_rule_ids": [],
+   "calc_rule_ids": [
+    "simulator:siena"
+   ],
    "formula_refs": [],
    "note": "名称対応は未確定。labelは登録対象を識別する作業用名称であり、日本版正式名称ではない。"
   },
@@ -414,7 +446,9 @@
    ],
    "confidence": "single",
    "simulator_id": "sienaaura",
-   "calc_rule_ids": [],
+   "calc_rule_ids": [
+    "simulator:sienaaura"
+   ],
    "formula_refs": [],
    "note": "日本版対応はシエナのオーラ追加オプション。既存のapply_talesdb_simulatorsと日本版ビューの区別に従う。数値の対応は今回確定しない。"
   },
@@ -436,7 +470,9 @@
    ],
    "confidence": null,
    "simulator_id": "hammer",
-   "calc_rule_ids": [],
+   "calc_rule_ids": [
+    "simulator:hammer"
+   ],
    "formula_refs": [],
    "note": "名称対応は未確定。labelは登録対象を識別する作業用名称であり、日本版正式名称ではない。"
   },
@@ -458,7 +494,9 @@
    ],
    "confidence": null,
    "simulator_id": "kit",
-   "calc_rule_ids": [],
+   "calc_rule_ids": [
+    "simulator:kit"
+   ],
    "formula_refs": [],
    "note": "名称対応は未確定。labelは登録対象を識別する作業用名称であり、日本版正式名称ではない。"
   },
@@ -886,7 +924,9 @@
    ],
    "confidence": null,
    "simulator_id": null,
-   "calc_rule_ids": [],
+   "calc_rule_ids": [
+    "term:cumulative-probability"
+   ],
    "formula_refs": [],
    "note": "一般式による累積確率計算の登録枠。全利用者集計と分離し、今回式・規則・計算処理は実装しない。"
   }

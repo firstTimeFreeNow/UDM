@@ -19,6 +19,9 @@ DATA = ROOT / "tools/talewiki/data"
 
 class CalcRegistryTest(unittest.TestCase):
     def setUp(self):
+        rules = mock.patch("calc_rules.verify_rules", return_value={"ok": True})
+        rules.start()
+        self.addCleanup(rules.stop)
         parameters = mock.patch("calc_parameters.verify_parameters", return_value={"ok": True})
         parameters.start()
         self.addCleanup(parameters.stop)
@@ -59,7 +62,7 @@ class CalcRegistryTest(unittest.TestCase):
         self.assertIsNone(by_key["term:inherit-item"]["confidence"])
         self.assertEqual(by_key["simulator:sienaaura"]["kr_name"], "시에나 기운")
         self.assertIn("継承書", by_key["term:inherit"]["vocabulary_refs"])
-        self.assertFalse(any(r["calc_rule_ids"] for r in entries))
+        self.assertEqual(sum(bool(r["calc_rule_ids"]) for r in entries), 20)
         self.assertGreater(counts["entity_refs_matched"], 0)
         self.assertGreater(counts["vocabulary_refs_matched"], 0)
 

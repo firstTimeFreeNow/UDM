@@ -40,6 +40,11 @@ def read_registry(data_dir):
     entries = data.get("entries")
     if not isinstance(entries, list) or not entries:
         raise ValueError("calc registry: entries must be a nonempty list")
+    rule_path = Path(data_dir) / "calc/rules/entries.json"
+    rules = json.loads(rule_path.read_text(encoding="utf-8")).get("rules", [])
+    if not isinstance(rules, list) or any(not isinstance(r, dict) or not isinstance(r.get("id"), str) for r in rules):
+        raise ValueError("calc registry: invalid rules catalog")
+    rule_keys = {r["id"]: r.get("registry_key") for r in rules}
     seen = set()
     for row in entries:
         if not isinstance(row, dict) or set(row) != set(REGISTRY_FIELDS):
@@ -63,8 +68,8 @@ def read_registry(data_dir):
             if any(not isinstance(v, str) or not v.strip() for v in values) \
                     or len(values) != len(set(values)):
                 raise ValueError(f"calc registry {key}: invalid {field}")
-        if row["calc_rule_ids"]:
-            raise ValueError(f"calc registry {key}: executable rules are outside stage one")
+        if any(rule_keys.get(ref) != key for ref in row["calc_rule_ids"]):
+            raise ValueError(f"calc registry {key}: unresolved calc_rule_ids")
         if not row["source"] or any(
                 not isinstance(s, dict) or set(s) != {"type", "ref"}
                 or s["type"] not in ("external", "talewiki", "existing")
@@ -145,6 +150,7 @@ def verify_registry(data_dir, knowledge_dir, repo=REPO):
     for rel in PRODUCT_PATHS:
         paths.extend(p for p in (Path(repo) / rel).rglob("*")
                      if p.suffix in (".ts", ".tsx", ".go", ".json", ".html"))
+    paths.append(Path(data_dir) / "calc/rules/entries.json")
     occurrences = forbidden_occurrences(entries, paths)
     return {**counts, "forbidden_occurrences": occurrences,
             "ok": not occurrences}
