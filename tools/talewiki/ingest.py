@@ -311,6 +311,11 @@ def _copy_text(rows) -> str:
                    for row in rows)
 
 
+def _json_value(value) -> str:
+    """Serialize every JSON type before COPY text escaping, including scalars."""
+    return json.dumps(value, ensure_ascii=False, allow_nan=False)
+
+
 def build_copy_payloads(records, embeddings, embedding_model):
     """Map snapshot records to {table: (columns, COPY text)} with numeric ids."""
     sources = records["sources.jsonl"]
@@ -323,7 +328,7 @@ def build_copy_payloads(records, embeddings, embedding_model):
         variant_id[(row["entity_key"], row["variant_key"])] = i + 1
         variant_rows.append([i + 1, entity_id[row["entity_key"]],
                              row["variant_key"], row["name"], row["reach"],
-                             row["freshness"], row.get("attributes") or {}])
+                             row["freshness"], _json_value(row.get("attributes") or {})])
 
     def variant_ref(row):
         if row.get("variant_key") is None:
@@ -339,7 +344,7 @@ def build_copy_payloads(records, embeddings, embedding_model):
             [[source_id[r["source_key"]], r["source_key"], r["source_type"],
               r["title"], r.get("url"), r.get("retrieved_at"),
               r.get("published_at"), r.get("content_hash"),
-              r.get("snapshot_uri"), r.get("metadata") or {}] for r in sources]),
+              r.get("snapshot_uri"), _json_value(r.get("metadata") or {})] for r in sources]),
         "entities": (
             "id, stable_key, type, name, normalized_name, slug, summary, "
             "description, freshness, reach, visibility, attributes, "
@@ -347,7 +352,7 @@ def build_copy_payloads(records, embeddings, embedding_model):
             [[entity_id[r["stable_key"]], r["stable_key"], r["type"], r["name"],
               r["normalized_name"], r["slug"], r.get("summary") or "",
               r.get("description") or "", r["freshness"], r["reach"],
-              r["visibility"], r.get("attributes") or {},
+              r["visibility"], _json_value(r.get("attributes") or {}),
               source_id.get(r.get("primary_source_key")),
               r["content_hash"], r.get("updated_at")] for r in entities]),
         "entity_aliases": (
@@ -357,7 +362,7 @@ def build_copy_payloads(records, embeddings, embedding_model):
         "search_vocabulary": (
             "term, normalized_term, expansion, confidence, source_keys",
             [[r["term"], r["normalized_term"], r["expansion"],
-              r["confidence"], r["source_keys"]]
+              r["confidence"], _json_value(r["source_keys"])]
              for r in records.get("vocabulary.jsonl") or []]),
         "entity_categories": (
             "entity_id, category_path, sort_order",
@@ -372,7 +377,7 @@ def build_copy_payloads(records, embeddings, embedding_model):
             "natural_key_hash, content_hash",
             [[i + 1, entity_id[r["from_key"]], entity_id[r["to_key"]],
               r["kind"], r.get("quantity"), r.get("quantity_text"),
-              r.get("conditions") or {}, r["freshness"], r.get("valid_from"),
+              _json_value(r.get("conditions") or {}), r["freshness"], r.get("valid_from"),
               r.get("valid_until"), source_id[r["source_key"]],
               r["natural_key_hash"], r["content_hash"]]
              for i, r in enumerate(records["relations.jsonl"])]),
@@ -381,7 +386,7 @@ def build_copy_payloads(records, embeddings, embedding_model):
             "value_number, unit, freshness, valid_from, valid_until, "
             "observed_at, expires_at, source_id, natural_key_hash, content_hash",
             [[i + 1, entity_id[r["entity_key"]], variant_ref(r),
-              r["predicate"], r.get("value"), r.get("value_text") or "",
+              r["predicate"], _json_value(r.get("value")), r.get("value_text") or "",
               r.get("value_number"), r.get("unit"), r["freshness"],
               r.get("valid_from"), r.get("valid_until"), r.get("observed_at"),
               r.get("expires_at"), source_id[r["source_key"]],
@@ -398,7 +403,7 @@ def build_copy_payloads(records, embeddings, embedding_model):
              for i, r in enumerate(records["chunks.jsonl"])]),
         "view_projections": (
             "entity_id, schema_version, document, content_hash",
-            [[entity_id[r["entity_key"]], r["schema_version"], r["document"],
+            [[entity_id[r["entity_key"]], r["schema_version"], _json_value(r["document"]),
               r["content_hash"]] for r in records["views.jsonl"]]),
         "entity_embeddings": (
             "entity_id, model, dimensions, embedding, content_hash",
