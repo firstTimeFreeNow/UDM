@@ -17,7 +17,7 @@ TYPES = ["quest", "recipe", "item", "content", "system", "monster", "npc",
 REFERENCE_DATE = os.environ.get("TALWIKI_REFERENCE_DATE", "2026-12-22")
 
 
-def verify(knowledge_dir, ingestion_counts, data_dir=None):
+def verify(knowledge_dir, ingestion_counts, data_dir=None, root_dir=None):
     views = Path(knowledge_dir) / "views"
     counts = {}
     broken = []
@@ -76,7 +76,15 @@ def verify(knowledge_dir, ingestion_counts, data_dir=None):
         result["calc_registry"] = verify_registry(data_dir or TOOL / "data", knowledge_dir)
     except (ValueError, OSError, KeyError) as exc:
         result["calc_registry"] = {"ok": False, "error": str(exc)}
-    result["ok"] = (result["calc_registry"]["ok"] and not broken and not empty
+    from calc_parameters import verify_parameters
+    try:
+        result["calc_parameters"] = verify_parameters(
+            data_dir or TOOL / "data", knowledge_dir,
+            root_dir or Path(knowledge_dir).parent)
+    except (ValueError, OSError, KeyError, IndexError) as exc:
+        result["calc_parameters"] = {"ok": False, "error": str(exc)}
+    result["ok"] = (result["calc_registry"]["ok"] and result["calc_parameters"]["ok"]
+                    and not broken and not empty
                     and not zero_ingestion and expired == 0
                     and facts_without_source == 0)
     return result

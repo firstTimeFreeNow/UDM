@@ -1,0 +1,413 @@
+"""Stage-two parameter data, pinned-source checks, and entity attachments.
+
+No calculation rules or calculation engine are defined here. Numeric parsing
+only normalizes source tables into typed values; it never infers missing cells.
+"""
+from collections import Counter
+from datetime import date
+from decimal import Decimal, InvalidOperation
+import hashlib
+import json
+from pathlib import Path
+import re
+import sys
+
+HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE / "stages"))
+from build_character_views import TableParser, expand, perf_rows
+from calc_registry import read_registry
+from talewiki_snapshot import canonical_json
+
+# Same required-field/type declaration style as the snapshot and registry.
+PARAMETER_FIELDS = {
+    "id": str, "rule_id": str, "entity_refs": list, "region": str,
+    "values": dict, "source": list, "observed_at": str, "confidence": str,
+    "field_confidence": dict, "status": str, "blocked_reasons": list,
+}
+CONFIDENCE = ("confirmed", "observed", "inferred")  # context/research-notes-data.json
+REGIONS = ("jp", "kr_reference")
+FAILURE = ("retain_level", "unknown", "not_applicable")
+STARTED_ENTITY_TYPES = ("system", "item", "character")
+PRIORITY_TYPES = ("siena_options", "siena_amplification", "core_enhancement",
+                  "equipment_enhancement", "weekly_seed", "eta_growth")
+
+
+def safe_path(root, relative):
+    if not isinstance(relative, str) or not relative or Path(relative).is_absolute():
+        raise ValueError("calc parameters: source path must be relative")
+    path = (Path(root) / relative).resolve()
+    if not path.is_relative_to(Path(root).resolve()):
+        raise ValueError("calc parameters: source path escapes input directory")
+    return path
+
+
+def number(value):
+    """Source literals only: commas, Japanese currency units, percent signs."""
+    text = str(value).strip().replace(",", "")
+    if text in ("-", "—", ""):
+        raise ValueError("calc parameters: missing numeric value")
+    text = re.sub(r"\s*\([^)]*\)", "", text)
+    match = re.fullmatch(r"([0-9]+(?:\.[0-9]+)?)(億|万|個|%)?", text)
+    if not match:
+        raise ValueError(f"calc parameters: unrecognized number {value!r}")
+    value = Decimal(match[1]) * {"億": 100000000, "万": 10000}.get(match[2], 1)
+    if match[2] == "%":
+        return str(value / 100)
+    if value != value.to_integral_value():
+        return str(value)
+    return int(value)
+
+
+def quantity(value, allow_blank=False):
+    # In a reviewed material-count column only, '-' explicitly means none.
+    return 0 if value == "-" or allow_blank and value == "" else number(value)
+
+
+def parse_probability(value):
+    if not isinstance(value, str) or not value.strip().endswith("%"):
+        raise ValueError("calc parameters: probability requires an explicit percent value")
+    return number(value)
+
+
+def tables(text):
+    parser = TableParser()
+    parser.feed(text)
+    return [expand(t) for t in parser.tables]
+
+
+def source_text(source, data_dir, root_dir):
+    if source["input"] not in ("crawl", "data"):
+        raise ValueError("calc parameters: unknown source input")
+    root = Path(root_dir) / "crawl" if source["input"] == "crawl" else Path(data_dir)
+    path = safe_path(root, source["path"])
+    raw = path.read_bytes()
+    if hashlib.sha256(raw).hexdigest() != source["sha256"]:
+        raise ValueError(f"calc parameters: source hash mismatch {source['path']}")
+    return raw.decode("utf-8")
+
+
+def extract_values(spec, data_dir, root_dir):
+    """Re-read reviewed source cells at generation, including merged HTML cells."""
+    source = spec["source"][0]
+    text = source_text(source, data_dir, root_dir)
+    kind = spec["values"]["type"]
+    if source["input"] == "crawl":
+        grid = tables(text)[source["table_index"]] if "table_index" in source else None
+    if kind == "siena_options":
+        rows = []
+        for name, span, probability, *_ in grid[1:]:
+            ends = span.rstrip("%").split("〜")
+            rows.append({"name": name, "min": str(Decimal(ends[0])),
+                         "max": str(Decimal(ends[-1])),
+                         "unit": "percent" if span.endswith("%") else "points",
+                         "probability": parse_probability(probability)})
+        return {"type": kind, "rows": rows, "failure_behavior": "not_applicable"}
+    if kind == "siena_amplification":
+        rows = []
+        for stage, powder, soul, seed, probability, *_ in grid[2:]:
+            before, after = map(int, stage.split("→"))
+            rows.append({"from": before, "to": after, "ヒンデンの粉": quantity(powder),
+                         "職人の魂": quantity(soul), "seed_cost": number(seed),
+                         "probability": parse_probability(probability)})
+        return {"type": kind, "rows": rows, "currency": "SEED",
+                "failure_behavior": "unknown"}
+    if kind == "core_enhancement":
+        rows = []
+        for r in grid[3:]:  # initial unenhanced state is not an attempt
+            rows.append({"evolution": int(r[0].replace("進化", "")),
+                         "enhancement": int(r[1].replace("強化", "")),
+                         "core_powder": quantity(r[5]), "core_crystal": quantity(r[6]),
+                         "seed_cost": number(r[7]),
+                         "probability_mercurial_abyss": parse_probability(r[8]),
+                         "probability_other": parse_probability(r[9])})
+        return {"type": kind, "core_class": "attack", "rows": rows,
+                "currency": "SEED", "failure_behavior": "unknown"}
+    if kind == "equipment_enhancement":
+        if spec["region"] == "kr_reference":
+            embedded = json.loads(text)["apply_talesdb_simulators"]["SECTIONS"]
+            grid = tables(embedded["system-2d9008870b"])[0]
+            rows = [{"from": int(r[0].split("→")[0].strip("+")),
+                     "to": int(r[0].split("→")[1].strip("+")),
+                     "probability": parse_probability(r[1]), "輝く強化の石": number(r[2]),
+                     "seed_cost": number(r[3])} for r in grid[1:]]
+        else:
+            rows = [{"from": int(r[0].strip("+")) - 1, "to": int(r[0].strip("+")),
+                     "seed_cost": number(r[2]), "輝く強化の石": number(r[3]),
+                     "probability": parse_probability(r[4])} for r in grid[1:]]
+        return {"type": kind, "equipment_level": 310, "rows": rows,
+                "currency": "SEED", "failure_behavior": "retain_level"}
+    if kind == "weekly_seed":
+        impacts = [i["statement"] for e in json.loads(text)["events"]
+                   for i in e["impacts"] if i["target"] == "Elso"]
+        joined = "\n".join(impacts)
+        all_impacts = "\n".join(i["statement"] for e in json.loads(text)["events"]
+                                for i in e["impacts"])
+        base = re.search(r"基本(\d+億)", joined)
+        maximum = re.search(r"最大(\d+億)", joined)
+        separate = re.search(r"週(\d+億)枠", joined)
+        bonus = re.search(r"最大\+(\d+億)", all_impacts)
+        if not all((base, maximum, separate, bonus)):
+            raise ValueError("calc parameters: missing weekly SEED source components")
+        return {"type": kind, "base": number(base[1]),
+                "corridor_bonus": number(bonus[1]), "with_corridor": number(maximum[1]),
+                "separate": number(separate[1]),
+                "currency": "SEED", "failure_behavior": "not_applicable"}
+    if kind == "eta_growth":
+        rows = []
+        for r in grid[3:]:
+            before = int(r[0].split()[0])
+            if before == 100:  # no invented 100 -> 101 transition
+                continue
+            materials = {}
+            for cell in r[3:6]:
+                if cell == "-":
+                    continue
+                for part in cell.split(" + "):
+                    name, material_quantity = part.rsplit(" ", 1)
+                    materials[name] = number(material_quantity)
+            rows.append({"from": before, "to": before + 1,
+                         "experience": number(r[1]), "seed_cost": number(r[2]),
+                         "materials": materials})
+        if "summary_table_index" in source:
+            # An independent aggregate table catches rowspan/column mistakes.
+            summary = tables(text)[source["summary_table_index"]]
+            for aggregate in summary[1:]:
+                match = re.fullmatch(r"(\d+)→(\d+)", aggregate[0])
+                if not match or int(match[2]) > 100:
+                    continue
+                start, end = map(int, match.groups())
+                selected = [r for r in rows if start <= r["from"] < end]
+                counts = Counter()
+                for row in selected:
+                    counts.update(row["materials"])
+                if sum(r["experience"] for r in selected) != number(aggregate[1]) \
+                        or sum(r["seed_cost"] for r in selected) != number(aggregate[2]) \
+                        or any(counts[name] != quantity(aggregate[column], allow_blank=True)
+                               for column, name in enumerate(summary[0][3:10], 3)):
+                    raise ValueError(f"calc parameters: eta aggregate mismatch {aggregate[0]}")
+        return {"type": kind, "max_level": 100, "rows": rows,
+                "currency": "SEED", "failure_behavior": "not_applicable"}
+    if kind == "equipment_stats":
+        data = json.loads(text)
+        attrs = data["entity"]["attributes"]
+        stats = {}
+        for name, span in attrs["stats"].items():
+            minimum, maximum = map(int, span.split("-"))
+            stats[name] = {"min": minimum, "max": maximum}
+        return {"type": kind, "required_level": attrs["requiredLevel"],
+                "stats": stats, "failure_behavior": "not_applicable"}
+    if kind == "skill_stats":
+        matches = [r for r in perf_rows(text) or [] if r[0] == source["skill_name"]]
+        if len(matches) != 1:
+            raise ValueError("calc parameters: ambiguous/missing skill source row")
+        r = matches[0]
+        attack = re.fullmatch(r"([0-9.]+)%x(\d+)", r[8])
+        critical = re.fullmatch(r"([0-9.]+)x", r[9])
+        if not attack or not critical:
+            raise ValueError("calc parameters: unrecognized skill values")
+        return {"type": kind, "name": r[0], "dependency": r[2],
+                "skill_level": number(r[7]), "power_percent": attack[1],
+                "hit_count": int(attack[2]), "critical_multiplier": critical[1],
+                "failure_behavior": "not_applicable"}
+    if kind in ("siena_reference", "core_reference"):
+        # Preserve the four aggregate groups from the existing Korean table.
+        embedded = json.loads(text)["apply_talesdb_simulators"]["SECTIONS"]
+        if kind == "core_reference":
+            grid = tables(embedded["system-1a700ab9f0"])[0]
+            groups = []
+            for label, probabilities, failure in grid[1:]:
+                ps = [parse_probability(v) for v in probabilities.split("／")]
+                direction = {"—": "not_applicable", "下落": "down", "維持": "unchanged"}[failure]
+                interval = re.fullmatch(r"進化(\d+)段階(\d+)強化〜進化(\d+)段階(\d+)強化", label)
+                boundary = re.fullmatch(r"進化(\d+)段階(\d+)強化→進化(\d+)段階(\d+)強化", label)
+                if interval or boundary:
+                    e1, h1, e2, h2 = map(int, (interval or boundary).groups())
+                    groups.append({"kind": "range" if interval else "transition",
+                                   "from": {"evolution": e1, "enhancement": h1},
+                                   "to": {"evolution": e2, "enhancement": h2},
+                                   "probability": ps[0], "failure_direction": direction})
+                else:
+                    stage = re.fullmatch(r"進化(\d+)段階 (.+)強化", label)
+                    pairs = [tuple(map(int, pair)) for pair in re.findall(r"(\d+)→(\d+)", stage[2])]
+                    if len(pairs) != len(ps):
+                        raise ValueError("calc parameters: mismatched Korean core rows")
+                    groups.append({"kind": "transitions", "transitions": [
+                        {"from": {"evolution": int(stage[1]), "enhancement": before},
+                         "to": {"evolution": int(stage[1]), "enhancement": after},
+                         "probability": probability, "failure_direction": direction}
+                        for (before, after), probability in zip(pairs, ps)]})
+            return {"type": kind, "groups": groups, "failure_behavior": "unknown"}
+        # This is a source record, not a new rule or an inferred material count.
+        paragraph = re.sub(r"<[^>]*>", "", embedded["system-5c8da8026e"])
+        values = re.findall(r"(\d+)→(\d+)段階(?:まで)?(\d+)%", paragraph)
+        return {"type": kind,
+                "reported_ranges": [{"from": int(a), "to": int(b),
+                                     "probability": parse_probability(p + "%")} for a, b, p in values],
+                "failure_behavior": "unknown"}
+    raise ValueError(f"calc parameters: unsupported values type {kind}")
+
+
+def default_eligible(spec):
+    return (spec["region"] == "jp" and spec["status"] == "ready"
+            and spec["confidence"] in ("confirmed", "observed")
+            and all(c in ("confirmed", "observed") for c in spec["field_confidence"].values())
+            and spec["values"]["failure_behavior"] != "unknown")
+
+
+def validate_values(spec):
+    values = spec["values"]
+    if values.get("failure_behavior") not in FAILURE:
+        raise ValueError("calc parameters: failure_behavior is required")
+    if values["failure_behavior"] == "unknown" and spec["status"] != "blocked":
+        raise ValueError("calc parameters: unknown failure behavior must block defaults")
+    def check_probabilities(value):
+        if isinstance(value, dict):
+            for key, child in value.items():
+                if key.startswith("probabilit"):
+                    for candidate in child if isinstance(child, list) else [child]:
+                        try:
+                            probability = Decimal(candidate)
+                        except (InvalidOperation, TypeError, ValueError):
+                            raise ValueError("calc parameters: invalid probability") from None
+                        if not probability.is_finite() or not 0 <= probability <= 1:
+                            raise ValueError("calc parameters: probability outside [0, 1]")
+                else:
+                    check_probabilities(child)
+        elif isinstance(value, list):
+            for child in value:
+                check_probabilities(child)
+    check_probabilities(values)
+    for row in values.get("rows", []):
+        if "min" in row and Decimal(row["min"]) > Decimal(row["max"]):
+            raise ValueError("calc parameters: reversed range")
+    if values["type"] == "siena_options":
+        if sum((Decimal(r["probability"]) for r in values["rows"]), Decimal(0)) != 1:
+            raise ValueError("calc parameters: exclusive probabilities must sum to one")
+        by_name = {}
+        for row in values["rows"]:
+            if row["name"] in by_name and Decimal(row["min"]) <= by_name[row["name"]]:
+                raise ValueError("calc parameters: overlapping/nonmonotonic ranges")
+            by_name[row["name"]] = Decimal(row["max"])
+    if values["type"] in ("siena_amplification", "equipment_enhancement", "eta_growth"):
+        steps = [(r["from"], r["to"]) for r in values["rows"]]
+        if not steps or any(b != a + 1 for a, b in steps) \
+                or any(steps[i][1] != steps[i+1][0] for i in range(len(steps)-1)):
+            raise ValueError("calc parameters: discontinuous/nonmonotonic transitions")
+        if values["type"] == "eta_growth" and steps != [(n, n+1) for n in range(1, 100)]:
+            raise ValueError("calc parameters: eta must cover 1 -> 100 only")
+
+
+def read_parameters(data_dir, root_dir):
+    path = Path(data_dir) / "calc/parameters/sets.json"
+    data = json.loads(path.read_text(encoding="utf-8"))
+    specs = data.get("parameter_sets")
+    if not isinstance(specs, list) or not specs:
+        raise ValueError("calc parameters: zero parameter sets")
+    registry_keys = {r["stable_key"] for r in read_registry(data_dir)}
+    seen = set()
+    for spec in specs:
+        if not isinstance(spec, dict) or set(spec) != set(PARAMETER_FIELDS):
+            raise ValueError("calc parameters: unexpected/missing fields")
+        for field, kind in PARAMETER_FIELDS.items():
+            if not isinstance(spec[field], kind) or not spec[field] and field != "blocked_reasons":
+                raise ValueError(f"calc parameters: invalid {field}")
+        if spec["id"] in seen or spec["rule_id"] not in registry_keys:
+            raise ValueError("calc parameters: duplicate ID/unregistered rule target")
+        seen.add(spec["id"])
+        if spec["region"] not in REGIONS or not spec["id"].startswith(spec["region"] + ":"):
+            raise ValueError("calc parameters: invalid/mismatched region")
+        if spec["confidence"] not in CONFIDENCE \
+                or any(c not in (*CONFIDENCE, None) for c in spec["field_confidence"].values()):
+            raise ValueError("calc parameters: invalid confidence")
+        if spec["status"] not in ("ready", "blocked") \
+                or bool(spec["blocked_reasons"]) != (spec["status"] == "blocked"):
+            raise ValueError("calc parameters: invalid blocked status/reasons")
+        if date.fromisoformat(spec["observed_at"]).isoformat() != spec["observed_at"]:
+            raise ValueError("calc parameters: invalid observed_at")
+        if any(not isinstance(key, str) or not key for key in spec["entity_refs"]):
+            raise ValueError("calc parameters: invalid entity_refs")
+        if spec["observed_at"] != spec["source"][0].get("snapshot"):
+            raise ValueError("calc parameters: observed_at must preserve source snapshot date")
+        for source in spec["source"]:
+            if not isinstance(source, dict) or source.get("original_region") not in ("jp", "kr") \
+                    or source.get("type") not in ("talewiki", "existing", "external"):
+                raise ValueError("calc parameters: invalid source provenance")
+            if spec["region"] == "jp" and source["original_region"] == "kr":
+                eq = source.get("jp_equivalence")
+                if not isinstance(eq, dict) or eq.get("basis") != "user_confirmed" \
+                        or not eq.get("confirmed_at") or not eq.get("scope"):
+                    raise ValueError("calc parameters: Korean source needs confirmed JP equivalence")
+        if spec["status"] == "ready" and spec["region"] == "jp" and not default_eligible(spec):
+            raise ValueError("calc parameters: unverified ready JP defaults")
+        validate_values(spec)
+        expected = extract_values(spec, data_dir, root_dir)
+        if canonical_json(spec["values"]) != canonical_json(expected):
+            raise ValueError(f"calc parameters: source values mismatch {spec['id']}")
+    counts = Counter(s["region"] for s in specs)
+    if any(not counts[region] for region in REGIONS):
+        raise ValueError("calc parameters: zero JP or Korean reference sets")
+    present = {s["values"]["type"] for s in specs if s["region"] == "jp"}
+    if set(PRIORITY_TYPES) - present:
+        raise ValueError("calc parameters: missing priority JP target")
+    binding_types = Counter(key.split(":")[0] for spec in specs if spec["region"] == "jp"
+                            for key in spec["entity_refs"])
+    if any(not binding_types[kind] for kind in STARTED_ENTITY_TYPES):
+        raise ValueError("calc parameters: zero bindings for a started entity type")
+    return specs
+
+
+def documents(knowledge_dir):
+    from snapshot_from_entities import assign_stable_keys, load_input
+    docs, *_ = load_input(Path(knowledge_dir) / "views")
+    assign_stable_keys(docs, {"slug_collisions": []})
+    return {d.stable_key: d for d in docs}
+
+
+def payload(spec):
+    return {**spec, "eligible_for_default": default_eligible(spec)}
+
+
+def apply_parameters(data_dir, knowledge_dir, root_dir):
+    specs = read_parameters(data_dir, root_dir)
+    docs = documents(knowledge_dir)
+    wanted = {}
+    for spec in specs:
+        for key in spec["entity_refs"]:
+            if key not in docs:
+                raise ValueError(f"calc parameters: unresolved entity {key}")
+            if spec["region"] == "jp":
+                wanted.setdefault(key, []).append(payload(spec))
+    # Replace, including removed bindings; never let a previous generation linger.
+    for key, doc in docs.items():
+        attrs = doc.entity.get("attributes", {})
+        if key not in wanted and "calc_parameters" not in attrs:
+            continue
+        if key in wanted:
+            doc.entity.setdefault("attributes", {})["calc_parameters"] = wanted[key]
+        else:
+            del attrs["calc_parameters"]
+        doc.path.write_text(json.dumps(doc.doc, ensure_ascii=False, indent=1), encoding="utf-8")
+    return {"calc_parameters_matched": sum(len(v) for v in wanted.values()),
+            "parameter_sets": len(specs), "entities_matched": len(wanted)}
+
+
+def verify_parameters(data_dir, knowledge_dir, root_dir):
+    specs = read_parameters(data_dir, root_dir)
+    docs = documents(knowledge_dir)
+    wanted = {}
+    for spec in specs:
+        for key in spec["entity_refs"]:
+            if key not in docs:
+                raise ValueError(f"calc parameters: unresolved entity {key}")
+            if spec["region"] == "jp":
+                wanted.setdefault(key, []).append(payload(spec))
+    for key, doc in docs.items():
+        actual = doc.entity.get("attributes", {}).get("calc_parameters", [])
+        if canonical_json(actual) != canonical_json(wanted.get(key, [])):
+            raise ValueError(f"calc parameters: missing/changed/Korean entity values {key}")
+    return {"ok": True, "parameter_sets": len(specs),
+            "by_region": dict(Counter(s["region"] for s in specs)),
+            "blocked": [s["id"] for s in specs if s["status"] == "blocked"],
+            "eligible_for_default": [s["id"] for s in specs if default_eligible(s)],
+            "entities_matched": len(wanted),
+            "bindings_by_type": dict(Counter(k.split(":")[0] for k in wanted))}
