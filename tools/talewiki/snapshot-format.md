@@ -12,12 +12,22 @@ ingest job assigns numeric ids at load time.
 | Field | Meaning |
 |---|---|
 | `format_version` | `1` |
-| `dataset_version` | Snapshot id, e.g. `2026-11-04.1`. The ingest workflow input must match it. |
-| `generated_at` | ISO 8601 generation time |
+| `dataset_version` | Snapshot id; releases use the version in `snapshot/v<version>`. The ingest workflow input must match it. |
+| `generated_at` | Optional ISO 8601 generation time. Direct generation omits wall-clock timestamps for reproducibility. |
 | `source` | Free-form provenance (converter, packed snapshot date, …) |
 | `embedding.dimensions` | `768` |
 | `files` | Per-file `{count, bytes, sha256}`; verified before any DB write |
 | `counts` | Record counts by table name (without `.jsonl`) |
+| `generation.input_manifest_sha256` | SHA-256 of the exact input manifest bytes pinned by the release commit |
+| `generation.reference_date` | Fixed date used for expiry/freshness decisions |
+| `release` | Release `{tag, sha}` added after generation; the SHA identifies the code and small inputs |
+
+The input manifest lives in Git; the generated output manifest lives with the
+snapshot in object storage. Their hashes are not expected to match. The output
+references the input manifest hash, avoiding a generated-hash commit cycle.
+`snapshot_fingerprint()` identifies the JSONL content independently of release
+metadata and archive bytes. The compressed archive itself is deterministic
+(fixed gzip/tar timestamps and ownership).
 
 ## JSONL files
 

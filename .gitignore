@@ -28,3 +28,6 @@ apps/bff/internal/adapter/http/api.gen.go
 apps/web/postcss.config.js
 apps/web/public/afetiria-extra/push-sw.js
 apps/bff/internal/adapter/http/routes.gen.go
+
+# TaleWiki packed data is fetched and verified before release builds.
+/apps/web/public/talewiki-data/

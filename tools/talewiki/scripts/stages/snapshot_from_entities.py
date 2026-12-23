@@ -289,6 +289,8 @@ _INTERNAL_FIELDS = {
     "proofread", "restoredBasis", "missingItemRestored",
     "missingOtherRestored", "priority", "accuracyAudit", "restored",
     "generatedAt", "generated_at", "reverseCount", "file", "html", "json",
+    "removedOldNotes", "rawName", "sourcePageId", "sourcePage", "sourceUrl",
+    "pageFreshness", "sourceLine",
 }
 # Structured side fields turned into facts, with their predicate names.
 # Anything else non-internal found on the document/entity is also kept as
@@ -438,7 +440,8 @@ class SourceRegistry:
 class EntityDoc:
     __slots__ = ("doc", "entity", "path", "relpath", "type", "name",
                  "doc_id", "slug", "stable_key", "freshness", "reach",
-                 "visibility", "summary", "primary_source_key")
+                 "visibility", "summary", "primary_source_key", "route_slug",
+                 "legacy_view_id", "view_path")
 
     def __init__(self, doc, path, relpath):
         self.doc = doc
@@ -462,6 +465,9 @@ class EntityDoc:
         self.stable_key = None
         self.visibility = None
         self.primary_source_key = GENERATED_SOURCE_KEY
+        self.route_slug = None
+        self.legacy_view_id = None
+        self.view_path = None
 
     def field(self, name, default=None):
         """Look a field up on the document first, then on entity."""
@@ -491,12 +497,39 @@ def load_input(entities_dir):
         raise ValueError(f"entities directory does not exist: {entities_dir}")
     docs, vocabulary_specs, alias_specs, relation_specs, skipped = \
         [], [], [], [], []
-    for path in sorted(entities_dir.rglob("*.json")):
-        relpath = path.relative_to(entities_dir).as_posix()
+    from entity_input_adapters import (LICENSE_STEMS, aggregate_document,
+                                       license_document, view_routes)
+    paths = sorted(entities_dir.rglob("*.json"))
+    if entities_dir.name == "views":
+        paths += [entities_dir.parent / f"{stem}-skill.json"
+                  for stem in LICENSE_STEMS
+                  if (entities_dir.parent / f"{stem}-skill.json").is_file()]
+    for path in paths:
+        relpath = (path.relative_to(entities_dir).as_posix()
+                   if path.is_relative_to(entities_dir) else "../" + path.name)
         try:
             data = json.loads(path.read_text(encoding="utf-8"))
         except (OSError, json.JSONDecodeError) as exc:
             raise ValueError(f"{relpath}: cannot read JSON: {exc}") from exc
+        collection = {"recipes.json": ("recipes", "recipe"),
+                      "quests.json": ("quests", "quest")}.get(path.name)
+        if collection and path.parent.name == collection[1]:
+            field, kind = collection
+            if not isinstance(data, dict) or not isinstance(data.get(field), list):
+                raise ValueError(f"{relpath}: expected {field} collection")
+            for item in data[field]:
+                if not isinstance(item, dict) or not item.get("id") or not item.get("name"):
+                    raise ValueError(f"{relpath}: invalid {kind} record")
+                filename = item.get("file")
+                if not isinstance(filename, str) or Path(filename).name != filename \
+                        or not filename.endswith(".html"):
+                    raise ValueError(f"{relpath}: invalid view filename {filename!r}")
+                entity_path = path.parent / Path(filename).with_suffix(".json")
+                docs.append(EntityDoc(aggregate_document(item, kind), entity_path,
+                                      entity_path.relative_to(entities_dir).as_posix()))
+            continue
+        if path.parent == entities_dir.parent and _is_entity_doc(data):
+            data = license_document(data)
         if isinstance(data, dict) and isinstance(data.get("vocabulary"), list) \
                 and "entity" not in data:
             vocabulary_specs.append((relpath, data))
@@ -526,12 +559,25 @@ def load_input(entities_dir):
             skipped.append(relpath)
     if not docs:
         raise ValueError(f"no entity documents found under {entities_dir}")
+    routes = view_routes(entities_dir)
+    for doc in docs:
+        for candidate in (doc.path.with_suffix(".html"),
+                          doc.path.with_name(doc.path.stem + "-view.html")):
+            route = routes.get(candidate.resolve())
+            if route:
+                doc.name = route["name"]
+                doc.route_slug = route["slug"]
+                doc.legacy_view_id = route["legacy_id"]
+                doc.view_path = candidate.resolve()
+                break
     return docs, vocabulary_specs, alias_specs, relation_specs, skipped
 
 
 def assign_stable_keys(docs, report):
     """Slug/stable_key assignment independent of input file order."""
     def base_slug(doc):
+        if doc.route_slug:
+            return doc.route_slug
         entity = doc.entity
         pinned = entity.get("stable_key") or entity.get("stableKey")
         if isinstance(pinned, str) and ":" in pinned:
@@ -556,12 +602,16 @@ def assign_stable_keys(docs, report):
                 raise ValueError(
                     f"duplicate entity id {doc.doc_id!r}: "
                     f"{other.relpath} and {doc.relpath}")
+    reserved = {(doc.type, doc.route_slug) for doc in docs if doc.route_slug}
     used = set()
     for doc in sorted(docs, key=lambda d: (d.type, base_slug(d),
                                            str(d.doc_id or ""), d.name)):
         base = base_slug(doc)
         slug, suffix = base, 2
-        while (doc.type, slug) in used:
+        if doc.route_slug and (doc.type, slug) in used:
+            raise ValueError(f"duplicate public route: {doc.type}:{slug}")
+        while (doc.type, slug) in used or \
+                (not doc.route_slug and (doc.type, slug) in reserved):
             slug = f"{base}-{suffix}"
             suffix += 1
         if slug != base:
@@ -587,6 +637,8 @@ class Resolver:
             self.by_stable[doc.stable_key] = doc
             if doc.doc_id:
                 self.by_id[str(doc.doc_id)] = doc
+            if doc.legacy_view_id:
+                self.by_id[doc.legacy_view_id] = doc
             stem = doc.path.stem
             self.by_file.setdefault(stem, []).append(doc)
             self.by_file.setdefault(doc.relpath, []).append(doc)
@@ -674,7 +726,10 @@ def _alias_specs(doc):
     stripped = re.sub(r"[（(].*?[）)]", "", doc.name).strip()
     if stripped and stripped != doc.name:
         specs.append((stripped, "alias"))
-    source_name = doc.entity.get("sourceName") or ""
+    # Deployed view names end in the displayed title, not the original Wiki
+    # path. Deriving aliases from the latter creates aliases such as "6"
+    # for every Chapter 6 and changes search results for unrelated numbers.
+    source_name = "" if doc.legacy_view_id else doc.entity.get("sourceName") or ""
     tail = source_name.rsplit("/", 1)[-1].strip()
     if tail and tail != doc.name:
         specs.append((tail, "alias"))
@@ -787,6 +842,8 @@ def _raw_sections(doc):
                                        or section.get("table")
                                        or section.get("list")) else []
             out.append((str(heading), list(blocks)))
+    from entity_input_adapters import supplemental_sections
+    out.extend(supplemental_sections(doc))
     return out
 
 
@@ -804,7 +861,7 @@ def _has_old_marker(text):
     return any(marker in text for marker in OLD_INFO_MARKERS)
 
 
-def build_document(doc, resolver, report):
+def build_document(doc, resolver, report, registry=None):
     """Structured view document; old-spec blocks are dropped (counted)."""
     sections = []
     for heading, raw_blocks in _raw_sections(doc):
@@ -833,6 +890,9 @@ def build_document(doc, resolver, report):
                 if _has_old_marker(_block_text(block)):
                     report["dropped_old_info_blocks"] += 1
                     continue
+                if registry is not None and isinstance(raw, dict) and \
+                        (raw.get("sourceUrls") or raw.get("sourceUrl") or raw.get("source")):
+                    block["sourceIds"] = [_fact_source(raw, registry, doc)]
                 blocks.append(block)
             if blocks:
                 sections.append({
@@ -864,6 +924,9 @@ def _chunk_kind(heading, blocks):
 def chunks_from_document(doc, document):
     chunks, order = [], 0
     for section in document["sections"]:
+        source_key = next((key for block in section["blocks"]
+                           for key in block.get("sourceIds", [])),
+                          doc.primary_source_key)
         body = "\n".join(filter(None, [section["heading"]] +
                                 [_block_text(b) for b in section["blocks"]]))
         pieces = []
@@ -885,7 +948,7 @@ def chunks_from_document(doc, document):
                 "search_text": normalize(doc.name + " " + piece)
                 or normalize(doc.name) or "entity",
                 "freshness": doc.freshness, "reach": doc.reach,
-                "source_key": doc.primary_source_key,
+                "source_key": source_key,
                 "content_hash": content_hash(piece), "sort_order": order,
             })
             order += 1
@@ -1230,7 +1293,7 @@ def build_snapshot(entities_dir, out_dir, dataset_version,
     variant_keys_by_entity = {}
     for doc in docs:
         entity = doc.entity
-        document = build_document(doc, resolver, report)
+        document = build_document(doc, resolver, report, registry)
         if not doc.summary:
             first = next((_block_text(b) for s in document["sections"]
                           for b in s["blocks"] if _block_text(b)), "")
@@ -1257,7 +1320,7 @@ def build_snapshot(entities_dir, out_dir, dataset_version,
             if entity.get(field) is not None:
                 attributes[key] = entity[field]
         if doc.doc_id:
-            attributes["legacy_id"] = doc.doc_id
+            attributes["legacy_id"] = doc.legacy_view_id or doc.doc_id
         entities.append({
             "stable_key": doc.stable_key, "type": doc.type,
             "slug": doc.slug, "name": doc.name,
@@ -1337,6 +1400,28 @@ def build_snapshot(entities_dir, out_dir, dataset_version,
     for _relpath, data in relation_specs:
         relations.extend(relations_for(data.get("links"), None,
                                        resolver, registry, report))
+    # HTML is used only for route/edge compatibility. Entity knowledge and
+    # structured facts are read directly from JSON, never from packed files.
+    from entity_input_adapters import view_link_paths
+    by_view = {doc.view_path: doc for doc in docs if doc.view_path}
+    known_pairs = {(row["from_key"], row["to_key"]) for row in relations}
+    compatibility_edges = 0
+    for doc in docs:
+        if not doc.view_path:
+            continue
+        for target in view_link_paths(doc.view_path):
+            other = by_view.get(target)
+            if other is None or other is doc:
+                continue
+            pair = (doc.stable_key, other.stable_key)
+            if pair in known_pairs:
+                continue
+            relations.extend(relations_for(
+                [{"to": other.stable_key, "kind": "related"}], doc,
+                resolver, registry, report))
+            known_pairs.add(pair)
+            compatibility_edges += 1
+    report["view_compatibility_edges"] = compatibility_edges
     aliases.extend(alias_file_records(alias_specs, resolver, report))
     vocabulary = vocabulary_records(vocabulary_specs, registry, report)
 

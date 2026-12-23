@@ -15,7 +15,6 @@ import glob
 import html as html_mod
 import json
 import re
-from datetime import date
 from pathlib import Path
 
 import os
@@ -26,7 +25,7 @@ _DATA_DIR = Path(os.environ.get("TALWIKI_DATA_DIR")
 HERE = _KNOWLEDGE_DIR
 VIEWS = HERE / "views"
 DATA = json.loads((_DATA_DIR / "context" / "abbreviations-context-data.json").read_text(encoding="utf-8"))
-TODAY = date.today().isoformat()
+TODAY = os.environ.get("TALWIKI_REFERENCE_DATE", "2026-12-22")
 
 
 def load_entities():

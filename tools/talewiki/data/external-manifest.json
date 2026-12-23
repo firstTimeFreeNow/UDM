@@ -1,0 +1,83 @@
+{
+  "bucket": "udm-talewiki-snapshots",
+  "reference_date": "2026-12-22",
+  "objects": [
+    {
+      "key": "crawl/talewiki-crawl-2026-11-04.zip",
+      "version": "2026-11-04",
+      "bytes": 164127340,
+      "sha256": "44b7ae115c52295a941005df53d4abfd1c6741e03203efebfa2ddd8c004da191",
+      "role": "crawl-source"
+    },
+    {
+      "key": "seeds/2026-12-22.1/seed.tar.gz",
+      "version": "2026-12-22.1",
+      "bytes": 18797325,
+      "sha256": "1262864ca2a72e8d97c6ee97334bc7c8eea0cba4082c4f4e336622564ebfedd1",
+      "role": "seed"
+    },
+    {
+      "key": "datasets/2026-12-22.1/data/classification.json",
+      "version": "2026-12-22.1",
+      "bytes": 1865604,
+      "sha256": "c366add30d2915c8d19d0c836f1c578a99fe836efd5f74d1ce0f387588b6d9de",
+      "role": "dataset"
+    },
+    {
+      "key": "datasets/2026-12-22.1/data/context/proofreading-acquisition-data.json",
+      "version": "2026-12-22.1",
+      "bytes": 247731,
+      "sha256": "fb8e556335140b5605d22e81ddefa151ac3f2343b46b59250b61863d8fc5254c",
+      "role": "dataset"
+    },
+    {
+      "key": "datasets/2026-12-22.1/data/entities/missing-items-entities.json",
+      "version": "2026-12-22.1",
+      "bytes": 1581849,
+      "sha256": "5095da031a6253b2659f9b8008986d8aa3611902bd57a4dd157f23630151d7b4",
+      "role": "dataset"
+    },
+    {
+      "key": "datasets/2026-12-22.1/data/entities/missing-other-types-entities.json",
+      "version": "2026-12-22.1",
+      "bytes": 220899,
+      "sha256": "1bc113124cc60f1a748bfe87ea658cd2fb57e6a66e9addbe82569c34cb1d92a9",
+      "role": "dataset"
+    },
+    {
+      "key": "datasets/2026-12-22.1/data/freshness.json",
+      "version": "2026-12-22.1",
+      "bytes": 902055,
+      "sha256": "d31d7d49bb2195d8cd87e30b5cb68cf788c049ab1fa3446a9c6ad34e9e87bd31",
+      "role": "dataset"
+    },
+    {
+      "key": "datasets/2026-12-22.1/data/official/official-notice-index.json",
+      "version": "2026-12-22.1",
+      "bytes": 437507,
+      "sha256": "b9059db642b80401d0fa60283c12ce9385f0a5ccd520af26159c646987cd7727",
+      "role": "dataset"
+    },
+    {
+      "key": "datasets/2026-12-22.1/data/supplements/reality/observations.json",
+      "version": "2026-12-22.1",
+      "bytes": 115875,
+      "sha256": "b057af6e8a5e5f82d126ed66392533ce16945af6a62fa227b17f6b6e38a23a95",
+      "role": "dataset"
+    },
+    {
+      "key": "datasets/2026-12-22.1/data/vocabulary/archive-shelf.json",
+      "version": "2026-12-22.1",
+      "bytes": 185057,
+      "sha256": "5f7120b168d0f5e7832a2fae2065c365b4b037da392ee3cf6c9fa54aaa89f9af",
+      "role": "dataset"
+    },
+    {
+      "key": "datasets/2026-12-22.1/data/vocabulary/cross-links.json",
+      "version": "2026-12-22.1",
+      "bytes": 2268550,
+      "sha256": "ca5e9817dc1568325952c46ca8222ed6f2b64402b89fc85d8a23b72da8a41ea6",
+      "role": "dataset"
+    }
+  ]
+}
