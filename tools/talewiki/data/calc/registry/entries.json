@@ -1,0 +1,894 @@
+{
+ "generatedAt": "2026-12-23",
+ "entries": [
+  {
+   "stable_key": "calculator:equipment",
+   "kind": "calculator",
+   "label": "装備材料",
+   "status": "pending",
+   "entity_ref": null,
+   "kr_name": "장비 재료",
+   "jp_name": null,
+   "forbidden_names": [],
+   "vocabulary_refs": [],
+   "source": [
+    {
+     "type": "external",
+     "ref": "https://talesdb.xyz/calculator/"
+    }
+   ],
+   "confidence": null,
+   "simulator_id": null,
+   "calc_rule_ids": [],
+   "formula_refs": [],
+   "note": "名称対応は未確定。labelは登録対象を識別する作業用名称であり、日本版正式名称ではない。"
+  },
+  {
+   "stable_key": "calculator:inherit",
+   "kind": "calculator",
+   "label": "継承書",
+   "status": "pending",
+   "entity_ref": null,
+   "kr_name": "상속서",
+   "jp_name": null,
+   "forbidden_names": [],
+   "vocabulary_refs": [
+    "継承書"
+   ],
+   "source": [
+    {
+     "type": "external",
+     "ref": "https://talesdb.xyz/calculator/inherit/"
+    }
+   ],
+   "confidence": null,
+   "simulator_id": null,
+   "calc_rule_ids": [],
+   "formula_refs": [],
+   "note": "名称対応は未確定。labelは登録対象を識別する作業用名称であり、日本版正式名称ではない。"
+  },
+  {
+   "stable_key": "calculator:encrypt",
+   "kind": "calculator",
+   "label": "インクリプト最適化",
+   "status": "pending",
+   "entity_ref": "system:インクリ",
+   "kr_name": "인크립트 최적화",
+   "jp_name": null,
+   "forbidden_names": [],
+   "vocabulary_refs": [
+    "インクリ"
+   ],
+   "source": [
+    {
+     "type": "external",
+     "ref": "https://talesdb.xyz/calculator/encrypt/"
+    }
+   ],
+   "confidence": null,
+   "simulator_id": null,
+   "calc_rule_ids": [],
+   "formula_refs": [],
+   "note": "名称対応は未確定。labelは登録対象を識別する作業用名称であり、日本版正式名称ではない。"
+  },
+  {
+   "stable_key": "calculator:weapon",
+   "kind": "calculator",
+   "label": "武器強化ダメージ",
+   "status": "pending",
+   "entity_ref": "system:装備強化",
+   "kr_name": "무기 강화 대미지",
+   "jp_name": null,
+   "forbidden_names": [],
+   "vocabulary_refs": [],
+   "source": [
+    {
+     "type": "external",
+     "ref": "https://talesdb.xyz/calculator/weapon/"
+    }
+   ],
+   "confidence": null,
+   "simulator_id": null,
+   "calc_rule_ids": [],
+   "formula_refs": [],
+   "note": "名称対応は未確定。labelは登録対象を識別する作業用名称であり、日本版正式名称ではない。"
+  },
+  {
+   "stable_key": "calculator:eta",
+   "kind": "calculator",
+   "label": "エタ",
+   "status": "pending",
+   "entity_ref": "system:エタの意志",
+   "kr_name": "에타",
+   "jp_name": null,
+   "forbidden_names": [],
+   "vocabulary_refs": [],
+   "source": [
+    {
+     "type": "external",
+     "ref": "https://talesdb.xyz/calculator/eta/"
+    }
+   ],
+   "confidence": null,
+   "simulator_id": null,
+   "calc_rule_ids": [],
+   "formula_refs": [],
+   "note": "名称対応は未確定。labelは登録対象を識別する作業用名称であり、日本版正式名称ではない。"
+  },
+  {
+   "stable_key": "calculator:damage",
+   "kind": "calculator",
+   "label": "係数・ダメージ",
+   "status": "pending",
+   "entity_ref": "system:ステータス",
+   "kr_name": "계수·대미지",
+   "jp_name": null,
+   "forbidden_names": [],
+   "vocabulary_refs": [],
+   "source": [
+    {
+     "type": "external",
+     "ref": "https://talesdb.xyz/calculator/damage/"
+    }
+   ],
+   "confidence": null,
+   "simulator_id": null,
+   "calc_rule_ids": [],
+   "formula_refs": [
+    "damage"
+   ],
+   "note": "名称対応は未確定。labelは登録対象を識別する作業用名称であり、日本版正式名称ではない。"
+  },
+  {
+   "stable_key": "calculator:hit",
+   "kind": "calculator",
+   "label": "命中",
+   "status": "pending",
+   "entity_ref": "system:ステータス",
+   "kr_name": "명중",
+   "jp_name": null,
+   "forbidden_names": [],
+   "vocabulary_refs": [],
+   "source": [
+    {
+     "type": "external",
+     "ref": "https://talesdb.xyz/calculator/hit/"
+    }
+   ],
+   "confidence": null,
+   "simulator_id": null,
+   "calc_rule_ids": [],
+   "formula_refs": [
+    "hit-rate",
+    "hit-point"
+   ],
+   "note": "名称対応は未確定。labelは登録対象を識別する作業用名称であり、日本版正式名称ではない。"
+  },
+  {
+   "stable_key": "calculator:onekill",
+   "kind": "calculator",
+   "label": "狩場1キル",
+   "status": "pending",
+   "entity_ref": null,
+   "kr_name": "사냥터 1킬",
+   "jp_name": null,
+   "forbidden_names": [],
+   "vocabulary_refs": [],
+   "source": [
+    {
+     "type": "external",
+     "ref": "https://talesdb.xyz/calculator/onekill/"
+    }
+   ],
+   "confidence": null,
+   "simulator_id": null,
+   "calc_rule_ids": [],
+   "formula_refs": [],
+   "note": "名称対応は未確定。labelは登録対象を識別する作業用名称であり、日本版正式名称ではない。"
+  },
+  {
+   "stable_key": "calculator:exp",
+   "kind": "calculator",
+   "label": "経験値バフ",
+   "status": "pending",
+   "entity_ref": null,
+   "kr_name": "경험치 버프",
+   "jp_name": null,
+   "forbidden_names": [],
+   "vocabulary_refs": [],
+   "source": [
+    {
+     "type": "external",
+     "ref": "https://talesdb.xyz/calculator/exp/"
+    }
+   ],
+   "confidence": null,
+   "simulator_id": null,
+   "calc_rule_ids": [],
+   "formula_refs": [
+    "experience"
+   ],
+   "note": "名称対応は未確定。labelは登録対象を識別する作業用名称であり、日本版正式名称ではない。"
+  },
+  {
+   "stable_key": "calculator:rare",
+   "kind": "calculator",
+   "label": "レアバフ",
+   "status": "pending",
+   "entity_ref": null,
+   "kr_name": "레어 버프",
+   "jp_name": null,
+   "forbidden_names": [],
+   "vocabulary_refs": [],
+   "source": [
+    {
+     "type": "external",
+     "ref": "https://talesdb.xyz/calculator/rare/"
+    }
+   ],
+   "confidence": null,
+   "simulator_id": null,
+   "calc_rule_ids": [],
+   "formula_refs": [
+    "rare-drop-rate"
+   ],
+   "note": "名称対応は未確定。labelは登録対象を識別する作業用名称であり、日本版正式名称ではない。"
+  },
+  {
+   "stable_key": "simulator:redistribution",
+   "kind": "simulator",
+   "label": "ステータス再配分",
+   "status": "pending",
+   "entity_ref": "system:ステータス",
+   "kr_name": "재분배",
+   "jp_name": null,
+   "forbidden_names": [],
+   "vocabulary_refs": [
+    "再振り"
+   ],
+   "source": [
+    {
+     "type": "external",
+     "ref": "https://talesdb.xyz/simulator/"
+    }
+   ],
+   "confidence": null,
+   "simulator_id": "redistribution",
+   "calc_rule_ids": [],
+   "formula_refs": [],
+   "note": "名称対応は未確定。labelは登録対象を識別する作業用名称であり、日本版正式名称ではない。"
+  },
+  {
+   "stable_key": "simulator:avatar",
+   "kind": "simulator",
+   "label": "アバター",
+   "status": "deferred",
+   "entity_ref": null,
+   "kr_name": "아바타",
+   "jp_name": null,
+   "forbidden_names": [],
+   "vocabulary_refs": [],
+   "source": [
+    {
+     "type": "external",
+     "ref": "https://talesdb.xyz/simulator/avatar/"
+    }
+   ],
+   "confidence": null,
+   "simulator_id": "avatar",
+   "calc_rule_ids": [],
+   "formula_refs": [],
+   "note": "アバター試着・関連DBは優先度低のため保留。今回の移植対象に含めない。"
+  },
+  {
+   "stable_key": "simulator:encrypt",
+   "kind": "simulator",
+   "label": "インクリプト",
+   "status": "pending",
+   "entity_ref": "system:インクリ",
+   "kr_name": "인크립트",
+   "jp_name": null,
+   "forbidden_names": [],
+   "vocabulary_refs": [
+    "インクリ"
+   ],
+   "source": [
+    {
+     "type": "external",
+     "ref": "https://talesdb.xyz/simulator/encrypt/"
+    }
+   ],
+   "confidence": null,
+   "simulator_id": "encrypt",
+   "calc_rule_ids": [],
+   "formula_refs": [],
+   "note": "名称対応は未確定。labelは登録対象を識別する作業用名称であり、日本版正式名称ではない。"
+  },
+  {
+   "stable_key": "simulator:core",
+   "kind": "simulator",
+   "label": "コア強化",
+   "status": "pending",
+   "entity_ref": "system:テシスコア",
+   "kr_name": "코어 강화",
+   "jp_name": null,
+   "forbidden_names": [],
+   "vocabulary_refs": [],
+   "source": [
+    {
+     "type": "external",
+     "ref": "https://talesdb.xyz/simulator/core/"
+    }
+   ],
+   "confidence": null,
+   "simulator_id": "core",
+   "calc_rule_ids": [],
+   "formula_refs": [],
+   "note": "名称対応は未確定。labelは登録対象を識別する作業用名称であり、日本版正式名称ではない。"
+  },
+  {
+   "stable_key": "simulator:relic",
+   "kind": "simulator",
+   "label": "神鳥レリック",
+   "status": "pending",
+   "entity_ref": null,
+   "kr_name": "신조 렐릭",
+   "jp_name": null,
+   "forbidden_names": [],
+   "vocabulary_refs": [
+    "レリック"
+   ],
+   "source": [
+    {
+     "type": "external",
+     "ref": "https://talesdb.xyz/simulator/relic/"
+    }
+   ],
+   "confidence": null,
+   "simulator_id": "relic",
+   "calc_rule_ids": [],
+   "formula_refs": [],
+   "note": "名称対応は未確定。labelは登録対象を識別する作業用名称であり、日本版正式名称ではない。"
+  },
+  {
+   "stable_key": "simulator:enhance",
+   "kind": "simulator",
+   "label": "装備強化",
+   "status": "pending",
+   "entity_ref": "system:装備強化",
+   "kr_name": "장비 강화",
+   "jp_name": null,
+   "forbidden_names": [],
+   "vocabulary_refs": [],
+   "source": [
+    {
+     "type": "external",
+     "ref": "https://talesdb.xyz/simulator/enhance/"
+    }
+   ],
+   "confidence": null,
+   "simulator_id": "enhance",
+   "calc_rule_ids": [],
+   "formula_refs": [],
+   "note": "名称対応は未確定。labelは登録対象を識別する作業用名称であり、日本版正式名称ではない。"
+  },
+  {
+   "stable_key": "simulator:siena",
+   "kind": "simulator",
+   "label": "シエナのオーラ増幅",
+   "status": "pending",
+   "entity_ref": "system:シエナのオーラ",
+   "kr_name": "시에나 증폭",
+   "jp_name": null,
+   "forbidden_names": [],
+   "vocabulary_refs": [],
+   "source": [
+    {
+     "type": "external",
+     "ref": "https://talesdb.xyz/simulator/siena/"
+    }
+   ],
+   "confidence": null,
+   "simulator_id": "siena",
+   "calc_rule_ids": [],
+   "formula_refs": [],
+   "note": "名称対応は未確定。labelは登録対象を識別する作業用名称であり、日本版正式名称ではない。"
+  },
+  {
+   "stable_key": "simulator:sienaaura",
+   "kind": "simulator",
+   "label": "シエナのオーラ追加オプション",
+   "status": "pending",
+   "entity_ref": "system:シエナのオーラ",
+   "kr_name": "시에나 기운",
+   "jp_name": "シエナのオーラ追加オプション",
+   "forbidden_names": [
+    "シエナ気運"
+   ],
+   "vocabulary_refs": [],
+   "source": [
+    {
+     "type": "external",
+     "ref": "https://talesdb.xyz/simulator/sienaaura/"
+    }
+   ],
+   "confidence": "single",
+   "simulator_id": "sienaaura",
+   "calc_rule_ids": [],
+   "formula_refs": [],
+   "note": "日本版対応はシエナのオーラ追加オプション。既存のapply_talesdb_simulatorsと日本版ビューの区別に従う。数値の対応は今回確定しない。"
+  },
+  {
+   "stable_key": "simulator:hammer",
+   "kind": "simulator",
+   "label": "エイラのハンマー",
+   "status": "pending",
+   "entity_ref": null,
+   "kr_name": "에이라의 망치",
+   "jp_name": null,
+   "forbidden_names": [],
+   "vocabulary_refs": [],
+   "source": [
+    {
+     "type": "external",
+     "ref": "https://talesdb.xyz/simulator/hammer/"
+    }
+   ],
+   "confidence": null,
+   "simulator_id": "hammer",
+   "calc_rule_ids": [],
+   "formula_refs": [],
+   "note": "名称対応は未確定。labelは登録対象を識別する作業用名称であり、日本版正式名称ではない。"
+  },
+  {
+   "stable_key": "simulator:kit",
+   "kind": "simulator",
+   "label": "トゥートゥー箱",
+   "status": "pending",
+   "entity_ref": null,
+   "kr_name": "뚜뚜 상자",
+   "jp_name": null,
+   "forbidden_names": [],
+   "vocabulary_refs": [],
+   "source": [
+    {
+     "type": "external",
+     "ref": "https://talesdb.xyz/simulator/kit/"
+    }
+   ],
+   "confidence": null,
+   "simulator_id": "kit",
+   "calc_rule_ids": [],
+   "formula_refs": [],
+   "note": "名称対応は未確定。labelは登録対象を識別する作業用名称であり、日本版正式名称ではない。"
+  },
+  {
+   "stable_key": "simulator:simstats",
+   "kind": "simulator",
+   "label": "累積確率",
+   "status": "excluded",
+   "entity_ref": null,
+   "kr_name": "누적 확률",
+   "jp_name": null,
+   "forbidden_names": [],
+   "vocabulary_refs": [],
+   "source": [
+    {
+     "type": "external",
+     "ref": "https://talesdb.xyz/simulator/simstats/"
+    }
+   ],
+   "confidence": null,
+   "simulator_id": "simstats",
+   "calc_rule_ids": [],
+   "formula_refs": [],
+   "note": "このURLは全利用者の試行集計。個人記録の集計は取得・移植しない。一般式の累積確率計算はterm:cumulative-probabilityとして分離する。"
+  },
+  {
+   "stable_key": "term:siena-amplification",
+   "kind": "term",
+   "label": "シエナのオーラ増幅",
+   "status": "pending",
+   "entity_ref": "system:シエナのオーラ",
+   "kr_name": "시에나 증폭",
+   "jp_name": null,
+   "forbidden_names": [],
+   "vocabulary_refs": [],
+   "source": [
+    {
+     "type": "external",
+     "ref": "https://talesdb.xyz/simulator/siena/"
+    }
+   ],
+   "confidence": null,
+   "simulator_id": "siena",
+   "calc_rule_ids": [],
+   "formula_refs": [],
+   "note": "名称対応は未確定。labelは登録対象を識別する作業用名称であり、日本版正式名称ではない。"
+  },
+  {
+   "stable_key": "term:siena-additional-option",
+   "kind": "term",
+   "label": "シエナのオーラ追加オプション",
+   "status": "pending",
+   "entity_ref": "system:シエナのオーラ",
+   "kr_name": "시에나 기운",
+   "jp_name": "シエナのオーラ追加オプション",
+   "forbidden_names": [
+    "シエナ気運"
+   ],
+   "vocabulary_refs": [],
+   "source": [
+    {
+     "type": "external",
+     "ref": "https://talesdb.xyz/simulator/sienaaura/"
+    }
+   ],
+   "confidence": "single",
+   "simulator_id": "sienaaura",
+   "calc_rule_ids": [],
+   "formula_refs": [],
+   "note": "シエナのオーラの追加オプション。禁止表記を日本版名称・aliasに登録しない。"
+  },
+  {
+   "stable_key": "term:core-enhancement",
+   "kind": "term",
+   "label": "テシスコアのコア強化",
+   "status": "pending",
+   "entity_ref": "system:テシスコア",
+   "kr_name": "코어 강화",
+   "jp_name": null,
+   "forbidden_names": [],
+   "vocabulary_refs": [],
+   "source": [
+    {
+     "type": "external",
+     "ref": "https://talesdb.xyz/simulator/core/"
+    }
+   ],
+   "confidence": null,
+   "simulator_id": "core",
+   "calc_rule_ids": [],
+   "formula_refs": [],
+   "note": "名称対応は未確定。labelは登録対象を識別する作業用名称であり、日本版正式名称ではない。"
+  },
+  {
+   "stable_key": "term:equipment-enhancement",
+   "kind": "term",
+   "label": "装備強化",
+   "status": "pending",
+   "entity_ref": "system:装備強化",
+   "kr_name": "장비 강화",
+   "jp_name": null,
+   "forbidden_names": [],
+   "vocabulary_refs": [],
+   "source": [
+    {
+     "type": "external",
+     "ref": "https://talesdb.xyz/simulator/enhance/"
+    }
+   ],
+   "confidence": null,
+   "simulator_id": "enhance",
+   "calc_rule_ids": [],
+   "formula_refs": [],
+   "note": "名称対応は未確定。labelは登録対象を識別する作業用名称であり、日本版正式名称ではない。"
+  },
+  {
+   "stable_key": "term:encrypt",
+   "kind": "term",
+   "label": "インクリプト",
+   "status": "pending",
+   "entity_ref": "system:インクリ",
+   "kr_name": "인크립트",
+   "jp_name": null,
+   "forbidden_names": [],
+   "vocabulary_refs": [
+    "インクリ"
+   ],
+   "source": [
+    {
+     "type": "external",
+     "ref": "https://talesdb.xyz/simulator/encrypt/"
+    }
+   ],
+   "confidence": null,
+   "simulator_id": "encrypt",
+   "calc_rule_ids": [],
+   "formula_refs": [],
+   "note": "名称対応は未確定。labelは登録対象を識別する作業用名称であり、日本版正式名称ではない。"
+  },
+  {
+   "stable_key": "term:inherit",
+   "kind": "term",
+   "label": "継承書",
+   "status": "pending",
+   "entity_ref": null,
+   "kr_name": "상속서",
+   "jp_name": null,
+   "forbidden_names": [],
+   "vocabulary_refs": [
+    "継承書"
+   ],
+   "source": [
+    {
+     "type": "external",
+     "ref": "https://talesdb.xyz/calculator/inherit/"
+    }
+   ],
+   "confidence": null,
+   "simulator_id": null,
+   "calc_rule_ids": [],
+   "formula_refs": [],
+   "note": "既存語彙の継承書→継承呪文書は日本側の検索文脈として参照する。韓国版の個別アイテムとの同一性は未確定。"
+  },
+  {
+   "stable_key": "term:inherit-item",
+   "kind": "term",
+   "label": "継承書アイテム名",
+   "status": "pending",
+   "entity_ref": null,
+   "kr_name": null,
+   "jp_name": null,
+   "forbidden_names": [],
+   "vocabulary_refs": [],
+   "source": [
+    {
+     "type": "external",
+     "ref": "https://talesdb.xyz/calculator/inherit/"
+    }
+   ],
+   "confidence": null,
+   "simulator_id": null,
+   "calc_rule_ids": [],
+   "formula_refs": [],
+   "note": "韓国版の個別アイテム原名・日本版正式名称とも未確認。既存記録の翻訳を正式名称として転記しない。"
+  },
+  {
+   "stable_key": "term:hammer",
+   "kind": "term",
+   "label": "エイラのハンマー",
+   "status": "pending",
+   "entity_ref": null,
+   "kr_name": "에이라의 망치",
+   "jp_name": null,
+   "forbidden_names": [],
+   "vocabulary_refs": [],
+   "source": [
+    {
+     "type": "external",
+     "ref": "https://talesdb.xyz/simulator/hammer/"
+    }
+   ],
+   "confidence": null,
+   "simulator_id": "hammer",
+   "calc_rule_ids": [],
+   "formula_refs": [],
+   "note": "名称対応は未確定。labelは登録対象を識別する作業用名称であり、日本版正式名称ではない。"
+  },
+  {
+   "stable_key": "term:kit",
+   "kind": "term",
+   "label": "トゥートゥー箱",
+   "status": "pending",
+   "entity_ref": null,
+   "kr_name": "뚜뚜 상자",
+   "jp_name": null,
+   "forbidden_names": [],
+   "vocabulary_refs": [],
+   "source": [
+    {
+     "type": "external",
+     "ref": "https://talesdb.xyz/simulator/kit/"
+    }
+   ],
+   "confidence": null,
+   "simulator_id": "kit",
+   "calc_rule_ids": [],
+   "formula_refs": [],
+   "note": "名称対応は未確定。labelは登録対象を識別する作業用名称であり、日本版正式名称ではない。"
+  },
+  {
+   "stable_key": "term:relic",
+   "kind": "term",
+   "label": "神鳥レリック",
+   "status": "pending",
+   "entity_ref": null,
+   "kr_name": "신조 렐릭",
+   "jp_name": null,
+   "forbidden_names": [],
+   "vocabulary_refs": [
+    "レリック"
+   ],
+   "source": [
+    {
+     "type": "external",
+     "ref": "https://talesdb.xyz/simulator/relic/"
+    }
+   ],
+   "confidence": null,
+   "simulator_id": "relic",
+   "calc_rule_ids": [],
+   "formula_refs": [],
+   "note": "名称対応は未確定。labelは登録対象を識別する作業用名称であり、日本版正式名称ではない。"
+  },
+  {
+   "stable_key": "term:redistribution",
+   "kind": "term",
+   "label": "ステータス再配分",
+   "status": "pending",
+   "entity_ref": "system:ステータス",
+   "kr_name": "재분배",
+   "jp_name": null,
+   "forbidden_names": [],
+   "vocabulary_refs": [
+    "再振り"
+   ],
+   "source": [
+    {
+     "type": "external",
+     "ref": "https://talesdb.xyz/simulator/"
+    }
+   ],
+   "confidence": null,
+   "simulator_id": "redistribution",
+   "calc_rule_ids": [],
+   "formula_refs": [],
+   "note": "名称対応は未確定。labelは登録対象を識別する作業用名称であり、日本版正式名称ではない。"
+  },
+  {
+   "stable_key": "term:weekly-seed-limit",
+   "kind": "term",
+   "label": "週間SEED上限",
+   "status": "pending",
+   "entity_ref": null,
+   "kr_name": "주간 시드 한도",
+   "jp_name": null,
+   "forbidden_names": [],
+   "vocabulary_refs": [],
+   "source": [
+    {
+     "type": "existing",
+     "ref": "context/talesdb-context-data.json"
+    }
+   ],
+   "confidence": null,
+   "simulator_id": null,
+   "calc_rule_ids": [],
+   "formula_refs": [],
+   "note": "名称対応は未確定。labelは登録対象を識別する作業用名称であり、日本版正式名称ではない。"
+  },
+  {
+   "stable_key": "term:combat-buff-limit",
+   "kind": "term",
+   "label": "戦闘バフ上限",
+   "status": "pending",
+   "entity_ref": null,
+   "kr_name": "전투 버프",
+   "jp_name": null,
+   "forbidden_names": [],
+   "vocabulary_refs": [],
+   "source": [
+    {
+     "type": "existing",
+     "ref": "context/talesdb-context-data.json"
+    }
+   ],
+   "confidence": null,
+   "simulator_id": null,
+   "calc_rule_ids": [],
+   "formula_refs": [],
+   "note": "名称対応は未確定。labelは登録対象を識別する作業用名称であり、日本版正式名称ではない。"
+  },
+  {
+   "stable_key": "term:hit",
+   "kind": "term",
+   "label": "命中",
+   "status": "pending",
+   "entity_ref": "system:ステータス",
+   "kr_name": "명중",
+   "jp_name": null,
+   "forbidden_names": [],
+   "vocabulary_refs": [],
+   "source": [
+    {
+     "type": "external",
+     "ref": "https://talesdb.xyz/calculator/hit/"
+    }
+   ],
+   "confidence": null,
+   "simulator_id": null,
+   "calc_rule_ids": [],
+   "formula_refs": [],
+   "note": "名称対応は未確定。labelは登録対象を識別する作業用名称であり、日本版正式名称ではない。"
+  },
+  {
+   "stable_key": "term:coefficient",
+   "kind": "term",
+   "label": "係数",
+   "status": "pending",
+   "entity_ref": "system:ステータス",
+   "kr_name": null,
+   "jp_name": null,
+   "forbidden_names": [],
+   "vocabulary_refs": [],
+   "source": [
+    {
+     "type": "external",
+     "ref": "https://talesdb.xyz/calculator/damage/"
+    }
+   ],
+   "confidence": null,
+   "simulator_id": null,
+   "calc_rule_ids": [],
+   "formula_refs": [],
+   "note": "TalesDBでの係数は威力×クリティカル倍率で、打撃回数を含まない。既存の与ダメージ式・攻撃力係数とは同一視しない。日本版対応は未確定。"
+  },
+  {
+   "stable_key": "term:crown-jp",
+   "kind": "term",
+   "label": "日本版クラウン",
+   "status": "pending",
+   "entity_ref": null,
+   "kr_name": null,
+   "jp_name": null,
+   "forbidden_names": [],
+   "vocabulary_refs": [],
+   "source": [
+    {
+     "type": "existing",
+     "ref": "context/talesdb-context-data.json"
+    }
+   ],
+   "confidence": null,
+   "simulator_id": null,
+   "calc_rule_ids": [],
+   "formula_refs": [],
+   "note": "日本版は評価・ランク・名声交換。韓国版の段階制とは別登録とし、個別対応は未確定。"
+  },
+  {
+   "stable_key": "term:crown-kr-stages",
+   "kind": "term",
+   "label": "韓国版クラウン段階制",
+   "status": "pending",
+   "entity_ref": null,
+   "kr_name": "크라운",
+   "jp_name": null,
+   "forbidden_names": [],
+   "vocabulary_refs": [],
+   "source": [
+    {
+     "type": "external",
+     "ref": "https://talesdb.xyz/info/crown/"
+    }
+   ],
+   "confidence": null,
+   "simulator_id": null,
+   "calc_rule_ids": [],
+   "formula_refs": [],
+   "note": "韓国版段階制の参考概念。日本版の評価・ランクと混同せず、主表示や日本版既定値には使わない。"
+  },
+  {
+   "stable_key": "term:cumulative-probability",
+   "kind": "term",
+   "label": "累積確率の一般式",
+   "status": "pending",
+   "entity_ref": null,
+   "kr_name": null,
+   "jp_name": null,
+   "forbidden_names": [],
+   "vocabulary_refs": [],
+   "source": [
+    {
+     "type": "existing",
+     "ref": "context/talesdb-context-data.json"
+    }
+   ],
+   "confidence": null,
+   "simulator_id": null,
+   "calc_rule_ids": [],
+   "formula_refs": [],
+   "note": "一般式による累積確率計算の登録枠。全利用者集計と分離し、今回式・規則・計算処理は実装しない。"
+  }
+ ]
+}
