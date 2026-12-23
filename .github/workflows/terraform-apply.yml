@@ -1,0 +1,48 @@
+name: Apply merged Terraform
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'infra/terraform/**'
+      - 'tools/terraform/**'
+      - '.github/workflows/terraform-*.yml'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: terraform-apply-production
+  cancel-in-progress: false
+
+jobs:
+  apply:
+    if: github.repository == 'firstTimeFreeNow/UDM' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: read
+      pull-requests: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - name: Require a merged pull request
+        run: python3 tools/terraform/check_merge.py
+        env:
+          GH_TOKEN: ${{ github.token }}
+      - uses: hashicorp/setup-terraform@v4
+        with:
+          terraform_version: '1.17.3'
+          terraform_wrapper: false
+      - uses: google-github-actions/auth@v3
+        with:
+          workload_identity_provider: ${{ vars.GCP_TERRAFORM_APPLY_WORKLOAD_IDENTITY_PROVIDER }}
+          service_account: ${{ vars.GCP_TERRAFORM_APPLY_SERVICE_ACCOUNT }}
+          project_id: udm-2319d
+      - name: Replan and apply bootstrap from the merged commit
+        run: python3 tools/terraform/ci.py apply bootstrap
+      - name: Replan and apply UDM from the merged commit
+        run: python3 tools/terraform/ci.py apply udm

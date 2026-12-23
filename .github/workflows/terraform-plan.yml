@@ -1,0 +1,54 @@
+name: Terraform PR checks
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'infra/terraform/**'
+      - 'tools/terraform/**'
+      - 'tests/terraform/**'
+      - '.github/workflows/terraform-*.yml'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: terraform-plan-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        root: [bootstrap, udm]
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: hashicorp/setup-terraform@v4
+        with:
+          terraform_version: '1.17.3'
+          terraform_wrapper: false
+      - run: python3 tools/terraform/ci.py validate "$TF_ROOT"
+        env:
+          TF_ROOT: ${{ matrix.root }}
+      - run: python3 -m unittest discover -s tests/terraform -v
+      - if: matrix.root == 'bootstrap'
+        run: terraform -chdir=infra/terraform/bootstrap test -no-color
+
+  plan:
+    needs: validate
+    if: github.event.pull_request.head.repo.full_name == github.repository
+    permissions:
+      contents: read
+      id-token: write
+    # The credential-bearing job and its fork guard come from trusted main.
+    # WIF checks job_workflow_ref, so editing this PR cannot bypass that guard.
+    uses: firstTimeFreeNow/UDM/.github/workflows/terraform-plan-execute.yml@main
+
+  fork-notice:
+    if: github.event.pull_request.head.repo.full_name != github.repository
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo 'Fork PRs receive no GCP credentials. Only validation runs.' >> "$GITHUB_STEP_SUMMARY"
