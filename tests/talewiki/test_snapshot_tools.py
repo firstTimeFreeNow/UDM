@@ -519,6 +519,22 @@ class IngestTest(unittest.TestCase):
         self.assertEqual(len(text.strip().splitlines()), 2)
         self.assertIn("ハード難易度", text)
 
+    def test_copy_json_values_roundtrip_all_json_types(self):
+        import re
+        values = ['日本語 "引用"\n改行\tタブ\\path', "", 12, 1.5,
+                  True, False, None, {"label": "値", "flag": False}, ["値", None]]
+        _, records = load_snapshot(FIXTURE)
+        template = records["facts.jsonl"][0]
+        records["facts.jsonl"] = [{**template, "value": value} for value in values]
+        _, text = ingest_module.build_copy_payloads(records, {}, None)["facts"]
+        for line, expected in zip(text.splitlines(), values, strict=True):
+            escaped = line.split('\t')[4]
+            # PostgreSQL COPY text unescapes before its jsonb input parser.
+            decoded = re.sub(r'\\([\\tnr])',
+                             lambda m: {'\\': '\\', 't': '\t', 'n': '\n', 'r': '\r'}[m[1]], escaped)
+            self.assertEqual(json.loads(decoded), expected)
+            self.assertIs(type(json.loads(decoded)), type(expected))
+
 
 if __name__ == "__main__":
     unittest.main()
