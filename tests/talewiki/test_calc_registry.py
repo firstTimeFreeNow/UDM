@@ -19,6 +19,9 @@ DATA = ROOT / "tools/talewiki/data"
 
 class CalcRegistryTest(unittest.TestCase):
     def setUp(self):
+        parameters = mock.patch("calc_parameters.verify_parameters", return_value={"ok": True})
+        parameters.start()
+        self.addCleanup(parameters.stop)
         temporary = tempfile.TemporaryDirectory()
         self.addCleanup(temporary.cleanup)
         self.root = Path(temporary.name)

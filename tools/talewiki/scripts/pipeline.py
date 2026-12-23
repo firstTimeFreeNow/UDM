@@ -37,7 +37,7 @@ CRAWL_SHA256 = "44b7ae115c52295a941005df53d4abfd1c6741e03203efebfa2ddd8c004da191
 
 # 段階宣言: (段階名, 入力, 出力, 処理スクリプト列)
 APPLY_ORDER = [
-    "validate_calc_registry",
+    "validate_calc_registry", "validate_calc_parameters",
     "apply_kanjo_wave", "apply_encrypt_probability", "apply_talesdb_context",
     "apply_talesdb_tables", "apply_talesdb_simulators", "apply_talesdb_pages",
     "apply_talesdb_ability", "apply_talesdb_equipment", "apply_talesdb_bonus",
@@ -48,7 +48,7 @@ APPLY_ORDER = [
     "build_official_notice_index", "apply_official_index",
     "apply_proofreading_acquisition", "apply_balance_and_entities",
     "apply_elso_kanjo_buff_final", "apply_formulas_to_views",
-    "apply_boss_defense", "apply_research_notes",
+    "apply_boss_defense", "apply_research_notes", "apply_calc_parameters",
 ]
 INITIAL_ORDER = [
     "build_item_views", "build_quest_recipe_views", "build_cross_views",
@@ -106,7 +106,11 @@ def sha256_file(path):
 def ingestion_counts_from_data():
     """正データの種類別件数。0件の種類があれば生成を失敗させる。"""
     from calc_registry import read_registry
-    counts = {"calc_registry": len(read_registry(DATA))}
+    from calc_parameters import read_parameters
+    parameters = read_parameters(DATA, BUILD)
+    counts = {"calc_registry": len(read_registry(DATA)),
+              "calc_parameters_jp": sum(p["region"] == "jp" for p in parameters),
+              "calc_parameters_kr_reference": sum(p["region"] == "kr_reference" for p in parameters)}
     counts["boss_supplements_files"] = len(
         list((DATA / "supplements" / "boss").glob("*.json")))
     counts["formulas"] = len(json.loads(
@@ -232,9 +236,12 @@ def main():
 
     # 3-5. 取り込み、関係付け、校正
     supplement_counts = {}
+    parameter_counts = {}
     if not args.skip_apply:
         for name in APPLY_ORDER:
-            run_stage_script(name)
+            out = run_stage_script(name)
+            if name == "apply_calc_parameters":
+                parameter_counts = json.loads(out.splitlines()[-1])
         out = run_stage_script("ingest_supplements")
         supplement_counts = json.loads(out.splitlines()[-1])
         # 関係付け: cross-links.json（data/vocabulary）の端点が実在するか
@@ -243,6 +250,7 @@ def main():
         run_stage_script("apply_yomiyasu_proofreading")
         run_stage_script("polish_views")
     report["supplement_ingestion"] = supplement_counts
+    report["calc_parameters_ingestion"] = parameter_counts
 
     # 6. 描画は各取り込み段階がHTMLへ描画する形を維持する（移行期間）。
     #    実体ドキュメントからの描画への置き換えは設計書9章8の残件として
@@ -251,9 +259,9 @@ def main():
     # 7. 検証
     sys.path.insert(0, str(HERE))
     from verify import verify
-    matched = {k: v for k, v in supplement_counts.items()
+    matched = {k: v for k, v in {**supplement_counts, **parameter_counts}.items()
                if k.endswith("_matched")}
-    verification = verify(KNOWLEDGE, matched, data_dir=DATA)
+    verification = verify(KNOWLEDGE, matched, data_dir=DATA, root_dir=BUILD)
     report["verification"] = verification
     if not verification["ok"]:
         print(json.dumps(report, ensure_ascii=False, indent=1))

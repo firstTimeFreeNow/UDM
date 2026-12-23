@@ -1,0 +1,2167 @@
+{
+ "generatedAt": "2026-12-23",
+ "parameter_sets": [
+  {
+   "id": "jp:siena-options",
+   "rule_id": "simulator:sienaaura",
+   "entity_refs": [
+    "system:シエナのオーラ"
+   ],
+   "region": "jp",
+   "values": {
+    "type": "siena_options",
+    "rows": [
+     {
+      "name": "攻撃力増加",
+      "min": "1",
+      "max": "2",
+      "unit": "percent",
+      "probability": "0.009"
+     },
+     {
+      "name": "攻撃力増加",
+      "min": "3",
+      "max": "5",
+      "unit": "percent",
+      "probability": "0.0042"
+     },
+     {
+      "name": "攻撃力増加",
+      "min": "8",
+      "max": "10",
+      "unit": "percent",
+      "probability": "0.0005"
+     },
+     {
+      "name": "防御力増加",
+      "min": "1",
+      "max": "2",
+      "unit": "percent",
+      "probability": "0.05"
+     },
+     {
+      "name": "防御力増加",
+      "min": "3",
+      "max": "5",
+      "unit": "percent",
+      "probability": "0.03"
+     },
+     {
+      "name": "防御力増加",
+      "min": "8",
+      "max": "10",
+      "unit": "percent",
+      "probability": "0.0057"
+     },
+     {
+      "name": "防御無視攻撃確率",
+      "min": "1",
+      "max": "1",
+      "unit": "percent",
+      "probability": "0.004"
+     },
+     {
+      "name": "防御無視攻撃確率",
+      "min": "2",
+      "max": "2",
+      "unit": "percent",
+      "probability": "0.001"
+     },
+     {
+      "name": "防御無視攻撃確率",
+      "min": "3",
+      "max": "3",
+      "unit": "percent",
+      "probability": "0.0003"
+     },
+     {
+      "name": "中ディレイ減少",
+      "min": "0.5",
+      "max": "0.5",
+      "unit": "percent",
+      "probability": "0.004"
+     },
+     {
+      "name": "中ディレイ減少",
+      "min": "1",
+      "max": "1",
+      "unit": "percent",
+      "probability": "0.001"
+     },
+     {
+      "name": "中ディレイ減少",
+      "min": "2",
+      "max": "2",
+      "unit": "percent",
+      "probability": "0.0003"
+     },
+     {
+      "name": "全ステータス増加",
+      "min": "5",
+      "max": "10",
+      "unit": "points",
+      "probability": "0.05"
+     },
+     {
+      "name": "全ステータス増加",
+      "min": "11",
+      "max": "20",
+      "unit": "points",
+      "probability": "0.03"
+     },
+     {
+      "name": "全ステータス増加",
+      "min": "21",
+      "max": "30",
+      "unit": "points",
+      "probability": "0.005"
+     },
+     {
+      "name": "クリティカル確率",
+      "min": "1",
+      "max": "3",
+      "unit": "percent",
+      "probability": "0.05"
+     },
+     {
+      "name": "クリティカル確率",
+      "min": "4",
+      "max": "7",
+      "unit": "percent",
+      "probability": "0.03"
+     },
+     {
+      "name": "クリティカル確率",
+      "min": "8",
+      "max": "10",
+      "unit": "percent",
+      "probability": "0.005"
+     },
+     {
+      "name": "HP増加",
+      "min": "5",
+      "max": "9",
+      "unit": "percent",
+      "probability": "0.1"
+     },
+     {
+      "name": "HP増加",
+      "min": "10",
+      "max": "14",
+      "unit": "percent",
+      "probability": "0.08"
+     },
+     {
+      "name": "HP増加",
+      "min": "15",
+      "max": "20",
+      "unit": "percent",
+      "probability": "0.06"
+     },
+     {
+      "name": "MP増加",
+      "min": "1",
+      "max": "5",
+      "unit": "percent",
+      "probability": "0.1"
+     },
+     {
+      "name": "MP増加",
+      "min": "6",
+      "max": "10",
+      "unit": "percent",
+      "probability": "0.08"
+     },
+     {
+      "name": "MP増加",
+      "min": "11",
+      "max": "15",
+      "unit": "percent",
+      "probability": "0.06"
+     },
+     {
+      "name": "SP増加",
+      "min": "1",
+      "max": "5",
+      "unit": "percent",
+      "probability": "0.1"
+     },
+     {
+      "name": "SP増加",
+      "min": "6",
+      "max": "10",
+      "unit": "percent",
+      "probability": "0.08"
+     },
+     {
+      "name": "SP増加",
+      "min": "11",
+      "max": "15",
+      "unit": "percent",
+      "probability": "0.06"
+     }
+    ],
+    "failure_behavior": "not_applicable"
+   },
+   "source": [
+    {
+     "type": "talewiki",
+     "original_region": "kr",
+     "input": "crawl",
+     "path": "archive/originals/cab39397bec492c611acf87a.utf8.html",
+     "sha256": "fc52dc8bc68d8e6b468b8ee777f9c2beeaed8c07c0708edd533e34034343514f",
+     "url": "https://talewiki.com/?%C1%F5%C8%F7%A5%B7%A5%B9%A5%C6%A5%E0/%A5%B7%A5%A8%A5%CA%A4%CE%A5%AA%A1%BC%A5%E9",
+     "snapshot": "2026-11-04",
+     "table_index": 7,
+     "jp_equivalence": {
+      "basis": "user_confirmed",
+      "confirmed_at": "2026-12-23",
+      "scope": "既存Wiki原文のシエナのオーラ表は日本版と相違ないというユーザー確認。TalesDB側の別の増幅表には適用しない。"
+     }
+    }
+   ],
+   "observed_at": "2026-11-04",
+   "confidence": "observed",
+   "field_confidence": {
+    "values": "observed"
+   },
+   "status": "ready",
+   "blocked_reasons": []
+  },
+  {
+   "id": "jp:siena-amplification",
+   "rule_id": "simulator:siena",
+   "entity_refs": [
+    "system:シエナのオーラ"
+   ],
+   "region": "jp",
+   "values": {
+    "type": "siena_amplification",
+    "rows": [
+     {
+      "from": 0,
+      "to": 1,
+      "ヒンデンの粉": 10,
+      "職人の魂": 0,
+      "seed_cost": 100000000,
+      "probability": "1"
+     },
+     {
+      "from": 1,
+      "to": 2,
+      "ヒンデンの粉": 12,
+      "職人の魂": 0,
+      "seed_cost": 110000000,
+      "probability": "0.8"
+     },
+     {
+      "from": 2,
+      "to": 3,
+      "ヒンデンの粉": 14,
+      "職人の魂": 0,
+      "seed_cost": 121000000,
+      "probability": "0.6"
+     },
+     {
+      "from": 3,
+      "to": 4,
+      "ヒンデンの粉": 16,
+      "職人の魂": 0,
+      "seed_cost": 133100000,
+      "probability": "0.4"
+     },
+     {
+      "from": 4,
+      "to": 5,
+      "ヒンデンの粉": 19,
+      "職人の魂": 0,
+      "seed_cost": 146410000,
+      "probability": "0.2"
+     },
+     {
+      "from": 5,
+      "to": 6,
+      "ヒンデンの粉": 26,
+      "職人の魂": 0,
+      "seed_cost": 175692000,
+      "probability": "0.1"
+     },
+     {
+      "from": 6,
+      "to": 7,
+      "ヒンデンの粉": 36,
+      "職人の魂": 0,
+      "seed_cost": 210830400,
+      "probability": "0.03"
+     },
+     {
+      "from": 7,
+      "to": 8,
+      "ヒンデンの粉": 50,
+      "職人の魂": 1,
+      "seed_cost": 252996480,
+      "probability": "0.02"
+     },
+     {
+      "from": 8,
+      "to": 9,
+      "ヒンデンの粉": 70,
+      "職人の魂": 2,
+      "seed_cost": 303595776,
+      "probability": "0.01"
+     },
+     {
+      "from": 9,
+      "to": 10,
+      "ヒンデンの粉": 119,
+      "職人の魂": 3,
+      "seed_cost": 455393664,
+      "probability": "0.005"
+     }
+    ],
+    "currency": "SEED",
+    "failure_behavior": "unknown"
+   },
+   "source": [
+    {
+     "type": "talewiki",
+     "original_region": "kr",
+     "input": "crawl",
+     "path": "archive/originals/cab39397bec492c611acf87a.utf8.html",
+     "sha256": "fc52dc8bc68d8e6b468b8ee777f9c2beeaed8c07c0708edd533e34034343514f",
+     "url": "https://talewiki.com/?%C1%F5%C8%F7%A5%B7%A5%B9%A5%C6%A5%E0/%A5%B7%A5%A8%A5%CA%A4%CE%A5%AA%A1%BC%A5%E9",
+     "snapshot": "2026-11-04",
+     "table_index": 3,
+     "jp_equivalence": {
+      "basis": "user_confirmed",
+      "confirmed_at": "2026-12-23",
+      "scope": "既存Wiki原文のシエナのオーラ表は日本版と相違ないというユーザー確認。TalesDB側の別の増幅表には適用しない。"
+     }
+    }
+   ],
+   "observed_at": "2026-11-04",
+   "confidence": "observed",
+   "field_confidence": {
+    "success_probability": "observed",
+    "seed_cost": "observed",
+    "materials": "observed",
+    "failure_behavior": null
+   },
+   "status": "blocked",
+   "blocked_reasons": [
+    "日本版の増幅失敗時の挙動は、この表に記載がない。計算規則への採用前に確認する。"
+   ]
+  },
+  {
+   "id": "jp:core-enhancement",
+   "rule_id": "simulator:core",
+   "entity_refs": [
+    "system:テシスコア"
+   ],
+   "region": "jp",
+   "values": {
+    "type": "core_enhancement",
+    "core_class": "attack",
+    "rows": [
+     {
+      "evolution": 0,
+      "enhancement": 1,
+      "core_powder": 10,
+      "core_crystal": 0,
+      "seed_cost": 5000000,
+      "probability_mercurial_abyss": "1",
+      "probability_other": "1"
+     },
+     {
+      "evolution": 0,
+      "enhancement": 2,
+      "core_powder": 20,
+      "core_crystal": 0,
+      "seed_cost": 5500000,
+      "probability_mercurial_abyss": "0.8",
+      "probability_other": "0.7"
+     },
+     {
+      "evolution": 0,
+      "enhancement": 3,
+      "core_powder": 30,
+      "core_crystal": 0,
+      "seed_cost": 6000000,
+      "probability_mercurial_abyss": "0.6",
+      "probability_other": "0.5"
+     },
+     {
+      "evolution": 0,
+      "enhancement": 4,
+      "core_powder": 40,
+      "core_crystal": 0,
+      "seed_cost": 6500000,
+      "probability_mercurial_abyss": "0.35",
+      "probability_other": "0.2"
+     },
+     {
+      "evolution": 1,
+      "enhancement": 0,
+      "core_powder": 50,
+      "core_crystal": 0,
+      "seed_cost": 7000000,
+      "probability_mercurial_abyss": "0.25",
+      "probability_other": "0.1"
+     },
+     {
+      "evolution": 1,
+      "enhancement": 1,
+      "core_powder": 60,
+      "core_crystal": 0,
+      "seed_cost": 7500000,
+      "probability_mercurial_abyss": "0.2",
+      "probability_other": "0.07"
+     },
+     {
+      "evolution": 1,
+      "enhancement": 2,
+      "core_powder": 70,
+      "core_crystal": 0,
+      "seed_cost": 8000000,
+      "probability_mercurial_abyss": "0.2",
+      "probability_other": "0.07"
+     },
+     {
+      "evolution": 1,
+      "enhancement": 3,
+      "core_powder": 80,
+      "core_crystal": 0,
+      "seed_cost": 8500000,
+      "probability_mercurial_abyss": "0.2",
+      "probability_other": "0.07"
+     },
+     {
+      "evolution": 1,
+      "enhancement": 4,
+      "core_powder": 90,
+      "core_crystal": 0,
+      "seed_cost": 9000000,
+      "probability_mercurial_abyss": "0.2",
+      "probability_other": "0.07"
+     },
+     {
+      "evolution": 2,
+      "enhancement": 0,
+      "core_powder": 100,
+      "core_crystal": 0,
+      "seed_cost": 9500000,
+      "probability_mercurial_abyss": "0.15",
+      "probability_other": "0.05"
+     },
+     {
+      "evolution": 2,
+      "enhancement": 1,
+      "core_powder": 110,
+      "core_crystal": 0,
+      "seed_cost": 10000000,
+      "probability_mercurial_abyss": "0.15",
+      "probability_other": "0.05"
+     },
+     {
+      "evolution": 2,
+      "enhancement": 2,
+      "core_powder": 120,
+      "core_crystal": 0,
+      "seed_cost": 10500000,
+      "probability_mercurial_abyss": "0.15",
+      "probability_other": "0.05"
+     },
+     {
+      "evolution": 2,
+      "enhancement": 3,
+      "core_powder": 130,
+      "core_crystal": 0,
+      "seed_cost": 11000000,
+      "probability_mercurial_abyss": "0.15",
+      "probability_other": "0.05"
+     },
+     {
+      "evolution": 2,
+      "enhancement": 4,
+      "core_powder": 140,
+      "core_crystal": 0,
+      "seed_cost": 11500000,
+      "probability_mercurial_abyss": "0.15",
+      "probability_other": "0.05"
+     },
+     {
+      "evolution": 3,
+      "enhancement": 0,
+      "core_powder": 200,
+      "core_crystal": 5,
+      "seed_cost": 15000000,
+      "probability_mercurial_abyss": "0.08",
+      "probability_other": "0.02"
+     },
+     {
+      "evolution": 3,
+      "enhancement": 1,
+      "core_powder": 210,
+      "core_crystal": 5,
+      "seed_cost": 15500000,
+      "probability_mercurial_abyss": "0.08",
+      "probability_other": "0.02"
+     },
+     {
+      "evolution": 3,
+      "enhancement": 2,
+      "core_powder": 220,
+      "core_crystal": 5,
+      "seed_cost": 16000000,
+      "probability_mercurial_abyss": "0.08",
+      "probability_other": "0.02"
+     },
+     {
+      "evolution": 3,
+      "enhancement": 3,
+      "core_powder": 230,
+      "core_crystal": 5,
+      "seed_cost": 16500000,
+      "probability_mercurial_abyss": "0.08",
+      "probability_other": "0.02"
+     },
+     {
+      "evolution": 3,
+      "enhancement": 4,
+      "core_powder": 240,
+      "core_crystal": 5,
+      "seed_cost": 17000000,
+      "probability_mercurial_abyss": "0.08",
+      "probability_other": "0.02"
+     },
+     {
+      "evolution": 4,
+      "enhancement": 0,
+      "core_powder": 250,
+      "core_crystal": 5,
+      "seed_cost": 17500000,
+      "probability_mercurial_abyss": "0.05",
+      "probability_other": "0.01"
+     },
+     {
+      "evolution": 4,
+      "enhancement": 1,
+      "core_powder": 260,
+      "core_crystal": 5,
+      "seed_cost": 18000000,
+      "probability_mercurial_abyss": "0.05",
+      "probability_other": "0.01"
+     },
+     {
+      "evolution": 4,
+      "enhancement": 2,
+      "core_powder": 270,
+      "core_crystal": 5,
+      "seed_cost": 18500000,
+      "probability_mercurial_abyss": "0.05",
+      "probability_other": "0.01"
+     },
+     {
+      "evolution": 4,
+      "enhancement": 3,
+      "core_powder": 290,
+      "core_crystal": 5,
+      "seed_cost": 19000000,
+      "probability_mercurial_abyss": "0.05",
+      "probability_other": "0.01"
+     },
+     {
+      "evolution": 4,
+      "enhancement": 4,
+      "core_powder": 290,
+      "core_crystal": 5,
+      "seed_cost": 19500000,
+      "probability_mercurial_abyss": "0.05",
+      "probability_other": "0.01"
+     }
+    ],
+    "currency": "SEED",
+    "failure_behavior": "unknown"
+   },
+   "source": [
+    {
+     "type": "talewiki",
+     "original_region": "jp",
+     "input": "crawl",
+     "path": "archive/originals/038812e54624a1dbc4ffbbca.utf8.html",
+     "sha256": "1d46832d5e344c8364424caf7bb5decb48e7d7794a72702f971616ed335f195c",
+     "url": "https://talewiki.com/?%A5%C6%A5%B7%A5%B9%A5%B3%A5%A2",
+     "snapshot": "2026-11-04",
+     "table_index": 0
+    }
+   ],
+   "observed_at": "2026-11-04",
+   "confidence": "observed",
+   "field_confidence": {
+    "success_probability": "observed",
+    "seed_cost": "observed",
+    "materials": "observed",
+    "failure_behavior": null
+   },
+   "status": "blocked",
+   "blocked_reasons": [
+    "日本版の失敗時の挙動は未確認。補助系の材料半量・丸めの計算規則は今回定義しない。"
+   ]
+  },
+  {
+   "id": "jp:equipment-enhancement",
+   "rule_id": "simulator:enhance",
+   "entity_refs": [
+    "system:装備強化"
+   ],
+   "region": "jp",
+   "values": {
+    "type": "equipment_enhancement",
+    "equipment_level": 310,
+    "rows": [
+     {
+      "from": 12,
+      "to": 13,
+      "seed_cost": 9300000,
+      "輝く強化の石": 1,
+      "probability": "0.0001"
+     },
+     {
+      "from": 13,
+      "to": 14,
+      "seed_cost": 10075000,
+      "輝く強化の石": 2,
+      "probability": "0.00009"
+     },
+     {
+      "from": 14,
+      "to": 15,
+      "seed_cost": 10850000,
+      "輝く強化の石": 3,
+      "probability": "0.00008"
+     }
+    ],
+    "currency": "SEED",
+    "failure_behavior": "retain_level"
+   },
+   "source": [
+    {
+     "type": "talewiki",
+     "original_region": "jp",
+     "input": "crawl",
+     "path": "archive/originals/0240bb9ff56430c7f07be72e.utf8.html",
+     "sha256": "6cb855edd34948b41cfef029238908752a15818297314d0d4543a1e6861e93ea",
+     "url": "https://talewiki.com/?%C1%F5%C8%F7%A5%B7%A5%B9%A5%C6%A5%E0/%C1%F5%C8%F7%B6%AF%B2%BD",
+     "snapshot": "2026-11-04",
+     "table_index": 14
+    }
+   ],
+   "observed_at": "2026-11-04",
+   "confidence": "observed",
+   "field_confidence": {
+    "success_probability": "observed",
+    "seed_cost": "observed",
+    "materials": "observed",
+    "failure_behavior": "observed"
+   },
+   "status": "ready",
+   "blocked_reasons": []
+  },
+  {
+   "id": "jp:weekly-seed",
+   "rule_id": "term:weekly-seed-limit",
+   "entity_refs": [
+    "system:elso"
+   ],
+   "region": "jp",
+   "values": {
+    "type": "weekly_seed",
+    "base": 6000000000,
+    "corridor_bonus": 600000000,
+    "with_corridor": 6600000000,
+    "separate": 2800000000,
+    "currency": "SEED",
+    "failure_behavior": "not_applicable"
+   },
+   "source": [
+    {
+     "type": "existing",
+     "original_region": "jp",
+     "input": "data",
+     "path": "context/causal-events-data.json",
+     "sha256": "317d72908f42d6d42c9be68d522b4d0ecee14aa2417351e43226d7491443cc2a",
+     "url": null,
+     "snapshot": "2026-12-22"
+    }
+   ],
+   "observed_at": "2026-12-22",
+   "confidence": "observed",
+   "field_confidence": {
+    "values": "observed"
+   },
+   "status": "ready",
+   "blocked_reasons": []
+  },
+  {
+   "id": "jp:eta-growth",
+   "rule_id": "calculator:eta",
+   "entity_refs": [
+    "system:エタの意志"
+   ],
+   "region": "jp",
+   "values": {
+    "type": "eta_growth",
+    "max_level": 100,
+    "rows": [
+     {
+      "from": 1,
+      "to": 2,
+      "experience": 5000000000,
+      "seed_cost": 300000000,
+      "materials": {
+       "経験の聖水": 100
+      }
+     },
+     {
+      "from": 2,
+      "to": 3,
+      "experience": 5000000000,
+      "seed_cost": 300000000,
+      "materials": {
+       "経験の聖水": 100
+      }
+     },
+     {
+      "from": 3,
+      "to": 4,
+      "experience": 5000000000,
+      "seed_cost": 300000000,
+      "materials": {
+       "経験の聖水": 100
+      }
+     },
+     {
+      "from": 4,
+      "to": 5,
+      "experience": 5000000000,
+      "seed_cost": 300000000,
+      "materials": {
+       "経験の聖水": 100
+      }
+     },
+     {
+      "from": 5,
+      "to": 6,
+      "experience": 5000000000,
+      "seed_cost": 300000000,
+      "materials": {
+       "経験の聖水": 100,
+       "ルイナ・ラピス": 60
+      }
+     },
+     {
+      "from": 6,
+      "to": 7,
+      "experience": 5000000000,
+      "seed_cost": 300000000,
+      "materials": {
+       "経験の聖水": 100,
+       "ルイナ・ラピス": 60
+      }
+     },
+     {
+      "from": 7,
+      "to": 8,
+      "experience": 5000000000,
+      "seed_cost": 300000000,
+      "materials": {
+       "経験の聖水": 100,
+       "ルイナ・ラピス": 60
+      }
+     },
+     {
+      "from": 8,
+      "to": 9,
+      "experience": 5000000000,
+      "seed_cost": 300000000,
+      "materials": {
+       "経験の聖水": 100,
+       "ルイナ・ラピス": 60
+      }
+     },
+     {
+      "from": 9,
+      "to": 10,
+      "experience": 5000000000,
+      "seed_cost": 300000000,
+      "materials": {
+       "経験の聖水": 100,
+       "ルイナ・ラピス": 60
+      }
+     },
+     {
+      "from": 10,
+      "to": 11,
+      "experience": 5000000000,
+      "seed_cost": 300000000,
+      "materials": {
+       "経験の聖水": 100,
+       "ルイナ・ラピス": 60
+      }
+     },
+     {
+      "from": 11,
+      "to": 12,
+      "experience": 5000000000,
+      "seed_cost": 300000000,
+      "materials": {
+       "経験の聖水": 100,
+       "ルイナ・ラピス": 60
+      }
+     },
+     {
+      "from": 12,
+      "to": 13,
+      "experience": 5000000000,
+      "seed_cost": 300000000,
+      "materials": {
+       "経験の聖水": 100,
+       "ルイナ・ラピス": 60
+      }
+     },
+     {
+      "from": 13,
+      "to": 14,
+      "experience": 5000000000,
+      "seed_cost": 300000000,
+      "materials": {
+       "経験の聖水": 100,
+       "ルイナ・ラピス": 60
+      }
+     },
+     {
+      "from": 14,
+      "to": 15,
+      "experience": 5000000000,
+      "seed_cost": 300000000,
+      "materials": {
+       "経験の聖水": 100,
+       "ルイナ・ラピス": 60
+      }
+     },
+     {
+      "from": 15,
+      "to": 16,
+      "experience": 5000000000,
+      "seed_cost": 300000000,
+      "materials": {
+       "経験の聖水": 100,
+       "ルイナ・ラピス": 60
+      }
+     },
+     {
+      "from": 16,
+      "to": 17,
+      "experience": 5000000000,
+      "seed_cost": 300000000,
+      "materials": {
+       "経験の聖水": 100,
+       "ルイナ・ラピス": 60
+      }
+     },
+     {
+      "from": 17,
+      "to": 18,
+      "experience": 5000000000,
+      "seed_cost": 300000000,
+      "materials": {
+       "経験の聖水": 100,
+       "ルイナ・ラピス": 60
+      }
+     },
+     {
+      "from": 18,
+      "to": 19,
+      "experience": 5000000000,
+      "seed_cost": 300000000,
+      "materials": {
+       "経験の聖水": 100,
+       "ルイナ・ラピス": 60
+      }
+     },
+     {
+      "from": 19,
+      "to": 20,
+      "experience": 5000000000,
+      "seed_cost": 300000000,
+      "materials": {
+       "経験の聖水": 100,
+       "ルイナ・ラピス": 60
+      }
+     },
+     {
+      "from": 20,
+      "to": 21,
+      "experience": 5000000000,
+      "seed_cost": 300000000,
+      "materials": {
+       "経験の聖水": 100,
+       "ルイナ・ラピス": 60,
+       "エオニス・ラピス": 1
+      }
+     },
+     {
+      "from": 21,
+      "to": 22,
+      "experience": 5000000000,
+      "seed_cost": 300000000,
+      "materials": {
+       "経験の聖水": 125,
+       "ルイナ・ジェマ": 25
+      }
+     },
+     {
+      "from": 22,
+      "to": 23,
+      "experience": 5000000000,
+      "seed_cost": 300000000,
+      "materials": {
+       "経験の聖水": 125,
+       "ルイナ・ジェマ": 25
+      }
+     },
+     {
+      "from": 23,
+      "to": 24,
+      "experience": 5000000000,
+      "seed_cost": 300000000,
+      "materials": {
+       "経験の聖水": 125,
+       "ルイナ・ジェマ": 25
+      }
+     },
+     {
+      "from": 24,
+      "to": 25,
+      "experience": 5000000000,
+      "seed_cost": 300000000,
+      "materials": {
+       "経験の聖水": 125,
+       "ルイナ・ジェマ": 25
+      }
+     },
+     {
+      "from": 25,
+      "to": 26,
+      "experience": 5000000000,
+      "seed_cost": 300000000,
+      "materials": {
+       "経験の聖水": 125,
+       "ルイナ・ジェマ": 25
+      }
+     },
+     {
+      "from": 26,
+      "to": 27,
+      "experience": 5000000000,
+      "seed_cost": 300000000,
+      "materials": {
+       "経験の聖水": 125,
+       "ルイナ・ジェマ": 25
+      }
+     },
+     {
+      "from": 27,
+      "to": 28,
+      "experience": 5000000000,
+      "seed_cost": 300000000,
+      "materials": {
+       "経験の聖水": 125,
+       "ルイナ・ジェマ": 25
+      }
+     },
+     {
+      "from": 28,
+      "to": 29,
+      "experience": 5000000000,
+      "seed_cost": 300000000,
+      "materials": {
+       "経験の聖水": 125,
+       "ルイナ・ジェマ": 25
+      }
+     },
+     {
+      "from": 29,
+      "to": 30,
+      "experience": 5000000000,
+      "seed_cost": 300000000,
+      "materials": {
+       "経験の聖水": 125,
+       "ルイナ・ジェマ": 25
+      }
+     },
+     {
+      "from": 30,
+      "to": 31,
+      "experience": 5000000000,
+      "seed_cost": 300000000,
+      "materials": {
+       "経験の聖水": 125,
+       "ルイナ・ジェマ": 25
+      }
+     },
+     {
+      "from": 31,
+      "to": 32,
+      "experience": 5000000000,
+      "seed_cost": 300000000,
+      "materials": {
+       "経験の聖水": 125,
+       "ルイナ・ジェマ": 25
+      }
+     },
+     {
+      "from": 32,
+      "to": 33,
+      "experience": 5000000000,
+      "seed_cost": 300000000,
+      "materials": {
+       "経験の聖水": 125,
+       "ルイナ・ジェマ": 25
+      }
+     },
+     {
+      "from": 33,
+      "to": 34,
+      "experience": 5000000000,
+      "seed_cost": 300000000,
+      "materials": {
+       "経験の聖水": 125,
+       "ルイナ・ジェマ": 25
+      }
+     },
+     {
+      "from": 34,
+      "to": 35,
+      "experience": 5000000000,
+      "seed_cost": 300000000,
+      "materials": {
+       "経験の聖水": 125,
+       "ルイナ・ジェマ": 25
+      }
+     },
+     {
+      "from": 35,
+      "to": 36,
+      "experience": 5000000000,
+      "seed_cost": 300000000,
+      "materials": {
+       "経験の聖水": 125,
+       "ルイナ・ジェマ": 25
+      }
+     },
+     {
+      "from": 36,
+      "to": 37,
+      "experience": 5000000000,
+      "seed_cost": 300000000,
+      "materials": {
+       "経験の聖水": 125,
+       "ルイナ・ジェマ": 25
+      }
+     },
+     {
+      "from": 37,
+      "to": 38,
+      "experience": 5000000000,
+      "seed_cost": 300000000,
+      "materials": {
+       "経験の聖水": 125,
+       "ルイナ・ジェマ": 25
+      }
+     },
+     {
+      "from": 38,
+      "to": 39,
+      "experience": 5000000000,
+      "seed_cost": 300000000,
+      "materials": {
+       "経験の聖水": 125,
+       "ルイナ・ジェマ": 25
+      }
+     },
+     {
+      "from": 39,
+      "to": 40,
+      "experience": 5000000000,
+      "seed_cost": 300000000,
+      "materials": {
+       "経験の聖水": 125,
+       "ルイナ・ジェマ": 25
+      }
+     },
+     {
+      "from": 40,
+      "to": 41,
+      "experience": 5000000000,
+      "seed_cost": 300000000,
+      "materials": {
+       "経験の聖水": 125,
+       "ルイナ・ジェマ": 25,
+       "エオニス・ラピス": 3
+      }
+     },
+     {
+      "from": 41,
+      "to": 42,
+      "experience": 5000000000,
+      "seed_cost": 300000000,
+      "materials": {
+       "経験の聖水": 175,
+       "ジェネロ・ジェマ": 30
+      }
+     },
+     {
+      "from": 42,
+      "to": 43,
+      "experience": 5000000000,
+      "seed_cost": 300000000,
+      "materials": {
+       "経験の聖水": 175,
+       "ジェネロ・ジェマ": 30
+      }
+     },
+     {
+      "from": 43,
+      "to": 44,
+      "experience": 5000000000,
+      "seed_cost": 300000000,
+      "materials": {
+       "経験の聖水": 175,
+       "ジェネロ・ジェマ": 30
+      }
+     },
+     {
+      "from": 44,
+      "to": 45,
+      "experience": 5000000000,
+      "seed_cost": 300000000,
+      "materials": {
+       "経験の聖水": 175,
+       "ジェネロ・ジェマ": 30
+      }
+     },
+     {
+      "from": 45,
+      "to": 46,
+      "experience": 5000000000,
+      "seed_cost": 300000000,
+      "materials": {
+       "経験の聖水": 175,
+       "ジェネロ・ジェマ": 30
+      }
+     },
+     {
+      "from": 46,
+      "to": 47,
+      "experience": 5000000000,
+      "seed_cost": 300000000,
+      "materials": {
+       "経験の聖水": 175,
+       "ジェネロ・ジェマ": 30
+      }
+     },
+     {
+      "from": 47,
+      "to": 48,
+      "experience": 5000000000,
+      "seed_cost": 300000000,
+      "materials": {
+       "経験の聖水": 175,
+       "ジェネロ・ジェマ": 30
+      }
+     },
+     {
+      "from": 48,
+      "to": 49,
+      "experience": 5000000000,
+      "seed_cost": 300000000,
+      "materials": {
+       "経験の聖水": 175,
+       "ジェネロ・ジェマ": 30
+      }
+     },
+     {
+      "from": 49,
+      "to": 50,
+      "experience": 5000000000,
+      "seed_cost": 300000000,
+      "materials": {
+       "経験の聖水": 175,
+       "ジェネロ・ジェマ": 30
+      }
+     },
+     {
+      "from": 50,
+      "to": 51,
+      "experience": 5000000000,
+      "seed_cost": 300000000,
+      "materials": {
+       "経験の聖水": 175,
+       "ジェネロ・ジェマ": 30
+      }
+     },
+     {
+      "from": 51,
+      "to": 52,
+      "experience": 5000000000,
+      "seed_cost": 300000000,
+      "materials": {
+       "経験の聖水": 175,
+       "ジェネロ・ジェマ": 30
+      }
+     },
+     {
+      "from": 52,
+      "to": 53,
+      "experience": 5000000000,
+      "seed_cost": 300000000,
+      "materials": {
+       "経験の聖水": 175,
+       "ジェネロ・ジェマ": 30
+      }
+     },
+     {
+      "from": 53,
+      "to": 54,
+      "experience": 5000000000,
+      "seed_cost": 300000000,
+      "materials": {
+       "経験の聖水": 175,
+       "ジェネロ・ジェマ": 30
+      }
+     },
+     {
+      "from": 54,
+      "to": 55,
+      "experience": 5000000000,
+      "seed_cost": 300000000,
+      "materials": {
+       "経験の聖水": 175,
+       "ジェネロ・ジェマ": 30
+      }
+     },
+     {
+      "from": 55,
+      "to": 56,
+      "experience": 5000000000,
+      "seed_cost": 300000000,
+      "materials": {
+       "経験の聖水": 175,
+       "ジェネロ・ジェマ": 30
+      }
+     },
+     {
+      "from": 56,
+      "to": 57,
+      "experience": 5000000000,
+      "seed_cost": 300000000,
+      "materials": {
+       "経験の聖水": 175,
+       "ジェネロ・ジェマ": 30
+      }
+     },
+     {
+      "from": 57,
+      "to": 58,
+      "experience": 5000000000,
+      "seed_cost": 300000000,
+      "materials": {
+       "経験の聖水": 175,
+       "ジェネロ・ジェマ": 30
+      }
+     },
+     {
+      "from": 58,
+      "to": 59,
+      "experience": 5000000000,
+      "seed_cost": 300000000,
+      "materials": {
+       "経験の聖水": 175,
+       "ジェネロ・ジェマ": 30
+      }
+     },
+     {
+      "from": 59,
+      "to": 60,
+      "experience": 5000000000,
+      "seed_cost": 300000000,
+      "materials": {
+       "経験の聖水": 175,
+       "ジェネロ・ジェマ": 30
+      }
+     },
+     {
+      "from": 60,
+      "to": 61,
+      "experience": 5000000000,
+      "seed_cost": 300000000,
+      "materials": {
+       "経験の聖水": 175,
+       "ジェネロ・ジェマ": 30,
+       "エオニス・ラピス": 3
+      }
+     },
+     {
+      "from": 61,
+      "to": 62,
+      "experience": 10000000000,
+      "seed_cost": 600000000,
+      "materials": {
+       "経験の聖水": 250,
+       "ジェネロ・ジェマ": 30
+      }
+     },
+     {
+      "from": 62,
+      "to": 63,
+      "experience": 10000000000,
+      "seed_cost": 600000000,
+      "materials": {
+       "経験の聖水": 250,
+       "ジェネロ・ジェマ": 30
+      }
+     },
+     {
+      "from": 63,
+      "to": 64,
+      "experience": 10000000000,
+      "seed_cost": 600000000,
+      "materials": {
+       "経験の聖水": 250,
+       "ジェネロ・ジェマ": 30
+      }
+     },
+     {
+      "from": 64,
+      "to": 65,
+      "experience": 10000000000,
+      "seed_cost": 600000000,
+      "materials": {
+       "経験の聖水": 250,
+       "ジェネロ・ジェマ": 30
+      }
+     },
+     {
+      "from": 65,
+      "to": 66,
+      "experience": 10000000000,
+      "seed_cost": 600000000,
+      "materials": {
+       "経験の聖水": 250,
+       "ジェネロ・ジェマ": 30
+      }
+     },
+     {
+      "from": 66,
+      "to": 67,
+      "experience": 10000000000,
+      "seed_cost": 600000000,
+      "materials": {
+       "経験の聖水": 250,
+       "ジェネロ・ジェマ": 30
+      }
+     },
+     {
+      "from": 67,
+      "to": 68,
+      "experience": 10000000000,
+      "seed_cost": 600000000,
+      "materials": {
+       "経験の聖水": 250,
+       "ジェネロ・ジェマ": 30
+      }
+     },
+     {
+      "from": 68,
+      "to": 69,
+      "experience": 10000000000,
+      "seed_cost": 600000000,
+      "materials": {
+       "経験の聖水": 250,
+       "ジェネロ・ジェマ": 30
+      }
+     },
+     {
+      "from": 69,
+      "to": 70,
+      "experience": 10000000000,
+      "seed_cost": 600000000,
+      "materials": {
+       "経験の聖水": 250,
+       "ジェネロ・ジェマ": 30
+      }
+     },
+     {
+      "from": 70,
+      "to": 71,
+      "experience": 10000000000,
+      "seed_cost": 600000000,
+      "materials": {
+       "経験の聖水": 250,
+       "ジェネロ・ジェマ": 30
+      }
+     },
+     {
+      "from": 71,
+      "to": 72,
+      "experience": 10000000000,
+      "seed_cost": 600000000,
+      "materials": {
+       "経験の聖水": 300,
+       "ジェネロ・ジェマ": 30
+      }
+     },
+     {
+      "from": 72,
+      "to": 73,
+      "experience": 10000000000,
+      "seed_cost": 600000000,
+      "materials": {
+       "経験の聖水": 300,
+       "ジェネロ・ジェマ": 30
+      }
+     },
+     {
+      "from": 73,
+      "to": 74,
+      "experience": 10000000000,
+      "seed_cost": 600000000,
+      "materials": {
+       "経験の聖水": 300,
+       "ジェネロ・ジェマ": 30
+      }
+     },
+     {
+      "from": 74,
+      "to": 75,
+      "experience": 10000000000,
+      "seed_cost": 600000000,
+      "materials": {
+       "経験の聖水": 300,
+       "ジェネロ・ジェマ": 30
+      }
+     },
+     {
+      "from": 75,
+      "to": 76,
+      "experience": 10000000000,
+      "seed_cost": 600000000,
+      "materials": {
+       "経験の聖水": 300,
+       "ジェネロ・ジェマ": 30
+      }
+     },
+     {
+      "from": 76,
+      "to": 77,
+      "experience": 10000000000,
+      "seed_cost": 600000000,
+      "materials": {
+       "経験の聖水": 300,
+       "ジェネロ・ジェマ": 30
+      }
+     },
+     {
+      "from": 77,
+      "to": 78,
+      "experience": 10000000000,
+      "seed_cost": 600000000,
+      "materials": {
+       "経験の聖水": 300,
+       "ジェネロ・ジェマ": 30
+      }
+     },
+     {
+      "from": 78,
+      "to": 79,
+      "experience": 10000000000,
+      "seed_cost": 600000000,
+      "materials": {
+       "経験の聖水": 300,
+       "ジェネロ・ジェマ": 30
+      }
+     },
+     {
+      "from": 79,
+      "to": 80,
+      "experience": 10000000000,
+      "seed_cost": 600000000,
+      "materials": {
+       "経験の聖水": 300,
+       "ジェネロ・ジェマ": 30
+      }
+     },
+     {
+      "from": 80,
+      "to": 81,
+      "experience": 10000000000,
+      "seed_cost": 600000000,
+      "materials": {
+       "経験の聖水": 300,
+       "ジェネロ・ジェマ": 30,
+       "エオニス・ラピス": 3
+      }
+     },
+     {
+      "from": 81,
+      "to": 82,
+      "experience": 10000000000,
+      "seed_cost": 1000000000,
+      "materials": {
+       "経験の聖水": 500,
+       "ジェネロ・ジェマ": 40,
+       "レイティアの枯れた花": 40
+      }
+     },
+     {
+      "from": 82,
+      "to": 83,
+      "experience": 10000000000,
+      "seed_cost": 1000000000,
+      "materials": {
+       "経験の聖水": 500,
+       "ジェネロ・ジェマ": 40,
+       "レイティアの枯れた花": 40
+      }
+     },
+     {
+      "from": 83,
+      "to": 84,
+      "experience": 10000000000,
+      "seed_cost": 1000000000,
+      "materials": {
+       "経験の聖水": 500,
+       "ジェネロ・ジェマ": 40,
+       "レイティアの枯れた花": 40
+      }
+     },
+     {
+      "from": 84,
+      "to": 85,
+      "experience": 10000000000,
+      "seed_cost": 1000000000,
+      "materials": {
+       "経験の聖水": 500,
+       "ジェネロ・ジェマ": 40,
+       "レイティアの枯れた花": 40
+      }
+     },
+     {
+      "from": 85,
+      "to": 86,
+      "experience": 10000000000,
+      "seed_cost": 1000000000,
+      "materials": {
+       "経験の聖水": 500,
+       "ジェネロ・ジェマ": 40,
+       "レイティアの枯れた花": 40
+      }
+     },
+     {
+      "from": 86,
+      "to": 87,
+      "experience": 10000000000,
+      "seed_cost": 1000000000,
+      "materials": {
+       "経験の聖水": 500,
+       "ジェネロ・ジェマ": 40,
+       "レイティアの枯れた花": 40
+      }
+     },
+     {
+      "from": 87,
+      "to": 88,
+      "experience": 10000000000,
+      "seed_cost": 1000000000,
+      "materials": {
+       "経験の聖水": 500,
+       "ジェネロ・ジェマ": 40,
+       "レイティアの枯れた花": 40
+      }
+     },
+     {
+      "from": 88,
+      "to": 89,
+      "experience": 10000000000,
+      "seed_cost": 1000000000,
+      "materials": {
+       "経験の聖水": 500,
+       "ジェネロ・ジェマ": 40,
+       "レイティアの枯れた花": 40
+      }
+     },
+     {
+      "from": 89,
+      "to": 90,
+      "experience": 10000000000,
+      "seed_cost": 1000000000,
+      "materials": {
+       "経験の聖水": 500,
+       "ジェネロ・ジェマ": 40,
+       "レイティアの枯れた花": 40
+      }
+     },
+     {
+      "from": 90,
+      "to": 91,
+      "experience": 10000000000,
+      "seed_cost": 1000000000,
+      "materials": {
+       "経験の聖水": 500,
+       "ジェネロ・ジェマ": 40,
+       "レイティアの枯れた花": 40,
+       "エオニス・ラピス": 5,
+       "設計者の指輪": 1
+      }
+     },
+     {
+      "from": 91,
+      "to": 92,
+      "experience": 10000000000,
+      "seed_cost": 1000000000,
+      "materials": {
+       "経験の聖水": 500,
+       "ジェネロ・ジェマ": 40,
+       "レイティアの枯れた花": 40
+      }
+     },
+     {
+      "from": 92,
+      "to": 93,
+      "experience": 10000000000,
+      "seed_cost": 1000000000,
+      "materials": {
+       "経験の聖水": 500,
+       "ジェネロ・ジェマ": 40,
+       "レイティアの枯れた花": 40
+      }
+     },
+     {
+      "from": 93,
+      "to": 94,
+      "experience": 10000000000,
+      "seed_cost": 1000000000,
+      "materials": {
+       "経験の聖水": 500,
+       "ジェネロ・ジェマ": 40,
+       "レイティアの枯れた花": 40
+      }
+     },
+     {
+      "from": 94,
+      "to": 95,
+      "experience": 10000000000,
+      "seed_cost": 1000000000,
+      "materials": {
+       "経験の聖水": 500,
+       "ジェネロ・ジェマ": 40,
+       "レイティアの枯れた花": 40
+      }
+     },
+     {
+      "from": 95,
+      "to": 96,
+      "experience": 10000000000,
+      "seed_cost": 1000000000,
+      "materials": {
+       "経験の聖水": 500,
+       "ジェネロ・ジェマ": 40,
+       "レイティアの枯れた花": 40
+      }
+     },
+     {
+      "from": 96,
+      "to": 97,
+      "experience": 10000000000,
+      "seed_cost": 1000000000,
+      "materials": {
+       "経験の聖水": 500,
+       "ジェネロ・ジェマ": 40,
+       "レイティアの枯れた花": 40
+      }
+     },
+     {
+      "from": 97,
+      "to": 98,
+      "experience": 10000000000,
+      "seed_cost": 1000000000,
+      "materials": {
+       "経験の聖水": 500,
+       "ジェネロ・ジェマ": 40,
+       "レイティアの枯れた花": 40
+      }
+     },
+     {
+      "from": 98,
+      "to": 99,
+      "experience": 10000000000,
+      "seed_cost": 1000000000,
+      "materials": {
+       "経験の聖水": 500,
+       "ジェネロ・ジェマ": 40,
+       "レイティアの枯れた花": 40
+      }
+     },
+     {
+      "from": 99,
+      "to": 100,
+      "experience": 10000000000,
+      "seed_cost": 1000000000,
+      "materials": {
+       "経験の聖水": 500,
+       "ジェネロ・ジェマ": 40,
+       "レイティアの枯れた花": 40
+      }
+     }
+    ],
+    "currency": "SEED",
+    "failure_behavior": "not_applicable"
+   },
+   "source": [
+    {
+     "type": "talewiki",
+     "original_region": "kr",
+     "input": "crawl",
+     "path": "archive/originals/f80b9cb39f537391cd11998d.utf8.html",
+     "sha256": "5155462d0261165bd91f70d97cec15772824bd49d2a4f25a4e2eea21c7156a43",
+     "url": "https://talewiki.com/?%A5%A8%A5%BF%A4%CE%B0%D5%BB%D6",
+     "snapshot": "2026-11-04",
+     "summary_table_index": 2,
+     "table_index": 1,
+     "jp_equivalence": {
+      "basis": "user_confirmed",
+      "confirmed_at": "2026-12-23",
+      "scope": "既存Wiki原文のエタ表は日本版と相違ないというユーザー確認。上限100とし100→101の参考行は採用しない。"
+     }
+    }
+   ],
+   "observed_at": "2026-11-04",
+   "confidence": "observed",
+   "field_confidence": {
+    "values": "observed"
+   },
+   "status": "ready",
+   "blocked_reasons": []
+  },
+  {
+   "id": "jp:abyss-helm",
+   "rule_id": "calculator:equipment",
+   "entity_refs": [
+    "item:アビスヘルム"
+   ],
+   "region": "jp",
+   "values": {
+    "type": "equipment_stats",
+    "required_level": 310,
+    "stats": {
+     "Cri補正": {
+      "min": 82,
+      "max": 92
+     },
+     "命中": {
+      "min": 82,
+      "max": 92
+     },
+     "回避": {
+      "min": 82,
+      "max": 92
+     },
+     "敏捷": {
+      "min": 82,
+      "max": 92
+     },
+     "斬り": {
+      "min": 92,
+      "max": 102
+     },
+     "物防": {
+      "min": 94,
+      "max": 124
+     },
+     "硬度": {
+      "min": 40,
+      "max": 60
+     },
+     "突き": {
+      "min": 92,
+      "max": 102
+     },
+     "耐久": {
+      "min": 40,
+      "max": 60
+     },
+     "魔攻": {
+      "min": 92,
+      "max": 102
+     },
+     "魔防": {
+      "min": 104,
+      "max": 134
+     }
+    },
+    "failure_behavior": "not_applicable"
+   },
+   "source": [
+    {
+     "type": "existing",
+     "original_region": "jp",
+     "input": "data",
+     "path": "entities/item-abyss-helm.json",
+     "sha256": "26fe8241e275bc54dcd21b41f980728a61cf00df1c24f243f45719103944b54f",
+     "url": null,
+     "snapshot": "2026-11-04"
+    }
+   ],
+   "observed_at": "2026-11-04",
+   "confidence": "observed",
+   "field_confidence": {
+    "values": "observed"
+   },
+   "status": "ready",
+   "blocked_reasons": []
+  },
+  {
+   "id": "jp:lucian-vortex",
+   "rule_id": "calculator:damage",
+   "entity_refs": [
+    "character:ルシアン"
+   ],
+   "region": "jp",
+   "values": {
+    "type": "skill_stats",
+    "name": "極・ヴォーテックス",
+    "dependency": "STAB",
+    "skill_level": 10,
+    "power_percent": "504",
+    "hit_count": 11,
+    "critical_multiplier": "3.0",
+    "failure_behavior": "not_applicable"
+   },
+   "source": [
+    {
+     "type": "talewiki",
+     "original_region": "jp",
+     "input": "crawl",
+     "path": "archive/originals/1f0f55abd0359a148e9e6603.utf8.html",
+     "sha256": "6b466265e93bba3f33961bd9967a9f7ca85e1c822fba636b74407c9e8be30262",
+     "url": "https://talewiki.com/?Skill/%A5%EB%A5%B7%A5%A2%A5%F3",
+     "snapshot": "2026-11-04",
+     "skill_name": "極・ヴォーテックス"
+    }
+   ],
+   "observed_at": "2026-11-04",
+   "confidence": "observed",
+   "field_confidence": {
+    "values": "observed"
+   },
+   "status": "ready",
+   "blocked_reasons": []
+  },
+  {
+   "id": "kr_reference:equipment-enhancement",
+   "rule_id": "simulator:enhance",
+   "entity_refs": [
+    "system:装備強化"
+   ],
+   "region": "kr_reference",
+   "values": {
+    "type": "equipment_enhancement",
+    "equipment_level": 310,
+    "rows": [
+     {
+      "from": 12,
+      "to": 13,
+      "probability": "0.0001",
+      "輝く強化の石": 1,
+      "seed_cost": 7440000
+     },
+     {
+      "from": 13,
+      "to": 14,
+      "probability": "0.00009",
+      "輝く強化の石": 2,
+      "seed_cost": 8060000
+     },
+     {
+      "from": 14,
+      "to": 15,
+      "probability": "0.00008",
+      "輝く強化の石": 3,
+      "seed_cost": 8680000
+     }
+    ],
+    "currency": "SEED",
+    "failure_behavior": "retain_level"
+   },
+   "source": [
+    {
+     "type": "external",
+     "original_region": "kr",
+     "input": "data",
+     "path": "context/talesdb-embedded.json",
+     "sha256": "e291f36a294eca1feb395455b14fe21694ddcbf7d2140c98919ac0c471e48297",
+     "url": "https://talesdb.xyz/simulator/enhance/",
+     "snapshot": "2026-12-21"
+    }
+   ],
+   "observed_at": "2026-12-21",
+   "confidence": "observed",
+   "field_confidence": {
+    "values": "observed"
+   },
+   "status": "ready",
+   "blocked_reasons": []
+  },
+  {
+   "id": "kr_reference:core-enhancement",
+   "rule_id": "simulator:core",
+   "entity_refs": [
+    "system:テシスコア"
+   ],
+   "region": "kr_reference",
+   "values": {
+    "type": "core_reference",
+    "groups": [
+     {
+      "kind": "range",
+      "from": {
+       "evolution": 0,
+       "enhancement": 0
+      },
+      "to": {
+       "evolution": 2,
+       "enhancement": 4
+      },
+      "probability": "1",
+      "failure_direction": "not_applicable"
+     },
+     {
+      "kind": "transitions",
+      "transitions": [
+       {
+        "from": {
+         "evolution": 3,
+         "enhancement": 0
+        },
+        "to": {
+         "evolution": 3,
+         "enhancement": 1
+        },
+        "probability": "0.9",
+        "failure_direction": "down"
+       },
+       {
+        "from": {
+         "evolution": 3,
+         "enhancement": 1
+        },
+        "to": {
+         "evolution": 3,
+         "enhancement": 2
+        },
+        "probability": "0.85",
+        "failure_direction": "down"
+       },
+       {
+        "from": {
+         "evolution": 3,
+         "enhancement": 2
+        },
+        "to": {
+         "evolution": 3,
+         "enhancement": 3
+        },
+        "probability": "0.75",
+        "failure_direction": "down"
+       },
+       {
+        "from": {
+         "evolution": 3,
+         "enhancement": 3
+        },
+        "to": {
+         "evolution": 3,
+         "enhancement": 4
+        },
+        "probability": "0.65",
+        "failure_direction": "down"
+       }
+      ]
+     },
+     {
+      "kind": "transition",
+      "from": {
+       "evolution": 3,
+       "enhancement": 4
+      },
+      "to": {
+       "evolution": 4,
+       "enhancement": 0
+      },
+      "probability": "0.5",
+      "failure_direction": "down"
+     },
+     {
+      "kind": "transitions",
+      "transitions": [
+       {
+        "from": {
+         "evolution": 4,
+         "enhancement": 0
+        },
+        "to": {
+         "evolution": 4,
+         "enhancement": 1
+        },
+        "probability": "0.4",
+        "failure_direction": "unchanged"
+       },
+       {
+        "from": {
+         "evolution": 4,
+         "enhancement": 1
+        },
+        "to": {
+         "evolution": 4,
+         "enhancement": 2
+        },
+        "probability": "0.35",
+        "failure_direction": "unchanged"
+       },
+       {
+        "from": {
+         "evolution": 4,
+         "enhancement": 2
+        },
+        "to": {
+         "evolution": 4,
+         "enhancement": 3
+        },
+        "probability": "0.25",
+        "failure_direction": "unchanged"
+       },
+       {
+        "from": {
+         "evolution": 4,
+         "enhancement": 3
+        },
+        "to": {
+         "evolution": 4,
+         "enhancement": 4
+        },
+        "probability": "0.15",
+        "failure_direction": "unchanged"
+       }
+      ]
+     }
+    ],
+    "failure_behavior": "unknown"
+   },
+   "source": [
+    {
+     "type": "external",
+     "original_region": "kr",
+     "input": "data",
+     "path": "context/talesdb-embedded.json",
+     "sha256": "e291f36a294eca1feb395455b14fe21694ddcbf7d2140c98919ac0c471e48297",
+     "url": "https://talesdb.xyz/simulator/core/",
+     "snapshot": "2026-12-21"
+    }
+   ],
+   "observed_at": "2026-12-21",
+   "confidence": "observed",
+   "field_confidence": {
+    "values": "observed"
+   },
+   "status": "blocked",
+   "blocked_reasons": [
+    "段階別の材料個数・下落幅・一部の段階遷移は未確認。参考情報としてのみ保持する。"
+   ]
+  },
+  {
+   "id": "kr_reference:siena-amplification",
+   "rule_id": "simulator:siena",
+   "entity_refs": [
+    "system:シエナのオーラ"
+   ],
+   "region": "kr_reference",
+   "values": {
+    "type": "siena_reference",
+    "reported_ranges": [
+     {
+      "from": 0,
+      "to": 3,
+      "probability": "1"
+     },
+     {
+      "from": 3,
+      "to": 4,
+      "probability": "0.8"
+     },
+     {
+      "from": 4,
+      "to": 5,
+      "probability": "0.7"
+     },
+     {
+      "from": 5,
+      "to": 6,
+      "probability": "0.6"
+     },
+     {
+      "from": 6,
+      "to": 7,
+      "probability": "0.5"
+     },
+     {
+      "from": 7,
+      "to": 8,
+      "probability": "0.4"
+     },
+     {
+      "from": 8,
+      "to": 9,
+      "probability": "0.3"
+     },
+     {
+      "from": 9,
+      "to": 10,
+      "probability": "0.2"
+     }
+    ],
+    "failure_behavior": "unknown"
+   },
+   "source": [
+    {
+     "type": "external",
+     "original_region": "kr",
+     "input": "data",
+     "path": "context/talesdb-embedded.json",
+     "sha256": "e291f36a294eca1feb395455b14fe21694ddcbf7d2140c98919ac0c471e48297",
+     "url": "https://talesdb.xyz/simulator/siena/",
+     "snapshot": "2026-12-21"
+    }
+   ],
+   "observed_at": "2026-12-21",
+   "confidence": "observed",
+   "field_confidence": {
+    "values": "observed"
+   },
+   "status": "blocked",
+   "blocked_reasons": [
+    "材料個数と全段階の失敗時挙動が揃っていない。日本版の増幅表とは異なる参考値。"
+   ]
+  }
+ ]
+}
