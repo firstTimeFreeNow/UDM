@@ -119,13 +119,6 @@ resource "google_project_iam_member" "deployer" {
   member   = local.deployer
 }
 
-resource "google_storage_bucket_iam_member" "deployer" {
-  for_each = toset(["roles/storage.objectCreator", "roles/storage.objectViewer"])
-  bucket   = google_storage_bucket.snapshots.name
-  role     = each.key
-  member   = local.deployer
-}
-
 resource "google_artifact_registry_repository_iam_member" "deployer" {
   location   = "us-central1"
   repository = google_artifact_registry_repository.bff.repository_id
