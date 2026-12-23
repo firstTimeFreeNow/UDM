@@ -1,0 +1,1847 @@
+{
+ "generatedAt": "2026-12-23",
+ "rules": [
+  {
+   "id": "calculator:equipment",
+   "name": "calculator:equipment",
+   "registry_key": "calculator:equipment",
+   "entity_refs": [],
+   "inputs": [
+    {
+     "name": "equipment",
+     "type": "entity_key",
+     "unit": "stable_key",
+     "range": {
+      "min": null,
+      "max": null
+     },
+     "required": true,
+     "default": null,
+     "repeated": false
+    },
+    {
+     "name": "owned_materials",
+     "type": "record",
+     "unit": "items",
+     "range": {
+      "min": null,
+      "max": null
+     },
+     "required": true,
+     "default": null,
+     "repeated": true
+    }
+   ],
+   "outputs": [
+    {
+     "name": "missing_materials",
+     "type": "record",
+     "unit": "items",
+     "rounding": {
+      "mode": "unresolved",
+      "digits": null
+     }
+    }
+   ],
+   "methods": [
+    {
+     "type": "table_lookup",
+     "parameter_refs": [
+      "jp:abyss-helm"
+     ],
+     "formula_refs": [],
+     "bindings": {}
+    }
+   ],
+   "prerequisites": [],
+   "status": "blocked",
+   "blocked_reasons": [
+    "装備材料の入出力・必要数規則が未記録。能力値セットを材料表として使わない。"
+   ],
+   "confidence": null,
+   "assumption": false,
+   "scope": "装備材料の不足計算。能力値表だけでは計算しない。",
+   "source": [
+    {
+     "type": "external",
+     "ref": "https://talesdb.xyz/calculator/"
+    }
+   ],
+   "chat": "blocked",
+   "simulator_id": null,
+   "random_trials": {
+    "supported": false,
+    "limit_ref": null,
+    "status": "not_applicable"
+   },
+   "guidance": "simulator"
+  },
+  {
+   "id": "calculator:inherit",
+   "name": "calculator:inherit",
+   "registry_key": "calculator:inherit",
+   "entity_refs": [],
+   "inputs": [
+    {
+     "name": "current_stage",
+     "type": "integer",
+     "unit": "stage",
+     "range": {
+      "min": null,
+      "max": null
+     },
+     "required": true,
+     "default": null,
+     "repeated": false
+    },
+    {
+     "name": "target_stage",
+     "type": "integer",
+     "unit": "stage",
+     "range": {
+      "min": null,
+      "max": null
+     },
+     "required": true,
+     "default": null,
+     "repeated": false
+    }
+   ],
+   "outputs": [
+    {
+     "name": "required_count",
+     "type": "integer",
+     "unit": "items",
+     "rounding": {
+      "mode": "unresolved",
+      "digits": null
+     }
+    }
+   ],
+   "methods": [
+    {
+     "type": null,
+     "parameter_refs": [],
+     "formula_refs": [],
+     "bindings": {}
+    }
+   ],
+   "prerequisites": [],
+   "status": "blocked",
+   "blocked_reasons": [
+    "必要数規則の日本版対応・個別アイテム正式名称が未確定。成功率も未確認。"
+   ],
+   "confidence": null,
+   "assumption": false,
+   "scope": "必要数のみを対象とし、成功期待値は含めない。",
+   "source": [
+    {
+     "type": "external",
+     "ref": "https://talesdb.xyz/calculator/inherit/"
+    }
+   ],
+   "chat": "blocked",
+   "simulator_id": null,
+   "random_trials": {
+    "supported": false,
+    "limit_ref": null,
+    "status": "not_applicable"
+   },
+   "guidance": "simulator"
+  },
+  {
+   "id": "calculator:encrypt",
+   "name": "calculator:encrypt",
+   "registry_key": "calculator:encrypt",
+   "entity_refs": [
+    "system:インクリ"
+   ],
+   "inputs": [
+    {
+     "name": "current_stage",
+     "type": "integer",
+     "unit": "stage",
+     "range": {
+      "min": null,
+      "max": null
+     },
+     "required": true,
+     "default": null,
+     "repeated": false
+    },
+    {
+     "name": "target_stage",
+     "type": "integer",
+     "unit": "stage",
+     "range": {
+      "min": null,
+      "max": null
+     },
+     "required": true,
+     "default": null,
+     "repeated": false
+    },
+    {
+     "name": "scroll_price",
+     "type": "decimal",
+     "unit": "SEED",
+     "range": {
+      "min": null,
+      "max": null
+     },
+     "required": true,
+     "default": null,
+     "repeated": false
+    }
+   ],
+   "outputs": [
+    {
+     "name": "success_probability",
+     "type": "decimal",
+     "unit": "probability",
+     "rounding": {
+      "mode": "unresolved",
+      "digits": null
+     }
+    },
+    {
+     "name": "expected_cost",
+     "type": "decimal",
+     "unit": "SEED",
+     "rounding": {
+      "mode": "unresolved",
+      "digits": null
+     }
+    }
+   ],
+   "methods": [
+    {
+     "type": "linear_expression",
+     "parameter_refs": [],
+     "formula_refs": [],
+     "bindings": {}
+    }
+   ],
+   "prerequisites": [],
+   "status": "blocked",
+   "blocked_reasons": [
+    "成功確率の日本版同一性は既存記録で確認済みだが、既存HTML内の式はまだ型付き規則から参照できない。数式を別管理へ転記しない。",
+    "最適化の入出力・日本版価格・手順が未確定。"
+   ],
+   "confidence": null,
+   "assumption": false,
+   "scope": "既存の確率説明を保持する。最適化・試行結果を推測しない。",
+   "source": [
+    {
+     "type": "external",
+     "ref": "https://talesdb.xyz/calculator/encrypt/"
+    }
+   ],
+   "chat": "blocked",
+   "simulator_id": null,
+   "random_trials": {
+    "supported": false,
+    "limit_ref": null,
+    "status": "not_applicable"
+   },
+   "guidance": "simulator"
+  },
+  {
+   "id": "simulator:encrypt",
+   "name": "simulator:encrypt",
+   "registry_key": "simulator:encrypt",
+   "entity_refs": [
+    "system:インクリ"
+   ],
+   "inputs": [
+    {
+     "name": "stage",
+     "type": "integer",
+     "unit": "stage",
+     "range": {
+      "min": null,
+      "max": null
+     },
+     "required": true,
+     "default": null,
+     "repeated": false
+    },
+    {
+     "name": "trial_count",
+     "type": "integer",
+     "unit": "trials",
+     "range": {
+      "min": null,
+      "max": null
+     },
+     "required": true,
+     "default": null,
+     "repeated": false
+    }
+   ],
+   "outputs": [
+    {
+     "name": "success_probability",
+     "type": "decimal",
+     "unit": "probability",
+     "rounding": {
+      "mode": "unresolved",
+      "digits": null
+     }
+    },
+    {
+     "name": "cumulative_probability",
+     "type": "decimal",
+     "unit": "probability",
+     "rounding": {
+      "mode": "unresolved",
+      "digits": null
+     }
+    },
+    {
+     "name": "expected_trials",
+     "type": "decimal",
+     "unit": "trials",
+     "rounding": {
+      "mode": "unresolved",
+      "digits": null
+     }
+    }
+   ],
+   "methods": [
+    {
+     "type": "linear_expression",
+     "parameter_refs": [],
+     "formula_refs": [],
+     "bindings": {}
+    }
+   ],
+   "prerequisites": [],
+   "status": "blocked",
+   "blocked_reasons": [
+    "成功確率の日本版同一性は既存記録で確認済みだが、既存HTML内の式はまだ型付き規則から参照できない。数式を別管理へ転記しない。",
+    "試行対象段階の固定／更新・試行上限の接続は未確定。"
+   ],
+   "confidence": null,
+   "assumption": false,
+   "scope": "既存の確率説明を保持する。最適化・試行結果を推測しない。",
+   "source": [
+    {
+     "type": "external",
+     "ref": "https://talesdb.xyz/simulator/encrypt/"
+    }
+   ],
+   "chat": "blocked",
+   "simulator_id": "encrypt",
+   "random_trials": {
+    "supported": true,
+    "limit_ref": null,
+    "status": "pending_engine"
+   },
+   "guidance": "simulator"
+  },
+  {
+   "id": "calculator:weapon",
+   "name": "calculator:weapon",
+   "registry_key": "calculator:weapon",
+   "entity_refs": [
+    "system:装備強化"
+   ],
+   "inputs": [
+    {
+     "name": "weapon_family",
+     "type": "string",
+     "unit": "category",
+     "range": {
+      "min": null,
+      "max": null
+     },
+     "required": true,
+     "default": null,
+     "repeated": false
+    },
+    {
+     "name": "stage",
+     "type": "integer",
+     "unit": "stage",
+     "range": {
+      "min": null,
+      "max": null
+     },
+     "required": true,
+     "default": null,
+     "repeated": false
+    }
+   ],
+   "outputs": [
+    {
+     "name": "damage_distribution",
+     "type": "record",
+     "unit": "damage",
+     "rounding": {
+      "mode": "unresolved",
+      "digits": null
+     }
+    },
+    {
+     "name": "expected_damage",
+     "type": "decimal",
+     "unit": "damage",
+     "rounding": {
+      "mode": "unresolved",
+      "digits": null
+     }
+    }
+   ],
+   "methods": [
+    {
+     "type": "exclusive_draw",
+     "parameter_refs": [],
+     "formula_refs": [],
+     "bindings": {}
+    }
+   ],
+   "prerequisites": [],
+   "status": "blocked",
+   "blocked_reasons": [
+    "系列係数・ダメージ分布の日本版同一性と型付きパラメータが未確認。"
+   ],
+   "confidence": null,
+   "assumption": false,
+   "scope": "韓国の分布・係数を日本版へ適用しない。",
+   "source": [
+    {
+     "type": "external",
+     "ref": "https://talesdb.xyz/calculator/weapon/"
+    }
+   ],
+   "chat": "blocked",
+   "simulator_id": null,
+   "random_trials": {
+    "supported": false,
+    "limit_ref": null,
+    "status": "not_applicable"
+   },
+   "guidance": "simulator"
+  },
+  {
+   "id": "calculator:eta",
+   "name": "calculator:eta",
+   "registry_key": "calculator:eta",
+   "entity_refs": [
+    "system:エタの意志"
+   ],
+   "inputs": [
+    {
+     "name": "current_level",
+     "type": "integer",
+     "unit": "level",
+     "range": {
+      "min": 1,
+      "max": 100
+     },
+     "required": true,
+     "default": null,
+     "repeated": false
+    },
+    {
+     "name": "target_level",
+     "type": "integer",
+     "unit": "level",
+     "range": {
+      "min": 1,
+      "max": 100
+     },
+     "required": true,
+     "default": null,
+     "repeated": false
+    }
+   ],
+   "outputs": [
+    {
+     "name": "experience",
+     "type": "integer",
+     "unit": "experience",
+     "rounding": {
+      "mode": "half_up",
+      "digits": 0
+     }
+    },
+    {
+     "name": "seed_cost",
+     "type": "integer",
+     "unit": "SEED",
+     "rounding": {
+      "mode": "half_up",
+      "digits": 0
+     }
+    },
+    {
+     "name": "materials",
+     "type": "record",
+     "unit": "items",
+     "rounding": {
+      "mode": "half_up",
+      "digits": 0
+     }
+    }
+   ],
+   "methods": [
+    {
+     "type": "table_lookup",
+     "parameter_refs": [
+      "jp:eta-growth"
+     ],
+     "formula_refs": [],
+     "bindings": {
+      "rows": "jp:eta-growth#/values/rows",
+      "from": "input:current_level",
+      "to": "input:target_level",
+      "interval": "from_inclusive_to_exclusive",
+      "aggregate": [
+       "experience",
+       "seed_cost",
+       "materials"
+      ],
+      "outputs": [
+       "experience",
+       "seed_cost",
+       "materials"
+      ]
+     }
+    }
+   ],
+   "prerequisites": [
+    {
+     "id": "ordered_levels",
+     "status": "required",
+     "description": "current_level <= target_level。同段階の必要量は0。",
+     "condition": {
+      "type": "less_than_or_equal",
+      "left": "input:current_level",
+      "right": "input:target_level"
+     }
+    }
+   ],
+   "status": "ready",
+   "blocked_reasons": [],
+   "confidence": "observed",
+   "assumption": false,
+   "scope": "1→100の指定区間の総必要量のみ。所持素材との差引・100→101は対象外。",
+   "source": [
+    {
+     "type": "external",
+     "ref": "https://talesdb.xyz/calculator/eta/"
+    }
+   ],
+   "chat": "eligible_after_engine",
+   "simulator_id": null,
+   "random_trials": {
+    "supported": false,
+    "limit_ref": null,
+    "status": "not_applicable"
+   },
+   "guidance": "simulator"
+  },
+  {
+   "id": "calculator:damage",
+   "name": "calculator:damage",
+   "registry_key": "calculator:damage",
+   "entity_refs": [
+    "system:ステータス"
+   ],
+   "inputs": [
+    {
+     "name": "character",
+     "type": "entity_key",
+     "unit": "stable_key",
+     "range": {
+      "min": null,
+      "max": null
+     },
+     "required": true,
+     "default": null,
+     "repeated": false
+    },
+    {
+     "name": "skill",
+     "type": "string",
+     "unit": "name",
+     "range": {
+      "min": null,
+      "max": null
+     },
+     "required": true,
+     "default": null,
+     "repeated": false
+    },
+    {
+     "name": "dependency",
+     "type": "record",
+     "unit": "points",
+     "range": {
+      "min": null,
+      "max": null
+     },
+     "required": true,
+     "default": null,
+     "repeated": false
+    },
+    {
+     "name": "target",
+     "type": "entity_key",
+     "unit": "stable_key",
+     "range": {
+      "min": null,
+      "max": null
+     },
+     "required": true,
+     "default": null,
+     "repeated": false
+    }
+   ],
+   "outputs": [
+    {
+     "name": "damage",
+     "type": "decimal",
+     "unit": "damage",
+     "rounding": {
+      "mode": "unresolved",
+      "digits": null
+     }
+    }
+   ],
+   "methods": [
+    {
+     "type": null,
+     "parameter_refs": [
+      "jp:lucian-vortex"
+     ],
+     "formula_refs": [
+      "damage"
+     ],
+     "bindings": {}
+    }
+   ],
+   "prerequisites": [],
+   "status": "blocked",
+   "blocked_reasons": [
+    "既存damage式の未確定事項と変数対応・丸め位置が未解決。スキル性能だけでは与ダメージを確定できない。"
+   ],
+   "confidence": null,
+   "assumption": false,
+   "scope": "既存damage式は参照のみ。係数は威力×クリティカル倍率であり打撃回数を含まない。",
+   "source": [
+    {
+     "type": "external",
+     "ref": "https://talesdb.xyz/calculator/damage/"
+    }
+   ],
+   "chat": "blocked",
+   "simulator_id": null,
+   "random_trials": {
+    "supported": false,
+    "limit_ref": null,
+    "status": "not_applicable"
+   },
+   "guidance": "simulator"
+  },
+  {
+   "id": "calculator:hit",
+   "name": "calculator:hit",
+   "registry_key": "calculator:hit",
+   "entity_refs": [
+    "system:ステータス"
+   ],
+   "inputs": [
+    {
+     "name": "final_dex",
+     "type": "integer",
+     "unit": "points",
+     "range": {
+      "min": null,
+      "max": null
+     },
+     "required": true,
+     "default": null,
+     "repeated": false
+    },
+    {
+     "name": "hit_corrections",
+     "type": "integer",
+     "unit": "points",
+     "range": {
+      "min": null,
+      "max": null
+     },
+     "required": true,
+     "default": null,
+     "repeated": true
+    },
+    {
+     "name": "zone",
+     "type": "entity_key",
+     "unit": "stable_key",
+     "range": {
+      "min": null,
+      "max": null
+     },
+     "required": true,
+     "default": null,
+     "repeated": false
+    }
+   ],
+   "outputs": [
+    {
+     "name": "hit_value",
+     "type": "decimal",
+     "unit": "points",
+     "rounding": {
+      "mode": "unresolved",
+      "digits": null
+     }
+    },
+    {
+     "name": "shortfall",
+     "type": "decimal",
+     "unit": "points",
+     "rounding": {
+      "mode": "unresolved",
+      "digits": null
+     }
+    }
+   ],
+   "methods": [
+    {
+     "type": "linear_expression",
+     "parameter_refs": [],
+     "formula_refs": [
+      "hit-rate",
+      "hit-point"
+     ],
+     "bindings": {}
+    }
+   ],
+   "prerequisites": [],
+   "status": "blocked",
+   "blocked_reasons": [
+    "必要命中表の日本版同一性と型付き入力対応が未確認。命中値の和と既存の命中率式を同一視しない。"
+   ],
+   "confidence": null,
+   "assumption": false,
+   "scope": "命中値と必要命中との差。既存式への入力対応確定前は計算しない。",
+   "source": [
+    {
+     "type": "external",
+     "ref": "https://talesdb.xyz/calculator/hit/"
+    }
+   ],
+   "chat": "blocked",
+   "simulator_id": null,
+   "random_trials": {
+    "supported": false,
+    "limit_ref": null,
+    "status": "not_applicable"
+   },
+   "guidance": "simulator"
+  },
+  {
+   "id": "calculator:onekill",
+   "name": "calculator:onekill",
+   "registry_key": "calculator:onekill",
+   "entity_refs": [],
+   "inputs": [
+    {
+     "name": "zone",
+     "type": "entity_key",
+     "unit": "stable_key",
+     "range": {
+      "min": null,
+      "max": null
+     },
+     "required": true,
+     "default": null,
+     "repeated": false
+    },
+    {
+     "name": "character",
+     "type": "entity_key",
+     "unit": "stable_key",
+     "range": {
+      "min": null,
+      "max": null
+     },
+     "required": true,
+     "default": null,
+     "repeated": false
+    },
+    {
+     "name": "skill",
+     "type": "string",
+     "unit": "name",
+     "range": {
+      "min": null,
+      "max": null
+     },
+     "required": true,
+     "default": null,
+     "repeated": false
+    },
+    {
+     "name": "equipment",
+     "type": "record",
+     "unit": "equipment",
+     "range": {
+      "min": null,
+      "max": null
+     },
+     "required": true,
+     "default": null,
+     "repeated": true
+    }
+   ],
+   "outputs": [
+    {
+     "name": "requirements",
+     "type": "record",
+     "unit": "conditions",
+     "rounding": {
+      "mode": "unresolved",
+      "digits": null
+     }
+    }
+   ],
+   "methods": [
+    {
+     "type": null,
+     "parameter_refs": [],
+     "formula_refs": [],
+     "bindings": {}
+    }
+   ],
+   "prerequisites": [],
+   "status": "blocked",
+   "blocked_reasons": [
+    "1キル判定式、対象条件、装備一式の入力対応が未確認。"
+   ],
+   "confidence": null,
+   "assumption": false,
+   "scope": "1キル条件の判定。",
+   "source": [
+    {
+     "type": "external",
+     "ref": "https://talesdb.xyz/calculator/onekill/"
+    }
+   ],
+   "chat": "blocked",
+   "simulator_id": null,
+   "random_trials": {
+    "supported": false,
+    "limit_ref": null,
+    "status": "not_applicable"
+   },
+   "guidance": "simulator"
+  },
+  {
+   "id": "calculator:exp",
+   "name": "calculator:exp",
+   "registry_key": "calculator:exp",
+   "entity_refs": [],
+   "inputs": [
+    {
+     "name": "buffs",
+     "type": "string",
+     "unit": "buff",
+     "range": {
+      "min": null,
+      "max": null
+     },
+     "required": true,
+     "default": null,
+     "repeated": true
+    }
+   ],
+   "outputs": [
+    {
+     "name": "multiplier",
+     "type": "decimal",
+     "unit": "multiplier",
+     "rounding": {
+      "mode": "unresolved",
+      "digits": null
+     }
+    }
+   ],
+   "methods": [
+    {
+     "type": "buff_composition",
+     "parameter_refs": [],
+     "formula_refs": [
+      "experience"
+     ],
+     "bindings": {}
+    }
+   ],
+   "prerequisites": [],
+   "status": "blocked",
+   "blocked_reasons": [
+    "日本版バフの種類・倍率・重複可否・排他グループと既存式への入力対応が未確認。"
+   ],
+   "confidence": null,
+   "assumption": false,
+   "scope": "選択したバフの合成。韓国の種類数や値を既定値にしない。",
+   "source": [
+    {
+     "type": "external",
+     "ref": "https://talesdb.xyz/calculator/exp/"
+    }
+   ],
+   "chat": "blocked",
+   "simulator_id": null,
+   "random_trials": {
+    "supported": false,
+    "limit_ref": null,
+    "status": "not_applicable"
+   },
+   "guidance": "simulator"
+  },
+  {
+   "id": "calculator:rare",
+   "name": "calculator:rare",
+   "registry_key": "calculator:rare",
+   "entity_refs": [],
+   "inputs": [
+    {
+     "name": "buffs",
+     "type": "string",
+     "unit": "buff",
+     "range": {
+      "min": null,
+      "max": null
+     },
+     "required": true,
+     "default": null,
+     "repeated": true
+    }
+   ],
+   "outputs": [
+    {
+     "name": "multiplier",
+     "type": "decimal",
+     "unit": "multiplier",
+     "rounding": {
+      "mode": "unresolved",
+      "digits": null
+     }
+    }
+   ],
+   "methods": [
+    {
+     "type": "buff_composition",
+     "parameter_refs": [],
+     "formula_refs": [
+      "rare-drop-rate"
+     ],
+     "bindings": {}
+    }
+   ],
+   "prerequisites": [],
+   "status": "blocked",
+   "blocked_reasons": [
+    "日本版バフの種類・倍率・重複可否・排他グループと既存式への入力対応が未確認。"
+   ],
+   "confidence": null,
+   "assumption": false,
+   "scope": "選択したバフの合成。韓国の種類数や値を既定値にしない。",
+   "source": [
+    {
+     "type": "external",
+     "ref": "https://talesdb.xyz/calculator/rare/"
+    }
+   ],
+   "chat": "blocked",
+   "simulator_id": null,
+   "random_trials": {
+    "supported": false,
+    "limit_ref": null,
+    "status": "not_applicable"
+   },
+   "guidance": "simulator"
+  },
+  {
+   "id": "simulator:redistribution",
+   "name": "simulator:redistribution",
+   "registry_key": "simulator:redistribution",
+   "entity_refs": [
+    "system:ステータス"
+   ],
+   "inputs": [
+    {
+     "name": "level",
+     "type": "integer",
+     "unit": "level",
+     "range": {
+      "min": null,
+      "max": null
+     },
+     "required": true,
+     "default": null,
+     "repeated": false
+    },
+    {
+     "name": "current_stats",
+     "type": "record",
+     "unit": "points",
+     "range": {
+      "min": null,
+      "max": null
+     },
+     "required": true,
+     "default": null,
+     "repeated": false
+    },
+    {
+     "name": "target_stats",
+     "type": "record",
+     "unit": "points",
+     "range": {
+      "min": null,
+      "max": null
+     },
+     "required": true,
+     "default": null,
+     "repeated": false
+    }
+   ],
+   "outputs": [
+    {
+     "name": "total_points",
+     "type": "decimal",
+     "unit": "points",
+     "rounding": {
+      "mode": "unresolved",
+      "digits": null
+     }
+    },
+    {
+     "name": "interval",
+     "type": "record",
+     "unit": "levels",
+     "rounding": {
+      "mode": "unresolved",
+      "digits": null
+     }
+    },
+    {
+     "name": "remaining_points",
+     "type": "decimal",
+     "unit": "points",
+     "rounding": {
+      "mode": "unresolved",
+      "digits": null
+     }
+    }
+   ],
+   "methods": [
+    {
+     "type": "table_lookup",
+     "parameter_refs": [],
+     "formula_refs": [],
+     "bindings": {}
+    }
+   ],
+   "prerequisites": [],
+   "status": "blocked",
+   "blocked_reasons": [
+    "区間表の型付き日本版対応・ボーナス算出式・コスト式が未確定。"
+   ],
+   "confidence": null,
+   "assumption": false,
+   "scope": "区間・合計と実際の再配分可能性を区別する。",
+   "source": [
+    {
+     "type": "external",
+     "ref": "https://talesdb.xyz/simulator/"
+    }
+   ],
+   "chat": "blocked",
+   "simulator_id": "redistribution",
+   "random_trials": {
+    "supported": true,
+    "limit_ref": null,
+    "status": "pending_engine"
+   },
+   "guidance": "simulator"
+  },
+  {
+   "id": "simulator:core",
+   "name": "simulator:core",
+   "registry_key": "simulator:core",
+   "entity_refs": [
+    "system:テシスコア"
+   ],
+   "inputs": [
+    {
+     "name": "current_state",
+     "type": "record",
+     "unit": "stage",
+     "range": {
+      "min": null,
+      "max": null
+     },
+     "required": true,
+     "default": null,
+     "repeated": false
+    },
+    {
+     "name": "target_state",
+     "type": "record",
+     "unit": "stage",
+     "range": {
+      "min": null,
+      "max": null
+     },
+     "required": true,
+     "default": null,
+     "repeated": false
+    }
+   ],
+   "outputs": [
+    {
+     "name": "success_probability",
+     "type": "decimal",
+     "unit": "probability",
+     "rounding": {
+      "mode": "unresolved",
+      "digits": null
+     }
+    },
+    {
+     "name": "expected_trials",
+     "type": "decimal",
+     "unit": "trials",
+     "rounding": {
+      "mode": "unresolved",
+      "digits": null
+     }
+    },
+    {
+     "name": "materials",
+     "type": "record",
+     "unit": "items",
+     "rounding": {
+      "mode": "unresolved",
+      "digits": null
+     }
+    }
+   ],
+   "methods": [
+    {
+     "type": "level_transition",
+     "parameter_refs": [
+      "jp:core-enhancement"
+     ],
+     "formula_refs": [],
+     "bindings": {}
+    }
+   ],
+   "prerequisites": [],
+   "status": "blocked",
+   "blocked_reasons": [
+    "失敗時挙動が未確認。補助系の材料半量・丸めも未確定。"
+   ],
+   "confidence": null,
+   "assumption": false,
+   "scope": "攻撃系24段階のみの資料。補助系へ外挿しない。",
+   "source": [
+    {
+     "type": "external",
+     "ref": "https://talesdb.xyz/simulator/core/"
+    }
+   ],
+   "chat": "blocked",
+   "simulator_id": "core",
+   "random_trials": {
+    "supported": true,
+    "limit_ref": null,
+    "status": "pending_engine"
+   },
+   "guidance": "simulator"
+  },
+  {
+   "id": "simulator:relic",
+   "name": "simulator:relic",
+   "registry_key": "simulator:relic",
+   "entity_refs": [],
+   "inputs": [
+    {
+     "name": "stage",
+     "type": "integer",
+     "unit": "stage",
+     "range": {
+      "min": null,
+      "max": null
+     },
+     "required": true,
+     "default": null,
+     "repeated": false
+    }
+   ],
+   "outputs": [
+    {
+     "name": "assumed_expectation",
+     "type": "decimal",
+     "unit": "points",
+     "rounding": {
+      "mode": "unresolved",
+      "digits": null
+     }
+    }
+   ],
+   "methods": [
+    {
+     "type": "expectation",
+     "parameter_refs": [],
+     "formula_refs": [],
+     "bindings": {}
+    }
+   ],
+   "prerequisites": [],
+   "status": "blocked",
+   "blocked_reasons": [
+    "公式式がなく、シミュレータ仮定の定義も型付き規則として未確認。"
+   ],
+   "confidence": null,
+   "assumption": true,
+   "scope": "仮定を明示して案内する対象。公式の期待値として回答しない。",
+   "source": [
+    {
+     "type": "external",
+     "ref": "https://talesdb.xyz/simulator/relic/"
+    }
+   ],
+   "chat": "blocked",
+   "simulator_id": "relic",
+   "random_trials": {
+    "supported": true,
+    "limit_ref": null,
+    "status": "pending_engine"
+   },
+   "guidance": "assumption_notice"
+  },
+  {
+   "id": "simulator:enhance",
+   "name": "simulator:enhance",
+   "registry_key": "simulator:enhance",
+   "entity_refs": [
+    "system:装備強化"
+   ],
+   "inputs": [
+    {
+     "name": "current_stage",
+     "type": "integer",
+     "unit": "stage",
+     "range": {
+      "min": 12,
+      "max": 15
+     },
+     "required": true,
+     "default": null,
+     "repeated": false
+    },
+    {
+     "name": "target_stage",
+     "type": "integer",
+     "unit": "stage",
+     "range": {
+      "min": 12,
+      "max": 15
+     },
+     "required": true,
+     "default": null,
+     "repeated": false
+    }
+   ],
+   "outputs": [
+    {
+     "name": "expected_trials",
+     "type": "decimal",
+     "unit": "trials",
+     "rounding": {
+      "mode": "half_up",
+      "digits": 2
+     }
+    },
+    {
+     "name": "expected_seed_cost",
+     "type": "decimal",
+     "unit": "SEED",
+     "rounding": {
+      "mode": "half_up",
+      "digits": 2
+     }
+    },
+    {
+     "name": "expected_stones",
+     "type": "decimal",
+     "unit": "items",
+     "rounding": {
+      "mode": "half_up",
+      "digits": 2
+     }
+    }
+   ],
+   "methods": [
+    {
+     "type": "level_transition",
+     "parameter_refs": [
+      "jp:equipment-enhancement"
+     ],
+     "formula_refs": [],
+     "bindings": {
+      "rows": "jp:equipment-enhancement#/values/rows",
+      "failure_behavior": "jp:equipment-enhancement#/values/failure_behavior",
+      "from": "input:current_stage",
+      "to": "input:target_stage",
+      "interval": "from_inclusive_to_exclusive",
+      "probability_field": "probability",
+      "cost_fields": {
+       "expected_seed_cost": "seed_cost",
+       "expected_stones": "輝く強化の石"
+      },
+      "aggregate": "sum_geometric_expectations",
+      "attempts_output": "expected_trials",
+      "consume_on_failure": true,
+      "discount": "none"
+     }
+    }
+   ],
+   "prerequisites": [
+    {
+     "id": "ordered_stages",
+     "status": "required",
+     "description": "current_stage <= target_stage。同段階の期待値は0。",
+     "condition": {
+      "type": "less_than_or_equal",
+      "left": "input:current_stage",
+      "right": "input:target_stage"
+     }
+    },
+    {
+     "id": "constant_probability",
+     "status": "required",
+     "description": "各段階で独立かつ確率一定の試行を仮定する期待値。確定消費量ではない。",
+     "condition": {
+      "type": "independent_constant_probability"
+     }
+    }
+   ],
+   "status": "ready",
+   "blocked_reasons": [],
+   "confidence": "observed",
+   "assumption": false,
+   "scope": "Lv310装備+12→+15の無割引・確率一定の各段階の期待回数と全試行消費量のみ。予算判定・乱数モードは後段。",
+   "source": [
+    {
+     "type": "external",
+     "ref": "https://talesdb.xyz/simulator/enhance/"
+    }
+   ],
+   "chat": "eligible_after_engine",
+   "simulator_id": "enhance",
+   "random_trials": {
+    "supported": true,
+    "limit_ref": null,
+    "status": "pending_engine"
+   },
+   "guidance": "simulator"
+  },
+  {
+   "id": "simulator:siena",
+   "name": "simulator:siena",
+   "registry_key": "simulator:siena",
+   "entity_refs": [
+    "system:シエナのオーラ"
+   ],
+   "inputs": [
+    {
+     "name": "current_stage",
+     "type": "integer",
+     "unit": "stage",
+     "range": {
+      "min": null,
+      "max": null
+     },
+     "required": true,
+     "default": null,
+     "repeated": false
+    },
+    {
+     "name": "target_stage",
+     "type": "integer",
+     "unit": "stage",
+     "range": {
+      "min": null,
+      "max": null
+     },
+     "required": true,
+     "default": null,
+     "repeated": false
+    }
+   ],
+   "outputs": [
+    {
+     "name": "success_probability",
+     "type": "decimal",
+     "unit": "probability",
+     "rounding": {
+      "mode": "unresolved",
+      "digits": null
+     }
+    },
+    {
+     "name": "expected_trials",
+     "type": "decimal",
+     "unit": "trials",
+     "rounding": {
+      "mode": "unresolved",
+      "digits": null
+     }
+    },
+    {
+     "name": "materials",
+     "type": "record",
+     "unit": "items",
+     "rounding": {
+      "mode": "unresolved",
+      "digits": null
+     }
+    }
+   ],
+   "methods": [
+    {
+     "type": "level_transition",
+     "parameter_refs": [
+      "jp:siena-amplification"
+     ],
+     "formula_refs": [],
+     "bindings": {}
+    }
+   ],
+   "prerequisites": [],
+   "status": "blocked",
+   "blocked_reasons": [
+    "日本版として承認済みの表に失敗時挙動が記載されていない。韓国参考表の下落条件で補完しない。"
+   ],
+   "confidence": null,
+   "assumption": false,
+   "scope": "日本版10遷移。韓国参考表とは別の規則。",
+   "source": [
+    {
+     "type": "external",
+     "ref": "https://talesdb.xyz/simulator/siena/"
+    }
+   ],
+   "chat": "blocked",
+   "simulator_id": "siena",
+   "random_trials": {
+    "supported": true,
+    "limit_ref": null,
+    "status": "pending_engine"
+   },
+   "guidance": "simulator"
+  },
+  {
+   "id": "simulator:sienaaura",
+   "name": "シエナのオーラ追加オプション",
+   "registry_key": "simulator:sienaaura",
+   "entity_refs": [
+    "system:シエナのオーラ"
+   ],
+   "inputs": [
+    {
+     "name": "target_option",
+     "type": "string",
+     "unit": "name",
+     "range": {
+      "min": null,
+      "max": null
+     },
+     "required": true,
+     "default": null,
+     "repeated": false
+    },
+    {
+     "name": "existing_options",
+     "type": "string",
+     "unit": "option",
+     "range": {
+      "min": null,
+      "max": null
+     },
+     "required": true,
+     "default": null,
+     "repeated": true
+    },
+    {
+     "name": "trial_count",
+     "type": "integer",
+     "unit": "trials",
+     "range": {
+      "min": null,
+      "max": null
+     },
+     "required": true,
+     "default": null,
+     "repeated": false
+    }
+   ],
+   "outputs": [
+    {
+     "name": "appearance_probability",
+     "type": "decimal",
+     "unit": "probability",
+     "rounding": {
+      "mode": "unresolved",
+      "digits": null
+     }
+    },
+    {
+     "name": "cumulative_probability",
+     "type": "decimal",
+     "unit": "probability",
+     "rounding": {
+      "mode": "unresolved",
+      "digits": null
+     }
+    },
+    {
+     "name": "expected_trials",
+     "type": "decimal",
+     "unit": "trials",
+     "rounding": {
+      "mode": "unresolved",
+      "digits": null
+     }
+    },
+    {
+     "name": "value_range",
+     "type": "record",
+     "unit": "option_value",
+     "rounding": {
+      "mode": "unresolved",
+      "digits": null
+     }
+    }
+   ],
+   "methods": [
+    {
+     "type": "exclusive_draw",
+     "parameter_refs": [
+      "jp:siena-options"
+     ],
+     "formula_refs": [],
+     "bindings": {}
+    },
+    {
+     "type": "uniform_range",
+     "parameter_refs": [
+      "jp:siena-options"
+     ],
+     "formula_refs": [],
+     "bindings": {}
+    }
+   ],
+   "prerequisites": [],
+   "status": "blocked",
+   "blocked_reasons": [
+    "9種27範囲は正データ化済み。既存オプション除外後の再正規化、値の刻み、複数枠・再抽選条件の型付き日本版定義が未確定。"
+   ],
+   "confidence": null,
+   "assumption": false,
+   "scope": "排他抽選と範囲内等確率を分ける。表の確率だけで複数枠の結果を返さない。",
+   "source": [
+    {
+     "type": "external",
+     "ref": "https://talesdb.xyz/simulator/sienaaura/"
+    }
+   ],
+   "chat": "blocked",
+   "simulator_id": "sienaaura",
+   "random_trials": {
+    "supported": true,
+    "limit_ref": null,
+    "status": "pending_engine"
+   },
+   "guidance": "simulator"
+  },
+  {
+   "id": "simulator:hammer",
+   "name": "simulator:hammer",
+   "registry_key": "simulator:hammer",
+   "entity_refs": [],
+   "inputs": [
+    {
+     "name": "reroll_count",
+     "type": "integer",
+     "unit": "trials",
+     "range": {
+      "min": null,
+      "max": null
+     },
+     "required": true,
+     "default": null,
+     "repeated": false
+    },
+    {
+     "name": "target_value",
+     "type": "integer",
+     "unit": "points",
+     "range": {
+      "min": null,
+      "max": null
+     },
+     "required": true,
+     "default": null,
+     "repeated": false
+    }
+   ],
+   "outputs": [
+    {
+     "name": "distribution",
+     "type": "record",
+     "unit": "probability",
+     "rounding": {
+      "mode": "unresolved",
+      "digits": null
+     }
+    },
+    {
+     "name": "reach_probability",
+     "type": "decimal",
+     "unit": "probability",
+     "rounding": {
+      "mode": "unresolved",
+      "digits": null
+     }
+    }
+   ],
+   "methods": [
+    {
+     "type": "exclusive_draw",
+     "parameter_refs": [],
+     "formula_refs": [],
+     "bindings": {}
+    }
+   ],
+   "prerequisites": [],
+   "status": "blocked",
+   "blocked_reasons": [
+    "値3の扱いと日本版同一性が未確認。"
+   ],
+   "confidence": null,
+   "assumption": false,
+   "scope": "韓国参考値を日本版の再抽選分布にしない。",
+   "source": [
+    {
+     "type": "external",
+     "ref": "https://talesdb.xyz/simulator/hammer/"
+    }
+   ],
+   "chat": "blocked",
+   "simulator_id": "hammer",
+   "random_trials": {
+    "supported": true,
+    "limit_ref": null,
+    "status": "pending_engine"
+   },
+   "guidance": "simulator"
+  },
+  {
+   "id": "simulator:kit",
+   "name": "simulator:kit",
+   "registry_key": "simulator:kit",
+   "entity_refs": [],
+   "inputs": [
+    {
+     "name": "box_type",
+     "type": "string",
+     "unit": "category",
+     "range": {
+      "min": null,
+      "max": null
+     },
+     "required": true,
+     "default": null,
+     "repeated": false
+    },
+    {
+     "name": "trial_count",
+     "type": "integer",
+     "unit": "trials",
+     "range": {
+      "min": null,
+      "max": null
+     },
+     "required": true,
+     "default": null,
+     "repeated": false
+    }
+   ],
+   "outputs": [
+    {
+     "name": "appearance_probability",
+     "type": "decimal",
+     "unit": "probability",
+     "rounding": {
+      "mode": "unresolved",
+      "digits": null
+     }
+    },
+    {
+     "name": "cumulative_probability",
+     "type": "decimal",
+     "unit": "probability",
+     "rounding": {
+      "mode": "unresolved",
+      "digits": null
+     }
+    }
+   ],
+   "methods": [
+    {
+     "type": "exclusive_draw",
+     "parameter_refs": [],
+     "formula_refs": [],
+     "bindings": {}
+    }
+   ],
+   "prerequisites": [],
+   "status": "blocked",
+   "blocked_reasons": [
+    "日本版確率は未開示。韓国参考値は日本版回答の計算入力にしない。"
+   ],
+   "confidence": null,
+   "assumption": false,
+   "scope": "韓国参考値しかない旨を伝えてシミュレータへ案内する対象。",
+   "source": [
+    {
+     "type": "external",
+     "ref": "https://talesdb.xyz/simulator/kit/"
+    }
+   ],
+   "chat": "blocked",
+   "simulator_id": "kit",
+   "random_trials": {
+    "supported": true,
+    "limit_ref": null,
+    "status": "pending_engine"
+   },
+   "guidance": "korean_reference_notice"
+  },
+  {
+   "id": "term:cumulative-probability",
+   "name": "term:cumulative-probability",
+   "registry_key": "term:cumulative-probability",
+   "entity_refs": [],
+   "inputs": [
+    {
+     "name": "probability",
+     "type": "decimal",
+     "unit": "probability",
+     "range": {
+      "min": 0,
+      "max": 1
+     },
+     "required": true,
+     "default": null,
+     "repeated": false
+    },
+    {
+     "name": "trial_count",
+     "type": "integer",
+     "unit": "trials",
+     "range": {
+      "min": 0,
+      "max": null
+     },
+     "required": true,
+     "default": null,
+     "repeated": false
+    }
+   ],
+   "outputs": [
+    {
+     "name": "cumulative_probability",
+     "type": "decimal",
+     "unit": "probability",
+     "rounding": {
+      "mode": "half_up",
+      "digits": 6
+     }
+    },
+    {
+     "name": "expected_trials",
+     "type": "decimal_or_infinity",
+     "unit": "trials",
+     "rounding": {
+      "mode": "half_up",
+      "digits": 2
+     }
+    }
+   ],
+   "methods": [
+    {
+     "type": "cumulative_probability",
+     "parameter_refs": [],
+     "formula_refs": [],
+     "bindings": {
+      "probability": "input:probability",
+      "trials": "input:trial_count",
+      "output": "cumulative_probability"
+     }
+    },
+    {
+     "type": "expectation",
+     "parameter_refs": [],
+     "formula_refs": [],
+     "bindings": {
+      "distribution": "geometric",
+      "probability": "input:probability",
+      "output": "expected_trials",
+      "zero_probability": "infinity"
+     }
+    }
+   ],
+   "prerequisites": [
+    {
+     "id": "independent_constant_trials",
+     "status": "required",
+     "description": "入力されたpで独立かつ一定確率の試行を仮定した一般式。段階変化・天井・集計値を含めない。",
+     "condition": {
+      "type": "independent_constant_probability"
+     }
+    }
+   ],
+   "status": "ready",
+   "blocked_reasons": [],
+   "confidence": "confirmed",
+   "assumption": false,
+   "scope": "独立かつ一定確率を入力する一般式のみ。n=0は累積確率0、p=0は期待回数が無限大。全利用者集計を取り込まない。",
+   "source": [
+    {
+     "type": "existing",
+     "ref": "context/talesdb-context-data.json"
+    }
+   ],
+   "chat": "eligible_after_engine",
+   "simulator_id": null,
+   "random_trials": {
+    "supported": false,
+    "limit_ref": null,
+    "status": "not_applicable"
+   },
+   "guidance": "simulator"
+  }
+ ]
+}

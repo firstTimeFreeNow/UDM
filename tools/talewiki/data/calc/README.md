@@ -32,7 +32,7 @@
 | `vocabulary_refs` | `vocabulary/search-vocabulary.json` の `term` への参照。別名・展開先・確度を複製しない。曖昧語は既存の文脈区別を維持する |
 | `source` | `{type, ref}` の配列。`external` は既収集記録の出典URL、`talewiki` は既存実体キー、`existing` はdata配下の既存資料の相対パス |
 | `simulator_id` | 登録済みシミュレータのID。該当なしは `null`。保留・除外の登録は利用可能な案内先を意味しない |
-| `calc_rule_ids` | 将来の計算規則参照。段階1は空配列のみ許可する |
+| `calc_rule_ids` | `rules/entries.json` の規則ID参照。段階3で双方向照合する。保留・除外対象は空配列 |
 | `formula_refs` | `supplements/formulas/formulas.json` の既存 `id`。式本体・変数・数値は複製しない。参照は韓国版と式が同じであることの保証ではない |
 | `note` | 名称対応の根拠・未確定点・文脈の区別 |
 
@@ -59,7 +59,7 @@ python3 tools/talewiki/scripts/pipeline.py \
 
 ### パラメータスキーマ
 
-ルートは `generatedAt` と `parameter_sets`。必須項目・型の正本は `scripts/calc_parameters.py` の `PARAMETER_FIELDS`。計算規則・エンジンはまだ定義しない。
+ルートは `generatedAt` と `parameter_sets`。必須項目・型の正本は `scripts/calc_parameters.py` の `PARAMETER_FIELDS`。数値の正データであり、計算規則は下記の段階3へ分離する。
 
 | 項目 | 用途 |
 |---|---|
@@ -89,3 +89,47 @@ python3 tools/talewiki/scripts/pipeline.py \
 日本版のセットだけを既存実体の `attributes.calc_parameters` へ付与する。古い付与は置換・削除し、再実行でも重複させない。付与値には出典・地域・保留理由と、検証から導出する `eligible_for_default` を含める。日本版かつ確認済み相当の確度・前提が揃うセットだけがtrueとなり、韓国参考値・未確認の失敗時挙動は必ずfalseとなる。`verify.py` は付与値を正データと再照合し、韓国値の混入・改変・付与漏れで停止する。
 
 snapshotの既存attributes・facts経路で保持するが、新しいテーブルやAPIは追加しない。packedの7ファイル目、計算規則、計算処理、HTML節の置き換え、シミュレータ案内・画面は後段で扱う。段階2ではそれらを実装しない。
+
+## 計算規則（段階3）
+
+`rules/entries.json` に宣言的な規則20件を置く。計算機10件、アバター・全利用者集計を除くシミュレータ9件、一般式の累積確率1件である。`simulator:avatar` は保留、`simulator:simstats` は除外を維持し、後者を再有効化せず `term:cumulative-probability` を使う。concept実体・別の検索語彙は作らない。
+
+`calc_rule_ids` と規則の `registry_key` は双方向で照合する。規則名は日本版正式名称が確認済みならその名称、それ以外は登録簿のstable_keyにする。韓国語原文は登録簿だけで保持し、主表示へ代用しない。参照元の出典・実体キーも照合する。
+
+### 規則スキーマ
+
+ルートは `generatedAt` と `rules`。必須項目・型の正本は `scripts/calc_rules.py` の `RULE_FIELDS` / `INPUT_FIELDS` / `OUTPUT_FIELDS` / `METHOD_FIELDS`。未知の項目、重複ID、参照切れ、対象欠落、0件をエラーとする。
+
+| 項目 | 用途 |
+|---|---|
+| `id` / `registry_key` | 今回は対象登録簿と同じ固定キー。韓国語や作業ラベルから生成しない |
+| `name` / `entity_refs` | 確認済み正式名称またはstable_keyと、既存実体への文脈参照。名称対応の保証を増やさない |
+| `inputs` | `name`、`type`、`unit`、`range`（min/max）、`required`、`default`、`repeated`。未確認範囲はnull。既定値は今回すべてnull、所持品・装備・バフ等の繰り返し入力は明示する |
+| `outputs` | `name`、`type`、`unit`、`rounding`。計算途中は丸めず、表示時だけhalf_upとdigitsを使う。未確定はunresolved/nullで、readyにはできない |
+| `methods` | 方式の種類、`parameter_refs`、既存 `formula_refs`、入力・出力・表列を結ぶ `bindings`。式本体・パラメータ数値を複製しない |
+| `prerequisites` | ID、required/unknown、説明、宣言的なcondition。現在は入力同士のless_than_or_equalとindependent_constant_probability。unknownを含む規則はblockedにする |
+| `status` / `blocked_reasons` | 定義が揃うready、未確定事項を持つblocked。blockedには具体的な理由を必須にし、結果を出さない |
+| `confidence` | 既存confirmed/observed/inferredまたはnull。readyは参照パラメータの最も弱い確度を引き継ぐ。一般式はconfirmed。未解決の規則はnullで保持する |
+| `assumption` / `scope` | 規則自体が仮定か、適用範囲・対象外の機能。神鳥レリックは仮定と明示し、公式結果として計算しない |
+| `source` | 登録簿の既存出典参照。数値の原文・観測日・確度はパラメータ側を参照し、再転記しない |
+| `chat` | blockedまたはeligible_after_engine。後者もエンジン実装前は利用不可 |
+| `simulator_id` / `guidance` | 既存IDと案内の方針。神鳥レリックはassumption_notice、箱はkorean_reference_notice。ルート・案内UIはまだ作らない |
+| `random_trials` | 試行モードの対象かと上限参照。今回limit_refはnull、対象モードはpending_engineとし、乱数試行できない。次段階で合意済みの上限定数へ接続する |
+
+`bindings` の `input:<name>` は入力参照、`<parameter_id>#/values/...` はローカルJSON Pointerである。任意の式文字列やPython/Go/TypeScriptコードを評価しない。既存の式は `supplements/formulas/formulas.json` のIDで参照し、未確定の変数対応・丸めを推測しない。インクリプトは日本版と同一の確率仕様という既存判断を維持するが、既存HTML内の式から型付き規則への接続がないためblockedにする。別の式正データを作って二重管理しない。
+
+### 今回定義が揃っている範囲
+
+- `calculator:eta`: 日本版1→100の表を、現在段階以上・目標段階未満の区間で選び、経験値・SEED・材料別個数を合計する。現在＝目標なら0。所持素材からの不足計算と100→101は含めない。
+- `simulator:enhance`: Lv310装備+12→+15の無割引期待値。失敗時維持、失敗時も材料・SEEDを消費する。各段階で確率一定の独立試行を仮定した幾何分布の期待回数と、その回数×1回の消費量を区間合計する。予算からの成功確率・乱数試行は対象外。
+- `term:cumulative-probability`: 入力p、整数nについて独立・確率一定の一般式 `1-(1-p)^n` と幾何分布の期待回数 `1/p`。pは0〜1、nは0以上。n=0は累積確率0（p=1も含む）、p=0は累積確率0・期待回数は無限大、p=1は期待回数1。無限大は将来のエンジンで専用結果として返し、JSONの非有限数値にはしない。天井・段階変動・利用者集計は含めない。
+
+累積確率・期待値は有限個の方式そのものの定義であり、既存ダメージ等の式を複製する場所ではない。今回のスクリプトは定義を検証するだけで計算しない。
+
+残り17件は明示的なblockedである。例えばシエナ増幅・コア強化は失敗時挙動、追加オプションは既存種類除外後の再正規化・値の刻み・複数枠条件、ダメージは既存式の未確定事項や入力対応が残る。日本版パラメータがreadyでも、全機能の前提が揃ったとは扱わない。韓国参考パラメータは日本版規則の計算入力・既定値に使わない。
+
+### 生成への接続
+
+`validate_calc_parameters` の後、既存の補足処理の前に `validate_calc_rules` を実行する。パラメータは既存の原文ハッシュ・セル照合も経て読み、入力範囲が表の収録範囲内であること、失敗時挙動、費用列、出力参照、確度を検査する。取り込み件数は計算機・シミュレータ・一般式に分け、0件を許さない。`verify.py` は校正後にも同じ定義を再検証し、ready定義とblocked理由を報告する。禁止表記検査には配布前の規則JSONも含める。
+
+packed・snapshotテーブルへの規則配布、Go/TypeScriptエンジン、API、乱数上限定数、セッション、画面、案内の描画は段階4以降で扱う。この段階では既存のpacked6件・snapshot10件の契約を変えない。

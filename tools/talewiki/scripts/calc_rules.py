@@ -1,0 +1,331 @@
+"""Declarative calculation catalog validation; no formula evaluation or engine.
+
+Rules consume registry keys and existing parameter/formula sources. Publication
+and Go/TypeScript interpretation belong to the next stage.
+"""
+from collections import Counter
+from decimal import Decimal, InvalidOperation
+import json
+from pathlib import Path
+
+from calc_parameters import CONFIDENCE, default_eligible, read_parameters, safe_path
+from calc_registry import read_registry
+
+RULE_FIELDS = {
+    'id': str, 'name': str, 'registry_key': str, 'entity_refs': list,
+    'inputs': list, 'outputs': list, 'methods': list, 'prerequisites': list,
+    'status': str, 'blocked_reasons': list, 'confidence': (str, type(None)),
+    'assumption': bool, 'scope': str, 'source': list, 'chat': str,
+    'simulator_id': (str, type(None)), 'random_trials': dict, 'guidance': str,
+}
+INPUT_FIELDS = {'name': str, 'type': str, 'unit': str, 'range': dict,
+                'required': bool, 'default': type(None), 'repeated': bool}
+OUTPUT_FIELDS = {'name': str, 'type': str, 'unit': str, 'rounding': dict}
+METHOD_FIELDS = {'type': (str, type(None)), 'parameter_refs': list,
+                 'formula_refs': list, 'bindings': dict}
+METHODS = ('expectation', 'cumulative_probability', 'exclusive_draw',
+           'uniform_range', 'discount', 'level_transition', 'table_lookup',
+           'linear_expression', 'buff_composition')
+TYPES = ('integer', 'decimal', 'decimal_or_infinity', 'string', 'record', 'entity_key')
+
+
+def fields(value, schema, label):
+    if not isinstance(value, dict) or set(value) != set(schema):
+        raise ValueError(f'calc rules: unexpected/missing {label} fields')
+    for name, kind in schema.items():
+        if not isinstance(value[name], kind) or isinstance(value[name], str) and not value[name].strip():
+            raise ValueError(f'calc rules: invalid {label}.{name}')
+
+
+def strings(value, label):
+    if not isinstance(value, list) or any(not isinstance(v, str) or not v.strip() for v in value) \
+            or len(set(value)) != len(value):
+        raise ValueError(f'calc rules: invalid {label}')
+
+
+def pointer(reference, parameters):
+    """Resolve a local parameter JSON pointer without evaluating expressions."""
+    key, separator, path = reference.partition('#/')
+    if not separator or key not in parameters:
+        raise ValueError('calc rules: unresolved parameter pointer')
+    value = parameters[key]
+    try:
+        for part in path.split('/'):
+            part = part.replace('~1', '/').replace('~0', '~')
+            value = value[int(part)] if isinstance(value, list) else value[part]
+    except (ValueError, IndexError, KeyError, TypeError):
+        raise ValueError('calc rules: unresolved parameter pointer') from None
+    return value
+
+
+def walk_bindings(value):
+    if isinstance(value, dict):
+        for child in value.values():
+            yield from walk_bindings(child)
+    elif isinstance(value, list):
+        for child in value:
+            yield from walk_bindings(child)
+    elif isinstance(value, str):
+        yield value
+    elif not isinstance(value, (bool, int)):
+        raise ValueError('calc rules: unsupported binding value')
+
+
+def validate_ports(rule):
+    for name, schema in (('inputs', INPUT_FIELDS), ('outputs', OUTPUT_FIELDS)):
+        if not rule[name]:
+            raise ValueError(f'calc rules: zero {name}')
+        seen = set()
+        for port in rule[name]:
+            fields(port, schema, name)
+            if port['type'] not in TYPES or port['name'] in seen:
+                raise ValueError('calc rules: invalid/duplicate port')
+            seen.add(port['name'])
+            if name == 'inputs':
+                fields(port['range'], {'min': (int, type(None)), 'max': (int, type(None))}, 'range')
+                lo, hi = port['range']['min'], port['range']['max']
+                if isinstance(lo, bool) or isinstance(hi, bool) or lo is not None and hi is not None and lo > hi:
+                    raise ValueError('calc rules: invalid input range')
+            else:
+                rounding = port['rounding']
+                fields(rounding, {'mode': str, 'digits': (int, type(None))}, 'rounding')
+                digits = rounding['digits']
+                if rounding['mode'] not in ('half_up', 'unresolved') \
+                        or isinstance(digits, bool) or digits is not None and not 0 <= digits <= 12 \
+                        or (rounding['mode'] == 'unresolved') != (digits is None) \
+                        or rule['status'] == 'ready' and digits is None:
+                    raise ValueError('calc rules: unresolved/invalid output rounding')
+
+
+def validate_ready_method(method, rule, parameters):
+    """Check the declared operand/aggregation contracts of supported ready methods."""
+    bindings = method['bindings']
+    kind = method['type']
+    schemas = {
+        'cumulative_probability': {'probability': str, 'trials': str, 'output': str},
+        'expectation': {'distribution': str, 'probability': str, 'output': str, 'zero_probability': str},
+        'table_lookup': {'rows': str, 'from': str, 'to': str, 'interval': str, 'aggregate': list, 'outputs': list},
+        'level_transition': {'rows': str, 'from': str, 'to': str, 'interval': str, 'failure_behavior': str,
+                             'probability_field': str, 'cost_fields': dict, 'aggregate': str,
+                             'attempts_output': str, 'consume_on_failure': bool, 'discount': str},
+    }
+    if kind not in schemas:
+        raise ValueError('calc rules: ready method lacks a defined operand contract')
+    fields(bindings, schemas[kind], 'bindings')
+    if kind == 'table_lookup':
+        strings(bindings['aggregate'], 'aggregate columns')
+        strings(bindings['outputs'], 'table outputs')
+    if kind == 'level_transition':
+        fields(bindings['cost_fields'], {name: str for name in bindings['cost_fields']}, 'cost_fields')
+    if kind in ('cumulative_probability', 'expectation'):
+        expected = {'probability', 'trials', 'output'} if kind == 'cumulative_probability' else {
+            'distribution', 'probability', 'output', 'zero_probability'}
+        if method['parameter_refs'] or method['formula_refs'] or set(bindings) != expected \
+                or bindings['probability'] != 'input:probability' \
+                or kind == 'cumulative_probability' and bindings['trials'] != 'input:trial_count' \
+                or kind == 'expectation' and (bindings['distribution'] != 'geometric' or bindings['zero_probability'] != 'infinity'):
+            raise ValueError('calc rules: invalid general probability contract')
+        inputs = {p['name']: p for p in rule['inputs']}
+        p, n = inputs.get('probability', {}), inputs.get('trial_count', {})
+        if p.get('type') != 'decimal' or p.get('unit') != 'probability' \
+                or p.get('range') != {'min': 0, 'max': 1} \
+                or n.get('type') != 'integer' or n.get('unit') != 'trials' \
+                or n.get('range') != {'min': 0, 'max': None}:
+            raise ValueError('calc rules: probability input bounds/types')
+    elif kind in ('table_lookup', 'level_transition'):
+        refs = method['parameter_refs']
+        if len(refs) != 1 or method['formula_refs']:
+            raise ValueError('calc rules: ready transition needs one parameter table')
+        spec = parameters[refs[0]]
+        values = spec['values']
+        expected_kind = 'eta_growth' if kind == 'table_lookup' else 'equipment_enhancement'
+        if values['type'] != expected_kind or bindings.get('rows') != refs[0] + '#/values/rows' \
+                or bindings.get('interval') != 'from_inclusive_to_exclusive':
+            raise ValueError('calc rules: invalid transition table contract')
+        rows = pointer(bindings['rows'], parameters)
+        inputs = {p['name']: p for p in rule['inputs']}
+        for operand in ('from', 'to'):
+            name = bindings.get(operand, '').removeprefix('input:')
+            port = inputs.get(name, {})
+            if port.get('type') != 'integer' or port.get('unit') != ('level' if kind == 'table_lookup' else 'stage') \
+                    or port.get('range') != {'min': rows[0]['from'], 'max': rows[-1]['to']}:
+                raise ValueError('calc rules: transition input exceeds parameter coverage')
+        if kind == 'table_lookup':
+            expected = {'rows', 'from', 'to', 'interval', 'aggregate', 'outputs'}
+            if set(bindings) != expected or bindings['aggregate'] != bindings['outputs'] \
+                    or not bindings['aggregate'] or any(field not in r for field in bindings['aggregate'] for r in rows):
+                raise ValueError('calc rules: invalid table aggregation')
+        else:
+            expected = {'rows', 'from', 'to', 'interval', 'failure_behavior', 'probability_field',
+                        'cost_fields', 'aggregate', 'attempts_output', 'consume_on_failure', 'discount'}
+            if set(bindings) != expected or bindings['failure_behavior'] != refs[0] + '#/values/failure_behavior' \
+                    or pointer(bindings['failure_behavior'], parameters) != 'retain_level' \
+                    or bindings['aggregate'] != 'sum_geometric_expectations' \
+                    or bindings['consume_on_failure'] is not True or bindings['discount'] != 'none':
+                raise ValueError('calc rules: unknown failure/consumption/discount contract')
+            for row in rows:
+                try:
+                    p = Decimal(row[bindings['probability_field']])
+                    if not p.is_finite() or not 0 < p <= 1:
+                        raise ValueError('invalid probability')
+                    for field in bindings['cost_fields'].values():
+                        if type(row[field]) is not int or row[field] < 0:
+                            raise ValueError('invalid cost')
+                except (KeyError, TypeError, InvalidOperation, ValueError):
+                    raise ValueError('calc rules: invalid per-attempt probability/cost') from None
+    else:
+        raise ValueError('calc rules: ready method lacks a defined operand contract')
+    outputs_by_name = {p['name']: p for p in rule['outputs']}
+    if kind in ('cumulative_probability', 'expectation'):
+        port = outputs_by_name.get(bindings['output'], {})
+        expected_type = 'decimal' if kind == 'cumulative_probability' else 'decimal_or_infinity'
+        expected_unit = 'probability' if kind == 'cumulative_probability' else 'trials'
+        if port.get('type') != expected_type or port.get('unit') != expected_unit:
+            raise ValueError('calc rules: probability/expectation output type or unit')
+    if kind == 'table_lookup':
+        columns = {'experience': ('integer', 'experience'), 'seed_cost': ('integer', 'SEED'),
+                   'materials': ('record', 'items')}
+        for name in bindings['outputs']:
+            port = outputs_by_name.get(name, {})
+            if name not in columns or (port.get('type'), port.get('unit')) != columns[name]:
+                raise ValueError('calc rules: table output type or unit')
+    if kind == 'level_transition':
+        ports = {bindings['attempts_output']: 'trials',
+                 **{name: 'SEED' if field == 'seed_cost' else 'items' for name, field in bindings['cost_fields'].items()}}
+        if len(ports) != len(bindings['cost_fields']) + 1:
+            raise ValueError('calc rules: duplicate transition output')
+        for name, unit in ports.items():
+            port = outputs_by_name.get(name, {})
+            if port.get('type') != 'decimal' or port.get('unit') != unit:
+                raise ValueError('calc rules: expectation output type or unit')
+    if kind in ('table_lookup', 'level_transition'):
+        order = {'type': 'less_than_or_equal', 'left': bindings['from'], 'right': bindings['to']}
+        if not any(p['condition'] == order for p in rule['prerequisites']):
+            raise ValueError('calc rules: missing ordered transition prerequisite')
+    if kind in ('cumulative_probability', 'expectation', 'level_transition'):
+        if not any(p['condition'] == {'type': 'independent_constant_probability'} for p in rule['prerequisites']):
+            raise ValueError('calc rules: missing independence prerequisite')
+    outputs = set(outputs_by_name)
+    bound = set(bindings.get('outputs', [])) | set(bindings.get('cost_fields', {}))
+    bound.update(bindings[k] for k in ('output', 'attempts_output') if k in bindings)
+    if not bound or bound - outputs:
+        raise ValueError('calc rules: unresolved output binding')
+    return bound
+
+
+def read_rules(data_dir, root_dir):
+    data_dir = Path(data_dir)
+    entries = {r['stable_key']: r for r in read_registry(data_dir)}
+    parameters = {p['id']: p for p in read_parameters(data_dir, root_dir)}
+    formulas = {f['id'] for f in json.loads((data_dir / 'supplements/formulas/formulas.json').read_text())['formulas']}
+    catalog = json.loads((data_dir / 'calc/rules/entries.json').read_text())
+    rules = catalog.get('rules')
+    if not isinstance(rules, list) or not rules:
+        raise ValueError('calc rules: zero rules')
+    if entries.get('simulator:avatar', {}).get('status') != 'deferred' \
+            or entries.get('simulator:simstats', {}).get('status') != 'excluded':
+        raise ValueError('calc rules: avatar and aggregate statistics must remain deferred/excluded')
+    seen = set()
+    for rule in rules:
+        fields(rule, RULE_FIELDS, 'rule')
+        key = rule['registry_key']
+        entry = entries.get(key)
+        if not entry or entry['status'] != 'pending' or rule['id'] != key or key in seen:
+            raise ValueError('calc rules: invalid/duplicate/deferred/excluded registry target')
+        seen.add(key)
+        if rule['name'] != (entry['jp_name'] or key) or rule['simulator_id'] != entry['simulator_id']:
+            raise ValueError('calc rules: unconfirmed primary name or simulator reference')
+        strings(rule['entity_refs'], 'entity_refs')
+        if rule['entity_refs'] != ([entry['entity_ref']] if entry['entity_ref'] else []):
+            raise ValueError('calc rules: unresolved entity refs')
+        strings(rule['blocked_reasons'], 'blocked reasons')
+        if rule['status'] not in ('ready', 'blocked') or (rule['status'] == 'blocked') != bool(rule['blocked_reasons']) \
+                or rule['chat'] != ('blocked' if rule['status'] == 'blocked' else 'eligible_after_engine'):
+            raise ValueError('calc rules: invalid blocked/chat state')
+        if rule['confidence'] not in (*CONFIDENCE, None) \
+                or rule['status'] == 'blocked' and rule['confidence'] is not None \
+                or rule['assumption'] and rule['status'] != 'blocked':
+            raise ValueError('calc rules: unsupported confidence/assumption')
+        if rule['guidance'] not in ('simulator', 'assumption_notice', 'korean_reference_notice') \
+                or rule['assumption'] and rule['guidance'] != 'assumption_notice':
+            raise ValueError('calc rules: invalid guidance')
+        fields(rule['random_trials'], {'supported': bool, 'limit_ref': type(None), 'status': str}, 'random_trials')
+        if rule['random_trials']['status'] != ('pending_engine' if rule['random_trials']['supported'] else 'not_applicable'):
+            raise ValueError('calc rules: random trials cannot run before engine/limit wiring')
+        for prerequisite in rule['prerequisites']:
+            fields(prerequisite, {'id': str, 'status': str, 'description': str, 'condition': dict}, 'prerequisite')
+            if prerequisite['status'] not in ('required', 'unknown') or prerequisite['status'] == 'unknown' and rule['status'] == 'ready':
+                raise ValueError('calc rules: unknown ready prerequisite')
+            condition = prerequisite['condition']
+            if condition.get('type') == 'less_than_or_equal':
+                fields(condition, {'type': str, 'left': str, 'right': str}, 'condition')
+                ports = {p['name'] for p in rule['inputs']}
+                if any(not condition[k].startswith('input:') or condition[k][6:] not in ports for k in ('left', 'right')):
+                    raise ValueError('calc rules: unresolved prerequisite operand')
+            elif condition != {'type': 'independent_constant_probability'}:
+                raise ValueError('calc rules: unsupported prerequisite condition')
+        if rule['source'] != entry['source']:
+            raise ValueError('calc rules: source must reference registry evidence')
+        for source in rule['source']:
+            if source['type'] == 'existing' and not safe_path(data_dir, source['ref']).is_file():
+                raise ValueError('calc rules: missing local source')
+        validate_ports(rule)
+        if not rule['methods']:
+            raise ValueError('calc rules: zero methods')
+        bound_outputs = set()
+        used_parameters = []
+        for method in rule['methods']:
+            fields(method, METHOD_FIELDS, 'method')
+            if method['type'] not in (*METHODS, None) or method['type'] is None and rule['status'] == 'ready':
+                raise ValueError('calc rules: unknown ready method')
+            if rule['status'] == 'blocked' and method['bindings']:
+                raise ValueError('calc rules: blocked operands must remain unresolved')
+            strings(method['parameter_refs'], 'parameter refs')
+            strings(method['formula_refs'], 'formula refs')
+            if set(method['formula_refs']) - formulas or set(method['parameter_refs']) - parameters.keys():
+                raise ValueError('calc rules: unresolved formula/parameter refs')
+            for reference in method['parameter_refs']:
+                spec = parameters[reference]
+                used_parameters.append(spec)
+                if spec['region'] != 'jp':
+                    raise ValueError('calc rules: Korean references cannot be JP calculation defaults')
+                if spec['rule_id'] != key:
+                    raise ValueError('calc rules: parameter belongs to another registry target')
+                if rule['status'] == 'ready' and not default_eligible(spec):
+                    raise ValueError('calc rules: blocked parameter used by ready rule')
+            for binding in walk_bindings(method['bindings']):
+                if binding.startswith('input:') and binding[6:] not in {p['name'] for p in rule['inputs']}:
+                    raise ValueError('calc rules: unresolved input binding')
+                if '#/' in binding:
+                    if binding.split('#/')[0] not in method['parameter_refs']:
+                        raise ValueError('calc rules: undeclared parameter pointer')
+                    pointer(binding, parameters)
+            if rule['status'] == 'ready':
+                bound_outputs.update(validate_ready_method(method, rule, parameters))
+        if rule['status'] == 'ready':
+            if not rule['prerequisites'] or any(not p['required'] or p['repeated'] for p in rule['inputs']) \
+                    or bound_outputs != {p['name'] for p in rule['outputs']}:
+                raise ValueError('calc rules: incomplete ready input/output contract')
+            inherited = 'confirmed'
+            # CONFIDENCE is strongest first: retain the weakest source confidence.
+            if used_parameters:
+                inherited = max((p['confidence'] for p in used_parameters), key=CONFIDENCE.index)
+            if rule['confidence'] != inherited:
+                raise ValueError('calc rules: confidence must inherit parameter data')
+    required = {k for k, e in entries.items() if e['kind'] in ('calculator', 'simulator') and e['status'] == 'pending'}
+    required.add('term:cumulative-probability')
+    if seen != required or sum(k.startswith('calculator:') for k in seen) != 10 \
+            or sum(k.startswith('simulator:') for k in seen) != 9:
+        raise ValueError('calc rules: missing catalog coverage (10 calculators, 9 simulators, general probability)')
+    for key, entry in entries.items():
+        if entry['calc_rule_ids'] != ([key] if key in seen else []):
+            raise ValueError('calc rules: registry rule backlinks mismatch')
+    return rules
+
+
+def verify_rules(data_dir, root_dir):
+    rules = read_rules(data_dir, root_dir)
+    return {'ok': True, 'rules': len(rules), 'by_kind': dict(Counter(r['registry_key'].split(':')[0] for r in rules)),
+            'ready_definitions': [r['id'] for r in rules if r['status'] == 'ready'],
+            'blocked': {r['id']: r['blocked_reasons'] for r in rules if r['status'] == 'blocked'},
+            'engines_implemented': False}

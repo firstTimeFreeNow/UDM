@@ -37,7 +37,7 @@ CRAWL_SHA256 = "44b7ae115c52295a941005df53d4abfd1c6741e03203efebfa2ddd8c004da191
 
 # 段階宣言: (段階名, 入力, 出力, 処理スクリプト列)
 APPLY_ORDER = [
-    "validate_calc_registry", "validate_calc_parameters",
+    "validate_calc_registry", "validate_calc_parameters", "validate_calc_rules",
     "apply_kanjo_wave", "apply_encrypt_probability", "apply_talesdb_context",
     "apply_talesdb_tables", "apply_talesdb_simulators", "apply_talesdb_pages",
     "apply_talesdb_ability", "apply_talesdb_equipment", "apply_talesdb_bonus",
@@ -107,10 +107,15 @@ def ingestion_counts_from_data():
     """正データの種類別件数。0件の種類があれば生成を失敗させる。"""
     from calc_registry import read_registry
     from calc_parameters import read_parameters
+    from calc_rules import read_rules
     parameters = read_parameters(DATA, BUILD)
+    rules = read_rules(DATA, BUILD)
     counts = {"calc_registry": len(read_registry(DATA)),
               "calc_parameters_jp": sum(p["region"] == "jp" for p in parameters),
               "calc_parameters_kr_reference": sum(p["region"] == "kr_reference" for p in parameters)}
+    counts.update({"calc_rules_calculator": sum(r["registry_key"].startswith("calculator:") for r in rules),
+                   "calc_rules_simulator": sum(r["registry_key"].startswith("simulator:") for r in rules),
+                   "calc_rules_general_probability": sum(r["id"] == "term:cumulative-probability" for r in rules)})
     counts["boss_supplements_files"] = len(
         list((DATA / "supplements" / "boss").glob("*.json")))
     counts["formulas"] = len(json.loads(
