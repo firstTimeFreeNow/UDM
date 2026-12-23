@@ -88,8 +88,14 @@ def verify(knowledge_dir, ingestion_counts, data_dir=None, root_dir=None):
         result["calc_rules"] = verify_rules(data_dir or TOOL / "data", root_dir or Path(knowledge_dir).parent)
     except (ValueError, OSError, KeyError, IndexError, TypeError) as exc:
         result["calc_rules"] = {"ok": False, "error": str(exc)}
+    from calc_vectors import verify_vectors
+    try:
+        result["calc_vectors"] = verify_vectors(data_dir or TOOL / "data", root_dir or Path(knowledge_dir).parent)
+    except (ValueError, OSError, KeyError, IndexError, TypeError) as exc:
+        result["calc_vectors"] = {"ok": False, "error": str(exc)}
     result["ok"] = (result["calc_registry"]["ok"] and result["calc_parameters"]["ok"]
                     and result["calc_rules"]["ok"]
+                    and result["calc_vectors"]["ok"]
                     and not broken and not empty
                     and not zero_ingestion and expired == 0
                     and facts_without_source == 0)

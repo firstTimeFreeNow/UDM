@@ -15,10 +15,54 @@ for (const c of vectors.cases) test("calculation vector: " + c.id, async () => {
   const result = calculate(c.rule_id, c.inputs);
   assert.equal(result.status,c.status);
   assert.deepEqual(result.outputs,c.outputs);
+  if (c.status !== "ok") assert.ok(result.reasons.length > 0);
+  if (c.status === "blocked") assert.deepEqual(result.reasons,JSON.parse(document.payload).rules.find((r:any)=>r.id===c.rule_id).blocked_reasons);
   assert.equal(result.version,document.version);
   assert.equal(result.sha256,document.sha256);
   assert.equal(JSON.stringify(c.inputs),original);
   assert.deepEqual(calculate(c.rule_id,c.inputs),result);
+});
+test("cumulative probability is bounded and monotone in trials and probability", () => {
+  const calculate=createCalculationEngine(document);
+  const counts=[0,1,2,7,100,10000,1e9,Number.MAX_SAFE_INTEGER];
+  const probabilities=[0,5e-324,1e-20,1e-12,1e-8,0.01,0.25,0.5,0.99,1];
+  const previousByCount=counts.map(()=>0);
+  for (const p of probabilities) {
+    let previous=0;
+    for (const [index,n] of counts.entries()) {
+      const result=calculate("term:cumulative-probability",{probability:p,trial_count:n});
+      assert.equal(result.status,"ok");
+      const value=Number(result.outputs.cumulative_probability);
+      assert.ok(value >= previous && value >= previousByCount[index] && value <= 1);
+      previous=value; previousByCount[index]=value;
+    }
+  }
+});
+test("exact binary fractions round correctly at every supported precision, including ties", () => {
+  for (let digits=0;digits<=12;digits++) {
+    const payload=JSON.parse(document.payload);
+    payload.rules.find((r:any)=>r.id==="term:cumulative-probability").outputs[0].rounding.digits=digits;
+    const calculate=createCalculationEngine({...document,payload:JSON.stringify(payload)});
+    for (const n of [digits+1,digits+2,20]) {
+      const result=calculate("term:cumulative-probability",{probability:0.5,trial_count:n});
+      assert.equal(result.status,"ok");
+      // These operands and results are exactly representable in binary64.
+      assert.equal(result.outputs.cumulative_probability,(1-2**-n).toFixed(digits));
+    }
+  }
+});
+test("eta totals are additive across material boundaries without losing material keys", () => {
+  const calculate=createCalculationEngine(document);
+  const cuts=[1,20,21,40,41,60,61,80,81,90,91,100];
+  const totals={experience:BigInt(0),seed_cost:BigInt(0)}, materials:Record<string,bigint>={};
+  for (let i=1;i<cuts.length;i++) {
+    const result=calculate("calculator:eta",{current_level:cuts[i-1],target_level:cuts[i]});
+    assert.equal(result.status,"ok");
+    for (const key of ["experience","seed_cost"] as const) totals[key]+=BigInt(String(result.outputs[key]));
+    for (const [key,value] of Object.entries(result.outputs.materials as Record<string,string>)) materials[key]=(materials[key]||BigInt(0))+BigInt(value);
+  }
+  const entire=calculate("calculator:eta",{current_level:1,target_level:100});
+  assert.deepEqual(entire.outputs,{experience:String(totals.experience),seed_cost:String(totals.seed_cost),materials:Object.fromEntries(Object.entries(materials).map(([k,v])=>[k,String(v)]))});
 });
 test("definition hash, region and version checks reject invalid data", async () => {
   await assert.rejects(verifyCalculationDocument({...document,payload:document.payload+" "}));

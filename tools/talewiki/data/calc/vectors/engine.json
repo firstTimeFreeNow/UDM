@@ -584,6 +584,1151 @@
    "inputs": {},
    "status": "unavailable",
    "outputs": {}
+  },
+  {
+   "id": "rounding-boundary-0.0000005-2-0",
+   "rule_id": "term:cumulative-probability",
+   "inputs": {
+    "probability": 2.5000003125000775e-07,
+    "trial_count": 2
+   },
+   "status": "ok",
+   "outputs": {
+    "cumulative_probability": "0.000000",
+    "expected_trials": "3999999.50"
+   }
+  },
+  {
+   "id": "rounding-boundary-0.0000005-2-1",
+   "rule_id": "term:cumulative-probability",
+   "inputs": {
+    "probability": 2.500000312500078e-07,
+    "trial_count": 2
+   },
+   "status": "ok",
+   "outputs": {
+    "cumulative_probability": "0.000000",
+    "expected_trials": "3999999.50"
+   }
+  },
+  {
+   "id": "rounding-boundary-0.0000005-2-2",
+   "rule_id": "term:cumulative-probability",
+   "inputs": {
+    "probability": 2.5000003125000786e-07,
+    "trial_count": 2
+   },
+   "status": "ok",
+   "outputs": {
+    "cumulative_probability": "0.000001",
+    "expected_trials": "3999999.50"
+   }
+  },
+  {
+   "id": "rounding-boundary-0.0000005-7-0",
+   "rule_id": "term:cumulative-probability",
+   "inputs": {
+    "probability": 7.142858673469861e-08,
+    "trial_count": 7
+   },
+   "status": "ok",
+   "outputs": {
+    "cumulative_probability": "0.000000",
+    "expected_trials": "13999997.00"
+   }
+  },
+  {
+   "id": "rounding-boundary-0.0000005-7-1",
+   "rule_id": "term:cumulative-probability",
+   "inputs": {
+    "probability": 7.142858673469862e-08,
+    "trial_count": 7
+   },
+   "status": "ok",
+   "outputs": {
+    "cumulative_probability": "0.000001",
+    "expected_trials": "13999997.00"
+   }
+  },
+  {
+   "id": "rounding-boundary-0.0000005-7-2",
+   "rule_id": "term:cumulative-probability",
+   "inputs": {
+    "probability": 7.142858673469863e-08,
+    "trial_count": 7
+   },
+   "status": "ok",
+   "outputs": {
+    "cumulative_probability": "0.000001",
+    "expected_trials": "13999997.00"
+   }
+  },
+  {
+   "id": "rounding-boundary-0.0000005-100-0",
+   "rule_id": "term:cumulative-probability",
+   "inputs": {
+    "probability": 5.00000123750041e-09,
+    "trial_count": 100
+   },
+   "status": "ok",
+   "outputs": {
+    "cumulative_probability": "0.000000",
+    "expected_trials": "199999950.50"
+   }
+  },
+  {
+   "id": "rounding-boundary-0.0000005-100-1",
+   "rule_id": "term:cumulative-probability",
+   "inputs": {
+    "probability": 5.0000012375004106e-09,
+    "trial_count": 100
+   },
+   "status": "ok",
+   "outputs": {
+    "cumulative_probability": "0.000001",
+    "expected_trials": "199999950.50"
+   }
+  },
+  {
+   "id": "rounding-boundary-0.0000005-100-2",
+   "rule_id": "term:cumulative-probability",
+   "inputs": {
+    "probability": 5.000001237500411e-09,
+    "trial_count": 100
+   },
+   "status": "ok",
+   "outputs": {
+    "cumulative_probability": "0.000001",
+    "expected_trials": "199999950.50"
+   }
+  },
+  {
+   "id": "rounding-boundary-0.0000005-10000-0",
+   "rule_id": "term:cumulative-probability",
+   "inputs": {
+    "probability": 5.000001249875416e-11,
+    "trial_count": 10000
+   },
+   "status": "ok",
+   "outputs": {
+    "cumulative_probability": "0.000000",
+    "expected_trials": "19999995000.50"
+   }
+  },
+  {
+   "id": "rounding-boundary-0.0000005-10000-1",
+   "rule_id": "term:cumulative-probability",
+   "inputs": {
+    "probability": 5.000001249875417e-11,
+    "trial_count": 10000
+   },
+   "status": "ok",
+   "outputs": {
+    "cumulative_probability": "0.000001",
+    "expected_trials": "19999995000.50"
+   }
+  },
+  {
+   "id": "rounding-boundary-0.0000005-10000-2",
+   "rule_id": "term:cumulative-probability",
+   "inputs": {
+    "probability": 5.0000012498754175e-11,
+    "trial_count": 10000
+   },
+   "status": "ok",
+   "outputs": {
+    "cumulative_probability": "0.000001",
+    "expected_trials": "19999995000.50"
+   }
+  },
+  {
+   "id": "rounding-boundary-0.1234565-2-0",
+   "rule_id": "term:cumulative-probability",
+   "inputs": {
+    "probability": 0.06376098137281203,
+    "trial_count": 2
+   },
+   "status": "ok",
+   "outputs": {
+    "cumulative_probability": "0.123456",
+    "expected_trials": "15.68"
+   }
+  },
+  {
+   "id": "rounding-boundary-0.1234565-2-1",
+   "rule_id": "term:cumulative-probability",
+   "inputs": {
+    "probability": 0.06376098137281204,
+    "trial_count": 2
+   },
+   "status": "ok",
+   "outputs": {
+    "cumulative_probability": "0.123456",
+    "expected_trials": "15.68"
+   }
+  },
+  {
+   "id": "rounding-boundary-0.1234565-2-2",
+   "rule_id": "term:cumulative-probability",
+   "inputs": {
+    "probability": 0.06376098137281205,
+    "trial_count": 2
+   },
+   "status": "ok",
+   "outputs": {
+    "cumulative_probability": "0.123457",
+    "expected_trials": "15.68"
+   }
+  },
+  {
+   "id": "rounding-boundary-0.1234565-7-0",
+   "rule_id": "term:cumulative-probability",
+   "inputs": {
+    "probability": 0.018648067705216084,
+    "trial_count": 7
+   },
+   "status": "ok",
+   "outputs": {
+    "cumulative_probability": "0.123456",
+    "expected_trials": "53.62"
+   }
+  },
+  {
+   "id": "rounding-boundary-0.1234565-7-1",
+   "rule_id": "term:cumulative-probability",
+   "inputs": {
+    "probability": 0.018648067705216088,
+    "trial_count": 7
+   },
+   "status": "ok",
+   "outputs": {
+    "cumulative_probability": "0.123457",
+    "expected_trials": "53.62"
+   }
+  },
+  {
+   "id": "rounding-boundary-0.1234565-7-2",
+   "rule_id": "term:cumulative-probability",
+   "inputs": {
+    "probability": 0.01864806770521609,
+    "trial_count": 7
+   },
+   "status": "ok",
+   "outputs": {
+    "cumulative_probability": "0.123457",
+    "expected_trials": "53.62"
+   }
+  },
+  {
+   "id": "rounding-boundary-0.1234565-100-0",
+   "rule_id": "term:cumulative-probability",
+   "inputs": {
+    "probability": 0.0013168216948806287,
+    "trial_count": 100
+   },
+   "status": "ok",
+   "outputs": {
+    "cumulative_probability": "0.123456",
+    "expected_trials": "759.40"
+   }
+  },
+  {
+   "id": "rounding-boundary-0.1234565-100-1",
+   "rule_id": "term:cumulative-probability",
+   "inputs": {
+    "probability": 0.0013168216948806289,
+    "trial_count": 100
+   },
+   "status": "ok",
+   "outputs": {
+    "cumulative_probability": "0.123456",
+    "expected_trials": "759.40"
+   }
+  },
+  {
+   "id": "rounding-boundary-0.1234565-100-2",
+   "rule_id": "term:cumulative-probability",
+   "inputs": {
+    "probability": 0.001316821694880629,
+    "trial_count": 100
+   },
+   "status": "ok",
+   "outputs": {
+    "cumulative_probability": "0.123457",
+    "expected_trials": "759.40"
+   }
+  },
+  {
+   "id": "rounding-boundary-0.1234565-10000-0",
+   "rule_id": "term:cumulative-probability",
+   "inputs": {
+    "probability": 1.3176807849631078e-05,
+    "trial_count": 10000
+   },
+   "status": "ok",
+   "outputs": {
+    "cumulative_probability": "0.123456",
+    "expected_trials": "75890.91"
+   }
+  },
+  {
+   "id": "rounding-boundary-0.1234565-10000-1",
+   "rule_id": "term:cumulative-probability",
+   "inputs": {
+    "probability": 1.317680784963108e-05,
+    "trial_count": 10000
+   },
+   "status": "ok",
+   "outputs": {
+    "cumulative_probability": "0.123456",
+    "expected_trials": "75890.91"
+   }
+  },
+  {
+   "id": "rounding-boundary-0.1234565-10000-2",
+   "rule_id": "term:cumulative-probability",
+   "inputs": {
+    "probability": 1.3176807849631082e-05,
+    "trial_count": 10000
+   },
+   "status": "ok",
+   "outputs": {
+    "cumulative_probability": "0.123457",
+    "expected_trials": "75890.91"
+   }
+  },
+  {
+   "id": "rounding-boundary-0.4999995-2-0",
+   "rule_id": "term:cumulative-probability",
+   "inputs": {
+    "probability": 0.29289286526015024,
+    "trial_count": 2
+   },
+   "status": "ok",
+   "outputs": {
+    "cumulative_probability": "0.499999",
+    "expected_trials": "3.41"
+   }
+  },
+  {
+   "id": "rounding-boundary-0.4999995-2-1",
+   "rule_id": "term:cumulative-probability",
+   "inputs": {
+    "probability": 0.2928928652601503,
+    "trial_count": 2
+   },
+   "status": "ok",
+   "outputs": {
+    "cumulative_probability": "0.500000",
+    "expected_trials": "3.41"
+   }
+  },
+  {
+   "id": "rounding-boundary-0.4999995-2-2",
+   "rule_id": "term:cumulative-probability",
+   "inputs": {
+    "probability": 0.29289286526015035,
+    "trial_count": 2
+   },
+   "status": "ok",
+   "outputs": {
+    "cumulative_probability": "0.500000",
+    "expected_trials": "3.41"
+   }
+  },
+  {
+   "id": "rounding-boundary-0.4999995-7-0",
+   "rule_id": "term:cumulative-probability",
+   "inputs": {
+    "probability": 0.09427620634705387,
+    "trial_count": 7
+   },
+   "status": "ok",
+   "outputs": {
+    "cumulative_probability": "0.499999",
+    "expected_trials": "10.61"
+   }
+  },
+  {
+   "id": "rounding-boundary-0.4999995-7-1",
+   "rule_id": "term:cumulative-probability",
+   "inputs": {
+    "probability": 0.09427620634705389,
+    "trial_count": 7
+   },
+   "status": "ok",
+   "outputs": {
+    "cumulative_probability": "0.500000",
+    "expected_trials": "10.61"
+   }
+  },
+  {
+   "id": "rounding-boundary-0.4999995-7-2",
+   "rule_id": "term:cumulative-probability",
+   "inputs": {
+    "probability": 0.0942762063470539,
+    "trial_count": 7
+   },
+   "status": "ok",
+   "outputs": {
+    "cumulative_probability": "0.500000",
+    "expected_trials": "10.61"
+   }
+  },
+  {
+   "id": "rounding-boundary-0.4999995-100-0",
+   "rule_id": "term:cumulative-probability",
+   "inputs": {
+    "probability": 0.006907494632044059,
+    "trial_count": 100
+   },
+   "status": "ok",
+   "outputs": {
+    "cumulative_probability": "0.499999",
+    "expected_trials": "144.77"
+   }
+  },
+  {
+   "id": "rounding-boundary-0.4999995-100-1",
+   "rule_id": "term:cumulative-probability",
+   "inputs": {
+    "probability": 0.00690749463204406,
+    "trial_count": 100
+   },
+   "status": "ok",
+   "outputs": {
+    "cumulative_probability": "0.500000",
+    "expected_trials": "144.77"
+   }
+  },
+  {
+   "id": "rounding-boundary-0.4999995-100-2",
+   "rule_id": "term:cumulative-probability",
+   "inputs": {
+    "probability": 0.0069074946320440605,
+    "trial_count": 100
+   },
+   "status": "ok",
+   "outputs": {
+    "cumulative_probability": "0.500000",
+    "expected_trials": "144.77"
+   }
+  },
+  {
+   "id": "rounding-boundary-0.4999995-10000-0",
+   "rule_id": "term:cumulative-probability",
+   "inputs": {
+    "probability": 6.93122158534093e-05,
+    "trial_count": 10000
+   },
+   "status": "ok",
+   "outputs": {
+    "cumulative_probability": "0.499999",
+    "expected_trials": "14427.47"
+   }
+  },
+  {
+   "id": "rounding-boundary-0.4999995-10000-1",
+   "rule_id": "term:cumulative-probability",
+   "inputs": {
+    "probability": 6.931221585340931e-05,
+    "trial_count": 10000
+   },
+   "status": "ok",
+   "outputs": {
+    "cumulative_probability": "0.500000",
+    "expected_trials": "14427.47"
+   }
+  },
+  {
+   "id": "rounding-boundary-0.4999995-10000-2",
+   "rule_id": "term:cumulative-probability",
+   "inputs": {
+    "probability": 6.931221585340933e-05,
+    "trial_count": 10000
+   },
+   "status": "ok",
+   "outputs": {
+    "cumulative_probability": "0.500000",
+    "expected_trials": "14427.47"
+   }
+  },
+  {
+   "id": "rounding-boundary-0.9999985-2-0",
+   "rule_id": "term:cumulative-probability",
+   "inputs": {
+    "probability": 0.9987752551286083,
+    "trial_count": 2
+   },
+   "status": "ok",
+   "outputs": {
+    "cumulative_probability": "0.999998",
+    "expected_trials": "1.00"
+   }
+  },
+  {
+   "id": "rounding-boundary-0.9999985-2-1",
+   "rule_id": "term:cumulative-probability",
+   "inputs": {
+    "probability": 0.9987752551286084,
+    "trial_count": 2
+   },
+   "status": "ok",
+   "outputs": {
+    "cumulative_probability": "0.999998",
+    "expected_trials": "1.00"
+   }
+  },
+  {
+   "id": "rounding-boundary-0.9999985-2-2",
+   "rule_id": "term:cumulative-probability",
+   "inputs": {
+    "probability": 0.9987752551286085,
+    "trial_count": 2
+   },
+   "status": "ok",
+   "outputs": {
+    "cumulative_probability": "0.999999",
+    "expected_trials": "1.00"
+   }
+  },
+  {
+   "id": "rounding-boundary-0.9999985-7-0",
+   "rule_id": "term:cumulative-probability",
+   "inputs": {
+    "probability": 0.8527643299819652,
+    "trial_count": 7
+   },
+   "status": "ok",
+   "outputs": {
+    "cumulative_probability": "0.999998",
+    "expected_trials": "1.17"
+   }
+  },
+  {
+   "id": "rounding-boundary-0.9999985-7-1",
+   "rule_id": "term:cumulative-probability",
+   "inputs": {
+    "probability": 0.8527643299819653,
+    "trial_count": 7
+   },
+   "status": "ok",
+   "outputs": {
+    "cumulative_probability": "0.999998",
+    "expected_trials": "1.17"
+   }
+  },
+  {
+   "id": "rounding-boundary-0.9999985-7-2",
+   "rule_id": "term:cumulative-probability",
+   "inputs": {
+    "probability": 0.8527643299819654,
+    "trial_count": 7
+   },
+   "status": "ok",
+   "outputs": {
+    "cumulative_probability": "0.999999",
+    "expected_trials": "1.17"
+   }
+  },
+  {
+   "id": "rounding-boundary-0.9999985-100-0",
+   "rule_id": "term:cumulative-probability",
+   "inputs": {
+    "probability": 0.1254977874904093,
+    "trial_count": 100
+   },
+   "status": "ok",
+   "outputs": {
+    "cumulative_probability": "0.999998",
+    "expected_trials": "7.97"
+   }
+  },
+  {
+   "id": "rounding-boundary-0.9999985-100-1",
+   "rule_id": "term:cumulative-probability",
+   "inputs": {
+    "probability": 0.12549778749040932,
+    "trial_count": 100
+   },
+   "status": "ok",
+   "outputs": {
+    "cumulative_probability": "0.999999",
+    "expected_trials": "7.97"
+   }
+  },
+  {
+   "id": "rounding-boundary-0.9999985-100-2",
+   "rule_id": "term:cumulative-probability",
+   "inputs": {
+    "probability": 0.12549778749040935,
+    "trial_count": 100
+   },
+   "status": "ok",
+   "outputs": {
+    "cumulative_probability": "0.999999",
+    "expected_trials": "7.97"
+   }
+  },
+  {
+   "id": "rounding-boundary-0.9999985-10000-0",
+   "rule_id": "term:cumulative-probability",
+   "inputs": {
+    "probability": 0.0013401058001759568,
+    "trial_count": 10000
+   },
+   "status": "ok",
+   "outputs": {
+    "cumulative_probability": "0.999998",
+    "expected_trials": "746.21"
+   }
+  },
+  {
+   "id": "rounding-boundary-0.9999985-10000-1",
+   "rule_id": "term:cumulative-probability",
+   "inputs": {
+    "probability": 0.001340105800175957,
+    "trial_count": 10000
+   },
+   "status": "ok",
+   "outputs": {
+    "cumulative_probability": "0.999998",
+    "expected_trials": "746.21"
+   }
+  },
+  {
+   "id": "rounding-boundary-0.9999985-10000-2",
+   "rule_id": "term:cumulative-probability",
+   "inputs": {
+    "probability": 0.0013401058001759573,
+    "trial_count": 10000
+   },
+   "status": "ok",
+   "outputs": {
+    "cumulative_probability": "0.999999",
+    "expected_trials": "746.21"
+   }
+  },
+  {
+   "id": "source-eta-1-20",
+   "rule_id": "calculator:eta",
+   "inputs": {
+    "current_level": 1,
+    "target_level": 20
+   },
+   "status": "ok",
+   "outputs": {
+    "experience": "95000000000",
+    "seed_cost": "5700000000",
+    "materials": {
+     "経験の聖水": "1900",
+     "ルイナ・ラピス": "900"
+    }
+   }
+  },
+  {
+   "id": "source-eta-20-21",
+   "rule_id": "calculator:eta",
+   "inputs": {
+    "current_level": 20,
+    "target_level": 21
+   },
+   "status": "ok",
+   "outputs": {
+    "experience": "5000000000",
+    "seed_cost": "300000000",
+    "materials": {
+     "経験の聖水": "100",
+     "ルイナ・ラピス": "60",
+     "エオニス・ラピス": "1"
+    }
+   }
+  },
+  {
+   "id": "source-eta-21-40",
+   "rule_id": "calculator:eta",
+   "inputs": {
+    "current_level": 21,
+    "target_level": 40
+   },
+   "status": "ok",
+   "outputs": {
+    "experience": "95000000000",
+    "seed_cost": "5700000000",
+    "materials": {
+     "経験の聖水": "2375",
+     "ルイナ・ジェマ": "475"
+    }
+   }
+  },
+  {
+   "id": "source-eta-40-41",
+   "rule_id": "calculator:eta",
+   "inputs": {
+    "current_level": 40,
+    "target_level": 41
+   },
+   "status": "ok",
+   "outputs": {
+    "experience": "5000000000",
+    "seed_cost": "300000000",
+    "materials": {
+     "経験の聖水": "125",
+     "ルイナ・ジェマ": "25",
+     "エオニス・ラピス": "3"
+    }
+   }
+  },
+  {
+   "id": "source-eta-41-60",
+   "rule_id": "calculator:eta",
+   "inputs": {
+    "current_level": 41,
+    "target_level": 60
+   },
+   "status": "ok",
+   "outputs": {
+    "experience": "95000000000",
+    "seed_cost": "5700000000",
+    "materials": {
+     "経験の聖水": "3325",
+     "ジェネロ・ジェマ": "570"
+    }
+   }
+  },
+  {
+   "id": "source-eta-60-61",
+   "rule_id": "calculator:eta",
+   "inputs": {
+    "current_level": 60,
+    "target_level": 61
+   },
+   "status": "ok",
+   "outputs": {
+    "experience": "5000000000",
+    "seed_cost": "300000000",
+    "materials": {
+     "経験の聖水": "175",
+     "ジェネロ・ジェマ": "30",
+     "エオニス・ラピス": "3"
+    }
+   }
+  },
+  {
+   "id": "source-eta-61-80",
+   "rule_id": "calculator:eta",
+   "inputs": {
+    "current_level": 61,
+    "target_level": 80
+   },
+   "status": "ok",
+   "outputs": {
+    "experience": "190000000000",
+    "seed_cost": "11400000000",
+    "materials": {
+     "経験の聖水": "5200",
+     "ジェネロ・ジェマ": "570"
+    }
+   }
+  },
+  {
+   "id": "source-eta-80-81",
+   "rule_id": "calculator:eta",
+   "inputs": {
+    "current_level": 80,
+    "target_level": 81
+   },
+   "status": "ok",
+   "outputs": {
+    "experience": "10000000000",
+    "seed_cost": "600000000",
+    "materials": {
+     "経験の聖水": "300",
+     "ジェネロ・ジェマ": "30",
+     "エオニス・ラピス": "3"
+    }
+   }
+  },
+  {
+   "id": "source-eta-81-90",
+   "rule_id": "calculator:eta",
+   "inputs": {
+    "current_level": 81,
+    "target_level": 90
+   },
+   "status": "ok",
+   "outputs": {
+    "experience": "90000000000",
+    "seed_cost": "9000000000",
+    "materials": {
+     "経験の聖水": "4500",
+     "ジェネロ・ジェマ": "360",
+     "レイティアの枯れた花": "360"
+    }
+   }
+  },
+  {
+   "id": "source-eta-90-91",
+   "rule_id": "calculator:eta",
+   "inputs": {
+    "current_level": 90,
+    "target_level": 91
+   },
+   "status": "ok",
+   "outputs": {
+    "experience": "10000000000",
+    "seed_cost": "1000000000",
+    "materials": {
+     "経験の聖水": "500",
+     "ジェネロ・ジェマ": "40",
+     "エオニス・ラピス": "5",
+     "レイティアの枯れた花": "40",
+     "設計者の指輪": "1"
+    }
+   }
+  },
+  {
+   "id": "source-eta-91-100",
+   "rule_id": "calculator:eta",
+   "inputs": {
+    "current_level": 91,
+    "target_level": 100
+   },
+   "status": "ok",
+   "outputs": {
+    "experience": "90000000000",
+    "seed_cost": "9000000000",
+    "materials": {
+     "経験の聖水": "4500",
+     "ジェネロ・ジェマ": "360",
+     "レイティアの枯れた花": "360"
+    }
+   }
+  },
+  {
+   "id": "source-eta-total",
+   "rule_id": "calculator:eta",
+   "inputs": {
+    "current_level": 1,
+    "target_level": 100
+   },
+   "status": "ok",
+   "outputs": {
+    "experience": "690000000000",
+    "seed_cost": "49000000000",
+    "materials": {
+     "経験の聖水": "23000",
+     "ルイナ・ラピス": "960",
+     "エオニス・ラピス": "15",
+     "ルイナ・ジェマ": "500",
+     "ジェネロ・ジェマ": "1960",
+     "レイティアの枯れた花": "760",
+     "設計者の指輪": "1"
+    }
+   }
+  },
+  {
+   "id": "source-enhance-12-13",
+   "rule_id": "simulator:enhance",
+   "inputs": {
+    "current_stage": 12,
+    "target_stage": 13
+   },
+   "status": "ok",
+   "outputs": {
+    "expected_trials": "10000.00",
+    "expected_seed_cost": "93000000000.00",
+    "expected_stones": "10000.00"
+   }
+  },
+  {
+   "id": "source-enhance-13-14",
+   "rule_id": "simulator:enhance",
+   "inputs": {
+    "current_stage": 13,
+    "target_stage": 14
+   },
+   "status": "ok",
+   "outputs": {
+    "expected_trials": "11111.11",
+    "expected_seed_cost": "111944444444.44",
+    "expected_stones": "22222.22"
+   }
+  },
+  {
+   "id": "source-enhance-14-15",
+   "rule_id": "simulator:enhance",
+   "inputs": {
+    "current_stage": 14,
+    "target_stage": 15
+   },
+   "status": "ok",
+   "outputs": {
+    "expected_trials": "12500.00",
+    "expected_seed_cost": "135625000000.00",
+    "expected_stones": "37500.00"
+   }
+  },
+  {
+   "id": "source-enhance-total",
+   "rule_id": "simulator:enhance",
+   "inputs": {
+    "current_stage": 12,
+    "target_stage": 15
+   },
+   "status": "ok",
+   "outputs": {
+    "expected_trials": "33611.11",
+    "expected_seed_cost": "340569444444.44",
+    "expected_stones": "69722.22"
+   }
+  },
+  {
+   "id": "rounding-tie-or-extreme-0",
+   "rule_id": "term:cumulative-probability",
+   "inputs": {
+    "probability": 0.5,
+    "trial_count": 7
+   },
+   "status": "ok",
+   "outputs": {
+    "cumulative_probability": "0.992188",
+    "expected_trials": "2.00"
+   }
+  },
+  {
+   "id": "rounding-tie-or-extreme-1",
+   "rule_id": "term:cumulative-probability",
+   "inputs": {
+    "probability": 0.5,
+    "trial_count": 1
+   },
+   "status": "ok",
+   "outputs": {
+    "cumulative_probability": "0.500000",
+    "expected_trials": "2.00"
+   }
+  },
+  {
+   "id": "rounding-tie-or-extreme-2",
+   "rule_id": "term:cumulative-probability",
+   "inputs": {
+    "probability": 5e-07,
+    "trial_count": 1
+   },
+   "status": "ok",
+   "outputs": {
+    "cumulative_probability": "0.000001",
+    "expected_trials": "2000000.00"
+   }
+  },
+  {
+   "id": "rounding-tie-or-extreme-3",
+   "rule_id": "term:cumulative-probability",
+   "inputs": {
+    "probability": 1.5e-06,
+    "trial_count": 1
+   },
+   "status": "ok",
+   "outputs": {
+    "cumulative_probability": "0.000002",
+    "expected_trials": "666666.67"
+   }
+  },
+  {
+   "id": "rounding-tie-or-extreme-4",
+   "rule_id": "term:cumulative-probability",
+   "inputs": {
+    "probability": 5e-324,
+    "trial_count": 9007199254740991
+   },
+   "status": "ok",
+   "outputs": {
+    "cumulative_probability": "0.000000",
+    "expected_trials": "200000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000.00"
+   }
+  },
+  {
+   "id": "rounding-tie-or-extreme-5",
+   "rule_id": "term:cumulative-probability",
+   "inputs": {
+    "probability": 1e-20,
+    "trial_count": 9007199254740991
+   },
+   "status": "ok",
+   "outputs": {
+    "cumulative_probability": "0.000090",
+    "expected_trials": "100000000000000000000.00"
+   }
+  },
+  {
+   "id": "rounding-tie-or-extreme-6",
+   "rule_id": "term:cumulative-probability",
+   "inputs": {
+    "probability": 0.9999999999999999,
+    "trial_count": 9007199254740991
+   },
+   "status": "ok",
+   "outputs": {
+    "cumulative_probability": "1.000000",
+    "expected_trials": "1.00"
+   }
+  },
+  {
+   "id": "rounding-boundary-0.0000005-9007199254740991-0",
+   "rule_id": "term:cumulative-probability",
+   "inputs": {
+    "probability": 5.551116510905026e-23,
+    "trial_count": 9007199254740991
+   },
+   "status": "ok",
+   "outputs": {
+    "cumulative_probability": "0.000000",
+    "expected_trials": "18014394005881981578230.76"
+   }
+  },
+  {
+   "id": "rounding-boundary-0.0000005-9007199254740991-1",
+   "rule_id": "term:cumulative-probability",
+   "inputs": {
+    "probability": 5.551116510905027e-23,
+    "trial_count": 9007199254740991
+   },
+   "status": "ok",
+   "outputs": {
+    "cumulative_probability": "0.000001",
+    "expected_trials": "18014394005881978333046.85"
+   }
+  },
+  {
+   "id": "rounding-boundary-0.0000005-9007199254740991-2",
+   "rule_id": "term:cumulative-probability",
+   "inputs": {
+    "probability": 5.551116510905028e-23,
+    "trial_count": 9007199254740991
+   },
+   "status": "ok",
+   "outputs": {
+    "cumulative_probability": "0.000001",
+    "expected_trials": "18014394005881975087862.94"
+   }
+  },
+  {
+   "id": "rounding-boundary-0.1234565-9007199254740991-0",
+   "rule_id": "term:cumulative-probability",
+   "inputs": {
+    "probability": 1.4629291849617434e-17,
+    "trial_count": 9007199254740991
+   },
+   "status": "ok",
+   "outputs": {
+    "cumulative_probability": "0.123456",
+    "expected_trials": "68356008635247145.25"
+   }
+  },
+  {
+   "id": "rounding-boundary-0.1234565-9007199254740991-1",
+   "rule_id": "term:cumulative-probability",
+   "inputs": {
+    "probability": 1.4629291849617437e-17,
+    "trial_count": 9007199254740991
+   },
+   "status": "ok",
+   "outputs": {
+    "cumulative_probability": "0.123457",
+    "expected_trials": "68356008635247131.24"
+   }
+  },
+  {
+   "id": "rounding-boundary-0.1234565-9007199254740991-2",
+   "rule_id": "term:cumulative-probability",
+   "inputs": {
+    "probability": 1.462929184961744e-17,
+    "trial_count": 9007199254740991
+   },
+   "status": "ok",
+   "outputs": {
+    "cumulative_probability": "0.123457",
+    "expected_trials": "68356008635247117.22"
+   }
+  },
+  {
+   "id": "rounding-boundary-0.4999995-9007199254740991-0",
+   "rule_id": "term:cumulative-probability",
+   "inputs": {
+    "probability": 7.695468490891925e-17,
+    "trial_count": 9007199254740991
+   },
+   "status": "ok",
+   "outputs": {
+    "cumulative_probability": "0.499999",
+    "expected_trials": "12994660444436403.31"
+   }
+  },
+  {
+   "id": "rounding-boundary-0.4999995-9007199254740991-1",
+   "rule_id": "term:cumulative-probability",
+   "inputs": {
+    "probability": 7.695468490891926e-17,
+    "trial_count": 9007199254740991
+   },
+   "status": "ok",
+   "outputs": {
+    "cumulative_probability": "0.500000",
+    "expected_trials": "12994660444436401.62"
+   }
+  },
+  {
+   "id": "rounding-boundary-0.4999995-9007199254740991-2",
+   "rule_id": "term:cumulative-probability",
+   "inputs": {
+    "probability": 7.695468490891927e-17,
+    "trial_count": 9007199254740991
+   },
+   "status": "ok",
+   "outputs": {
+    "cumulative_probability": "0.500000",
+    "expected_trials": "12994660444436399.93"
+   }
+  },
+  {
+   "id": "rounding-boundary-0.9999985-9007199254740991-0",
+   "rule_id": "term:cumulative-probability",
+   "inputs": {
+    "probability": 1.4888141219700056e-15,
+    "trial_count": 9007199254740991
+   },
+   "status": "ok",
+   "outputs": {
+    "cumulative_probability": "0.999998",
+    "expected_trials": "671675520297184.89"
+   }
+  },
+  {
+   "id": "rounding-boundary-0.9999985-9007199254740991-1",
+   "rule_id": "term:cumulative-probability",
+   "inputs": {
+    "probability": 1.4888141219700058e-15,
+    "trial_count": 9007199254740991
+   },
+   "status": "ok",
+   "outputs": {
+    "cumulative_probability": "0.999998",
+    "expected_trials": "671675520297184.80"
+   }
+  },
+  {
+   "id": "rounding-boundary-0.9999985-9007199254740991-2",
+   "rule_id": "term:cumulative-probability",
+   "inputs": {
+    "probability": 1.488814121970006e-15,
+    "trial_count": 9007199254740991
+   },
+   "status": "ok",
+   "outputs": {
+    "cumulative_probability": "0.999999",
+    "expected_trials": "671675520297184.71"
+   }
   }
  ]
 }

@@ -19,6 +19,9 @@ DATA = ROOT / "tools/talewiki/data"
 
 class CalcRegistryTest(unittest.TestCase):
     def setUp(self):
+        vectors = mock.patch("calc_vectors.verify_vectors", return_value={"ok": True})
+        vectors.start()
+        self.addCleanup(vectors.stop)
         rules = mock.patch("calc_rules.verify_rules", return_value={"ok": True})
         rules.start()
         self.addCleanup(rules.stop)
