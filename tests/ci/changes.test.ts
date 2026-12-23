@@ -37,3 +37,9 @@ test('snapshot versions, generation and ingestion tests run tooling checks', () 
     assert.deepEqual(affectedTargets([path]), {...none, tooling:true});
   }
 });
+
+test('Terraform definitions, lock files and orchestration run tooling checks', () => {
+  for (const path of ['infra/terraform/udm/main.tf', 'infra/terraform/bootstrap/.terraform.lock.hcl', 'tools/terraform/ci.py', 'tests/terraform/test_ci.py']) {
+    assert.deepEqual(affectedTargets([path]), {...none, tooling:true});
+  }
+});
