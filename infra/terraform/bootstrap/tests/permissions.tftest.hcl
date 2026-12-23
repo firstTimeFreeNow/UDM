@@ -6,7 +6,7 @@ run "permissions_and_trust_boundaries" {
   assert {
     condition = alltrue([
       for permission in google_project_iam_custom_role.terraform["plan"].permissions :
-      endswith(permission, ".get") || endswith(permission, ".getIamPolicy") || permission == "serviceusage.services.use"
+      endswith(permission, ".get") || endswith(permission, ".getIamPolicy") || permission == "serviceusage.services.use" || permission == "iam.workloadIdentityPools.getAttestationRules"
     ])
     error_message = "The planner must have only infrastructure metadata read permissions."
   }

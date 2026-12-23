@@ -6,6 +6,7 @@ locals {
     "firebase.projects.get", "firebase.clients.get",
     "iam.roles.get", "iam.serviceAccounts.get", "iam.serviceAccounts.getIamPolicy",
     "iam.workloadIdentityPools.get", "iam.workloadIdentityPoolProviders.get",
+    "iam.workloadIdentityPools.getAttestationRules",
     "resourcemanager.projects.get", "resourcemanager.projects.getIamPolicy",
     "secretmanager.secrets.get", "secretmanager.secrets.getIamPolicy",
     "storage.buckets.get", "storage.buckets.getIamPolicy",

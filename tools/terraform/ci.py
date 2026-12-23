@@ -30,10 +30,11 @@ def run(arguments, directory, *, accepted=(0,)):
 
 
 def summary(root, mode, result, *, changed=False):
+    status = "changes" if changed else "no changes"
+    print(f"Terraform {mode}: {root}: {status}", flush=True)
     destination = os.environ.get("GITHUB_STEP_SUMMARY")
     if not destination:
         return
-    status = "changes" if changed else "no changes"
     text = (f"## Terraform {mode}: {root}\n\n"
             f"Commit: `{os.environ.get('GITHUB_SHA', 'local')}`\n\n"
             f"Result: **{status}**\n\n")
