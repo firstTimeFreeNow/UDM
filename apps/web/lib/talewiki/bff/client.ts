@@ -556,9 +556,19 @@ export function normalizeViewResponse(body: unknown): BffViewResponse {
   const sources = (Array.isArray(body.sources) ? body.sources : [])
     .map(normalizeSource)
     .filter((source): source is BffSource => source !== null);
+  const simulatorGuidance = (Array.isArray(body.simulatorGuidance) ? body.simulatorGuidance : [])
+    .filter(isRecord)
+    .map((item) => ({
+      ruleId: str(item.ruleId) ?? "",
+      simulatorId: str(item.simulatorId) ?? "",
+      failureBehavior: str(item.failureBehavior),
+      failureStatement: str(item.failureStatement),
+    }))
+    .filter((item) => item.ruleId && item.simulatorId);
   return {
     datasetVersion: str(body.datasetVersion),
     entity,
+    simulatorGuidance,
     sections: normalizeSections(body.document, {
       entities: new Map(related.map((item) => [item.id, item])),
       sources: new Map(sources.map((source) => [source.id, source])),

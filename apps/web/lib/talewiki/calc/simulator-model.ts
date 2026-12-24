@@ -34,6 +34,7 @@ export type SimulatorRule = {
   inputs: SimulatorPort[];
   outputs: SimulatorPort[];
   assumption: boolean;
+  requiresEquipment: boolean;
 };
 
 export type SimulatorCatalog = {
@@ -43,6 +44,15 @@ export type SimulatorCatalog = {
 };
 
 const EXCLUDED_SIMULATOR_IDS = new Set(["avatar", "simstats"]);
+const RULE_LABELS: Record<string, string> = {
+  "calculator:equipment": "装備材料", "calculator:inherit": "継承書", "calculator:encrypt": "インクリプト最適化",
+  "calculator:weapon": "武器強化ダメージ", "calculator:eta": "エタ", "calculator:damage": "係数・ダメージ",
+  "calculator:hit": "命中", "calculator:onekill": "狩場1キル", "calculator:exp": "経験値バフ", "calculator:rare": "レアバフ",
+  "simulator:redistribution": "ステータス再配分", "simulator:encrypt": "インクリプト", "simulator:core": "コア強化",
+  "simulator:relic": "神鳥レリック", "simulator:enhance": "装備強化", "simulator:siena": "シエナのオーラ増幅",
+  "simulator:sienaaura": "シエナのオーラ追加オプション", "simulator:hammer": "エイラのハンマー",
+  "simulator:kit": "トゥートゥー箱", "term:cumulative-probability": "累積確率の一般式",
+};
 
 function isRecord(value: unknown): value is Record<string, unknown> {
   return Boolean(value) && typeof value === "object" && !Array.isArray(value);
@@ -91,12 +101,13 @@ export function parseSimulatorCatalog(document: CalculationDocument): SimulatorC
       continue;
     }
     const jpName = entry && typeof entry.jp_name === "string" && entry.jp_name ? entry.jp_name : null;
+    const label = entry ? text(entry.label) : "";
     const ruleName = text(raw.name);
-    const nameUnconfirmed = !jpName && (!ruleName || ruleName === raw.id);
+    const nameUnconfirmed = !jpName;
     const prefix = raw.id.split(":")[0];
     rules.push({
       id: raw.id,
-      displayName: jpName ?? (nameUnconfirmed ? raw.id : ruleName),
+      displayName: jpName ?? RULE_LABELS[raw.id] ?? label ?? (ruleName && ruleName !== raw.id ? ruleName : "名称未確定の計算"),
       nameUnconfirmed,
       kind: prefix === "calculator" || prefix === "simulator" || prefix === "term" ? prefix : "other",
       status: text(raw.status),
@@ -108,6 +119,7 @@ export function parseSimulatorCatalog(document: CalculationDocument): SimulatorC
       inputs: ports(raw.inputs),
       outputs: ports(raw.outputs),
       assumption: raw.assumption === true,
+      requiresEquipment: Array.isArray(raw.methods) && raw.methods.some((m) => isRecord(m) && Array.isArray(m.parameter_refs) && m.parameter_refs.includes("jp:equipment-enhancement")),
     });
   }
   return { version: document.version, sha256: document.sha256, rules };
@@ -115,18 +127,47 @@ export function parseSimulatorCatalog(document: CalculationDocument): SimulatorC
 
 /** Inputs the current engine contract can accept from a plain form. */
 export function unsupportedInputs(rule: SimulatorRule): SimulatorPort[] {
-  return rule.inputs.filter((port) => !["integer", "decimal"].includes(port.type) || port.repeated);
+  return rule.inputs.filter((port) => !["integer", "decimal", "string"].includes(port.type));
 }
 
+const PORT_LABELS: Record<string, string> = {
+  current_stage: "現在の段階", target_stage: "目標の段階", current_level: "現在のレベル", target_level: "目標のレベル",
+  probability: "成功確率", trial_count: "試行回数", mode: "インクリの種類（0=ビアヌ、1=エタ）",
+  current_successes: "現在成功済みの回数", target_option: "対象オプション", existing_options: "既存オプション（空欄可）",
+  buffs: "バフ名（読点・改行区切り）", final_dex: "最終DEX", hit_correction: "命中補正合計",
+  dungeon_category: "ダンジョン区分（0=マーキュリアル／アビス、1=その他）", core_class: "コア区分（0=火力、1=補助）",
+  expected_trials: "期待試行回数", expected_seed_cost: "期待SEED費用", expected_powder: "期待粉消費量",
+  expected_souls: "期待職人の魂消費量", expected_crystals: "期待結晶消費量", expected_stones: "期待強化石消費量",
+  success_probability: "成功確率", cumulative_probability: "累積成功確率", appearance_probability: "出現確率",
+  multiplier: "合成倍率", hit_value: "命中値", experience: "経験値", seed_cost: "SEED費用", materials: "材料",
+};
+const UNIT_LABELS: Record<string, string> = {
+  stage: "段階", level: "レベル", trials: "回", probability: "確率", SEED: "SEED", items: "個",
+  multiplier: "倍", hit: "命中", DEX: "DEX", successes: "回", name: "名称", option: "オプション", buff: "バフ",
+  mode: "区分", category: "区分", class: "区分", experience: "経験値",
+};
+export function portLabel(port: SimulatorPort): string { return PORT_LABELS[port.name] ?? "入力項目"; }
+export function unitLabel(unit: string): string { return UNIT_LABELS[unit] ?? ""; }
+
 export type CoercedInputs =
-  | { ok: true; values: Record<string, number> }
+  | { ok: true; values: Record<string, number | string | string[]> }
   | { ok: false; errors: Record<string, string> };
 
 export function coerceInputs(rule: SimulatorRule, raw: Record<string, string>): CoercedInputs {
-  const values: Record<string, number> = {};
+  const values: Record<string, number | string | string[]> = {};
   const errors: Record<string, string> = {};
   for (const port of rule.inputs) {
     const value = (raw[port.name] ?? "").trim();
+    if (port.type === "string") {
+      if (port.repeated) {
+        values[port.name] = value ? value.split(/[、,\n]/).map((v) => v.trim()).filter(Boolean) : [];
+      } else if (!value) {
+        if (port.required) errors[port.name] = "必須項目です。";
+      } else {
+        values[port.name] = value;
+      }
+      continue;
+    }
     if (!value) {
       if (port.required) errors[port.name] = "必須項目です。";
       continue;

@@ -351,6 +351,7 @@ SELECT coalesce((SELECT version FROM talewiki_active.dataset_meta LIMIT 1), ''),
        coalesce((SELECT array_agg(category_path ORDER BY sort_order, category_path)
                  FROM talewiki_active.entity_categories WHERE entity_id = e.id), '{}'),
        vp.document,
+       coalesce(e.attributes->'simulator_guidance', '[]'::jsonb),
        coalesce((SELECT json_agg(rel ORDER BY rel->>'title') FROM (
            SELECT jsonb_build_object(
                'id', other.stable_key, 'type', other.type, 'slug', other.slug,
@@ -385,11 +386,11 @@ WHERE e.type = $1 AND e.slug = $2 AND e.visibility IN ('public','search_only')`
 	var v knowledge.ViewData
 	var description string
 	var document []byte
-	var relatedJSON, sourcesJSON []byte
+	var relatedJSON, sourcesJSON, guidanceJSON []byte
 	err := s.reads.QueryRow(ctx, q, entityType, slug).Scan(
 		&v.DatasetVersion, &v.Entity.ID, &v.Entity.Type, &v.Entity.Slug, &v.Entity.Title,
 		&v.Entity.Summary, &v.Entity.Freshness, &v.Entity.Reach, &description,
-		&v.Entity.Categories, &document, &relatedJSON, &sourcesJSON)
+		&v.Entity.Categories, &document, &guidanceJSON, &relatedJSON, &sourcesJSON)
 	if err == pgx.ErrNoRows {
 		return nil, nil
 	}
@@ -403,6 +404,8 @@ WHERE e.type = $1 AND e.slug = $2 AND e.visibility IN ('public','search_only')`
 	v.Sources = []knowledge.Source{}
 	_ = json.Unmarshal(relatedJSON, &v.Related)
 	_ = json.Unmarshal(sourcesJSON, &v.Sources)
+	v.SimulatorGuidance = []knowledge.SimulatorGuidance{}
+	_ = json.Unmarshal(guidanceJSON, &v.SimulatorGuidance)
 	for i := range v.Related {
 		if v.Related[i].Categories == nil {
 			v.Related[i].Categories = []string{}

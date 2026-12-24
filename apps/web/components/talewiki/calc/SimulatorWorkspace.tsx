@@ -9,7 +9,9 @@ import {
   formatOutputValue,
   needsEquipmentContext,
   parseSimulatorCatalog,
+  portLabel,
   resultReasonLines,
+  unitLabel,
   unsupportedInputs,
   type SimulatorCatalog,
   type SimulatorRule,
@@ -50,8 +52,19 @@ export default function SimulatorWorkspace() {
         }
         const catalog = parseSimulatorCatalog(document);
         setState({ kind: "ready", catalog, calculate: createCalculationEngine(document) });
-        const requested = new URLSearchParams(window.location.search).get("rule");
-        setSelectedId(catalog.rules.some((rule) => rule.id === requested) ? requested : (catalog.rules[0]?.id ?? null));
+        const params = new URLSearchParams(window.location.search);
+        const requested = params.get("rule");
+        const initial = catalog.rules.some((rule) => rule.id === requested) ? requested : (catalog.rules[0]?.id ?? null);
+        setSelectedId(initial);
+        const rule = catalog.rules.find((candidate) => candidate.id === initial);
+        if (rule) {
+          const inputs: Record<string, string> = {};
+          for (const port of rule.inputs) {
+            const value = params.get(port.name);
+            if (value !== null) inputs[port.name] = value;
+          }
+          setRawInputs(inputs);
+        }
       })
       .catch(() => {
         if (!cancelled) setState({ kind: "error" });
@@ -170,7 +183,7 @@ export default function SimulatorWorkspace() {
           ) : (
             <>
               <h2>{rule.displayName}</h2>
-              {rule.nameUnconfirmed ? <p className={styles.meta}>日本版正式名称は未確定のため、登録キーで表示しています。</p> : null}
+              {rule.nameUnconfirmed ? <p className={styles.meta}>日本版正式名称は未確定のため、作業用名称で表示しています。</p> : null}
               {rule.scope ? <p>{rule.scope}</p> : null}
               {rule.assumption ? <p className={styles.notice}>この方式は公式式ではなく、仮定に基づくものです。</p> : null}
 
@@ -185,7 +198,7 @@ export default function SimulatorWorkspace() {
                 <div className={styles.notice} role="status">
                   <p>次の入力形式は現在の計算エンジン契約では扱えないため、画面から計算できません。</p>
                   <ul>
-                    {unsupported.map((port) => <li key={port.name}>{port.name}（{port.type}）</li>)}
+                    {unsupported.map((port) => <li key={port.name}>{portLabel(port)}</li>)}
                   </ul>
                 </div>
               ) : (
@@ -198,36 +211,36 @@ export default function SimulatorWorkspace() {
                   {rule.inputs.map((port) => (
                     <label key={port.name} className={styles.field}>
                       <span>
-                        {port.name}
-                        {port.unit ? `（${port.unit}）` : ""}
+                        {portLabel(port)}
+                        {unitLabel(port.unit) ? `（${unitLabel(port.unit)}）` : ""}
                         {port.required ? " ※必須" : ""}
                         {port.range?.min != null || port.range?.max != null
                           ? ` ${port.range.min ?? "−∞"}〜${port.range.max ?? "∞"}`
                           : ""}
                       </span>
                       <input
-                        inputMode="decimal"
+                        inputMode={port.type === "string" ? "text" : "decimal"}
                         step={port.type === "integer" ? 1 : "any"}
                         min={port.range?.min ?? undefined}
                         max={port.range?.max ?? undefined}
                         required={port.required}
                         value={rawInputs[port.name] ?? ""}
-                        onChange={(event) => setRawInputs((current) => ({ ...current, [port.name]: event.target.value }))}
+                        onChange={(event) => { setResult(null); setRawInputs((current) => ({ ...current, [port.name]: event.target.value })); }}
                         aria-invalid={Boolean(fieldErrors[port.name])}
                       />
                       {fieldErrors[port.name] ? <span className={styles.error}>{fieldErrors[port.name]}</span> : null}
                     </label>
                   ))}
 
-                  {needsEquipmentContext(result) ? (
+                  {rule.requiresEquipment || needsEquipmentContext(result) ? (
                     <>
                       <label className={styles.field}>
                         <span>対象装備の部位 ※必須</span>
-                        <input value={equipmentSlot} onChange={(event) => setEquipmentSlot(event.target.value)} required />
+                        <input value={equipmentSlot} onChange={(event) => { setResult(null); setEquipmentSlot(event.target.value); }} required />
                       </label>
                       <label className={styles.field}>
                         <span>対象装備のレベル ※必須</span>
-                        <input inputMode="numeric" step={1} min={1} value={equipmentLevel} onChange={(event) => setEquipmentLevel(event.target.value)} required />
+                        <input inputMode="numeric" step={1} min={1} value={equipmentLevel} onChange={(event) => { setResult(null); setEquipmentLevel(event.target.value); }} required />
                       </label>
                     </>
                   ) : null}
@@ -243,7 +256,7 @@ export default function SimulatorWorkspace() {
                     <dl>
                       {rule.outputs.map((port) => (
                         <div key={port.name}>
-                          <dt>{port.name}{port.unit ? `（${port.unit}）` : ""}</dt>
+                          <dt>{portLabel(port)}{unitLabel(port.unit) ? `（${unitLabel(port.unit)}）` : ""}</dt>
                           <dd>{formatOutputValue(result.outputs[port.name])}</dd>
                         </div>
                       ))}

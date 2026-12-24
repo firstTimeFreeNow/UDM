@@ -422,10 +422,33 @@ def payload(spec):
     return {**spec, "eligible_for_default": default_eligible(spec)}
 
 
+def simulator_guidance(data_dir, specs):
+    """Guidance lives in entity attributes, not in view document blocks."""
+    registry = {r["stable_key"]: r for r in read_registry(data_dir)}
+    guidance = {}
+    for spec in specs:
+        if spec["region"] != "jp":
+            continue
+        entry = registry.get(spec["rule_id"], {})
+        simulator_id = entry.get("simulator_id")
+        if not simulator_id:
+            continue
+        for key in spec["entity_refs"]:
+            item = {"ruleId": spec["rule_id"], "simulatorId": simulator_id}
+            if spec["values"].get("failure_behavior") == "retain_level":
+                item["failureBehavior"] = "retain_level"
+                item["failureStatement"] = "失敗しても段階は維持されます。"
+            items = guidance.setdefault(key, [])
+            if item not in items:
+                items.append(item)
+    return guidance
+
+
 def apply_parameters(data_dir, knowledge_dir, root_dir):
     specs = read_parameters(data_dir, root_dir)
     docs = documents(knowledge_dir)
     wanted = {}
+    guidance = simulator_guidance(data_dir, specs)
     for spec in specs:
         for key in spec["entity_refs"]:
             if key not in docs:
@@ -435,12 +458,17 @@ def apply_parameters(data_dir, knowledge_dir, root_dir):
     # Replace, including removed bindings; never let a previous generation linger.
     for key, doc in docs.items():
         attrs = doc.entity.get("attributes", {})
-        if key not in wanted and "calc_parameters" not in attrs:
+        if key not in wanted and "calc_parameters" not in attrs and "simulator_guidance" not in attrs:
             continue
         if key in wanted:
             doc.entity.setdefault("attributes", {})["calc_parameters"] = wanted[key]
+            if guidance.get(key):
+                doc.entity["attributes"]["simulator_guidance"] = guidance[key]
+            else:
+                doc.entity["attributes"].pop("simulator_guidance", None)
         else:
-            del attrs["calc_parameters"]
+            attrs.pop("calc_parameters", None)
+            attrs.pop("simulator_guidance", None)
         doc.path.write_text(json.dumps(doc.doc, ensure_ascii=False, indent=1), encoding="utf-8")
     return {"calc_parameters_matched": sum(len(v) for v in wanted.values()),
             "parameter_sets": len(specs), "entities_matched": len(wanted)}
@@ -456,10 +484,14 @@ def verify_parameters(data_dir, knowledge_dir, root_dir):
                 raise ValueError(f"calc parameters: unresolved entity {key}")
             if spec["region"] == "jp":
                 wanted.setdefault(key, []).append(payload(spec))
+    guidance = simulator_guidance(data_dir, specs)
     for key, doc in docs.items():
         actual = doc.entity.get("attributes", {}).get("calc_parameters", [])
         if canonical_json(actual) != canonical_json(wanted.get(key, [])):
             raise ValueError(f"calc parameters: missing/changed/Korean entity values {key}")
+        actual_guidance = doc.entity.get("attributes", {}).get("simulator_guidance", [])
+        if canonical_json(actual_guidance) != canonical_json(guidance.get(key, [])):
+            raise ValueError(f"calc parameters: missing/changed simulator guidance {key}")
     return {"ok": True, "parameter_sets": len(specs),
             "by_region": dict(Counter(s["region"] for s in specs)),
             "blocked": [s["id"] for s in specs if s["status"] == "blocked"],

@@ -481,13 +481,6 @@
    "outputs": {}
   },
   {
-   "id": "blocked-simulator:encrypt",
-   "rule_id": "simulator:encrypt",
-   "inputs": {},
-   "status": "blocked",
-   "outputs": {}
-  },
-  {
    "id": "blocked-calculator:weapon",
    "rule_id": "calculator:weapon",
    "inputs": {},
@@ -502,29 +495,8 @@
    "outputs": {}
   },
   {
-   "id": "blocked-calculator:hit",
-   "rule_id": "calculator:hit",
-   "inputs": {},
-   "status": "blocked",
-   "outputs": {}
-  },
-  {
    "id": "blocked-calculator:onekill",
    "rule_id": "calculator:onekill",
-   "inputs": {},
-   "status": "blocked",
-   "outputs": {}
-  },
-  {
-   "id": "blocked-calculator:exp",
-   "rule_id": "calculator:exp",
-   "inputs": {},
-   "status": "blocked",
-   "outputs": {}
-  },
-  {
-   "id": "blocked-calculator:rare",
-   "rule_id": "calculator:rare",
    "inputs": {},
    "status": "blocked",
    "outputs": {}
@@ -537,29 +509,8 @@
    "outputs": {}
   },
   {
-   "id": "blocked-simulator:core",
-   "rule_id": "simulator:core",
-   "inputs": {},
-   "status": "blocked",
-   "outputs": {}
-  },
-  {
    "id": "blocked-simulator:relic",
    "rule_id": "simulator:relic",
-   "inputs": {},
-   "status": "blocked",
-   "outputs": {}
-  },
-  {
-   "id": "blocked-simulator:siena",
-   "rule_id": "simulator:siena",
-   "inputs": {},
-   "status": "blocked",
-   "outputs": {}
-  },
-  {
-   "id": "blocked-simulator:sienaaura",
-   "rule_id": "simulator:sienaaura",
    "inputs": {},
    "status": "blocked",
    "outputs": {}
@@ -1728,6 +1679,170 @@
    "outputs": {
     "cumulative_probability": "0.999999",
     "expected_trials": "671675520297184.71"
+   }
+  },
+  {
+   "id": "siena-0-3",
+   "rule_id": "simulator:siena",
+   "inputs": {
+    "current_stage": 0,
+    "target_stage": 3
+   },
+   "status": "ok",
+   "outputs": {
+    "expected_trials": "3.92",
+    "expected_seed_cost": "439166666.67",
+    "expected_powder": "48.33",
+    "expected_souls": "0.00"
+   }
+  },
+  {
+   "id": "siena-9-10",
+   "rule_id": "simulator:siena",
+   "inputs": {
+    "current_stage": 9,
+    "target_stage": 10
+   },
+   "status": "ok",
+   "outputs": {
+    "expected_trials": "200.00",
+    "expected_seed_cost": "91078732800.00",
+    "expected_powder": "23800.00",
+    "expected_souls": "600.00"
+   }
+  },
+  {
+   "id": "core-attack-other-0-4",
+   "rule_id": "simulator:core",
+   "inputs": {
+    "current_stage": 0,
+    "target_stage": 4,
+    "dungeon_category": 1,
+    "core_class": 0
+   },
+   "status": "ok",
+   "outputs": {
+    "expected_trials": "9.43",
+    "expected_seed_cost": "57357142.86",
+    "expected_powder": "298.57",
+    "expected_crystals": "0.00"
+   }
+  },
+  {
+   "id": "core-auxiliary-mercurial-20-24",
+   "rule_id": "simulator:core",
+   "inputs": {
+    "current_stage": 20,
+    "target_stage": 24,
+    "dungeon_category": 0,
+    "core_class": 1
+   },
+   "status": "ok",
+   "outputs": {
+    "expected_trials": "80.00",
+    "expected_seed_cost": "750000000.00",
+    "expected_powder": "11100.00",
+    "expected_crystals": "160.00"
+   }
+  },
+  {
+   "id": "encrypt-vianu-5-10",
+   "rule_id": "simulator:encrypt",
+   "inputs": {
+    "mode": 0,
+    "current_successes": 5,
+    "trial_count": 10
+   },
+   "status": "ok",
+   "outputs": {
+    "success_probability": "0.000450",
+    "cumulative_probability": "0.004491",
+    "expected_trials": "2222.22"
+   }
+  },
+  {
+   "id": "encrypt-vianu-12-100",
+   "rule_id": "simulator:encrypt",
+   "inputs": {
+    "mode": 0,
+    "current_successes": 12,
+    "trial_count": 100
+   },
+   "status": "ok",
+   "outputs": {
+    "success_probability": "0.000100",
+    "cumulative_probability": "0.009951",
+    "expected_trials": "10000.00"
+   }
+  },
+  {
+   "id": "encrypt-eta-0-10",
+   "rule_id": "simulator:encrypt",
+   "inputs": {
+    "mode": 1,
+    "current_successes": 0,
+    "trial_count": 10
+   },
+   "status": "ok",
+   "outputs": {
+    "success_probability": "0.010000",
+    "cumulative_probability": "0.095618",
+    "expected_trials": "100.00"
+   }
+  },
+  {
+   "id": "sienaaura-attack-100",
+   "rule_id": "simulator:sienaaura",
+   "inputs": {
+    "target_option": "攻撃力増加",
+    "existing_options": [],
+    "trial_count": 100
+   },
+   "status": "ok",
+   "outputs": {
+    "appearance_probability": "0.013700",
+    "cumulative_probability": "0.748288",
+    "expected_trials": "72.99"
+   }
+  },
+  {
+   "id": "exp-buffs-category-a",
+   "rule_id": "calculator:exp",
+   "inputs": {
+    "buffs": [
+     "修練の石（覚醒）",
+     "ハゼのブローチ"
+    ]
+   },
+   "status": "ok",
+   "outputs": {
+    "multiplier": "2.5000"
+   }
+  },
+  {
+   "id": "rare-buffs-category-a",
+   "rule_id": "calculator:rare",
+   "inputs": {
+    "buffs": [
+     "幸運の紋章",
+     "ハゼのブローチ"
+    ]
+   },
+   "status": "ok",
+   "outputs": {
+    "multiplier": "2.3000"
+   }
+  },
+  {
+   "id": "hit-value",
+   "rule_id": "calculator:hit",
+   "inputs": {
+    "final_dex": 1000,
+    "hit_correction": 250
+   },
+   "status": "ok",
+   "outputs": {
+    "hit_value": "1250"
    }
   }
  ]

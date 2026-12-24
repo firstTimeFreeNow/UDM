@@ -96,7 +96,7 @@ export function BffArticle({ type, slug }: { type: string | null; slug: string |
     );
   }
 
-  const { entity, sections, related, sources } = state.view;
+  const { entity, sections, related, sources, simulatorGuidance } = state.view;
   const categoryLabels = entity.categories
     .map(categoryLabel)
     .filter((label): label is string => Boolean(label));
@@ -127,6 +127,22 @@ export function BffArticle({ type, slug }: { type: string | null; slug: string |
       </p>
 
       {entity.summary ? <p className={styles.docSummary}>{entity.summary}</p> : null}
+
+      {simulatorGuidance.length > 0 ? (
+        <section className={styles.related} aria-label="シミュレータ">
+          <h2 className={styles.relatedTitle}>シミュレータ</h2>
+          <ul className={styles.relatedList}>
+            {simulatorGuidance.map((item) => (
+              <li key={item.ruleId}>
+                <Link href={`/talewiki/simulator/?rule=${encodeURIComponent(item.ruleId)}`}>
+                  条件を変えて試す
+                </Link>
+                {item.failureStatement ? <span>（{item.failureStatement}）</span> : null}
+              </li>
+            ))}
+          </ul>
+        </section>
+      ) : null}
 
       <DocumentRenderer sections={sections} />
 
