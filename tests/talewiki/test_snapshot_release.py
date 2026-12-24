@@ -26,6 +26,22 @@ TAG = "snapshot/v0.0.1"
 
 
 class ReleaseTest(unittest.TestCase):
+    def packed_inputs(self, work):
+        from packed_artifact import LEGACY_FILES
+        source = work / "packed-source"
+        source.mkdir()
+        for name in LEGACY_FILES:
+            path = source / name
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_text(name)
+        release.deterministic_archive(source, work / "packed.tar.gz")
+        snapshot = work / "build/snapshot"
+        snapshot.parent.mkdir()
+        shutil.copytree(FIXTURE, snapshot)
+        manifest, _ = load_snapshot(snapshot)
+        manifest.update(dataset_version="0.0.1", release={"tag": TAG, "sha": SHA})
+        (snapshot / "manifest.json").write_text(json.dumps(manifest))
+
     def test_context_and_invalid_release_inputs(self):
         self.assertEqual(release.release_context(TAG, SHA)["snapshot_url"],
                          "gs://udm-talewiki-snapshots/snapshots/0.0.1/talewiki-snapshot.tar.gz")
@@ -147,6 +163,7 @@ class ReleaseTest(unittest.TestCase):
         for skipped in (False, True):
             with tempfile.TemporaryDirectory() as tmp:
                 work = Path(tmp)
+                self.packed_inputs(work)
                 result = {"ok": True, "dry_run": False, "skipped": skipped,
                           "dataset_version": "0.0.1", "active_dataset_version": "old" if skipped else "0.0.1",
                           "active_snapshot_url": "gs://udm-talewiki-snapshots/snapshots/old/archive",
@@ -172,6 +189,7 @@ class ReleaseTest(unittest.TestCase):
         for mismatch in (False, True):
             with tempfile.TemporaryDirectory() as tmp:
                 work = Path(tmp)
+                self.packed_inputs(work)
                 result = {"ok": True, "dry_run": False, "skipped": True,
                           "dataset_version": "0.0.1", "active_dataset_version": "old",
                           "active_snapshot_url": "gs://udm-talewiki-snapshots/snapshots/old/archive",
@@ -196,6 +214,69 @@ class ReleaseTest(unittest.TestCase):
                 mock.patch.object(release, "fetch_snapshot", side_effect=ingest.IngestError("not uploaded")):
             with self.assertRaisesRegex(ingest.IngestError, "not uploaded"):
                 release.prepare(TAG, SHA, Path(tmp), FIXTURE)
+
+
+    def test_packed_pin_is_emitted_only_after_successful_receipt(self):
+        for receipt_ok in (False, True):
+            with self.subTest(receipt_ok=receipt_ok), tempfile.TemporaryDirectory() as tmp:
+                work = Path(tmp)
+                self.packed_inputs(work)
+                result = {"ok": True, "dry_run": False, "dataset_version": "0.0.1",
+                          "active_dataset_version": "0.0.1", "content_hash": "digest",
+                          "active_snapshot_url": "gs://udm-talewiki-snapshots/snapshots/0.0.1/archive",
+                          "embedding_model": "gemini-embedding-001"}
+                result_file = work / "result.json"
+                result_file.write_text(json.dumps(result))
+                output = work / "github-output"
+                with mock.patch.dict(os.environ, {"GITHUB_OUTPUT": str(output)}), \
+                        mock.patch.object(release, "cloud_copy", return_value=subprocess.CompletedProcess([], 0 if receipt_ok else 1)):
+                    if not receipt_ok:
+                        with self.assertRaises(ingest.IngestError):
+                            release.record(TAG, SHA, result_file, work)
+                        self.assertFalse(output.exists())
+                        self.assertFalse((work / "packed-manifest.json").exists())
+                        continue
+                    release.record(TAG, SHA, result_file, work)
+                line = output.read_text().splitlines()
+                self.assertEqual(len(line), 1)
+                self.assertTrue(line[0].startswith("packed_manifest="))
+                manifest = json.loads(line[0].split("=", 1)[1])
+                self.assertEqual(manifest["version"], SHA)
+                self.assertEqual(manifest["key"], "snapshots/0.0.1/packed.tar.gz")
+                self.assertEqual(manifest["bytes"], (work / "packed.tar.gz").stat().st_size)
+                self.assertEqual(manifest, json.loads((work / "packed-manifest.json").read_text()))
+
+    def test_packed_source_must_match_the_release_commit(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            work = Path(tmp)
+            self.packed_inputs(work)
+            path = work / "build/snapshot/manifest.json"
+            snapshot = json.loads(path.read_text())
+            snapshot["release"]["sha"] = "b"*40
+            path.write_text(json.dumps(snapshot))
+            with self.assertRaisesRegex(ingest.IngestError, "does not match"):
+                release.packed_manifest(work, release.release_context(TAG, SHA))
+
+    def test_packed_calculation_pin_is_verified_against_the_archive(self):
+        from calculation_fixture import fixture
+        from external_inputs import InputError
+        with tempfile.TemporaryDirectory() as tmp:
+            work = Path(tmp)
+            self.packed_inputs(work)
+            document = fixture()
+            (work / "packed-source/calc-definitions.json").write_text(json.dumps(document))
+            release.deterministic_archive(work / "packed-source", work / "packed.tar.gz")
+            snapshot = {"dataset_version": "0.0.1", "release": {"tag": TAG, "sha": SHA},
+                        "calculations": {k: document[k] for k in ("version", "sha256")}}
+            with mock.patch.object(release, "checked_manifest", return_value=snapshot):
+                pin = release.packed_manifest(work, release.release_context(TAG, SHA))
+                self.assertEqual(pin["calculations"], snapshot["calculations"])
+                snapshot["calculations"] = {"version": document["version"], "sha256": "0"*64}
+                with self.assertRaises(InputError):
+                    release.packed_manifest(work, release.release_context(TAG, SHA))
+                del snapshot["calculations"]
+                with self.assertRaisesRegex(ingest.IngestError, "not paired"):
+                    release.packed_manifest(work, release.release_context(TAG, SHA))
 
 
 class UnchangedIngestTest(unittest.TestCase):
@@ -287,6 +368,26 @@ class UnchangedIngestTest(unittest.TestCase):
         self.assertTrue(result["dry_run"])
         db.assert_not_called()
         api.assert_not_called()
+
+
+class PackedWorkflowBoundaryTest(unittest.TestCase):
+    def test_release_attachment_job_has_no_cloud_identity_or_application_secrets(self):
+        # Validate the permission boundary and success dependency in the actual
+        # workflow, in addition to the mocked upload/ingest behavior above.
+        text = (ROOT / '.github/workflows/talewiki-snapshot.yml').read_text()
+        attachment = text.split('\n  packed-metadata:\n', 1)[1]
+        self.assertIn('needs: [validate, ingest]', attachment)
+        self.assertIn('contents: write', attachment)
+        self.assertNotIn('id-token:', attachment)
+        self.assertNotIn('google-github-actions/auth', attachment)
+        self.assertNotIn('secrets.', attachment)
+        self.assertNotIn('always()', attachment)
+        self.assertIn('needs.ingest.outputs.packed_manifest', attachment)
+        ingest = (ROOT / '.github/workflows/talewiki-ingest.yml').read_text()
+        self.assertIn('value: ${{ jobs.ingest.outputs.packed_manifest }}', ingest)
+        self.assertIn('packed_manifest: ${{ steps.record.outputs.packed_manifest }}', ingest)
+        self.assertIn('contents: read', ingest)
+        self.assertNotIn('contents: write', ingest)
 
 
 if __name__ == "__main__":

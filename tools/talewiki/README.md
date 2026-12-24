@@ -171,11 +171,36 @@ python3 tools/talewiki/external_inputs.py verify-remote
 ## Web配信用packed
 
 `data/packed-manifest.json` が配信する版・保存先・サイズ・SHA-256を固定します。
-Webのfrontリリースでは、タグの検証後に専用の読み取りSAでGCSから取得し、
-6ファイルを照合して従来の `apps/web/public/talewiki-data/` へ配置します。
-ブラウザーは引き続きGitHub Pagesから読み取ります。
+計算定義がある場合は `calculations` の版・hashも固定し、7ファイルを必須にします。
+従来の計算定義なし6ファイルと `packed/<生成元SHA>/packed.tar.gz` は読み取り互換を維持します。
+新しいsnapshotリリースの保存先は `snapshots/<snapshot版>/packed.tar.gz` です。
+`version` はsnapshotリリースの生成元コミットSHAのままで、保存先の版と混同しません。
 
-ローカルで静的モードを使う場合も、既存のGoogle Cloud認証で取得します。
+更新はActionsの既存リリース手順で行います。手動の生成・GCSアップロード・マニフェスト編集は不要です。
+
+1. **Create release PR**でsnapshotを選び、そのリリースPRをレビュー・マージします。
+   snapshotの生成・GCS保存・migration・Neon投入と検証が成功した後だけ、
+   **Release TaleWiki snapshot**の添付専用jobが同じGitHub Releaseへ
+   `packed-manifest.json` を添付します。大きいpacked本体はGCSだけに置きます。
+   添付jobだけがGitHubの `contents: write` を持ち、GCP認証やDBのSecretは受け取りません。
+   GCP publisher側は従来の `contents: read` を維持します。
+2. snapshotのActions全体が成功してから、**Create release PR**でfrontを選びます。
+   mainの `tools/talewiki/RELEASE` に対応する公開済みsnapshotと生成元SHAを検証し、
+   その添付から `apps/web/RELEASE` と `data/packed-manifest.json` を一つのコミットで更新します。
+   packedが既に同じ内容に固定されていれば、差分はRELEASEだけです。
+   snapshotとfrontの同時選択は停止させます。backendなど他サービスの選択は従来どおりです。
+3. frontのリリースPRをレビュー・マージすると、タグ・公開Release・固定情報を再照合し、
+   既存のWeb reader SAでGCSから取得します。サイズ・SHA-256・格納ファイル・計算定義を
+   検証してから `apps/web/public/talewiki-data/` へ配置し、GitHub Pagesへデプロイします。
+   ブラウザーは引き続きGitHub Pagesから読み取ります。
+
+添付の欠落・不一致や不正なPR差分では公開・デプロイを停止します。
+添付の再実行は同じ内容だけを再利用し、既存の添付を別の内容で上書きしません。
+旧snapshot Releaseにはこの添付がないため、新しいフロントリリースの準備では、
+この処理を含むsnapshotを先にリリースしてください。旧packedへ黙って戻しません。
+新しいGCP権限・Secret・Repository Variablesは追加しません。
+
+ローカルで静的モードを使う場合も、既存のGoogle Cloud認証で固定された版を取得します。
 
 ```sh
 python3 tools/talewiki/packed_artifact.py
@@ -183,7 +208,8 @@ python3 tools/talewiki/packed_artifact.py
 
 認証情報を渡さないPRのWebビルドでは取得しません。本番配信用のビルドは
 取得・照合が必須であり、欠落や不一致ではデプロイを停止します。
-現在のマニフェストはGitにあった6ファイルの内容を維持した移行版です。
+現在Gitにあるマニフェストは6ファイルの移行版を維持し、この修正だけでは
+GCS・Neon・GitHub Pagesを変更しません。
 
 ## 評価
 

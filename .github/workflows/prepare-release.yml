@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
     inputs:
       front:
-        description: Front (GitHub Pages)
+        description: Front (GitHub Pages; complete snapshot release first)
         type: boolean
         default: false
       backend:
@@ -16,7 +16,7 @@ on:
         type: boolean
         default: false
       snapshot:
-        description: TaleWiki snapshot (Cloud Storage / Neon)
+        description: TaleWiki snapshot (Cloud Storage / Neon; select separately from front)
         type: boolean
         default: false
       release_type:
