@@ -15,7 +15,10 @@ export type BffEntityRef = {
   categories: string[];
 };
 
-export type BffSearchResult = BffEntityRef;
+export type BffSearchResult = BffEntityRef & {
+  /** この実体に関連するシミュレータ案内（サーバーが返した場合のみ） */
+  simulatorGuidance?: BffSimulatorGuidance[];
+};
 
 export type BffCategoryCount = {
   path: string;
@@ -27,6 +30,11 @@ export type BffSearchResponse = {
   query: string;
   results: BffSearchResult[];
   categories: BffCategoryCount[];
+  /**
+   * 検索語に関連するシミュレータ案内。サーバーが検索応答に含めた場合だけ
+   * 正規化して保持する。クライアント側で規則を推測して候補は作らない。
+   */
+  simulatorGuidance?: BffSimulatorGuidance[];
 };
 
 export type BffRelated = BffEntityRef & {
@@ -65,7 +73,26 @@ export type BffSection = {
   blocks: BffBlock[];
 };
 
-export type BffSimulatorGuidance = NonNullable<TalewikiViewData["simulatorGuidance"]>[number];
+export type BffSimulatorGuidance = Omit<NonNullable<TalewikiViewData["simulatorGuidance"]>[number], "simulatorId"> & {
+  simulatorId?: string;
+  /** Derived local link, including collected inputs. */
+  href: string;
+};
+
+/**
+ * シミュレータ画面へのリンク。規則IDと入力名のクエリで初期値を引き継ぐ
+ * 形式はシミュレータ画面が読む形に合わせる。繰り返し入力は読点区切り。
+ */
+export function simulatorHref(
+  ruleId: string,
+  inputs?: Record<string, string | number | string[]>,
+): string {
+  const params = new URLSearchParams({ rule: ruleId });
+  for (const [name, value] of Object.entries(inputs ?? {})) {
+    params.set(name, Array.isArray(value) ? value.join("、") : String(value));
+  }
+  return `/talewiki/simulator/?${params.toString()}`;
+}
 
 export type BffViewResponse = {
   datasetVersion?: string;

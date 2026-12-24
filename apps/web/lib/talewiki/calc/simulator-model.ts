@@ -1,4 +1,4 @@
-import type { CalculationDocument, CalculationResult } from "./engine.ts";
+import type { CalculationDocument, CalculationResult, RandomTrialResult } from "./engine.ts";
 
 /**
  * Display metadata read from the verified calculation document.
@@ -35,6 +35,8 @@ export type SimulatorRule = {
   outputs: SimulatorPort[];
   assumption: boolean;
   requiresEquipment: boolean;
+  /** Display hint only: the engine re-derives support in runRandomTrials. */
+  randomTrialsSupported: boolean;
 };
 
 export type SimulatorCatalog = {
@@ -44,6 +46,9 @@ export type SimulatorCatalog = {
 };
 
 const EXCLUDED_SIMULATOR_IDS = new Set(["avatar", "simstats"]);
+/** Method types whose probability the engine can derive for random trials.
+ * Mirrors randomTrialMethods in engine.ts; keep the two in sync. */
+const RANDOM_TRIAL_METHODS = new Set(["cumulative_probability", "expectation", "encrypt_probability", "exclusive_draw", "level_transition"]);
 const RULE_LABELS: Record<string, string> = {
   "calculator:equipment": "装備材料", "calculator:inherit": "継承書", "calculator:encrypt": "インクリプト最適化",
   "calculator:weapon": "武器強化ダメージ", "calculator:eta": "エタ", "calculator:damage": "係数・ダメージ",
@@ -120,6 +125,11 @@ export function parseSimulatorCatalog(document: CalculationDocument): SimulatorC
       outputs: ports(raw.outputs),
       assumption: raw.assumption === true,
       requiresEquipment: Array.isArray(raw.methods) && raw.methods.some((m) => isRecord(m) && Array.isArray(m.parameter_refs) && m.parameter_refs.includes("jp:equipment-enhancement")),
+      randomTrialsSupported:
+        text(raw.status) === "ready" &&
+        Array.isArray(raw.methods) &&
+        raw.methods.length > 0 &&
+        raw.methods.every((m) => isRecord(m) && typeof m.type === "string" && RANDOM_TRIAL_METHODS.has(m.type)),
     });
   }
   return { version: document.version, sha256: document.sha256, rules };
@@ -211,8 +221,14 @@ export function resultReasonLines(rule: SimulatorRule, result: CalculationResult
     invalid_input: "入力値が計算定義の範囲外です。",
     unknown_rule: "この計算は現在の定義に含まれていません。",
     unsupported_or_unverified_definition: "日本版の定義が未確認のため計算できません。",
+    random_trials_not_supported: "この計算は確率を導出できないため、乱数試行の対象外です。",
   };
   return result.reasons.map((reason) => labels[reason] ?? reason);
+}
+
+export function randomTrialReasonLines(rule: SimulatorRule, result: RandomTrialResult): string[] {
+  if (result.status === "ok") return [];
+  return resultReasonLines(rule, { ...result, outputs: {} });
 }
 
 export function needsEquipmentContext(result: CalculationResult | null): boolean {

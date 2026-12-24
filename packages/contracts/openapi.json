@@ -2413,6 +2413,9 @@
                 },
                 "failureStatement": {
                   "type": "string"
+                },
+                "failureBasis": {
+                  "type": "string"
                 }
               },
               "required": [

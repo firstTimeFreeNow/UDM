@@ -6,6 +6,8 @@ import (
 	"fmt"
 	"log/slog"
 	"math"
+	"net/url"
+	"reflect"
 	"regexp"
 	"sort"
 	"strconv"
@@ -18,30 +20,49 @@ import (
 )
 
 type CalculationInput struct {
-	Name  string `json:"name"`
-	Type  string `json:"type"`
-	Unit  string `json:"unit"`
-	Range *struct {
+	Name     string `json:"name"`
+	Type     string `json:"type"`
+	Unit     string `json:"unit"`
+	Required bool   `json:"required"`
+	Repeated bool   `json:"repeated"`
+	Range    *struct {
 		Min *float64 `json:"min"`
 		Max *float64 `json:"max"`
 	} `json:"range"`
 }
 type CalculationCandidate struct {
-	Scope   string             `json:"scope"`
-	ID      string             `json:"id"`
-	Name    string             `json:"name"`
-	Status  string             `json:"status"`
-	Inputs  []CalculationInput `json:"inputs"`
-	Methods []struct {
+	Scope          string             `json:"scope"`
+	ID             string             `json:"id"`
+	Name           string             `json:"name"`
+	Status         string             `json:"status"`
+	SimulatorID    *string            `json:"simulator_id"`
+	Guidance       string             `json:"guidance"`
+	BlockedReasons []string           `json:"blocked_reasons"`
+	Assumption     bool               `json:"assumption"`
+	Inputs         []CalculationInput `json:"inputs"`
+	Methods        []struct {
 		Type          string   `json:"type"`
 		ParameterRefs []string `json:"parameter_refs"`
 	} `json:"methods"`
 	SourceNotes string `json:"-"`
+	// StringValues are the declared buff/option names for this rule, used
+	// to canonicalize a user-written name to the definition's exact
+	// spelling. Not sent to the extractor.
+	StringValues []string `json:"-"`
 }
+
+// CalculationExtraction is the extractor port contract. Numeric, single
+// string, and repeated string inputs are separate maps so the extractor
+// cannot smuggle a string value through a numeric port (or vice versa).
+// Every supplied value needs evidence that occurs verbatim in the user's
+// question; see verifiedExtraction.
 type CalculationExtraction struct {
-	RuleID   string             `json:"rule_id"`
-	Inputs   map[string]float64 `json:"inputs"`
-	Evidence map[string]string  `json:"evidence"`
+	RuleID               string              `json:"rule_id"`
+	Inputs               map[string]float64  `json:"inputs"`
+	StringInputs         map[string]string   `json:"string_inputs"`
+	RepeatedStringInputs map[string][]string `json:"repeated_string_inputs"`
+	Evidence             map[string]string   `json:"evidence"`
+	RepeatedEvidence     map[string][]string `json:"repeated_evidence"`
 }
 type CalculationExtractor interface {
 	ExtractCalculation(context.Context, string, []CalculationCandidate) (CalculationExtraction, int, int, error)
@@ -49,11 +70,26 @@ type CalculationExtractor interface {
 type calculationCatalog struct {
 	Parameters []struct {
 		ID         string `json:"id"`
+		RuleID     string `json:"rule_id"`
 		Confidence string `json:"confidence"`
 		Source     []struct {
 			URL            string `json:"url"`
 			OriginalRegion string `json:"original_region"`
 		} `json:"source"`
+		// Only display names are read here, to match a question that names a
+		// buff or option directly. Numeric parameter values stay in the
+		// engine; the chat layer never re-interprets them.
+		Values struct {
+			Blocks []struct {
+				Buffs []struct {
+					Name string `json:"name"`
+				} `json:"buffs"`
+			} `json:"blocks"`
+			Rows []struct {
+				Name string `json:"name"`
+			} `json:"rows"`
+			Modes map[string]json.RawMessage `json:"modes"`
+		} `json:"values"`
 	} `json:"parameter_sets"`
 	Rules    []CalculationCandidate `json:"rules"`
 	Registry []struct {
@@ -61,6 +97,7 @@ type calculationCatalog struct {
 		JPName         string   `json:"jp_name"`
 		EntityRef      string   `json:"entity_ref"`
 		VocabularyRefs []string `json:"vocabulary_refs"`
+		SimulatorID    *string  `json:"simulator_id"`
 	} `json:"registry"`
 }
 type chatCalculation struct {
@@ -87,6 +124,32 @@ var randomCalculationIntent = regexp.MustCompile(`乱数|ランダム|試行し�
 var inputLiteral = regexp.MustCompile(`[-+]?[0-9][0-9,]*(?:\.[0-9]+)?(?:[eE][-+]?[0-9]+)?(?:%|万|億)?`)
 var explanationNumber = regexp.MustCompile(`[\p{N}〇零一二三四五六七八九十百千万億兆]`)
 
+// Encrypt (インクリ) consultation wording that is not a plain calculation
+// request. It only opens the calculation path together with インクリ, so a
+// knowledge question about the item itself still goes to RAG.
+var encryptConsultationIntent = regexp.MustCompile(`相談|どうすれば|どうしたら|優先|通っている|通った|試す|試したら|王室|いくら`)
+var legacyEncryptIntent = regexp.MustCompile(`王室`)
+var legacyEncryptNegation = regexp.MustCompile(`王室[^。]*?(ではなく|じゃなく|以外|使わない|使わず)`)
+var encryptCostIntent = regexp.MustCompile(`費用|いくら|価格|単価|購入|買う|買えば`)
+var encryptExplicitProbability = regexp.MustCompile(`確率|期待試行|累積確率|少なくとも|以内に[^。]*成功`)
+var explicitAtLeastOneSuccess = regexp.MustCompile(`少なくとも\s*[0-9０-９]*\s*回|1回でも|一回でも|以内に[^。]*成功|次回[^。]*成功|次に成功|累積確率`)
+var multiSuccessIntent = regexp.MustCompile(`(?:あと|さらに|連続で?|続けて)\s*[0-9０-９]+\s*回\s*(?:成功|通)|[0-9０-９]+\s*回\s*(?:連続成功|成功させ|通したい|成功したい)`)
+var ambiguousTrialPattern = regexp.MustCompile(`([0-9０-９]+)\s*回\s*(?:試す|試したら|試行する|試行したら|やる|回す)`)
+var trialCountPattern = regexp.MustCompile(`([0-9０-９]+)\s*回\s*(?:試す|試したら|試行する|試行したら|以内|試行)`)
+var currentSuccessesPattern = regexp.MustCompile(`([0-9０-９]+)\s*回\s*(?:通っている|通った|成功している|成功済み|成功した|成功しています)`)
+var currentSuccessesPatternAlt = regexp.MustCompile(`成功済み\s*(?:は)?\s*([0-9０-９]+)\s*回`)
+var explicitModeNumber = regexp.MustCompile(`(?:方式|モード|種類|mode)\s*[:：=]?\s*[01]`)
+var emptyRepeatedEvidence = regexp.MustCompile(`なし|無し|ない|ありません|空`)
+var existingOptionsNone = regexp.MustCompile(`(?:既存オプション|既存|オプション)[^。]{0,6}?(?:なし|無し|ない|ありません)|既存なし`)
+
+func calculationQuestionIntent(question string) bool {
+	q := norm.NFKC.String(question)
+	if calculationIntent.MatchString(q) || randomCalculationIntent.MatchString(q) {
+		return true
+	}
+	return strings.Contains(q, "インクリ") && encryptConsultationIntent.MatchString(q)
+}
+
 func (s *Service) loadCalculationCatalog(ctx context.Context) (*knowledge.CalculationEngine, calculationCatalog, error) {
 	var catalog calculationCatalog
 	if s.calculations == nil {
@@ -105,6 +168,45 @@ func (s *Service) loadCalculationCatalog(ctx context.Context) (*knowledge.Calcul
 		return nil, catalog, knowledge.Fail("UPSTREAM_UNAVAILABLE")
 	}
 	for i := range catalog.Rules {
+		if catalog.Rules[i].SimulatorID == nil {
+			for _, entry := range catalog.Registry {
+				if entry.StableKey == catalog.Rules[i].ID && entry.SimulatorID != nil {
+					catalog.Rules[i].SimulatorID = entry.SimulatorID
+				}
+			}
+		}
+		// Guidance kind is declared per rule; derive it from the declared
+		// blocked reasons only when an older payload omits the field, so a
+		// Korean-reference-only rule is never presented as a JP result.
+		if catalog.Rules[i].Guidance == "" {
+			switch {
+			case catalog.Rules[i].Assumption:
+				catalog.Rules[i].Guidance = "assumption_notice"
+			default:
+				for _, reason := range catalog.Rules[i].BlockedReasons {
+					if strings.Contains(reason, "韓国参考値") {
+						catalog.Rules[i].Guidance = "korean_reference_notice"
+					}
+				}
+			}
+		}
+		for _, parameter := range catalog.Parameters {
+			if parameter.RuleID != catalog.Rules[i].ID {
+				continue
+			}
+			for _, block := range parameter.Values.Blocks {
+				for _, buff := range block.Buffs {
+					if buff.Name != "" {
+						catalog.Rules[i].StringValues = append(catalog.Rules[i].StringValues, buff.Name)
+					}
+				}
+			}
+			for _, row := range parameter.Values.Rows {
+				if row.Name != "" {
+					catalog.Rules[i].StringValues = append(catalog.Rules[i].StringValues, row.Name)
+				}
+			}
+		}
 		seen := map[string]bool{}
 		for _, method := range catalog.Rules[i].Methods {
 			for _, ref := range method.ParameterRefs {
@@ -134,7 +236,7 @@ func (s *Service) loadCalculationCatalog(ctx context.Context) (*knowledge.Calcul
 
 func calculationCandidates(question string, catalog calculationCatalog, ranked []knowledge.Candidate) []CalculationCandidate {
 	q := norm.NFKC.String(question)
-	if !calculationIntent.MatchString(q) {
+	if !calculationQuestionIntent(q) {
 		return nil
 	}
 	matched := map[string]bool{}
@@ -154,6 +256,32 @@ func calculationCandidates(question string, catalog calculationCatalog, ranked [
 			}
 		}
 	}
+	// A question that names a buff or an option verbatim matches the rule
+	// whose parameter set declares that name. This only widens the
+	// candidate list for the extractor; it never fills an input by itself,
+	// because mentioning two buffs can also mean comparing them.
+	for _, parameter := range catalog.Parameters {
+		if parameter.RuleID == "" {
+			continue
+		}
+		names := []string{}
+		for _, block := range parameter.Values.Blocks {
+			for _, buff := range block.Buffs {
+				names = append(names, buff.Name)
+			}
+		}
+		for _, row := range parameter.Values.Rows {
+			names = append(names, row.Name)
+		}
+		for name := range parameter.Values.Modes {
+			names = append(names, name)
+		}
+		for _, name := range names {
+			if len([]rune(name)) >= 2 && strings.Contains(q, norm.NFKC.String(name)) {
+				matched[parameter.RuleID] = true
+			}
+		}
+	}
 	var result []CalculationCandidate
 	for _, rule := range catalog.Rules {
 		general := false
@@ -169,9 +297,222 @@ func calculationCandidates(question string, catalog calculationCatalog, ranked [
 	return result
 }
 
-// Evidence must be an entire numeric literal in the actual user message.
-// The extractor cannot invent values, take part of a larger number, or silently
-// convert a percent to a probability incorrectly.
+func calculationPort(rule CalculationCandidate, name string) *CalculationInput {
+	for i := range rule.Inputs {
+		if rule.Inputs[i].Name == name {
+			return &rule.Inputs[i]
+		}
+	}
+	return nil
+}
+
+// Selector ports are integer inputs whose value is chosen by name in the
+// question or the form. The label-to-value mapping is fixed here, next to
+// the missing-input options, so neither the extractor nor the form can
+// invent a different meaning for a number.
+func selectorOptions(port CalculationInput) []string {
+	switch port.Name {
+	case "mode":
+		return []string{"ビアヌのインクリ", "エタインクリ"}
+	case "dungeon_category":
+		return []string{"マーキュリアル／アビス", "その他"}
+	case "core_class":
+		return []string{"火力", "補助"}
+	}
+	return nil
+}
+func selectorLabelValue(port CalculationInput, label string) (float64, bool) {
+	for i, option := range selectorOptions(port) {
+		if norm.NFKC.String(label) == norm.NFKC.String(option) {
+			return float64(i), true
+		}
+	}
+	return 0, false
+}
+
+// canonicalStringValue maps a user-written name to the definition's exact
+// spelling when they differ only by character width, e.g. half-width
+// parentheses in a buff name. NFKC alone would rewrite the declared
+// full-width name into a spelling the engine does not recognize. An
+// unmatched name is kept as written; the engine then refuses it instead
+// of the chat layer guessing a different name.
+func canonicalStringValue(rule CalculationCandidate, value string) string {
+	normalized := norm.NFKC.String(value)
+	match := ""
+	for _, declared := range rule.StringValues {
+		if declared == value {
+			return declared
+		}
+		if norm.NFKC.String(declared) == normalized {
+			if match != "" && match != declared {
+				return value
+			}
+			match = declared
+		}
+	}
+	if match != "" {
+		return match
+	}
+	return value
+}
+
+// selectorEvidenceValue accepts a method name that occurs verbatim in the
+// question as evidence for a selector value, e.g. ビアヌ for mode 0. The
+// extractor still cannot fabricate a method the user did not name.
+func selectorEvidenceValue(port CalculationInput, evidence string) (float64, bool) {
+	switch port.Name {
+	case "mode":
+		switch evidence {
+		case "ビアヌ", "ビアヌのインクリ":
+			return 0, true
+		case "エタインクリ":
+			return 1, true
+		}
+	case "dungeon_category":
+		switch evidence {
+		case "マーキュリアル", "アビス":
+			return 0, true
+		}
+	case "core_class":
+		switch evidence {
+		case "火力":
+			return 0, true
+		case "補助":
+			return 1, true
+		}
+	}
+	return 0, false
+}
+
+func validCalculationInput(port CalculationInput, value any) bool {
+	if port.Type == "string" {
+		if port.Repeated {
+			raw, ok := value.([]any)
+			if !ok || len(raw) == 0 && port.Name != "existing_options" {
+				return false
+			}
+			seen := map[string]bool{}
+			for _, item := range raw {
+				text, ok := item.(string)
+				if !ok || text == "" || text != strings.TrimSpace(text) || seen[text] {
+					return false
+				}
+				seen[text] = true
+			}
+			return true
+		}
+		text, ok := value.(string)
+		return ok && text != "" && text == strings.TrimSpace(text)
+	}
+	v, ok := value.(float64)
+	return ok && !port.Repeated && !math.IsNaN(v) && !math.IsInf(v, 0) && math.Abs(v) <= 9007199254740991 &&
+		(port.Type == "decimal" || port.Type == "integer" && v == math.Trunc(v)) && port.Range != nil &&
+		(port.Range.Min == nil || v >= *port.Range.Min) && (port.Range.Max == nil || v <= *port.Range.Max)
+}
+
+// normalizeFormInput converts one form value (existing inputs field) to the
+// engine's input shape: selector labels to their fixed values, numeric
+// strings to numbers, and a repeated string field split on 、, or newline
+// exactly like the simulator form. An empty repeated field, or なし for
+// existing_options, means an explicitly empty list.
+func normalizeFormInput(rule CalculationCandidate, port CalculationInput, value any) (any, bool) {
+	if port.Type == "string" {
+		if !port.Repeated {
+			text, ok := value.(string)
+			if !ok {
+				return nil, false
+			}
+			text = canonicalStringValue(rule, strings.TrimSpace(text))
+			return text, validCalculationInput(port, text)
+		}
+		var items []any
+		switch v := value.(type) {
+		case string:
+			text := strings.TrimSpace(v)
+			if text == "" || port.Name == "existing_options" && emptyRepeatedEvidence.MatchString(text) && len([]rune(text)) <= 6 {
+				items = []any{}
+				break
+			}
+			for _, part := range strings.FieldsFunc(text, func(r rune) bool {
+				return r == '、' || r == ',' || r == '\n'
+			}) {
+				if part = strings.TrimSpace(part); part != "" {
+					items = append(items, canonicalStringValue(rule, part))
+				}
+			}
+			if items == nil {
+				items = []any{}
+			}
+		case []string:
+			items = []any{}
+			for _, item := range v {
+				items = append(items, canonicalStringValue(rule, strings.TrimSpace(item)))
+			}
+		case []any:
+			items = []any{}
+			for _, item := range v {
+				text, ok := item.(string)
+				if !ok {
+					return nil, false
+				}
+				items = append(items, canonicalStringValue(rule, strings.TrimSpace(text)))
+			}
+		default:
+			return nil, false
+		}
+		return items, validCalculationInput(port, items)
+	}
+	switch v := value.(type) {
+	case string:
+		text := strings.TrimSpace(norm.NFKC.String(v))
+		if selected, ok := selectorLabelValue(port, text); ok {
+			return selected, validCalculationInput(port, selected)
+		}
+		parsed, err := strconv.ParseFloat(text, 64)
+		if err != nil {
+			return nil, false
+		}
+		return parsed, validCalculationInput(port, parsed)
+	case float64:
+		return v, validCalculationInput(port, v)
+	case int:
+		return float64(v), validCalculationInput(port, float64(v))
+	case int64:
+		return float64(v), validCalculationInput(port, float64(v))
+	case json.Number:
+		parsed, err := v.Float64()
+		if err != nil {
+			return nil, false
+		}
+		return parsed, validCalculationInput(port, parsed)
+	}
+	return nil, false
+}
+func mergeCalculationInputs(rule CalculationCandidate, collected, supplied map[string]any) bool {
+	for name, value := range supplied {
+		port := calculationPort(rule, name)
+		if port == nil {
+			return false
+		}
+		normalized, ok := normalizeFormInput(rule, *port, value)
+		if !ok {
+			return false
+		}
+		collected[name] = normalized
+	}
+	return true
+}
+
+// Evidence must occur verbatim in the actual user message, for every input
+// kind. A numeric value needs its entire numeric literal (the extractor
+// cannot invent values, take part of a larger number, or silently convert
+// a percent to a probability incorrectly). A string value must equal its
+// evidence and that evidence must be a substring of the question, so the
+// extractor cannot invent a buff or option name the user did not write;
+// the engine then exact-matches the name against the parameter set. A
+// repeated string input needs one such evidence entry per value, in
+// order. The only empty repeated value accepted is existing_options with
+// evidence that explicitly says there are none.
 func verifiedExtraction(question string, candidates []CalculationCandidate, extracted CalculationExtraction) (CalculationCandidate, map[string]any, bool) {
 	var rule CalculationCandidate
 	for _, candidate := range candidates {
@@ -182,20 +523,28 @@ func verifiedExtraction(question string, candidates []CalculationCandidate, extr
 	if rule.ID == "" {
 		return rule, nil, false
 	}
+	normalizedQuestion := strings.ReplaceAll(norm.NFKC.String(question), "−", "-")
 	literals := map[string]bool{}
-	for _, literal := range inputLiteral.FindAllString(strings.ReplaceAll(norm.NFKC.String(question), "−", "-"), -1) {
+	for _, literal := range inputLiteral.FindAllString(normalizedQuestion, -1) {
 		literals[literal] = true
 	}
 	values := map[string]any{}
+	seen := map[string]bool{}
 	for name, value := range extracted.Inputs {
-		var port *CalculationInput
-		for i := range rule.Inputs {
-			if rule.Inputs[i].Name == name {
-				port = &rule.Inputs[i]
-			}
-		}
+		port := calculationPort(rule, name)
 		evidence := strings.ReplaceAll(norm.NFKC.String(extracted.Evidence[name]), "−", "-")
-		if port == nil || !literals[evidence] || math.IsNaN(value) || math.IsInf(value, 0) {
+		if port == nil || seen[name] || port.Type == "string" || port.Repeated || math.IsNaN(value) || math.IsInf(value, 0) {
+			return rule, nil, false
+		}
+		seen[name] = true
+		if selected, ok := selectorEvidenceValue(*port, evidence); ok {
+			if !strings.Contains(normalizedQuestion, evidence) || selected != value || !validCalculationInput(*port, value) {
+				return rule, nil, false
+			}
+			values[name] = value
+			continue
+		}
+		if !literals[evidence] {
 			return rule, nil, false
 		}
 		multiplier := 1.0
@@ -224,29 +573,373 @@ func verifiedExtraction(question string, candidates []CalculationCandidate, extr
 		}
 		values[name] = value
 	}
+	for name, value := range extracted.StringInputs {
+		port := calculationPort(rule, name)
+		evidence := norm.NFKC.String(extracted.Evidence[name])
+		if port == nil || seen[name] || port.Type != "string" || port.Repeated ||
+			norm.NFKC.String(value) != evidence || !strings.Contains(normalizedQuestion, evidence) ||
+			!validCalculationInput(*port, value) {
+			return rule, nil, false
+		}
+		seen[name] = true
+		values[name] = canonicalStringValue(rule, value)
+	}
+	for name, list := range extracted.RepeatedStringInputs {
+		port := calculationPort(rule, name)
+		evidence := extracted.RepeatedEvidence[name]
+		if port == nil || seen[name] || port.Type != "string" || !port.Repeated {
+			return rule, nil, false
+		}
+		seen[name] = true
+		if len(list) == 0 {
+			if port.Name != "existing_options" || len(evidence) != 1 {
+				return rule, nil, false
+			}
+			text := norm.NFKC.String(evidence[0])
+			if !strings.Contains(normalizedQuestion, text) || !emptyRepeatedEvidence.MatchString(text) {
+				return rule, nil, false
+			}
+			values[name] = []any{}
+			continue
+		}
+		if len(evidence) != len(list) {
+			return rule, nil, false
+		}
+		items := []any{}
+		for i, value := range list {
+			text := norm.NFKC.String(evidence[i])
+			if norm.NFKC.String(value) != text || !strings.Contains(normalizedQuestion, text) {
+				return rule, nil, false
+			}
+			items = append(items, canonicalStringValue(rule, value))
+		}
+		if !validCalculationInput(*port, items) {
+			return rule, nil, false
+		}
+		values[name] = items
+	}
+	// Evidence without a supplied value is not a harmless extra: it would
+	// let the extractor claim grounding for inputs it did not declare.
+	for name := range extracted.Evidence {
+		if !seen[name] {
+			return rule, nil, false
+		}
+	}
+	for name := range extracted.RepeatedEvidence {
+		if !seen[name] {
+			return rule, nil, false
+		}
+	}
 	return rule, values, true
 }
-func validCalculationInput(port CalculationInput, value any) bool {
-	v, ok := value.(float64)
-	return ok && !math.IsNaN(v) && !math.IsInf(v, 0) && math.Abs(v) <= 9007199254740991 &&
-		(port.Type == "decimal" || port.Type == "integer" && v == math.Trunc(v)) && port.Range != nil &&
-		(port.Range.Min == nil || v >= *port.Range.Min) && (port.Range.Max == nil || v <= *port.Range.Max)
+
+func ruleHasMethod(rule CalculationCandidate, methodType string) bool {
+	for _, method := range rule.Methods {
+		if method.Type == methodType {
+			return true
+		}
+	}
+	return false
 }
-func mergeCalculationInputs(rule CalculationCandidate, collected, supplied map[string]any) bool {
-	for name, value := range supplied {
-		found := false
-		for _, port := range rule.Inputs {
-			if port.Name == name && validCalculationInput(port, value) {
-				found = true
+func isEncryptRule(rule CalculationCandidate) bool {
+	return ruleHasMethod(rule, "encrypt_probability")
+}
+func koreanReferenceRule(rule CalculationCandidate) bool {
+	if rule.Guidance == "korean_reference_notice" {
+		return true
+	}
+	for _, reason := range rule.BlockedReasons {
+		if strings.Contains(reason, "韓国参考値") {
+			return true
+		}
+	}
+	return false
+}
+
+// simulatorGuidanceLine links to the simulator screen for one rule,
+// carrying the already-collected inputs as query parameters named after
+// the rule's input ports, which is the form the simulator screen reads.
+// Repeated string inputs are joined with 、, the separator its form
+// splits on. The link is plain answer text: no new response field.
+func simulatorGuidanceLine(rule CalculationCandidate, inputs map[string]any) string {
+	if rule.ID == "" {
+		return "シミュレータ画面で条件を変えて確認できます: /talewiki/simulator/"
+	}
+	query := url.Values{}
+	query.Set("rule", rule.ID)
+	for _, port := range rule.Inputs {
+		value, ok := inputs[port.Name]
+		if !ok {
+			continue
+		}
+		if text, ok := guidanceInputText(value); ok {
+			query.Set(port.Name, text)
+		}
+	}
+	return "シミュレータ画面で条件を変えて確認できます: /talewiki/simulator/?" + query.Encode()
+}
+func guidanceInputText(value any) (string, bool) {
+	switch v := value.(type) {
+	case string:
+		return v, true
+	case float64:
+		if math.IsNaN(v) || math.IsInf(v, 0) {
+			return "", false
+		}
+		return strconv.FormatFloat(v, 'f', -1, 64), true
+	case int:
+		return strconv.Itoa(v), true
+	case []string:
+		return strings.Join(v, "、"), true
+	case []any:
+		parts := []string{}
+		for _, item := range v {
+			text, ok := item.(string)
+			if !ok {
+				return "", false
+			}
+			parts = append(parts, text)
+		}
+		return strings.Join(parts, "、"), true
+	}
+	return "", false
+}
+func simulatorGuidanceLines(candidates []CalculationCandidate, inputs map[string]any) string {
+	seen := map[string]bool{}
+	lines := []string{}
+	for _, rule := range candidates {
+		if rule.ID == "" || seen[rule.ID] {
+			continue
+		}
+		seen[rule.ID] = true
+		lines = append(lines, simulatorGuidanceLine(rule, inputs))
+	}
+	return strings.Join(lines, "\n")
+}
+func guidanceLinesOrGeneric(candidates []CalculationCandidate) string {
+	if lines := simulatorGuidanceLines(candidates, nil); lines != "" {
+		return lines
+	}
+	return simulatorGuidanceLine(CalculationCandidate{}, nil)
+}
+func appendSimulatorGuidance(answer string, rule CalculationCandidate, inputs map[string]any) string {
+	if strings.Contains(answer, "/talewiki/simulator/") {
+		return answer
+	}
+	if answer != "" && !strings.HasSuffix(answer, "\n") {
+		answer += "\n"
+	}
+	return answer + simulatorGuidanceLine(rule, inputs)
+}
+
+// guidanceCalculation is a confirmation or refusal that still names the
+// rule and links to its simulator screen with the inputs collected so
+// far, within the existing answer/calculation response shape.
+func guidanceCalculation(reason, message string, rule CalculationCandidate, inputs map[string]any) *chatCalculation {
+	return &chatCalculation{
+		result: knowledge.CalculationResult{Status: "unavailable", RuleID: rule.ID, Outputs: map[string]any{}, Reasons: []string{reason}},
+		answer: appendSimulatorGuidance(message, rule, inputs),
+	}
+}
+
+func capturedInt(pattern *regexp.Regexp, question string) (int, bool) {
+	match := pattern.FindStringSubmatch(question)
+	if match == nil {
+		return 0, false
+	}
+	value, err := strconv.Atoi(norm.NFKC.String(match[1]))
+	return value, err == nil
+}
+
+// applyDeterministicCalculationInputs fixes the inputs whose meaning is
+// decided by wording, not by extractor judgement: the encrypt method
+// (ビアヌ first; エタ only when named), an already-succeeded count such
+// as 5回通っている, and an explicitly empty existing_options. When both
+// methods are named, or neither is, mode is left missing so the form
+// asks instead of the extractor guessing.
+func applyDeterministicCalculationInputs(question string, rule CalculationCandidate, values map[string]any) {
+	q := norm.NFKC.String(question)
+	if isEncryptRule(rule) {
+		trimmed := strings.TrimSpace(q)
+		hasBianu := strings.Contains(q, "ビアヌ")
+		hasEta := strings.Contains(q, "エタインクリ")
+		switch {
+		case trimmed == "エタ" || trimmed == "エタインクリ":
+			values["mode"] = float64(1)
+		case trimmed == "ビアヌ" || trimmed == "ビアヌのインクリ":
+			values["mode"] = float64(0)
+		case hasBianu && hasEta:
+			delete(values, "mode")
+		case hasBianu:
+			values["mode"] = float64(0)
+		case hasEta:
+			values["mode"] = float64(1)
+		case explicitModeNumber.MatchString(q):
+			// An explicitly numbered method stays as extracted.
+		default:
+			delete(values, "mode")
+		}
+		if successes, ok := capturedInt(currentSuccessesPattern, q); ok {
+			values["current_successes"] = float64(successes)
+		} else if successes, ok := capturedInt(currentSuccessesPatternAlt, q); ok {
+			values["current_successes"] = float64(successes)
+		}
+	}
+	if calculationPort(rule, "existing_options") != nil {
+		if _, ok := values["existing_options"]; !ok && existingOptionsNone.MatchString(q) {
+			values["existing_options"] = []any{}
+		}
+	}
+}
+
+var purchaseOptionPatterns = []*regexp.Regexp{
+	regexp.MustCompile(`SEED`),
+	regexp.MustCompile(`NP`),
+	regexp.MustCompile(`円|課金`),
+	regexp.MustCompile(`商店`),
+	regexp.MustCompile(`マーケット|オークション|取引所`),
+}
+
+type encryptConsultation struct {
+	result         *chatCalculation
+	note           string
+	restrictRuleID string
+}
+
+// encryptConsultationGuardrail applies the consultation judgements that
+// must not be left to extraction: old methods are not standard guidance,
+// a trial count with an unstated purpose is confirmed instead of being
+// read as consecutive successes, several successes are not the
+// next-success cumulative probability, and purchase options are never
+// summed into one cost.
+func encryptConsultationGuardrail(question string, catalog calculationCatalog, candidates []CalculationCandidate) encryptConsultation {
+	q := norm.NFKC.String(question)
+	if !strings.Contains(q, "インクリ") {
+		return encryptConsultation{}
+	}
+	var ready *CalculationCandidate
+	for i := range candidates {
+		if isEncryptRule(candidates[i]) && candidates[i].Status == "ready" {
+			ready = &candidates[i]
+		}
+	}
+	if ready == nil {
+		for i := range catalog.Rules {
+			if isEncryptRule(catalog.Rules[i]) && catalog.Rules[i].Status == "ready" {
+				ready = &catalog.Rules[i]
 			}
 		}
-		if !found {
-			return false
-		}
-		collected[name] = value
 	}
-	return true
+	if ready == nil {
+		return encryptConsultation{}
+	}
+	inputs := map[string]any{}
+	applyDeterministicCalculationInputs(q, *ready, inputs)
+	if trials, ok := capturedInt(trialCountPattern, q); ok {
+		inputs["trial_count"] = float64(trials)
+	}
+	legacy := legacyEncryptIntent.MatchString(q)
+	legacyNegated := legacy && legacyEncryptNegation.MatchString(q)
+	if legacy && !legacyNegated {
+		return encryptConsultation{result: guidanceCalculation("legacy_method_not_standard",
+			"王室等の旧方式は現在の標準案内としては扱いません。現在の方式ではビアヌのインクリを優先し、エタインクリはエタレベルが必要な装備向けとして分けて確認してください。どちらの方式で計算するか明示してください。",
+			*ready, inputs)}
+	}
+	if multiSuccessIntent.MatchString(q) {
+		return encryptConsultation{result: guidanceCalculation("multi_success_confirmation",
+			"あと複数回成功させる話を、試行回数の累積確率には置き換えません。現在の規則で返せるのは次回成功の確率・累積確率・期待試行回数です。少なくとも1回成功する確率を知りたい場合は、その旨を明示してください。",
+			*ready, inputs)}
+	}
+	optionKinds := 0
+	for _, pattern := range purchaseOptionPatterns {
+		if pattern.MatchString(q) {
+			optionKinds++
+		}
+	}
+	multipleOptions := optionKinds >= 2 || strings.Contains(q, "合計") && (strings.Contains(q, "購入方法") || strings.Contains(q, "選択肢"))
+	explicitProbability := encryptExplicitProbability.MatchString(q)
+	if encryptCostIntent.MatchString(q) && !explicitProbability {
+		return encryptConsultation{result: guidanceCalculation("encrypt_cost_confirmation",
+			"購入方法ごとの費用は合算しません。SEEDで買う場合と課金・NP等で買う場合は分けて確認してください。現在の規則ではインクリの費用そのものは返せないため、確率と期待試行回数はシミュレータで確認し、費用は購入方法と単価を一つに絞って相談してください。",
+			*ready, inputs)}
+	}
+	if trials, ok := capturedInt(ambiguousTrialPattern, q); ok && !explicitAtLeastOneSuccess.MatchString(q) {
+		return encryptConsultation{result: guidanceCalculation("ambiguous_trial_purpose",
+			fmt.Sprintf("%d回試す目的を確認させてください。%d回試行して少なくとも1回成功する確率ですか、それともあと%d回成功させる話ですか。後者の複数回成功する確率は、現在の規則では計算できません。前者であれば「少なくとも1回成功する確率」と明示してください。", trials, trials, trials),
+			*ready, inputs)}
+	}
+	consultation := encryptConsultation{}
+	if legacyNegated {
+		consultation.note = "王室等の旧方式は標準案内として使わず、現在の方式で計算しています。"
+	}
+	if multipleOptions && explicitProbability {
+		consultation.note = "購入方法ごとの費用は合算していません。ここでは確率だけを計算し、費用は購入方法ごとに分けて確認してください。"
+	}
+	if consultation.note != "" || explicitProbability && !strings.Contains(q, "最適化") {
+		consultation.restrictRuleID = ready.ID
+	}
+	return consultation
 }
+
+// deterministicTextContinuation accepts a continuation reply that is
+// exactly one declared buff/option name, or a 、-separated list of them,
+// for the session's rule. The names come from the parameter set, so a
+// reply cannot introduce a string input the definition does not declare.
+func deterministicTextContinuation(question string, catalog calculationCatalog, rule CalculationCandidate) map[string]any {
+	names := map[string]string{}
+	for _, parameter := range catalog.Parameters {
+		if parameter.RuleID != rule.ID {
+			continue
+		}
+		for _, block := range parameter.Values.Blocks {
+			for _, buff := range block.Buffs {
+				names[norm.NFKC.String(buff.Name)] = buff.Name
+			}
+		}
+		for _, row := range parameter.Values.Rows {
+			names[norm.NFKC.String(row.Name)] = row.Name
+		}
+	}
+	if len(names) == 0 {
+		return nil
+	}
+	parts := []string{}
+	for _, part := range strings.FieldsFunc(norm.NFKC.String(question), func(r rune) bool {
+		return r == '、' || r == ',' || r == '\n'
+	}) {
+		if part = strings.TrimSpace(part); part != "" {
+			parts = append(parts, part)
+		}
+	}
+	if len(parts) == 0 {
+		return nil
+	}
+	canonical := []string{}
+	for _, part := range parts {
+		name, ok := names[part]
+		if !ok {
+			return nil
+		}
+		canonical = append(canonical, name)
+	}
+	parts = canonical
+	if port := calculationPort(rule, "buffs"); port != nil && port.Repeated {
+		items := []any{}
+		seen := map[string]bool{}
+		for _, part := range parts {
+			if !seen[part] {
+				seen[part] = true
+				items = append(items, part)
+			}
+		}
+		return map[string]any{"buffs": items}
+	}
+	if len(parts) == 1 && calculationPort(rule, "target_option") != nil {
+		return map[string]any{"target_option": parts[0]}
+	}
+	return nil
+}
+
 func (s *Service) extractCalculation(ctx context.Context, uid, question string, candidates []CalculationCandidate) (CalculationCandidate, map[string]any, bool, bool) {
 	ctx, cancel := context.WithTimeout(ctx, 15*time.Second)
 	defer cancel()
@@ -263,20 +956,19 @@ func unavailableCalculation(reason, message string) *chatCalculation {
 	return &chatCalculation{result: knowledge.CalculationResult{Status: "unavailable", Outputs: map[string]any{}, Reasons: []string{reason}}, answer: message}
 }
 func (s *Service) prepareCalculation(ctx context.Context, uid string, req AskRequest) (*chatCalculation, error) {
-	if !calculationIntent.MatchString(req.Question) {
+	if !calculationQuestionIntent(req.Question) {
 		return nil, nil
-	}
-	if koreanReferenceIntent.MatchString(req.Question) {
-		return unavailableCalculation("korean_reference_not_allowed", "韓国参考値による計算結果はチャットでは返せません。日本版の値と前提が確認できる範囲で計算してください。"), nil
 	}
 	if aggregateCalculationIntent.MatchString(req.Question) {
 		return unavailableCalculation("aggregate_excluded", "全利用者の集計は計算の対象外です。独立・一定確率の一般式だけを扱います。"), nil
 	}
-	if randomCalculationIntent.MatchString(req.Question) {
-		return unavailableCalculation("random_mode_unavailable", "乱数試行モードはまだ利用できません。理論値の期待回数・累積確率として質問してください。"), nil
-	}
+	koreanReference := koreanReferenceIntent.MatchString(req.Question)
+	randomMode := randomCalculationIntent.MatchString(req.Question)
 	engine, catalog, err := s.loadCalculationCatalog(ctx)
 	if err != nil {
+		if koreanReference {
+			return unavailableCalculation("korean_reference_not_allowed", "韓国参考値による計算結果はチャットでは返せません。日本版の値と前提が確認できる範囲で計算してください。\n"+simulatorGuidanceLine(CalculationCandidate{}, nil)), nil
+		}
 		return nil, err
 	}
 	if engine == nil {
@@ -305,8 +997,32 @@ func (s *Service) prepareCalculation(ctx context.Context, uid string, req AskReq
 			}
 		}
 	}
+	if koreanReference {
+		// Korean reference values are never JP calculation inputs. Say so,
+		// and guide to the simulator screen for the matched rule instead
+		// of returning a number derived from them.
+		rule := CalculationCandidate{}
+		if len(candidates) == 1 {
+			rule = candidates[0]
+		}
+		return &chatCalculation{
+			result: knowledge.CalculationResult{Status: "unavailable", RuleID: rule.ID, Outputs: map[string]any{}, Reasons: []string{"korean_reference_not_allowed"}},
+			answer: "日本版の値が確認できない範囲では、韓国参考値による計算結果はチャットでは返せません。韓国参考値のみの場合はその旨を前提に、シミュレータ画面で対象と前提を確認してください。\n" + guidanceLinesOrGeneric(candidates),
+		}, nil
+	}
+	consultation := encryptConsultationGuardrail(req.Question, catalog, candidates)
+	if consultation.result != nil {
+		return consultation.result, nil
+	}
 	if len(candidates) == 0 {
 		return nil, nil
+	}
+	if consultation.restrictRuleID != "" {
+		for _, candidate := range candidates {
+			if candidate.ID == consultation.restrictRuleID {
+				candidates = []CalculationCandidate{candidate}
+			}
+		}
 	}
 	// When equipment enhancement is the sole candidate, refuse an ineligible
 	// target before model extraction; an empty model ID must not fall into RAG.
@@ -316,18 +1032,23 @@ func (s *Service) prepareCalculation(ctx context.Context, uid string, req AskReq
 			return nil, err
 		}
 		if rejected != nil {
+			rejected.answer = appendSimulatorGuidance(rejected.answer, candidates[0], nil)
 			return rejected, nil
 		}
 	}
 	rule, values, valid, rejected := s.extractCalculation(ctx, uid, req.Question, candidates)
 	if !valid {
 		if rejected {
-			return unavailableCalculation("extraction_rejected", "計算条件を確認できませんでした。対象・数値・単位を明示して質問し直してください。"), nil
+			return &chatCalculation{
+				result: knowledge.CalculationResult{Status: "unavailable", Outputs: map[string]any{}, Reasons: []string{"extraction_rejected"}},
+				answer: "計算条件を確認できませんでした。対象・数値・単位を明示して質問し直してください。\n" + guidanceLinesOrGeneric(candidates),
+			}, nil
 		}
 		return nil, nil
 	} // No fabricated input is sent to the engine.
+	applyDeterministicCalculationInputs(req.Question, rule, values)
 	if !mergeCalculationInputs(rule, values, req.Inputs) {
-		return unavailableCalculation("invalid_inputs", "入力値が計算条件に合いません。数値・範囲を確認してください。"), nil
+		return guidanceCalculation("invalid_inputs", "入力値が計算条件に合いません。数値・範囲を確認してください。", rule, values), nil
 	}
 	id, err := randomCalculationID()
 	if err != nil {
@@ -336,8 +1057,45 @@ func (s *Service) prepareCalculation(ctx context.Context, uid string, req AskReq
 	now := s.now()
 	state := calculationContinuation{ID: id, RuleID: rule.ID, Question: req.Question, Identity: engine.Identity(), Inputs: values, CreatedAt: now, ExpiresAt: now.Add(s.cfg.CalculationTTL)}
 	result, err := s.evaluateCalculation(ctx, uid, engine, rule, state, true)
+	if randomMode && result != nil && result.complete {
+		equipment, _, equipmentErr := s.calculationEquipment(ctx, req.Question, engine, rule)
+		if equipmentErr == nil {
+			result.answer += "\n" + randomTrialSummary(engine, rule, state.Inputs, req.Question, equipment...)
+		}
+	}
+	if result != nil && consultation.note != "" && !strings.Contains(result.answer, consultation.note) {
+		result.answer += "\n" + consultation.note
+	}
 	addCalculationContext(result, req.Question, state.Inputs, ranked, datasetVersion)
 	return result, err
+}
+
+// randomTrialSummary runs the deterministic engine trial mode and returns a
+// summary only. The chat cap is an adjustable initial value, not measured.
+func randomTrialSummary(engine *knowledge.CalculationEngine, rule CalculationCandidate, inputs map[string]any, question string, equipment ...knowledge.CalculationEquipment) string {
+	trials := knowledge.ChatRandomTrialLimit
+	if value, ok := inputs["trial_count"].(float64); ok && value > 0 {
+		trials = int(value)
+	}
+	seed := "1"
+	if match := regexp.MustCompile(`(?:種|seed)\s*[:：=]?\s*([0-9]+)`).FindStringSubmatch(norm.NFKC.String(question)); match != nil {
+		seed = match[1]
+	}
+	if !engine.SupportsRandomTrials(rule.ID) {
+		return "この規則は乱数試行の対象外です。理論値を参照するか、シミュレータ画面で条件を確認してください。"
+	}
+	trial := engine.RunRandomTrials(rule.ID, inputs, "chat", trials, seed, equipment...)
+	if trial.Status != "ok" {
+		return "乱数試行は実行できませんでした（" + strings.Join(trial.Reasons, ", ") + "）。上限は1回の質問で" + strconv.Itoa(knowledge.ChatRandomTrialLimit) + "回までで、それ以上はシミュレータ画面で試してください。"
+	}
+	line := fmt.Sprintf("乱数試行（要約のみ、種%s、日本版のみ）: %d回実行して成功%d回。試行結果は確率そのものではありません。", trial.Seed, trial.Trials, trial.Successes)
+	if trial.Theoretical.Probability != "" {
+		line += "理論上の1回あたり確率は" + trial.Theoretical.Probability + "、累積確率は" + trial.Theoretical.CumulativeProbability + "です。"
+	}
+	if len(trial.Theoretical.StageProbabilities) > 0 {
+		line += "理論上の段階別確率は" + strings.Join(trial.Theoretical.StageProbabilities, "、") + "です。"
+	}
+	return line
 }
 
 func (s *Service) continueCalculation(ctx context.Context, uid string, req AskRequest) (*chatCalculation, *knowledge.Usage, error) {
@@ -397,7 +1155,16 @@ func (s *Service) continueCalculation(ctx context.Context, uid string, req AskRe
 		state.ExpiresAt = state.CreatedAt.Add(s.cfg.CalculationTTL)
 	}
 	if req.Question != state.Question {
-		if !calculationIntent.MatchString(req.Question) && len(inputLiteral.FindAllString(req.Question, -1)) == 0 {
+		// A reply that is only a method name or a buff/option name has no
+		// calculation wording and no numeric literal, but it is still a
+		// continuation while a string or selector input is unfilled.
+		awaitingTextInput := false
+		for _, port := range rule.Inputs {
+			if _, ok := state.Inputs[port.Name]; !ok && (port.Type == "string" || selectorOptions(port) != nil) {
+				awaitingTextInput = true
+			}
+		}
+		if !calculationQuestionIntent(req.Question) && len(inputLiteral.FindAllString(req.Question, -1)) == 0 && !awaitingTextInput {
 			_ = s.calculationSessions.DeleteCalculationSession(ctx, uid, state.ID)
 			if outcome != "restart" {
 				usage, err = s.store.ReserveAsk(ctx, uid, s.cfg.Limits)
@@ -444,26 +1211,41 @@ func (s *Service) continueCalculation(ctx context.Context, uid string, req AskRe
 			}
 			if rejected != nil {
 				_ = s.calculationSessions.DeleteCalculationSession(ctx, uid, state.ID)
+				rejected.answer = appendSimulatorGuidance(rejected.answer, rule, state.Inputs)
 				return rejected, usage, nil
 			}
 		}
-		_, values, valid, rejected := s.extractCalculation(ctx, uid, req.Question, []CalculationCandidate{rule})
-		if !valid {
-			if rejected {
-				answer, err := s.evaluateCalculation(ctx, uid, engine, rule, state, outcome == "restart")
-				if answer != nil {
-					answer.answer = "継続入力を確認できませんでした。フォームに入力してください。\n" + answer.answer
+		values := deterministicTextContinuation(req.Question, catalog, rule)
+		if values == nil {
+			_, extracted, valid, rejected := s.extractCalculation(ctx, uid, req.Question, []CalculationCandidate{rule})
+			if !valid {
+				// Wording-decided inputs (method name, succeeded count,
+				// explicitly no existing options) do not need the
+				// extractor to have understood them.
+				rescue := map[string]any{}
+				applyDeterministicCalculationInputs(req.Question, rule, rescue)
+				if len(rescue) == 0 {
+					if rejected {
+						answer, err := s.evaluateCalculation(ctx, uid, engine, rule, state, outcome == "restart")
+						if answer != nil {
+							answer.answer = "継続入力を確認できませんでした。フォームに入力してください。\n" + answer.answer
+						}
+						return answer, usage, err
+					}
+					_ = s.calculationSessions.DeleteCalculationSession(ctx, uid, state.ID)
+					if outcome != "restart" {
+						usage, err = s.store.ReserveAsk(ctx, uid, s.cfg.Limits)
+					}
+					return nil, usage, err
 				}
-				return answer, usage, err
+				values = rescue
+			} else {
+				values = extracted
 			}
-			_ = s.calculationSessions.DeleteCalculationSession(ctx, uid, state.ID)
-			if outcome != "restart" {
-				usage, err = s.store.ReserveAsk(ctx, uid, s.cfg.Limits)
-			}
-			return nil, usage, err
 		}
+		applyDeterministicCalculationInputs(req.Question, rule, values)
 		for key, value := range values {
-			if old, exists := state.Inputs[key]; exists && old != value {
+			if old, exists := state.Inputs[key]; exists && !reflect.DeepEqual(old, value) {
 				correctedFields++
 			}
 			state.Inputs[key] = value
@@ -471,8 +1253,14 @@ func (s *Service) continueCalculation(ctx context.Context, uid string, req AskRe
 		state.Question = nextQuestion
 	}
 	for key, value := range req.Inputs {
-		if old, exists := state.Inputs[key]; exists && old != value {
-			correctedFields++
+		port := calculationPort(rule, key)
+		if port == nil {
+			continue
+		}
+		if normalized, ok := normalizeFormInput(rule, *port, value); ok {
+			if old, exists := state.Inputs[key]; exists && !reflect.DeepEqual(old, normalized) {
+				correctedFields++
+			}
 		}
 	}
 	validInputs := mergeCalculationInputs(rule, state.Inputs, req.Inputs)
@@ -485,18 +1273,43 @@ func (s *Service) continueCalculation(ctx context.Context, uid string, req AskRe
 		addCalculationContext(result, state.Question, state.Inputs, ranked, version)
 	}
 	if !validInputs && result != nil {
-		result.answer = "入力値が計算条件に合いません。数値・範囲を確認してください。\n" + result.answer
+		result.answer = "入力値が計算条件に合いません。入力値・範囲を確認してください。\n" + result.answer
 	}
 	slog.InfoContext(ctx, "Calculation continuation evaluated", "component", "bff", "outcome", outcome, "elapsedSeconds", elapsed, "formFields", len(req.Inputs), "correctedFields", correctedFields)
 	return result, usage, err
 }
 
 func calculationInputLabel(port CalculationInput) string {
-	labels := map[string]string{"current_level": "現在レベル", "target_level": "目標レベル", "current_stage": "現在強化段階", "target_stage": "目標強化段階", "probability": "成功確率（0〜1）", "trial_count": "試行回数"}
+	labels := map[string]string{
+		"current_level": "現在レベル", "target_level": "目標レベル",
+		"current_stage": "現在強化段階", "target_stage": "目標強化段階",
+		"probability": "成功確率（0〜1）", "trial_count": "試行回数",
+		"mode": "インクリの種類", "current_successes": "現在成功済み回数",
+		"target_option": "対象オプション",
+		"existing_options": "既存オプション（読点区切り、なしの場合は空欄または「なし」）",
+		"buffs": "バフ名（読点区切り）",
+		"final_dex": "最終DEX", "hit_correction": "命中補正合計",
+		"dungeon_category": "ダンジョン区分", "core_class": "コア区分",
+	}
 	if label := labels[port.Name]; label != "" {
 		return label
 	}
 	return "入力値（" + port.Unit + "）"
+}
+
+// missingInputForPort uses the existing missing-input shape: selector
+// ports become a select of their fixed labels, string and repeated
+// string ports become text, and the rest stay numeric.
+func missingInputForPort(port CalculationInput) knowledge.MissingInput {
+	unit := port.Unit
+	missing := knowledge.MissingInput{ID: port.Name, Label: calculationInputLabel(port), InputType: "number", Unit: &unit}
+	if options := selectorOptions(port); options != nil {
+		missing.InputType = "select"
+		missing.Options = options
+	} else if port.Type == "string" {
+		missing.InputType = "text"
+	}
+	return missing
 }
 func (s *Service) evaluateCalculation(ctx context.Context, uid string, engine *knowledge.CalculationEngine, rule CalculationCandidate, state calculationContinuation, create bool) (*chatCalculation, error) {
 	equipment, rejected, err := s.calculationEquipment(ctx, state.Question, engine, rule)
@@ -507,27 +1320,26 @@ func (s *Service) evaluateCalculation(ctx context.Context, uid string, engine *k
 		if !create && s.calculationSessions != nil {
 			_ = s.calculationSessions.DeleteCalculationSession(ctx, uid, state.ID)
 		}
+		rejected.answer = appendSimulatorGuidance(rejected.answer, rule, state.Inputs)
 		return rejected, nil
 	}
 	result := &chatCalculation{result: engine.Calculate(rule.ID, state.Inputs, equipment...)}
 	if rule.Status == "ready" {
 		for _, port := range rule.Inputs {
 			if _, ok := state.Inputs[port.Name]; !ok {
-				unit := port.Unit
-				result.missing = append(result.missing, knowledge.MissingInput{ID: port.Name, Label: calculationInputLabel(port), InputType: "number", Unit: &unit})
+				result.missing = append(result.missing, missingInputForPort(port))
 			}
 		}
 	}
 	correction := len(result.missing) == 0 && result.result.Status == "invalid_input" && rule.Status == "ready"
 	if correction {
 		for _, port := range rule.Inputs {
-			unit := port.Unit
-			result.missing = append(result.missing, knowledge.MissingInput{ID: port.Name, Label: calculationInputLabel(port), InputType: "number", Unit: &unit})
+			result.missing = append(result.missing, missingInputForPort(port))
 		}
 	}
 	if len(result.missing) > 0 {
 		if s.calculationSessions == nil {
-			return unavailableCalculation("sessions_unavailable", "計算の継続機能を利用できません。必要な入力をそろえて新しい質問を送信してください。"), nil
+			return guidanceCalculation("sessions_unavailable", "計算の継続機能を利用できません。必要な入力をそろえて新しい質問を送信してください。", rule, state.Inputs), nil
 		}
 		token, err := encodeContinuation(state)
 		if err != nil {
@@ -549,7 +1361,18 @@ func (s *Service) evaluateCalculation(ctx context.Context, uid string, engine *k
 		if correction {
 			result.answer = "入力値の範囲と現在・目標の順序を確認し、修正してください。継続入力では質問枠を消費しません。"
 		}
+		if isEncryptRule(rule) {
+			for _, missing := range result.missing {
+				if missing.ID == "mode" {
+					result.answer += "\nインクリの種類は、まずビアヌのインクリを優先して確認してください。エタインクリはエタレベルが必要な装備向けです。"
+				}
+				if missing.ID == "current_successes" {
+					result.answer += "\n現在成功済み回数は、これまでに通っている回数です。"
+				}
+			}
+		}
 		result.answer += "\n入力条件: " + strings.ReplaceAll(rule.Scope, "後段", "対象外")
+		result.answer = appendSimulatorGuidance(result.answer, rule, state.Inputs)
 		return result, nil
 	}
 	if !create && s.calculationSessions != nil {
@@ -557,9 +1380,30 @@ func (s *Service) evaluateCalculation(ctx context.Context, uid string, engine *k
 	}
 	result.complete = result.result.Status == "ok"
 	result.answer = calculationAnswer(result.result)
+	if koreanReferenceRule(rule) && result.result.Status == "blocked" {
+		result.answer += "\n日本版の値は未確認で韓国参考値のみのため、日本版の計算結果としては返せません。"
+	}
+	if (rule.Assumption || rule.Guidance == "assumption_notice") && result.result.Status == "blocked" {
+		result.answer += "\n公式式ではなく仮定に基づくため、公式の期待値として返せません。"
+	}
+	if result.result.Status == "blocked" {
+		if existing, ok := state.Inputs["existing_options"].([]any); ok && len(existing) > 0 {
+			result.answer += "\n既存オプションがある場合の除外後の再配分は未確認のため計算できません。既存オプションなしの場合だけ計算できます。"
+		} else if _, ok := state.Inputs["buffs"]; ok {
+			result.answer += "\nバフ名が定義と一致しないか、同じ分類ブロック内で重複している可能性があります。バフ名と組み合わせを確認してください。"
+		}
+	}
 	if result.complete {
 		result.answer += "\n適用範囲: " + strings.ReplaceAll(rule.Scope, "後段", "対象外") + rule.SourceNotes
+		if isEncryptRule(rule) {
+			if mode, ok := state.Inputs["mode"].(float64); ok && mode == 1 {
+				result.answer += "\nエタインクリとして計算しています。ビアヌのインクリが使える場合はそちらを優先し、エタインクリはエタレベルが必要な装備向けとして分けてください。"
+			} else {
+				result.answer += "\nビアヌのインクリとして計算しています。エタインクリはエタレベルが必要な装備向けです。"
+			}
+		}
 	}
+	result.answer = appendSimulatorGuidance(result.answer, rule, state.Inputs)
 	return result, nil
 }
 
@@ -568,9 +1412,34 @@ func calculationAnswer(result knowledge.CalculationResult) string {
 		if result.Status == "invalid_input" {
 			return "入力値が計算条件に合いません。範囲と現在・目標の順序を確認してください。"
 		}
-		return "計算できません。" + strings.Join(result.Reasons, " ")
+		reasons := make([]string, 0, len(result.Reasons))
+		for _, reason := range result.Reasons {
+			switch reason {
+			case "equipment_required":
+				reasons = append(reasons, "対象装備の部位とレベルが必要です。")
+			case "equipment_not_supported":
+				reasons = append(reasons, "この部位は現在の計算定義では対象外です。")
+			case "equipment_level_unavailable":
+				reasons = append(reasons, "その装備レベルの日本版定義がありません。")
+			case "unsupported_or_unverified_definition":
+				reasons = append(reasons, "日本版の定義が未確認のため計算できません。")
+			case "unknown_rule":
+				reasons = append(reasons, "この計算は現在の定義に含まれていません。")
+			default:
+				reasons = append(reasons, reason)
+			}
+		}
+		return "計算できません。" + strings.Join(reasons, " ")
 	}
-	labels := map[string]string{"experience": "必要経験値", "seed_cost": "必要SEED", "expected_seed_cost": "期待SEED", "expected_stones": "期待材料数", "expected_trials": "期待試行回数", "cumulative_probability": "累積確率（0〜1）", "materials": "必要材料"}
+	labels := map[string]string{
+		"experience": "必要経験値", "seed_cost": "必要SEED",
+		"expected_seed_cost": "期待SEED", "expected_stones": "期待材料数",
+		"expected_trials": "期待試行回数", "cumulative_probability": "累積確率（0〜1）",
+		"materials": "必要材料", "success_probability": "次回成功確率（0〜1）",
+		"appearance_probability": "出現確率（0〜1）", "multiplier": "合成倍率",
+		"hit_value": "命中値", "expected_powder": "期待粉消費量",
+		"expected_souls": "期待職人の魂消費量", "expected_crystals": "期待結晶消費量",
+	}
 	var lines []string
 	var appendValue func(string, any)
 	appendValue = func(label string, value any) {

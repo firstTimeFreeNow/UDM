@@ -165,9 +165,9 @@ test("view guidance preserves simulator and failure facts without adding documen
     document: { sections: [] }, related: [], sources: [],
   };
   assert.deepEqual(normalizeViewResponse(body).simulatorGuidance, []);
-  const guidance = { ruleId: "simulator:siena", simulatorId: "siena", failureBehavior: "retain_level", failureStatement: "失敗しても段階は維持されます。" };
+  const guidance = { ruleId: "simulator:siena", simulatorId: "siena", failureBehavior: "retain_level", failureBasis: "user_confirmed", failureStatement: "失敗しても段階は維持されます。" };
   const result = normalizeViewResponse({ ...body, simulatorGuidance: [null, {}, guidance] });
-  assert.deepEqual(result.simulatorGuidance, [guidance]);
+  assert.deepEqual(result.simulatorGuidance, [{ ...guidance, href: "/talewiki/simulator/?rule=simulator%3Asiena" }]);
   assert.deepEqual(result.sections, []);
 });
 

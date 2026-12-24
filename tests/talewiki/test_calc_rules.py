@@ -50,6 +50,15 @@ class CalcRulesTest(unittest.TestCase):
         self.assertEqual(result['by_kind'], {'calculator': 10, 'simulator': 9, 'term': 1})
         self.assertEqual(result['ready_definitions'], ['simulator:encrypt', 'calculator:eta', 'calculator:hit', 'calculator:exp', 'calculator:rare', 'simulator:core', 'simulator:enhance', 'simulator:siena', 'simulator:sienaaura', 'term:cumulative-probability'])
         self.assertEqual(len(result['blocked']), 10)
+        self.assertEqual(set(result['blocked']), {
+            'calculator:equipment', 'calculator:inherit', 'calculator:encrypt',
+            'calculator:weapon', 'calculator:damage', 'calculator:onekill',
+            'simulator:redistribution', 'simulator:relic', 'simulator:hammer',
+            'simulator:kit'})
+        # Blocked reasons name the concrete confirmation still missing,
+        # not a generic placeholder.
+        for rule_id, reasons in result['blocked'].items():
+            self.assertTrue(any('確認' in reason for reason in reasons), rule_id)
         self.assertTrue(result['engines_implemented'])
         by_key = {r['id']: r for r in self.check()}
         self.assertNotIn('simulator:avatar', by_key)
@@ -62,8 +71,12 @@ class CalcRulesTest(unittest.TestCase):
             for port in rule['inputs']:
                 self.assertIsNone(port['default'])
             if rule['random_trials']['supported']:
-                self.assertEqual(rule['random_trials']['status'], 'pending_engine')
-                self.assertIsNone(rule['random_trials']['limit_ref'])
+                if rule['status'] == 'ready':
+                    self.assertEqual(rule['random_trials']['status'], 'available')
+                    self.assertEqual(rule['random_trials']['limit_ref'], 'chat_random_trial_limit')
+                else:
+                    self.assertEqual(rule['random_trials']['status'], 'pending_engine')
+                    self.assertIsNone(rule['random_trials']['limit_ref'])
 
     def test_zero_missing_and_duplicate_catalog_fail(self):
         for edit in (lambda d: d.update(rules=[]), lambda d: d['rules'].pop(),
@@ -137,6 +150,54 @@ class CalcRulesTest(unittest.TestCase):
         for mutate in mutations:
             self.mutate_rule('simulator:enhance', mutate)
             with self.subTest(mutate=mutate), self.assertRaises(ValueError):
+                self.check()
+
+    def test_core_selector_and_auxiliary_transform_cannot_be_swapped(self):
+        mutations = [
+            # Dungeon-category probability columns swapped.
+            lambda r: r['methods'][0]['bindings']['probability_field_by_input'].update(
+                fields=['probability_other', 'probability_mercurial_abyss']),
+            lambda r: r['methods'][0]['bindings']['probability_field_by_input'].update(
+                fields=['probability_mercurial_abyss']),
+            lambda r: r['methods'][0]['bindings']['probability_field_by_input'].update(
+                input='input:core_class'),
+            # Auxiliary floor-half dropped or applied to the base class.
+            lambda r: r['methods'][0]['bindings']['cost_transform_by_input'].update(
+                transforms=['none', 'none']),
+            # Auxiliary class removed entirely: floor-half must not vanish
+            # while the parameter data still declares it.
+            lambda r: (r['methods'][0]['bindings']['cost_transform_by_input'].update(
+                transforms=['none']), r['inputs'][3]['range'].update(max=0)),
+            lambda r: r['methods'][0]['bindings']['cost_transform_by_input'].update(
+                transforms=['floor_half', 'none']),
+            lambda r: r['methods'][0]['bindings'].pop('cost_transform_by_input'),
+        ]
+        for mutate in mutations:
+            self.mutate_rule('simulator:core', mutate)
+            with self.subTest(mutate=mutate), self.assertRaises(ValueError):
+                self.check()
+        # Dropping the transform binding is only rejected because the
+        # auxiliary class input would otherwise be silently ignored; the
+        # unmutated catalog must still pass.
+        self.write(self.original)
+        self.check()
+
+    def test_buff_encrypt_and_option_contracts_fail_closed(self):
+        cases = [
+            ('calculator:exp', lambda r: r['methods'][0]['bindings'].update(
+                blocks='jp:rare-buffs#/values/blocks')),
+            ('calculator:exp', lambda r: r['inputs'][0].update(repeated=False)),
+            ('calculator:rare', lambda r: r['outputs'][0].update(unit='probability')),
+            ('simulator:encrypt', lambda r: r['methods'][0]['bindings'].update(
+                outputs=['success_probability', 'cumulative_probability'])),
+            ('simulator:sienaaura', lambda r: r.update(prerequisites=[
+                p for p in r['prerequisites'] if p['condition']['type'] != 'empty_repeated'])),
+            ('calculator:hit', lambda r: r['methods'][0]['bindings']['terms'][0].update(coefficient=0)),
+            ('calculator:hit', lambda r: r['methods'][0]['bindings']['terms'][0].update(coefficient=True)),
+        ]
+        for key, mutate in cases:
+            self.mutate_rule(key, mutate)
+            with self.subTest(key=key, mutate=mutate), self.assertRaises(ValueError):
                 self.check()
 
     def test_probability_boundaries_and_infinite_expectation_are_declared(self):

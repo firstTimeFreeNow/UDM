@@ -172,11 +172,42 @@ def validate_ready_method(method, rule, parameters):
                     or bindings['aggregate'] != 'sum_geometric_expectations' \
                     or bindings['consume_on_failure'] is not True or bindings['discount'] != 'none':
                 raise ValueError('calc rules: unknown failure/consumption/discount contract')
+            # Optional selectors switch probability column / cost transform by
+            # an integer input. Their full shape is part of the contract:
+            # swapping the core dungeon columns or dropping the auxiliary
+            # floor-half transform must fail here, not calculate differently.
+            probability_fields = [bindings['probability_field']]
+            selector = bindings.get('probability_field_by_input')
+            if selector is not None:
+                fields(selector, {'input': str, 'fields': list}, 'probability_field_by_input')
+                strings(selector['fields'], 'probability selector fields')
+                port = inputs.get(selector['input'].removeprefix('input:'), {})
+                if not selector['input'].startswith('input:') or port.get('type') != 'integer' \
+                        or port.get('range') != {'min': 0, 'max': len(selector['fields']) - 1} \
+                        or bindings['probability_field'] not in selector['fields'] \
+                        or selector['fields'] != values.get('dungeon_category_probability_fields'):
+                    raise ValueError('calc rules: invalid probability selector')
+                probability_fields = selector['fields']
+            transform = bindings.get('cost_transform_by_input')
+            if transform is not None:
+                fields(transform, {'input': str, 'transforms': list}, 'cost_transform_by_input')
+                strings(transform['transforms'], 'cost transforms')
+                port = inputs.get(transform['input'].removeprefix('input:'), {})
+                if not transform['input'].startswith('input:') or port.get('type') != 'integer' \
+                        or port.get('range') != {'min': 0, 'max': len(transform['transforms']) - 1} \
+                        or transform['transforms'][0] != 'none' \
+                        or any(t not in ('none', 'floor_half') for t in transform['transforms']) \
+                        or 'floor_half' in transform['transforms'] \
+                        and values.get('auxiliary_cost_transform') != 'floor(base/2)' \
+                        or values.get('auxiliary_cost_transform') == 'floor(base/2)' \
+                        and transform['transforms'] != ['none', 'floor_half']:
+                    raise ValueError('calc rules: invalid cost transform selector')
             for row in rows:
                 try:
-                    p = Decimal(row[bindings.get('probability_field_by_input', {}).get('fields', [bindings['probability_field']])[0]])
-                    if not p.is_finite() or not 0 < p <= 1:
-                        raise ValueError('invalid probability')
+                    for field in probability_fields:
+                        p = Decimal(row[field])
+                        if not p.is_finite() or not 0 < p <= 1:
+                            raise ValueError('invalid probability')
                     for field in bindings['cost_fields'].values():
                         if type(row[field]) is not int or row[field] < 0:
                             raise ValueError('invalid cost')
@@ -216,15 +247,59 @@ def validate_ready_method(method, rule, parameters):
             raise ValueError('calc rules: missing independence prerequisite')
     if kind in ('encrypt_probability', 'exclusive_draw', 'buff_composition', 'linear_expression'):
         refs = method['parameter_refs']
+        inputs = {p['name']: p for p in rule['inputs']}
         if kind == 'linear_expression':
             if refs or method['formula_refs'] or not bindings['terms']:
                 raise ValueError('calc rules: invalid linear contract')
             for term in bindings['terms']:
                 fields(term, {'input': str, 'coefficient': int}, 'term')
+                if isinstance(term['coefficient'], bool) or not term['coefficient'] \
+                        or inputs.get(term['input'].removeprefix('input:'), {}).get('type') != 'integer':
+                    raise ValueError('calc rules: invalid linear term')
+            port = outputs_by_name.get(bindings['output'], {})
+            if port.get('type') not in ('integer', 'decimal'):
+                raise ValueError('calc rules: invalid linear output')
         else:
             if len(refs) != 1 or method['formula_refs']:
                 raise ValueError('calc rules: ready method needs one parameter set')
-            pointer(bindings.get('modes') or bindings.get('rows') or bindings.get('blocks'), parameters)
+            spec = parameters[refs[0]]
+            values = spec['values']
+            expected_type = {'encrypt_probability': 'encrypt_probability',
+                             'exclusive_draw': 'siena_options',
+                             'buff_composition': 'buff_composition'}[kind]
+            pointer_key = {'encrypt_probability': 'modes', 'exclusive_draw': 'rows',
+                           'buff_composition': 'blocks'}[kind]
+            if values['type'] != expected_type \
+                    or bindings[pointer_key] != refs[0] + '#/values/' + pointer_key:
+                raise ValueError('calc rules: ready method parameter contract mismatch')
+            pointer(bindings[pointer_key], parameters)
+            if kind == 'buff_composition':
+                # Engines sum integer add_percent and divide by 100 as a
+                # rational; anything else must not reach them as ready.
+                if values.get('category') != 'A' or not values.get('blocks') or any(
+                        type(buff.get('add_percent')) is not int or buff['add_percent'] < 0
+                        for block in values['blocks'] for buff in block.get('buffs', [])):
+                    raise ValueError('calc rules: buff add_percent must be non-negative integers')
+                if inputs.get(bindings['buffs'].removeprefix('input:'), {}).get('repeated') is not True:
+                    raise ValueError('calc rules: buff input must be repeated')
+                port = outputs_by_name.get(bindings['output'], {})
+                if (port.get('type'), port.get('unit')) != ('decimal', 'multiplier'):
+                    raise ValueError('calc rules: invalid buff multiplier output')
+            if kind in ('encrypt_probability', 'exclusive_draw'):
+                strings(bindings['outputs'], 'probability outputs')
+                if len(bindings['outputs']) != 3:
+                    raise ValueError('calc rules: probability method needs three outputs')
+                units = [outputs_by_name.get(name, {}).get('unit') for name in bindings['outputs']]
+                if units != ['probability', 'probability', 'trials']:
+                    raise ValueError('calc rules: invalid probability output units')
+            if kind == 'exclusive_draw':
+                # Existing-option renormalisation is unconfirmed; the ready
+                # contract is only valid while existing options stay empty.
+                if not any(p['condition'] == {'type': 'empty_repeated', 'input': bindings['existing']}
+                           for p in rule['prerequisites']):
+                    raise ValueError('calc rules: exclusive draw needs empty-existing prerequisite')
+                if values.get('duplicate_same_type') is not False or values.get('max_slots') != 3:
+                    raise ValueError('calc rules: exclusive draw slot contract mismatch')
     outputs = set(outputs_by_name)
     bound = set(bindings.get('outputs', [])) | set(bindings.get('cost_fields', {}))
     bound.update(bindings[k] for k in ('output', 'attempts_output') if k in bindings)
@@ -269,8 +344,12 @@ def read_rules(data_dir, root_dir):
         if rule['guidance'] not in ('simulator', 'assumption_notice', 'korean_reference_notice') \
                 or rule['assumption'] and rule['guidance'] != 'assumption_notice':
             raise ValueError('calc rules: invalid guidance')
-        fields(rule['random_trials'], {'supported': bool, 'limit_ref': type(None), 'status': str}, 'random_trials')
-        if rule['random_trials']['status'] != ('pending_engine' if rule['random_trials']['supported'] else 'not_applicable'):
+        fields(rule['random_trials'], {'supported': bool, 'limit_ref': (str, type(None)), 'status': str}, 'random_trials')
+        trials = rule['random_trials']
+        if trials['status'] == 'available':
+            if not trials['supported'] or rule['status'] != 'ready' or trials['limit_ref'] != 'chat_random_trial_limit':
+                raise ValueError('calc rules: available random trials require a ready rule and the chat limit reference')
+        elif trials['status'] != ('pending_engine' if trials['supported'] else 'not_applicable') or trials['limit_ref'] is not None:
             raise ValueError('calc rules: random trials cannot run before engine/limit wiring')
         for prerequisite in rule['prerequisites']:
             fields(prerequisite, {'id': str, 'status': str, 'description': str, 'condition': dict}, 'prerequisite')
@@ -326,6 +405,19 @@ def read_rules(data_dir, root_dir):
             if not rule['prerequisites'] or any(not p['required'] or (p['repeated'] and p['type'] != 'string') for p in rule['inputs']) \
                     or bound_outputs != {p['name'] for p in rule['outputs']}:
                 raise ValueError('calc rules: incomplete ready input/output contract')
+            # Every declared input must be consumed by a binding or a
+            # prerequisite; an orphaned selector input (e.g. core class
+            # without its cost transform) would be silently ignored.
+            referenced = {binding[6:] for method in rule['methods']
+                          for binding in walk_bindings(method['bindings'])
+                          if binding.startswith('input:')}
+            for prerequisite in rule['prerequisites']:
+                condition = prerequisite['condition']
+                for operand in (condition.get('left'), condition.get('right'), condition.get('input')):
+                    if isinstance(operand, str) and operand.startswith('input:'):
+                        referenced.add(operand[6:])
+            if referenced != {p['name'] for p in rule['inputs']}:
+                raise ValueError('calc rules: ready input is not consumed by any binding')
             inherited = rule['confidence'] or 'confirmed'
             # CONFIDENCE is strongest first: retain the weakest source confidence.
             if used_parameters:
