@@ -1,0 +1,73 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { execFileSync } from "node:child_process";
+import {
+  coerceInputs,
+  formatOutputValue,
+  parseSimulatorCatalog,
+  resultReasonLines,
+  unsupportedInputs,
+} from "../../apps/web/components/talewiki/calc/simulator-model.ts";
+
+const document = JSON.parse(execFileSync("python3", ["tests/talewiki/calculation_fixture.py"], { encoding: "utf8" }));
+const catalog = parseSimulatorCatalog(document);
+
+test("catalog excludes avatar fitting and the all-user aggregate", () => {
+  assert.ok(catalog.rules.length > 0);
+  assert.ok(!catalog.rules.some((rule) => rule.id === "simulator:avatar"));
+  assert.ok(!catalog.rules.some((rule) => rule.id === "simulator:simstats"));
+  assert.equal(catalog.version, document.version);
+  assert.equal(catalog.sha256, document.sha256);
+});
+
+test("unconfirmed Japanese names are flagged instead of invented", () => {
+  for (const rule of catalog.rules) {
+    if (rule.nameUnconfirmed) assert.equal(rule.displayName, rule.id);
+    else assert.notEqual(rule.displayName, rule.id);
+  }
+});
+
+test("blocked rules keep their reasons and produce no result lines as numbers", () => {
+  const blocked = catalog.rules.filter((rule) => rule.status !== "ready");
+  assert.ok(blocked.length > 0);
+  for (const rule of blocked) assert.ok(rule.blockedReasons.length > 0, rule.id);
+});
+
+test("input coercion follows declared type, range, and required flags", () => {
+  const eta = catalog.rules.find((rule) => rule.id === "calculator:eta");
+  assert.ok(eta);
+  assert.deepEqual(coerceInputs(eta, { current_level: "1", target_level: "100" }), {
+    ok: true,
+    values: { current_level: 1, target_level: 100 },
+  });
+  assert.equal(coerceInputs(eta, { current_level: "0", target_level: "100" }).ok, false);
+  assert.equal(coerceInputs(eta, { current_level: "1.5", target_level: "100" }).ok, false);
+  assert.equal(coerceInputs(eta, { target_level: "100" }).ok, false);
+});
+
+test("non-numeric and repeated inputs are reported as unsupported, not approximated", () => {
+  const equipment = catalog.rules.find((rule) => rule.id === "calculator:equipment");
+  assert.ok(equipment);
+  assert.ok(unsupportedInputs(equipment).length > 0);
+});
+
+test("output formatting covers records and infinity without hiding empties", () => {
+  assert.equal(formatOutputValue({ kind: "infinity" }), "無限大");
+  assert.equal(formatOutputValue({}), "なし");
+  assert.equal(formatOutputValue({ 素材: "3" }), "素材: 3");
+  assert.equal(formatOutputValue("0.500000"), "0.500000");
+});
+
+test("equipment context reasons are explained in Japanese", () => {
+  const enhance = catalog.rules.find((rule) => rule.id === "simulator:enhance");
+  assert.ok(enhance);
+  const lines = resultReasonLines(enhance, {
+    status: "blocked",
+    rule_id: enhance.id,
+    version: catalog.version,
+    sha256: catalog.sha256,
+    outputs: {},
+    reasons: ["equipment_required"],
+  });
+  assert.deepEqual(lines, ["対象装備の部位とレベルが必要です。"]);
+});
