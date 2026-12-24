@@ -834,6 +834,15 @@ func databaseError(ctx context.Context, operation string, err error) error {
 	if errors.As(err, &pgErr) {
 		state = pgErr.Code
 	}
-	observability.Failure(ctx, "database", operation, "DATABASE_ERROR", state)
+	// Classify from the error first: pgx may surface the deadline before
+	// ctx.Err observes it. The error itself is never recorded.
+	contextState := observability.ContextState(ctx)
+	switch {
+	case errors.Is(err, context.DeadlineExceeded):
+		contextState = observability.ContextDeadlineExceeded
+	case errors.Is(err, context.Canceled):
+		contextState = observability.ContextCanceled
+	}
+	observability.FailureClassified(ctx, "database", operation, "DATABASE_ERROR", state, contextState)
 	return knowledge.Fail("DATABASE_ERROR")
 }
