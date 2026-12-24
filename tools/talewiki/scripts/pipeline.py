@@ -39,7 +39,7 @@ CRAWL_SHA256 = "44b7ae115c52295a941005df53d4abfd1c6741e03203efebfa2ddd8c004da191
 APPLY_ORDER = [
     "validate_calc_registry", "validate_calc_parameters", "validate_calc_rules", "validate_calc_vectors",
     "apply_kanjo_wave", "apply_encrypt_probability", "apply_talesdb_context",
-    "apply_talesdb_tables", "apply_talesdb_simulators", "apply_talesdb_pages",
+    "apply_talesdb_tables", "apply_talesdb_pages",
     "apply_talesdb_ability", "apply_talesdb_equipment", "apply_talesdb_bonus",
     "apply_talesdb_skill", "apply_missing_items", "apply_missing_other_types",
     "apply_abbreviations_context", "apply_context_reinforcement",
