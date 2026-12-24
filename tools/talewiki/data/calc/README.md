@@ -104,8 +104,8 @@ snapshotの既存attributes・facts経路で保持するが、新しいテーブ
 |---|---|
 | `id` / `registry_key` | 今回は対象登録簿と同じ固定キー。韓国語や作業ラベルから生成しない |
 | `name` / `entity_refs` | 確認済み正式名称またはstable_keyと、既存実体への文脈参照。名称対応の保証を増やさない |
-| `inputs` | `name`、`type`、`unit`、`range`（min/max）、`required`、`default`、`repeated`。未確認範囲はnull。既定値は今回すべてnull、所持品・装備・バフ等の繰り返し入力は明示する |
-| `outputs` | `name`、`type`、`unit`、`rounding`。計算途中は丸めず、表示時だけhalf_upとdigitsを使う。未確定はunresolved/nullで、readyにはできない |
+| `inputs` | `name`、`label`（日本語表示名。チャット不足入力とシミュレータ画面の単一の表示源）、`type`、`unit`、`range`（min/max）、`required`、`default`、`repeated`。未確認範囲はnull。既定値は今回すべてnull、所持品・装備・バフ等の繰り返し入力は明示する |
+| `outputs` | `name`、`label`（日本語表示名）、`type`、`unit`、`rounding`。計算途中は丸めず、表示時だけhalf_upとdigitsを使う。未確定はunresolved/nullで、readyにはできない |
 | `methods` | 方式の種類、`parameter_refs`、既存 `formula_refs`、入力・出力・表列を結ぶ `bindings`。式本体・パラメータ数値を複製しない |
 | `prerequisites` | ID、required/unknown、説明、宣言的なcondition。現在は入力同士のless_than_or_equalとindependent_constant_probability。unknownを含む規則はblockedにする |
 | `status` / `blocked_reasons` | 定義が揃うready、未確定事項を持つblocked。blockedには具体的な理由を必須にし、結果を出さない |
@@ -241,7 +241,7 @@ readyはエタ、装備強化、累積確率一般式、シエナのオーラ増
 
 シエナのオーラ増幅とテシスコアのコア強化の「失敗しても段階は維持」は、原文表に明示がなく2026-12-25にユーザー確認済みの前提である。`attributes.simulator_guidance` だけでは描画本文・検索チャンク・RAG文脈へ伝わらないため、`apply_calc_parameters` は確認文を実体文書の `sections`「失敗時の扱い」節へ冪等に書き、`verify.py` 側の再検証でも本文ブロックを照合する。本文にはユーザー確認である旨と確認日を明記し、原文確認済みの事実として書かない。装備強化・インクリの段階維持は出典観測（`source_observed`）であり、本文へは書かず、案内属性の `failureBasis` で `user_confirmed` と区別する。画面表示でもユーザー確認済みの前提である旨を添える。
 
-`simulatorGuidance`（`ruleId` / `simulatorId` / `failureBehavior` / `failureBasis` / `failureStatement`）はBFFのdomain型・Webの手書き型・クライアント正規化に加え、OpenAPI契約の `TalewikiSimulatorGuidance` として検索結果とview応答へ追加済みである。`inputs` は繰り返し文字列（文字列配列）と明示的な空欄（空文字列・空配列）を受け付ける形に契約と検証を合わせ、不足項目の `repeated` で空欄送信を明示的な空値として扱う。生成型の再生成と契約テストは取り込み側で確認する。
+`simulatorGuidance`（`ruleId` / `ruleName`（確定済み表示名。同一実体の複数案内を検索・知識ビューで区別する）/ `inputs`（引き継ぎ初期値）/ `simulatorId` / `failureBehavior` / `failureBasis` / `failureStatement`）はBFFのdomain型・Webの手書き型・クライアント正規化に加え、OpenAPI契約の `TalewikiSimulatorGuidance` として検索結果とview応答へ追加済みである。`inputs` は繰り返し文字列（文字列配列）と明示的な空欄（空文字列・空配列）を受け付ける形に契約と検証を合わせ、不足項目の `repeated` で空欄送信を明示的な空値として扱う。生成型の再生成と契約テストは取り込み側で確認する。
 
 ### バフ倍率の有理数変換
 
@@ -249,7 +249,13 @@ readyはエタ、装備強化、累積確率一般式、シエナのオーラ増
 
 ### blocked 10規則の確認事項
 
-装備材料、継承書、インクリ最適化、武器強化ダメージ、係数・ダメージ、狩場1キル、ステータス再配分、神鳥レリック、エイラのハンマー、トゥートゥー箱は、日本版根拠が揃わないためblockedを維持する。各規則の `blocked_reasons` に、ready化に必要な具体的な確認事項（対象範囲、判定式、価格・手順の扱い等）を記録する。韓国参考値は分離したまま日本版の既定計算に使わない。神鳥レリックは公式式がない仮定であり、トゥートゥー箱は日本版確率が未開示であるため、案内のみで結果を返さない。
+装備材料、継承書、インクリ最適化、武器強化ダメージ、係数・ダメージ、狩場1キル、ステータス再配分、神鳥レリック、エイラのハンマー、トゥートゥー箱は、現在の計算接続・資料対応が未完了のためblockedを維持する。blockedは資料が存在しないことを意味しない。公式掲載の有無だけで実装可否を決めず、保存原文・Wiki・検証例を根拠として既知の範囲を実装する。韓国参考値・仮定は出典と適用範囲を分ける。規則全体を情報待ちにせず、未知の条件と未接続部分を区別する。`blocked_reasons` の資料不足記述は、以下の仕様と保存済み資料との照合に従って訂正する。ready化は接続と検証前提が揃った場合だけとし、推測値・韓国参考値を日本版結果として返さない。
+
+- 継承書（`calculator:inherit`）：保存済み日本版Wiki「装備システム/継承」（crawl `archive/originals/37cc540da71e44754eed7e8a.utf8.html`、2026-11-04）を根拠に実装する。エンチャント継承の必要枚数はインクリ成功回数とエンチャント値合計で求める（0〜1回は1枚・合計19以上で追加1枚、2回以上は成功回数と同じ枚数・合計が `25 + (成功回数 - 2) * 6` 以上で追加1枚。原文の「参考」位置付けを保持）。継承先レベル301以上は消費2倍。301以上へのエンチャント継承は値70%残り切り捨て、合成MAX条件、アビスと「小林さんちのメイドラゴン」例外を保持し、70%減少として実装しない。装備強化値継承は別条件（+1〜+8は1枚、+9〜+10は2枚、+11は3枚、+12〜+15は不可）。暫定入力のcurrent_stage・target_stageを継承元・継承先の強化段階と解釈しない。
+- 武器強化ダメージ（`calculator:weapon`）：日本版Wikiの計算式・系列係数・倍率を基本にする（crawl `archive/originals/0240bb9ff56430c7f07be72e.utf8.html`）。系列別補正切り捨て→倍率を掛けて切り捨て→奇数なら1引く。倍率は+12:140〜280、+13:300〜460、+14:480〜660、+15:680〜880。区分境界・確率（最上2%／上10%／中45%／下38%／最下5%と定数表）は韓国公式参考値として分離する。韓国定数を5で割ると日本版倍率両端と一致する換算モデルは推定であり、日本版実測と扱わない。サンプル待ちで止めず実装し、後でゲーム内サンプルと照合する。
+- トゥートゥー箱（`simulator:kit`）：後回し。今回の実装完了対象から外す。韓国参考値や未収集確率表を日本版確定値として補完しない。
+- インクリ最適化（`calculator:encrypt`）：既存 `/equipment-planner/` は仕様の方向性として参照する。planner機能自体の取り込み（統合）とインクリ最適化の仕様は分けて扱い、plannerの処理そのものへ置き換えたり、planner接続完了をインクリ最適化の完成と扱ったりしない。目標補正、空き合成枠では不要なインクリを挟まないこと、方式、手数料・割引・最低費用・在庫、SEEDとELSOの分離、費用・期間・リスク評価を方向性として、インクリ最適化として必要な入力・出力・手順候補の形を設計・実装する。数値・価格表をcalcへ複製しない。探索上限のため最適性は保証しない。
+- 狩場1キル（`calculator:onekill`）：TWCPages（参照版 `e9c4ad5e55c202d1c2417d3afa80d965fca627be`、`one-hit.html`、`js/one-hit.js`、`js/eta-data.js`）を参照する。LICENSE等再利用条件がないためコード複製は行わない。入力は敵HP・現在エタ・スキル段数・武器強化追加ダメージ・強化石オプション・称号・SV補正。全段上限仮定モードと実測1段モードを区別し、基礎値=1段×段数+追加ダメージ、補正率合計を掛けて切り捨て加算しHPと比較する。丸めは既存 `total-damage` 正データと照合してから接続し、エタ上限表・既存式を重複管理しない。
 
 ### 旧HTML取り込み（talesdb-embedded.json / apply_talesdb_* 8段階）との二重管理
 

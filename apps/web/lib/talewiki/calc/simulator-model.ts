@@ -11,6 +11,8 @@ import type { CalculationDocument, CalculationResult, RandomTrialResult } from "
 
 export type SimulatorPort = {
   name: string;
+  /** Japanese label declared in the rule definition (single source). */
+  label?: string;
   type: string;
   unit: string;
   range?: { min: number | null; max: number | null };
@@ -71,6 +73,7 @@ function ports(value: unknown): SimulatorPort[] {
   if (!Array.isArray(value)) return [];
   return value.filter(isRecord).map((port) => ({
     name: text(port.name),
+    label: text(port.label) || undefined,
     type: text(port.type),
     unit: text(port.unit),
     range: isRecord(port.range)
@@ -140,23 +143,13 @@ export function unsupportedInputs(rule: SimulatorRule): SimulatorPort[] {
   return rule.inputs.filter((port) => !["integer", "decimal", "string"].includes(port.type));
 }
 
-const PORT_LABELS: Record<string, string> = {
-  current_stage: "現在の段階", target_stage: "目標の段階", current_level: "現在のレベル", target_level: "目標のレベル",
-  probability: "成功確率", trial_count: "試行回数", mode: "インクリの種類（0=ビアヌ、1=エタ）",
-  current_successes: "現在成功済みの回数", target_option: "対象オプション", existing_options: "既存オプション（空欄可）",
-  buffs: "バフ名（読点・改行区切り）", final_dex: "最終DEX", hit_correction: "命中補正合計",
-  dungeon_category: "ダンジョン区分（0=マーキュリアル／アビス、1=その他）", core_class: "コア区分（0=火力、1=補助）",
-  expected_trials: "期待試行回数", expected_seed_cost: "期待SEED費用", expected_powder: "期待粉消費量",
-  expected_souls: "期待職人の魂消費量", expected_crystals: "期待結晶消費量", expected_stones: "期待強化石消費量",
-  success_probability: "成功確率", cumulative_probability: "累積成功確率", appearance_probability: "出現確率",
-  multiplier: "合成倍率", hit_value: "命中値", experience: "経験値", seed_cost: "SEED費用", materials: "材料",
-};
 const UNIT_LABELS: Record<string, string> = {
-  stage: "段階", level: "レベル", trials: "回", probability: "確率", SEED: "SEED", items: "個",
+  stage: "段階", level: "レベル", levels: "レベル区間", trials: "回", probability: "確率", SEED: "SEED", items: "個",
   multiplier: "倍", hit: "命中", DEX: "DEX", successes: "回", name: "名称", option: "オプション", buff: "バフ",
-  mode: "区分", category: "区分", class: "区分", experience: "経験値",
+  mode: "区分", category: "区分", class: "区分", experience: "経験値", points: "ポイント",
+  damage: "ダメージ", stable_key: "対象", equipment: "装備", conditions: "条件",
 };
-export function portLabel(port: SimulatorPort): string { return PORT_LABELS[port.name] ?? "入力項目"; }
+export function portLabel(port: SimulatorPort): string { return port.label ?? "入力項目"; }
 export function unitLabel(unit: string): string { return UNIT_LABELS[unit] ?? ""; }
 
 export type CoercedInputs =

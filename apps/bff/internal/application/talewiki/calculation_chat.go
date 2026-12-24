@@ -21,6 +21,7 @@ import (
 
 type CalculationInput struct {
 	Name     string `json:"name"`
+	Label    string `json:"label"`
 	Type     string `json:"type"`
 	Unit     string `json:"unit"`
 	Required bool   `json:"required"`
@@ -583,9 +584,28 @@ func verifiedExtraction(question string, candidates []CalculationCandidate, extr
 	for name, value := range extracted.StringInputs {
 		port := calculationPort(rule, name)
 		evidence := norm.NFKC.String(extracted.Evidence[name])
-		if port == nil || seen[name] || port.Type != "string" || port.Repeated ||
-			norm.NFKC.String(value) != evidence || !strings.Contains(normalizedQuestion, evidence) ||
-			!validCalculationInput(*port, value) {
+		if port == nil || seen[name] || port.Repeated ||
+			norm.NFKC.String(value) != evidence || !strings.Contains(normalizedQuestion, evidence) {
+			return rule, nil, false
+		}
+		// Selector ports are integer inputs chosen by name; the extractor
+		// prompt sends the written name, so accept exactly that name (with
+		// verbatim evidence) and convert through the fixed label mapping.
+		if port.Type != "string" {
+			selected, ok := selectorLabelValue(*port, value)
+			if !ok {
+				if evidenceValue, evidenceOK := selectorEvidenceValue(*port, evidence); evidenceOK {
+					selected, ok = evidenceValue, true
+				}
+			}
+			if !ok || !validCalculationInput(*port, selected) {
+				return rule, nil, false
+			}
+			seen[name] = true
+			values[name] = selected
+			continue
+		}
+		if !validCalculationInput(*port, value) {
 			return rule, nil, false
 		}
 		seen[name] = true
@@ -1299,30 +1319,39 @@ func (s *Service) continueCalculation(ctx context.Context, uid string, req AskRe
 	return result, usage, err
 }
 
+// calculationInputLabel reads the label declared in the rule definition
+// (the single source shared with the simulator screen); the fallback never
+// exposes the internal port name or unit code.
 func calculationInputLabel(port CalculationInput) string {
-	labels := map[string]string{
-		"current_level": "現在レベル", "target_level": "目標レベル",
-		"current_stage": "現在強化段階", "target_stage": "目標強化段階",
-		"probability": "成功確率（0〜1）", "trial_count": "試行回数",
-		"mode": "インクリの種類", "current_successes": "現在成功済み回数",
-		"target_option": "対象オプション",
-		"existing_options": "既存オプション（読点区切り、なしの場合は空欄または「なし」）",
-		"buffs": "バフ名（読点区切り）",
-		"final_dex": "最終DEX", "hit_correction": "命中補正合計",
-		"dungeon_category": "ダンジョン区分", "core_class": "コア区分",
+	if port.Label != "" {
+		return port.Label
 	}
-	if label := labels[port.Name]; label != "" {
-		return label
-	}
-	return "入力値（" + port.Unit + "）"
+	return "入力値"
+}
+
+var calculationUnitLabels = map[string]string{
+	"stage": "段階", "level": "レベル", "levels": "レベル区間", "trials": "回",
+	"probability": "確率", "SEED": "SEED", "items": "個", "multiplier": "倍",
+	"hit": "命中", "DEX": "DEX", "successes": "回", "name": "名称",
+	"option": "オプション", "buff": "バフ", "mode": "区分", "category": "区分",
+	"class": "区分", "experience": "経験値", "points": "ポイント",
+	"damage": "ダメージ", "stable_key": "対象", "equipment": "装備",
+	"conditions": "条件",
+}
+
+func calculationUnitLabel(unit string) string {
+	return calculationUnitLabels[unit]
 }
 
 // missingInputForPort uses the existing missing-input shape: selector
 // ports become a select of their fixed labels, string and repeated
 // string ports become text, and the rest stay numeric.
 func missingInputForPort(port CalculationInput) knowledge.MissingInput {
-	unit := port.Unit
-	missing := knowledge.MissingInput{ID: port.Name, Label: calculationInputLabel(port), InputType: "number", Unit: &unit, Repeated: port.Repeated}
+	unit := calculationUnitLabel(port.Unit)
+	missing := knowledge.MissingInput{ID: port.Name, Label: calculationInputLabel(port), InputType: "number", Repeated: port.Repeated}
+	if unit != "" {
+		missing.Unit = &unit
+	}
 	if options := selectorOptions(port); options != nil {
 		missing.InputType = "select"
 		missing.Options = options

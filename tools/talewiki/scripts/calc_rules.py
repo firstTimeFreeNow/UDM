@@ -18,9 +18,9 @@ RULE_FIELDS = {
     'assumption': bool, 'scope': str, 'source': list, 'chat': str,
     'simulator_id': (str, type(None)), 'random_trials': dict, 'guidance': str,
 }
-INPUT_FIELDS = {'name': str, 'type': str, 'unit': str, 'range': dict,
+INPUT_FIELDS = {'name': str, 'label': str, 'type': str, 'unit': str, 'range': dict,
                 'required': bool, 'default': type(None), 'repeated': bool}
-OUTPUT_FIELDS = {'name': str, 'type': str, 'unit': str, 'rounding': dict}
+OUTPUT_FIELDS = {'name': str, 'label': str, 'type': str, 'unit': str, 'rounding': dict}
 METHOD_FIELDS = {'type': (str, type(None)), 'parameter_refs': list,
                  'formula_refs': list, 'bindings': dict}
 METHODS = ('expectation', 'cumulative_probability', 'exclusive_draw',
