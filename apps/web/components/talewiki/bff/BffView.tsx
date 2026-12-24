@@ -137,7 +137,7 @@ export function BffArticle({ type, slug }: { type: string | null; slug: string |
                 <Link href={`/talewiki/simulator/?rule=${encodeURIComponent(item.ruleId)}`}>
                   条件を変えて試す
                 </Link>
-                {item.failureStatement ? <span>（{item.failureStatement}）</span> : null}
+                {item.failureStatement ? <span>（{item.failureStatement}{item.failureBasis === "user_confirmed" ? "ユーザー確認済みの前提です。" : ""}）</span> : null}
               </li>
             ))}
           </ul>

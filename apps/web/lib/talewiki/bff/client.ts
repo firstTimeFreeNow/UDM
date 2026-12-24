@@ -19,11 +19,12 @@ import type {
   BffRelated,
   BffSearchResponse,
   BffSection,
+  BffSimulatorGuidance,
   BffSource,
   BffUsage,
   BffViewResponse,
 } from "./types.ts";
-import { displayTitle } from "./types.ts";
+import { displayTitle, simulatorHref } from "./types.ts";
 
 /**
  * BFFオリジンの検証。既存クライアント（lib/udm-api）と同じ条件:
@@ -522,12 +523,60 @@ export function normalizeSections(
 
 // ---- レスポンス正規化 ----
 
+/**
+ * シミュレータ案内の正規化。ruleId があれば案内先が決まるため、
+ * simulatorId が無い計算機の規則も落とさない。入力値の引き継ぎが
+ * 付いていればリンクへ含める。案内だけから検索候補は作らない
+ * （表示名をクライアントで推測しないため）。
+ */
+export function normalizeSimulatorGuidance(value: unknown): BffSimulatorGuidance[] {
+  const raw = Array.isArray(value) ? value : isRecord(value) ? [value] : [];
+  const seen = new Set<string>();
+  const guidance: BffSimulatorGuidance[] = [];
+  for (const item of raw) {
+    if (!isRecord(item)) continue;
+    const ruleId = str(item.ruleId) ?? str(item.rule_id);
+    if (!ruleId || seen.has(ruleId)) continue;
+    seen.add(ruleId);
+    const inputs: Record<string, string | number | string[]> = {};
+    if (isRecord(item.inputs)) {
+      for (const [name, input] of Object.entries(item.inputs)) {
+        if (typeof input === "string" || typeof input === "number") {
+          inputs[name] = input;
+        } else if (Array.isArray(input)) {
+          const list = input.filter((v): v is string => typeof v === "string");
+          if (list.length > 0) inputs[name] = list;
+        }
+      }
+    }
+    guidance.push({
+      ruleId,
+      simulatorId: str(item.simulatorId) ?? str(item.simulator_id),
+      href: simulatorHref(ruleId, inputs),
+      failureBehavior: str(item.failureBehavior),
+      failureBasis: str(item.failureBasis),
+      failureStatement: str(item.failureStatement),
+    });
+  }
+  return guidance;
+}
+
 export function normalizeSearchResponse(body: unknown, query: string): BffSearchResponse {
   if (!isRecord(body)) throw new BffError("INVALID_RESPONSE");
   const rawResults = Array.isArray(body.results) ? body.results : [];
-  const results = rawResults
-    .map(normalizeEntity)
-    .filter((entity): entity is BffEntityRef => entity !== null);
+  const results = rawResults.flatMap((raw) => {
+    const entity = normalizeEntity(raw);
+    if (!entity) return [];
+    const record = isRecord(raw) ? raw : {};
+    const guidance = normalizeSimulatorGuidance(
+      record.simulatorGuidance ??
+        record.simulator_guidance ??
+        (str(record.ruleId) || str(record.rule_id)
+          ? [{ ruleId: str(record.ruleId) ?? str(record.rule_id), simulatorId: record.simulatorId ?? record.simulator_id, inputs: record.inputs }]
+          : []),
+    );
+    return [{ ...entity, ...(guidance.length > 0 ? { simulatorGuidance: guidance } : {}) }];
+  });
   const categories: BffCategoryCount[] = (Array.isArray(body.categories)
     ? body.categories
     : []
@@ -538,11 +587,15 @@ export function normalizeSearchResponse(body: unknown, query: string): BffSearch
       count: num(category.count) ?? 0,
     }))
     .filter((category) => category.path.length > 0);
+  const simulatorGuidance = normalizeSimulatorGuidance(
+    body.simulatorGuidance ?? body.simulator_guidance ?? body.simulators,
+  );
   return {
     datasetVersion: str(body.datasetVersion),
     query: str(body.query) ?? query,
     results,
     categories,
+    ...(simulatorGuidance.length > 0 ? { simulatorGuidance } : {}),
   };
 }
 
@@ -556,15 +609,7 @@ export function normalizeViewResponse(body: unknown): BffViewResponse {
   const sources = (Array.isArray(body.sources) ? body.sources : [])
     .map(normalizeSource)
     .filter((source): source is BffSource => source !== null);
-  const simulatorGuidance = (Array.isArray(body.simulatorGuidance) ? body.simulatorGuidance : [])
-    .filter(isRecord)
-    .map((item) => ({
-      ruleId: str(item.ruleId) ?? "",
-      simulatorId: str(item.simulatorId) ?? "",
-      failureBehavior: str(item.failureBehavior),
-      failureStatement: str(item.failureStatement),
-    }))
-    .filter((item) => item.ruleId && item.simulatorId);
+  const simulatorGuidance = normalizeSimulatorGuidance(body.simulatorGuidance);
   return {
     datasetVersion: str(body.datasetVersion),
     entity,
@@ -626,7 +671,7 @@ export function normalizeMissingInputs(value: unknown): BffMissingInput[] {
               : ("text" as const),
         unit: str(field.unit),
         options: options && options.length > 0 ? options : undefined,
-        required: field.required === true,
+        required: field.required !== false,
         placeholder: str(field.placeholder),
       },
     ];
@@ -897,7 +942,7 @@ export async function postTalewikiFeedback(
 export type AskRequest = Pick<TalewikiAskRequest,"continuationToken"> & {
   question: string;
   history: BffHistoryMessage[];
-  inputs?: Record<string, string | number>;
+  inputs?: Record<string, string | number | string[]>;
 };
 
 /**
