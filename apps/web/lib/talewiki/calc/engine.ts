@@ -16,7 +16,7 @@ export type CalculationResult = { status: "ok" | "blocked" | "invalid_input" | "
 export const CHAT_RANDOM_TRIAL_LIMIT = 10000;
 export const SIMULATOR_RANDOM_TRIAL_LIMIT = 10000;
 export type RandomTrialSurface = "chat" | "simulator";
-export type RandomTrialOptions = { surface: RandomTrialSurface; trials: number; seed: string; equipment?: CalculationEquipment };
+export type RandomTrialOptions = { surface: RandomTrialSurface; trials: number; seed: string; equipment?: CalculationEquipment; /** Caller-configured cap replacing the surface default when positive. */ limit?: number };
 export type RandomTrialTheoretical = {
   /** Per-trial probability (bernoulli rules only), half_up to 6 digits. */
   probability?: string;
@@ -399,8 +399,10 @@ export function createCalculationEngine(document: CalculationDocument): Calculat
     const rule = rules.get(ruleId);
     if (!rule) { summary.reasons = ["unknown_rule"]; return summary; }
     if (rule.status !== "ready") { summary.status = "blocked"; summary.reasons = [...rule.blocked_reasons]; return summary; }
-    const limit = options?.surface === "chat" ? CHAT_RANDOM_TRIAL_LIMIT
+    const surfaceLimit = options?.surface === "chat" ? CHAT_RANDOM_TRIAL_LIMIT
       : options?.surface === "simulator" ? SIMULATOR_RANDOM_TRIAL_LIMIT : null;
+    const limit = surfaceLimit !== null && Number.isSafeInteger(options?.limit) && (options?.limit ?? 0) > 0
+      ? options.limit! : surfaceLimit;
     const seed = parseSeed(options?.seed);
     if (limit === null || seed === null || !Number.isSafeInteger(options.trials) ||
         options.trials < 1 || options.trials > limit) {

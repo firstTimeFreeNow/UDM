@@ -23,7 +23,7 @@ JSONオブジェクト {"rule_id":"候補IDまたは空文字","inputs":{"入力
 入力は候補のinputsに宣言された名前・型・repeatedに一致する欄へだけ入れてください。数値はinputs、単一文字列はstring_inputs、repeatedな文字列はrepeated_string_inputsへ入れます。方式・区分のような選択肢は、質問に書かれた名称をstring_inputsへ原文のまま入れてください。
 候補にないID、質問に書かれていない値・バフ名・オプション名、ゲームの成功率や費用の補完、数値の計算は禁止です。確率の%だけは0〜1へ変換してください。
 不足入力は省略します。evidenceは数値全体または文字列を原文のまま記録し、repeated_evidenceは値と同じ順序・同じ件数で各値の原文を記録します。例: 10%ならinputsは0.1、evidenceは10%。既存オプションが「なし」と明記された場合だけ、repeated_string_inputsを空配列にし、repeated_evidenceへその「なし」を1件入れてください。
-説明だけの質問、存在しない対象、乱数試行・比較・複合計算・複数規則の要求はrule_idを空にしてください。`, nil, string(rules)+"\n質問:\n"+question, func(text string) error {
+乱数試行・シミュレーションの要求は、対象規則と入力を通常どおり抽出してください（試行回数の言い回し自体は入力ポートにある場合だけ入れます）。説明だけの質問、存在しない対象、比較・複合計算・複数規則の要求はrule_idを空にしてください。`, nil, string(rules)+"\n質問:\n"+question, func(text string) error {
 		if answer.Len()+len(text) > 16384 {
 			return knowledge.Fail("UPSTREAM_UNAVAILABLE")
 		}

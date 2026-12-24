@@ -1067,7 +1067,7 @@ func (s *Service) prepareCalculation(ctx context.Context, uid string, req AskReq
 	if randomMode && result != nil && result.complete {
 		equipment, _, equipmentErr := s.calculationEquipment(ctx, req.Question, engine, rule)
 		if equipmentErr == nil {
-			result.answer += "\n" + randomTrialSummary(engine, rule, state.Inputs, req.Question, equipment...)
+			result.answer += "\n" + s.randomTrialSummary(engine, rule, state.Inputs, req.Question, equipment...)
 		}
 	}
 	if result != nil && consultation.note != "" && !strings.Contains(result.answer, consultation.note) {
@@ -1079,8 +1079,14 @@ func (s *Service) prepareCalculation(ctx context.Context, uid string, req AskReq
 
 // randomTrialSummary runs the deterministic engine trial mode and returns a
 // summary only. The chat cap is an adjustable initial value, not measured.
-func randomTrialSummary(engine *knowledge.CalculationEngine, rule CalculationCandidate, inputs map[string]any, question string, equipment ...knowledge.CalculationEquipment) string {
-	trials := knowledge.ChatRandomTrialLimit
+func (s *Service) randomTrialSummary(engine *knowledge.CalculationEngine, rule CalculationCandidate, inputs map[string]any, question string, equipment ...knowledge.CalculationEquipment) string {
+	// The configured cap is the effective cap; the domain constant is only
+	// the default when no configuration was supplied.
+	limit := s.cfg.CalculationMaxRandomTrials
+	if limit <= 0 {
+		limit = knowledge.ChatRandomTrialLimit
+	}
+	trials := limit
 	if value, ok := inputs["trial_count"].(float64); ok && value > 0 {
 		trials = int(value)
 	}
@@ -1091,9 +1097,9 @@ func randomTrialSummary(engine *knowledge.CalculationEngine, rule CalculationCan
 	if !engine.SupportsRandomTrials(rule.ID) {
 		return "この規則は乱数試行の対象外です。理論値を参照するか、シミュレータ画面で条件を確認してください。"
 	}
-	trial := engine.RunRandomTrials(rule.ID, inputs, "chat", trials, seed, equipment...)
+	trial := engine.RunRandomTrialsWithLimit(rule.ID, inputs, "chat", trials, seed, limit, equipment...)
 	if trial.Status != "ok" {
-		return "乱数試行は実行できませんでした（" + strings.Join(trial.Reasons, ", ") + "）。上限は1回の質問で" + strconv.Itoa(knowledge.ChatRandomTrialLimit) + "回までで、それ以上はシミュレータ画面で試してください。"
+		return "乱数試行は実行できませんでした（" + strings.Join(trial.Reasons, ", ") + "）。上限は1回の質問で" + strconv.Itoa(limit) + "回までで、それ以上はシミュレータ画面で試してください。"
 	}
 	line := fmt.Sprintf("乱数試行（要約のみ、種%s、日本版のみ）: %d回実行して成功%d回。試行結果は確率そのものではありません。", trial.Seed, trial.Trials, trial.Successes)
 	if trial.Theoretical.Probability != "" {
@@ -1272,6 +1278,13 @@ func (s *Service) continueCalculation(ctx context.Context, uid string, req AskRe
 	}
 	validInputs := mergeCalculationInputs(rule, state.Inputs, req.Inputs)
 	result, err := s.evaluateCalculation(ctx, uid, engine, rule, state, outcome == "restart")
+	if err == nil && result != nil && result.complete &&
+		(randomCalculationIntent.MatchString(state.Question) || randomCalculationIntent.MatchString(req.Question)) {
+		equipment, _, equipmentErr := s.calculationEquipment(ctx, state.Question, engine, rule)
+		if equipmentErr == nil {
+			result.answer += "\n" + s.randomTrialSummary(engine, rule, state.Inputs, state.Question+" "+req.Question, equipment...)
+		}
+	}
 	if result != nil && err == nil {
 		ranked, version, lookupErr := s.store.Candidates(ctx, state.Question, nil, s.cfg.EmbeddingModel, false, 12)
 		if lookupErr != nil {

@@ -480,6 +480,13 @@ func (e *CalculationEngine) SupportsRandomTrials(ruleID string) bool {
 // returns only the summary plus theoretical values. surface is "chat" or
 // "simulator"; seed is an unsigned 64-bit decimal string, matching engine.ts.
 func (e *CalculationEngine) RunRandomTrials(ruleID string, inputs map[string]any, surface string, trials int, seed string, equipment ...CalculationEquipment) RandomTrialResult {
+	return e.RunRandomTrialsWithLimit(ruleID, inputs, surface, trials, seed, 0, equipment...)
+}
+
+// RunRandomTrialsWithLimit is RunRandomTrials with a caller-configured cap.
+// A positive limit replaces the surface default, so the configured chat cap
+// is the effective cap instead of a second, ignored setting.
+func (e *CalculationEngine) RunRandomTrialsWithLimit(ruleID string, inputs map[string]any, surface string, trials int, seed string, limitOverride int, equipment ...CalculationEquipment) RandomTrialResult {
 	summary := RandomTrialResult{
 		Status: "unavailable", RuleID: ruleID, Region: "jp",
 		Version: e.document.Version, SHA256: e.document.SHA256,
@@ -501,6 +508,9 @@ func (e *CalculationEngine) RunRandomTrials(ruleID string, inputs map[string]any
 		limit = ChatRandomTrialLimit
 	case "simulator":
 		limit = SimulatorRandomTrialLimit
+	}
+	if limitOverride > 0 && limit != 0 {
+		limit = limitOverride
 	}
 	// Digits only, matching engine.ts: ParseUint alone would accept a sign.
 	seedDigits := seed != ""
