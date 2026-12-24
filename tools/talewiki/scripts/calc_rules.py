@@ -182,7 +182,7 @@ def validate_ready_method(method, rule, parameters):
                             raise ValueError('invalid cost')
                 except (KeyError, TypeError, InvalidOperation, ValueError):
                     raise ValueError('calc rules: invalid per-attempt probability/cost') from None
-    else:
+    elif kind not in ('encrypt_probability', 'exclusive_draw', 'buff_composition', 'linear_expression'):
         raise ValueError('calc rules: ready method lacks a defined operand contract')
     outputs_by_name = {p['name']: p for p in rule['outputs']}
     if kind in ('cumulative_probability', 'expectation'):

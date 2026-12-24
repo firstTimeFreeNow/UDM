@@ -295,175 +295,6 @@ func validateCalculationInputs(rule calculationRule, inputs map[string]any) erro
 			if err != nil || err2 != nil || a > b {
 				return errors.New("reversed range")
 			}
-		case "linear_expression":
-			if len(m.ParameterRefs) != 0 || len(b.Terms) == 0 {
-				return nil, fail
-			}
-			sum := new(big.Rat)
-			for _, term := range b.Terms {
-				value, err := operand(term.Input, inputs)
-				if err != nil || value != math.Trunc(value) {
-					return nil, fail
-				}
-				sum.Add(sum, new(big.Rat).SetInt64(int64(value)*term.Coefficient))
-			}
-			values[b.Output] = calculationValue{scalar: sum}
-		case "encrypt_probability", "exclusive_draw", "buff_composition":
-			if len(m.ParameterRefs) != 1 {
-				return nil, fail
-			}
-			parameter := e.parameters[m.ParameterRefs[0]]
-			if m.Type == "encrypt_probability" {
-				modes, ok := parameter.Values["modes"].(map[string]any)
-				if !ok {
-					return nil, fail
-				}
-				// JSON object order is not preserved; mode names are fixed by
-				// the canonical parameter contract (0=ビアヌ, 1=エタ).
-				modeValue, err := operand(b.Mode, inputs)
-				if err != nil || (modeValue != 0 && modeValue != 1) {
-					return nil, fail
-				}
-				modeName := "ビアヌのインクリ"
-				if modeValue == 1 {
-					modeName = "エタインクリ"
-				}
-				modeData, ok := modes[modeName].(map[string]any)
-				if !ok {
-					return nil, fail
-				}
-				rows, ok := modeData["rows"].([]any)
-				if !ok || len(rows) == 0 {
-					return nil, fail
-				}
-				successes, err := operand(b.CurrentSuccesses, inputs)
-				if err != nil {
-					return nil, fail
-				}
-				var probability *big.Rat
-				for _, raw := range rows {
-					row, ok := raw.(map[string]any)
-					if !ok {
-						return nil, fail
-					}
-					stage, err := number(row["stage"])
-					if err != nil {
-						return nil, fail
-					}
-					if stage <= successes {
-						probText, ok := row["probability"].(string)
-						if !ok {
-							return nil, fail
-						}
-						probability, err = rational(probText)
-						if err != nil {
-							return nil, err
-						}
-					}
-				}
-				trials, err := operand(b.Trials, inputs)
-				if probability == nil || err != nil || trials < 0 || trials != math.Trunc(trials) || len(b.Outputs) != 3 {
-					return nil, fail
-				}
-				values[b.Outputs[0]] = calculationValue{scalar: probability}
-				values[b.Outputs[1]] = calculationValue{probability: probability, trials: uint64(trials)}
-				values[b.Outputs[2]] = calculationValue{scalar: new(big.Rat).Inv(probability)}
-			} else if m.Type == "exclusive_draw" {
-				existing, ok := inputs[strings.TrimPrefix(b.Existing, "input:")].([]any)
-				if !ok || len(existing) != 0 {
-					return nil, fail
-				}
-				target, ok := inputs[strings.TrimPrefix(b.Target, "input:")].(string)
-				if !ok {
-					return nil, fail
-				}
-				rows, ok := parameter.Values["rows"].([]any)
-				if !ok {
-					return nil, fail
-				}
-				probability := new(big.Rat)
-				found := false
-				for _, raw := range rows {
-					row, ok := raw.(map[string]any)
-					if !ok {
-						return nil, fail
-					}
-					if row["name"] == target {
-						found = true
-						probText, ok := row["probability"].(string)
-						if !ok {
-							return nil, fail
-						}
-						q, err := rational(probText)
-						if err != nil {
-							return nil, err
-						}
-						probability.Add(probability, q)
-					}
-				}
-				trials, err := operand(b.Trials, inputs)
-				if !found || err != nil || trials < 0 || trials != math.Trunc(trials) || len(b.Outputs) != 3 {
-					return nil, fail
-				}
-				values[b.Outputs[0]] = calculationValue{scalar: probability}
-				values[b.Outputs[1]] = calculationValue{probability: probability, trials: uint64(trials)}
-				values[b.Outputs[2]] = calculationValue{scalar: new(big.Rat).Inv(probability)}
-			} else {
-				selected, ok := inputs[strings.TrimPrefix(b.Buffs, "input:")].([]any)
-				if !ok || len(selected) == 0 {
-					return nil, fail
-				}
-				blocks, ok := parameter.Values["blocks"].([]any)
-				if !ok {
-					return nil, fail
-				}
-				total := 0.0
-				usedBlocks := map[string]bool{}
-				for _, rawName := range selected {
-					name, ok := rawName.(string)
-					if !ok {
-						return nil, fail
-					}
-					found := 0
-					for _, rawBlock := range blocks {
-						block, ok := rawBlock.(map[string]any)
-						if !ok {
-							return nil, fail
-						}
-						buffs, ok := block["buffs"].([]any)
-						if !ok {
-							return nil, fail
-						}
-						for _, rawBuff := range buffs {
-							buff, ok := rawBuff.(map[string]any)
-							if !ok {
-								return nil, fail
-							}
-							if buff["name"] == name {
-								found++
-								blockName, _ := block["block"].(string)
-								if usedBlocks[blockName] {
-									return nil, fail
-								}
-								usedBlocks[blockName] = true
-								add, err := number(buff["add_percent"])
-								if err != nil {
-									return nil, err
-								}
-								total += add
-							}
-						}
-					}
-					if found != 1 {
-						return nil, fail
-					}
-				}
-				q, err := rational(1 + total/100)
-				if err != nil {
-					return nil, err
-				}
-				values[b.Output] = calculationValue{scalar: q}
-			}
 		default:
 			return errors.New("unknown premise")
 		}
@@ -656,6 +487,175 @@ func (e *CalculationEngine) calculateRule(rule calculationRule, inputs map[strin
 					return nil, err
 				}
 				values[b.Output] = calculationValue{probability: q, trials: uint64(n)}
+			}
+		case "linear_expression":
+			if len(m.ParameterRefs) != 0 || len(b.Terms) == 0 {
+				return nil, fail
+			}
+			sum := new(big.Rat)
+			for _, term := range b.Terms {
+				value, err := operand(term.Input, inputs)
+				if err != nil || value != math.Trunc(value) {
+					return nil, fail
+				}
+				sum.Add(sum, new(big.Rat).SetInt64(int64(value)*term.Coefficient))
+			}
+			values[b.Output] = calculationValue{scalar: sum}
+		case "encrypt_probability", "exclusive_draw", "buff_composition":
+			if len(m.ParameterRefs) != 1 {
+				return nil, fail
+			}
+			parameter := e.parameters[m.ParameterRefs[0]]
+			if m.Type == "encrypt_probability" {
+				modes, ok := parameter.Values["modes"].(map[string]any)
+				if !ok {
+					return nil, fail
+				}
+				// JSON object order is not preserved; mode names are fixed by
+				// the canonical parameter contract (0=ビアヌ, 1=エタ).
+				modeValue, err := operand(b.Mode, inputs)
+				if err != nil || (modeValue != 0 && modeValue != 1) {
+					return nil, fail
+				}
+				modeName := "ビアヌのインクリ"
+				if modeValue == 1 {
+					modeName = "エタインクリ"
+				}
+				modeData, ok := modes[modeName].(map[string]any)
+				if !ok {
+					return nil, fail
+				}
+				rows, ok := modeData["rows"].([]any)
+				if !ok || len(rows) == 0 {
+					return nil, fail
+				}
+				successes, err := operand(b.CurrentSuccesses, inputs)
+				if err != nil {
+					return nil, fail
+				}
+				var probability *big.Rat
+				for _, raw := range rows {
+					row, ok := raw.(map[string]any)
+					if !ok {
+						return nil, fail
+					}
+					stage, err := number(row["stage"])
+					if err != nil {
+						return nil, fail
+					}
+					if stage <= successes {
+						probText, ok := row["probability"].(string)
+						if !ok {
+							return nil, fail
+						}
+						probability, err = rational(probText)
+						if err != nil {
+							return nil, err
+						}
+					}
+				}
+				trials, err := operand(b.Trials, inputs)
+				if probability == nil || err != nil || trials < 0 || trials != math.Trunc(trials) || len(b.Outputs) != 3 {
+					return nil, fail
+				}
+				values[b.Outputs[0]] = calculationValue{scalar: probability}
+				values[b.Outputs[1]] = calculationValue{probability: probability, trials: uint64(trials)}
+				values[b.Outputs[2]] = calculationValue{scalar: new(big.Rat).Inv(probability)}
+			} else if m.Type == "exclusive_draw" {
+				existing, ok := inputs[strings.TrimPrefix(b.Existing, "input:")].([]any)
+				if !ok || len(existing) != 0 {
+					return nil, fail
+				}
+				target, ok := inputs[strings.TrimPrefix(b.Target, "input:")].(string)
+				if !ok {
+					return nil, fail
+				}
+				rows, ok := parameter.Values["rows"].([]any)
+				if !ok {
+					return nil, fail
+				}
+				probability := new(big.Rat)
+				found := false
+				for _, raw := range rows {
+					row, ok := raw.(map[string]any)
+					if !ok {
+						return nil, fail
+					}
+					if row["name"] == target {
+						found = true
+						probText, ok := row["probability"].(string)
+						if !ok {
+							return nil, fail
+						}
+						q, err := rational(probText)
+						if err != nil {
+							return nil, err
+						}
+						probability.Add(probability, q)
+					}
+				}
+				trials, err := operand(b.Trials, inputs)
+				if !found || err != nil || trials < 0 || trials != math.Trunc(trials) || len(b.Outputs) != 3 {
+					return nil, fail
+				}
+				values[b.Outputs[0]] = calculationValue{scalar: probability}
+				values[b.Outputs[1]] = calculationValue{probability: probability, trials: uint64(trials)}
+				values[b.Outputs[2]] = calculationValue{scalar: new(big.Rat).Inv(probability)}
+			} else {
+				selected, ok := inputs[strings.TrimPrefix(b.Buffs, "input:")].([]any)
+				if !ok || len(selected) == 0 {
+					return nil, fail
+				}
+				blocks, ok := parameter.Values["blocks"].([]any)
+				if !ok {
+					return nil, fail
+				}
+				total := 0.0
+				usedBlocks := map[string]bool{}
+				for _, rawName := range selected {
+					name, ok := rawName.(string)
+					if !ok {
+						return nil, fail
+					}
+					found := 0
+					for _, rawBlock := range blocks {
+						block, ok := rawBlock.(map[string]any)
+						if !ok {
+							return nil, fail
+						}
+						buffs, ok := block["buffs"].([]any)
+						if !ok {
+							return nil, fail
+						}
+						for _, rawBuff := range buffs {
+							buff, ok := rawBuff.(map[string]any)
+							if !ok {
+								return nil, fail
+							}
+							if buff["name"] == name {
+								found++
+								blockName, _ := block["block"].(string)
+								if usedBlocks[blockName] {
+									return nil, fail
+								}
+								usedBlocks[blockName] = true
+								add, err := number(buff["add_percent"])
+								if err != nil {
+									return nil, err
+								}
+								total += add
+							}
+						}
+					}
+					if found != 1 {
+						return nil, fail
+					}
+				}
+				q, err := rational(1 + total/100)
+				if err != nil {
+					return nil, err
+				}
+				values[b.Output] = calculationValue{scalar: q}
 			}
 		case "table_lookup", "level_transition":
 			if len(m.ParameterRefs) != 1 {
