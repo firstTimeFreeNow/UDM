@@ -117,7 +117,7 @@ var equipmentCalculationIntent = regexp.MustCompile(`強化|[+＋][0-9０-９]`)
 var equipmentStageIntent = regexp.MustCompile(`[+＋][0-9０-９]|[0-9０-９]+(?:から|→)|現在(?:値|強化段階)`)
 var equipmentExplicitCalculation = regexp.MustCompile(`計算|期待費用|何回`)
 
-var calculationIntent = regexp.MustCompile(`計算|必要|期待|確率|何回|何個|費用|素材|材料`)
+var calculationIntent = regexp.MustCompile(`計算|必要|期待|確率|何回|何個|費用|素材|材料|シミュレータ|計算機`)
 var koreanReferenceIntent = regexp.MustCompile(`韓国(?:参考値|版の(?:参考値|値|確率))(?:で|を使)`)
 var aggregateCalculationIntent = regexp.MustCompile(`全利用者|全ユーザー|利用者全体|集合実測`)
 var randomCalculationIntent = regexp.MustCompile(`乱数|ランダム|試行して|試行実行|シミュレート`)
@@ -280,6 +280,13 @@ func calculationCandidates(question string, catalog calculationCatalog, ranked [
 			if len([]rune(name)) >= 2 && strings.Contains(q, norm.NFKC.String(name)) {
 				matched[parameter.RuleID] = true
 			}
+		}
+	}
+	// The rule's own confirmed display name also opens the candidate list,
+	// so naming the calculator itself is enough with a calculation intent.
+	for _, rule := range catalog.Rules {
+		if rule.Name != "" && strings.Contains(q, norm.NFKC.String(rule.Name)) {
+			matched[rule.ID] = true
 		}
 	}
 	var result []CalculationCandidate

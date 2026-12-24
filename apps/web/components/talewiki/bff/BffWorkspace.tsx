@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useCallback, useEffect, useRef, useState, type MouseEvent } from "react";
 import { Menu, Plus, Trash2, X, MessageSquare } from "lucide-react";
 import styles from "../talewiki.module.css";
@@ -138,6 +139,9 @@ export default function BffWorkspace() {
           aria-label="メニューを閉じる" onClick={closeSidebar}><X size={20} /></button></div>
         <button type="button" className={styles.newChatButton} onClick={newChat} disabled={!ready}><Plus size={18} />新しいチャット</button>
         <div ref={setSearchTarget} />
+        <nav aria-label="計算機・シミュレータ">
+          <Link href="/talewiki/simulator/" className={styles.newChatButton}>計算機・シミュレータ一覧</Link>
+        </nav>
         <nav className={styles.threadHistory} aria-label="保存したチャット">
           <h2>チャット履歴</h2>
           {threads.length === 0 ? <p className={styles.sidebarHint}>質問すると、ここに会話が保存されます。</p> : null}
