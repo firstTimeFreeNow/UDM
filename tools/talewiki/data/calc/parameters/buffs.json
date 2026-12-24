@@ -1,0 +1,459 @@
+{
+ "generatedAt": "2026-12-25",
+ "source": "Tale Wiki 計算式まとめ（観測日2026-12-25）。分類ブロックは同表の読みであり公式公表ではない。数値未確定・表外バフは含めない。",
+ "experience": {
+  "category": "A",
+  "composition": "multiplier = 1 + sum(add_percent)/100; same block mutually exclusive",
+  "blocks": [
+   {
+    "block": "E1",
+    "buffs": [
+     {
+      "name": "修練の石（各時間帯）",
+      "add_percent": 50
+     },
+     {
+      "name": "修練の石（覚醒）",
+      "add_percent": 50
+     }
+    ]
+   },
+   {
+    "block": "E2",
+    "buffs": [
+     {
+      "name": "ハゼのブローチ",
+      "add_percent": 100
+     }
+    ]
+   },
+   {
+    "block": "E3",
+    "buffs": [
+     {
+      "name": "修練の仙薬",
+      "add_percent": 300
+     }
+    ]
+   },
+   {
+    "block": "E4",
+    "buffs": [
+     {
+      "name": "最上級エオスの雫",
+      "add_percent": 500
+     }
+    ]
+   },
+   {
+    "block": "E5",
+    "buffs": [
+     {
+      "name": "伝説の焼き芋",
+      "add_percent": 1000
+     }
+    ]
+   },
+   {
+    "block": "E6",
+    "buffs": [
+     {
+      "name": "修練の結晶（課金）",
+      "add_percent": 50
+     },
+     {
+      "name": "修練の結晶（イベント）",
+      "add_percent": 100
+     },
+     {
+      "name": "エオスの雫",
+      "add_percent": 100
+     },
+     {
+      "name": "初級師匠の紋章",
+      "add_percent": 10
+     },
+     {
+      "name": "中級師匠の紋章",
+      "add_percent": 20
+     },
+     {
+      "name": "上級師匠の紋章",
+      "add_percent": 40
+     },
+     {
+      "name": "高級師匠の紋章",
+      "add_percent": 80
+     },
+     {
+      "name": "クラブ商店バフType E-1",
+      "add_percent": 150
+     },
+     {
+      "name": "クラブ商店バフType E-2",
+      "add_percent": 200
+     },
+     {
+      "name": "ユキダルマン族の特製ポーション",
+      "add_percent": 100
+     }
+    ]
+   },
+   {
+    "block": "E7",
+    "buffs": [
+     {
+      "name": "イルミネーション祭りのドリンク",
+      "add_percent": 15
+     }
+    ]
+   },
+   {
+    "block": "E8",
+    "buffs": [
+     {
+      "name": "(激)修練の結晶",
+      "add_percent": 200
+     }
+    ]
+   },
+   {
+    "block": "E9",
+    "buffs": [
+     {
+      "name": "モンスターハンターの協力承諾書",
+      "add_percent": 50
+     }
+    ]
+   },
+   {
+    "block": "E10",
+    "buffs": [
+     {
+      "name": "修練の石焼き芋（使用者）",
+      "add_percent": 1900
+     },
+     {
+      "name": "修練の石焼き芋（PT）",
+      "add_percent": 1000
+     },
+     {
+      "name": "お祭りの焼き芋（使用者）",
+      "add_percent": 900
+     },
+     {
+      "name": "お祭りの焼き芋（PT）",
+      "add_percent": 400
+     },
+     {
+      "name": "熟成された石焼き芋",
+      "add_percent": 900
+     },
+     {
+      "name": "経験の心臓",
+      "add_percent": 400
+     }
+    ]
+   },
+   {
+    "block": "E11",
+    "buffs": [
+     {
+      "name": "イザベルの秘法（経験値）",
+      "add_percent": 100
+     }
+    ]
+   },
+   {
+    "block": "E12",
+    "buffs": [
+     {
+      "name": "イザベルの特選秘薬（経験値）",
+      "add_percent": 500
+     }
+    ]
+   },
+   {
+    "block": "E13",
+    "buffs": [
+     {
+      "name": "たいへんよくできましたッピ（20個消費）",
+      "add_percent": 100
+     },
+     {
+      "name": "たいへんよくできましたッピ（50個消費）",
+      "add_percent": 150
+     },
+     {
+      "name": "挑戦課題完了スタンプ",
+      "add_percent": 400
+     }
+    ]
+   },
+   {
+    "block": "E14",
+    "buffs": [
+     {
+      "name": "マーゲイの手袋",
+      "add_percent": 75
+     }
+    ]
+   },
+   {
+    "block": "E15",
+    "buffs": [
+     {
+      "name": "イリエワニのぶーつ",
+      "add_percent": 75
+     }
+    ]
+   },
+   {
+    "block": "E16",
+    "buffs": [
+     {
+      "name": "アライグマといっしょ",
+      "add_percent": 15
+     },
+     {
+      "name": "キタキツネ&ギンギツネといっしょ",
+      "add_percent": 15
+     },
+     {
+      "name": "フェネックといっしょ",
+      "add_percent": 25
+     }
+    ]
+   },
+   {
+    "block": "E17",
+    "buffs": [
+     {
+      "name": "探検ポイント（25P消費）",
+      "add_percent": 100
+     },
+     {
+      "name": "探検ポイント（50P消費）",
+      "add_percent": 100
+     },
+     {
+      "name": "探検ポイント（30P消費・1分）",
+      "add_percent": 1000
+     }
+    ]
+   },
+   {
+    "block": "E18",
+    "buffs": [
+     {
+      "name": "経験値1.5倍（兜ランダムオプション）",
+      "add_percent": 50
+     }
+    ]
+   },
+   {
+    "block": "E20",
+    "buffs": [
+     {
+      "name": "デモニック（ジョシュア）",
+      "add_percent": 50
+     }
+    ]
+   },
+   {
+    "block": "E21",
+    "buffs": [
+     {
+      "name": "中央軍営",
+      "add_percent": 10
+     }
+    ]
+   }
+  ]
+ },
+ "rare": {
+  "category": "A",
+  "composition": "multiplier = 1 + sum(add_percent)/100; same block mutually exclusive",
+  "blocks": [
+   {
+    "block": "R1",
+    "buffs": [
+     {
+      "name": "幸運の紋章",
+      "add_percent": 100
+     }
+    ]
+   },
+   {
+    "block": "R2",
+    "buffs": [
+     {
+      "name": "ハゼのブローチ",
+      "add_percent": 30
+     }
+    ]
+   },
+   {
+    "block": "R3",
+    "buffs": [
+     {
+      "name": "熟成された焼き芋",
+      "add_percent": 500
+     }
+    ]
+   },
+   {
+    "block": "R4",
+    "buffs": [
+     {
+      "name": "幸運の心臓",
+      "add_percent": 250
+     }
+    ]
+   },
+   {
+    "block": "R5",
+    "buffs": [
+     {
+      "name": "モンスターハンターのルーペ",
+      "add_percent": 100
+     }
+    ]
+   },
+   {
+    "block": "R6",
+    "buffs": [
+     {
+      "name": "イザベルの秘法（幸運）",
+      "add_percent": 50
+     }
+    ]
+   },
+   {
+    "block": "R7",
+    "buffs": [
+     {
+      "name": "イザベルの特選秘薬（幸運）",
+      "add_percent": 250
+     }
+    ]
+   },
+   {
+    "block": "R8",
+    "buffs": [
+     {
+      "name": "初級師匠の紋章",
+      "add_percent": 10
+     },
+     {
+      "name": "中級師匠の紋章",
+      "add_percent": 20
+     },
+     {
+      "name": "上級師匠の紋章",
+      "add_percent": 40
+     },
+     {
+      "name": "高級師匠の紋章",
+      "add_percent": 80
+     },
+     {
+      "name": "クラブ商店バフType R-1",
+      "add_percent": 150
+     },
+     {
+      "name": "クラブ商店バフType R-2",
+      "add_percent": 200
+     }
+    ]
+   },
+   {
+    "block": "R9",
+    "buffs": [
+     {
+      "name": "たいへんよくできましたッピ（20個消費）",
+      "add_percent": 100
+     },
+     {
+      "name": "たいへんよくできましたッピ（50個消費）",
+      "add_percent": 150
+     },
+     {
+      "name": "挑戦課題完了スタンプ",
+      "add_percent": 400
+     }
+    ]
+   },
+   {
+    "block": "R10",
+    "buffs": [
+     {
+      "name": "キタキツネ&ギンギツネといっしょ",
+      "add_percent": 15
+     },
+     {
+      "name": "ツチノコといっしょ",
+      "add_percent": 30
+     }
+    ]
+   },
+   {
+    "block": "R11",
+    "buffs": [
+     {
+      "name": "復元する者",
+      "add_percent": 50
+     },
+     {
+      "name": "備える者",
+      "add_percent": 50
+     },
+     {
+      "name": "維持する者",
+      "add_percent": 50
+     }
+    ]
+   },
+   {
+    "block": "R12",
+    "buffs": [
+     {
+      "name": "探検ポイント（25P消費）",
+      "add_percent": 100
+     },
+     {
+      "name": "探検ポイント（50P消費）",
+      "add_percent": 100
+     }
+    ]
+   },
+   {
+    "block": "R13",
+    "buffs": [
+     {
+      "name": "アバンドンロード争奪戦報酬クラブエフェクト",
+      "add_percent": 100
+     }
+    ]
+   },
+   {
+    "block": "R14",
+    "buffs": [
+     {
+      "name": "レアドロップ率1.5倍（兜ランダムオプション）",
+      "add_percent": 50
+     }
+    ]
+   },
+   {
+    "block": "R17",
+    "buffs": [
+     {
+      "name": "ﾃｲﾙｽﾞｳｨｰﾊﾞｰのｴﾈﾙｷﾞｰ",
+      "add_percent": 50
+     }
+    ]
+   }
+  ]
+ }
+}

@@ -128,7 +128,18 @@ def extract_values(spec, data_dir, root_dir):
                          "max": str(Decimal(ends[-1])),
                          "unit": "percent" if span.endswith("%") else "points",
                          "probability": parse_probability(probability)})
-        return {"type": kind, "rows": rows, "failure_behavior": "not_applicable"}
+        # Slot/reroll facts: JP official developer note and reroll item notice,
+        # observed 2026-12-25. Band step/distribution and renormalisation
+        # after excluding an existing type remain unresolved.
+        return {"type": kind, "rows": rows, "slots_at_amplification": [3, 7, 10],
+                "max_slots": 3, "duplicate_same_type": False,
+                "reroll": [{"item": "還流の書", "scope": "all_slots", "price_nexon_points": 90},
+                           {"item": "精還の書", "scope": "selected_slot", "price_nexon_points": 200}],
+                "unresolved": ["band_step_and_distribution",
+                               "excluded_type_probability_renormalization",
+                               "reroll_item_count_and_additional_cost",
+                               "evasion_option_presence"],
+                "failure_behavior": "not_applicable"}
     if kind == "siena_amplification":
         rows = []
         for stage, powder, soul, seed, probability, *_ in grid[2:]:
@@ -140,14 +151,22 @@ def extract_values(spec, data_dir, root_dir):
                 "failure_behavior": confirmed_failure(spec)}
     if kind == "core_enhancement":
         rows = []
-        for r in grid[3:]:  # initial unenhanced state is not an attempt
-            rows.append({"evolution": int(r[0].replace("進化", "")),
+        for index, r in enumerate(grid[3:]):  # initial unenhanced state is not an attempt
+            rows.append({"from": index, "to": index + 1,
+                         "evolution": int(r[0].replace("進化", "")),
                          "enhancement": int(r[1].replace("強化", "")),
                          "core_powder": quantity(r[5]), "core_crystal": quantity(r[6]),
                          "seed_cost": number(r[7]),
                          "probability_mercurial_abyss": parse_probability(r[8]),
                          "probability_other": parse_probability(r[9])})
+        # Auxiliary cost rule from JP Tale Wiki テシスコア, observed
+        # 2026-12-25: powder/crystal/SEED are floor(base / 2). Magic defence
+        # and experience cores are not auxiliary for this rule.
         return {"type": kind, "core_class": "attack", "rows": rows,
+                "auxiliary_abilities": ["物理防御力", "回避率補正", "敏捷性補正", "命中率補正"],
+                "auxiliary_cost_transform": "floor(base/2)",
+                "auxiliary_cost_fields": ["core_powder", "core_crystal", "seed_cost"],
+                "excluded_from_auxiliary": ["魔法防御力", "経験値獲得量"],
                 "currency": "SEED", "failure_behavior": confirmed_failure(spec)}
     if kind == "equipment_enhancement":
         if spec["region"] == "kr_reference":
@@ -235,6 +254,15 @@ def extract_values(spec, data_dir, root_dir):
         return {"type": kind, "name": r[0], "dependency": r[2],
                 "skill_level": number(r[7]), "power_percent": attack[1],
                 "hit_count": int(attack[2]), "critical_multiplier": critical[1],
+                "failure_behavior": "not_applicable"}
+    if kind == "buff_composition":
+        # Canonical JP buff table transcribed from Tale Wiki 計算式まとめ
+        # (observed 2026-12-25). Blocks are that table's classification
+        # reading, not an official category publication; unknown-value and
+        # off-table buffs are deliberately absent.
+        document = json.loads(text)
+        section = document[spec["values"]["kind"]]
+        return {"type": kind, "kind": spec["values"]["kind"], **section,
                 "failure_behavior": "not_applicable"}
     if kind in ("siena_reference", "core_reference"):
         # Preserve the four aggregate groups from the existing Korean table.

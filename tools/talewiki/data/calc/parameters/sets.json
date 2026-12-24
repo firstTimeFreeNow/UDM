@@ -201,7 +201,32 @@
       "probability": "0.06"
      }
     ],
-    "failure_behavior": "not_applicable"
+    "failure_behavior": "not_applicable",
+    "slots_at_amplification": [
+     3,
+     7,
+     10
+    ],
+    "max_slots": 3,
+    "duplicate_same_type": false,
+    "reroll": [
+     {
+      "item": "還流の書",
+      "scope": "all_slots",
+      "price_nexon_points": 90
+     },
+     {
+      "item": "精還の書",
+      "scope": "selected_slot",
+      "price_nexon_points": 200
+     }
+    ],
+    "unresolved": [
+     "band_step_and_distribution",
+     "excluded_type_probability_renormalization",
+     "reroll_item_count_and_additional_cost",
+     "evasion_option_presence"
+    ]
    },
    "source": [
     {
@@ -376,7 +401,9 @@
       "core_crystal": 0,
       "seed_cost": 5000000,
       "probability_mercurial_abyss": "1",
-      "probability_other": "1"
+      "probability_other": "1",
+      "from": 0,
+      "to": 1
      },
      {
       "evolution": 0,
@@ -385,7 +412,9 @@
       "core_crystal": 0,
       "seed_cost": 5500000,
       "probability_mercurial_abyss": "0.8",
-      "probability_other": "0.7"
+      "probability_other": "0.7",
+      "from": 1,
+      "to": 2
      },
      {
       "evolution": 0,
@@ -394,7 +423,9 @@
       "core_crystal": 0,
       "seed_cost": 6000000,
       "probability_mercurial_abyss": "0.6",
-      "probability_other": "0.5"
+      "probability_other": "0.5",
+      "from": 2,
+      "to": 3
      },
      {
       "evolution": 0,
@@ -403,7 +434,9 @@
       "core_crystal": 0,
       "seed_cost": 6500000,
       "probability_mercurial_abyss": "0.35",
-      "probability_other": "0.2"
+      "probability_other": "0.2",
+      "from": 3,
+      "to": 4
      },
      {
       "evolution": 1,
@@ -412,7 +445,9 @@
       "core_crystal": 0,
       "seed_cost": 7000000,
       "probability_mercurial_abyss": "0.25",
-      "probability_other": "0.1"
+      "probability_other": "0.1",
+      "from": 4,
+      "to": 5
      },
      {
       "evolution": 1,
@@ -421,7 +456,9 @@
       "core_crystal": 0,
       "seed_cost": 7500000,
       "probability_mercurial_abyss": "0.2",
-      "probability_other": "0.07"
+      "probability_other": "0.07",
+      "from": 5,
+      "to": 6
      },
      {
       "evolution": 1,
@@ -430,7 +467,9 @@
       "core_crystal": 0,
       "seed_cost": 8000000,
       "probability_mercurial_abyss": "0.2",
-      "probability_other": "0.07"
+      "probability_other": "0.07",
+      "from": 6,
+      "to": 7
      },
      {
       "evolution": 1,
@@ -439,7 +478,9 @@
       "core_crystal": 0,
       "seed_cost": 8500000,
       "probability_mercurial_abyss": "0.2",
-      "probability_other": "0.07"
+      "probability_other": "0.07",
+      "from": 7,
+      "to": 8
      },
      {
       "evolution": 1,
@@ -448,7 +489,9 @@
       "core_crystal": 0,
       "seed_cost": 9000000,
       "probability_mercurial_abyss": "0.2",
-      "probability_other": "0.07"
+      "probability_other": "0.07",
+      "from": 8,
+      "to": 9
      },
      {
       "evolution": 2,
@@ -457,7 +500,9 @@
       "core_crystal": 0,
       "seed_cost": 9500000,
       "probability_mercurial_abyss": "0.15",
-      "probability_other": "0.05"
+      "probability_other": "0.05",
+      "from": 9,
+      "to": 10
      },
      {
       "evolution": 2,
@@ -466,7 +511,9 @@
       "core_crystal": 0,
       "seed_cost": 10000000,
       "probability_mercurial_abyss": "0.15",
-      "probability_other": "0.05"
+      "probability_other": "0.05",
+      "from": 10,
+      "to": 11
      },
      {
       "evolution": 2,
@@ -475,7 +522,9 @@
       "core_crystal": 0,
       "seed_cost": 10500000,
       "probability_mercurial_abyss": "0.15",
-      "probability_other": "0.05"
+      "probability_other": "0.05",
+      "from": 11,
+      "to": 12
      },
      {
       "evolution": 2,
@@ -484,7 +533,9 @@
       "core_crystal": 0,
       "seed_cost": 11000000,
       "probability_mercurial_abyss": "0.15",
-      "probability_other": "0.05"
+      "probability_other": "0.05",
+      "from": 12,
+      "to": 13
      },
      {
       "evolution": 2,
@@ -493,7 +544,9 @@
       "core_crystal": 0,
       "seed_cost": 11500000,
       "probability_mercurial_abyss": "0.15",
-      "probability_other": "0.05"
+      "probability_other": "0.05",
+      "from": 13,
+      "to": 14
      },
      {
       "evolution": 3,
@@ -502,7 +555,9 @@
       "core_crystal": 5,
       "seed_cost": 15000000,
       "probability_mercurial_abyss": "0.08",
-      "probability_other": "0.02"
+      "probability_other": "0.02",
+      "from": 14,
+      "to": 15
      },
      {
       "evolution": 3,
@@ -511,7 +566,9 @@
       "core_crystal": 5,
       "seed_cost": 15500000,
       "probability_mercurial_abyss": "0.08",
-      "probability_other": "0.02"
+      "probability_other": "0.02",
+      "from": 15,
+      "to": 16
      },
      {
       "evolution": 3,
@@ -520,7 +577,9 @@
       "core_crystal": 5,
       "seed_cost": 16000000,
       "probability_mercurial_abyss": "0.08",
-      "probability_other": "0.02"
+      "probability_other": "0.02",
+      "from": 16,
+      "to": 17
      },
      {
       "evolution": 3,
@@ -529,7 +588,9 @@
       "core_crystal": 5,
       "seed_cost": 16500000,
       "probability_mercurial_abyss": "0.08",
-      "probability_other": "0.02"
+      "probability_other": "0.02",
+      "from": 17,
+      "to": 18
      },
      {
       "evolution": 3,
@@ -538,7 +599,9 @@
       "core_crystal": 5,
       "seed_cost": 17000000,
       "probability_mercurial_abyss": "0.08",
-      "probability_other": "0.02"
+      "probability_other": "0.02",
+      "from": 18,
+      "to": 19
      },
      {
       "evolution": 4,
@@ -547,7 +610,9 @@
       "core_crystal": 5,
       "seed_cost": 17500000,
       "probability_mercurial_abyss": "0.05",
-      "probability_other": "0.01"
+      "probability_other": "0.01",
+      "from": 19,
+      "to": 20
      },
      {
       "evolution": 4,
@@ -556,7 +621,9 @@
       "core_crystal": 5,
       "seed_cost": 18000000,
       "probability_mercurial_abyss": "0.05",
-      "probability_other": "0.01"
+      "probability_other": "0.01",
+      "from": 20,
+      "to": 21
      },
      {
       "evolution": 4,
@@ -565,7 +632,9 @@
       "core_crystal": 5,
       "seed_cost": 18500000,
       "probability_mercurial_abyss": "0.05",
-      "probability_other": "0.01"
+      "probability_other": "0.01",
+      "from": 21,
+      "to": 22
      },
      {
       "evolution": 4,
@@ -574,7 +643,9 @@
       "core_crystal": 5,
       "seed_cost": 19000000,
       "probability_mercurial_abyss": "0.05",
-      "probability_other": "0.01"
+      "probability_other": "0.01",
+      "from": 22,
+      "to": 23
      },
      {
       "evolution": 4,
@@ -583,11 +654,29 @@
       "core_crystal": 5,
       "seed_cost": 19500000,
       "probability_mercurial_abyss": "0.05",
-      "probability_other": "0.01"
+      "probability_other": "0.01",
+      "from": 23,
+      "to": 24
      }
     ],
     "currency": "SEED",
-    "failure_behavior": "retain_level"
+    "failure_behavior": "retain_level",
+    "auxiliary_abilities": [
+     "物理防御力",
+     "回避率補正",
+     "敏捷性補正",
+     "命中率補正"
+    ],
+    "auxiliary_cost_transform": "floor(base/2)",
+    "auxiliary_cost_fields": [
+     "core_powder",
+     "core_crystal",
+     "seed_cost"
+    ],
+    "excluded_from_auxiliary": [
+     "魔法防御力",
+     "経験値獲得量"
+    ]
    },
    "source": [
     {
@@ -617,10 +706,8 @@
     "materials": "observed",
     "failure_behavior": "confirmed"
    },
-   "status": "blocked",
-   "blocked_reasons": [
-    "攻撃系の表と失敗時の段階維持は確認済み。補助系の材料半量・丸めの規則は未確認。"
-   ]
+   "status": "ready",
+   "blocked_reasons": []
   },
   {
    "id": "jp:equipment-enhancement",
@@ -2278,6 +2365,519 @@
     "probability": "observed",
     "failure_behavior": "observed",
     "applicability": "observed"
+   },
+   "status": "ready",
+   "blocked_reasons": []
+  },
+  {
+   "id": "jp:experience-buffs",
+   "rule_id": "calculator:exp",
+   "entity_refs": [
+    "system:ステータス"
+   ],
+   "region": "jp",
+   "values": {
+    "type": "buff_composition",
+    "kind": "experience",
+    "category": "A",
+    "composition": "multiplier = 1 + sum(add_percent)/100; same block mutually exclusive",
+    "blocks": [
+     {
+      "block": "E1",
+      "buffs": [
+       {
+        "name": "修練の石（各時間帯）",
+        "add_percent": 50
+       },
+       {
+        "name": "修練の石（覚醒）",
+        "add_percent": 50
+       }
+      ]
+     },
+     {
+      "block": "E2",
+      "buffs": [
+       {
+        "name": "ハゼのブローチ",
+        "add_percent": 100
+       }
+      ]
+     },
+     {
+      "block": "E3",
+      "buffs": [
+       {
+        "name": "修練の仙薬",
+        "add_percent": 300
+       }
+      ]
+     },
+     {
+      "block": "E4",
+      "buffs": [
+       {
+        "name": "最上級エオスの雫",
+        "add_percent": 500
+       }
+      ]
+     },
+     {
+      "block": "E5",
+      "buffs": [
+       {
+        "name": "伝説の焼き芋",
+        "add_percent": 1000
+       }
+      ]
+     },
+     {
+      "block": "E6",
+      "buffs": [
+       {
+        "name": "修練の結晶（課金）",
+        "add_percent": 50
+       },
+       {
+        "name": "修練の結晶（イベント）",
+        "add_percent": 100
+       },
+       {
+        "name": "エオスの雫",
+        "add_percent": 100
+       },
+       {
+        "name": "初級師匠の紋章",
+        "add_percent": 10
+       },
+       {
+        "name": "中級師匠の紋章",
+        "add_percent": 20
+       },
+       {
+        "name": "上級師匠の紋章",
+        "add_percent": 40
+       },
+       {
+        "name": "高級師匠の紋章",
+        "add_percent": 80
+       },
+       {
+        "name": "クラブ商店バフType E-1",
+        "add_percent": 150
+       },
+       {
+        "name": "クラブ商店バフType E-2",
+        "add_percent": 200
+       },
+       {
+        "name": "ユキダルマン族の特製ポーション",
+        "add_percent": 100
+       }
+      ]
+     },
+     {
+      "block": "E7",
+      "buffs": [
+       {
+        "name": "イルミネーション祭りのドリンク",
+        "add_percent": 15
+       }
+      ]
+     },
+     {
+      "block": "E8",
+      "buffs": [
+       {
+        "name": "(激)修練の結晶",
+        "add_percent": 200
+       }
+      ]
+     },
+     {
+      "block": "E9",
+      "buffs": [
+       {
+        "name": "モンスターハンターの協力承諾書",
+        "add_percent": 50
+       }
+      ]
+     },
+     {
+      "block": "E10",
+      "buffs": [
+       {
+        "name": "修練の石焼き芋（使用者）",
+        "add_percent": 1900
+       },
+       {
+        "name": "修練の石焼き芋（PT）",
+        "add_percent": 1000
+       },
+       {
+        "name": "お祭りの焼き芋（使用者）",
+        "add_percent": 900
+       },
+       {
+        "name": "お祭りの焼き芋（PT）",
+        "add_percent": 400
+       },
+       {
+        "name": "熟成された石焼き芋",
+        "add_percent": 900
+       },
+       {
+        "name": "経験の心臓",
+        "add_percent": 400
+       }
+      ]
+     },
+     {
+      "block": "E11",
+      "buffs": [
+       {
+        "name": "イザベルの秘法（経験値）",
+        "add_percent": 100
+       }
+      ]
+     },
+     {
+      "block": "E12",
+      "buffs": [
+       {
+        "name": "イザベルの特選秘薬（経験値）",
+        "add_percent": 500
+       }
+      ]
+     },
+     {
+      "block": "E13",
+      "buffs": [
+       {
+        "name": "たいへんよくできましたッピ（20個消費）",
+        "add_percent": 100
+       },
+       {
+        "name": "たいへんよくできましたッピ（50個消費）",
+        "add_percent": 150
+       },
+       {
+        "name": "挑戦課題完了スタンプ",
+        "add_percent": 400
+       }
+      ]
+     },
+     {
+      "block": "E14",
+      "buffs": [
+       {
+        "name": "マーゲイの手袋",
+        "add_percent": 75
+       }
+      ]
+     },
+     {
+      "block": "E15",
+      "buffs": [
+       {
+        "name": "イリエワニのぶーつ",
+        "add_percent": 75
+       }
+      ]
+     },
+     {
+      "block": "E16",
+      "buffs": [
+       {
+        "name": "アライグマといっしょ",
+        "add_percent": 15
+       },
+       {
+        "name": "キタキツネ&ギンギツネといっしょ",
+        "add_percent": 15
+       },
+       {
+        "name": "フェネックといっしょ",
+        "add_percent": 25
+       }
+      ]
+     },
+     {
+      "block": "E17",
+      "buffs": [
+       {
+        "name": "探検ポイント（25P消費）",
+        "add_percent": 100
+       },
+       {
+        "name": "探検ポイント（50P消費）",
+        "add_percent": 100
+       },
+       {
+        "name": "探検ポイント（30P消費・1分）",
+        "add_percent": 1000
+       }
+      ]
+     },
+     {
+      "block": "E18",
+      "buffs": [
+       {
+        "name": "経験値1.5倍（兜ランダムオプション）",
+        "add_percent": 50
+       }
+      ]
+     },
+     {
+      "block": "E20",
+      "buffs": [
+       {
+        "name": "デモニック（ジョシュア）",
+        "add_percent": 50
+       }
+      ]
+     },
+     {
+      "block": "E21",
+      "buffs": [
+       {
+        "name": "中央軍営",
+        "add_percent": 10
+       }
+      ]
+     }
+    ],
+    "failure_behavior": "not_applicable"
+   },
+   "source": [
+    {
+     "type": "existing",
+     "original_region": "jp",
+     "input": "data",
+     "path": "calc/parameters/buffs.json",
+     "sha256": "daaf98eb4aa5436c5623b86f1473b7d86cc3c7abcfe195f885662f0595ef332b",
+     "url": "https://talewiki.com/?%B7%D7%BB%BB%BC%B0%A4%DE%A4%C8%A4%E1",
+     "snapshot": "2026-12-25"
+    }
+   ],
+   "observed_at": "2026-12-25",
+   "confidence": "observed",
+   "field_confidence": {
+    "values": "observed"
+   },
+   "status": "ready",
+   "blocked_reasons": []
+  },
+  {
+   "id": "jp:rare-buffs",
+   "rule_id": "calculator:rare",
+   "entity_refs": [
+    "system:ステータス"
+   ],
+   "region": "jp",
+   "values": {
+    "type": "buff_composition",
+    "kind": "rare",
+    "category": "A",
+    "composition": "multiplier = 1 + sum(add_percent)/100; same block mutually exclusive",
+    "blocks": [
+     {
+      "block": "R1",
+      "buffs": [
+       {
+        "name": "幸運の紋章",
+        "add_percent": 100
+       }
+      ]
+     },
+     {
+      "block": "R2",
+      "buffs": [
+       {
+        "name": "ハゼのブローチ",
+        "add_percent": 30
+       }
+      ]
+     },
+     {
+      "block": "R3",
+      "buffs": [
+       {
+        "name": "熟成された焼き芋",
+        "add_percent": 500
+       }
+      ]
+     },
+     {
+      "block": "R4",
+      "buffs": [
+       {
+        "name": "幸運の心臓",
+        "add_percent": 250
+       }
+      ]
+     },
+     {
+      "block": "R5",
+      "buffs": [
+       {
+        "name": "モンスターハンターのルーペ",
+        "add_percent": 100
+       }
+      ]
+     },
+     {
+      "block": "R6",
+      "buffs": [
+       {
+        "name": "イザベルの秘法（幸運）",
+        "add_percent": 50
+       }
+      ]
+     },
+     {
+      "block": "R7",
+      "buffs": [
+       {
+        "name": "イザベルの特選秘薬（幸運）",
+        "add_percent": 250
+       }
+      ]
+     },
+     {
+      "block": "R8",
+      "buffs": [
+       {
+        "name": "初級師匠の紋章",
+        "add_percent": 10
+       },
+       {
+        "name": "中級師匠の紋章",
+        "add_percent": 20
+       },
+       {
+        "name": "上級師匠の紋章",
+        "add_percent": 40
+       },
+       {
+        "name": "高級師匠の紋章",
+        "add_percent": 80
+       },
+       {
+        "name": "クラブ商店バフType R-1",
+        "add_percent": 150
+       },
+       {
+        "name": "クラブ商店バフType R-2",
+        "add_percent": 200
+       }
+      ]
+     },
+     {
+      "block": "R9",
+      "buffs": [
+       {
+        "name": "たいへんよくできましたッピ（20個消費）",
+        "add_percent": 100
+       },
+       {
+        "name": "たいへんよくできましたッピ（50個消費）",
+        "add_percent": 150
+       },
+       {
+        "name": "挑戦課題完了スタンプ",
+        "add_percent": 400
+       }
+      ]
+     },
+     {
+      "block": "R10",
+      "buffs": [
+       {
+        "name": "キタキツネ&ギンギツネといっしょ",
+        "add_percent": 15
+       },
+       {
+        "name": "ツチノコといっしょ",
+        "add_percent": 30
+       }
+      ]
+     },
+     {
+      "block": "R11",
+      "buffs": [
+       {
+        "name": "復元する者",
+        "add_percent": 50
+       },
+       {
+        "name": "備える者",
+        "add_percent": 50
+       },
+       {
+        "name": "維持する者",
+        "add_percent": 50
+       }
+      ]
+     },
+     {
+      "block": "R12",
+      "buffs": [
+       {
+        "name": "探検ポイント（25P消費）",
+        "add_percent": 100
+       },
+       {
+        "name": "探検ポイント（50P消費）",
+        "add_percent": 100
+       }
+      ]
+     },
+     {
+      "block": "R13",
+      "buffs": [
+       {
+        "name": "アバンドンロード争奪戦報酬クラブエフェクト",
+        "add_percent": 100
+       }
+      ]
+     },
+     {
+      "block": "R14",
+      "buffs": [
+       {
+        "name": "レアドロップ率1.5倍（兜ランダムオプション）",
+        "add_percent": 50
+       }
+      ]
+     },
+     {
+      "block": "R17",
+      "buffs": [
+       {
+        "name": "ﾃｲﾙｽﾞｳｨｰﾊﾞｰのｴﾈﾙｷﾞｰ",
+        "add_percent": 50
+       }
+      ]
+     }
+    ],
+    "failure_behavior": "not_applicable"
+   },
+   "source": [
+    {
+     "type": "existing",
+     "original_region": "jp",
+     "input": "data",
+     "path": "calc/parameters/buffs.json",
+     "sha256": "daaf98eb4aa5436c5623b86f1473b7d86cc3c7abcfe195f885662f0595ef332b",
+     "url": "https://talewiki.com/?%B7%D7%BB%BB%BC%B0%A4%DE%A4%C8%A4%E1",
+     "snapshot": "2026-12-25"
+    }
+   ],
+   "observed_at": "2026-12-25",
+   "confidence": "observed",
+   "field_confidence": {
+    "values": "observed"
    },
    "status": "ready",
    "blocked_reasons": []

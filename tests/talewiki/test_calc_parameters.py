@@ -46,10 +46,10 @@ class CalcParametersTest(unittest.TestCase):
 
     def test_reviewed_catalog_boundaries_and_japanese_values(self):
         sets = self.original["parameter_sets"]
-        self.assertEqual(sum(s["region"] == "jp" for s in sets), 8)
+        self.assertEqual(sum(s["region"] == "jp" for s in sets), 11)
         self.assertEqual(sum(s["region"] == "kr_reference" for s in sets), 3)
         self.assertEqual({s["values"]["type"] for s in sets if s["region"] == "jp"},
-                         {*parameters.PRIORITY_TYPES, "equipment_stats", "skill_stats"})
+                         {*parameters.PRIORITY_TYPES, "equipment_stats", "skill_stats", "encrypt_probability", "buff_composition"})
         options = self.by_id["jp:siena-options"]["values"]["rows"]
         self.assertEqual(len(options), 27)
         self.assertEqual(len({r["name"] for r in options}), 9)
@@ -83,11 +83,11 @@ class CalcParametersTest(unittest.TestCase):
         data["parameter_sets"][0]["source"][0].pop("jp_equivalence")
         variants.append(data)
         data = copy.deepcopy(self.original)
-        data["parameter_sets"][-3]["region"] = "jp"
+        data["parameter_sets"][10]["region"] = "jp"
         variants.append(data)
         data = copy.deepcopy(self.original)
-        data["parameter_sets"][1]["status"] = "ready"
-        data["parameter_sets"][1]["blocked_reasons"] = []
+        data["parameter_sets"][9]["status"] = "ready"
+        data["parameter_sets"][9]["blocked_reasons"] = []
         variants.append(data)
         data = copy.deepcopy(self.original)
         data["parameter_sets"][3]["values"]["rows"][0]["輝く強化の石"] = True
@@ -226,13 +226,13 @@ class CalcParametersTest(unittest.TestCase):
     def test_entity_attachments_are_idempotent_verified_and_reach_snapshot(self):
         with mock.patch.object(parameters, "extract_values", side_effect=self.extracted):
             result = parameters.apply_parameters(self.data, self.knowledge, self.root)
-            self.assertEqual(result["entities_matched"], 7)
+            self.assertEqual(result["entities_matched"], 8)
             before = {p: p.read_bytes() for p in self.knowledge.rglob("*.json")}
             parameters.apply_parameters(self.data, self.knowledge, self.root)
             self.assertEqual(before, {p: p.read_bytes() for p in before})
             result = parameters.verify_parameters(self.data, self.knowledge, self.root)
             self.assertTrue(result["ok"])
-            self.assertEqual(result["bindings_by_type"], {"character": 1, "item": 1, "system": 5})
+            self.assertEqual(result["bindings_by_type"], {"character": 1, "item": 1, "system": 6})
             from snapshot_from_entities import build_snapshot
             from talewiki_snapshot import load_snapshot
             snapshot = self.root / "snapshot"
@@ -240,7 +240,7 @@ class CalcParametersTest(unittest.TestCase):
             self.assertTrue(report["valid"])
             _, records = load_snapshot(snapshot)
             attrs = [r["attributes"]["calc_parameters"] for r in records["entities.jsonl"]]
-            self.assertEqual(sum(len(a) for a in attrs), 8)
+            self.assertEqual(sum(len(a) for a in attrs), 11)
             self.assertTrue(all(p["region"] == "jp" for a in attrs for p in a))
             path = self.knowledge / "views/system/装備強化.json"
             doc = json.loads(path.read_text())
@@ -272,3 +272,4 @@ class CalcParametersTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
