@@ -75,7 +75,7 @@ function resolve(reference: unknown, inputs: Record<string, unknown>): number {
   if (!ref.startsWith("input:") || !Object.hasOwn(inputs, ref.slice(6))) throw Error("missing operand");
   return numeric(inputs[ref.slice(6)]);
 }
-const supported = new Set(["table_lookup", "level_transition", "cumulative_probability", "expectation"]);
+const supported = new Set(["table_lookup", "level_transition", "cumulative_probability", "expectation", "encrypt_probability", "exclusive_draw", "buff_composition", "linear_expression"]);
 
 /** Create only after the loader has checked payload SHA-256. Kept separately so
  * pure tests and the engine have no dependency on fetch, crypto or the clock. */
@@ -104,15 +104,22 @@ export function createCalculationEngine(document: CalculationDocument): (ruleId:
       if (Object.keys(inputs).some(key => !allowed.has(key))) throw Error("unknown_input");
       for (const port of rule.inputs) {
         if (!Object.hasOwn(inputs, port.name)) throw Error("missing_input");
+        if (port.default !== null) throw Error("invalid_input");
+        if (port.type === "string") {
+          const value = inputs[port.name];
+          const values = port.repeated ? value : [value];
+          if (!Array.isArray(values) || values.some(v => typeof v !== "string" || !v.trim()) || new Set(values).size !== values.length) throw Error("invalid_input");
+          continue;
+        }
         const value = numeric(inputs[port.name]);
-        if (!["integer", "decimal"].includes(port.type) || port.repeated || port.default !== null || (port.type === "integer" && !Number.isSafeInteger(value)) ||
+        if (!["integer", "decimal"].includes(port.type) || port.repeated || (port.type === "integer" && !Number.isSafeInteger(value)) ||
             !port.range || (port.range.min !== null && value < port.range.min) || (port.range.max !== null && value > port.range.max)) throw Error("invalid_input");
       }
       for (const p of rule.prerequisites) {
         if (p.status !== "required") throw Error("unknown_premise");
         if (p.condition.type === "less_than_or_equal") {
           if (resolve(p.condition.left, inputs) > resolve(p.condition.right, inputs)) throw Error("reversed_range");
-        } else if (p.condition.type !== "independent_constant_probability") throw Error("unknown_premise");
+        } else if (!["independent_constant_probability", "mode_applicability", "same_block_exclusive", "definition", "empty_repeated"].includes(p.condition.type)) throw Error("unknown_premise");
       }
     } catch { result.status = "invalid_input"; result.reasons = ["invalid_input"]; return result; }
     try {
@@ -148,6 +155,64 @@ export function createCalculationEngine(document: CalculationDocument): (ruleId:
             if (!Number.isSafeInteger(n) || n < 0) throw Error("invalid_trials");
             outputs.set(text(b.output), {probability:rational(p), trials:n});
           }
+        } else if (method.type === "linear_expression") {
+          if (method.parameter_refs.length) throw Error("invalid_linear");
+          let sum: Rational = [ZERO, ONE];
+          for (const term of b.terms as {input: string; coefficient: number}[]) {
+            const v = resolve(term.input, inputs);
+            if (!Number.isSafeInteger(v) || !Number.isSafeInteger(term.coefficient)) throw Error("invalid_linear");
+            sum = add(sum, [BigInt(v) * BigInt(term.coefficient), ONE]);
+          }
+          outputs.set(text(b.output), sum);
+        } else if (method.type === "encrypt_probability" || method.type === "exclusive_draw" || method.type === "buff_composition") {
+          if (method.parameter_refs.length !== 1) throw Error("invalid_parameter_method");
+          const parameter = parameters.get(method.parameter_refs[0])!;
+          const values = parameter.values;
+          if (method.type === "encrypt_probability") {
+            const modes = object(values.modes);
+            const modeNames = ["ビアヌのインクリ", "エタインクリ"];
+            const mode = modeNames[resolve(b.mode, inputs)];
+            if (!mode) throw Error("invalid_mode");
+            const modeData = object(modes[mode]);
+            const rows = modeData.rows as Record<string, unknown>[];
+            const successes = resolve(b.current_successes, inputs);
+            const row = rows.filter(r => numeric(r.stage) <= successes).at(-1);
+            if (!row) throw Error("uncovered_stage");
+            const probability = rational(text(row.probability));
+            const trials = resolve(b.trials, inputs);
+            if (!Number.isSafeInteger(trials) || trials < 0) throw Error("invalid_trials");
+            const names = b.outputs as string[];
+            outputs.set(names[0], probability);
+            outputs.set(names[1], {probability, trials});
+            outputs.set(names[2], [probability[1], probability[0]]);
+          } else if (method.type === "exclusive_draw") {
+            const existing = inputs[text(b.existing).slice(6)] as string[];
+            if (!Array.isArray(existing) || existing.length) throw Error("existing_options_unresolved");
+            const target = inputs[text(b.target).slice(6)];
+            const rows = (values.rows as Record<string, unknown>[]).filter(r => r.name === target);
+            if (!rows.length) throw Error("unknown_option");
+            let probability: Rational = [ZERO, ONE];
+            for (const row of rows) probability = add(probability, rational(text(row.probability)));
+            const trials = resolve(b.trials, inputs);
+            if (!Number.isSafeInteger(trials) || trials < 0) throw Error("invalid_trials");
+            const names = b.outputs as string[];
+            outputs.set(names[0], probability);
+            outputs.set(names[1], {probability, trials});
+            outputs.set(names[2], [probability[1], probability[0]]);
+          } else {
+            const selected = inputs[text(b.buffs).slice(6)] as string[];
+            if (!Array.isArray(selected) || !selected.length) throw Error("no_buffs");
+            const blocks = values.blocks as {block: string; buffs: {name: string; add_percent: number}[]}[];
+            let total = 0;
+            const usedBlocks = new Set<string>();
+            for (const name of selected) {
+              const found = blocks.flatMap(block => block.buffs.filter(buff => buff.name === name).map(buff => ({block: block.block, buff})));
+              if (found.length !== 1 || usedBlocks.has(found[0].block)) throw Error("buff_conflict_or_unknown");
+              usedBlocks.add(found[0].block);
+              total += found[0].buff.add_percent;
+            }
+            outputs.set(text(b.output), rational(String(1 + total / 100)));
+          }
         } else {
           if (method.parameter_refs.length !== 1) throw Error("invalid_table");
           const parameter = parameters.get(method.parameter_refs[0])!;
@@ -173,17 +238,23 @@ export function createCalculationEngine(document: CalculationDocument): (ruleId:
             // Preserve the material record's type for the zero-length interval.
             if (!selected.length) for (const port of rule.outputs) if (port.type === "record") outputs.set(port.name, new Map());
           } else {
-            if (values.type !== "equipment_enhancement" || values.failure_behavior !== "retain_level" || b.failure_behavior !== parameter.id + "#/values/failure_behavior" || b.consume_on_failure !== true || b.discount !== "none" || b.aggregate !== "sum_geometric_expectations") throw Error("unknown_transition");
+            if (!["equipment_enhancement", "siena_amplification", "core_enhancement"].includes(String(values.type)) || values.failure_behavior !== "retain_level" || b.failure_behavior !== parameter.id + "#/values/failure_behavior" || b.consume_on_failure !== true || b.discount !== "none" || b.aggregate !== "sum_geometric_expectations") throw Error("unknown_transition");
             const costs = object(b.cost_fields), attempts = text(b.attempts_output);
             outputs.set(attempts,[ZERO,ONE]);
             for (const name of Object.keys(costs)) outputs.set(name,[ZERO,ONE]);
+            const probSelector = b.probability_field_by_input as {input: string; fields: string[]} | undefined;
+            const probField = probSelector ? probSelector.fields[resolve(probSelector.input, inputs)] : text(b.probability_field);
+            const costSelector = b.cost_transform_by_input as {input: string; transforms: string[]} | undefined;
+            const costTransform = costSelector ? costSelector.transforms[resolve(costSelector.input, inputs)] : "none";
+            if (!probField || !["none", "floor_half"].includes(costTransform)) throw Error("invalid_selector");
             for (const row of selected) {
-              const probability = text(row[text(b.probability_field)]), [n,d] = rational(probability);
+              const probability = text(row[probField]), [n,d] = rational(probability);
               if (n <= ZERO || n > d) throw Error("invalid_probability");
               outputs.set(attempts,add(outputs.get(attempts) as Rational,[d,n]));
               for (const [name,field] of Object.entries(costs)) {
-                const cost = numeric(row[text(field)]);
+                let cost = numeric(row[text(field)]);
                 if (!Number.isSafeInteger(cost) || cost < 0) throw Error("invalid_cost");
+                if (costTransform === "floor_half") cost = Math.floor(cost / 2);
                 outputs.set(name,add(outputs.get(name) as Rational,[BigInt(cost)*d,n]));
               }
             }

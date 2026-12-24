@@ -59,6 +59,7 @@ type calculationCondition struct {
 	Type  string `json:"type"`
 	Left  string `json:"left"`
 	Right string `json:"right"`
+	Input string `json:"input"`
 }
 type calculationBindings struct {
 	Rows             string            `json:"rows"`
@@ -78,6 +79,25 @@ type calculationBindings struct {
 	AttemptsOutput   string            `json:"attempts_output"`
 	ConsumeOnFailure bool              `json:"consume_on_failure"`
 	Discount         string            `json:"discount"`
+	Modes            string            `json:"modes"`
+	Mode             string            `json:"mode"`
+	CurrentSuccesses string            `json:"current_successes"`
+	Target           string            `json:"target"`
+	Existing         string            `json:"existing"`
+	Blocks           string            `json:"blocks"`
+	Buffs            string            `json:"buffs"`
+	Terms            []struct {
+		Input       string `json:"input"`
+		Coefficient int64  `json:"coefficient"`
+	} `json:"terms"`
+	ProbabilityFieldByInput *struct {
+		Input  string   `json:"input"`
+		Fields []string `json:"fields"`
+	} `json:"probability_field_by_input"`
+	CostTransformByInput *struct {
+		Input      string   `json:"input"`
+		Transforms []string `json:"transforms"`
+	} `json:"cost_transform_by_input"`
 }
 type calculationMethod struct {
 	Type          string              `json:"type"`
@@ -222,8 +242,41 @@ func validateCalculationInputs(rule calculationRule, inputs map[string]any) erro
 		return errors.New("missing/unknown input")
 	}
 	for _, p := range rule.Inputs {
+		if !p.Required || string(p.Default) != "null" {
+			return errors.New("invalid input")
+		}
+		if p.Type == "string" {
+			var values []string
+			if p.Repeated {
+				raw, ok := inputs[p.Name].([]any)
+				if !ok {
+					return errors.New("invalid input")
+				}
+				for _, item := range raw {
+					text, ok := item.(string)
+					if !ok || strings.TrimSpace(text) == "" {
+						return errors.New("invalid input")
+					}
+					values = append(values, text)
+				}
+			} else {
+				text, ok := inputs[p.Name].(string)
+				if !ok || strings.TrimSpace(text) == "" {
+					return errors.New("invalid input")
+				}
+				values = []string{text}
+			}
+			seen := map[string]bool{}
+			for _, value := range values {
+				if seen[value] {
+					return errors.New("invalid input")
+				}
+				seen[value] = true
+			}
+			continue
+		}
 		value, err := number(inputs[p.Name])
-		if err != nil || !p.Required || p.Repeated || string(p.Default) != "null" || p.Range == nil || (p.Type != "integer" && p.Type != "decimal") || p.Type == "integer" && value != math.Trunc(value) {
+		if err != nil || p.Repeated || p.Range == nil || (p.Type != "integer" && p.Type != "decimal") || p.Type == "integer" && value != math.Trunc(value) {
 			return errors.New("invalid input")
 		}
 		if p.Range.Min != nil && value < *p.Range.Min || p.Range.Max != nil && value > *p.Range.Max {
@@ -235,12 +288,181 @@ func validateCalculationInputs(rule calculationRule, inputs map[string]any) erro
 			return errors.New("unknown premise")
 		}
 		switch p.Condition.Type {
-		case "independent_constant_probability":
+		case "independent_constant_probability", "mode_applicability", "same_block_exclusive", "definition", "empty_repeated":
 		case "less_than_or_equal":
 			a, err := operand(p.Condition.Left, inputs)
 			b, err2 := operand(p.Condition.Right, inputs)
 			if err != nil || err2 != nil || a > b {
 				return errors.New("reversed range")
+			}
+		case "linear_expression":
+			if len(m.ParameterRefs) != 0 || len(b.Terms) == 0 {
+				return nil, fail
+			}
+			sum := new(big.Rat)
+			for _, term := range b.Terms {
+				value, err := operand(term.Input, inputs)
+				if err != nil || value != math.Trunc(value) {
+					return nil, fail
+				}
+				sum.Add(sum, new(big.Rat).SetInt64(int64(value)*term.Coefficient))
+			}
+			values[b.Output] = calculationValue{scalar: sum}
+		case "encrypt_probability", "exclusive_draw", "buff_composition":
+			if len(m.ParameterRefs) != 1 {
+				return nil, fail
+			}
+			parameter := e.parameters[m.ParameterRefs[0]]
+			if m.Type == "encrypt_probability" {
+				modes, ok := parameter.Values["modes"].(map[string]any)
+				if !ok {
+					return nil, fail
+				}
+				// JSON object order is not preserved; mode names are fixed by
+				// the canonical parameter contract (0=ビアヌ, 1=エタ).
+				modeValue, err := operand(b.Mode, inputs)
+				if err != nil || (modeValue != 0 && modeValue != 1) {
+					return nil, fail
+				}
+				modeName := "ビアヌのインクリ"
+				if modeValue == 1 {
+					modeName = "エタインクリ"
+				}
+				modeData, ok := modes[modeName].(map[string]any)
+				if !ok {
+					return nil, fail
+				}
+				rows, ok := modeData["rows"].([]any)
+				if !ok || len(rows) == 0 {
+					return nil, fail
+				}
+				successes, err := operand(b.CurrentSuccesses, inputs)
+				if err != nil {
+					return nil, fail
+				}
+				var probability *big.Rat
+				for _, raw := range rows {
+					row, ok := raw.(map[string]any)
+					if !ok {
+						return nil, fail
+					}
+					stage, err := number(row["stage"])
+					if err != nil {
+						return nil, fail
+					}
+					if stage <= successes {
+						probText, ok := row["probability"].(string)
+						if !ok {
+							return nil, fail
+						}
+						probability, err = rational(probText)
+						if err != nil {
+							return nil, err
+						}
+					}
+				}
+				trials, err := operand(b.Trials, inputs)
+				if probability == nil || err != nil || trials < 0 || trials != math.Trunc(trials) || len(b.Outputs) != 3 {
+					return nil, fail
+				}
+				values[b.Outputs[0]] = calculationValue{scalar: probability}
+				values[b.Outputs[1]] = calculationValue{probability: probability, trials: uint64(trials)}
+				values[b.Outputs[2]] = calculationValue{scalar: new(big.Rat).Inv(probability)}
+			} else if m.Type == "exclusive_draw" {
+				existing, ok := inputs[strings.TrimPrefix(b.Existing, "input:")].([]any)
+				if !ok || len(existing) != 0 {
+					return nil, fail
+				}
+				target, ok := inputs[strings.TrimPrefix(b.Target, "input:")].(string)
+				if !ok {
+					return nil, fail
+				}
+				rows, ok := parameter.Values["rows"].([]any)
+				if !ok {
+					return nil, fail
+				}
+				probability := new(big.Rat)
+				found := false
+				for _, raw := range rows {
+					row, ok := raw.(map[string]any)
+					if !ok {
+						return nil, fail
+					}
+					if row["name"] == target {
+						found = true
+						probText, ok := row["probability"].(string)
+						if !ok {
+							return nil, fail
+						}
+						q, err := rational(probText)
+						if err != nil {
+							return nil, err
+						}
+						probability.Add(probability, q)
+					}
+				}
+				trials, err := operand(b.Trials, inputs)
+				if !found || err != nil || trials < 0 || trials != math.Trunc(trials) || len(b.Outputs) != 3 {
+					return nil, fail
+				}
+				values[b.Outputs[0]] = calculationValue{scalar: probability}
+				values[b.Outputs[1]] = calculationValue{probability: probability, trials: uint64(trials)}
+				values[b.Outputs[2]] = calculationValue{scalar: new(big.Rat).Inv(probability)}
+			} else {
+				selected, ok := inputs[strings.TrimPrefix(b.Buffs, "input:")].([]any)
+				if !ok || len(selected) == 0 {
+					return nil, fail
+				}
+				blocks, ok := parameter.Values["blocks"].([]any)
+				if !ok {
+					return nil, fail
+				}
+				total := 0.0
+				usedBlocks := map[string]bool{}
+				for _, rawName := range selected {
+					name, ok := rawName.(string)
+					if !ok {
+						return nil, fail
+					}
+					found := 0
+					for _, rawBlock := range blocks {
+						block, ok := rawBlock.(map[string]any)
+						if !ok {
+							return nil, fail
+						}
+						buffs, ok := block["buffs"].([]any)
+						if !ok {
+							return nil, fail
+						}
+						for _, rawBuff := range buffs {
+							buff, ok := rawBuff.(map[string]any)
+							if !ok {
+								return nil, fail
+							}
+							if buff["name"] == name {
+								found++
+								blockName, _ := block["block"].(string)
+								if usedBlocks[blockName] {
+									return nil, fail
+								}
+								usedBlocks[blockName] = true
+								add, err := number(buff["add_percent"])
+								if err != nil {
+									return nil, err
+								}
+								total += add
+							}
+						}
+					}
+					if found != 1 {
+						return nil, fail
+					}
+				}
+				q, err := rational(1 + total/100)
+				if err != nil {
+					return nil, err
+				}
+				values[b.Output] = calculationValue{scalar: q}
 			}
 		default:
 			return errors.New("unknown premise")
@@ -537,15 +759,34 @@ func (e *CalculationEngine) calculateRule(rule calculationRule, inputs map[strin
 				}
 			} else {
 				var aggregate string
-				if parameter.Values["type"] != "equipment_enhancement" || parameter.Values["failure_behavior"] != "retain_level" || b.FailureBehavior != parameter.ID+"#/values/failure_behavior" || !b.ConsumeOnFailure || b.Discount != "none" || json.Unmarshal(b.Aggregate, &aggregate) != nil || aggregate != "sum_geometric_expectations" {
+				if (parameter.Values["type"] != "equipment_enhancement" && parameter.Values["type"] != "siena_amplification" && parameter.Values["type"] != "core_enhancement") || parameter.Values["failure_behavior"] != "retain_level" || b.FailureBehavior != parameter.ID+"#/values/failure_behavior" || !b.ConsumeOnFailure || b.Discount != "none" || json.Unmarshal(b.Aggregate, &aggregate) != nil || aggregate != "sum_geometric_expectations" {
 					return nil, fail
 				}
 				totals := map[string]*big.Rat{b.AttemptsOutput: new(big.Rat)}
 				for name := range b.CostFields {
 					totals[name] = new(big.Rat)
 				}
+				probabilityField := b.ProbabilityField
+				if b.ProbabilityFieldByInput != nil {
+					selector, err := operand(b.ProbabilityFieldByInput.Input, inputs)
+					if err != nil || selector != math.Trunc(selector) || int(selector) < 0 || int(selector) >= len(b.ProbabilityFieldByInput.Fields) {
+						return nil, fail
+					}
+					probabilityField = b.ProbabilityFieldByInput.Fields[int(selector)]
+				}
+				costTransform := "none"
+				if b.CostTransformByInput != nil {
+					selector, err := operand(b.CostTransformByInput.Input, inputs)
+					if err != nil || selector != math.Trunc(selector) || int(selector) < 0 || int(selector) >= len(b.CostTransformByInput.Transforms) {
+						return nil, fail
+					}
+					costTransform = b.CostTransformByInput.Transforms[int(selector)]
+				}
+				if costTransform != "none" && costTransform != "floor_half" {
+					return nil, fail
+				}
 				for _, row := range selected {
-					prob, ok := row[b.ProbabilityField].(string)
+					prob, ok := row[probabilityField].(string)
 					if !ok {
 						return nil, fail
 					}
@@ -560,7 +801,10 @@ func (e *CalculationEngine) calculateRule(rule calculationRule, inputs map[strin
 						if err != nil || cost < 0 || cost != math.Trunc(cost) {
 							return nil, fail
 						}
-						q, err := rational(row[field])
+						if costTransform == "floor_half" {
+							cost = math.Floor(cost / 2)
+						}
+						q, err := rational(cost)
 						if err != nil {
 							return nil, err
 						}
