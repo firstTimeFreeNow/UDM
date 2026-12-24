@@ -161,7 +161,7 @@ func (b *observedBody) Close() error {
 }
 
 func evaluate(ctx context.Context, p plan, cfg config.TaleWiki, db *postgres.ReadOnlyPGStore, gen app.Generator, extractor app.CalculationExtractor) report {
-	out := report{Scope: "current source ask use case + active Neon retrieval + real Gemini; local counters/sessions",
+	out := report{Scope: "current source ask use case (question/calculation enabled locally) + active Neon retrieval + real Gemini; local counters/sessions",
 		Model: cfg.GeminiModel, EmbeddingModel: cfg.EmbeddingModel, DefinitionStatus: "unavailable",
 		Limitations: []string{"Not a browser, Firebase authentication, Cloud Run deployment, production quota/session or load test.",
 			"Human review pending. Keyword presence is not an automatic correctness judgment.",
