@@ -167,6 +167,15 @@ export default function BffExplorer({ sidebarTarget, onSearchStart }: { sidebarT
                     {result.categories.map(categoryLabel).filter(Boolean).join("、")}</span>
                   {result.summary ? <span className={styles.cardExcerpt}>{result.summary}</span> : null}
                 </Link>
+                {result.simulatorGuidance && result.simulatorGuidance.length > 0 ? (
+                  <span className={styles.cardMeta}>
+                    {result.simulatorGuidance.map((guidance) => (
+                      <Link key={guidance.ruleId} href={guidance.href} className={styles.ragSourceLink}>
+                        シミュレータで確認する
+                      </Link>
+                    ))}
+                  </span>
+                ) : null}
               </li>)}</ul>}
           </> : <p className={styles.empty}>左の検索欄から記事を探せます。</p>}
         <details className={styles.legend}>

@@ -44,7 +44,8 @@ type EntityRef struct {
 
 type SearchResult struct {
 	EntityRef
-	MatchedBy []string `json:"matchedBy"`
+	MatchedBy         []string            `json:"matchedBy"`
+	SimulatorGuidance []SimulatorGuidance `json:"simulatorGuidance,omitempty"`
 }
 
 type CategoryCount struct {

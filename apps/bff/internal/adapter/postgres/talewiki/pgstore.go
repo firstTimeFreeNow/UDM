@@ -208,7 +208,8 @@ WITH matched(id, score, matched_by) AS (
 	         + CASE e.freshness WHEN 'current' THEN 5 WHEN 'near_current' THEN 2 ELSE 0 END
 	         + CASE e.reach WHEN 'mainstream' THEN 3 WHEN 'top' THEN 2 ELSE 0 END AS score,
 	       coalesce((SELECT array_agg(category_path ORDER BY sort_order, category_path)
-	                 FROM talewiki_active.entity_categories WHERE entity_id = e.id), '{}') AS categories
+	                 FROM talewiki_active.entity_categories WHERE entity_id = e.id), '{}') AS categories,
+	       coalesce(e.attributes->'simulator_guidance', '[]'::jsonb) AS simulator_guidance
 	FROM agg a JOIN talewiki_active.entities e ON e.id = a.id
 	WHERE $3 = '' OR e.type = $3
 ), category_counts AS (
@@ -225,7 +226,8 @@ SELECT coalesce((SELECT version FROM talewiki_active.dataset_meta LIMIT 1), ''),
        (SELECT doc FROM category_counts),
        coalesce(r.id, 0), coalesce(r.stable_key,''), coalesce(r.type,''), coalesce(r.slug,''),
        coalesce(r.name,''), coalesce(r.summary,''), coalesce(r.freshness,''), coalesce(r.reach,''),
-       coalesce(r.matched_by, '{}'), coalesce(r.categories, '{}'), coalesce(r.score, 0)
+       coalesce(r.matched_by, '{}'), coalesce(r.categories, '{}'), coalesce(r.score, 0),
+       coalesce(r.simulator_guidance, '[]'::jsonb)
 FROM (SELECT 1) AS one
 LEFT JOIN (SELECT * FROM ranked WHERE score >= $7 ORDER BY score DESC, name LIMIT $4) r ON true
 ORDER BY r.score DESC NULLS LAST, r.name`
@@ -287,10 +289,10 @@ func scanRanked(rows pgx.Rows) ([]rankedRow, string, []knowledge.CategoryCount, 
 	cats := []knowledge.CategoryCount{}
 	for rows.Next() {
 		var r rankedRow
-		var catsJSON []byte
+		var catsJSON, guidanceJSON []byte
 		if err := rows.Scan(&r.version, &catsJSON, &r.numericID, &r.result.ID, &r.result.Type,
 			&r.result.Slug, &r.result.Title, &r.result.Summary, &r.result.Freshness,
-			&r.result.Reach, &r.result.MatchedBy, &r.result.Categories, &r.score); err != nil {
+			&r.result.Reach, &r.result.MatchedBy, &r.result.Categories, &r.score, &guidanceJSON); err != nil {
 			return nil, "", nil, err
 		}
 		version = r.version
@@ -299,6 +301,9 @@ func scanRanked(rows pgx.Rows) ([]rankedRow, string, []knowledge.CategoryCount, 
 		}
 		if r.result.ID == "" {
 			continue
+		}
+		if len(guidanceJSON) > 0 {
+			_ = json.Unmarshal(guidanceJSON, &r.result.SimulatorGuidance)
 		}
 		if r.result.Categories == nil {
 			r.result.Categories = []string{}
