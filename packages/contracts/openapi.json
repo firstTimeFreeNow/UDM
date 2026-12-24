@@ -2396,6 +2396,30 @@
             "items": {
               "$ref": "#/components/schemas/TalewikiSource"
             }
+          },
+          "simulatorGuidance": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "ruleId": {
+                  "type": "string"
+                },
+                "simulatorId": {
+                  "type": "string"
+                },
+                "failureBehavior": {
+                  "type": "string"
+                },
+                "failureStatement": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "ruleId",
+                "simulatorId"
+              ]
+            }
           }
         },
         "required": [

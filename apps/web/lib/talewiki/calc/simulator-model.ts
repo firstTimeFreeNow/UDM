@@ -127,7 +127,7 @@ export function parseSimulatorCatalog(document: CalculationDocument): SimulatorC
 
 /** Inputs the current engine contract can accept from a plain form. */
 export function unsupportedInputs(rule: SimulatorRule): SimulatorPort[] {
-  return rule.inputs.filter((port) => !["integer", "decimal", "string"].includes(port.type));
+  return rule.inputs.filter((port) => !["integer", "decimal", "string"].includes(port.type) || (port.repeated && port.type !== "string"));
 }
 
 const PORT_LABELS: Record<string, string> = {

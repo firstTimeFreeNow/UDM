@@ -154,7 +154,11 @@ class CalcParametersTest(unittest.TestCase):
         self.assertEqual(values["rows"], [{"from": 0, "to": 1, "ヒンデンの粉": 10,
                                           "職人の魂": 0, "seed_cost": 100000000,
                                           "probability": "1"}])
-        self.assertEqual(values["failure_behavior"], "unknown")
+        self.assertEqual(values["failure_behavior"], "retain_level")
+        unconfirmed = copy.deepcopy(spec)
+        unconfirmed["source"][0].pop("confirmations")
+        with mock.patch.object(parameters, "source_text", return_value=text):
+            self.assertEqual(parameters.extract_values(unconfirmed, self.data, self.root)["failure_behavior"], "unknown")
         with mock.patch.object(parameters, "source_text", return_value=text.replace("100%", "-")):
             with self.assertRaisesRegex(ValueError, "explicit percent"):
                 parameters.extract_values(spec, self.data, self.root)
@@ -226,13 +230,13 @@ class CalcParametersTest(unittest.TestCase):
     def test_entity_attachments_are_idempotent_verified_and_reach_snapshot(self):
         with mock.patch.object(parameters, "extract_values", side_effect=self.extracted):
             result = parameters.apply_parameters(self.data, self.knowledge, self.root)
-            self.assertEqual(result["entities_matched"], 8)
+            self.assertEqual(result["entities_matched"], 9)
             before = {p: p.read_bytes() for p in self.knowledge.rglob("*.json")}
             parameters.apply_parameters(self.data, self.knowledge, self.root)
             self.assertEqual(before, {p: p.read_bytes() for p in before})
             result = parameters.verify_parameters(self.data, self.knowledge, self.root)
             self.assertTrue(result["ok"])
-            self.assertEqual(result["bindings_by_type"], {"character": 1, "item": 1, "system": 6})
+            self.assertEqual(result["bindings_by_type"], {"character": 1, "item": 1, "system": 7})
             from snapshot_from_entities import build_snapshot
             from talewiki_snapshot import load_snapshot
             snapshot = self.root / "snapshot"

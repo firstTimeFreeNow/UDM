@@ -20,11 +20,27 @@ test("catalog excludes avatar fitting and the all-user aggregate", () => {
   assert.equal(catalog.sha256, document.sha256);
 });
 
-test("unconfirmed Japanese names are flagged instead of invented", () => {
+test("provisional display labels stay distinct from confirmed Japanese names", () => {
   for (const rule of catalog.rules) {
-    if (rule.nameUnconfirmed) assert.equal(rule.displayName, rule.id);
-    else assert.notEqual(rule.displayName, rule.id);
+    assert.notEqual(rule.displayName, rule.id);
+    assert.ok(rule.displayName.trim());
+    const entry = JSON.parse(document.payload).registry.find((item: any) => item.stable_key === rule.id);
+    assert.equal(rule.nameUnconfirmed, !entry?.jp_name);
+    if (entry?.jp_name) assert.equal(rule.displayName, entry.jp_name);
   }
+});
+
+test("string lists preserve an explicitly empty option list and separate buff names", () => {
+  const options = catalog.rules.find((rule) => rule.id === "simulator:sienaaura");
+  const experience = catalog.rules.find((rule) => rule.id === "calculator:exp");
+  assert.ok(options);
+  assert.ok(experience);
+  assert.deepEqual(coerceInputs(options, { target_option: "STAB", existing_options: "", trial_count: "10" }), {
+    ok: true, values: { target_option: "STAB", existing_options: [], trial_count: 10 },
+  });
+  assert.deepEqual(coerceInputs(experience, { buffs: "バフA、 バフB\nバフC" }), {
+    ok: true, values: { buffs: ["バフA", "バフB", "バフC"] },
+  });
 });
 
 test("blocked rules keep their reasons and produce no result lines as numbers", () => {

@@ -65,12 +65,7 @@ export type BffSection = {
   blocks: BffBlock[];
 };
 
-export type BffSimulatorGuidance = {
-  ruleId: string;
-  simulatorId: string;
-  failureBehavior?: string;
-  failureStatement?: string;
-};
+export type BffSimulatorGuidance = NonNullable<TalewikiViewData["simulatorGuidance"]>[number];
 
 export type BffViewResponse = {
   datasetVersion?: string;
@@ -102,7 +97,7 @@ export type BffUsage = {
 
 export type BffHistoryMessage = { role: "user" | "assistant"; text: string };
 
-import type { TalewikiAskEvent } from "@udm/contracts/talewiki";
+import type { TalewikiAskEvent, TalewikiViewData } from "@udm/contracts/talewiki";
 export type BffCalculation = NonNullable<TalewikiAskEvent["calculation"]>;
 export type BffAskEvent = (
   | { type: "status"; stage?: string; message?: string }

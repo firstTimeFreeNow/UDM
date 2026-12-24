@@ -91,25 +91,25 @@
       }
     },
     {
-      "id": "blocked-options",
+      "id": "missing-options",
       "question": "シエナのオーラ追加オプションの必要回数を計算",
       "extraction": {
         "rule_id": "simulator:sienaaura",
         "inputs": {},
         "evidence": {}
       },
-      "expected_status": "blocked",
+      "expected_status": "invalid_input",
       "expected_outputs": {}
     },
     {
-      "id": "blocked-core",
+      "id": "missing-core",
       "question": "テシスコアの必要材料を計算",
       "extraction": {
         "rule_id": "simulator:core",
         "inputs": {},
         "evidence": {}
       },
-      "expected_status": "blocked",
+      "expected_status": "invalid_input",
       "expected_outputs": {}
     },
     {

@@ -159,6 +159,18 @@ test("view normalization resolves entity_ref and sourceIds, drops empty sections
   assert.equal(view.sources[0].kindLabel, "公式");
 });
 
+test("view guidance preserves simulator and failure facts without adding document blocks", () => {
+  const body = {
+    entity: { id: "system:siena", type: "system", slug: "siena", title: "シエナのオーラ" },
+    document: { sections: [] }, related: [], sources: [],
+  };
+  assert.deepEqual(normalizeViewResponse(body).simulatorGuidance, []);
+  const guidance = { ruleId: "simulator:siena", simulatorId: "siena", failureBehavior: "retain_level", failureStatement: "失敗しても段階は維持されます。" };
+  const result = normalizeViewResponse({ ...body, simulatorGuidance: [null, {}, guidance] });
+  assert.deepEqual(result.simulatorGuidance, [guidance]);
+  assert.deepEqual(result.sections, []);
+});
+
 test("SSE splitting handles chunk boundaries and payload type", () => {
   const first = splitSseEvents(
     'data: {"type":"status","status":"searching"}\n\ndata: {"type":"answer_delta","text":"こん',

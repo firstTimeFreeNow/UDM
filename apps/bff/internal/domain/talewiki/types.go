@@ -79,7 +79,7 @@ type ViewData struct {
 	Document          json.RawMessage     `json:"document"`
 	Related           []EntityRef         `json:"related"`
 	Sources           []Source            `json:"sources"`
-	SimulatorGuidance []SimulatorGuidance `json:"simulatorGuidance"`
+	SimulatorGuidance []SimulatorGuidance `json:"simulatorGuidance,omitempty"`
 }
 
 type UsageData struct {

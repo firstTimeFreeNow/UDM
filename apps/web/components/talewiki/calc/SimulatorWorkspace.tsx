@@ -223,7 +223,7 @@ export default function SimulatorWorkspace() {
                         step={port.type === "integer" ? 1 : "any"}
                         min={port.range?.min ?? undefined}
                         max={port.range?.max ?? undefined}
-                        required={port.required}
+                        required={port.required && !(port.type === "string" && port.repeated)}
                         value={rawInputs[port.name] ?? ""}
                         onChange={(event) => { setResult(null); setRawInputs((current) => ({ ...current, [port.name]: event.target.value })); }}
                         aria-invalid={Boolean(fieldErrors[port.name])}
