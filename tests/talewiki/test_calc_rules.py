@@ -48,8 +48,8 @@ class CalcRulesTest(unittest.TestCase):
     def test_catalog_coverage_and_explicit_unavailable_modes(self):
         result = rules.verify_rules(self.data, self.root)
         self.assertEqual(result['by_kind'], {'calculator': 10, 'simulator': 9, 'term': 1})
-        self.assertEqual(result['ready_definitions'], ['calculator:eta', 'simulator:enhance', 'term:cumulative-probability'])
-        self.assertEqual(len(result['blocked']), 17)
+        self.assertEqual(result['ready_definitions'], ['simulator:encrypt', 'calculator:eta', 'calculator:hit', 'calculator:exp', 'calculator:rare', 'simulator:core', 'simulator:enhance', 'simulator:siena', 'simulator:sienaaura', 'term:cumulative-probability'])
+        self.assertEqual(len(result['blocked']), 10)
         self.assertTrue(result['engines_implemented'])
         by_key = {r['id']: r for r in self.check()}
         self.assertNotIn('simulator:avatar', by_key)

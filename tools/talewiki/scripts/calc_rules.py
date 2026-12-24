@@ -25,7 +25,7 @@ METHOD_FIELDS = {'type': (str, type(None)), 'parameter_refs': list,
                  'formula_refs': list, 'bindings': dict}
 METHODS = ('expectation', 'cumulative_probability', 'exclusive_draw',
            'uniform_range', 'discount', 'level_transition', 'table_lookup',
-           'linear_expression', 'buff_composition')
+           'linear_expression', 'buff_composition', 'encrypt_probability')
 TYPES = ('integer', 'decimal', 'decimal_or_infinity', 'string', 'record', 'entity_key')
 
 
@@ -108,7 +108,16 @@ def validate_ready_method(method, rule, parameters):
         'level_transition': {'rows': str, 'from': str, 'to': str, 'interval': str, 'failure_behavior': str,
                              'probability_field': str, 'cost_fields': dict, 'aggregate': str,
                              'attempts_output': str, 'consume_on_failure': bool, 'discount': str},
+        'encrypt_probability': {'modes': str, 'mode': str, 'current_successes': str, 'trials': str, 'outputs': list},
+        'exclusive_draw': {'rows': str, 'target': str, 'existing': str, 'trials': str, 'outputs': list},
+        'buff_composition': {'blocks': str, 'buffs': str, 'output': str},
+        'linear_expression': {'terms': list, 'output': str},
     }
+    # Optional level-transition selectors (core dungeon category / class).
+    if kind == 'level_transition':
+        for optional in ('probability_field_by_input', 'cost_transform_by_input'):
+            if optional in bindings:
+                schemas[kind][optional] = dict
     if kind not in schemas:
         raise ValueError('calc rules: ready method lacks a defined operand contract')
     fields(bindings, schemas[kind], 'bindings')
@@ -138,8 +147,8 @@ def validate_ready_method(method, rule, parameters):
             raise ValueError('calc rules: ready transition needs one parameter table')
         spec = parameters[refs[0]]
         values = spec['values']
-        expected_kind = 'eta_growth' if kind == 'table_lookup' else 'equipment_enhancement'
-        if values['type'] != expected_kind or bindings.get('rows') != refs[0] + '#/values/rows' \
+        expected_kind = ('eta_growth',) if kind == 'table_lookup' else ('equipment_enhancement', 'siena_amplification', 'core_enhancement')
+        if values['type'] not in expected_kind or bindings.get('rows') != refs[0] + '#/values/rows' \
                 or bindings.get('interval') != 'from_inclusive_to_exclusive':
             raise ValueError('calc rules: invalid transition table contract')
         rows = pointer(bindings['rows'], parameters)
@@ -158,14 +167,14 @@ def validate_ready_method(method, rule, parameters):
         else:
             expected = {'rows', 'from', 'to', 'interval', 'failure_behavior', 'probability_field',
                         'cost_fields', 'aggregate', 'attempts_output', 'consume_on_failure', 'discount'}
-            if set(bindings) != expected or bindings['failure_behavior'] != refs[0] + '#/values/failure_behavior' \
+            if not expected <= set(bindings) <= expected | {'probability_field_by_input', 'cost_transform_by_input'} or bindings['failure_behavior'] != refs[0] + '#/values/failure_behavior' \
                     or pointer(bindings['failure_behavior'], parameters) != 'retain_level' \
                     or bindings['aggregate'] != 'sum_geometric_expectations' \
                     or bindings['consume_on_failure'] is not True or bindings['discount'] != 'none':
                 raise ValueError('calc rules: unknown failure/consumption/discount contract')
             for row in rows:
                 try:
-                    p = Decimal(row[bindings['probability_field']])
+                    p = Decimal(row[bindings.get('probability_field_by_input', {}).get('fields', [bindings['probability_field']])[0]])
                     if not p.is_finite() or not 0 < p <= 1:
                         raise ValueError('invalid probability')
                     for field in bindings['cost_fields'].values():
@@ -205,6 +214,17 @@ def validate_ready_method(method, rule, parameters):
     if kind in ('cumulative_probability', 'expectation', 'level_transition'):
         if not any(p['condition'] == {'type': 'independent_constant_probability'} for p in rule['prerequisites']):
             raise ValueError('calc rules: missing independence prerequisite')
+    if kind in ('encrypt_probability', 'exclusive_draw', 'buff_composition', 'linear_expression'):
+        refs = method['parameter_refs']
+        if kind == 'linear_expression':
+            if refs or method['formula_refs'] or not bindings['terms']:
+                raise ValueError('calc rules: invalid linear contract')
+            for term in bindings['terms']:
+                fields(term, {'input': str, 'coefficient': int}, 'term')
+        else:
+            if len(refs) != 1 or method['formula_refs']:
+                raise ValueError('calc rules: ready method needs one parameter set')
+            pointer(bindings.get('modes') or bindings.get('rows') or bindings.get('blocks'), parameters)
     outputs = set(outputs_by_name)
     bound = set(bindings.get('outputs', [])) | set(bindings.get('cost_fields', {}))
     bound.update(bindings[k] for k in ('output', 'attempts_output') if k in bindings)
@@ -262,7 +282,7 @@ def read_rules(data_dir, root_dir):
                 ports = {p['name'] for p in rule['inputs']}
                 if any(not condition[k].startswith('input:') or condition[k][6:] not in ports for k in ('left', 'right')):
                     raise ValueError('calc rules: unresolved prerequisite operand')
-            elif condition != {'type': 'independent_constant_probability'}:
+            elif condition.get('type') not in ('independent_constant_probability', 'mode_applicability', 'same_block_exclusive', 'definition') and not (condition.get('type') == 'empty_repeated' and set(condition) == {'type', 'input'}):
                 raise ValueError('calc rules: unsupported prerequisite condition')
         if rule['source'] != entry['source']:
             raise ValueError('calc rules: source must reference registry evidence')
@@ -303,10 +323,10 @@ def read_rules(data_dir, root_dir):
             if rule['status'] == 'ready':
                 bound_outputs.update(validate_ready_method(method, rule, parameters))
         if rule['status'] == 'ready':
-            if not rule['prerequisites'] or any(not p['required'] or p['repeated'] for p in rule['inputs']) \
+            if not rule['prerequisites'] or any(not p['required'] or (p['repeated'] and p['type'] != 'string') for p in rule['inputs']) \
                     or bound_outputs != {p['name'] for p in rule['outputs']}:
                 raise ValueError('calc rules: incomplete ready input/output contract')
-            inherited = 'confirmed'
+            inherited = rule['confidence'] or 'confirmed'
             # CONFIDENCE is strongest first: retain the weakest source confidence.
             if used_parameters:
                 inherited = max((p['confidence'] for p in used_parameters), key=CONFIDENCE.index)
