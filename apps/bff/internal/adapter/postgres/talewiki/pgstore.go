@@ -19,11 +19,19 @@ import (
 	"github.com/jackc/pgx/v5/pgxpool"
 )
 
+type queryReader interface {
+	Query(context.Context, string, ...any) (pgx.Rows, error)
+	QueryRow(context.Context, string, ...any) pgx.Row
+}
+
 // PGStore reads knowledge from talewiki_active and maintains per-user
 // state in app. The connection is expected to be a pooled reader URL
 // (e.g. Neon pooled endpoint) whose role can read talewiki_active and
 // update app tables only.
-type PGStore struct{ pool *pgxpool.Pool }
+type PGStore struct {
+	pool  *pgxpool.Pool
+	reads queryReader
+}
 
 func NewPGStore(ctx context.Context, databaseURL string) (*PGStore, error) {
 	cfg, err := pgxpool.ParseConfig(databaseURL)
@@ -41,7 +49,7 @@ func NewPGStore(ctx context.Context, databaseURL string) (*PGStore, error) {
 	if err != nil {
 		return nil, databaseError(ctx, "NewPGStore", err)
 	}
-	return &PGStore{pool: pool}, nil
+	return &PGStore{pool: pool, reads: pool}, nil
 }
 
 func (s *PGStore) Close() { s.pool.Close() }
@@ -53,7 +61,7 @@ func (s *PGStore) Close() { s.pool.Close() }
 // before the next ingest. A real database failure still surfaces from
 // the ranking query itself.
 func (s *PGStore) loadVocabulary(ctx context.Context) []knowledge.VocabularyEntry {
-	rows, err := s.pool.Query(ctx,
+	rows, err := s.reads.Query(ctx,
 		`SELECT normalized_term, expansion FROM talewiki_active.search_vocabulary`)
 	if err != nil {
 		return nil
@@ -254,7 +262,7 @@ func (s *PGStore) ranked(ctx context.Context, raw, typeFilter string, limit int,
 		if a[1] {
 			queryArgs = args
 		}
-		rows, err := s.pool.Query(ctx, rankingSQL(a[0], a[1]), queryArgs...)
+		rows, err := s.reads.Query(ctx, rankingSQL(a[0], a[1]), queryArgs...)
 		if err == nil {
 			out, version, cats, scanErr := scanRanked(rows)
 			if scanErr == nil {
@@ -378,7 +386,7 @@ WHERE e.type = $1 AND e.slug = $2 AND e.visibility IN ('public','search_only')`
 	var description string
 	var document []byte
 	var relatedJSON, sourcesJSON []byte
-	err := s.pool.QueryRow(ctx, q, entityType, slug).Scan(
+	err := s.reads.QueryRow(ctx, q, entityType, slug).Scan(
 		&v.DatasetVersion, &v.Entity.ID, &v.Entity.Type, &v.Entity.Slug, &v.Entity.Title,
 		&v.Entity.Summary, &v.Entity.Freshness, &v.Entity.Reach, &description,
 		&v.Entity.Categories, &document, &relatedJSON, &sourcesJSON)
@@ -460,7 +468,7 @@ FROM (
 	WHERE c.entity_id = ANY($1)
 	  AND ($2 OR (c.freshness NOT IN ('old','archive') AND c.kind <> 'history'))
 ) ranked WHERE rn <= 8 ORDER BY entity_id, rn`
-	rows, err := s.pool.Query(ctx, q, ids, includeOld, patterns)
+	rows, err := s.reads.Query(ctx, q, ids, includeOld, patterns)
 	if err != nil {
 		return databaseError(ctx, "loadChunks", err)
 	}
@@ -508,7 +516,7 @@ FROM (
 		  AND ($2 OR (r.freshness NOT IN ('old','archive') AND o.freshness NOT IN ('old','archive')))
 	) relation_rows
 ) ranked WHERE rn <= 20 ORDER BY entity_id, rn`
-	rows, err := s.pool.Query(ctx, q, ids, includeOld)
+	rows, err := s.reads.Query(ctx, q, ids, includeOld)
 	if err != nil {
 		return databaseError(ctx, "loadRelations", err)
 	}
@@ -557,7 +565,7 @@ SELECT entity_id, source_key, source_type, title, url FROM (
 	JOIN talewiki_active.sources s ON s.id = r.source_id
 	WHERE r.to_entity_id = ANY($1)
 ) all_sources ORDER BY entity_id, title`
-	rows, err := s.pool.Query(ctx, q, ids)
+	rows, err := s.reads.Query(ctx, q, ids)
 	if err != nil {
 		return databaseError(ctx, "loadSources", err)
 	}

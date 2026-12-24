@@ -1,7 +1,7 @@
 package talewiki
 
 // Pure calculation declarations and interpreter. No network, database, clock,
-// randomness or feature-specific game constants are used by this file.
+// randomness or numeric game constants are used by this file.
 import (
 	"crypto/sha256"
 	"encoding/hex"
@@ -13,6 +13,13 @@ import (
 	"strconv"
 	"strings"
 )
+
+// CalculationEquipment is supplied by a caller after resolving one canonical
+// item. It is execution context, never an LLM-extracted numeric input.
+type CalculationEquipment struct {
+	Slot  string
+	Level int
+}
 
 type CalculationIdentity struct {
 	Version string `json:"version"`
@@ -241,7 +248,53 @@ func validateCalculationInputs(rule calculationRule, inputs map[string]any) erro
 	}
 	return nil
 }
-func (e *CalculationEngine) Calculate(ruleID string, inputs map[string]any) CalculationResult {
+
+// RequiresEquipment identifies methods whose table applies to equipment, rather
+// than depending on a feature ID or an unchecked scope label.
+func (e *CalculationEngine) RequiresEquipment(ruleID string) bool {
+	for _, method := range e.rules[ruleID].Methods {
+		for _, ref := range method.ParameterRefs {
+			if e.parameters[ref].Values["type"] == "equipment_enhancement" {
+				return true
+			}
+		}
+	}
+	return false
+}
+
+// EquipmentReason checks resolved item context independently of numeric inputs.
+// Callers can reject an unsupported target before asking a model for numbers.
+func (e *CalculationEngine) EquipmentReason(ruleID string, equipment ...CalculationEquipment) string {
+	rule := e.rules[ruleID]
+	if !e.RequiresEquipment(ruleID) {
+		return ""
+	}
+	if len(equipment) != 1 || equipment[0].Slot == "" {
+		return "equipment_required"
+	}
+	target := equipment[0]
+	if target.Slot != "武器" && target.Slot != "鎧" {
+		return "equipment_not_supported"
+	}
+	if target.Level <= 0 {
+		return "equipment_required"
+	}
+	for _, method := range rule.Methods {
+		for _, ref := range method.ParameterRefs {
+			parameter := e.parameters[ref]
+			if parameter.Values["type"] != "equipment_enhancement" {
+				continue
+			}
+			level, err := number(parameter.Values["equipment_level"])
+			if err != nil || level <= 0 || math.Trunc(level) != level || level != float64(target.Level) {
+				return "equipment_level_unavailable"
+			}
+		}
+	}
+	return ""
+}
+
+func (e *CalculationEngine) Calculate(ruleID string, inputs map[string]any, equipment ...CalculationEquipment) CalculationResult {
 	result := CalculationResult{Status: "unavailable", RuleID: ruleID, Version: e.document.Version, SHA256: e.document.SHA256, Outputs: map[string]any{}, Reasons: []string{}}
 	rule, ok := e.rules[ruleID]
 	if !ok {
@@ -256,6 +309,11 @@ func (e *CalculationEngine) Calculate(ruleID string, inputs map[string]any) Calc
 	if validateCalculationInputs(rule, inputs) != nil {
 		result.Status = "invalid_input"
 		result.Reasons = []string{"invalid_input"}
+		return result
+	}
+	if reason := e.EquipmentReason(rule.ID, equipment...); reason != "" {
+		result.Status = "blocked"
+		result.Reasons = []string{reason}
 		return result
 	}
 	outputs, err := e.calculateRule(rule, inputs)

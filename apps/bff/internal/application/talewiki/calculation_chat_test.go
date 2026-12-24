@@ -16,6 +16,9 @@ import (
 )
 
 type chatStore struct {
+	equipment    []CalculationEquipmentRecord
+	equipmentErr error
+
 	Store
 	mu                    sync.Mutex
 	reservations, records int
@@ -40,6 +43,23 @@ func (s *chatStore) RecordTokens(context.Context, string, int, int) error {
 }
 func (s *chatStore) Candidates(context.Context, string, []float32, string, bool, int) ([]knowledge.Candidate, string, error) {
 	return nil, "fixture", nil
+}
+
+func (s *chatStore) CalculationEquipment(_ context.Context, question string) ([]CalculationEquipmentRecord, error) {
+	if s.equipmentErr != nil {
+		return nil, s.equipmentErr
+	}
+	_, terms := knowledge.QueryTerms(question)
+	var matches []CalculationEquipmentRecord
+	for _, item := range s.equipment {
+		for _, term := range terms {
+			if term == knowledge.Normalize(item.Entity.Title) {
+				matches = append(matches, item)
+				break
+			}
+		}
+	}
+	return matches, nil
 }
 
 type extractionStub struct {
@@ -121,10 +141,11 @@ func chatFixture(t *testing.T) (*Service, *chatStore, *sessionMemory, *extractio
 	if err != nil {
 		t.Fatal(err, string(raw))
 	}
-	store := &chatStore{}
+	store := &chatStore{equipment: []CalculationEquipmentRecord{equipmentRecord("アビスアーマー", `{"slot":"鎧","条件":"Lv310 Def78"}`)}}
 	memory := &sessionMemory{rows: map[string]CalculationSessionRecord{}, now: time.Date(2026, 12, 23, 12, 0, 0, 0, time.UTC)}
 	extractor := &extractionStub{result: CalculationExtraction{RuleID: "term:cumulative-probability", Inputs: map[string]float64{"probability": .1}, Evidence: map[string]string{"probability": "10%"}}}
 	service := New(Options{Enabled: true, QuestionEnabled: true, CalculationEnabled: true, AskRatePerMinute: 1000}, store, nil, nil).WithCalculations(calculationReader{raw: raw}).WithCalculationChat(memory, extractor)
+	service.calculations = equipmentCalculationReader{CalculationStore: service.calculations, CalculationEquipmentStore: store}
 	service.now = func() time.Time { return memory.now }
 	return service, store, memory, extractor
 }
@@ -295,7 +316,7 @@ func TestChatFreeTextContinuationAndTopicChange(t *testing.T) {
 func TestChatVersionChangeAndRejectedExtractionNeverProduceNumbers(t *testing.T) {
 	s, store, _, extractor := chatFixture(t)
 	first, _ := runChat(t, s, "u", AskRequest{Question: partialProbabilityQuestion})
-	reader := s.calculations.(calculationReader)
+	reader := s.calculations.(equipmentCalculationReader).CalculationStore.(calculationReader)
 	var doc knowledge.CalculationDocument
 	_ = json.Unmarshal(reader.raw, &doc)
 	doc.Version = "updated"
@@ -330,8 +351,8 @@ func TestChatZeroProbabilityAndDeclaredScopeRemainVisible(t *testing.T) {
 	if !strings.Contains(answer, "無限大") || strings.Contains(answer, "kind:") {
 		t.Fatal(answer)
 	}
-	extractor.result = CalculationExtraction{RuleID: "simulator:enhance", Inputs: map[string]float64{"current_stage": 12, "target_stage": 13}, Evidence: map[string]string{"current_stage": "12", "target_stage": "13"}}
-	_, answer = runChat(t, s, "u", AskRequest{Question: "装備強化を12から13にする期待費用を計算"})
+	extractor.result = CalculationExtraction{RuleID: "simulator:enhance", Inputs: map[string]float64{"current_stage": 12, "target_stage": 13}, Evidence: map[string]string{"current_stage": "＋12", "target_stage": "＋13"}}
+	_, answer = runChat(t, s, "u", AskRequest{Question: "アビスアーマーを＋12から＋13にする期待費用を計算"})
 	if !strings.Contains(answer, "Lv310") || !strings.Contains(answer, "出典:") {
 		t.Fatal(answer)
 	}

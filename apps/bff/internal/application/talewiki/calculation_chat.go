@@ -73,6 +73,13 @@ type chatCalculation struct {
 	complete       bool
 }
 
+// A bare numeric continuation changes the stage, never the target item.
+var equipmentStageContinuation = regexp.MustCompile(`^\s*(?:目標(?:強化段階|値)?(?:は|を)?\s*)?[+＋]?[0-9０-９]+(?:です)?[。.!！?？]?\s*$`)
+
+var equipmentCalculationIntent = regexp.MustCompile(`強化|[+＋][0-9０-９]`)
+var equipmentStageIntent = regexp.MustCompile(`[+＋][0-9０-９]|[0-9０-９]+(?:から|→)|現在(?:値|強化段階)`)
+var equipmentExplicitCalculation = regexp.MustCompile(`計算|期待費用|何回`)
+
 var calculationIntent = regexp.MustCompile(`計算|必要|期待|確率|何回|何個|費用|素材|材料`)
 var koreanReferenceIntent = regexp.MustCompile(`韓国(?:参考値|版の(?:参考値|値|確率))(?:で|を使)`)
 var aggregateCalculationIntent = regexp.MustCompile(`全利用者|全ユーザー|利用者全体|集合実測`)
@@ -280,8 +287,37 @@ func (s *Service) prepareCalculation(ctx context.Context, uid string, req AskReq
 		return nil, err
 	}
 	candidates := calculationCandidates(req.Question, catalog, SelectCandidates(ranked, 8))
+	// A named equipment question need not contain the system's article title.
+	// Add only the equipment-table rule, then resolve its target independently.
+	if calculationIntent.MatchString(norm.NFKC.String(req.Question)) && equipmentCalculationIntent.MatchString(req.Question) && (equipmentStageIntent.MatchString(req.Question) || equipmentExplicitCalculation.MatchString(req.Question)) {
+		for _, candidate := range catalog.Rules {
+			if !engine.RequiresEquipment(candidate.ID) {
+				continue
+			}
+			found := false
+			for _, existing := range candidates {
+				if existing.ID == candidate.ID {
+					found = true
+				}
+			}
+			if !found {
+				candidates = append(candidates, candidate)
+			}
+		}
+	}
 	if len(candidates) == 0 {
 		return nil, nil
+	}
+	// When equipment enhancement is the sole candidate, refuse an ineligible
+	// target before model extraction; an empty model ID must not fall into RAG.
+	if len(candidates) == 1 && engine.RequiresEquipment(candidates[0].ID) && equipmentStageIntent.MatchString(req.Question) {
+		_, rejected, err := s.calculationEquipment(ctx, req.Question, engine, candidates[0])
+		if err != nil {
+			return nil, err
+		}
+		if rejected != nil {
+			return rejected, nil
+		}
 	}
 	rule, values, valid, rejected := s.extractCalculation(ctx, uid, req.Question, candidates)
 	if !valid {
@@ -397,6 +433,20 @@ func (s *Service) continueCalculation(ctx context.Context, uid string, req AskRe
 				return answer, usage, err
 			}
 		}
+		nextQuestion := req.Question
+		if engine.RequiresEquipment(rule.ID) {
+			if equipmentStageContinuation.MatchString(req.Question) {
+				nextQuestion = state.Question
+			}
+			_, rejected, err := s.calculationEquipment(ctx, nextQuestion, engine, rule)
+			if err != nil {
+				return nil, nil, err
+			}
+			if rejected != nil {
+				_ = s.calculationSessions.DeleteCalculationSession(ctx, uid, state.ID)
+				return rejected, usage, nil
+			}
+		}
 		_, values, valid, rejected := s.extractCalculation(ctx, uid, req.Question, []CalculationCandidate{rule})
 		if !valid {
 			if rejected {
@@ -418,7 +468,7 @@ func (s *Service) continueCalculation(ctx context.Context, uid string, req AskRe
 			}
 			state.Inputs[key] = value
 		}
-		state.Question = req.Question
+		state.Question = nextQuestion
 	}
 	for key, value := range req.Inputs {
 		if old, exists := state.Inputs[key]; exists && old != value {
@@ -449,7 +499,17 @@ func calculationInputLabel(port CalculationInput) string {
 	return "入力値（" + port.Unit + "）"
 }
 func (s *Service) evaluateCalculation(ctx context.Context, uid string, engine *knowledge.CalculationEngine, rule CalculationCandidate, state calculationContinuation, create bool) (*chatCalculation, error) {
-	result := &chatCalculation{result: engine.Calculate(rule.ID, state.Inputs)}
+	equipment, rejected, err := s.calculationEquipment(ctx, state.Question, engine, rule)
+	if err != nil {
+		return nil, err
+	}
+	if rejected != nil {
+		if !create && s.calculationSessions != nil {
+			_ = s.calculationSessions.DeleteCalculationSession(ctx, uid, state.ID)
+		}
+		return rejected, nil
+	}
+	result := &chatCalculation{result: engine.Calculate(rule.ID, state.Inputs, equipment...)}
 	if rule.Status == "ready" {
 		for _, port := range rule.Inputs {
 			if _, ok := state.Inputs[port.Name]; !ok {

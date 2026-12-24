@@ -47,3 +47,18 @@ func TestCalculationUseCase(t *testing.T) {
 		t.Fatal("corrupt catalog accepted")
 	}
 }
+
+func TestInternalCalculationCannotBypassEquipmentEligibility(t *testing.T) {
+	raw, err := exec.Command("python3", filepath.Join("..", "..", "..", "..", "..", "tests/talewiki/calculation_fixture.py")).CombinedOutput()
+	if err != nil {
+		t.Fatal(err)
+	}
+	service := testService(&askStore{}).WithCalculations(calculationReader{raw: raw})
+	inputs := map[string]any{"current_stage": 12, "target_stage": 13}
+	for _, target := range [][]knowledge.CalculationEquipment{nil, {{Slot: "兜", Level: 310}}, {{Slot: "鎧", Level: 300}}} {
+		result, err := service.Calculate(context.Background(), "simulator:enhance", inputs, nil, target...)
+		if err != nil || result.Status != "blocked" || len(result.Outputs) != 0 {
+			t.Fatal(result, err)
+		}
+	}
+}

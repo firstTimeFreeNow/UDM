@@ -71,7 +71,7 @@
     },
     {
       "id": "enhancement-cost",
-      "question": "装備強化を12から13にする期待費用を計算",
+      "question": "アビスアーマーを＋12から＋13にする期待費用を計算",
       "extraction": {
         "rule_id": "simulator:enhance",
         "inputs": {
@@ -79,8 +79,8 @@
           "target_stage": 13
         },
         "evidence": {
-          "current_stage": "12",
-          "target_stage": "13"
+          "current_stage": "＋12",
+          "target_stage": "＋13"
         }
       },
       "expected_status": "ok",

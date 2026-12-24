@@ -17,7 +17,7 @@ func (s *Service) WithCalculations(store CalculationStore) *Service { s.calculat
 
 // Calculate is an internal use case for the later chat integration. It neither
 // reserves an ask nor exposes a new HTTP route/session or calls a model.
-func (s *Service) Calculate(ctx context.Context, ruleID string, inputs map[string]any, expected *knowledge.CalculationIdentity) (*knowledge.CalculationResult, error) {
+func (s *Service) Calculate(ctx context.Context, ruleID string, inputs map[string]any, expected *knowledge.CalculationIdentity, equipment ...knowledge.CalculationEquipment) (*knowledge.CalculationResult, error) {
 	if !s.Active() || s.calculations == nil {
 		return &knowledge.CalculationResult{Status: "unavailable", RuleID: ruleID, Outputs: map[string]any{}, Reasons: []string{"definitions_unavailable"}}, nil
 	}
@@ -36,6 +36,6 @@ func (s *Service) Calculate(ctx context.Context, ruleID string, inputs map[strin
 	if expected != nil && *expected != identity {
 		return &knowledge.CalculationResult{Status: "unavailable", RuleID: ruleID, Version: identity.Version, SHA256: identity.SHA256, Outputs: map[string]any{}, Reasons: []string{"definition_version_mismatch"}}, nil
 	}
-	result := engine.Calculate(ruleID, inputs)
+	result := engine.Calculate(ruleID, inputs, equipment...)
 	return &result, nil
 }

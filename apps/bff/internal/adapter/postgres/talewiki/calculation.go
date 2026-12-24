@@ -15,7 +15,7 @@ func (s *PGStore) CalculationDocument(ctx context.Context) ([]byte, error) {
 	ctx, cancel := context.WithTimeout(ctx, 5*time.Second)
 	defer cancel()
 	var raw []byte
-	err := s.pool.QueryRow(ctx, `SELECT document FROM talewiki_active.calc_definitions WHERE definition_key = 'default'`).Scan(&raw)
+	err := s.reads.QueryRow(ctx, `SELECT document FROM talewiki_active.calc_definitions WHERE definition_key = 'default'`).Scan(&raw)
 	if errors.Is(err, pgx.ErrNoRows) {
 		return nil, nil
 	}

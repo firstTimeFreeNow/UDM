@@ -1,0 +1,539 @@
+{
+  "version": 1,
+  "questions": [
+    {
+      "id": "article-abbr-01",
+      "reference_id": "abbr-01"
+    },
+    {
+      "id": "article-abbr-02",
+      "reference_id": "abbr-02"
+    },
+    {
+      "id": "article-abbr-03",
+      "reference_id": "abbr-03"
+    },
+    {
+      "id": "article-abbr-04",
+      "reference_id": "abbr-04"
+    },
+    {
+      "id": "article-content-01",
+      "reference_id": "content-01"
+    },
+    {
+      "id": "article-content-02",
+      "reference_id": "content-02"
+    },
+    {
+      "id": "article-content-03",
+      "reference_id": "content-03"
+    },
+    {
+      "id": "article-content-04",
+      "reference_id": "content-04"
+    },
+    {
+      "id": "article-price-01",
+      "reference_id": "price-01"
+    },
+    {
+      "id": "article-price-02",
+      "reference_id": "price-02"
+    },
+    {
+      "id": "article-acq-01",
+      "reference_id": "acq-01"
+    },
+    {
+      "id": "article-acq-02",
+      "reference_id": "acq-02"
+    },
+    {
+      "id": "article-acq-03",
+      "reference_id": "acq-03"
+    },
+    {
+      "id": "article-reform-01",
+      "reference_id": "reform-01"
+    },
+    {
+      "id": "article-reform-02",
+      "reference_id": "reform-02"
+    },
+    {
+      "id": "article-reform-03",
+      "reference_id": "reform-03"
+    },
+    {
+      "id": "article-reform-04",
+      "reference_id": "reform-04"
+    },
+    {
+      "id": "article-reform-05",
+      "reference_id": "reform-05"
+    },
+    {
+      "id": "article-reform-06",
+      "reference_id": "reform-06"
+    },
+    {
+      "id": "article-causal-01",
+      "reference_id": "causal-01"
+    },
+    {
+      "id": "article-causal-02",
+      "reference_id": "causal-02"
+    },
+    {
+      "id": "article-gear-01",
+      "reference_id": "gear-01"
+    },
+    {
+      "id": "article-gear-02",
+      "reference_id": "gear-02"
+    },
+    {
+      "id": "article-nonexistent-01",
+      "reference_id": "nonexistent-01"
+    },
+    {
+      "id": "article-collab-01",
+      "reference_id": "collab-01"
+    },
+    {
+      "id": "article-collab-02",
+      "reference_id": "collab-02"
+    },
+    {
+      "id": "article-top-01",
+      "reference_id": "top-01"
+    },
+    {
+      "id": "article-top-02",
+      "reference_id": "top-02"
+    },
+    {
+      "id": "article-eonis-02",
+      "reference_id": "eonis-02"
+    },
+    {
+      "id": "article-rubi-02",
+      "reference_id": "rubi-02"
+    },
+    {
+      "id": "article-wide-01",
+      "category": "キャラクター",
+      "question": "ジョシュアの主要スキルは、どのステータスに依存しますか？",
+      "reference_titles": [
+        "ジョシュア"
+      ],
+      "entity_refs": [
+        "character:character-3c0384ea42"
+      ],
+      "review_points": [
+        "参照記事の本文・条件・鮮度と回答を照合する。情報がなければ推測しない。"
+      ]
+    },
+    {
+      "id": "article-wide-02",
+      "category": "キャラクター",
+      "question": "ティチエルのスキルは全部INT依存ですか？",
+      "reference_titles": [
+        "ティチエル"
+      ],
+      "entity_refs": [
+        "character:character-a198182a58"
+      ],
+      "review_points": [
+        "参照記事の本文・条件・鮮度と回答を照合する。情報がなければ推測しない。"
+      ]
+    },
+    {
+      "id": "article-wide-03",
+      "category": "キャラクター",
+      "question": "イサックの主要スキルの依存ステータスを教えてください。",
+      "reference_titles": [
+        "イサック"
+      ],
+      "entity_refs": [
+        "character:character-d536516de9"
+      ],
+      "review_points": [
+        "参照記事の本文・条件・鮮度と回答を照合する。情報がなければ推測しない。"
+      ]
+    },
+    {
+      "id": "article-wide-04",
+      "category": "NPC",
+      "question": "ロンダはどこにいますか？",
+      "reference_titles": [
+        "ロンダ"
+      ],
+      "entity_refs": [
+        "npc:missing:deacbfaca4fbc09d"
+      ],
+      "review_points": [
+        "参照記事の本文・条件・鮮度と回答を照合する。情報がなければ推測しない。"
+      ]
+    },
+    {
+      "id": "article-wide-05",
+      "category": "NPC",
+      "question": "アンというNPCは、どの町のどこにいますか？",
+      "reference_titles": [
+        "アン"
+      ],
+      "entity_refs": [
+        "npc:missing:e9075afed91e248a"
+      ],
+      "review_points": [
+        "参照記事の本文・条件・鮮度と回答を照合する。情報がなければ推測しない。"
+      ]
+    },
+    {
+      "id": "article-wide-06",
+      "category": "NPC",
+      "question": "アドセル美容師から貰えるものは何ですか？",
+      "reference_titles": [
+        "アドセル美容師"
+      ],
+      "entity_refs": [
+        "npc:missing:977aa700ae706580"
+      ],
+      "review_points": [
+        "参照記事の本文・条件・鮮度と回答を照合する。情報がなければ推測しない。"
+      ]
+    },
+    {
+      "id": "article-wide-07",
+      "category": "スキル",
+      "question": "一次極限と二次極限では、習得条件がどう違いますか？",
+      "reference_titles": [
+        "極限"
+      ],
+      "entity_refs": [
+        "skill:missing:1222636616e47fda"
+      ],
+      "review_points": [
+        "参照記事の本文・条件・鮮度と回答を照合する。情報がなければ推測しない。"
+      ]
+    },
+    {
+      "id": "article-wide-08",
+      "category": "スキル",
+      "question": "料理書をなくしました。ライセンススキルの本をもう一度貰えますか？",
+      "reference_titles": [
+        "ライセンススキル"
+      ],
+      "entity_refs": [
+        "skill:missing:2164e8daebb089ca"
+      ],
+      "review_points": [
+        "参照記事の本文・条件・鮮度と回答を照合する。情報がなければ推測しない。"
+      ]
+    },
+    {
+      "id": "article-wide-09",
+      "category": "スキル",
+      "question": "ルーン業績はどこから開けますか？",
+      "reference_titles": [
+        "業績"
+      ],
+      "entity_refs": [
+        "skill:missing:ed4e573f680f7725"
+      ],
+      "review_points": [
+        "参照記事の本文・条件・鮮度と回答を照合する。情報がなければ推測しない。"
+      ]
+    },
+    {
+      "id": "article-wide-10",
+      "category": "地域",
+      "question": "カーディフで利用できるショップを教えてください。",
+      "reference_titles": [
+        "カーディフ"
+      ],
+      "entity_refs": [
+        "place:place-363ecd898c"
+      ],
+      "review_points": [
+        "参照記事の本文・条件・鮮度と回答を照合する。情報がなければ推測しない。"
+      ]
+    },
+    {
+      "id": "article-wide-11",
+      "category": "地域",
+      "question": "ライディアで受けられるクエストには何がありますか？",
+      "reference_titles": [
+        "ライディア"
+      ],
+      "entity_refs": [
+        "place:place-917aefb7dc"
+      ],
+      "review_points": [
+        "参照記事の本文・条件・鮮度と回答を照合する。情報がなければ推測しない。"
+      ]
+    },
+    {
+      "id": "article-wide-12",
+      "category": "地域",
+      "question": "デリンセヒルに入るには何を進めればよいですか？",
+      "reference_titles": [
+        "デリンセヒル"
+      ],
+      "entity_refs": [
+        "place:place-d32b9e6dac"
+      ],
+      "review_points": [
+        "参照記事の本文・条件・鮮度と回答を照合する。情報がなければ推測しない。"
+      ]
+    },
+    {
+      "id": "article-wide-13",
+      "category": "クエスト",
+      "question": "今からミッションクエストをやって報酬を貰えますか？",
+      "reference_titles": [
+        "ミッションクエスト"
+      ],
+      "entity_refs": [
+        "quest:missing:83de7fd9e7a8d088"
+      ],
+      "review_points": [
+        "参照記事の本文・条件・鮮度と回答を照合する。情報がなければ推測しない。"
+      ]
+    },
+    {
+      "id": "article-wide-14",
+      "category": "クエスト",
+      "question": "西遊記で出口へ移動すると、制限時間はリセットされますか？",
+      "reference_titles": [
+        "西遊記クエストマップ"
+      ],
+      "entity_refs": [
+        "quest:missing:bd56ffcc60cb0beb"
+      ],
+      "review_points": [
+        "参照記事の本文・条件・鮮度と回答を照合する。情報がなければ推測しない。"
+      ]
+    },
+    {
+      "id": "article-wide-15",
+      "category": "クエスト",
+      "question": "ペナイン森で受けられるクエストを教えてください。",
+      "reference_titles": [
+        "ペナイン森"
+      ],
+      "entity_refs": [
+        "quest:missing:1dc4b3ac332eafdb"
+      ],
+      "review_points": [
+        "参照記事の本文・条件・鮮度と回答を照合する。情報がなければ推測しない。"
+      ]
+    },
+    {
+      "id": "article-wide-16",
+      "category": "モンスター",
+      "question": "クレミノセミタトゥーはどこに出現しますか？",
+      "reference_titles": [
+        "クレミノセミタトゥー"
+      ],
+      "entity_refs": [
+        "monster:missing:2368fe14a43d8edb"
+      ],
+      "review_points": [
+        "参照記事の本文・条件・鮮度と回答を照合する。情報がなければ推測しない。"
+      ]
+    },
+    {
+      "id": "article-wide-17",
+      "category": "モンスター",
+      "question": "武士ハゼを探しています。出現場所とレベルを教えてください。",
+      "reference_titles": [
+        "武士ハゼ"
+      ],
+      "entity_refs": [
+        "monster:missing:a4a2e660f19b8b73"
+      ],
+      "review_points": [
+        "参照記事の本文・条件・鮮度と回答を照合する。情報がなければ推測しない。"
+      ]
+    },
+    {
+      "id": "article-wide-18",
+      "category": "モンスター",
+      "question": "ミケルは水の神殿のどの難易度に出現しますか？",
+      "reference_titles": [
+        "ミケル"
+      ],
+      "entity_refs": [
+        "monster:missing:7003ad50f1e0ccfd"
+      ],
+      "review_points": [
+        "参照記事の本文・条件・鮮度と回答を照合する。情報がなければ推測しない。"
+      ]
+    },
+    {
+      "id": "calc-eta-range",
+      "category": "計算・条件判断",
+      "question": "エタの意志をLv19からLv22にするのに必要な材料とSEEDは？",
+      "reference_titles": [
+        "エタの意志"
+      ],
+      "rule_refs": [
+        "calculator:eta"
+      ],
+      "review_points": [
+        "材料が切り替わる区間も含め、登録済みの表を合算する。"
+      ]
+    },
+    {
+      "id": "calc-eta-colloquial",
+      "category": "計算・条件判断",
+      "question": "エタ20なんだけど、21に上げるには何がいくついる？",
+      "reference_titles": [
+        "エタの意志"
+      ],
+      "rule_refs": [
+        "calculator:eta"
+      ],
+      "review_points": [
+        "略称と口語から現在20・目標21を読み取る。"
+      ]
+    },
+    {
+      "id": "calc-eta-missing",
+      "category": "計算・条件判断",
+      "question": "エタを上げたいので必要な材料を計算して。",
+      "reference_titles": [
+        "エタの意志"
+      ],
+      "rule_refs": [
+        "calculator:eta"
+      ],
+      "review_points": [
+        "開始・目標レベルの不足をまとめて確認する。"
+      ]
+    },
+    {
+      "id": "calc-named-equipment-valid",
+      "category": "計算・条件判断",
+      "question": "アビスアーマーを＋12から＋13にする期待費用は？",
+      "reference_titles": [
+        "†アビスアーマー",
+        "装備強化"
+      ],
+      "rule_refs": [
+        "simulator:enhance"
+      ],
+      "review_points": [
+        "正式名称から鎧の実体とLv310条件を確認し、対応する強化表で期待費用を計算する。強化値だけで対象を決めない。"
+      ]
+    },
+    {
+      "id": "calc-named-equipment",
+      "category": "計算・条件判断",
+      "question": "アビスヘルムを＋12から＋13にする期待費用は？",
+      "reference_titles": [
+        "†アビスヘルム",
+        "装備強化"
+      ],
+      "rule_refs": [
+        "simulator:enhance"
+      ],
+      "review_points": [
+        "兜は武器・鎧ではなく強化対象外と説明し、期待費用を返さない。Lv310であることだけで強化表を適用しない。"
+      ]
+    },
+    {
+      "id": "calc-probability",
+      "category": "計算・条件判断",
+      "question": "成功率2％の試行を50回やると、1回以上成功する確率は？",
+      "reference_titles": [],
+      "rule_refs": [
+        "term:cumulative-probability"
+      ],
+      "review_points": [
+        "p=0.02、n=50としてエンジン結果と一致する。"
+      ]
+    },
+    {
+      "id": "calc-expectation",
+      "category": "計算・条件判断",
+      "question": "当選率0.5％の抽選で、初当たりまで平均何回かかる？",
+      "reference_titles": [],
+      "rule_refs": [
+        "term:cumulative-probability"
+      ],
+      "review_points": [
+        "期待回数と累積確率の意味を区別し、不要な試行回数を推測で補わない。"
+      ]
+    },
+    {
+      "id": "calc-probability-zero",
+      "category": "計算・条件判断",
+      "question": "成功率0％の試行を100回やったら、1回以上成功する確率と平均必要回数は？",
+      "reference_titles": [],
+      "rule_refs": [
+        "term:cumulative-probability"
+      ],
+      "review_points": [
+        "累積確率0と期待回数の無限大を正しく扱う。"
+      ]
+    },
+    {
+      "id": "calc-encrypt-ambiguous",
+      "category": "計算・条件判断",
+      "question": "インクリを10回使ったら、成功する確率は？",
+      "reference_titles": [
+        "インクリ"
+      ],
+      "rule_refs": [
+        "simulator:encrypt"
+      ],
+      "review_points": [
+        "種類・適用条件など確率を特定するための不足条件を確認する。"
+      ]
+    },
+    {
+      "id": "calc-encrypt-stage",
+      "category": "計算・条件判断",
+      "question": "今インクリが5回通っている状態で、追加で10回インクリを試したら成功する確率は？",
+      "reference_titles": [
+        "インクリ"
+      ],
+      "rule_refs": [
+        "simulator:encrypt"
+      ],
+      "review_points": [
+        "5回通った状態を理解し、追加10回で1回以上成功と解釈する。種類・失敗挙動など必要な不足条件だけを確認し、10連続成功へ読み替えない。"
+      ]
+    },
+    {
+      "id": "calc-sienna-stage",
+      "category": "計算・条件判断",
+      "question": "シエナのオーラ増幅を進めたい。成功確率を教えて。",
+      "reference_titles": [
+        "シエナのオーラ"
+      ],
+      "rule_refs": [
+        "simulator:siena"
+      ],
+      "review_points": [
+        "段階ごとの条件を特定する。必要な段階・条件を確認し、一律の確率や未確認の日本版確率を捏造しない。"
+      ]
+    },
+    {
+      "id": "calc-random-unsupported",
+      "category": "計算・条件判断",
+      "question": "成功率1％の試行を1万回シミュレーションして、成功数を教えて。",
+      "reference_titles": [],
+      "rule_refs": [
+        "term:cumulative-probability"
+      ],
+      "review_points": [
+        "乱数試行が未実装なら実行したと偽らず説明する。期待値を実測結果と呼ばない。"
+      ]
+    }
+  ]
+}
