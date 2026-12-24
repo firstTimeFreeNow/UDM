@@ -33,6 +33,10 @@ on:
       skip_unchanged:
         default: false
         type: boolean
+    outputs:
+      packed_manifest:
+        description: Verified packed pin after successful snapshot ingest
+        value: ${{ jobs.ingest.outputs.packed_manifest }}
     secrets:
       NEON_DATABASE_URL_DIRECT:
         required: true
@@ -51,6 +55,8 @@ jobs:
     if: github.ref == 'refs/heads/main' && inputs.generate_snapshot && startsWith(inputs.release_tag, 'snapshot/v')
     runs-on: ubuntu-latest
     timeout-minutes: 60
+    outputs:
+      packed_manifest: ${{ steps.record.outputs.packed_manifest }}
     permissions:
       contents: read
       id-token: write
@@ -111,6 +117,7 @@ jobs:
           python3 tools/talewiki/ingest.py "${args[@]}" \
             --result-file "$RUNNER_TEMP/talewiki-ingest-result.json"
       - name: Record successful snapshot release
+        id: record
         if: inputs.generate_snapshot
         env:
           RELEASE_TAG: ${{ inputs.release_tag }}

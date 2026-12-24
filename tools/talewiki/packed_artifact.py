@@ -20,14 +20,24 @@ MAX_BYTES = 64 * 1024 * 1024
 
 
 def read_manifest(path):
-    manifest = json.loads(Path(path).read_bytes())
+    return validate_manifest(json.loads(Path(path).read_bytes()))
+
+
+def validate_manifest(manifest):
+    if not isinstance(manifest, dict):
+        raise InputError("invalid packed manifest")
     version = manifest.get("version", "")
+    key = manifest.get("key", "")
+    snapshot_version = r"(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)(-hotfix\.[1-9][0-9]*)?"
+    valid_key = isinstance(key, str) and (key == f"packed/{version}/packed.tar.gz" or
+                re.fullmatch(r"snapshots/" + snapshot_version + r"/packed\.tar\.gz", key))
     if manifest.get("bucket") != "udm-talewiki-snapshots" or \
-            not re.fullmatch(r"[a-f0-9]{40}", version) or \
-            manifest.get("key") != f"packed/{version}/packed.tar.gz" or \
+            not isinstance(version, str) or not re.fullmatch(r"[a-f0-9]{40}", version) or \
+            not valid_key or \
             type(manifest.get("bytes")) is not int or \
             not 0 < manifest["bytes"] <= MAX_BYTES or \
-            not re.fullmatch(r"[a-f0-9]{64}", manifest.get("sha256", "")):
+            not isinstance(manifest.get("sha256"), str) or \
+            not re.fullmatch(r"[a-f0-9]{64}", manifest["sha256"]):
         raise InputError("invalid packed manifest identity, size or SHA-256")
     calculations = manifest.get("calculations")
     if calculations is not None and (not isinstance(calculations, dict)

@@ -184,6 +184,29 @@ def immutable_file(source, destination, existing):
             raise IngestError(f"existing object differs or cannot be read: {destination}")
 
 
+def packed_manifest(work, context):
+    """Describe the exact immutable archive using the existing Git pin schema."""
+    from packed_artifact import install_archive, validate_manifest
+    snapshot = checked_manifest(work / "build/snapshot")
+    if snapshot.get("dataset_version") != context["dataset_version"] or \
+            snapshot.get("release") != {"tag": context["tag"], "sha": context["sha"]}:
+        raise IngestError("packed source does not match the snapshot release")
+    archive = work / "packed.tar.gz"
+    manifest = {"bucket": BUCKET.removeprefix("gs://"),
+                "key": f"snapshots/{context['dataset_version']}/packed.tar.gz",
+                "version": context["sha"], "bytes": archive.stat().st_size,
+                "sha256": hashlib.sha256(archive.read_bytes()).hexdigest()}
+    if snapshot.get("calculations") is not None:
+        manifest["calculations"] = snapshot["calculations"]
+    validate_manifest(manifest)
+    with tempfile.TemporaryDirectory() as tmp:
+        destination = Path(tmp) / "packed"
+        install_archive(archive, destination, manifest.get("calculations"))
+        if (destination / "calc-definitions.json").exists() != ("calculations" in manifest):
+            raise IngestError("packed and snapshot calculation identities are not paired")
+    return manifest
+
+
 def record(tag, sha, result_file, work):
     context = release_context(tag, sha)
     result = json.loads(Path(result_file).read_text())
@@ -192,6 +215,7 @@ def record(tag, sha, result_file, work):
             not result.get("active_dataset_version") or not result.get("content_hash") or \
             not result.get("active_snapshot_url") or not result.get("embedding_model"):
         raise IngestError("no successful matching ingest result; refusing to record a release")
+    metadata = packed_manifest(work, context)
     record = {**context, "outcome": "unchanged" if result.get("skipped") else "applied",
               "active_dataset_version": result["active_dataset_version"],
               "active_snapshot_url": result["active_snapshot_url"],
@@ -208,6 +232,14 @@ def record(tag, sha, result_file, work):
         for key in ("tag", "sha", "snapshot_url", "content_hash"):
             if previous.get(key) != record[key]:
                 raise IngestError("existing release receipt differs; refusing to overwrite")
+    # Emit metadata only after a successful ingest receipt has been verified.
+    # The caller attaches it in a separate job with GitHub write permission;
+    # this GCP publisher job retains contents: read.
+    (work / "packed-manifest.json").write_text(
+        json.dumps(metadata, ensure_ascii=False, sort_keys=True, indent=2) + "\n")
+    if os.environ.get("GITHUB_OUTPUT"):
+        with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as output:
+            output.write("packed_manifest=" + json.dumps(metadata, ensure_ascii=False, separators=(",", ":")) + "\n")
     summary = os.environ.get("GITHUB_STEP_SUMMARY")
     if summary:
         with open(summary, "a", encoding="utf-8") as output:
