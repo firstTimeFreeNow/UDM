@@ -69,7 +69,7 @@ type Source struct {
 
 type SimulatorGuidance struct {
 	RuleID           string `json:"ruleId"`
-	SimulatorID      string `json:"simulatorId"`
+	SimulatorID      string `json:"simulatorId,omitempty"`
 	FailureBehavior  string `json:"failureBehavior,omitempty"`
 	// FailureBasis separates a user confirmation from a source-table
 	// observation; the two must not be presented as the same evidence.

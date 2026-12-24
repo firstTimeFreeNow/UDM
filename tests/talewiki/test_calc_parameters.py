@@ -310,6 +310,21 @@ class CalcParametersTest(unittest.TestCase):
         self.assertTrue(guidance)
         self.assertTrue(all(g["failureBasis"] == "source_observed" for g in guidance))
 
+    def test_ready_calculator_rules_guide_without_simulator_id(self):
+        # Calculator rules (eta/hit/exp/rare) have no simulator_id; guidance
+        # is keyed by ruleId. Blocked rules get no entity guidance.
+        specs = parameters.read_parameters(self.data, self.root)
+        guidance = parameters.simulator_guidance(self.data, specs)
+        flat = [item for items in guidance.values() for item in items]
+        rule_ids = {item["ruleId"] for item in flat}
+        self.assertTrue({"calculator:eta", "calculator:hit",
+                         "calculator:exp", "calculator:rare"} <= rule_ids)
+        for item in flat:
+            if item["ruleId"].startswith("calculator:"):
+                self.assertNotIn("simulatorId", item)
+        self.assertNotIn("calculator:equipment", rule_ids)
+        self.assertNotIn("calculator:damage", rule_ids)
+
     def test_stale_bindings_are_removed_and_missing_targets_fail_before_writes(self):
         with mock.patch.object(parameters, "extract_values", side_effect=self.extracted):
             parameters.apply_parameters(self.data, self.knowledge, self.root)

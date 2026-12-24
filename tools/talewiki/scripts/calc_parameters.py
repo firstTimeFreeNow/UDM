@@ -467,16 +467,25 @@ def simulator_guidance(data_dir, specs):
     to a user confirmation.
     """
     registry = {r["stable_key"]: r for r in read_registry(data_dir)}
+    # Ready calculator rules have no simulator_id; guidance is keyed by
+    # ruleId alone. Blocked rules get no entity guidance here: their
+    # specification is decided separately and must not be implied ready.
+    rules_path = Path(data_dir) / "calc" / "rules" / "entries.json"
+    ready = {}
+    if rules_path.exists():
+        for rule in json.loads(rules_path.read_text(encoding="utf-8")).get("rules", []):
+            if rule.get("status") == "ready" and rule.get("guidance") == "simulator":
+                ready[rule["id"]] = rule
     guidance = {}
     for spec in specs:
-        if spec["region"] != "jp":
+        if spec["region"] != "jp" or spec["rule_id"] not in ready:
             continue
         entry = registry.get(spec["rule_id"], {})
         simulator_id = entry.get("simulator_id")
-        if not simulator_id:
-            continue
         for key in spec["entity_refs"]:
-            item = {"ruleId": spec["rule_id"], "simulatorId": simulator_id}
+            item = {"ruleId": spec["rule_id"]}
+            if simulator_id:
+                item["simulatorId"] = simulator_id
             if spec["values"].get("failure_behavior") == "retain_level":
                 confirmation = failure_confirmation(spec)
                 item["failureBehavior"] = "retain_level"
@@ -488,6 +497,16 @@ def simulator_guidance(data_dir, specs):
                     item["failureStatement"] = "失敗しても段階は維持されます。"
             items = guidance.setdefault(key, [])
             if item not in items:
+                items.append(item)
+    # Ready rules without a parameter set (hit, cumulative probability)
+    # still guide from their rule entity_refs.
+    for rule_id, rule in ready.items():
+        for key in rule.get("entity_refs", []):
+            item = {"ruleId": rule_id}
+            if rule.get("simulator_id"):
+                item["simulatorId"] = rule["simulator_id"]
+            items = guidance.setdefault(key, [])
+            if not any(existing["ruleId"] == rule_id for existing in items):
                 items.append(item)
     return guidance
 
@@ -564,19 +583,19 @@ def apply_parameters(data_dir, knowledge_dir, root_dir):
     # Replace, including removed bindings; never let a previous generation linger.
     for key, doc in docs.items():
         attrs = doc.entity.get("attributes", {})
-        if key not in wanted and "calc_parameters" not in attrs and "simulator_guidance" not in attrs \
+        if key not in wanted and key not in guidance and "calc_parameters" not in attrs and "simulator_guidance" not in attrs \
                 and not failure_section_blocks_of(doc):
             continue
         apply_failure_sections(doc, failure_blocks.get(key, []))
         if key in wanted:
             doc.entity.setdefault("attributes", {})["calc_parameters"] = wanted[key]
-            if guidance.get(key):
-                doc.entity["attributes"]["simulator_guidance"] = guidance[key]
-            else:
-                doc.entity["attributes"].pop("simulator_guidance", None)
         else:
             attrs.pop("calc_parameters", None)
-            attrs.pop("simulator_guidance", None)
+        # Guidance may exist without parameters (ready calculator rules).
+        if guidance.get(key):
+            doc.entity.setdefault("attributes", {})["simulator_guidance"] = guidance[key]
+        else:
+            doc.entity.get("attributes", {}).pop("simulator_guidance", None)
         doc.path.write_text(json.dumps(doc.doc, ensure_ascii=False, indent=1), encoding="utf-8")
     return {"calc_parameters_matched": sum(len(v) for v in wanted.values()),
             "parameter_sets": len(specs), "entities_matched": len(wanted)}
