@@ -86,6 +86,20 @@ def source_text(source, data_dir, root_dir):
     return raw.decode("utf-8")
 
 
+def confirmed_failure(spec):
+    """Explicit player confirmations supplement source tables, never rewrite them."""
+    confirmation = spec['source'][0].get('confirmations', {}).get('failure_behavior')
+    if confirmation is None:
+        return 'unknown'
+    if not isinstance(confirmation, dict) or set(confirmation) != {'basis', 'confirmed_at', 'value', 'statement'} \
+            or confirmation['basis'] != 'user_confirmed' or confirmation['value'] != 'retain_level' \
+            or not isinstance(confirmation['statement'], str) or not confirmation['statement'].strip() \
+            or date.fromisoformat(confirmation['confirmed_at']).isoformat() != confirmation['confirmed_at'] \
+            or spec['field_confidence'].get('failure_behavior') != 'confirmed':
+        raise ValueError('calc parameters: invalid failure confirmation')
+    return confirmation['value']
+
+
 def extract_values(spec, data_dir, root_dir):
     """Re-read reviewed source cells at generation, including merged HTML cells."""
     source = spec["source"][0]
@@ -93,6 +107,19 @@ def extract_values(spec, data_dir, root_dir):
     kind = spec["values"]["type"]
     if source["input"] == "crawl":
         grid = tables(text)[source["table_index"]] if "table_index" in source else None
+    if kind == "encrypt_probability":
+        grids = tables(text)
+        if grids[2][0] != ["インクリ回数", "確率"] or grids[2][-1][0] != "12+":
+            raise ValueError("calc parameters: changed encrypt probability table")
+        return {"type": kind, "modes": {
+            "ビアヌのインクリ": {
+                "rows": [{"stage": int(r[0].rstrip("+")),
+                          "probability": parse_probability(r[1])} for r in grids[2][1:]],
+                "applicability": "enchantable_equipment"},
+            "エタインクリ": {
+                "rows": [{"stage": 0, "probability": parse_probability(
+                    next(r[2] for r in grids[1] if r[0] == "エタインクリ"))}],
+                "applicability": "eta_level_required"}}, "failure_behavior": "retain_level"}
     if kind == "siena_options":
         rows = []
         for name, span, probability, *_ in grid[1:]:
@@ -110,7 +137,7 @@ def extract_values(spec, data_dir, root_dir):
                          "職人の魂": quantity(soul), "seed_cost": number(seed),
                          "probability": parse_probability(probability)})
         return {"type": kind, "rows": rows, "currency": "SEED",
-                "failure_behavior": "unknown"}
+                "failure_behavior": confirmed_failure(spec)}
     if kind == "core_enhancement":
         rows = []
         for r in grid[3:]:  # initial unenhanced state is not an attempt
@@ -121,7 +148,7 @@ def extract_values(spec, data_dir, root_dir):
                          "probability_mercurial_abyss": parse_probability(r[8]),
                          "probability_other": parse_probability(r[9])})
         return {"type": kind, "core_class": "attack", "rows": rows,
-                "currency": "SEED", "failure_behavior": "unknown"}
+                "currency": "SEED", "failure_behavior": confirmed_failure(spec)}
     if kind == "equipment_enhancement":
         if spec["region"] == "kr_reference":
             embedded = json.loads(text)["apply_talesdb_simulators"]["SECTIONS"]

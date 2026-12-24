@@ -1,74 +1,91 @@
 #!/usr/bin/env python3
-"""インクリプト（ビアヌ／エタインクリ）成功確率仕様を知識ビューへ反映する（冪等）。
+"""Render pinned JP encrypt probability data to both view JSON and HTML.
 
-出典: https://talesdb.xyz/calculator/encrypt/ （韓国版ファンサイト、観測日2026-12-21。
-2026-12-31サービス終了予定のため取得済み内容を正データとして保持する）
-PixelWatch判断（2026-12-21）: 確率仕様は日本版と同一として扱う。
-費用プリセットはウォン建てのため日本版費用として採用しない。
-期待費用は日本版の入力値（1回あたり費用・注文書価格）で概算する前提で式のみ示す。
-再生成で戻らないよう build_single_file_viewer.py から polish 前に呼ばれる。
+The JSON sections feed direct snapshots/RAG; HTML alone is not an ingest path.
+Probability literals live only in calc/parameters and are verified against the
+saved Wiki source by calc_parameters. Never fetch linked sources here.
 """
+from decimal import Decimal
+import html
 import json
-import re
-from pathlib import Path
-
 import os
-_KNOWLEDGE_DIR = Path(os.environ.get("TALWIKI_KNOWLEDGE_DIR")
-                      or Path(__file__).resolve().parents[2] / "build" / "knowledge")
-_DATA_DIR = Path(os.environ.get("TALWIKI_DATA_DIR")
-                 or Path(__file__).resolve().parents[2] / "data")
-HERE = _KNOWLEDGE_DIR
-_EMBEDDED = json.loads((_DATA_DIR / "context" / "talesdb-embedded.json")
-                       .read_text(encoding="utf-8"))["apply_encrypt_probability"]
-SYSTEM = HERE / "views" / "system"
-INKURI = SYSTEM / "system-e6e28b7552-view.html"
-INKURI_JSON = SYSTEM / "system-e6e28b7552.json"
-FORMULAS = SYSTEM / "system-9663016c02-view.html"
-FORMULAS_JSON = SYSTEM / "system-9663016c02.json"
+from pathlib import Path
+import re
+import sys
 
-SOURCE = _EMBEDDED["SOURCE"]
+HERE = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(HERE))
+from calc_parameters import read_parameters
 
-
-def rows():
-    out = []
-    for n in range(0, 14):
-        p = 0.070 - 0.005 * n  # %
-        trials = round(100 / p)
-        out.append(f"<tr><td>{n}</td><td>{p:.3f}%</td><td>約{trials:,}回</td></tr>")
-    return "".join(out)
+DATA = Path(os.environ.get('TALWIKI_DATA_DIR') or HERE.parent/'data')
+ROOT = Path(os.environ.get('TALWIKI_ROOT_DIR') or HERE.parent/'build')
+KNOWLEDGE = Path(os.environ.get('TALWIKI_KNOWLEDGE_DIR') or ROOT/'knowledge')
+START = '<!-- encrypt-probability:start -->'
+END = '<!-- encrypt-probability:end -->'
+SECTION = 'インクリの成功確率'
 
 
-SECTION = _EMBEDDED["SECTION"]
+def probability_items(spec):
+    modes = spec['values']['modes']
+    rows = [['種類', '現在までの成功回数', '1回の成功確率']]
+    for name, mode in modes.items():
+        schedule = mode['rows']
+        for index, row in enumerate(schedule):
+            stage = str(row['stage'])
+            if index == len(schedule)-1:
+                stage += '以降'
+            percent = format((Decimal(row['probability'])*100).normalize(), 'f')
+            rows.append([name, stage, percent+'%'])
+    return [
+        {'sub': '', 'text': '通常のインクリの相談では、装備を破壊しないビアヌのインクリとエタインクリを区別します。ロード・加護・祝福・王室などの破壊リスクがある方式とは別です。'},
+        {'sub': '', 'text': '表の回数は試した回数ではなく、現在までに成功したインクリ回数です。ビアヌの確率は表の最終行以降も同じです。エタインクリは装備条件にエタレベルが設定されている装備にのみ利用できます。'},
+        {'sub': '', 'table': rows},
+        {'sub': '', 'text': '「20回通す」は20回成功させる目標であり、20回試すこととは異なります。必要な試行回数や費用は現在の成功回数・目標・種類・対象装備・日本版の1回あたり費用から計算します。'},
+    ]
 
-FORMULA_SECTION = _EMBEDDED["FORMULA_SECTION"]
 
-
-def insert(path: Path, section: str):
-    text = path.read_text(encoding="utf-8")
-    text = re.sub(r"<!-- encrypt-probability:start -->.*?<!-- encrypt-probability:end -->",
-                  "", text, flags=re.S)
-    for marker in ("<!-- cross-links:start -->", '<p class="src">出典', "</div></body>"):
-        if marker in text:
-            text = text.replace(marker, section + marker, 1)
-            break
-    path.write_text(text, encoding="utf-8")
-
-
-def record(path: Path):
-    d = json.loads(path.read_text(encoding="utf-8"))
-    sources = d["entity"].setdefault("sources", [])
-    if not any(s.get("url") == SOURCE["url"] for s in sources if isinstance(s, dict)):
-        sources.append(SOURCE)
-    path.write_text(json.dumps(d, ensure_ascii=False, indent=1), encoding="utf-8")
+def render(items):
+    parts = [START, '<h2>'+SECTION+'</h2>', '<div class="card">']
+    for item in items:
+        if 'text' in item:
+            parts.append('<p>'+html.escape(item['text'])+'</p>')
+        else:
+            parts.append('<table>')
+            for index, row in enumerate(item['table']):
+                tag = 'th' if index == 0 else 'td'
+                parts.append('<tr>'+''.join('<'+tag+'>'+html.escape(c)+'</'+tag+'>' for c in row)+'</tr>')
+            parts.append('</table>')
+    return '\n'.join(parts+['</div>', END])
 
 
 def main():
-    insert(INKURI, SECTION)
-    insert(FORMULAS, FORMULA_SECTION)
-    record(INKURI_JSON)
-    record(FORMULAS_JSON)
-    print("encrypt probability applied")
+    specs = read_parameters(DATA, ROOT)
+    spec = next(s for s in specs if s['id'] == 'jp:encrypt-probability')
+    items = probability_items(spec)
+    for slug in ('system-e6e28b7552', 'system-9663016c02'):
+        path = KNOWLEDGE/'views/system'/(slug+'.json')
+        doc = json.loads(path.read_text())
+        doc.setdefault('sections', {})[SECTION] = items
+        # Remove the source attached solely by the replaced HTML-only stage.
+        sources = doc['entity'].setdefault('sources', [])
+        sources[:] = [s for s in sources if s.get('name') != 'インクリプト最適化計算機（테일즈DB）']
+        source = spec['source'][0]
+        if not any(s.get('url') == source['url'] for s in sources):
+            sources.append({'name': '装備システム/インクリ', 'type': 'talewiki',
+                            'url': source['url'], 'snapshot': source['snapshot']})
+        path.write_text(json.dumps(doc, ensure_ascii=False, indent=1)+'\n')
+        path = path.with_name(slug+'-view.html')
+        text = re.sub(re.escape(START)+'.*?'+re.escape(END), '', path.read_text(), flags=re.S)
+        section = render(items)
+        for anchor in ('<!-- cross-links:start -->', '<p class="src">出典', '</div></body>'):
+            if anchor in text:
+                text = text.replace(anchor, section+anchor, 1)
+                break
+        else:
+            raise ValueError('encrypt probability: missing view insertion point')
+        path.write_text(text)
+    print('encrypt probability applied to JSON and HTML')
 
 
-if __name__ == "__main__":
+if __name__ == '__main__':
     main()

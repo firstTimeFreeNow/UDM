@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-23",
+ "generatedAt": "2026-12-25",
  "parameter_sets": [
   {
    "id": "jp:siena-options",
@@ -320,7 +320,7 @@
      }
     ],
     "currency": "SEED",
-    "failure_behavior": "unknown"
+    "failure_behavior": "retain_level"
    },
    "source": [
     {
@@ -336,6 +336,14 @@
       "basis": "user_confirmed",
       "confirmed_at": "2026-12-23",
       "scope": "既存Wiki原文のシエナのオーラ表は日本版と相違ないというユーザー確認。TalesDB側の別の増幅表には適用しない。"
+     },
+     "confirmations": {
+      "failure_behavior": {
+       "basis": "user_confirmed",
+       "confirmed_at": "2026-12-25",
+       "value": "retain_level",
+       "statement": "シエナのオーラの増幅に失敗しても、増幅段階は維持されます。"
+      }
      }
     }
    ],
@@ -345,12 +353,10 @@
     "success_probability": "observed",
     "seed_cost": "observed",
     "materials": "observed",
-    "failure_behavior": null
+    "failure_behavior": "confirmed"
    },
-   "status": "blocked",
-   "blocked_reasons": [
-    "日本版の増幅失敗時の挙動は、この表に記載がない。計算規則への採用前に確認する。"
-   ]
+   "status": "ready",
+   "blocked_reasons": []
   },
   {
    "id": "jp:core-enhancement",
@@ -581,7 +587,7 @@
      }
     ],
     "currency": "SEED",
-    "failure_behavior": "unknown"
+    "failure_behavior": "retain_level"
    },
    "source": [
     {
@@ -592,7 +598,15 @@
      "sha256": "1d46832d5e344c8364424caf7bb5decb48e7d7794a72702f971616ed335f195c",
      "url": "https://talewiki.com/?%A5%C6%A5%B7%A5%B9%A5%B3%A5%A2",
      "snapshot": "2026-11-04",
-     "table_index": 0
+     "table_index": 0,
+     "confirmations": {
+      "failure_behavior": {
+       "basis": "user_confirmed",
+       "confirmed_at": "2026-12-25",
+       "value": "retain_level",
+       "statement": "テシスコアのコア強化に失敗しても、強化段階は維持されます。"
+      }
+     }
     }
    ],
    "observed_at": "2026-11-04",
@@ -601,11 +615,11 @@
     "success_probability": "observed",
     "seed_cost": "observed",
     "materials": "observed",
-    "failure_behavior": null
+    "failure_behavior": "confirmed"
    },
    "status": "blocked",
    "blocked_reasons": [
-    "日本版の失敗時の挙動は未確認。補助系の材料半量・丸めの計算規則は今回定義しない。"
+    "攻撃系の表と失敗時の段階維持は確認済み。補助系の材料半量・丸めの規則は未確認。"
    ]
   },
   {
@@ -1910,7 +1924,7 @@
      "original_region": "kr",
      "input": "data",
      "path": "context/talesdb-embedded.json",
-     "sha256": "e291f36a294eca1feb395455b14fe21694ddcbf7d2140c98919ac0c471e48297",
+     "sha256": "42084e342740c1d23551d667cfcd836ca118fa231873529a835c401751ae8bba",
      "url": "https://talesdb.xyz/simulator/enhance/",
      "snapshot": "2026-12-21"
     }
@@ -2074,7 +2088,7 @@
      "original_region": "kr",
      "input": "data",
      "path": "context/talesdb-embedded.json",
-     "sha256": "e291f36a294eca1feb395455b14fe21694ddcbf7d2140c98919ac0c471e48297",
+     "sha256": "42084e342740c1d23551d667cfcd836ca118fa231873529a835c401751ae8bba",
      "url": "https://talesdb.xyz/simulator/core/",
      "snapshot": "2026-12-21"
     }
@@ -2148,7 +2162,7 @@
      "original_region": "kr",
      "input": "data",
      "path": "context/talesdb-embedded.json",
-     "sha256": "e291f36a294eca1feb395455b14fe21694ddcbf7d2140c98919ac0c471e48297",
+     "sha256": "42084e342740c1d23551d667cfcd836ca118fa231873529a835c401751ae8bba",
      "url": "https://talesdb.xyz/simulator/siena/",
      "snapshot": "2026-12-21"
     }
@@ -2162,6 +2176,111 @@
    "blocked_reasons": [
     "材料個数と全段階の失敗時挙動が揃っていない。日本版の増幅表とは異なる参考値。"
    ]
+  },
+  {
+   "id": "jp:encrypt-probability",
+   "rule_id": "simulator:encrypt",
+   "entity_refs": [
+    "system:インクリ"
+   ],
+   "region": "jp",
+   "values": {
+    "type": "encrypt_probability",
+    "modes": {
+     "ビアヌのインクリ": {
+      "rows": [
+       {
+        "stage": 0,
+        "probability": "0.0007"
+       },
+       {
+        "stage": 1,
+        "probability": "0.00065"
+       },
+       {
+        "stage": 2,
+        "probability": "0.0006"
+       },
+       {
+        "stage": 3,
+        "probability": "0.00055"
+       },
+       {
+        "stage": 4,
+        "probability": "0.0005"
+       },
+       {
+        "stage": 5,
+        "probability": "0.00045"
+       },
+       {
+        "stage": 6,
+        "probability": "0.0004"
+       },
+       {
+        "stage": 7,
+        "probability": "0.00035"
+       },
+       {
+        "stage": 8,
+        "probability": "0.0003"
+       },
+       {
+        "stage": 9,
+        "probability": "0.00025"
+       },
+       {
+        "stage": 10,
+        "probability": "0.0002"
+       },
+       {
+        "stage": 11,
+        "probability": "0.00015"
+       },
+       {
+        "stage": 12,
+        "probability": "0.0001"
+       }
+      ],
+      "applicability": "enchantable_equipment"
+     },
+     "エタインクリ": {
+      "rows": [
+       {
+        "stage": 0,
+        "probability": "0.01"
+       }
+      ],
+      "applicability": "eta_level_required"
+     }
+    },
+    "failure_behavior": "retain_level"
+   },
+   "source": [
+    {
+     "type": "talewiki",
+     "original_region": "kr",
+     "input": "crawl",
+     "path": "archive/originals/7351bdf38216e655bf958581.utf8.html",
+     "sha256": "d01fc63ccd25c6145db642e36901a437a6739e74c10cd136132759886b0cb257",
+     "url": "https://talewiki.com/?%C1%F5%C8%F7%A5%B7%A5%B9%A5%C6%A5%E0/%A5%A4%A5%F3%A5%AF%A5%EA",
+     "snapshot": "2026-11-04",
+     "jp_equivalence": {
+      "basis": "user_confirmed",
+      "confirmed_at": "2026-12-25",
+      "scope": "ビアヌは原文の12回以降0.010%を採用し、エタインクリは原文の1%・エタレベル条件を別規則として採用するというユーザー確認。旧共通減少式を置換する。"
+     }
+    }
+   ],
+   "observed_at": "2026-11-04",
+   "confidence": "observed",
+   "field_confidence": {
+    "probability": "observed",
+    "failure_behavior": "observed",
+    "applicability": "observed"
+   },
+   "status": "ready",
+   "blocked_reasons": []
   }
  ]
 }
