@@ -2159,6 +2159,12 @@
                 "embedding"
               ]
             }
+          },
+          "simulatorGuidance": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/TalewikiSimulatorGuidance"
+            }
           }
         },
         "required": [
@@ -2396,6 +2402,12 @@
             "items": {
               "$ref": "#/components/schemas/TalewikiSource"
             }
+          },
+          "simulatorGuidance": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/TalewikiSimulatorGuidance"
+            }
           }
         },
         "required": [
@@ -2403,7 +2415,8 @@
           "entity",
           "document",
           "related",
-          "sources"
+          "sources",
+          "simulatorGuidance"
         ]
       },
       "TalewikiViewResponse": {
@@ -2475,8 +2488,30 @@
           },
           "inputs": {
             "type": "object",
-            "additionalProperties": true,
-            "description": "Values for previously requested missing inputs, keyed by input id"
+            "description": "Values for previously requested missing inputs, keyed by input id. A value is a number, a string (empty string means an explicitly empty repeated field), a boolean, or an array of strings for a repeated input.",
+            "additionalProperties": {
+              "anyOf": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "string",
+                  "maxLength": 200
+                },
+                {
+                  "type": "boolean"
+                },
+                {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "maxLength": 200
+                  },
+                  "maxItems": 20
+                }
+              ]
+            },
+            "maxProperties": 20
           },
           "continuationToken": {
             "type": "string",
@@ -2798,6 +2833,31 @@
           "sha256",
           "outputs",
           "reasons"
+        ]
+      },
+      "TalewikiSimulatorGuidance": {
+        "type": "object",
+        "description": "Simulator guidance stored on the entity; failureBasis separates a user confirmation from a source-table observation.",
+        "properties": {
+          "ruleId": {
+            "type": "string"
+          },
+          "simulatorId": {
+            "type": "string"
+          },
+          "failureBehavior": {
+            "type": "string"
+          },
+          "failureBasis": {
+            "type": "string"
+          },
+          "failureStatement": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "ruleId",
+          "simulatorId"
         ]
       }
     },
