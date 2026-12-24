@@ -163,6 +163,10 @@ def extract_values(spec, data_dir, root_dir):
         # 2026-12-25: powder/crystal/SEED are floor(base / 2). Magic defence
         # and experience cores are not auxiliary for this rule.
         return {"type": kind, "core_class": "attack", "rows": rows,
+                # Dungeon category 0 is マーキュリアル洞窟・アビス, 1 is other;
+                # the rule binding must keep this column order.
+                "dungeon_category_probability_fields":
+                    ["probability_mercurial_abyss", "probability_other"],
                 "auxiliary_abilities": ["物理防御力", "回避率補正", "敏捷性補正", "命中率補正"],
                 "auxiliary_cost_transform": "floor(base/2)",
                 "auxiliary_cost_fields": ["core_powder", "core_crystal", "seed_cost"],
@@ -343,6 +347,29 @@ def validate_values(spec):
             if row["name"] in by_name and Decimal(row["min"]) <= by_name[row["name"]]:
                 raise ValueError("calc parameters: overlapping/nonmonotonic ranges")
             by_name[row["name"]] = Decimal(row["max"])
+    if values["type"] == "buff_composition":
+        # Category-A composition is exact integer arithmetic in both engines:
+        # multiplier = (100 + sum(add_percent)) / 100 as a rational. A
+        # fractional or negative add_percent would silently reintroduce
+        # binary floating point into that conversion, so reject it here.
+        if values.get("category") != "A" or values.get("kind") not in ("experience", "rare") \
+                or not isinstance(values.get("blocks"), list) or not values["blocks"]:
+            raise ValueError("calc parameters: invalid buff composition")
+        block_names, buff_names = set(), set()
+        for block in values["blocks"]:
+            if not isinstance(block, dict) or set(block) != {"block", "buffs"} \
+                    or not isinstance(block["block"], str) or not block["block"] \
+                    or block["block"] in block_names \
+                    or not isinstance(block["buffs"], list) or not block["buffs"]:
+                raise ValueError("calc parameters: invalid buff block")
+            block_names.add(block["block"])
+            for buff in block["buffs"]:
+                if not isinstance(buff, dict) or set(buff) != {"name", "add_percent"} \
+                        or not isinstance(buff["name"], str) or not buff["name"] \
+                        or buff["name"] in buff_names \
+                        or type(buff["add_percent"]) is not int or buff["add_percent"] < 0:
+                    raise ValueError("calc parameters: buff add_percent must be a unique non-negative integer")
+                buff_names.add(buff["name"])
     if values["type"] in ("siena_amplification", "equipment_enhancement", "eta_growth"):
         steps = [(r["from"], r["to"]) for r in values["rows"]]
         if not steps or any(b != a + 1 for a, b in steps) \
@@ -422,8 +449,23 @@ def payload(spec):
     return {**spec, "eligible_for_default": default_eligible(spec)}
 
 
+def failure_confirmation(spec):
+    """The user-confirmed failure statement, or None for source-only data."""
+    confirmation = spec["source"][0].get("confirmations", {}).get("failure_behavior")
+    if confirmation is None:
+        return None
+    confirmed_failure(spec)  # validate shape/basis/date before trusting it
+    return confirmation
+
+
 def simulator_guidance(data_dir, specs):
-    """Guidance lives in entity attributes, not in view document blocks."""
+    """Guidance lives in entity attributes, not in view document blocks.
+
+    failureBasis keeps the evidence kinds apart: a user confirmation
+    (シエナ増幅・テシスコア) is not a statement read from the source table,
+    and a source-observed retain_level (装備強化・インクリ) is not upgraded
+    to a user confirmation.
+    """
     registry = {r["stable_key"]: r for r in read_registry(data_dir)}
     guidance = {}
     for spec in specs:
@@ -436,12 +478,75 @@ def simulator_guidance(data_dir, specs):
         for key in spec["entity_refs"]:
             item = {"ruleId": spec["rule_id"], "simulatorId": simulator_id}
             if spec["values"].get("failure_behavior") == "retain_level":
+                confirmation = failure_confirmation(spec)
                 item["failureBehavior"] = "retain_level"
-                item["failureStatement"] = "失敗しても段階は維持されます。"
+                if confirmation is not None:
+                    item["failureBasis"] = "user_confirmed"
+                    item["failureStatement"] = confirmation["statement"]
+                else:
+                    item["failureBasis"] = "source_observed"
+                    item["failureStatement"] = "失敗しても段階は維持されます。"
             items = guidance.setdefault(key, [])
             if item not in items:
                 items.append(item)
     return guidance
+
+
+FAILURE_SECTION = "失敗時の扱い"
+
+
+def failure_section_blocks(specs):
+    """Knowledge-body blocks for user-confirmed failure behaviour.
+
+    Attributes alone do not reach the rendered body, search chunks, or RAG
+    context, so the confirmed statement is also written into the entity
+    document sections (the chunk source). Only user-confirmed sets are
+    written this way; source-observed failure behaviour stays in the
+    parameter data and guidance attributes, without a body claim that
+    would blur which evidence it rests on.
+    """
+    wanted = {}
+    for spec in specs:
+        if spec["region"] != "jp":
+            continue
+        confirmation = failure_confirmation(spec)
+        if confirmation is None:
+            continue
+        text = (f"{confirmation['statement']}"
+                f"原文の表に失敗時挙動の明示はなく、{confirmation['confirmed_at']}に"
+                "ユーザー確認済みの前提である。期待値の計算もこの前提で出す。")
+        block = {"sub": f"calc:failure-behavior:{spec['id']}", "text": text}
+        for key in spec["entity_refs"]:
+            wanted.setdefault(key, []).append(block)
+    return wanted
+
+
+def apply_failure_sections(doc, blocks):
+    """Replace only our marked blocks; leave authored sections untouched."""
+    sections = doc.doc.get("sections")
+    if not isinstance(sections, dict):
+        return False
+    existing = sections.get(FAILURE_SECTION)
+    kept = [b for b in existing if not (
+        isinstance(b, dict) and str(b.get("sub", "")).startswith("calc:failure-behavior:"))] \
+        if isinstance(existing, list) else []
+    merged = kept + blocks
+    if merged:
+        sections[FAILURE_SECTION] = merged
+    else:
+        sections.pop(FAILURE_SECTION, None)
+    return True
+
+
+def failure_section_blocks_of(doc):
+    sections = doc.doc.get("sections")
+    if not isinstance(sections, dict):
+        return None
+    existing = sections.get(FAILURE_SECTION)
+    if not isinstance(existing, list):
+        return []
+    return [b for b in existing if isinstance(b, dict)
+            and str(b.get("sub", "")).startswith("calc:failure-behavior:")]
 
 
 def apply_parameters(data_dir, knowledge_dir, root_dir):
@@ -449,6 +554,7 @@ def apply_parameters(data_dir, knowledge_dir, root_dir):
     docs = documents(knowledge_dir)
     wanted = {}
     guidance = simulator_guidance(data_dir, specs)
+    failure_blocks = failure_section_blocks(specs)
     for spec in specs:
         for key in spec["entity_refs"]:
             if key not in docs:
@@ -458,8 +564,10 @@ def apply_parameters(data_dir, knowledge_dir, root_dir):
     # Replace, including removed bindings; never let a previous generation linger.
     for key, doc in docs.items():
         attrs = doc.entity.get("attributes", {})
-        if key not in wanted and "calc_parameters" not in attrs and "simulator_guidance" not in attrs:
+        if key not in wanted and "calc_parameters" not in attrs and "simulator_guidance" not in attrs \
+                and not failure_section_blocks_of(doc):
             continue
+        apply_failure_sections(doc, failure_blocks.get(key, []))
         if key in wanted:
             doc.entity.setdefault("attributes", {})["calc_parameters"] = wanted[key]
             if guidance.get(key):
@@ -485,6 +593,7 @@ def verify_parameters(data_dir, knowledge_dir, root_dir):
             if spec["region"] == "jp":
                 wanted.setdefault(key, []).append(payload(spec))
     guidance = simulator_guidance(data_dir, specs)
+    failure_blocks = failure_section_blocks(specs)
     for key, doc in docs.items():
         actual = doc.entity.get("attributes", {}).get("calc_parameters", [])
         if canonical_json(actual) != canonical_json(wanted.get(key, [])):
@@ -492,6 +601,12 @@ def verify_parameters(data_dir, knowledge_dir, root_dir):
         actual_guidance = doc.entity.get("attributes", {}).get("simulator_guidance", [])
         if canonical_json(actual_guidance) != canonical_json(guidance.get(key, [])):
             raise ValueError(f"calc parameters: missing/changed simulator guidance {key}")
+        actual_blocks = failure_section_blocks_of(doc)
+        # Documents without sections (fixtures) carry attributes only; a
+        # document with sections must carry the confirmed statement in its
+        # body so search chunks and RAG context see it, not just guidance.
+        if actual_blocks is not None and canonical_json(actual_blocks) != canonical_json(failure_blocks.get(key, [])):
+            raise ValueError(f"calc parameters: missing/changed failure-behavior body {key}")
     return {"ok": True, "parameter_sets": len(specs),
             "by_region": dict(Counter(s["region"] for s in specs)),
             "blocked": [s["id"] for s in specs if s["status"] == "blocked"],

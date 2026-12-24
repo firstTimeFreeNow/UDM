@@ -659,6 +659,10 @@
       "to": 24
      }
     ],
+    "dungeon_category_probability_fields": [
+     "probability_mercurial_abyss",
+     "probability_other"
+    ],
     "currency": "SEED",
     "failure_behavior": "retain_level",
     "auxiliary_abilities": [
