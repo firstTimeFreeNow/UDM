@@ -3,7 +3,7 @@
   "rules": [
     {
       "id": "calculator:equipment",
-      "name": "calculator:equipment",
+      "name": "装備材料",
       "registry_key": "calculator:equipment",
       "entity_refs": [],
       "inputs": [
@@ -17,7 +17,8 @@
           },
           "required": true,
           "default": null,
-          "repeated": false
+          "repeated": false,
+          "label": "装備"
         },
         {
           "name": "owned_materials",
@@ -29,7 +30,8 @@
           },
           "required": true,
           "default": null,
-          "repeated": true
+          "repeated": true,
+          "label": "所持材料"
         }
       ],
       "outputs": [
@@ -40,7 +42,8 @@
           "rounding": {
             "mode": "unresolved",
             "digits": null
-          }
+          },
+          "label": "不足材料"
         }
       ],
       "methods": [
@@ -78,7 +81,7 @@
     },
     {
       "id": "calculator:inherit",
-      "name": "calculator:inherit",
+      "name": "継承書",
       "registry_key": "calculator:inherit",
       "entity_refs": [],
       "inputs": [
@@ -92,7 +95,8 @@
           },
           "required": true,
           "default": null,
-          "repeated": false
+          "repeated": false,
+          "label": "現在の段階"
         },
         {
           "name": "target_stage",
@@ -104,7 +108,8 @@
           },
           "required": true,
           "default": null,
-          "repeated": false
+          "repeated": false,
+          "label": "目標の段階"
         }
       ],
       "outputs": [
@@ -115,7 +120,8 @@
           "rounding": {
             "mode": "unresolved",
             "digits": null
-          }
+          },
+          "label": "必要数"
         }
       ],
       "methods": [
@@ -151,7 +157,7 @@
     },
     {
       "id": "calculator:encrypt",
-      "name": "calculator:encrypt",
+      "name": "インクリ最適化",
       "registry_key": "calculator:encrypt",
       "entity_refs": [
         "system:インクリ"
@@ -167,7 +173,8 @@
           },
           "required": true,
           "default": null,
-          "repeated": false
+          "repeated": false,
+          "label": "現在の段階"
         },
         {
           "name": "target_stage",
@@ -179,7 +186,8 @@
           },
           "required": true,
           "default": null,
-          "repeated": false
+          "repeated": false,
+          "label": "目標の段階"
         },
         {
           "name": "scroll_price",
@@ -191,7 +199,8 @@
           },
           "required": true,
           "default": null,
-          "repeated": false
+          "repeated": false,
+          "label": "スクロール価格"
         }
       ],
       "outputs": [
@@ -202,7 +211,8 @@
           "rounding": {
             "mode": "unresolved",
             "digits": null
-          }
+          },
+          "label": "成功確率"
         },
         {
           "name": "expected_cost",
@@ -211,7 +221,8 @@
           "rounding": {
             "mode": "unresolved",
             "digits": null
-          }
+          },
+          "label": "期待費用"
         }
       ],
       "methods": [
@@ -225,11 +236,11 @@
       "prerequisites": [],
       "status": "blocked",
       "blocked_reasons": [
-        "仕様の取り込み元は既存equipment-planner（apps/web/lib/planner/engine.ts・types.ts、tests/planner.test.ts）。目標補正へのインクリ・エンチャント手順を既存の費用・期間・リスクの評価で比較する。目的の再決定や相場の公式開示待ちは不要。実装・検証で確認する事項：既存plannerの入出力・制約に沿った計算定義とチャット・シミュレータへの接続、および既存テストとの一致検証。"
+        "確率そのものはsimulator:encryptで計算できるが、最適化の目的関数・入出力・日本版価格・手順が未確定。確認事項：何を最適化するか（費用か試行回数か）、スクロール価格の日本版相場の扱い、対象段階の範囲を決めること。"
       ],
       "confidence": null,
       "assumption": false,
-      "scope": "既存equipment-plannerのインクリ・エンチャント計画を取り込む。費用・期間・リスクの候補比較と探索制限を保持し、全候補に対する最適性や方式の自動切替を追加で保証しない。",
+      "scope": "既存の確率説明を保持する。最適化・試行結果を推測しない。",
       "source": [
         {
           "type": "external",
@@ -247,7 +258,7 @@
     },
     {
       "id": "simulator:encrypt",
-      "name": "simulator:encrypt",
+      "name": "インクリ",
       "registry_key": "simulator:encrypt",
       "entity_refs": [
         "system:インクリ"
@@ -263,7 +274,8 @@
           },
           "required": true,
           "default": null,
-          "repeated": false
+          "repeated": false,
+          "label": "インクリの種類"
         },
         {
           "name": "current_successes",
@@ -275,7 +287,8 @@
           },
           "required": true,
           "default": null,
-          "repeated": false
+          "repeated": false,
+          "label": "現在成功済みの回数"
         },
         {
           "name": "trial_count",
@@ -287,7 +300,8 @@
           },
           "required": true,
           "default": null,
-          "repeated": false
+          "repeated": false,
+          "label": "試行回数"
         }
       ],
       "outputs": [
@@ -298,7 +312,8 @@
           "rounding": {
             "mode": "half_up",
             "digits": 6
-          }
+          },
+          "label": "成功確率"
         },
         {
           "name": "cumulative_probability",
@@ -307,7 +322,8 @@
           "rounding": {
             "mode": "half_up",
             "digits": 6
-          }
+          },
+          "label": "累積成功確率"
         },
         {
           "name": "expected_trials",
@@ -316,7 +332,8 @@
           "rounding": {
             "mode": "half_up",
             "digits": 2
-          }
+          },
+          "label": "期待試行回数"
         }
       ],
       "methods": [
@@ -379,7 +396,7 @@
     },
     {
       "id": "calculator:weapon",
-      "name": "calculator:weapon",
+      "name": "武器強化ダメージ",
       "registry_key": "calculator:weapon",
       "entity_refs": [
         "system:装備強化"
@@ -395,7 +412,8 @@
           },
           "required": true,
           "default": null,
-          "repeated": false
+          "repeated": false,
+          "label": "武器系列"
         },
         {
           "name": "stage",
@@ -407,7 +425,8 @@
           },
           "required": true,
           "default": null,
-          "repeated": false
+          "repeated": false,
+          "label": "段階"
         }
       ],
       "outputs": [
@@ -418,7 +437,8 @@
           "rounding": {
             "mode": "unresolved",
             "digits": null
-          }
+          },
+          "label": "ダメージ分布"
         },
         {
           "name": "expected_damage",
@@ -427,7 +447,8 @@
           "rounding": {
             "mode": "unresolved",
             "digits": null
-          }
+          },
+          "label": "期待ダメージ"
         }
       ],
       "methods": [
@@ -463,7 +484,7 @@
     },
     {
       "id": "calculator:eta",
-      "name": "calculator:eta",
+      "name": "エタの意志",
       "registry_key": "calculator:eta",
       "entity_refs": [
         "system:エタの意志"
@@ -479,7 +500,8 @@
           },
           "required": true,
           "default": null,
-          "repeated": false
+          "repeated": false,
+          "label": "現在のレベル"
         },
         {
           "name": "target_level",
@@ -491,7 +513,8 @@
           },
           "required": true,
           "default": null,
-          "repeated": false
+          "repeated": false,
+          "label": "目標のレベル"
         }
       ],
       "outputs": [
@@ -502,7 +525,8 @@
           "rounding": {
             "mode": "half_up",
             "digits": 0
-          }
+          },
+          "label": "経験値"
         },
         {
           "name": "seed_cost",
@@ -511,7 +535,8 @@
           "rounding": {
             "mode": "half_up",
             "digits": 0
-          }
+          },
+          "label": "SEED費用"
         },
         {
           "name": "materials",
@@ -520,7 +545,8 @@
           "rounding": {
             "mode": "half_up",
             "digits": 0
-          }
+          },
+          "label": "材料"
         }
       ],
       "methods": [
@@ -582,7 +608,7 @@
     },
     {
       "id": "calculator:damage",
-      "name": "calculator:damage",
+      "name": "係数・ダメージ",
       "registry_key": "calculator:damage",
       "entity_refs": [
         "system:ステータス"
@@ -598,7 +624,8 @@
           },
           "required": true,
           "default": null,
-          "repeated": false
+          "repeated": false,
+          "label": "キャラクター"
         },
         {
           "name": "skill",
@@ -610,7 +637,8 @@
           },
           "required": true,
           "default": null,
-          "repeated": false
+          "repeated": false,
+          "label": "スキル"
         },
         {
           "name": "dependency",
@@ -622,7 +650,8 @@
           },
           "required": true,
           "default": null,
-          "repeated": false
+          "repeated": false,
+          "label": "依存ステータス"
         },
         {
           "name": "target",
@@ -634,7 +663,8 @@
           },
           "required": true,
           "default": null,
-          "repeated": false
+          "repeated": false,
+          "label": "対象"
         }
       ],
       "outputs": [
@@ -645,7 +675,8 @@
           "rounding": {
             "mode": "unresolved",
             "digits": null
-          }
+          },
+          "label": "ダメージ"
         }
       ],
       "methods": [
@@ -685,7 +716,7 @@
     },
     {
       "id": "calculator:hit",
-      "name": "calculator:hit",
+      "name": "命中",
       "registry_key": "calculator:hit",
       "entity_refs": [
         "system:ステータス"
@@ -701,7 +732,8 @@
           },
           "required": true,
           "default": null,
-          "repeated": false
+          "repeated": false,
+          "label": "最終DEX"
         },
         {
           "name": "hit_correction",
@@ -713,7 +745,8 @@
           },
           "required": true,
           "default": null,
-          "repeated": false
+          "repeated": false,
+          "label": "命中補正合計"
         }
       ],
       "outputs": [
@@ -724,7 +757,8 @@
           "rounding": {
             "mode": "half_up",
             "digits": 0
-          }
+          },
+          "label": "命中値"
         }
       ],
       "methods": [
@@ -779,7 +813,7 @@
     },
     {
       "id": "calculator:onekill",
-      "name": "calculator:onekill",
+      "name": "狩場1キル",
       "registry_key": "calculator:onekill",
       "entity_refs": [],
       "inputs": [
@@ -793,7 +827,8 @@
           },
           "required": true,
           "default": null,
-          "repeated": false
+          "repeated": false,
+          "label": "狩場"
         },
         {
           "name": "character",
@@ -805,7 +840,8 @@
           },
           "required": true,
           "default": null,
-          "repeated": false
+          "repeated": false,
+          "label": "キャラクター"
         },
         {
           "name": "skill",
@@ -817,7 +853,8 @@
           },
           "required": true,
           "default": null,
-          "repeated": false
+          "repeated": false,
+          "label": "スキル"
         },
         {
           "name": "equipment",
@@ -829,7 +866,8 @@
           },
           "required": true,
           "default": null,
-          "repeated": true
+          "repeated": true,
+          "label": "装備"
         }
       ],
       "outputs": [
@@ -840,7 +878,8 @@
           "rounding": {
             "mode": "unresolved",
             "digits": null
-          }
+          },
+          "label": "必要条件"
         }
       ],
       "methods": [
@@ -854,11 +893,11 @@
       "prerequisites": [],
       "status": "blocked",
       "blocked_reasons": [
-        "仕様の取り込み元はTWCPagesのシオカン計算機（e9c4ad5e55c202d1c2417d3afa80d965fca627be、one-hit.html・js/one-hit.js・js/eta-data.js）。敵HP・スキル段数・武器強化の追加ダメージ・追加補正と、エタ上限値または実測1段ダメージで判定する。装備一式の自動計算や命中表は接続の前提にしない。実装・検証で確認する事項：暫定入力から参照元仕様への対応、既存エタ上限・追加ダメージ式との整合、丸め位置、上限試算と実測モードの条件表示。計算処理への接続は未完了。"
+        "1キル判定式、対象条件、装備一式の入力対応が未確認。狩場別必要命中表は韓国参考値であり日本版判定に使わない。確認事項：判定に使う量（与ダメージか命中か）と対象モンスター側数値の日本版根拠を確認すること。"
       ],
       "confidence": null,
       "assumption": false,
-      "scope": "TWCPagesのシオカン計算機を基にした1キル判定。実測1段ダメージと全段上限到達を仮定する試算を区別する。参照元の初期HPを全狩場共通値として使わない。",
+      "scope": "1キル条件の判定。",
       "source": [
         {
           "type": "external",
@@ -876,7 +915,7 @@
     },
     {
       "id": "calculator:exp",
-      "name": "calculator:exp",
+      "name": "経験値バフ",
       "registry_key": "calculator:exp",
       "entity_refs": [],
       "inputs": [
@@ -890,7 +929,8 @@
           },
           "required": true,
           "default": null,
-          "repeated": true
+          "repeated": true,
+          "label": "バフ名（読点区切り）"
         }
       ],
       "outputs": [
@@ -901,7 +941,8 @@
           "rounding": {
             "mode": "half_up",
             "digits": 4
-          }
+          },
+          "label": "合成倍率"
         }
       ],
       "methods": [
@@ -950,7 +991,7 @@
     },
     {
       "id": "calculator:rare",
-      "name": "calculator:rare",
+      "name": "レアバフ",
       "registry_key": "calculator:rare",
       "entity_refs": [],
       "inputs": [
@@ -964,7 +1005,8 @@
           },
           "required": true,
           "default": null,
-          "repeated": true
+          "repeated": true,
+          "label": "バフ名（読点区切り）"
         }
       ],
       "outputs": [
@@ -975,7 +1017,8 @@
           "rounding": {
             "mode": "half_up",
             "digits": 4
-          }
+          },
+          "label": "合成倍率"
         }
       ],
       "methods": [
@@ -1024,7 +1067,7 @@
     },
     {
       "id": "simulator:redistribution",
-      "name": "simulator:redistribution",
+      "name": "ステータス再配分",
       "registry_key": "simulator:redistribution",
       "entity_refs": [
         "system:ステータス"
@@ -1040,7 +1083,8 @@
           },
           "required": true,
           "default": null,
-          "repeated": false
+          "repeated": false,
+          "label": "レベル"
         },
         {
           "name": "current_stats",
@@ -1052,7 +1096,8 @@
           },
           "required": true,
           "default": null,
-          "repeated": false
+          "repeated": false,
+          "label": "現在のステータス"
         },
         {
           "name": "target_stats",
@@ -1064,7 +1109,8 @@
           },
           "required": true,
           "default": null,
-          "repeated": false
+          "repeated": false,
+          "label": "目標ステータス"
         }
       ],
       "outputs": [
@@ -1075,7 +1121,8 @@
           "rounding": {
             "mode": "unresolved",
             "digits": null
-          }
+          },
+          "label": "合計ポイント"
         },
         {
           "name": "interval",
@@ -1084,7 +1131,8 @@
           "rounding": {
             "mode": "unresolved",
             "digits": null
-          }
+          },
+          "label": "区間"
         },
         {
           "name": "remaining_points",
@@ -1093,7 +1141,8 @@
           "rounding": {
             "mode": "unresolved",
             "digits": null
-          }
+          },
+          "label": "残りポイント"
         }
       ],
       "methods": [
@@ -1129,7 +1178,7 @@
     },
     {
       "id": "simulator:core",
-      "name": "simulator:core",
+      "name": "テシスコア強化",
       "registry_key": "simulator:core",
       "entity_refs": [
         "system:テシスコア"
@@ -1145,7 +1194,8 @@
           },
           "required": true,
           "default": null,
-          "repeated": false
+          "repeated": false,
+          "label": "現在の段階"
         },
         {
           "name": "target_stage",
@@ -1157,7 +1207,8 @@
           },
           "required": true,
           "default": null,
-          "repeated": false
+          "repeated": false,
+          "label": "目標の段階"
         },
         {
           "name": "dungeon_category",
@@ -1169,7 +1220,8 @@
           },
           "required": true,
           "default": null,
-          "repeated": false
+          "repeated": false,
+          "label": "ダンジョン区分"
         },
         {
           "name": "core_class",
@@ -1181,7 +1233,8 @@
           },
           "required": true,
           "default": null,
-          "repeated": false
+          "repeated": false,
+          "label": "コア区分"
         }
       ],
       "outputs": [
@@ -1192,7 +1245,8 @@
           "rounding": {
             "mode": "half_up",
             "digits": 2
-          }
+          },
+          "label": "期待試行回数"
         },
         {
           "name": "expected_seed_cost",
@@ -1201,7 +1255,8 @@
           "rounding": {
             "mode": "half_up",
             "digits": 2
-          }
+          },
+          "label": "期待SEED費用"
         },
         {
           "name": "expected_powder",
@@ -1210,7 +1265,8 @@
           "rounding": {
             "mode": "half_up",
             "digits": 2
-          }
+          },
+          "label": "期待粉消費量"
         },
         {
           "name": "expected_crystals",
@@ -1219,7 +1275,8 @@
           "rounding": {
             "mode": "half_up",
             "digits": 2
-          }
+          },
+          "label": "期待結晶消費量"
         }
       ],
       "methods": [
@@ -1304,7 +1361,7 @@
     },
     {
       "id": "simulator:relic",
-      "name": "simulator:relic",
+      "name": "神鳥レリック",
       "registry_key": "simulator:relic",
       "entity_refs": [],
       "inputs": [
@@ -1318,7 +1375,8 @@
           },
           "required": true,
           "default": null,
-          "repeated": false
+          "repeated": false,
+          "label": "段階"
         }
       ],
       "outputs": [
@@ -1329,7 +1387,8 @@
           "rounding": {
             "mode": "unresolved",
             "digits": null
-          }
+          },
+          "label": "仮定に基づく期待値"
         }
       ],
       "methods": [
@@ -1365,7 +1424,7 @@
     },
     {
       "id": "simulator:enhance",
-      "name": "simulator:enhance",
+      "name": "装備強化",
       "registry_key": "simulator:enhance",
       "entity_refs": [
         "system:装備強化"
@@ -1381,7 +1440,8 @@
           },
           "required": true,
           "default": null,
-          "repeated": false
+          "repeated": false,
+          "label": "現在の段階"
         },
         {
           "name": "target_stage",
@@ -1393,7 +1453,8 @@
           },
           "required": true,
           "default": null,
-          "repeated": false
+          "repeated": false,
+          "label": "目標の段階"
         }
       ],
       "outputs": [
@@ -1404,7 +1465,8 @@
           "rounding": {
             "mode": "half_up",
             "digits": 2
-          }
+          },
+          "label": "期待試行回数"
         },
         {
           "name": "expected_seed_cost",
@@ -1413,7 +1475,8 @@
           "rounding": {
             "mode": "half_up",
             "digits": 2
-          }
+          },
+          "label": "期待SEED費用"
         },
         {
           "name": "expected_stones",
@@ -1422,7 +1485,8 @@
           "rounding": {
             "mode": "half_up",
             "digits": 2
-          }
+          },
+          "label": "期待強化石消費量"
         }
       ],
       "methods": [
@@ -1492,7 +1556,7 @@
     },
     {
       "id": "simulator:siena",
-      "name": "simulator:siena",
+      "name": "シエナのオーラ増幅",
       "registry_key": "simulator:siena",
       "entity_refs": [
         "system:シエナのオーラ"
@@ -1508,7 +1572,8 @@
           },
           "required": true,
           "default": null,
-          "repeated": false
+          "repeated": false,
+          "label": "現在の段階"
         },
         {
           "name": "target_stage",
@@ -1520,7 +1585,8 @@
           },
           "required": true,
           "default": null,
-          "repeated": false
+          "repeated": false,
+          "label": "目標の段階"
         }
       ],
       "outputs": [
@@ -1531,7 +1597,8 @@
           "rounding": {
             "mode": "half_up",
             "digits": 2
-          }
+          },
+          "label": "期待試行回数"
         },
         {
           "name": "expected_seed_cost",
@@ -1540,7 +1607,8 @@
           "rounding": {
             "mode": "half_up",
             "digits": 2
-          }
+          },
+          "label": "期待SEED費用"
         },
         {
           "name": "expected_powder",
@@ -1549,7 +1617,8 @@
           "rounding": {
             "mode": "half_up",
             "digits": 2
-          }
+          },
+          "label": "期待粉消費量"
         },
         {
           "name": "expected_souls",
@@ -1558,7 +1627,8 @@
           "rounding": {
             "mode": "half_up",
             "digits": 2
-          }
+          },
+          "label": "期待職人の魂消費量"
         }
       ],
       "methods": [
@@ -1645,7 +1715,8 @@
           },
           "required": true,
           "default": null,
-          "repeated": false
+          "repeated": false,
+          "label": "対象オプション"
         },
         {
           "name": "existing_options",
@@ -1657,7 +1728,8 @@
           },
           "required": true,
           "default": null,
-          "repeated": true
+          "repeated": true,
+          "label": "既存オプション（読点区切り、なしの場合は空欄または「なし」）"
         },
         {
           "name": "trial_count",
@@ -1669,7 +1741,8 @@
           },
           "required": true,
           "default": null,
-          "repeated": false
+          "repeated": false,
+          "label": "試行回数"
         }
       ],
       "outputs": [
@@ -1680,7 +1753,8 @@
           "rounding": {
             "mode": "half_up",
             "digits": 6
-          }
+          },
+          "label": "出現確率"
         },
         {
           "name": "cumulative_probability",
@@ -1689,7 +1763,8 @@
           "rounding": {
             "mode": "half_up",
             "digits": 6
-          }
+          },
+          "label": "累積成功確率"
         },
         {
           "name": "expected_trials",
@@ -1698,7 +1773,8 @@
           "rounding": {
             "mode": "half_up",
             "digits": 2
-          }
+          },
+          "label": "期待試行回数"
         }
       ],
       "methods": [
@@ -1762,7 +1838,7 @@
     },
     {
       "id": "simulator:hammer",
-      "name": "simulator:hammer",
+      "name": "エイラのハンマー",
       "registry_key": "simulator:hammer",
       "entity_refs": [],
       "inputs": [
@@ -1776,7 +1852,8 @@
           },
           "required": true,
           "default": null,
-          "repeated": false
+          "repeated": false,
+          "label": "再抽選回数"
         },
         {
           "name": "target_value",
@@ -1788,7 +1865,8 @@
           },
           "required": true,
           "default": null,
-          "repeated": false
+          "repeated": false,
+          "label": "目標値"
         }
       ],
       "outputs": [
@@ -1799,7 +1877,8 @@
           "rounding": {
             "mode": "unresolved",
             "digits": null
-          }
+          },
+          "label": "分布"
         },
         {
           "name": "reach_probability",
@@ -1808,7 +1887,8 @@
           "rounding": {
             "mode": "unresolved",
             "digits": null
-          }
+          },
+          "label": "到達確率"
         }
       ],
       "methods": [
@@ -1844,7 +1924,7 @@
     },
     {
       "id": "simulator:kit",
-      "name": "simulator:kit",
+      "name": "トゥートゥー箱",
       "registry_key": "simulator:kit",
       "entity_refs": [],
       "inputs": [
@@ -1858,7 +1938,8 @@
           },
           "required": true,
           "default": null,
-          "repeated": false
+          "repeated": false,
+          "label": "箱の種類"
         },
         {
           "name": "trial_count",
@@ -1870,7 +1951,8 @@
           },
           "required": true,
           "default": null,
-          "repeated": false
+          "repeated": false,
+          "label": "試行回数"
         }
       ],
       "outputs": [
@@ -1881,7 +1963,8 @@
           "rounding": {
             "mode": "unresolved",
             "digits": null
-          }
+          },
+          "label": "出現確率"
         },
         {
           "name": "cumulative_probability",
@@ -1890,7 +1973,8 @@
           "rounding": {
             "mode": "unresolved",
             "digits": null
-          }
+          },
+          "label": "累積成功確率"
         }
       ],
       "methods": [
@@ -1926,7 +2010,7 @@
     },
     {
       "id": "term:cumulative-probability",
-      "name": "term:cumulative-probability",
+      "name": "累積確率の一般式",
       "registry_key": "term:cumulative-probability",
       "entity_refs": [],
       "inputs": [
@@ -1940,7 +2024,8 @@
           },
           "required": true,
           "default": null,
-          "repeated": false
+          "repeated": false,
+          "label": "成功確率（0〜1）"
         },
         {
           "name": "trial_count",
@@ -1952,7 +2037,8 @@
           },
           "required": true,
           "default": null,
-          "repeated": false
+          "repeated": false,
+          "label": "試行回数"
         }
       ],
       "outputs": [
@@ -1963,7 +2049,8 @@
           "rounding": {
             "mode": "half_up",
             "digits": 6
-          }
+          },
+          "label": "累積成功確率"
         },
         {
           "name": "expected_trials",
@@ -1972,7 +2059,8 @@
           "rounding": {
             "mode": "half_up",
             "digits": 2
-          }
+          },
+          "label": "期待試行回数"
         }
       ],
       "methods": [

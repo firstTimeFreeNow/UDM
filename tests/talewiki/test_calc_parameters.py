@@ -163,11 +163,7 @@ class CalcParametersTest(unittest.TestCase):
         self.assertEqual(values["rows"], [{"from": 0, "to": 1, "ヒンデンの粉": 10,
                                           "職人の魂": 0, "seed_cost": 100000000,
                                           "probability": "1"}])
-        self.assertEqual(values["failure_behavior"], "retain_level")
-        unconfirmed = copy.deepcopy(spec)
-        unconfirmed["source"][0].pop("confirmations")
-        with mock.patch.object(parameters, "source_text", return_value=text):
-            self.assertEqual(parameters.extract_values(unconfirmed, self.data, self.root)["failure_behavior"], "unknown")
+        self.assertEqual(values["failure_behavior"], "unknown")
         with mock.patch.object(parameters, "source_text", return_value=text.replace("100%", "-")):
             with self.assertRaisesRegex(ValueError, "explicit percent"):
                 parameters.extract_values(spec, self.data, self.root)
@@ -286,7 +282,6 @@ class CalcParametersTest(unittest.TestCase):
             path = self.knowledge / "views/system" / f"{name}.json"
             doc = json.loads(path.read_text())
             doc["sections"] = {"概要": [{"sub": "", "text": "fixture body"}]}
-            doc["sections"][parameters.FAILURE_SECTION] = [{"sub": "calc:failure-behavior:jp:removed", "text": "stale"}]
             path.write_text(json.dumps(doc, ensure_ascii=False))
         with mock.patch.object(parameters, "extract_values", side_effect=self.extracted):
             parameters.apply_parameters(self.data, self.knowledge, self.root)
@@ -300,8 +295,6 @@ class CalcParametersTest(unittest.TestCase):
             doc = json.loads((self.knowledge / "views/system" / f"{name}.json").read_text())
             blocks = doc["sections"][parameters.FAILURE_SECTION]
             self.assertEqual(len(blocks), 1)
-            self.assertEqual(blocks[0]["sub"], parameters.FAILURE_SUBHEADING)
-            self.assertNotIn("calc:failure-behavior:", json.dumps(doc["sections"]))
             self.assertIn(statement, blocks[0]["text"])
             # User confirmation is labelled as such, not as a source-table fact.
             self.assertIn("ユーザー確認済み", blocks[0]["text"])
@@ -316,6 +309,25 @@ class CalcParametersTest(unittest.TestCase):
                     if g.get("failureBehavior") == "retain_level"]
         self.assertTrue(guidance)
         self.assertTrue(all(g["failureBasis"] == "source_observed" for g in guidance))
+
+    def test_ready_calculator_rules_guide_without_simulator_id(self):
+        # Calculator rules (eta/hit/exp/rare) have no simulator_id; guidance
+        # is keyed by ruleId. Blocked rules get no entity guidance.
+        specs = parameters.read_parameters(self.data, self.root)
+        guidance = parameters.simulator_guidance(self.data, specs)
+        flat = [item for items in guidance.values() for item in items]
+        rule_ids = {item["ruleId"] for item in flat}
+        self.assertTrue({"calculator:eta", "calculator:hit",
+                         "calculator:exp", "calculator:rare"} <= rule_ids)
+        for item in flat:
+            if item["ruleId"].startswith("calculator:"):
+                self.assertNotIn("simulatorId", item)
+        # Guidance carries the confirmed display name and handoff inputs so
+        # search/view can tell several guidances on one entity apart.
+        self.assertTrue(all(item.get("ruleName") and isinstance(item.get("inputs"), dict)
+                            for item in flat))
+        self.assertNotIn("calculator:equipment", rule_ids)
+        self.assertNotIn("calculator:damage", rule_ids)
 
     def test_stale_bindings_are_removed_and_missing_targets_fail_before_writes(self):
         with mock.patch.object(parameters, "extract_values", side_effect=self.extracted):

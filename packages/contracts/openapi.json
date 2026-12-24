@@ -2415,7 +2415,8 @@
           "entity",
           "document",
           "related",
-          "sources"
+          "sources",
+          "simulatorGuidance"
         ]
       },
       "TalewikiViewResponse": {
@@ -2548,6 +2549,10 @@
             "items": {
               "type": "string"
             }
+          },
+          "repeated": {
+            "type": "boolean",
+            "description": "Repeated string input; an empty array or empty string is an explicitly empty value."
           }
         },
         "required": [
@@ -2841,6 +2846,30 @@
           "ruleId": {
             "type": "string"
           },
+          "ruleName": {
+            "type": "string",
+            "description": "Confirmed Japanese display name distinguishing several guidances on one entity."
+          },
+          "inputs": {
+            "type": "object",
+            "description": "Handoff initial input values for the simulator screen.",
+            "additionalProperties": {
+              "oneOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                }
+              ]
+            }
+          },
           "simulatorId": {
             "type": "string"
           },
@@ -2855,8 +2884,7 @@
           }
         },
         "required": [
-          "ruleId",
-          "simulatorId"
+          "ruleId"
         ]
       }
     },

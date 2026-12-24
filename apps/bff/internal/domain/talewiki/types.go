@@ -68,8 +68,13 @@ type Source struct {
 }
 
 type SimulatorGuidance struct {
-	RuleID           string `json:"ruleId"`
-	SimulatorID      string `json:"simulatorId"`
+	RuleID           string         `json:"ruleId"`
+	// RuleName is the confirmed Japanese display name, so several
+	// guidances on one entity can be told apart in search and view.
+	RuleName         string         `json:"ruleName,omitempty"`
+	// Inputs carries handoff initial values for the simulator screen.
+	Inputs           map[string]any `json:"inputs,omitempty"`
+	SimulatorID      string `json:"simulatorId,omitempty"`
 	FailureBehavior  string `json:"failureBehavior,omitempty"`
 	// FailureBasis separates a user confirmation from a source-table
 	// observation; the two must not be presented as the same evidence.
@@ -83,7 +88,7 @@ type ViewData struct {
 	Document          json.RawMessage     `json:"document"`
 	Related           []EntityRef         `json:"related"`
 	Sources           []Source            `json:"sources"`
-	SimulatorGuidance []SimulatorGuidance `json:"simulatorGuidance,omitempty"`
+	SimulatorGuidance []SimulatorGuidance `json:"simulatorGuidance"`
 }
 
 type UsageData struct {
@@ -209,6 +214,7 @@ type MissingInput struct {
 	InputType string   `json:"inputType"`
 	Unit      *string  `json:"unit,omitempty"`
 	Options   []string `json:"options,omitempty"`
+	Repeated  bool     `json:"repeated,omitempty"`
 }
 
 type HistoryItem struct {

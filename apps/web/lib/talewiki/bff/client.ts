@@ -551,6 +551,8 @@ export function normalizeSimulatorGuidance(value: unknown): BffSimulatorGuidance
     }
     guidance.push({
       ruleId,
+      ruleName: str(item.ruleName) ?? str(item.rule_name),
+      inputs,
       simulatorId: str(item.simulatorId) ?? str(item.simulator_id),
       href: simulatorHref(ruleId, inputs),
       failureBehavior: str(item.failureBehavior),
@@ -671,7 +673,8 @@ export function normalizeMissingInputs(value: unknown): BffMissingInput[] {
               : ("text" as const),
         unit: str(field.unit),
         options: options && options.length > 0 ? options : undefined,
-        required: field.required === true,
+        required: field.required !== false,
+        repeated: field.repeated === true,
         placeholder: str(field.placeholder),
       },
     ];

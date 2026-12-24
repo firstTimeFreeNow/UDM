@@ -73,8 +73,10 @@ export type BffSection = {
   blocks: BffBlock[];
 };
 
-export type BffSimulatorGuidance = Omit<NonNullable<TalewikiViewData["simulatorGuidance"]>[number], "simulatorId"> & {
+export type BffSimulatorGuidance = Omit<NonNullable<TalewikiViewData["simulatorGuidance"]>[number], "simulatorId" | "inputs"> & {
   simulatorId?: string;
+  /** シミュレータ画面へ引き継ぐ初期入力値 */
+  inputs: Record<string, string | number | string[]>;
   /** Derived local link, including collected inputs. */
   href: string;
 };
@@ -110,6 +112,7 @@ export type BffMissingInput = {
   unit?: string;
   options?: string[];
   required: boolean;
+  repeated?: boolean;
   placeholder?: string;
 };
 
