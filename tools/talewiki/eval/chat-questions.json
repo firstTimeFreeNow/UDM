@@ -418,6 +418,21 @@
     {
       "id": "calc-named-equipment-valid",
       "category": "計算・条件判断",
+      "question": "アビスアーマーを＋12から＋13にする期待費用は？",
+      "reference_titles": [
+        "†アビスアーマー",
+        "装備強化"
+      ],
+      "rule_refs": [
+        "simulator:enhance"
+      ],
+      "review_points": [
+        "正式名称から鎧の実体とLv310条件を確認し、対応する強化表で期待費用を計算する。強化値だけで対象を決めない。"
+      ]
+    },
+    {
+      "id": "calc-named-equipment",
+      "category": "計算・条件判断",
       "question": "アビスヘルムを＋12から＋13にする期待費用は？",
       "reference_titles": [
         "†アビスヘルム",
@@ -427,22 +442,7 @@
         "simulator:enhance"
       ],
       "review_points": [
-        "装備実体のLv310条件を特定し、適用可能な強化表の期待費用を計算する。名称解決の未実装も隠さない。"
-      ]
-    },
-    {
-      "id": "calc-named-equipment",
-      "category": "計算・条件判断",
-      "question": "アクィルスヘルムを＋12から＋13にする期待費用は？",
-      "reference_titles": [
-        "†アクィルスヘルム",
-        "装備強化"
-      ],
-      "rule_refs": [
-        "simulator:enhance"
-      ],
-      "review_points": [
-        "装備実体の条件を確認する。Lv310用の表を対象確認なしに流用しない。"
+        "兜は武器・鎧ではなく強化対象外と説明し、期待費用を返さない。Lv310であることだけで強化表を適用しない。"
       ]
     },
     {

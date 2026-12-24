@@ -1340,7 +1340,7 @@
    "blocked_reasons": [],
    "confidence": "observed",
    "assumption": false,
-   "scope": "Lv310装備+12→+15の無割引・確率一定の各段階の期待回数と全試行消費量のみ。予算判定・乱数モードは後段。",
+   "scope": "Lv310の武器・鎧+12→+15の無割引・確率一定の各段階の期待回数と全試行消費量のみ。予算判定・乱数モードは後段。",
    "source": [
     {
      "type": "external",

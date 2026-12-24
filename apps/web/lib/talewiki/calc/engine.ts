@@ -1,5 +1,7 @@
-/** Pure interpretation of shared declarations; no feature IDs or game values. */
+/** Pure interpretation of shared declarations; no feature IDs or numeric game values. */
 export type CalculationDocument = { schema_version: number; version: string; sha256: string; payload: string };
+/** Resolved canonical item context; do not derive this from model output. */
+export type CalculationEquipment = { slot: string; level: number };
 type Port = { name: string; type: string; unit: string; range?: { min: number | null; max: number | null }; required?: boolean; default?: unknown; repeated?: boolean; rounding?: { mode: string; digits: number | null } };
 type Method = { type: string; parameter_refs: string[]; formula_refs: string[]; bindings: Record<string, unknown> };
 type Rule = { id: string; status: string; blocked_reasons: string[]; assumption: boolean; inputs: Port[]; outputs: Port[]; prerequisites: {status: string; condition: {type: string; left?: string; right?: string}}[]; methods: Method[] };
@@ -77,7 +79,7 @@ const supported = new Set(["table_lookup", "level_transition", "cumulative_proba
 
 /** Create only after the loader has checked payload SHA-256. Kept separately so
  * pure tests and the engine have no dependency on fetch, crypto or the clock. */
-export function createCalculationEngine(document: CalculationDocument): (ruleId: string, inputs: Record<string, unknown>) => CalculationResult {
+export function createCalculationEngine(document: CalculationDocument): (ruleId: string, inputs: Record<string, unknown>, equipment?: CalculationEquipment) => CalculationResult {
   if (document.schema_version !== 1 || !document.version || !/^[a-f0-9]{64}$/.test(document.sha256)) throw Error("invalid definitions");
   const payload = JSON.parse(document.payload) as Payload;
   if (!Array.isArray(payload.rules) || !payload.rules.length || !Array.isArray(payload.parameter_sets)) throw Error("empty definitions");
@@ -91,7 +93,7 @@ export function createCalculationEngine(document: CalculationDocument): (ruleId:
     if (rules.has(rule.id) || !["ready", "blocked"].includes(rule.status) || Boolean(rule.blocked_reasons.length) !== (rule.status === "blocked")) throw Error("invalid rule");
     rules.set(rule.id, rule);
   }
-  return (ruleId, inputs) => {
+  return (ruleId, inputs, equipment) => {
     const result: CalculationResult = { status: "unavailable", rule_id: ruleId, version: document.version, sha256: document.sha256, outputs: {}, reasons: [] };
     const rule = rules.get(ruleId);
     if (!rule) { result.reasons = ["unknown_rule"]; return result; }
@@ -114,6 +116,17 @@ export function createCalculationEngine(document: CalculationDocument): (ruleId:
       }
     } catch { result.status = "invalid_input"; result.reasons = ["invalid_input"]; return result; }
     try {
+      // Missing context fails closed even for callers outside the chat UI.
+      const equipmentParameters = rule.methods.flatMap(m => m.parameter_refs.map(ref => parameters.get(ref)))
+        .filter(p => p?.values.type === "equipment_enhancement");
+      if (equipmentParameters.length) {
+        let reason = "";
+        if (!equipment || !equipment.slot) reason = "equipment_required";
+        else if (!["武器", "鎧"].includes(equipment.slot)) reason = "equipment_not_supported";
+        else if (!Number.isSafeInteger(equipment.level) || equipment.level <= 0) reason = "equipment_required";
+        else if (equipmentParameters.some(p => !Number.isSafeInteger(p!.values.equipment_level) || Number(p!.values.equipment_level) <= 0 || p!.values.equipment_level !== equipment.level)) reason = "equipment_level_unavailable";
+        if (reason) { result.status = "blocked"; result.reasons = [reason]; return result; }
+      }
       if (rule.assumption || !rule.methods.length || !rule.prerequisites.length) throw Error("unknown_premise");
       const outputs = new Map<string, Rational | Cumulative | Map<string, Rational> | "infinity">();
       for (const method of rule.methods) {

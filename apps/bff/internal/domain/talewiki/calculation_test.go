@@ -49,7 +49,7 @@ func TestCalculationSharedVectors(t *testing.T) {
 	for _, c := range vectors.Cases {
 		t.Run(c.ID, func(t *testing.T) {
 			before, _ := json.Marshal(c.Inputs)
-			r := engine.Calculate(c.RuleID, c.Inputs)
+			r := engine.Calculate(c.RuleID, c.Inputs, CalculationEquipment{Slot: "武器", Level: 310})
 			if r.Status != c.Status {
 				t.Fatalf("status %s != %s (%v)", r.Status, c.Status, r.Reasons)
 			}
@@ -71,7 +71,7 @@ func TestCalculationSharedVectors(t *testing.T) {
 			if string(before) != string(after) {
 				t.Fatal("mutated inputs")
 			}
-			if !reflect.DeepEqual(r, engine.Calculate(c.RuleID, c.Inputs)) {
+			if !reflect.DeepEqual(r, engine.Calculate(c.RuleID, c.Inputs, CalculationEquipment{Slot: "武器", Level: 310})) {
 				t.Fatal("not deterministic")
 			}
 		})
@@ -133,9 +133,45 @@ func TestCalculationUnverifiedMethodsAndNonfiniteInputs(t *testing.T) {
 		if err != nil {
 			t.Fatal(err)
 		}
-		r := e.Calculate("simulator:enhance", map[string]any{"current_stage": 12, "target_stage": 13})
+		r := e.Calculate("simulator:enhance", map[string]any{"current_stage": 12, "target_stage": 13}, CalculationEquipment{Slot: "武器", Level: 310})
 		if r.Status != "blocked" || len(r.Outputs) > 0 {
 			t.Fatalf("unknown method calculated: %+v", r)
 		}
+	}
+}
+
+func TestEnhancementRequiresEligibleEquipment(t *testing.T) {
+	engine, err := NewCalculationEngine(calculationFixture(t))
+	if err != nil {
+		t.Fatal(err)
+	}
+	inputs := map[string]any{"current_stage": 12, "target_stage": 13}
+	cases := []struct {
+		name   string
+		target []CalculationEquipment
+		reason string
+	}{
+		{"missing", nil, "equipment_required"},
+		{"helm", []CalculationEquipment{{Slot: "兜", Level: 310}}, "equipment_not_supported"},
+		{"shield", []CalculationEquipment{{Slot: "盾", Level: 310}}, "equipment_not_supported"},
+		{"generic-defense", []CalculationEquipment{{Slot: "防具", Level: 310}}, "equipment_not_supported"},
+		{"unknown-slot", []CalculationEquipment{{Level: 310}}, "equipment_required"},
+		{"unknown-level", []CalculationEquipment{{Slot: "武器"}}, "equipment_required"},
+		{"uncovered-level", []CalculationEquipment{{Slot: "鎧", Level: 300}}, "equipment_level_unavailable"},
+		{"multiple", []CalculationEquipment{{Slot: "武器", Level: 310}, {Slot: "鎧", Level: 310}}, "equipment_required"},
+		{"weapon", []CalculationEquipment{{Slot: "武器", Level: 310}}, ""},
+		{"armor", []CalculationEquipment{{Slot: "鎧", Level: 310}}, ""},
+	}
+	for _, c := range cases {
+		t.Run(c.name, func(t *testing.T) {
+			result := engine.Calculate("simulator:enhance", inputs, c.target...)
+			if c.reason != "" {
+				if result.Status != "blocked" || len(result.Outputs) != 0 || !reflect.DeepEqual(result.Reasons, []string{c.reason}) {
+					t.Fatal(result)
+				}
+			} else if result.Status != "ok" || result.Outputs["expected_seed_cost"] != "93000000000.00" {
+				t.Fatal(result)
+			}
+		})
 	}
 }
