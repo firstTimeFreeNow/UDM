@@ -286,6 +286,7 @@ class CalcParametersTest(unittest.TestCase):
             path = self.knowledge / "views/system" / f"{name}.json"
             doc = json.loads(path.read_text())
             doc["sections"] = {"概要": [{"sub": "", "text": "fixture body"}]}
+            doc["sections"][parameters.FAILURE_SECTION] = [{"sub": "calc:failure-behavior:jp:removed", "text": "stale"}]
             path.write_text(json.dumps(doc, ensure_ascii=False))
         with mock.patch.object(parameters, "extract_values", side_effect=self.extracted):
             parameters.apply_parameters(self.data, self.knowledge, self.root)
@@ -299,6 +300,8 @@ class CalcParametersTest(unittest.TestCase):
             doc = json.loads((self.knowledge / "views/system" / f"{name}.json").read_text())
             blocks = doc["sections"][parameters.FAILURE_SECTION]
             self.assertEqual(len(blocks), 1)
+            self.assertEqual(blocks[0]["sub"], parameters.FAILURE_SUBHEADING)
+            self.assertNotIn("calc:failure-behavior:", json.dumps(doc["sections"]))
             self.assertIn(statement, blocks[0]["text"])
             # User confirmation is labelled as such, not as a source-table fact.
             self.assertIn("ユーザー確認済み", blocks[0]["text"])
