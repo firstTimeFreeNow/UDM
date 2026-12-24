@@ -50,10 +50,10 @@ const EXCLUDED_SIMULATOR_IDS = new Set(["avatar", "simstats"]);
  * Mirrors randomTrialMethods in engine.ts; keep the two in sync. */
 const RANDOM_TRIAL_METHODS = new Set(["cumulative_probability", "expectation", "encrypt_probability", "exclusive_draw", "level_transition"]);
 const RULE_LABELS: Record<string, string> = {
-  "calculator:equipment": "装備材料", "calculator:inherit": "継承書", "calculator:encrypt": "インクリプト最適化",
-  "calculator:weapon": "武器強化ダメージ", "calculator:eta": "エタ", "calculator:damage": "係数・ダメージ",
+  "calculator:equipment": "装備材料", "calculator:inherit": "継承書", "calculator:encrypt": "インクリ最適化",
+  "calculator:weapon": "武器強化ダメージ", "calculator:eta": "エタの意志", "calculator:damage": "係数・ダメージ",
   "calculator:hit": "命中", "calculator:onekill": "狩場1キル", "calculator:exp": "経験値バフ", "calculator:rare": "レアバフ",
-  "simulator:redistribution": "ステータス再配分", "simulator:encrypt": "インクリプト", "simulator:core": "コア強化",
+  "simulator:redistribution": "ステータス再配分", "simulator:encrypt": "インクリ", "simulator:core": "テシスコア強化",
   "simulator:relic": "神鳥レリック", "simulator:enhance": "装備強化", "simulator:siena": "シエナのオーラ増幅",
   "simulator:sienaaura": "シエナのオーラ追加オプション", "simulator:hammer": "エイラのハンマー",
   "simulator:kit": "トゥートゥー箱", "term:cumulative-probability": "累積確率の一般式",

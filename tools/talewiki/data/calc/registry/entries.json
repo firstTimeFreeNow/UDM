@@ -8,7 +8,7 @@
    "status": "pending",
    "entity_ref": null,
    "kr_name": "장비 재료",
-   "jp_name": null,
+   "jp_name": "装備材料",
    "forbidden_names": [],
    "vocabulary_refs": [],
    "source": [
@@ -17,13 +17,13 @@
      "ref": "https://talesdb.xyz/calculator/"
     }
    ],
-   "confidence": null,
+   "confidence": "single",
    "simulator_id": null,
    "calc_rule_ids": [
     "calculator:equipment"
    ],
    "formula_refs": [],
-   "note": "名称対応は未確定。labelは登録対象を識別する作業用名称であり、日本版正式名称ではない。"
+   "note": "日本版名称「装備材料」は2026-12-25にPixelWatch確認で確定した。公式確認済みとして扱わず、確度はsingleとする。韓国語原文は保持し、主表示はjp_nameを使う。"
   },
   {
    "stable_key": "calculator:inherit",
@@ -32,7 +32,7 @@
    "status": "pending",
    "entity_ref": null,
    "kr_name": "상속서",
-   "jp_name": null,
+   "jp_name": "継承書",
    "forbidden_names": [],
    "vocabulary_refs": [
     "継承書"
@@ -43,22 +43,22 @@
      "ref": "https://talesdb.xyz/calculator/inherit/"
     }
    ],
-   "confidence": null,
+   "confidence": "single",
    "simulator_id": null,
    "calc_rule_ids": [
     "calculator:inherit"
    ],
    "formula_refs": [],
-   "note": "名称対応は未確定。labelは登録対象を識別する作業用名称であり、日本版正式名称ではない。"
+   "note": "日本版名称「継承書」は2026-12-25にPixelWatch確認で確定した。公式確認済みとして扱わず、確度はsingleとする。韓国語原文は保持し、主表示はjp_nameを使う。"
   },
   {
    "stable_key": "calculator:encrypt",
    "kind": "calculator",
-   "label": "インクリプト最適化",
+   "label": "インクリ最適化",
    "status": "pending",
    "entity_ref": "system:インクリ",
    "kr_name": "인크립트 최적화",
-   "jp_name": null,
+   "jp_name": "インクリ最適化",
    "forbidden_names": [],
    "vocabulary_refs": [
     "インクリ"
@@ -69,13 +69,13 @@
      "ref": "https://talesdb.xyz/calculator/encrypt/"
     }
    ],
-   "confidence": null,
+   "confidence": "single",
    "simulator_id": null,
    "calc_rule_ids": [
     "calculator:encrypt"
    ],
    "formula_refs": [],
-   "note": "名称対応は未確定。labelは登録対象を識別する作業用名称であり、日本版正式名称ではない。"
+   "note": "日本版名称「インクリ最適化」は2026-12-25にPixelWatch確認で確定した。公式確認済みとして扱わず、確度はsingleとする。韓国語原文は保持し、主表示はjp_nameを使う。"
   },
   {
    "stable_key": "calculator:weapon",
@@ -84,7 +84,7 @@
    "status": "pending",
    "entity_ref": "system:装備強化",
    "kr_name": "무기 강화 대미지",
-   "jp_name": null,
+   "jp_name": "武器強化ダメージ",
    "forbidden_names": [],
    "vocabulary_refs": [],
    "source": [
@@ -93,18 +93,18 @@
      "ref": "https://talesdb.xyz/calculator/weapon/"
     }
    ],
-   "confidence": null,
+   "confidence": "single",
    "simulator_id": null,
    "calc_rule_ids": [
     "calculator:weapon"
    ],
    "formula_refs": [],
-   "note": "名称対応は未確定。labelは登録対象を識別する作業用名称であり、日本版正式名称ではない。"
+   "note": "日本版名称「武器強化ダメージ」は2026-12-25にPixelWatch確認で確定した。公式確認済みとして扱わず、確度はsingleとする。韓国語原文は保持し、主表示はjp_nameを使う。"
   },
   {
    "stable_key": "calculator:eta",
    "kind": "calculator",
-   "label": "エタ",
+   "label": "エタの意志",
    "status": "pending",
    "entity_ref": "system:エタの意志",
    "kr_name": "에타",
@@ -136,7 +136,7 @@
    "status": "pending",
    "entity_ref": "system:ステータス",
    "kr_name": "계수·대미지",
-   "jp_name": null,
+   "jp_name": "係数・ダメージ",
    "forbidden_names": [],
    "vocabulary_refs": [],
    "source": [
@@ -145,7 +145,7 @@
      "ref": "https://talesdb.xyz/calculator/damage/"
     }
    ],
-   "confidence": null,
+   "confidence": "single",
    "simulator_id": null,
    "calc_rule_ids": [
     "calculator:damage"
@@ -153,7 +153,7 @@
    "formula_refs": [
     "damage"
    ],
-   "note": "名称対応は未確定。labelは登録対象を識別する作業用名称であり、日本版正式名称ではない。"
+   "note": "日本版名称「係数・ダメージ」は2026-12-25にPixelWatch確認で確定した。公式確認済みとして扱わず、確度はsingleとする。韓国語原文は保持し、主表示はjp_nameを使う。"
   },
   {
    "stable_key": "calculator:hit",
@@ -162,7 +162,7 @@
    "status": "pending",
    "entity_ref": "system:ステータス",
    "kr_name": "명중",
-   "jp_name": null,
+   "jp_name": "命中",
    "forbidden_names": [],
    "vocabulary_refs": [],
    "source": [
@@ -171,7 +171,7 @@
      "ref": "https://talesdb.xyz/calculator/hit/"
     }
    ],
-   "confidence": null,
+   "confidence": "single",
    "simulator_id": null,
    "calc_rule_ids": [
     "calculator:hit"
@@ -180,7 +180,7 @@
     "hit-rate",
     "hit-point"
    ],
-   "note": "名称対応は未確定。labelは登録対象を識別する作業用名称であり、日本版正式名称ではない。"
+   "note": "日本版名称「命中」は2026-12-25にPixelWatch確認で確定した。公式確認済みとして扱わず、確度はsingleとする。韓国語原文は保持し、主表示はjp_nameを使う。"
   },
   {
    "stable_key": "calculator:onekill",
@@ -189,7 +189,7 @@
    "status": "pending",
    "entity_ref": null,
    "kr_name": "사냥터 1킬",
-   "jp_name": null,
+   "jp_name": "狩場1キル",
    "forbidden_names": [],
    "vocabulary_refs": [],
    "source": [
@@ -198,13 +198,13 @@
      "ref": "https://talesdb.xyz/calculator/onekill/"
     }
    ],
-   "confidence": null,
+   "confidence": "single",
    "simulator_id": null,
    "calc_rule_ids": [
     "calculator:onekill"
    ],
    "formula_refs": [],
-   "note": "名称対応は未確定。labelは登録対象を識別する作業用名称であり、日本版正式名称ではない。"
+   "note": "日本版名称「狩場1キル」は2026-12-25にPixelWatch確認で確定した。公式確認済みとして扱わず、確度はsingleとする。韓国語原文は保持し、主表示はjp_nameを使う。"
   },
   {
    "stable_key": "calculator:exp",
@@ -213,7 +213,7 @@
    "status": "pending",
    "entity_ref": null,
    "kr_name": "경험치 버프",
-   "jp_name": null,
+   "jp_name": "経験値バフ",
    "forbidden_names": [],
    "vocabulary_refs": [],
    "source": [
@@ -222,7 +222,7 @@
      "ref": "https://talesdb.xyz/calculator/exp/"
     }
    ],
-   "confidence": null,
+   "confidence": "single",
    "simulator_id": null,
    "calc_rule_ids": [
     "calculator:exp"
@@ -230,7 +230,7 @@
    "formula_refs": [
     "experience"
    ],
-   "note": "名称対応は未確定。labelは登録対象を識別する作業用名称であり、日本版正式名称ではない。"
+   "note": "日本版名称「経験値バフ」は2026-12-25にPixelWatch確認で確定した。公式確認済みとして扱わず、確度はsingleとする。韓国語原文は保持し、主表示はjp_nameを使う。"
   },
   {
    "stable_key": "calculator:rare",
@@ -239,7 +239,7 @@
    "status": "pending",
    "entity_ref": null,
    "kr_name": "레어 버프",
-   "jp_name": null,
+   "jp_name": "レアバフ",
    "forbidden_names": [],
    "vocabulary_refs": [],
    "source": [
@@ -248,7 +248,7 @@
      "ref": "https://talesdb.xyz/calculator/rare/"
     }
    ],
-   "confidence": null,
+   "confidence": "single",
    "simulator_id": null,
    "calc_rule_ids": [
     "calculator:rare"
@@ -256,7 +256,7 @@
    "formula_refs": [
     "rare-drop-rate"
    ],
-   "note": "名称対応は未確定。labelは登録対象を識別する作業用名称であり、日本版正式名称ではない。"
+   "note": "日本版名称「レアバフ」は2026-12-25にPixelWatch確認で確定した。公式確認済みとして扱わず、確度はsingleとする。韓国語原文は保持し、主表示はjp_nameを使う。"
   },
   {
    "stable_key": "simulator:redistribution",
@@ -265,7 +265,7 @@
    "status": "pending",
    "entity_ref": "system:ステータス",
    "kr_name": "재분배",
-   "jp_name": null,
+   "jp_name": "ステータス再配分",
    "forbidden_names": [],
    "vocabulary_refs": [
     "再振り"
@@ -276,13 +276,13 @@
      "ref": "https://talesdb.xyz/simulator/"
     }
    ],
-   "confidence": null,
+   "confidence": "single",
    "simulator_id": "redistribution",
    "calc_rule_ids": [
     "simulator:redistribution"
    ],
    "formula_refs": [],
-   "note": "名称対応は未確定。labelは登録対象を識別する作業用名称であり、日本版正式名称ではない。"
+   "note": "日本版名称「ステータス再配分」は2026-12-25にPixelWatch確認で確定した。公式確認済みとして扱わず、確度はsingleとする。韓国語原文は保持し、主表示はjp_nameを使う。"
   },
   {
    "stable_key": "simulator:avatar",
@@ -291,7 +291,7 @@
    "status": "deferred",
    "entity_ref": null,
    "kr_name": "아바타",
-   "jp_name": null,
+   "jp_name": "アバター",
    "forbidden_names": [],
    "vocabulary_refs": [],
    "source": [
@@ -300,16 +300,16 @@
      "ref": "https://talesdb.xyz/simulator/avatar/"
     }
    ],
-   "confidence": null,
+   "confidence": "single",
    "simulator_id": "avatar",
    "calc_rule_ids": [],
    "formula_refs": [],
-   "note": "アバター試着・関連DBは優先度低のため保留。今回の移植対象に含めない。"
+   "note": "日本版名称「アバター」は2026-12-25にPixelWatch確認で確定した。公式確認済みとして扱わず、確度はsingleとする。韓国語原文は保持し、主表示はjp_nameを使う。アバター試着・関連DBは優先度低のため保留し、今回の移植対象に含めない。"
   },
   {
    "stable_key": "simulator:encrypt",
    "kind": "simulator",
-   "label": "インクリプト",
+   "label": "インクリ",
    "status": "pending",
    "entity_ref": "system:インクリ",
    "kr_name": "인크립트",
@@ -339,7 +339,7 @@
   {
    "stable_key": "simulator:core",
    "kind": "simulator",
-   "label": "コア強化",
+   "label": "テシスコア強化",
    "status": "pending",
    "entity_ref": "system:テシスコア",
    "kr_name": "코어 강화",
@@ -371,7 +371,7 @@
    "status": "pending",
    "entity_ref": null,
    "kr_name": "신조 렐릭",
-   "jp_name": null,
+   "jp_name": "神鳥レリック",
    "forbidden_names": [],
    "vocabulary_refs": [
     "レリック"
@@ -382,13 +382,13 @@
      "ref": "https://talesdb.xyz/simulator/relic/"
     }
    ],
-   "confidence": null,
+   "confidence": "single",
    "simulator_id": "relic",
    "calc_rule_ids": [
     "simulator:relic"
    ],
    "formula_refs": [],
-   "note": "名称対応は未確定。labelは登録対象を識別する作業用名称であり、日本版正式名称ではない。"
+   "note": "日本版名称「神鳥レリック」は2026-12-25にPixelWatch確認で確定した。公式確認済みとして扱わず、確度はsingleとする。韓国語原文は保持し、主表示はjp_nameを使う。"
   },
   {
    "stable_key": "simulator:enhance",
@@ -479,7 +479,7 @@
    "status": "pending",
    "entity_ref": null,
    "kr_name": "에이라의 망치",
-   "jp_name": null,
+   "jp_name": "エイラのハンマー",
    "forbidden_names": [],
    "vocabulary_refs": [],
    "source": [
@@ -488,13 +488,13 @@
      "ref": "https://talesdb.xyz/simulator/hammer/"
     }
    ],
-   "confidence": null,
+   "confidence": "single",
    "simulator_id": "hammer",
    "calc_rule_ids": [
     "simulator:hammer"
    ],
    "formula_refs": [],
-   "note": "名称対応は未確定。labelは登録対象を識別する作業用名称であり、日本版正式名称ではない。"
+   "note": "日本版名称「エイラのハンマー」は2026-12-25にPixelWatch確認で確定した。公式確認済みとして扱わず、確度はsingleとする。韓国語原文は保持し、主表示はjp_nameを使う。"
   },
   {
    "stable_key": "simulator:kit",
@@ -503,7 +503,7 @@
    "status": "pending",
    "entity_ref": null,
    "kr_name": "뚜뚜 상자",
-   "jp_name": null,
+   "jp_name": "トゥートゥー箱",
    "forbidden_names": [],
    "vocabulary_refs": [],
    "source": [
@@ -512,13 +512,13 @@
      "ref": "https://talesdb.xyz/simulator/kit/"
     }
    ],
-   "confidence": null,
+   "confidence": "single",
    "simulator_id": "kit",
    "calc_rule_ids": [
     "simulator:kit"
    ],
    "formula_refs": [],
-   "note": "名称対応は未確定。labelは登録対象を識別する作業用名称であり、日本版正式名称ではない。"
+   "note": "日本版名称「トゥートゥー箱」は2026-12-25にPixelWatch確認で確定した。公式確認済みとして扱わず、確度はsingleとする。韓国語原文は保持し、主表示はjp_nameを使う。"
   },
   {
    "stable_key": "simulator:simstats",
@@ -527,7 +527,7 @@
    "status": "excluded",
    "entity_ref": null,
    "kr_name": "누적 확률",
-   "jp_name": null,
+   "jp_name": "累積確率",
    "forbidden_names": [],
    "vocabulary_refs": [],
    "source": [
@@ -536,11 +536,11 @@
      "ref": "https://talesdb.xyz/simulator/simstats/"
     }
    ],
-   "confidence": null,
+   "confidence": "single",
    "simulator_id": "simstats",
    "calc_rule_ids": [],
    "formula_refs": [],
-   "note": "このURLは全利用者の試行集計。個人記録の集計は取得・移植しない。一般式の累積確率計算はterm:cumulative-probabilityとして分離する。"
+   "note": "日本版名称「累積確率」は2026-12-25にPixelWatch確認で確定した。公式確認済みとして扱わず、確度はsingleとする。韓国語原文は保持し、主表示はjp_nameを使う。このURLは全利用者の試行集計であり、個人記録の集計は取得・移植しない。一般式の累積確率計算はterm:cumulative-probabilityとして分離する。"
   },
   {
    "stable_key": "term:siena-amplification",
@@ -595,7 +595,7 @@
   {
    "stable_key": "term:core-enhancement",
    "kind": "term",
-   "label": "テシスコアのコア強化",
+   "label": "テシスコア強化",
    "status": "pending",
    "entity_ref": "system:テシスコア",
    "kr_name": "코어 강화",
@@ -647,7 +647,7 @@
   {
    "stable_key": "term:encrypt",
    "kind": "term",
-   "label": "インクリプト",
+   "label": "インクリ",
    "status": "pending",
    "entity_ref": "system:インクリ",
    "kr_name": "인크립트",
@@ -679,7 +679,7 @@
    "status": "pending",
    "entity_ref": null,
    "kr_name": "상속서",
-   "jp_name": null,
+   "jp_name": "継承書",
    "forbidden_names": [],
    "vocabulary_refs": [
     "継承書"
@@ -690,11 +690,11 @@
      "ref": "https://talesdb.xyz/calculator/inherit/"
     }
    ],
-   "confidence": null,
+   "confidence": "single",
    "simulator_id": null,
    "calc_rule_ids": [],
    "formula_refs": [],
-   "note": "既存語彙の継承書→継承呪文書は日本側の検索文脈として参照する。韓国版の個別アイテムとの同一性は未確定。"
+   "note": "日本版名称「継承書」は2026-12-25にPixelWatch確認で確定した。公式確認済みとして扱わず、確度はsingleとする。韓国語原文は保持し、主表示はjp_nameを使う。既存語彙の継承書→継承呪文書は日本側の検索文脈として参照する。韓国版の個別アイテムとの同一性は、名称の確定とは分けて扱う。"
   },
   {
    "stable_key": "term:inherit-item",
@@ -703,7 +703,7 @@
    "status": "pending",
    "entity_ref": null,
    "kr_name": null,
-   "jp_name": null,
+   "jp_name": "継承書アイテム名",
    "forbidden_names": [],
    "vocabulary_refs": [],
    "source": [
@@ -712,11 +712,11 @@
      "ref": "https://talesdb.xyz/calculator/inherit/"
     }
    ],
-   "confidence": null,
+   "confidence": "single",
    "simulator_id": null,
    "calc_rule_ids": [],
    "formula_refs": [],
-   "note": "韓国版の個別アイテム原名・日本版正式名称とも未確認。既存記録の翻訳を正式名称として転記しない。"
+   "note": "日本版名称「継承書アイテム名」は2026-12-25にPixelWatch確認で確定した。公式確認済みとして扱わず、確度はsingleとする。韓国語原文は保持し、主表示はjp_nameを使う。韓国版の個別アイテム原名との対応は、名称の確定とは分けて扱う。"
   },
   {
    "stable_key": "term:hammer",
@@ -725,7 +725,7 @@
    "status": "pending",
    "entity_ref": null,
    "kr_name": "에이라의 망치",
-   "jp_name": null,
+   "jp_name": "エイラのハンマー",
    "forbidden_names": [],
    "vocabulary_refs": [],
    "source": [
@@ -734,11 +734,11 @@
      "ref": "https://talesdb.xyz/simulator/hammer/"
     }
    ],
-   "confidence": null,
+   "confidence": "single",
    "simulator_id": "hammer",
    "calc_rule_ids": [],
    "formula_refs": [],
-   "note": "名称対応は未確定。labelは登録対象を識別する作業用名称であり、日本版正式名称ではない。"
+   "note": "日本版名称「エイラのハンマー」は2026-12-25にPixelWatch確認で確定した。公式確認済みとして扱わず、確度はsingleとする。韓国語原文は保持し、主表示はjp_nameを使う。"
   },
   {
    "stable_key": "term:kit",
@@ -747,7 +747,7 @@
    "status": "pending",
    "entity_ref": null,
    "kr_name": "뚜뚜 상자",
-   "jp_name": null,
+   "jp_name": "トゥートゥー箱",
    "forbidden_names": [],
    "vocabulary_refs": [],
    "source": [
@@ -756,11 +756,11 @@
      "ref": "https://talesdb.xyz/simulator/kit/"
     }
    ],
-   "confidence": null,
+   "confidence": "single",
    "simulator_id": "kit",
    "calc_rule_ids": [],
    "formula_refs": [],
-   "note": "名称対応は未確定。labelは登録対象を識別する作業用名称であり、日本版正式名称ではない。"
+   "note": "日本版名称「トゥートゥー箱」は2026-12-25にPixelWatch確認で確定した。公式確認済みとして扱わず、確度はsingleとする。韓国語原文は保持し、主表示はjp_nameを使う。"
   },
   {
    "stable_key": "term:relic",
@@ -769,7 +769,7 @@
    "status": "pending",
    "entity_ref": null,
    "kr_name": "신조 렐릭",
-   "jp_name": null,
+   "jp_name": "神鳥レリック",
    "forbidden_names": [],
    "vocabulary_refs": [
     "レリック"
@@ -780,11 +780,11 @@
      "ref": "https://talesdb.xyz/simulator/relic/"
     }
    ],
-   "confidence": null,
+   "confidence": "single",
    "simulator_id": "relic",
    "calc_rule_ids": [],
    "formula_refs": [],
-   "note": "名称対応は未確定。labelは登録対象を識別する作業用名称であり、日本版正式名称ではない。"
+   "note": "日本版名称「神鳥レリック」は2026-12-25にPixelWatch確認で確定した。公式確認済みとして扱わず、確度はsingleとする。韓国語原文は保持し、主表示はjp_nameを使う。"
   },
   {
    "stable_key": "term:redistribution",
@@ -793,7 +793,7 @@
    "status": "pending",
    "entity_ref": "system:ステータス",
    "kr_name": "재분배",
-   "jp_name": null,
+   "jp_name": "ステータス再配分",
    "forbidden_names": [],
    "vocabulary_refs": [
     "再振り"
@@ -804,11 +804,11 @@
      "ref": "https://talesdb.xyz/simulator/"
     }
    ],
-   "confidence": null,
+   "confidence": "single",
    "simulator_id": "redistribution",
    "calc_rule_ids": [],
    "formula_refs": [],
-   "note": "名称対応は未確定。labelは登録対象を識別する作業用名称であり、日本版正式名称ではない。"
+   "note": "日本版名称「ステータス再配分」は2026-12-25にPixelWatch確認で確定した。公式確認済みとして扱わず、確度はsingleとする。韓国語原文は保持し、主表示はjp_nameを使う。"
   },
   {
    "stable_key": "term:weekly-seed-limit",
@@ -817,7 +817,7 @@
    "status": "pending",
    "entity_ref": null,
    "kr_name": "주간 시드 한도",
-   "jp_name": null,
+   "jp_name": "週間SEED上限",
    "forbidden_names": [],
    "vocabulary_refs": [],
    "source": [
@@ -826,11 +826,11 @@
      "ref": "context/talesdb-context-data.json"
     }
    ],
-   "confidence": null,
+   "confidence": "single",
    "simulator_id": null,
    "calc_rule_ids": [],
    "formula_refs": [],
-   "note": "名称対応は未確定。labelは登録対象を識別する作業用名称であり、日本版正式名称ではない。"
+   "note": "日本版名称「週間SEED上限」は2026-12-25にPixelWatch確認で確定した。公式確認済みとして扱わず、確度はsingleとする。韓国語原文は保持し、主表示はjp_nameを使う。"
   },
   {
    "stable_key": "term:combat-buff-limit",
@@ -839,7 +839,7 @@
    "status": "pending",
    "entity_ref": null,
    "kr_name": "전투 버프",
-   "jp_name": null,
+   "jp_name": "戦闘バフ上限",
    "forbidden_names": [],
    "vocabulary_refs": [],
    "source": [
@@ -848,11 +848,11 @@
      "ref": "context/talesdb-context-data.json"
     }
    ],
-   "confidence": null,
+   "confidence": "single",
    "simulator_id": null,
    "calc_rule_ids": [],
    "formula_refs": [],
-   "note": "名称対応は未確定。labelは登録対象を識別する作業用名称であり、日本版正式名称ではない。"
+   "note": "日本版名称「戦闘バフ上限」は2026-12-25にPixelWatch確認で確定した。公式確認済みとして扱わず、確度はsingleとする。韓国語原文は保持し、主表示はjp_nameを使う。"
   },
   {
    "stable_key": "term:hit",
@@ -861,7 +861,7 @@
    "status": "pending",
    "entity_ref": "system:ステータス",
    "kr_name": "명중",
-   "jp_name": null,
+   "jp_name": "命中",
    "forbidden_names": [],
    "vocabulary_refs": [],
    "source": [
@@ -870,11 +870,11 @@
      "ref": "https://talesdb.xyz/calculator/hit/"
     }
    ],
-   "confidence": null,
+   "confidence": "single",
    "simulator_id": null,
    "calc_rule_ids": [],
    "formula_refs": [],
-   "note": "名称対応は未確定。labelは登録対象を識別する作業用名称であり、日本版正式名称ではない。"
+   "note": "日本版名称「命中」は2026-12-25にPixelWatch確認で確定した。公式確認済みとして扱わず、確度はsingleとする。韓国語原文は保持し、主表示はjp_nameを使う。"
   },
   {
    "stable_key": "term:coefficient",
@@ -883,7 +883,7 @@
    "status": "pending",
    "entity_ref": "system:ステータス",
    "kr_name": null,
-   "jp_name": null,
+   "jp_name": "係数",
    "forbidden_names": [],
    "vocabulary_refs": [],
    "source": [
@@ -892,16 +892,16 @@
      "ref": "https://talesdb.xyz/calculator/damage/"
     }
    ],
-   "confidence": null,
+   "confidence": "single",
    "simulator_id": null,
    "calc_rule_ids": [],
    "formula_refs": [],
-   "note": "TalesDBでの係数は威力×クリティカル倍率で、打撃回数を含まない。既存の与ダメージ式・攻撃力係数とは同一視しない。日本版対応は未確定。"
+   "note": "日本版名称「係数」は2026-12-25にPixelWatch確認で確定した。公式確認済みとして扱わず、確度はsingleとする。韓国語原文は保持し、主表示はjp_nameを使う。TalesDBでの係数は威力×クリティカル倍率で、打撃回数を含まない。既存の与ダメージ式・攻撃力係数とは同一視しない。"
   },
   {
    "stable_key": "term:crown-jp",
    "kind": "term",
-   "label": "日本版クラウン",
+   "label": "クラウンシステム",
    "status": "pending",
    "entity_ref": null,
    "kr_name": null,
@@ -931,7 +931,7 @@
    "status": "pending",
    "entity_ref": null,
    "kr_name": "크라운",
-   "jp_name": null,
+   "jp_name": "韓国版クラウン段階制",
    "forbidden_names": [],
    "vocabulary_refs": [],
    "source": [
@@ -940,11 +940,11 @@
      "ref": "https://talesdb.xyz/info/crown/"
     }
    ],
-   "confidence": null,
+   "confidence": "single",
    "simulator_id": null,
    "calc_rule_ids": [],
    "formula_refs": [],
-   "note": "韓国版段階制の参考概念。日本版の評価・ランクと混同せず、主表示や日本版既定値には使わない。"
+   "note": "日本版名称「韓国版クラウン段階制」は2026-12-25にPixelWatch確認で確定した。公式確認済みとして扱わず、確度はsingleとする。韓国語原文は保持し、主表示はjp_nameを使う。韓国版段階制の参考概念。日本版の評価・ランクと混同せず、日本版の既定値には使わない。"
   },
   {
    "stable_key": "term:cumulative-probability",
@@ -953,7 +953,7 @@
    "status": "pending",
    "entity_ref": null,
    "kr_name": null,
-   "jp_name": null,
+   "jp_name": "累積確率の一般式",
    "forbidden_names": [],
    "vocabulary_refs": [],
    "source": [
@@ -962,13 +962,13 @@
      "ref": "context/talesdb-context-data.json"
     }
    ],
-   "confidence": null,
+   "confidence": "single",
    "simulator_id": null,
    "calc_rule_ids": [
     "term:cumulative-probability"
    ],
    "formula_refs": [],
-   "note": "一般式による累積確率計算の登録枠。全利用者集計と分離し、今回式・規則・計算処理は実装しない。"
+   "note": "日本版名称「累積確率の一般式」は2026-12-25にPixelWatch確認で確定した。公式確認済みとして扱わず、確度はsingleとする。韓国語原文は保持し、主表示はjp_nameを使う。一般式による累積確率計算の登録枠。全利用者集計と分離する。"
   }
  ]
 }
