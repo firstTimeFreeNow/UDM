@@ -65,12 +65,20 @@ export type BffSection = {
   blocks: BffBlock[];
 };
 
+export type BffSimulatorGuidance = {
+  ruleId: string;
+  simulatorId: string;
+  failureBehavior?: string;
+  failureStatement?: string;
+};
+
 export type BffViewResponse = {
   datasetVersion?: string;
   entity: BffEntityRef;
   sections: BffSection[];
   related: BffRelated[];
   sources: BffSource[];
+  simulatorGuidance: BffSimulatorGuidance[];
 };
 
 export type BffMissingInput = {

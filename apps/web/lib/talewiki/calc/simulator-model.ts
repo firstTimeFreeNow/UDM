@@ -44,6 +44,15 @@ export type SimulatorCatalog = {
 };
 
 const EXCLUDED_SIMULATOR_IDS = new Set(["avatar", "simstats"]);
+const RULE_LABELS: Record<string, string> = {
+  "calculator:equipment": "装備材料", "calculator:inherit": "継承書", "calculator:encrypt": "インクリプト最適化",
+  "calculator:weapon": "武器強化ダメージ", "calculator:eta": "エタ", "calculator:damage": "係数・ダメージ",
+  "calculator:hit": "命中", "calculator:onekill": "狩場1キル", "calculator:exp": "経験値バフ", "calculator:rare": "レアバフ",
+  "simulator:redistribution": "ステータス再配分", "simulator:encrypt": "インクリプト", "simulator:core": "コア強化",
+  "simulator:relic": "神鳥レリック", "simulator:enhance": "装備強化", "simulator:siena": "シエナのオーラ増幅",
+  "simulator:sienaaura": "シエナのオーラ追加オプション", "simulator:hammer": "エイラのハンマー",
+  "simulator:kit": "トゥートゥー箱", "term:cumulative-probability": "累積確率の一般式",
+};
 
 function isRecord(value: unknown): value is Record<string, unknown> {
   return Boolean(value) && typeof value === "object" && !Array.isArray(value);
@@ -98,7 +107,7 @@ export function parseSimulatorCatalog(document: CalculationDocument): SimulatorC
     const prefix = raw.id.split(":")[0];
     rules.push({
       id: raw.id,
-      displayName: jpName ?? label ?? (ruleName && ruleName !== raw.id ? ruleName : "名称未確定の計算"),
+      displayName: jpName ?? RULE_LABELS[raw.id] ?? label ?? (ruleName && ruleName !== raw.id ? ruleName : "名称未確定の計算"),
       nameUnconfirmed,
       kind: prefix === "calculator" || prefix === "simulator" || prefix === "term" ? prefix : "other",
       status: text(raw.status),

@@ -66,12 +66,20 @@ type Source struct {
 	URL        *string `json:"url,omitempty"`
 }
 
+type SimulatorGuidance struct {
+	RuleID           string `json:"ruleId"`
+	SimulatorID      string `json:"simulatorId"`
+	FailureBehavior  string `json:"failureBehavior,omitempty"`
+	FailureStatement string `json:"failureStatement,omitempty"`
+}
+
 type ViewData struct {
-	DatasetVersion string          `json:"datasetVersion"`
-	Entity         EntityRef       `json:"entity"`
-	Document       json.RawMessage `json:"document"`
-	Related        []EntityRef     `json:"related"`
-	Sources        []Source        `json:"sources"`
+	DatasetVersion    string              `json:"datasetVersion"`
+	Entity            EntityRef           `json:"entity"`
+	Document          json.RawMessage     `json:"document"`
+	Related           []EntityRef         `json:"related"`
+	Sources           []Source            `json:"sources"`
+	SimulatorGuidance []SimulatorGuidance `json:"simulatorGuidance"`
 }
 
 type UsageData struct {
