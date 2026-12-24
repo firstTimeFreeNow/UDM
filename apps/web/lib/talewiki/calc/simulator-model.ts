@@ -1,4 +1,4 @@
-import type { CalculationDocument, CalculationResult } from "../../../lib/talewiki/calc/engine.ts";
+import type { CalculationDocument, CalculationResult } from "./engine.ts";
 
 /**
  * Display metadata read from the verified calculation document.

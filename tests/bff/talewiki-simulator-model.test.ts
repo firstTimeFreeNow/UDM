@@ -7,7 +7,7 @@ import {
   parseSimulatorCatalog,
   resultReasonLines,
   unsupportedInputs,
-} from "../../apps/web/components/talewiki/calc/simulator-model.ts";
+} from "../../apps/web/lib/talewiki/calc/simulator-model.ts";
 
 const document = JSON.parse(execFileSync("python3", ["tests/talewiki/calculation_fixture.py"], { encoding: "utf8" }));
 const catalog = parseSimulatorCatalog(document);

@@ -13,7 +13,7 @@ import {
   unsupportedInputs,
   type SimulatorCatalog,
   type SimulatorRule,
-} from "./simulator-model.ts";
+} from "../../../lib/talewiki/calc/simulator-model.ts";
 import styles from "./simulator.module.css";
 
 type LoadState =
