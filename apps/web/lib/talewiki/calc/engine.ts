@@ -1,4 +1,6 @@
-/** Pure interpretation of shared declarations; no feature IDs or numeric game values. */
+/** Pure interpretation of shared declarations; no feature IDs or numeric game
+ * values. Random trials use only a caller-supplied seed and the deterministic
+ * PRNG below, so the same definition, inputs and seed reproduce the summary. */
 export type CalculationDocument = { schema_version: number; version: string; sha256: string; payload: string };
 /** Resolved canonical item context; do not derive this from model output. */
 export type CalculationEquipment = { slot: string; level: number };
@@ -8,6 +10,52 @@ type Rule = { id: string; status: string; blocked_reasons: string[]; assumption:
 type Parameter = { id: string; rule_id: string; region: string; status: string; confidence: string; field_confidence: Record<string, string | null>; values: Record<string, unknown> };
 type Payload = { registry: unknown[]; rules: Rule[]; parameter_sets: Parameter[]; formulas: unknown[] };
 export type CalculationResult = { status: "ok" | "blocked" | "invalid_input" | "unavailable"; rule_id: string; version: string; sha256: string; outputs: Record<string, unknown>; reasons: string[] };
+/** Initial, adjustable random-trial caps. They are separate constants so the
+ * chat and simulator surfaces can be tuned independently after measurement;
+ * neither value is a measured optimum. Keep in sync with calculation.go. */
+export const CHAT_RANDOM_TRIAL_LIMIT = 10000;
+export const SIMULATOR_RANDOM_TRIAL_LIMIT = 10000;
+export type RandomTrialSurface = "chat" | "simulator";
+export type RandomTrialOptions = { surface: RandomTrialSurface; trials: number; seed: string; equipment?: CalculationEquipment };
+export type RandomTrialTheoretical = {
+  /** Per-trial probability (bernoulli rules only), half_up to 6 digits. */
+  probability?: string;
+  /** trials x probability (bernoulli rules only), half_up to 6 digits. */
+  expected_successes?: string;
+  /** Probability of at least one success in `trials` draws, 6 digits. */
+  cumulative_probability?: string;
+  /** Bernoulli: expected draws to the first success. Level transition:
+   * expected attempts to reach the target. Half_up to 2 digits, or infinity
+   * when the bernoulli probability is 0. */
+  expected_trials?: string | { kind: "infinity" };
+  /** Per-stage probabilities in order (level-transition rules only). */
+  stage_probabilities?: string[];
+};
+export type RandomTrialResult = {
+  status: CalculationResult["status"]; rule_id: string; version: string; sha256: string;
+  /** Only Japanese parameters are ever loaded; there is no Korean-reference mode. */
+  region: "jp";
+  kind: "bernoulli" | "level_transition" | null;
+  /** Normalized unsigned 64-bit decimal seed actually used. */
+  seed: string;
+  requested_trials: number;
+  /** Draws actually executed. Level transitions stop early at the target. */
+  trials: number;
+  /** Bernoulli: successful draws. Level transition: stages advanced. */
+  successes: number;
+  /** Bernoulli: the requested draws all ran. Level transition: target reached. */
+  completed: boolean;
+  theoretical: RandomTrialTheoretical;
+  reasons: string[];
+};
+export type CalculationEngine = {
+  (ruleId: string, inputs: Record<string, unknown>, equipment?: CalculationEquipment): CalculationResult;
+  /** Summary only; never returns the individual draws. */
+  runRandomTrials(ruleId: string, inputs: Record<string, unknown>, options: RandomTrialOptions): RandomTrialResult;
+  /** Ready rules whose probability this engine can derive. Inputs and
+   * equipment context are still validated by runRandomTrials itself. */
+  supportsRandomTrials(ruleId: string): boolean;
+};
 const ZERO = BigInt(0), ONE = BigInt(1), TEN = BigInt(10);
 type Rational = [bigint, bigint];
 type Cumulative = { probability: Rational; trials: number };
@@ -24,11 +72,16 @@ function rational(value: number | string): Rational {
 function gcd(a: bigint, b: bigint): bigint { while (b !== ZERO) [a, b] = [b, a % b]; return a < ZERO ? -a : a; }
 function add(a: Rational, b: Rational): Rational { const n = a[0]*b[1]+b[0]*a[1], d=a[1]*b[1], g=gcd(n,d); return [n/g,d/g]; }
 function format(value: Rational, digits: number): string {
-  const scale = TEN ** BigInt(digits), n = value[0] * scale;
-  if (n < ZERO || value[1] <= ZERO) throw Error("negative/nonfinite result");
+  // Negative results are legitimate (e.g. a hit value below zero). Round the
+  // magnitude half-up and reapply the sign, matching Go big.Rat.FloatString
+  // (half away from zero, sign kept even when the magnitude rounds to zero),
+  // so both engines print the same string.
+  if (value[1] <= ZERO) throw Error("nonfinite result");
+  const scale = TEN ** BigInt(digits), n = (value[0] < ZERO ? -value[0] : value[0]) * scale;
   const rounded = n / value[1] + ((n % value[1]) * BigInt(2) >= value[1] ? ONE : ZERO);
   const text = rounded.toString().padStart(digits + 1, "0");
-  return digits ? text.slice(0, -digits) + "." + text.slice(-digits) : text;
+  const body = digits ? text.slice(0, -digits) + "." + text.slice(-digits) : text;
+  return value[0] < ZERO ? "-" + body : body;
 }
 /** Round only when rigorous bounds agree. All operands use their decimal
  * representation, as in the other methods; binary floating point never decides
@@ -76,10 +129,36 @@ function resolve(reference: unknown, inputs: Record<string, unknown>): number {
   return numeric(inputs[ref.slice(6)]);
 }
 const supported = new Set(["table_lookup", "level_transition", "cumulative_probability", "expectation", "encrypt_probability", "exclusive_draw", "buff_composition", "linear_expression"]);
+const randomTrialMethods = new Set(["cumulative_probability", "expectation", "encrypt_probability", "exclusive_draw", "level_transition"]);
+type TrialSpec =
+  | { kind: "bernoulli"; probability: Rational }
+  | { kind: "level_transition"; probabilities: Rational[]; expectedTrials: Rational };
+const UINT64_MASK = (ONE << BigInt(64)) - ONE;
+/** splitmix64. Identical arithmetic in calculation.go (uint64 overflow there,
+ * explicit masking here); seed 0 yields 0xe220a8397b1dcdaf first. */
+function splitmix64(seed: bigint): () => bigint {
+  let state = seed & UINT64_MASK;
+  return () => {
+    state = (state + BigInt("0x9e3779b97f4a7c15")) & UINT64_MASK;
+    let z = state;
+    z = ((z ^ (z >> BigInt(30))) * BigInt("0xbf58476d1ce4e5b9")) & UINT64_MASK;
+    z = ((z ^ (z >> BigInt(27))) * BigInt("0x94d049bb133111eb")) & UINT64_MASK;
+    return (z ^ (z >> BigInt(31))) & UINT64_MASK;
+  };
+}
+function parseSeed(seed: unknown): bigint | null {
+  if (typeof seed !== "string" || !/^\d+$/.test(seed)) return null;
+  const value = BigInt(seed);
+  return value <= UINT64_MASK ? value : null;
+}
+/** Exact success test without floating point: draw/2^64 < n/d. */
+function drawSucceeds(draw: bigint, [n, d]: Rational): boolean {
+  return draw * d < n * (ONE << BigInt(64));
+}
 
 /** Create only after the loader has checked payload SHA-256. Kept separately so
  * pure tests and the engine have no dependency on fetch, crypto or the clock. */
-export function createCalculationEngine(document: CalculationDocument): (ruleId: string, inputs: Record<string, unknown>, equipment?: CalculationEquipment) => CalculationResult {
+export function createCalculationEngine(document: CalculationDocument): CalculationEngine {
   if (document.schema_version !== 1 || !document.version || !/^[a-f0-9]{64}$/.test(document.sha256)) throw Error("invalid definitions");
   const payload = JSON.parse(document.payload) as Payload;
   if (!Array.isArray(payload.rules) || !payload.rules.length || !Array.isArray(payload.parameter_sets)) throw Error("empty definitions");
@@ -93,11 +172,24 @@ export function createCalculationEngine(document: CalculationDocument): (ruleId:
     if (rules.has(rule.id) || !["ready", "blocked"].includes(rule.status) || Boolean(rule.blocked_reasons.length) !== (rule.status === "blocked")) throw Error("invalid rule");
     rules.set(rule.id, rule);
   }
-  return (ruleId, inputs, equipment) => {
+  const calculate = (ruleId: string, inputs: Record<string, unknown>, equipment?: CalculationEquipment): { result: CalculationResult; spec: TrialSpec | null } => {
     const result: CalculationResult = { status: "unavailable", rule_id: ruleId, version: document.version, sha256: document.sha256, outputs: {}, reasons: [] };
+    // Probability derived while computing the theoretical outputs, reused by
+    // runRandomTrials so trials never re-derive it by a second path. A rule
+    // whose methods disagree on the probability gets no spec (trials blocked)
+    // without affecting the theoretical result.
+    let spec: TrialSpec | null = null;
+    let specConflict = false;
+    const recordSpec = (next: TrialSpec) => {
+      if (specConflict) return;
+      if (!spec) { spec = next; return; }
+      const same = spec.kind === "bernoulli" && next.kind === "bernoulli" &&
+        spec.probability[0] * next.probability[1] === next.probability[0] * spec.probability[1];
+      if (!same) { spec = null; specConflict = true; }
+    };
     const rule = rules.get(ruleId);
-    if (!rule) { result.reasons = ["unknown_rule"]; return result; }
-    if (rule.status !== "ready") { result.status = "blocked"; result.reasons = [...rule.blocked_reasons]; return result; }
+    if (!rule) { result.reasons = ["unknown_rule"]; return { result, spec }; }
+    if (rule.status !== "ready") { result.status = "blocked"; result.reasons = [...rule.blocked_reasons]; return { result, spec }; }
     try {
       object(inputs);
       const allowed = new Set(rule.inputs.map(p => p.name));
@@ -121,7 +213,7 @@ export function createCalculationEngine(document: CalculationDocument): (ruleId:
           if (resolve(p.condition.left, inputs) > resolve(p.condition.right, inputs)) throw Error("reversed_range");
         } else if (!["independent_constant_probability", "mode_applicability", "same_block_exclusive", "definition", "empty_repeated"].includes(p.condition.type)) throw Error("unknown_premise");
       }
-    } catch { result.status = "invalid_input"; result.reasons = ["invalid_input"]; return result; }
+    } catch { result.status = "invalid_input"; result.reasons = ["invalid_input"]; return { result, spec }; }
     try {
       // Missing context fails closed even for callers outside the chat UI.
       const equipmentParameters = rule.methods.flatMap(m => m.parameter_refs.map(ref => parameters.get(ref)))
@@ -132,7 +224,7 @@ export function createCalculationEngine(document: CalculationDocument): (ruleId:
         else if (!["武器", "鎧"].includes(equipment.slot)) reason = "equipment_not_supported";
         else if (!Number.isSafeInteger(equipment.level) || equipment.level <= 0) reason = "equipment_required";
         else if (equipmentParameters.some(p => !Number.isSafeInteger(p!.values.equipment_level) || Number(p!.values.equipment_level) <= 0 || p!.values.equipment_level !== equipment.level)) reason = "equipment_level_unavailable";
-        if (reason) { result.status = "blocked"; result.reasons = [reason]; return result; }
+        if (reason) { result.status = "blocked"; result.reasons = [reason]; return { result, spec }; }
       }
       if (rule.assumption || !rule.methods.length || !rule.prerequisites.length) throw Error("unknown_premise");
       const outputs = new Map<string, Rational | Cumulative | Map<string, Rational> | "infinity">();
@@ -147,6 +239,7 @@ export function createCalculationEngine(document: CalculationDocument): (ruleId:
           if (method.parameter_refs.length) throw Error("invalid_probability_method");
           const p = resolve(b.probability, inputs);
           if (p < 0 || p > 1) throw Error("invalid_probability");
+          recordSpec({ kind: "bernoulli", probability: rational(p) });
           if (method.type === "expectation") {
             if (b.distribution !== "geometric" || b.zero_probability !== "infinity") throw Error("unsupported_expectation");
             const [n,d] = rational(p); outputs.set(text(b.output), p === 0 ? "infinity" : [d,n]);
@@ -179,6 +272,8 @@ export function createCalculationEngine(document: CalculationDocument): (ruleId:
             const row = rows.filter(r => numeric(r.stage) <= successes).at(-1);
             if (!row) throw Error("uncovered_stage");
             const probability = rational(text(row.probability));
+            if (probability[0] <= ZERO || probability[0] > probability[1]) throw Error("invalid_probability");
+            recordSpec({ kind: "bernoulli", probability });
             const trials = resolve(b.trials, inputs);
             if (!Number.isSafeInteger(trials) || trials < 0) throw Error("invalid_trials");
             const names = b.outputs as string[];
@@ -193,6 +288,8 @@ export function createCalculationEngine(document: CalculationDocument): (ruleId:
             if (!rows.length) throw Error("unknown_option");
             let probability: Rational = [ZERO, ONE];
             for (const row of rows) probability = add(probability, rational(text(row.probability)));
+            if (probability[0] <= ZERO || probability[0] > probability[1]) throw Error("invalid_probability");
+            recordSpec({ kind: "bernoulli", probability });
             const trials = resolve(b.trials, inputs);
             if (!Number.isSafeInteger(trials) || trials < 0) throw Error("invalid_trials");
             const names = b.outputs as string[];
@@ -209,9 +306,14 @@ export function createCalculationEngine(document: CalculationDocument): (ruleId:
               const found = blocks.flatMap(block => block.buffs.filter(buff => buff.name === name).map(buff => ({block: block.block, buff})));
               if (found.length !== 1 || usedBlocks.has(found[0].block)) throw Error("buff_conflict_or_unknown");
               usedBlocks.add(found[0].block);
+              // add_percent is a validated non-negative integer; keep the
+              // multiplier an exact rational (100 + total) / 100 instead of
+              // routing it through binary floating point.
+              if (!Number.isSafeInteger(found[0].buff.add_percent) || found[0].buff.add_percent < 0) throw Error("invalid_buff_percent");
               total += found[0].buff.add_percent;
+              if (!Number.isSafeInteger(total)) throw Error("invalid_buff_percent");
             }
-            outputs.set(text(b.output), rational(String(1 + total / 100)));
+            outputs.set(text(b.output), [BigInt(100 + total), BigInt(100)]);
           }
         } else {
           if (method.parameter_refs.length !== 1) throw Error("invalid_table");
@@ -247,9 +349,11 @@ export function createCalculationEngine(document: CalculationDocument): (ruleId:
             const costSelector = b.cost_transform_by_input as {input: string; transforms: string[]} | undefined;
             const costTransform = costSelector ? costSelector.transforms[resolve(costSelector.input, inputs)] : "none";
             if (!probField || !["none", "floor_half"].includes(costTransform)) throw Error("invalid_selector");
+            const stageProbabilities: Rational[] = [];
             for (const row of selected) {
               const probability = text(row[probField]), [n,d] = rational(probability);
               if (n <= ZERO || n > d) throw Error("invalid_probability");
+              stageProbabilities.push([n, d]);
               outputs.set(attempts,add(outputs.get(attempts) as Rational,[d,n]));
               for (const [name,field] of Object.entries(costs)) {
                 let cost = numeric(row[text(field)]);
@@ -258,6 +362,7 @@ export function createCalculationEngine(document: CalculationDocument): (ruleId:
                 outputs.set(name,add(outputs.get(name) as Rational,[BigInt(cost)*d,n]));
               }
             }
+            recordSpec({ kind: "level_transition", probabilities: stageProbabilities, expectedTrials: outputs.get(attempts) as Rational });
           }
         }
       }
@@ -274,7 +379,66 @@ export function createCalculationEngine(document: CalculationDocument): (ruleId:
         return [port.name,format(value,rounding.digits)];
       });
       result.outputs = Object.fromEntries(formatted); result.status = "ok";
-    } catch { result.status = "blocked"; result.outputs = {}; result.reasons = ["unsupported_or_unverified_definition"]; }
-    return result;
+    } catch { result.status = "blocked"; result.outputs = {}; result.reasons = ["unsupported_or_unverified_definition"]; spec = null; }
+    return { result, spec };
   };
+  const engine = ((ruleId: string, inputs: Record<string, unknown>, equipment?: CalculationEquipment) =>
+    calculate(ruleId, inputs, equipment).result) as CalculationEngine;
+  engine.supportsRandomTrials = (ruleId) => {
+    const rule = rules.get(ruleId);
+    return Boolean(rule && rule.status === "ready" && rule.methods.length &&
+      rule.methods.every(method => randomTrialMethods.has(method.type)));
+  };
+  engine.runRandomTrials = (ruleId, inputs, options) => {
+    const summary: RandomTrialResult = {
+      status: "unavailable", rule_id: ruleId, version: document.version, sha256: document.sha256,
+      region: "jp", kind: null, seed: typeof options?.seed === "string" ? options.seed : "",
+      requested_trials: Number.isSafeInteger(options?.trials) ? options.trials : 0,
+      trials: 0, successes: 0, completed: false, theoretical: {}, reasons: [],
+    };
+    const rule = rules.get(ruleId);
+    if (!rule) { summary.reasons = ["unknown_rule"]; return summary; }
+    if (rule.status !== "ready") { summary.status = "blocked"; summary.reasons = [...rule.blocked_reasons]; return summary; }
+    const limit = options?.surface === "chat" ? CHAT_RANDOM_TRIAL_LIMIT
+      : options?.surface === "simulator" ? SIMULATOR_RANDOM_TRIAL_LIMIT : null;
+    const seed = parseSeed(options?.seed);
+    if (limit === null || seed === null || !Number.isSafeInteger(options.trials) ||
+        options.trials < 1 || options.trials > limit) {
+      summary.status = "invalid_input"; summary.reasons = ["invalid_input"]; return summary;
+    }
+    summary.seed = seed.toString();
+    const { result, spec } = calculate(ruleId, inputs, options.equipment);
+    if (result.status !== "ok") { summary.status = result.status; summary.reasons = [...result.reasons]; return summary; }
+    if (!spec) { summary.status = "blocked"; summary.reasons = ["random_trials_not_supported"]; return summary; }
+    const next = splitmix64(seed);
+    summary.kind = spec.kind;
+    if (spec.kind === "bernoulli") {
+      const [n, d] = spec.probability;
+      for (let i = 0; i < options.trials; i++) if (drawSucceeds(next(), spec.probability)) summary.successes++;
+      summary.trials = options.trials;
+      summary.completed = true;
+      summary.theoretical = {
+        probability: format(spec.probability, 6),
+        expected_successes: format([n * BigInt(options.trials), d], 6),
+        cumulative_probability: formatCumulative({ probability: spec.probability, trials: options.trials }, 6),
+        expected_trials: n === ZERO ? { kind: "infinity" } : format([d, n], 2),
+      };
+    } else {
+      // Failure retains the stage (already enforced for the theoretical
+      // result); a success advances one stage. Stop as soon as the target
+      // stage is reached, so `trials` can be below the requested budget.
+      while (summary.trials < options.trials && summary.successes < spec.probabilities.length) {
+        summary.trials++;
+        if (drawSucceeds(next(), spec.probabilities[summary.successes])) summary.successes++;
+      }
+      summary.completed = summary.successes === spec.probabilities.length;
+      summary.theoretical = {
+        expected_trials: format(spec.expectedTrials, 2),
+        stage_probabilities: spec.probabilities.map(probability => format(probability, 6)),
+      };
+    }
+    summary.status = "ok";
+    return summary;
+  };
+  return engine;
 }

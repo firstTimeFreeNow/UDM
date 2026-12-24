@@ -2,7 +2,12 @@
 
 import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
-import { createCalculationEngine, type CalculationResult } from "../../../lib/talewiki/calc/engine.ts";
+import {
+  createCalculationEngine,
+  SIMULATOR_RANDOM_TRIAL_LIMIT,
+  type CalculationResult,
+  type RandomTrialResult,
+} from "../../../lib/talewiki/calc/engine.ts";
 import { loadCalculationDocument } from "../../../lib/talewiki/calc/loader.ts";
 import {
   coerceInputs,
@@ -10,6 +15,7 @@ import {
   needsEquipmentContext,
   parseSimulatorCatalog,
   portLabel,
+  randomTrialReasonLines,
   resultReasonLines,
   unitLabel,
   unsupportedInputs,
@@ -40,6 +46,10 @@ export default function SimulatorWorkspace() {
   const [result, setResult] = useState<CalculationResult | null>(null);
   const [equipmentSlot, setEquipmentSlot] = useState("");
   const [equipmentLevel, setEquipmentLevel] = useState("");
+  const [trialCount, setTrialCount] = useState("1000");
+  const [trialSeed, setTrialSeed] = useState("1");
+  const [trialResult, setTrialResult] = useState<RandomTrialResult | null>(null);
+  const [trialError, setTrialError] = useState("");
 
   useEffect(() => {
     let cancelled = false;
@@ -84,6 +94,8 @@ export default function SimulatorWorkspace() {
     setRawInputs({});
     setFieldErrors({});
     setResult(null);
+    setTrialResult(null);
+    setTrialError("");
     setEquipmentSlot("");
     setEquipmentLevel("");
     setSidebarOpen(false);
@@ -106,6 +118,48 @@ export default function SimulatorWorkspace() {
         ? { slot: equipmentSlot, level: Number(equipmentLevel) }
         : undefined;
     setResult(state.calculate(rule.id, coerced.values, equipment));
+  }
+
+  function runTrials() {
+    if (state.kind !== "ready" || !rule) return;
+    const trials = Number(trialCount);
+    if (!Number.isSafeInteger(trials) || trials < 1 || trials > SIMULATOR_RANDOM_TRIAL_LIMIT) {
+      setTrialError(`試行回数は1〜${SIMULATOR_RANDOM_TRIAL_LIMIT.toLocaleString()}回の整数で入力してください。`);
+      setTrialResult(null);
+      return;
+    }
+    const seed = trialSeed.trim();
+    if (!/^\d+$/.test(seed) || BigInt(seed) > BigInt("18446744073709551615")) {
+      setTrialError("種は0〜18446744073709551615の整数で入力してください。同じ種では同じ結果を再現できます。");
+      setTrialResult(null);
+      return;
+    }
+    // Rules that also take a theoretical trial_count reuse the random-trial
+    // count when that field is blank, so one count drives both summaries.
+    const raw = { ...rawInputs };
+    if (rule.inputs.some((port) => port.name === "trial_count") && !raw.trial_count?.trim()) {
+      raw.trial_count = String(trials);
+    }
+    const coerced = coerceInputs(rule, raw);
+    if (!coerced.ok) {
+      setFieldErrors(coerced.errors);
+      setTrialResult(null);
+      return;
+    }
+    setFieldErrors({});
+    setTrialError("");
+    const equipment =
+      equipmentSlot && equipmentLevel
+        ? { slot: equipmentSlot, level: Number(equipmentLevel) }
+        : undefined;
+    setTrialResult(
+      state.calculate.runRandomTrials(rule.id, coerced.values, {
+        surface: "simulator",
+        trials,
+        seed,
+        equipment,
+      }),
+    );
   }
 
   if (state.kind === "loading") return <main className={styles.container}><p>計算定義を読み込んでいます。</p></main>;
@@ -225,7 +279,7 @@ export default function SimulatorWorkspace() {
                         max={port.range?.max ?? undefined}
                         required={port.required}
                         value={rawInputs[port.name] ?? ""}
-                        onChange={(event) => { setResult(null); setRawInputs((current) => ({ ...current, [port.name]: event.target.value })); }}
+                        onChange={(event) => { setResult(null); setTrialResult(null); setRawInputs((current) => ({ ...current, [port.name]: event.target.value })); }}
                         aria-invalid={Boolean(fieldErrors[port.name])}
                       />
                       {fieldErrors[port.name] ? <span className={styles.error}>{fieldErrors[port.name]}</span> : null}
@@ -236,11 +290,11 @@ export default function SimulatorWorkspace() {
                     <>
                       <label className={styles.field}>
                         <span>対象装備の部位 ※必須</span>
-                        <input value={equipmentSlot} onChange={(event) => { setResult(null); setEquipmentSlot(event.target.value); }} required />
+                        <input value={equipmentSlot} onChange={(event) => { setResult(null); setTrialResult(null); setEquipmentSlot(event.target.value); }} required />
                       </label>
                       <label className={styles.field}>
                         <span>対象装備のレベル ※必須</span>
-                        <input inputMode="numeric" step={1} min={1} value={equipmentLevel} onChange={(event) => { setResult(null); setEquipmentLevel(event.target.value); }} required />
+                        <input inputMode="numeric" step={1} min={1} value={equipmentLevel} onChange={(event) => { setResult(null); setTrialResult(null); setEquipmentLevel(event.target.value); }} required />
                       </label>
                     </>
                   ) : null}
@@ -270,6 +324,115 @@ export default function SimulatorWorkspace() {
                     </ul>
                   </div>
                 )
+              ) : null}
+
+              {!blocked && !unsupported.length && rule.randomTrialsSupported ? (
+                <section className={styles.result} aria-label="乱数試行">
+                  <h3>乱数試行</h3>
+                  <p>
+                    日本版の値のみで試行します。韓国参考値モードはなく、韓国参考値は理論値の計算にも乱数試行にも使いません。
+                  </p>
+                  <p className={styles.meta}>
+                    試行結果は確率そのものではありません。成功回数は試行ごとにばらつくため、理論値と並べて確認してください。
+                    同じ入力・同じ種では同じ結果を再現できます。段階遷移の規則では失敗時に段階を維持し、
+                    目標到達で終了するため、実行回数が指定より少なくなる場合があります。
+                    1回あたりの上限は{SIMULATOR_RANDOM_TRIAL_LIMIT.toLocaleString()}回です（調整可能な初期値）。
+                    {rule.inputs.some((port) => port.name === "trial_count")
+                      ? "上の「試行回数」が空欄の場合は、乱数試行の回数を理論値の試行回数にも使います。"
+                      : ""}
+                  </p>
+                  <form
+                    onSubmit={(event) => {
+                      event.preventDefault();
+                      runTrials();
+                    }}
+                  >
+                    <label className={styles.field}>
+                      <span>試行回数（1〜{SIMULATOR_RANDOM_TRIAL_LIMIT.toLocaleString()}回） ※必須</span>
+                      <input
+                        inputMode="numeric"
+                        step={1}
+                        min={1}
+                        max={SIMULATOR_RANDOM_TRIAL_LIMIT}
+                        required
+                        value={trialCount}
+                        onChange={(event) => { setTrialResult(null); setTrialCount(event.target.value); }}
+                      />
+                    </label>
+                    <label className={styles.field}>
+                      <span>種（0以上の整数。同じ種で再現可能） ※必須</span>
+                      <input
+                        inputMode="numeric"
+                        required
+                        value={trialSeed}
+                        onChange={(event) => { setTrialResult(null); setTrialSeed(event.target.value); }}
+                      />
+                    </label>
+                    {trialError ? <p className={styles.error}>{trialError}</p> : null}
+                    <button type="submit" className={styles.submit}>乱数試行する</button>
+                  </form>
+                  {trialResult ? (
+                    trialResult.status === "ok" ? (
+                      <div>
+                        <h4>試行結果（要約）</h4>
+                        <dl>
+                          <div>
+                            <dt>{trialResult.kind === "level_transition" ? "進んだ段階数" : "成功回数"}</dt>
+                            <dd>{trialResult.successes.toLocaleString()}回</dd>
+                          </div>
+                          <div>
+                            <dt>試行回数（実行／指定）</dt>
+                            <dd>{trialResult.trials.toLocaleString()}回／{trialResult.requested_trials.toLocaleString()}回</dd>
+                          </div>
+                          {trialResult.kind === "level_transition" ? (
+                            <div>
+                              <dt>目標到達</dt>
+                              <dd>{trialResult.completed ? "到達" : "未到達"}</dd>
+                            </div>
+                          ) : null}
+                          <div>
+                            <dt>種</dt>
+                            <dd>{trialResult.seed}</dd>
+                          </div>
+                        </dl>
+                        <h4>理論値</h4>
+                        <dl>
+                          {trialResult.theoretical.probability ? (
+                            <div><dt>1回あたりの成功確率</dt><dd>{trialResult.theoretical.probability}</dd></div>
+                          ) : null}
+                          {trialResult.theoretical.expected_successes ? (
+                            <div><dt>期待成功回数</dt><dd>{trialResult.theoretical.expected_successes}回</dd></div>
+                          ) : null}
+                          {trialResult.theoretical.cumulative_probability ? (
+                            <div><dt>指定回数で1回以上成功する確率</dt><dd>{trialResult.theoretical.cumulative_probability}</dd></div>
+                          ) : null}
+                          {trialResult.theoretical.stage_probabilities?.length ? (
+                            <div>
+                              <dt>各段階の成功確率</dt>
+                              <dd>{trialResult.theoretical.stage_probabilities.join("、")}</dd>
+                            </div>
+                          ) : null}
+                          {trialResult.theoretical.expected_trials ? (
+                            <div>
+                              <dt>{trialResult.kind === "level_transition" ? "目標までの期待試行回数" : "初成功までの期待試行回数"}</dt>
+                              <dd>{formatOutputValue(trialResult.theoretical.expected_trials)}回</dd>
+                            </div>
+                          ) : null}
+                        </dl>
+                        <p className={styles.meta}>
+                          上の成功回数はこの種での試行結果であり、確率そのものではありません。
+                          日本版のみ（韓国参考値モードなし）。計算定義の版 {trialResult.version}
+                        </p>
+                      </div>
+                    ) : (
+                      <div className={styles.notice} role="status">
+                        <ul>
+                          {randomTrialReasonLines(rule, trialResult).map((reason) => <li key={reason}>{reason}</li>)}
+                        </ul>
+                      </div>
+                    )
+                  ) : null}
+                </section>
               ) : null}
 
               {rule.sources.length ? (

@@ -1,7 +1,9 @@
 package talewiki
 
-// Pure calculation declarations and interpreter. No network, database, clock,
-// randomness or numeric game constants are used by this file.
+// Pure calculation declarations and interpreter. No network, database, clock
+// or numeric game constants are used by this file. Random trials use only a
+// caller-supplied seed and the deterministic PRNG below, so the same
+// definition, inputs and seed reproduce the summary.
 import (
 	"crypto/sha256"
 	"encoding/hex"
@@ -38,6 +40,44 @@ type CalculationResult struct {
 	SHA256  string         `json:"sha256"`
 	Outputs map[string]any `json:"outputs"`
 	Reasons []string       `json:"reasons"`
+}
+
+// Initial, adjustable random-trial caps. They are separate constants so the
+// chat and simulator surfaces can be tuned independently after measurement;
+// neither value is a measured optimum. Keep in sync with engine.ts.
+const (
+	ChatRandomTrialLimit      = 10000
+	SimulatorRandomTrialLimit = 10000
+)
+
+// RandomTrialTheoretical carries the theoretical values a trial summary must
+// always be shown next to. Probabilities are half_up to 6 digits, expected
+// trial counts to 2 digits; ExpectedTrials is a string or {"kind":"infinity"}
+// when a bernoulli probability is 0.
+type RandomTrialTheoretical struct {
+	Probability           string   `json:"probability,omitempty"`
+	ExpectedSuccesses     string   `json:"expected_successes,omitempty"`
+	CumulativeProbability string   `json:"cumulative_probability,omitempty"`
+	ExpectedTrials        any      `json:"expected_trials,omitempty"`
+	StageProbabilities    []string `json:"stage_probabilities,omitempty"`
+}
+
+// RandomTrialResult is a summary only; individual draws are never returned.
+type RandomTrialResult struct {
+	Status string `json:"status"`
+	RuleID string `json:"rule_id"`
+	// Only Japanese parameters are ever loaded; there is no Korean-reference mode.
+	Region          string                 `json:"region"`
+	Version         string                 `json:"version"`
+	SHA256          string                 `json:"sha256"`
+	Kind            string                 `json:"kind,omitempty"` // bernoulli | level_transition
+	Seed            string                 `json:"seed"`           // normalized unsigned 64-bit decimal
+	RequestedTrials int                    `json:"requested_trials"`
+	Trials          int                    `json:"trials"` // draws executed; level transitions stop at the target
+	Successes       int                    `json:"successes"`
+	Completed       bool                   `json:"completed"`
+	Theoretical     RandomTrialTheoretical `json:"theoretical"`
+	Reasons         []string               `json:"reasons"`
 }
 type calculationPort struct {
 	Name  string `json:"name"`
@@ -295,175 +335,6 @@ func validateCalculationInputs(rule calculationRule, inputs map[string]any) erro
 			if err != nil || err2 != nil || a > b {
 				return errors.New("reversed range")
 			}
-		case "linear_expression":
-			if len(m.ParameterRefs) != 0 || len(b.Terms) == 0 {
-				return nil, fail
-			}
-			sum := new(big.Rat)
-			for _, term := range b.Terms {
-				value, err := operand(term.Input, inputs)
-				if err != nil || value != math.Trunc(value) {
-					return nil, fail
-				}
-				sum.Add(sum, new(big.Rat).SetInt64(int64(value)*term.Coefficient))
-			}
-			values[b.Output] = calculationValue{scalar: sum}
-		case "encrypt_probability", "exclusive_draw", "buff_composition":
-			if len(m.ParameterRefs) != 1 {
-				return nil, fail
-			}
-			parameter := e.parameters[m.ParameterRefs[0]]
-			if m.Type == "encrypt_probability" {
-				modes, ok := parameter.Values["modes"].(map[string]any)
-				if !ok {
-					return nil, fail
-				}
-				// JSON object order is not preserved; mode names are fixed by
-				// the canonical parameter contract (0=ビアヌ, 1=エタ).
-				modeValue, err := operand(b.Mode, inputs)
-				if err != nil || (modeValue != 0 && modeValue != 1) {
-					return nil, fail
-				}
-				modeName := "ビアヌのインクリ"
-				if modeValue == 1 {
-					modeName = "エタインクリ"
-				}
-				modeData, ok := modes[modeName].(map[string]any)
-				if !ok {
-					return nil, fail
-				}
-				rows, ok := modeData["rows"].([]any)
-				if !ok || len(rows) == 0 {
-					return nil, fail
-				}
-				successes, err := operand(b.CurrentSuccesses, inputs)
-				if err != nil {
-					return nil, fail
-				}
-				var probability *big.Rat
-				for _, raw := range rows {
-					row, ok := raw.(map[string]any)
-					if !ok {
-						return nil, fail
-					}
-					stage, err := number(row["stage"])
-					if err != nil {
-						return nil, fail
-					}
-					if stage <= successes {
-						probText, ok := row["probability"].(string)
-						if !ok {
-							return nil, fail
-						}
-						probability, err = rational(probText)
-						if err != nil {
-							return nil, err
-						}
-					}
-				}
-				trials, err := operand(b.Trials, inputs)
-				if probability == nil || err != nil || trials < 0 || trials != math.Trunc(trials) || len(b.Outputs) != 3 {
-					return nil, fail
-				}
-				values[b.Outputs[0]] = calculationValue{scalar: probability}
-				values[b.Outputs[1]] = calculationValue{probability: probability, trials: uint64(trials)}
-				values[b.Outputs[2]] = calculationValue{scalar: new(big.Rat).Inv(probability)}
-			} else if m.Type == "exclusive_draw" {
-				existing, ok := inputs[strings.TrimPrefix(b.Existing, "input:")].([]any)
-				if !ok || len(existing) != 0 {
-					return nil, fail
-				}
-				target, ok := inputs[strings.TrimPrefix(b.Target, "input:")].(string)
-				if !ok {
-					return nil, fail
-				}
-				rows, ok := parameter.Values["rows"].([]any)
-				if !ok {
-					return nil, fail
-				}
-				probability := new(big.Rat)
-				found := false
-				for _, raw := range rows {
-					row, ok := raw.(map[string]any)
-					if !ok {
-						return nil, fail
-					}
-					if row["name"] == target {
-						found = true
-						probText, ok := row["probability"].(string)
-						if !ok {
-							return nil, fail
-						}
-						q, err := rational(probText)
-						if err != nil {
-							return nil, err
-						}
-						probability.Add(probability, q)
-					}
-				}
-				trials, err := operand(b.Trials, inputs)
-				if !found || err != nil || trials < 0 || trials != math.Trunc(trials) || len(b.Outputs) != 3 {
-					return nil, fail
-				}
-				values[b.Outputs[0]] = calculationValue{scalar: probability}
-				values[b.Outputs[1]] = calculationValue{probability: probability, trials: uint64(trials)}
-				values[b.Outputs[2]] = calculationValue{scalar: new(big.Rat).Inv(probability)}
-			} else {
-				selected, ok := inputs[strings.TrimPrefix(b.Buffs, "input:")].([]any)
-				if !ok || len(selected) == 0 {
-					return nil, fail
-				}
-				blocks, ok := parameter.Values["blocks"].([]any)
-				if !ok {
-					return nil, fail
-				}
-				total := 0.0
-				usedBlocks := map[string]bool{}
-				for _, rawName := range selected {
-					name, ok := rawName.(string)
-					if !ok {
-						return nil, fail
-					}
-					found := 0
-					for _, rawBlock := range blocks {
-						block, ok := rawBlock.(map[string]any)
-						if !ok {
-							return nil, fail
-						}
-						buffs, ok := block["buffs"].([]any)
-						if !ok {
-							return nil, fail
-						}
-						for _, rawBuff := range buffs {
-							buff, ok := rawBuff.(map[string]any)
-							if !ok {
-								return nil, fail
-							}
-							if buff["name"] == name {
-								found++
-								blockName, _ := block["block"].(string)
-								if usedBlocks[blockName] {
-									return nil, fail
-								}
-								usedBlocks[blockName] = true
-								add, err := number(buff["add_percent"])
-								if err != nil {
-									return nil, err
-								}
-								total += add
-							}
-						}
-					}
-					if found != 1 {
-						return nil, fail
-					}
-				}
-				q, err := rational(1 + total/100)
-				if err != nil {
-					return nil, err
-				}
-				values[b.Output] = calculationValue{scalar: q}
-			}
 		default:
 			return errors.New("unknown premise")
 		}
@@ -517,36 +388,182 @@ func (e *CalculationEngine) EquipmentReason(ruleID string, equipment ...Calculat
 }
 
 func (e *CalculationEngine) Calculate(ruleID string, inputs map[string]any, equipment ...CalculationEquipment) CalculationResult {
+	result, _ := e.calculateInternal(ruleID, inputs, equipment...)
+	return result
+}
+
+func (e *CalculationEngine) calculateInternal(ruleID string, inputs map[string]any, equipment ...CalculationEquipment) (CalculationResult, *trialSpec) {
 	result := CalculationResult{Status: "unavailable", RuleID: ruleID, Version: e.document.Version, SHA256: e.document.SHA256, Outputs: map[string]any{}, Reasons: []string{}}
 	rule, ok := e.rules[ruleID]
 	if !ok {
 		result.Reasons = []string{"unknown_rule"}
-		return result
+		return result, nil
 	}
 	if rule.Status != "ready" {
 		result.Status = "blocked"
 		result.Reasons = append(result.Reasons, rule.BlockedReasons...)
-		return result
+		return result, nil
 	}
 	if validateCalculationInputs(rule, inputs) != nil {
 		result.Status = "invalid_input"
 		result.Reasons = []string{"invalid_input"}
-		return result
+		return result, nil
 	}
 	if reason := e.EquipmentReason(rule.ID, equipment...); reason != "" {
 		result.Status = "blocked"
 		result.Reasons = []string{reason}
-		return result
+		return result, nil
 	}
-	outputs, err := e.calculateRule(rule, inputs)
+	outputs, spec, err := e.calculateRule(rule, inputs)
 	if err != nil {
 		result.Status = "blocked"
 		result.Reasons = []string{"unsupported_or_unverified_definition"}
-		return result
+		return result, nil
 	}
 	result.Status = "ok"
 	result.Outputs = outputs
-	return result
+	return result, spec
+}
+
+// trialSpec is the probability derived while computing the theoretical
+// outputs, reused by RunRandomTrials so trials never re-derive it by a
+// second path.
+type trialSpec struct {
+	kind           string // bernoulli | level_transition
+	probability    *big.Rat
+	probabilities  []*big.Rat
+	expectedTrials *big.Rat
+}
+
+// splitmix64. Identical arithmetic in engine.ts (explicit BigInt masking
+// there, uint64 overflow here); seed 0 yields 0xe220a8397b1dcdaf first.
+type splitmix64 struct{ state uint64 }
+
+func (r *splitmix64) next() uint64 {
+	r.state += 0x9e3779b97f4a7c15
+	z := r.state
+	z = (z ^ (z >> 30)) * 0xbf58476d1ce4e5b9
+	z = (z ^ (z >> 27)) * 0x94d049bb133111eb
+	return z ^ (z >> 31)
+}
+
+// drawSucceeds is the exact success test without floating point:
+// draw/2^64 < p, compared as draw*denominator < numerator*2^64.
+func drawSucceeds(draw uint64, p *big.Rat) bool {
+	left := new(big.Int).Mul(new(big.Int).SetUint64(draw), p.Denom())
+	right := new(big.Int).Lsh(p.Num(), 64)
+	return left.Cmp(right) < 0
+}
+
+var randomTrialMethods = map[string]bool{
+	"cumulative_probability": true, "expectation": true,
+	"encrypt_probability": true, "exclusive_draw": true, "level_transition": true,
+}
+
+// SupportsRandomTrials reports ready rules whose probability this engine can
+// derive. Inputs and equipment context are still validated by
+// RunRandomTrials itself.
+func (e *CalculationEngine) SupportsRandomTrials(ruleID string) bool {
+	rule, ok := e.rules[ruleID]
+	if !ok || rule.Status != "ready" || len(rule.Methods) == 0 {
+		return false
+	}
+	for _, method := range rule.Methods {
+		if !randomTrialMethods[method.Type] {
+			return false
+		}
+	}
+	return true
+}
+
+// RunRandomTrials executes at most the surface cap of seeded draws and
+// returns only the summary plus theoretical values. surface is "chat" or
+// "simulator"; seed is an unsigned 64-bit decimal string, matching engine.ts.
+func (e *CalculationEngine) RunRandomTrials(ruleID string, inputs map[string]any, surface string, trials int, seed string, equipment ...CalculationEquipment) RandomTrialResult {
+	summary := RandomTrialResult{
+		Status: "unavailable", RuleID: ruleID, Region: "jp",
+		Version: e.document.Version, SHA256: e.document.SHA256,
+		Seed: seed, RequestedTrials: trials, Reasons: []string{},
+	}
+	rule, ok := e.rules[ruleID]
+	if !ok {
+		summary.Reasons = []string{"unknown_rule"}
+		return summary
+	}
+	if rule.Status != "ready" {
+		summary.Status = "blocked"
+		summary.Reasons = append(summary.Reasons, rule.BlockedReasons...)
+		return summary
+	}
+	limit := 0
+	switch surface {
+	case "chat":
+		limit = ChatRandomTrialLimit
+	case "simulator":
+		limit = SimulatorRandomTrialLimit
+	}
+	// Digits only, matching engine.ts: ParseUint alone would accept a sign.
+	seedDigits := seed != ""
+	for _, c := range seed {
+		if c < '0' || c > '9' {
+			seedDigits = false
+		}
+	}
+	seedValue, seedErr := strconv.ParseUint(seed, 10, 64)
+	if limit == 0 || !seedDigits || seedErr != nil || trials < 1 || trials > limit {
+		summary.Status = "invalid_input"
+		summary.Reasons = []string{"invalid_input"}
+		return summary
+	}
+	summary.Seed = strconv.FormatUint(seedValue, 10)
+	result, spec := e.calculateInternal(ruleID, inputs, equipment...)
+	if result.Status != "ok" {
+		summary.Status = result.Status
+		summary.Reasons = append(summary.Reasons, result.Reasons...)
+		return summary
+	}
+	if spec == nil {
+		summary.Status = "blocked"
+		summary.Reasons = []string{"random_trials_not_supported"}
+		return summary
+	}
+	rng := &splitmix64{state: seedValue}
+	summary.Kind = spec.kind
+	if spec.kind == "bernoulli" {
+		for i := 0; i < trials; i++ {
+			if drawSucceeds(rng.next(), spec.probability) {
+				summary.Successes++
+			}
+		}
+		summary.Trials = trials
+		summary.Completed = true
+		expected := new(big.Rat).Mul(spec.probability, new(big.Rat).SetInt64(int64(trials)))
+		summary.Theoretical.Probability = spec.probability.FloatString(6)
+		summary.Theoretical.ExpectedSuccesses = expected.FloatString(6)
+		summary.Theoretical.CumulativeProbability = formatCumulative(spec.probability, uint64(trials), 6)
+		if spec.probability.Sign() == 0 {
+			summary.Theoretical.ExpectedTrials = map[string]string{"kind": "infinity"}
+		} else {
+			summary.Theoretical.ExpectedTrials = new(big.Rat).Inv(spec.probability).FloatString(2)
+		}
+	} else {
+		// Failure retains the stage (already enforced for the theoretical
+		// result); a success advances one stage. Stop as soon as the target
+		// stage is reached, so Trials can be below the requested budget.
+		for summary.Trials < trials && summary.Successes < len(spec.probabilities) {
+			summary.Trials++
+			if drawSucceeds(rng.next(), spec.probabilities[summary.Successes]) {
+				summary.Successes++
+			}
+		}
+		summary.Completed = summary.Successes == len(spec.probabilities)
+		summary.Theoretical.ExpectedTrials = spec.expectedTrials.FloatString(2)
+		for _, probability := range spec.probabilities {
+			summary.Theoretical.StageProbabilities = append(summary.Theoretical.StageProbabilities, probability.FloatString(6))
+		}
+	}
+	summary.Status = "ok"
+	return summary
 }
 
 type calculationValue struct {
@@ -602,24 +619,41 @@ func formatCumulative(p *big.Rat, trials uint64, digits int) string {
 	}
 }
 
-func (e *CalculationEngine) calculateRule(rule calculationRule, inputs map[string]any) (map[string]any, error) {
+func (e *CalculationEngine) calculateRule(rule calculationRule, inputs map[string]any) (map[string]any, *trialSpec, error) {
 	fail := errors.New("unsupported or unverified definition")
 	if rule.Assumption || len(rule.Methods) == 0 || len(rule.Prerequisites) == 0 {
-		return nil, fail
+		return nil, nil, fail
 	}
 	values := map[string]calculationValue{}
+	// A rule whose methods disagree on the probability gets no spec (trials
+	// blocked) without affecting the theoretical result.
+	var spec *trialSpec
+	specConflict := false
+	recordSpec := func(next *trialSpec) {
+		if specConflict {
+			return
+		}
+		if spec == nil {
+			spec = next
+			return
+		}
+		if spec.kind != "bernoulli" || next.kind != "bernoulli" || spec.probability.Cmp(next.probability) != 0 {
+			spec = nil
+			specConflict = true
+		}
+	}
 	for _, m := range rule.Methods {
 		if len(m.FormulaRefs) > 0 {
-			return nil, fail
+			return nil, nil, fail
 		}
 		for _, ref := range m.ParameterRefs {
 			p, ok := e.parameters[ref]
 			if !ok || p.RuleID != rule.ID || p.Status != "ready" || !validConfidence(p.Confidence) {
-				return nil, fail
+				return nil, nil, fail
 			}
 			for _, c := range p.FieldConfidence {
 				if c == nil || !validConfidence(*c) {
-					return nil, fail
+					return nil, nil, fail
 				}
 			}
 		}
@@ -627,98 +661,101 @@ func (e *CalculationEngine) calculateRule(rule calculationRule, inputs map[strin
 		switch m.Type {
 		case "cumulative_probability", "expectation":
 			if len(m.ParameterRefs) != 0 {
-				return nil, fail
+				return nil, nil, fail
 			}
 			p, err := operand(b.Probability, inputs)
 			if err != nil || p < 0 || p > 1 {
-				return nil, fail
+				return nil, nil, fail
+			}
+			if q, err := rational(p); err == nil {
+				recordSpec(&trialSpec{kind: "bernoulli", probability: q})
 			}
 			if m.Type == "expectation" {
 				if b.Distribution != "geometric" || b.ZeroProbability != "infinity" {
-					return nil, fail
+					return nil, nil, fail
 				}
 				if p == 0 {
 					values[b.Output] = calculationValue{infinity: true}
 				} else {
 					q, err := rational(p)
 					if err != nil {
-						return nil, err
+						return nil, nil, err
 					}
 					values[b.Output] = calculationValue{scalar: new(big.Rat).Inv(q)}
 				}
 			} else {
 				n, err := operand(b.Trials, inputs)
 				if err != nil || n < 0 || n != math.Trunc(n) {
-					return nil, fail
+					return nil, nil, fail
 				}
 				q, err := rational(p)
 				if err != nil {
-					return nil, err
+					return nil, nil, err
 				}
 				values[b.Output] = calculationValue{probability: q, trials: uint64(n)}
 			}
 		case "table_lookup", "level_transition":
 			if len(m.ParameterRefs) != 1 {
-				return nil, fail
+				return nil, nil, fail
 			}
 			parameter := e.parameters[m.ParameterRefs[0]]
 			if b.Rows != parameter.ID+"#/values/rows" || b.Interval != "from_inclusive_to_exclusive" {
-				return nil, fail
+				return nil, nil, fail
 			}
 			rows, ok := parameter.Values["rows"].([]any)
 			if !ok || len(rows) == 0 {
-				return nil, fail
+				return nil, nil, fail
 			}
 			from, err := operand(b.From, inputs)
 			to, err2 := operand(b.To, inputs)
 			if err != nil || err2 != nil || from > to {
-				return nil, fail
+				return nil, nil, fail
 			}
 			first, ok := rows[0].(map[string]any)
 			if !ok {
-				return nil, fail
+				return nil, nil, fail
 			}
 			last, ok := rows[len(rows)-1].(map[string]any)
 			if !ok {
-				return nil, fail
+				return nil, nil, fail
 			}
 			lo, err := number(first["from"])
 			hi, err2 := number(last["to"])
 			if err != nil || err2 != nil || from < lo || to > hi {
-				return nil, fail
+				return nil, nil, fail
 			}
 			selected := []map[string]any{}
 			for _, raw := range rows {
 				row, ok := raw.(map[string]any)
 				if !ok {
-					return nil, fail
+					return nil, nil, fail
 				}
 				a, err := number(row["from"])
 				z, err2 := number(row["to"])
 				if err != nil || err2 != nil {
-					return nil, fail
+					return nil, nil, fail
 				}
 				if a >= from && z <= to {
 					if a != from+float64(len(selected)) || z != a+1 {
-						return nil, fail
+						return nil, nil, fail
 					}
 					selected = append(selected, row)
 				}
 			}
 			if float64(len(selected)) != to-from {
-				return nil, fail
+				return nil, nil, fail
 			}
 			if m.Type == "table_lookup" {
 				if parameter.Values["type"] != "eta_growth" || parameter.Values["failure_behavior"] != "not_applicable" {
-					return nil, fail
+					return nil, nil, fail
 				}
 				var aggregate []string
 				if json.Unmarshal(b.Aggregate, &aggregate) != nil || len(aggregate) != len(b.Outputs) {
-					return nil, fail
+					return nil, nil, fail
 				}
 				for i, field := range aggregate {
 					if field != b.Outputs[i] {
-						return nil, fail
+						return nil, nil, fail
 					}
 					value := calculationValue{scalar: new(big.Rat)}
 					for _, row := range selected {
@@ -730,7 +767,7 @@ func (e *CalculationEngine) calculateRule(rule calculationRule, inputs map[strin
 							for name, n := range items {
 								q, err := rational(n)
 								if err != nil {
-									return nil, err
+									return nil, nil, err
 								}
 								if value.record[name] == nil {
 									value.record[name] = new(big.Rat)
@@ -739,11 +776,11 @@ func (e *CalculationEngine) calculateRule(rule calculationRule, inputs map[strin
 							}
 						} else {
 							if value.scalar == nil {
-								return nil, fail
+								return nil, nil, fail
 							}
 							q, err := rational(row[field])
 							if err != nil {
-								return nil, err
+								return nil, nil, err
 							}
 							value.scalar.Add(value.scalar, q)
 						}
@@ -760,7 +797,7 @@ func (e *CalculationEngine) calculateRule(rule calculationRule, inputs map[strin
 			} else {
 				var aggregate string
 				if (parameter.Values["type"] != "equipment_enhancement" && parameter.Values["type"] != "siena_amplification" && parameter.Values["type"] != "core_enhancement") || parameter.Values["failure_behavior"] != "retain_level" || b.FailureBehavior != parameter.ID+"#/values/failure_behavior" || !b.ConsumeOnFailure || b.Discount != "none" || json.Unmarshal(b.Aggregate, &aggregate) != nil || aggregate != "sum_geometric_expectations" {
-					return nil, fail
+					return nil, nil, fail
 				}
 				totals := map[string]*big.Rat{b.AttemptsOutput: new(big.Rat)}
 				for name := range b.CostFields {
@@ -770,7 +807,7 @@ func (e *CalculationEngine) calculateRule(rule calculationRule, inputs map[strin
 				if b.ProbabilityFieldByInput != nil {
 					selector, err := operand(b.ProbabilityFieldByInput.Input, inputs)
 					if err != nil || selector != math.Trunc(selector) || int(selector) < 0 || int(selector) >= len(b.ProbabilityFieldByInput.Fields) {
-						return nil, fail
+						return nil, nil, fail
 					}
 					probabilityField = b.ProbabilityFieldByInput.Fields[int(selector)]
 				}
@@ -778,35 +815,37 @@ func (e *CalculationEngine) calculateRule(rule calculationRule, inputs map[strin
 				if b.CostTransformByInput != nil {
 					selector, err := operand(b.CostTransformByInput.Input, inputs)
 					if err != nil || selector != math.Trunc(selector) || int(selector) < 0 || int(selector) >= len(b.CostTransformByInput.Transforms) {
-						return nil, fail
+						return nil, nil, fail
 					}
 					costTransform = b.CostTransformByInput.Transforms[int(selector)]
 				}
 				if costTransform != "none" && costTransform != "floor_half" {
-					return nil, fail
+					return nil, nil, fail
 				}
+				stageProbabilities := []*big.Rat{}
 				for _, row := range selected {
 					prob, ok := row[probabilityField].(string)
 					if !ok {
-						return nil, fail
+						return nil, nil, fail
 					}
 					p, err := rational(prob)
 					if err != nil || p.Sign() <= 0 || p.Cmp(big.NewRat(1, 1)) > 0 {
-						return nil, fail
+						return nil, nil, fail
 					}
+					stageProbabilities = append(stageProbabilities, new(big.Rat).Set(p))
 					trials := new(big.Rat).Inv(p)
 					totals[b.AttemptsOutput].Add(totals[b.AttemptsOutput], trials)
 					for name, field := range b.CostFields {
 						cost, err := number(row[field])
 						if err != nil || cost < 0 || cost != math.Trunc(cost) {
-							return nil, fail
+							return nil, nil, fail
 						}
 						if costTransform == "floor_half" {
 							cost = math.Floor(cost / 2)
 						}
 						q, err := rational(cost)
 						if err != nil {
-							return nil, err
+							return nil, nil, err
 						}
 						totals[name].Add(totals[name], new(big.Rat).Mul(trials, q))
 					}
@@ -814,27 +853,198 @@ func (e *CalculationEngine) calculateRule(rule calculationRule, inputs map[strin
 				for name, q := range totals {
 					values[name] = calculationValue{scalar: q}
 				}
+				recordSpec(&trialSpec{kind: "level_transition", probabilities: stageProbabilities, expectedTrials: new(big.Rat).Set(totals[b.AttemptsOutput])})
+			}
+		case "linear_expression":
+			if len(m.ParameterRefs) != 0 || len(b.Terms) == 0 {
+				return nil, nil, fail
+			}
+			sum := new(big.Rat)
+			for _, term := range b.Terms {
+				value, err := operand(term.Input, inputs)
+				if err != nil || value != math.Trunc(value) {
+					return nil, nil, fail
+				}
+				sum.Add(sum, new(big.Rat).SetInt64(int64(value)*term.Coefficient))
+			}
+			values[b.Output] = calculationValue{scalar: sum}
+		case "encrypt_probability", "exclusive_draw", "buff_composition":
+			if len(m.ParameterRefs) != 1 {
+				return nil, nil, fail
+			}
+			parameter := e.parameters[m.ParameterRefs[0]]
+			if m.Type == "encrypt_probability" {
+				modes, ok := parameter.Values["modes"].(map[string]any)
+				if !ok {
+					return nil, nil, fail
+				}
+				// JSON object order is not preserved; mode names are fixed by
+				// the canonical parameter contract (0=ビアヌ, 1=エタ).
+				modeValue, err := operand(b.Mode, inputs)
+				if err != nil || (modeValue != 0 && modeValue != 1) {
+					return nil, nil, fail
+				}
+				modeName := "ビアヌのインクリ"
+				if modeValue == 1 {
+					modeName = "エタインクリ"
+				}
+				modeData, ok := modes[modeName].(map[string]any)
+				if !ok {
+					return nil, nil, fail
+				}
+				rows, ok := modeData["rows"].([]any)
+				if !ok || len(rows) == 0 {
+					return nil, nil, fail
+				}
+				successes, err := operand(b.CurrentSuccesses, inputs)
+				if err != nil {
+					return nil, nil, fail
+				}
+				var probability *big.Rat
+				for _, raw := range rows {
+					row, ok := raw.(map[string]any)
+					if !ok {
+						return nil, nil, fail
+					}
+					stage, err := number(row["stage"])
+					if err != nil {
+						return nil, nil, fail
+					}
+					if stage <= successes {
+						probText, ok := row["probability"].(string)
+						if !ok {
+							return nil, nil, fail
+						}
+						probability, err = rational(probText)
+						if err != nil {
+							return nil, nil, err
+						}
+					}
+				}
+				trials, err := operand(b.Trials, inputs)
+				if probability == nil || probability.Sign() <= 0 || probability.Cmp(big.NewRat(1, 1)) > 0 || err != nil || trials < 0 || trials != math.Trunc(trials) || len(b.Outputs) != 3 {
+					return nil, nil, fail
+				}
+				recordSpec(&trialSpec{kind: "bernoulli", probability: new(big.Rat).Set(probability)})
+				values[b.Outputs[0]] = calculationValue{scalar: probability}
+				values[b.Outputs[1]] = calculationValue{probability: probability, trials: uint64(trials)}
+				values[b.Outputs[2]] = calculationValue{scalar: new(big.Rat).Inv(probability)}
+			} else if m.Type == "exclusive_draw" {
+				existing, ok := inputs[strings.TrimPrefix(b.Existing, "input:")].([]any)
+				if !ok || len(existing) != 0 {
+					return nil, nil, fail
+				}
+				target, ok := inputs[strings.TrimPrefix(b.Target, "input:")].(string)
+				if !ok {
+					return nil, nil, fail
+				}
+				rows, ok := parameter.Values["rows"].([]any)
+				if !ok {
+					return nil, nil, fail
+				}
+				probability := new(big.Rat)
+				found := false
+				for _, raw := range rows {
+					row, ok := raw.(map[string]any)
+					if !ok {
+						return nil, nil, fail
+					}
+					if row["name"] == target {
+						found = true
+						probText, ok := row["probability"].(string)
+						if !ok {
+							return nil, nil, fail
+						}
+						q, err := rational(probText)
+						if err != nil {
+							return nil, nil, err
+						}
+						probability.Add(probability, q)
+					}
+				}
+				trials, err := operand(b.Trials, inputs)
+				if !found || probability.Sign() <= 0 || probability.Cmp(big.NewRat(1, 1)) > 0 || err != nil || trials < 0 || trials != math.Trunc(trials) || len(b.Outputs) != 3 {
+					return nil, nil, fail
+				}
+				recordSpec(&trialSpec{kind: "bernoulli", probability: new(big.Rat).Set(probability)})
+				values[b.Outputs[0]] = calculationValue{scalar: probability}
+				values[b.Outputs[1]] = calculationValue{probability: probability, trials: uint64(trials)}
+				values[b.Outputs[2]] = calculationValue{scalar: new(big.Rat).Inv(probability)}
+			} else {
+				selected, ok := inputs[strings.TrimPrefix(b.Buffs, "input:")].([]any)
+				if !ok || len(selected) == 0 {
+					return nil, nil, fail
+				}
+				blocks, ok := parameter.Values["blocks"].([]any)
+				if !ok {
+					return nil, nil, fail
+				}
+				total := int64(0)
+				usedBlocks := map[string]bool{}
+				for _, rawName := range selected {
+					name, ok := rawName.(string)
+					if !ok {
+						return nil, nil, fail
+					}
+					found := 0
+					for _, rawBlock := range blocks {
+						block, ok := rawBlock.(map[string]any)
+						if !ok {
+							return nil, nil, fail
+						}
+						buffs, ok := block["buffs"].([]any)
+						if !ok {
+							return nil, nil, fail
+						}
+						for _, rawBuff := range buffs {
+							buff, ok := rawBuff.(map[string]any)
+							if !ok {
+								return nil, nil, fail
+							}
+							if buff["name"] == name {
+								found++
+								blockName, _ := block["block"].(string)
+								if usedBlocks[blockName] {
+									return nil, nil, fail
+								}
+								usedBlocks[blockName] = true
+								// add_percent is a validated non-negative integer;
+								// keep the multiplier an exact rational below
+								// instead of routing it through float64.
+								add, err := number(buff["add_percent"])
+								if err != nil || add < 0 || add != math.Trunc(add) {
+									return nil, nil, fail
+								}
+								total += int64(add)
+							}
+						}
+					}
+					if found != 1 {
+						return nil, nil, fail
+					}
+				}
+				values[b.Output] = calculationValue{scalar: new(big.Rat).SetFrac64(100+total, 100)}
 			}
 		default:
-			return nil, fail
+			return nil, nil, fail
 		}
 	}
 	if len(values) != len(rule.Outputs) {
-		return nil, fail
+		return nil, nil, fail
 	}
 	outputs := map[string]any{}
 	for _, port := range rule.Outputs {
 		value, ok := values[port.Name]
 		r := port.Rounding
 		if !ok || r == nil || r.Mode != "half_up" || r.Digits == nil || *r.Digits < 0 || *r.Digits > 12 {
-			return nil, fail
+			return nil, nil, fail
 		}
 		switch {
 		case value.probability != nil:
 			outputs[port.Name] = formatCumulative(value.probability, value.trials, *r.Digits)
 		case value.infinity:
 			if port.Type != "decimal_or_infinity" {
-				return nil, fail
+				return nil, nil, fail
 			}
 			outputs[port.Name] = map[string]string{"kind": "infinity"}
 		case value.record != nil:
@@ -846,8 +1056,8 @@ func (e *CalculationEngine) calculateRule(rule calculationRule, inputs map[strin
 		case value.scalar != nil:
 			outputs[port.Name] = value.scalar.FloatString(*r.Digits)
 		default:
-			return nil, fail
+			return nil, nil, fail
 		}
 	}
-	return outputs, nil
+	return outputs, spec, nil
 }
