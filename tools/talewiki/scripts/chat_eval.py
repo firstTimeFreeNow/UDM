@@ -84,6 +84,14 @@ def gcloud_args(secret, plan, action):
 
 def command(args, **kwargs):
     # Never include subprocess output or exception representations in failures.
+    if Path(args[0]).name == 'gcloud':
+        env = dict(kwargs.pop('env', os.environ))
+        # An existing SDK debug configuration must not persist secret access
+        # responses. These overrides affect this subprocess only.
+        env.update({'CLOUDSDK_CORE_LOG_HTTP': 'false',
+                    'CLOUDSDK_CORE_DISABLE_FILE_LOGGING': 'true',
+                    'CLOUDSDK_CORE_VERBOSITY': 'error'})
+        kwargs['env'] = env
     r = subprocess.run(args, capture_output=True, timeout=kwargs.pop('timeout', 45), **kwargs)
     if r.returncode:
         raise RuntimeError('command failed: '+Path(args[0]).name+' (output suppressed)')

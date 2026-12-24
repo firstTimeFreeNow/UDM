@@ -5,6 +5,7 @@ import importlib.util
 import json
 from pathlib import Path
 import tempfile
+from types import SimpleNamespace
 import unittest
 from unittest.mock import patch
 
@@ -56,6 +57,15 @@ class ChatEvaluationTest(unittest.TestCase):
             self.assertNotIn('--all',remove)
         with self.assertRaises(ValueError):
             evaluation.gcloud_args('unrelated',self.plan,'add')
+
+    def test_sdk_debug_and_file_logging_are_disabled_only_in_child(self):
+        with patch.dict(evaluation.os.environ, {'CLOUDSDK_CORE_LOG_HTTP':'true'}), \
+             patch.object(evaluation.subprocess,'run',return_value=SimpleNamespace(returncode=0,stdout=b'captured')) as run:
+            self.assertEqual(evaluation.command(['gcloud','fixture'] ),b'captured')
+            env=run.call_args.kwargs['env']
+            self.assertEqual(env['CLOUDSDK_CORE_LOG_HTTP'],'false')
+            self.assertEqual(env['CLOUDSDK_CORE_DISABLE_FILE_LOGGING'],'true')
+            self.assertEqual(evaluation.os.environ['CLOUDSDK_CORE_LOG_HTTP'],'true')
 
     def test_prepare_never_grants_or_reads_secrets(self):
         with patch.object(evaluation,'command',return_value=b'fixed') as command, patch('builtins.print'):
