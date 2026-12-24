@@ -47,6 +47,16 @@ func (req *AskRequest) validate() bool {
 			if utf8.RuneCountInString(v) > 200 {
 				return false
 			}
+		case []any:
+			if len(v) > 20 {
+				return false
+			}
+			for _, item := range v {
+				text, ok := item.(string)
+				if !ok || utf8.RuneCountInString(text) > 200 {
+					return false
+				}
+			}
 		case float64, bool:
 		default:
 			return false

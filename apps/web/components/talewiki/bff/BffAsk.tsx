@@ -56,10 +56,13 @@ function renderAnswer(text: string): ReactNode {
     if (!trimmed) return null;
     const isBullet = /^[-・*]\s+/.test(trimmed);
     const content = isBullet ? trimmed.replace(/^[-・*]\s+/, "") : trimmed;
-    const parts = content.split(/(\[S?\d+\]|\*\*[^*]+\*\*)/g).filter(Boolean);
+    const parts = content.split(/(\[S?\d+\]|\*\*[^*]+\*\*|\/talewiki\/simulator\/(?:\?[^\s]*)?)/g).filter(Boolean);
     const nodes = parts.map((part, partIndex) => {
       if (/^\[S?\d+\]$/.test(part)) {
         return null;
+      }
+      if (part.startsWith("/talewiki/simulator/")) {
+        return <Link key={partIndex} href={part}>シミュレータを開く</Link>;
       }
       if (part.startsWith("**") && part.endsWith("**")) {
         return <strong key={partIndex}>{part.slice(2, -2)}</strong>;

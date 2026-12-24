@@ -7,6 +7,31 @@ import { loadCalculationDocument, verifyCalculationDocument, sameCalculationVers
 
 const document = JSON.parse(execFileSync("python3", ["tests/talewiki/calculation_fixture.py"], { encoding: "utf8" }));
 const vectors = JSON.parse(readFileSync("tools/talewiki/data/calc/vectors/engine.json", "utf8"));
+const randomVectors = JSON.parse(readFileSync("tools/talewiki/data/calc/vectors/random-trials.json", "utf8"));
+for (const c of randomVectors.cases) test("random vector with distributed definitions: " + c.id, () => {
+  const calculate = createCalculationEngine(document);
+  let ruleId = "term:cumulative-probability";
+  let inputs: Record<string, unknown> = { probability: Number(c.probability), trial_count: c.trials };
+  if (c.id.includes("encrypt-eta")) {
+    ruleId = "simulator:encrypt"; inputs = { mode: 1, current_successes: 5, trial_count: c.trials };
+  } else if (c.id.includes("siena-option")) {
+    ruleId = "simulator:sienaaura"; inputs = { target_option: "攻撃力増加", existing_options: [], trial_count: c.trials };
+  } else if (c.id.startsWith("transition-siena-")) {
+    ruleId = "simulator:siena"; inputs = { current_stage: 0, target_stage: 3 };
+  } else if (c.id.startsWith("transition-enhance-")) {
+    ruleId = "simulator:enhance"; inputs = { current_stage: 12, target_stage: 15 };
+  } else if (c.id.startsWith("transition-core-")) {
+    ruleId = "simulator:core"; inputs = { current_stage: 0, target_stage: 5, dungeon_category: 0, core_class: 0 };
+  }
+  for (const surface of ["chat", "simulator"] as const) {
+    const result = calculate.runRandomTrials(ruleId, inputs, { surface, trials: c.trials, seed: c.seed, equipment: { slot: "武器", level: 310 } });
+    assert.equal(result.status, "ok");
+    assert.equal(result.successes, c.successes);
+    assert.equal(result.trials, c.executed_trials);
+    assert.equal(result.completed, c.completed);
+    assert.deepEqual(result.theoretical, c.theoretical);
+  }
+});
 assert.ok(vectors.cases.length > 0, "shared vectors must not be empty");
 for (const c of vectors.cases) test("calculation vector: " + c.id, async () => {
   const verified = await verifyCalculationDocument(document);

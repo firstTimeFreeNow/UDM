@@ -155,15 +155,24 @@
       }
     },
     {
-      "id": "random-unavailable",
+      "id": "random-summary",
       "question": "成功率10%で2回の乱数試行を計算",
       "extraction": {
         "rule_id": "term:cumulative-probability",
-        "inputs": {},
-        "evidence": {}
+        "inputs": {
+          "probability": 0.1,
+          "trial_count": 2
+        },
+        "evidence": {
+          "probability": "10%",
+          "trial_count": "2"
+        }
       },
-      "expected_status": "unavailable",
-      "expected_outputs": {}
+      "expected_status": "ok",
+      "expected_outputs": {
+        "cumulative_probability": "0.190000",
+        "expected_trials": "10.00"
+      }
     },
     {
       "id": "invented-value",

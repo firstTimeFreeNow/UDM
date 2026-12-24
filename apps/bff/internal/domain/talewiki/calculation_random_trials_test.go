@@ -4,8 +4,77 @@ import (
 	"crypto/sha256"
 	"encoding/hex"
 	"encoding/json"
+	"os"
+	"path/filepath"
+	"reflect"
+	"strconv"
+	"strings"
 	"testing"
 )
+
+func TestRandomTrialsSharedVectorsWithDistributedDefinitions(t *testing.T) {
+	engine, err := NewCalculationEngine(calculationFixture(t))
+	if err != nil {
+		t.Fatal(err)
+	}
+	raw, err := os.ReadFile(filepath.Join("..", "..", "..", "..", "..", "tools/talewiki/data/calc/vectors/random-trials.json"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	var fixture struct {
+		Cases []struct {
+			ID, Probability, Seed string
+			Trials, Successes     int
+			ExecutedTrials        int `json:"executed_trials"`
+			Completed             bool
+			Theoretical           map[string]any
+		}
+	}
+	if err := json.Unmarshal(raw, &fixture); err != nil || len(fixture.Cases) == 0 {
+		t.Fatalf("vectors: %v", err)
+	}
+	for _, example := range fixture.Cases {
+		t.Run(example.ID, func(t *testing.T) {
+			p, _ := strconv.ParseFloat(example.Probability, 64)
+			ruleID := "term:cumulative-probability"
+			inputs := map[string]any{"probability": p, "trial_count": float64(example.Trials)}
+			switch {
+			case strings.Contains(example.ID, "encrypt-eta"):
+				ruleID = "simulator:encrypt"
+				inputs = map[string]any{"mode": float64(1), "current_successes": float64(5), "trial_count": float64(example.Trials)}
+			case strings.Contains(example.ID, "siena-option"):
+				ruleID = "simulator:sienaaura"
+				inputs = map[string]any{"target_option": "攻撃力増加", "existing_options": []any{}, "trial_count": float64(example.Trials)}
+			case strings.HasPrefix(example.ID, "transition-siena-"):
+				ruleID = "simulator:siena"
+				inputs = map[string]any{"current_stage": float64(0), "target_stage": float64(3)}
+			case strings.HasPrefix(example.ID, "transition-enhance-"):
+				ruleID = "simulator:enhance"
+				inputs = map[string]any{"current_stage": float64(12), "target_stage": float64(15)}
+			case strings.HasPrefix(example.ID, "transition-core-"):
+				ruleID = "simulator:core"
+				inputs = map[string]any{"current_stage": float64(0), "target_stage": float64(5), "dungeon_category": float64(0), "core_class": float64(0)}
+			}
+			for _, surface := range []string{"chat", "simulator"} {
+				result := engine.RunRandomTrials(ruleID, inputs, surface, example.Trials, example.Seed, CalculationEquipment{Slot: "武器", Level: 310})
+				if result.Status != "ok" || result.Successes != example.Successes || result.Trials != example.ExecutedTrials || result.Completed != example.Completed {
+					t.Fatalf("%s: %+v", surface, result)
+				}
+				encoded, err := json.Marshal(result.Theoretical)
+				if err != nil {
+					t.Fatal(err)
+				}
+				var actual map[string]any
+				if err := json.Unmarshal(encoded, &actual); err != nil {
+					t.Fatal(err)
+				}
+				if !reflect.DeepEqual(actual, example.Theoretical) {
+					t.Fatalf("%s: theoretical %v != %v", surface, actual, example.Theoretical)
+				}
+			}
+		})
+	}
+}
 
 // Minimal ready definitions: cumulative probability, a negative-capable hit
 // value, and a three-stage level transition. Expected trial summaries come
@@ -15,7 +84,7 @@ func randomTrialTestEngine(t *testing.T) *CalculationEngine {
 	t.Helper()
 	port := func(name, typ, unit string, min, max any) map[string]any {
 		return map[string]any{"name": name, "type": typ, "unit": unit,
-			"range": map[string]any{"min": min, "max": max},
+			"range":    map[string]any{"min": min, "max": max},
 			"required": true, "default": nil, "repeated": false}
 	}
 	output := func(name, typ, unit string, digits int) map[string]any {
@@ -77,13 +146,13 @@ func randomTrialTestEngine(t *testing.T) *CalculationEngine {
 				"methods": []any{map[string]any{"type": "level_transition",
 					"parameter_refs": []any{"jp:siena-amplification"}, "formula_refs": []any{},
 					"bindings": map[string]any{
-						"rows": "jp:siena-amplification#/values/rows",
+						"rows":             "jp:siena-amplification#/values/rows",
 						"failure_behavior": "jp:siena-amplification#/values/failure_behavior",
-						"from": "input:current_stage", "to": "input:target_stage",
-						"interval": "from_inclusive_to_exclusive",
-						"probability_field": "probability",
-						"cost_fields": map[string]any{"expected_seed_cost": "seed_cost"},
-						"attempts_output": "expected_trials",
+						"from":             "input:current_stage", "to": "input:target_stage",
+						"interval":           "from_inclusive_to_exclusive",
+						"probability_field":  "probability",
+						"cost_fields":        map[string]any{"expected_seed_cost": "seed_cost"},
+						"attempts_output":    "expected_trials",
 						"consume_on_failure": true, "discount": "none",
 						"aggregate": "sum_geometric_expectations",
 					}}},
