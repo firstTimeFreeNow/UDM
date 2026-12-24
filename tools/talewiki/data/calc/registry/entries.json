@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-23",
+ "generatedAt": "2026-12-25",
  "entries": [
   {
    "stable_key": "calculator:equipment",
@@ -108,22 +108,26 @@
    "status": "pending",
    "entity_ref": "system:エタの意志",
    "kr_name": "에타",
-   "jp_name": null,
+   "jp_name": "エタの意志",
    "forbidden_names": [],
    "vocabulary_refs": [],
    "source": [
     {
      "type": "external",
      "ref": "https://talesdb.xyz/calculator/eta/"
+    },
+    {
+     "type": "external",
+     "ref": "https://talesweaver.nexon.co.jp/notice/notice.aspx?no=151785"
     }
    ],
-   "confidence": null,
+   "confidence": "multi",
    "simulator_id": null,
    "calc_rule_ids": [
     "calculator:eta"
    ],
    "formula_refs": [],
-   "note": "名称対応は未確定。labelは登録対象を識別する作業用名称であり、日本版正式名称ではない。"
+   "note": "日本版正式名称「エタの意志」を日本版公式とTale Wikiで確認した（2026-12-25確認）。labelは作業用名称であり、主表示はjp_nameを使う。"
   },
   {
    "stable_key": "calculator:damage",
@@ -309,7 +313,7 @@
    "status": "pending",
    "entity_ref": "system:インクリ",
    "kr_name": "인크립트",
-   "jp_name": null,
+   "jp_name": "インクリ",
    "forbidden_names": [],
    "vocabulary_refs": [
     "インクリ"
@@ -318,15 +322,19 @@
     {
      "type": "external",
      "ref": "https://talesdb.xyz/simulator/encrypt/"
+    },
+    {
+     "type": "external",
+     "ref": "http://talesweaver.nexon.co.jp/notice/update.aspx?no=154901&p=3"
     }
    ],
-   "confidence": null,
+   "confidence": "multi",
    "simulator_id": "encrypt",
    "calc_rule_ids": [
     "simulator:encrypt"
    ],
    "formula_refs": [],
-   "note": "名称対応は未確定。labelは登録対象を識別する作業用名称であり、日本版正式名称ではない。"
+   "note": "日本版正式名称「インクリ」を日本版公式とTale Wikiで確認した（2026-12-25確認）。labelは作業用名称であり、主表示はjp_nameを使う。"
   },
   {
    "stable_key": "simulator:core",
@@ -335,22 +343,26 @@
    "status": "pending",
    "entity_ref": "system:テシスコア",
    "kr_name": "코어 강화",
-   "jp_name": null,
+   "jp_name": "テシスコア強化",
    "forbidden_names": [],
    "vocabulary_refs": [],
    "source": [
     {
      "type": "external",
      "ref": "https://talesdb.xyz/simulator/core/"
+    },
+    {
+     "type": "external",
+     "ref": "https://talesweaver.nexon.co.jp/notice/update.aspx?no=155031"
     }
    ],
-   "confidence": null,
+   "confidence": "multi",
    "simulator_id": "core",
    "calc_rule_ids": [
     "simulator:core"
    ],
    "formula_refs": [],
-   "note": "名称対応は未確定。labelは登録対象を識別する作業用名称であり、日本版正式名称ではない。"
+   "note": "日本版正式名称「テシスコア強化」を日本版公式とTale Wikiで確認した（2026-12-25確認）。labelは作業用名称であり、主表示はjp_nameを使う。"
   },
   {
    "stable_key": "simulator:relic",
@@ -385,22 +397,26 @@
    "status": "pending",
    "entity_ref": "system:装備強化",
    "kr_name": "장비 강화",
-   "jp_name": null,
+   "jp_name": "装備強化",
    "forbidden_names": [],
    "vocabulary_refs": [],
    "source": [
     {
      "type": "external",
      "ref": "https://talesdb.xyz/simulator/enhance/"
+    },
+    {
+     "type": "external",
+     "ref": "https://talesweaver.nexon.co.jp/notice/notice.aspx?no=148884"
     }
    ],
-   "confidence": null,
+   "confidence": "multi",
    "simulator_id": "enhance",
    "calc_rule_ids": [
     "simulator:enhance"
    ],
    "formula_refs": [],
-   "note": "名称対応は未確定。labelは登録対象を識別する作業用名称であり、日本版正式名称ではない。"
+   "note": "日本版正式名称「装備強化」を日本版公式とTale Wikiで確認した（2026-12-25確認）。labelは作業用名称であり、主表示はjp_nameを使う。"
   },
   {
    "stable_key": "simulator:siena",
@@ -409,22 +425,26 @@
    "status": "pending",
    "entity_ref": "system:シエナのオーラ",
    "kr_name": "시에나 증폭",
-   "jp_name": null,
+   "jp_name": "シエナのオーラ増幅",
    "forbidden_names": [],
    "vocabulary_refs": [],
    "source": [
     {
      "type": "external",
      "ref": "https://talesdb.xyz/simulator/siena/"
+    },
+    {
+     "type": "external",
+     "ref": "http://talesweaver.nexon.co.jp/notice/notice.aspx?no=154810&p=5"
     }
    ],
-   "confidence": null,
+   "confidence": "multi",
    "simulator_id": "siena",
    "calc_rule_ids": [
     "simulator:siena"
    ],
    "formula_refs": [],
-   "note": "名称対応は未確定。labelは登録対象を識別する作業用名称であり、日本版正式名称ではない。"
+   "note": "日本版正式名称「シエナのオーラ増幅」を日本版公式とTale Wikiで確認した（2026-12-25確認）。labelは作業用名称であり、主表示はjp_nameを使う。"
   },
   {
    "stable_key": "simulator:sienaaura",
@@ -529,20 +549,24 @@
    "status": "pending",
    "entity_ref": "system:シエナのオーラ",
    "kr_name": "시에나 증폭",
-   "jp_name": null,
+   "jp_name": "シエナのオーラ増幅",
    "forbidden_names": [],
    "vocabulary_refs": [],
    "source": [
     {
      "type": "external",
      "ref": "https://talesdb.xyz/simulator/siena/"
+    },
+    {
+     "type": "external",
+     "ref": "http://talesweaver.nexon.co.jp/notice/notice.aspx?no=154810&p=5"
     }
    ],
-   "confidence": null,
+   "confidence": "multi",
    "simulator_id": "siena",
    "calc_rule_ids": [],
    "formula_refs": [],
-   "note": "名称対応は未確定。labelは登録対象を識別する作業用名称であり、日本版正式名称ではない。"
+   "note": "日本版正式名称「シエナのオーラ増幅」を日本版公式とTale Wikiで確認した（2026-12-25確認）。labelは作業用名称であり、主表示はjp_nameを使う。"
   },
   {
    "stable_key": "term:siena-additional-option",
@@ -575,20 +599,24 @@
    "status": "pending",
    "entity_ref": "system:テシスコア",
    "kr_name": "코어 강화",
-   "jp_name": null,
+   "jp_name": "テシスコア強化",
    "forbidden_names": [],
    "vocabulary_refs": [],
    "source": [
     {
      "type": "external",
      "ref": "https://talesdb.xyz/simulator/core/"
+    },
+    {
+     "type": "external",
+     "ref": "https://talesweaver.nexon.co.jp/notice/update.aspx?no=155031"
     }
    ],
-   "confidence": null,
+   "confidence": "multi",
    "simulator_id": "core",
    "calc_rule_ids": [],
    "formula_refs": [],
-   "note": "名称対応は未確定。labelは登録対象を識別する作業用名称であり、日本版正式名称ではない。"
+   "note": "日本版正式名称「テシスコア強化」を日本版公式とTale Wikiで確認した（2026-12-25確認）。labelは作業用名称であり、主表示はjp_nameを使う。"
   },
   {
    "stable_key": "term:equipment-enhancement",
@@ -597,20 +625,24 @@
    "status": "pending",
    "entity_ref": "system:装備強化",
    "kr_name": "장비 강화",
-   "jp_name": null,
+   "jp_name": "装備強化",
    "forbidden_names": [],
    "vocabulary_refs": [],
    "source": [
     {
      "type": "external",
      "ref": "https://talesdb.xyz/simulator/enhance/"
+    },
+    {
+     "type": "external",
+     "ref": "https://talesweaver.nexon.co.jp/notice/notice.aspx?no=148884"
     }
    ],
-   "confidence": null,
+   "confidence": "multi",
    "simulator_id": "enhance",
    "calc_rule_ids": [],
    "formula_refs": [],
-   "note": "名称対応は未確定。labelは登録対象を識別する作業用名称であり、日本版正式名称ではない。"
+   "note": "日本版正式名称「装備強化」を日本版公式とTale Wikiで確認した（2026-12-25確認）。labelは作業用名称であり、主表示はjp_nameを使う。"
   },
   {
    "stable_key": "term:encrypt",
@@ -619,7 +651,7 @@
    "status": "pending",
    "entity_ref": "system:インクリ",
    "kr_name": "인크립트",
-   "jp_name": null,
+   "jp_name": "インクリ",
    "forbidden_names": [],
    "vocabulary_refs": [
     "インクリ"
@@ -628,13 +660,17 @@
     {
      "type": "external",
      "ref": "https://talesdb.xyz/simulator/encrypt/"
+    },
+    {
+     "type": "external",
+     "ref": "http://talesweaver.nexon.co.jp/notice/update.aspx?no=154901&p=3"
     }
    ],
-   "confidence": null,
+   "confidence": "multi",
    "simulator_id": "encrypt",
    "calc_rule_ids": [],
    "formula_refs": [],
-   "note": "名称対応は未確定。labelは登録対象を識別する作業用名称であり、日本版正式名称ではない。"
+   "note": "日本版正式名称「インクリ」を日本版公式とTale Wikiで確認した（2026-12-25確認）。labelは作業用名称であり、主表示はjp_nameを使う。"
   },
   {
    "stable_key": "term:inherit",
@@ -869,20 +905,24 @@
    "status": "pending",
    "entity_ref": null,
    "kr_name": null,
-   "jp_name": null,
+   "jp_name": "クラウンシステム",
    "forbidden_names": [],
    "vocabulary_refs": [],
    "source": [
     {
      "type": "existing",
      "ref": "context/talesdb-context-data.json"
+    },
+    {
+     "type": "external",
+     "ref": "https://talesweaver.nexon.co.jp/notice/notice.aspx?no=154822&p=1"
     }
    ],
-   "confidence": null,
+   "confidence": "multi",
    "simulator_id": null,
    "calc_rule_ids": [],
    "formula_refs": [],
-   "note": "日本版は評価・ランク・名声交換。韓国版の段階制とは別登録とし、個別対応は未確定。"
+   "note": "日本版正式名称「クラウンシステム」を日本版公式とTale Wikiで確認した（2026-12-25確認）。labelは作業用名称であり、主表示はjp_nameを使う。"
   },
   {
    "stable_key": "term:crown-kr-stages",
