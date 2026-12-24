@@ -21,6 +21,7 @@ import (
 
 type CalculationInput struct {
 	Name     string `json:"name"`
+	Label    string `json:"label"`
 	Type     string `json:"type"`
 	Unit     string `json:"unit"`
 	Required bool   `json:"required"`
@@ -117,7 +118,7 @@ var equipmentCalculationIntent = regexp.MustCompile(`強化|[+＋][0-9０-９]`)
 var equipmentStageIntent = regexp.MustCompile(`[+＋][0-9０-９]|[0-9０-９]+(?:から|→)|現在(?:値|強化段階)`)
 var equipmentExplicitCalculation = regexp.MustCompile(`計算|期待費用|何回`)
 
-var calculationIntent = regexp.MustCompile(`計算|必要|期待|確率|何回|何個|費用|素材|材料`)
+var calculationIntent = regexp.MustCompile(`計算|必要|期待|確率|何回|何個|費用|素材|材料|シミュレータ|計算機`)
 var koreanReferenceIntent = regexp.MustCompile(`韓国(?:参考値|版の(?:参考値|値|確率))(?:で|を使)`)
 var aggregateCalculationIntent = regexp.MustCompile(`全利用者|全ユーザー|利用者全体|集合実測`)
 var randomCalculationIntent = regexp.MustCompile(`乱数|ランダム|試行して|試行実行|シミュレート`)
@@ -280,6 +281,13 @@ func calculationCandidates(question string, catalog calculationCatalog, ranked [
 			if len([]rune(name)) >= 2 && strings.Contains(q, norm.NFKC.String(name)) {
 				matched[parameter.RuleID] = true
 			}
+		}
+	}
+	// The rule's own confirmed display name also opens the candidate list,
+	// so naming the calculator itself is enough with a calculation intent.
+	for _, rule := range catalog.Rules {
+		if rule.Name != "" && strings.Contains(q, norm.NFKC.String(rule.Name)) {
+			matched[rule.ID] = true
 		}
 	}
 	var result []CalculationCandidate
@@ -576,9 +584,28 @@ func verifiedExtraction(question string, candidates []CalculationCandidate, extr
 	for name, value := range extracted.StringInputs {
 		port := calculationPort(rule, name)
 		evidence := norm.NFKC.String(extracted.Evidence[name])
-		if port == nil || seen[name] || port.Type != "string" || port.Repeated ||
-			norm.NFKC.String(value) != evidence || !strings.Contains(normalizedQuestion, evidence) ||
-			!validCalculationInput(*port, value) {
+		if port == nil || seen[name] || port.Repeated ||
+			norm.NFKC.String(value) != evidence || !strings.Contains(normalizedQuestion, evidence) {
+			return rule, nil, false
+		}
+		// Selector ports are integer inputs chosen by name; the extractor
+		// prompt sends the written name, so accept exactly that name (with
+		// verbatim evidence) and convert through the fixed label mapping.
+		if port.Type != "string" {
+			selected, ok := selectorLabelValue(*port, value)
+			if !ok {
+				if evidenceValue, evidenceOK := selectorEvidenceValue(*port, evidence); evidenceOK {
+					selected, ok = evidenceValue, true
+				}
+			}
+			if !ok || !validCalculationInput(*port, selected) {
+				return rule, nil, false
+			}
+			seen[name] = true
+			values[name] = selected
+			continue
+		}
+		if !validCalculationInput(*port, value) {
 			return rule, nil, false
 		}
 		seen[name] = true
@@ -1060,7 +1087,7 @@ func (s *Service) prepareCalculation(ctx context.Context, uid string, req AskReq
 	if randomMode && result != nil && result.complete {
 		equipment, _, equipmentErr := s.calculationEquipment(ctx, req.Question, engine, rule)
 		if equipmentErr == nil {
-			result.answer += "\n" + randomTrialSummary(engine, rule, state.Inputs, req.Question, equipment...)
+			result.answer += "\n" + s.randomTrialSummary(engine, rule, state.Inputs, req.Question, equipment...)
 		}
 	}
 	if result != nil && consultation.note != "" && !strings.Contains(result.answer, consultation.note) {
@@ -1072,8 +1099,14 @@ func (s *Service) prepareCalculation(ctx context.Context, uid string, req AskReq
 
 // randomTrialSummary runs the deterministic engine trial mode and returns a
 // summary only. The chat cap is an adjustable initial value, not measured.
-func randomTrialSummary(engine *knowledge.CalculationEngine, rule CalculationCandidate, inputs map[string]any, question string, equipment ...knowledge.CalculationEquipment) string {
-	trials := knowledge.ChatRandomTrialLimit
+func (s *Service) randomTrialSummary(engine *knowledge.CalculationEngine, rule CalculationCandidate, inputs map[string]any, question string, equipment ...knowledge.CalculationEquipment) string {
+	// The configured cap is the effective cap; the domain constant is only
+	// the default when no configuration was supplied.
+	limit := s.cfg.CalculationMaxRandomTrials
+	if limit <= 0 {
+		limit = knowledge.ChatRandomTrialLimit
+	}
+	trials := limit
 	if value, ok := inputs["trial_count"].(float64); ok && value > 0 {
 		trials = int(value)
 	}
@@ -1084,9 +1117,9 @@ func randomTrialSummary(engine *knowledge.CalculationEngine, rule CalculationCan
 	if !engine.SupportsRandomTrials(rule.ID) {
 		return "この規則は乱数試行の対象外です。理論値を参照するか、シミュレータ画面で条件を確認してください。"
 	}
-	trial := engine.RunRandomTrials(rule.ID, inputs, "chat", trials, seed, equipment...)
+	trial := engine.RunRandomTrialsWithLimit(rule.ID, inputs, "chat", trials, seed, limit, equipment...)
 	if trial.Status != "ok" {
-		return "乱数試行は実行できませんでした（" + strings.Join(trial.Reasons, ", ") + "）。上限は1回の質問で" + strconv.Itoa(knowledge.ChatRandomTrialLimit) + "回までで、それ以上はシミュレータ画面で試してください。"
+		return "乱数試行は実行できませんでした（" + strings.Join(trial.Reasons, ", ") + "）。上限は1回の質問で" + strconv.Itoa(limit) + "回までで、それ以上はシミュレータ画面で試してください。"
 	}
 	line := fmt.Sprintf("乱数試行（要約のみ、種%s、日本版のみ）: %d回実行して成功%d回。試行結果は確率そのものではありません。", trial.Seed, trial.Trials, trial.Successes)
 	if trial.Theoretical.Probability != "" {
@@ -1265,6 +1298,13 @@ func (s *Service) continueCalculation(ctx context.Context, uid string, req AskRe
 	}
 	validInputs := mergeCalculationInputs(rule, state.Inputs, req.Inputs)
 	result, err := s.evaluateCalculation(ctx, uid, engine, rule, state, outcome == "restart")
+	if err == nil && result != nil && result.complete &&
+		(randomCalculationIntent.MatchString(state.Question) || randomCalculationIntent.MatchString(req.Question)) {
+		equipment, _, equipmentErr := s.calculationEquipment(ctx, state.Question, engine, rule)
+		if equipmentErr == nil {
+			result.answer += "\n" + s.randomTrialSummary(engine, rule, state.Inputs, state.Question+" "+req.Question, equipment...)
+		}
+	}
 	if result != nil && err == nil {
 		ranked, version, lookupErr := s.store.Candidates(ctx, state.Question, nil, s.cfg.EmbeddingModel, false, 12)
 		if lookupErr != nil {
@@ -1279,30 +1319,39 @@ func (s *Service) continueCalculation(ctx context.Context, uid string, req AskRe
 	return result, usage, err
 }
 
+// calculationInputLabel reads the label declared in the rule definition
+// (the single source shared with the simulator screen); the fallback never
+// exposes the internal port name or unit code.
 func calculationInputLabel(port CalculationInput) string {
-	labels := map[string]string{
-		"current_level": "現在レベル", "target_level": "目標レベル",
-		"current_stage": "現在強化段階", "target_stage": "目標強化段階",
-		"probability": "成功確率（0〜1）", "trial_count": "試行回数",
-		"mode": "インクリの種類", "current_successes": "現在成功済み回数",
-		"target_option": "対象オプション",
-		"existing_options": "既存オプション（読点区切り、なしの場合は空欄または「なし」）",
-		"buffs": "バフ名（読点区切り）",
-		"final_dex": "最終DEX", "hit_correction": "命中補正合計",
-		"dungeon_category": "ダンジョン区分", "core_class": "コア区分",
+	if port.Label != "" {
+		return port.Label
 	}
-	if label := labels[port.Name]; label != "" {
-		return label
-	}
-	return "入力値（" + port.Unit + "）"
+	return "入力値"
+}
+
+var calculationUnitLabels = map[string]string{
+	"stage": "段階", "level": "レベル", "levels": "レベル区間", "trials": "回",
+	"probability": "確率", "SEED": "SEED", "items": "個", "multiplier": "倍",
+	"hit": "命中", "DEX": "DEX", "successes": "回", "name": "名称",
+	"option": "オプション", "buff": "バフ", "mode": "区分", "category": "区分",
+	"class": "区分", "experience": "経験値", "points": "ポイント",
+	"damage": "ダメージ", "stable_key": "対象", "equipment": "装備",
+	"conditions": "条件",
+}
+
+func calculationUnitLabel(unit string) string {
+	return calculationUnitLabels[unit]
 }
 
 // missingInputForPort uses the existing missing-input shape: selector
 // ports become a select of their fixed labels, string and repeated
 // string ports become text, and the rest stay numeric.
 func missingInputForPort(port CalculationInput) knowledge.MissingInput {
-	unit := port.Unit
-	missing := knowledge.MissingInput{ID: port.Name, Label: calculationInputLabel(port), InputType: "number", Unit: &unit}
+	unit := calculationUnitLabel(port.Unit)
+	missing := knowledge.MissingInput{ID: port.Name, Label: calculationInputLabel(port), InputType: "number", Repeated: port.Repeated}
+	if unit != "" {
+		missing.Unit = &unit
+	}
 	if options := selectorOptions(port); options != nil {
 		missing.InputType = "select"
 		missing.Options = options

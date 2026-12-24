@@ -48,6 +48,8 @@ func (req *AskRequest) validate() bool {
 				return false
 			}
 		case []any:
+			// Repeated string input. An empty array is an explicitly
+			// empty repeated field and must pass validation.
 			if len(v) > 20 {
 				return false
 			}

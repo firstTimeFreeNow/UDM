@@ -61,11 +61,15 @@ function renderAnswer(text: string): ReactNode {
       if (/^\[S?\d+\]$/.test(part)) {
         return null;
       }
-      if (part.startsWith("/talewiki/simulator/")) {
-        return <Link key={partIndex} href={part}>シミュレータを開く</Link>;
-      }
       if (part.startsWith("**") && part.endsWith("**")) {
         return <strong key={partIndex}>{part.slice(2, -2)}</strong>;
+      }
+      if (part.startsWith("/talewiki/simulator/")) {
+        return (
+          <Link key={partIndex} href={part} className={styles.ragSourceLink}>
+            シミュレータ画面を開く
+          </Link>
+        );
       }
       return <span key={partIndex}>{part}</span>;
     });
@@ -147,7 +151,7 @@ export default function BffAsk({ initialTurns = [], onTurnsChange, visible = tru
     async (
       q: string,
       options: {
-        inputs?: Record<string, string | number>;
+        inputs?: Record<string, string | number | string[]>;
         replaceIndex?: number;
         continuationToken?: string;
       } = {},
@@ -304,18 +308,24 @@ export default function BffAsk({ initialTurns = [], onTurnsChange, visible = tru
   const missingInputs =
     !busy && latestTurn?.done ? latestTurn.missingInputs : [];
   const requiredFilled = missingInputs
-    .filter((field) => field.required)
+    .filter((field) => field.required && !field.repeated)
     .every((field) => (formValues[field.id] ?? "").trim().length > 0);
   const anyFilled = missingInputs.some(
-    (field) => (formValues[field.id] ?? "").trim().length > 0,
+    (field) => field.repeated || (formValues[field.id] ?? "").trim().length > 0,
   );
 
   const onSubmitMissingInputs = async (event: FormEvent) => {
     event.preventDefault();
     if (!latestTurn) return;
-    const inputs: Record<string, string | number> = {};
+    const inputs: Record<string, string | number | string[]> = {};
     for (const field of missingInputs) {
       const value = (formValues[field.id] ?? "").trim();
+      if (field.repeated) {
+        inputs[field.id] = value
+          ? value.split(/[、,\n]/).map((part) => part.trim()).filter(Boolean)
+          : [];
+        continue;
+      }
       if (!value) continue;
       inputs[field.id] =
         field.type === "number" && Number.isFinite(Number(value))
