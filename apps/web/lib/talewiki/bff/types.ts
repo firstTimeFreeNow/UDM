@@ -116,6 +116,7 @@ export type BffMissingInput = {
   unit?: string;
   options?: string[];
   required: boolean;
+  repeated?: boolean;
   placeholder?: string;
 };
 

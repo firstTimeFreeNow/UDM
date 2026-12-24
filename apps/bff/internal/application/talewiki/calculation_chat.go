@@ -1302,7 +1302,7 @@ func calculationInputLabel(port CalculationInput) string {
 // string ports become text, and the rest stay numeric.
 func missingInputForPort(port CalculationInput) knowledge.MissingInput {
 	unit := port.Unit
-	missing := knowledge.MissingInput{ID: port.Name, Label: calculationInputLabel(port), InputType: "number", Unit: &unit}
+	missing := knowledge.MissingInput{ID: port.Name, Label: calculationInputLabel(port), InputType: "number", Unit: &unit, Repeated: port.Repeated}
 	if options := selectorOptions(port); options != nil {
 		missing.InputType = "select"
 		missing.Options = options

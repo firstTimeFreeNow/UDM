@@ -672,6 +672,7 @@ export function normalizeMissingInputs(value: unknown): BffMissingInput[] {
         unit: str(field.unit),
         options: options && options.length > 0 ? options : undefined,
         required: field.required !== false,
+        repeated: field.repeated === true,
         placeholder: str(field.placeholder),
       },
     ];

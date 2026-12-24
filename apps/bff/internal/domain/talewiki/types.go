@@ -209,6 +209,7 @@ type MissingInput struct {
 	InputType string   `json:"inputType"`
 	Unit      *string  `json:"unit,omitempty"`
 	Options   []string `json:"options,omitempty"`
+	Repeated  bool     `json:"repeated,omitempty"`
 }
 
 type HistoryItem struct {

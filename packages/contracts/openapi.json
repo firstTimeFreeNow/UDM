@@ -2549,6 +2549,10 @@
             "items": {
               "type": "string"
             }
+          },
+          "repeated": {
+            "type": "boolean",
+            "description": "Repeated string input; an empty array or empty string is an explicitly empty value."
           }
         },
         "required": [
