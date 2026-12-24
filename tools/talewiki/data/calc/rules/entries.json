@@ -225,11 +225,11 @@
       "prerequisites": [],
       "status": "blocked",
       "blocked_reasons": [
-        "確率そのものはsimulator:encryptで計算できるが、最適化の目的関数・入出力・日本版価格・手順が未確定。確認事項：何を最適化するか（費用か試行回数か）、スクロール価格の日本版相場の扱い、対象段階の範囲を決めること。"
+        "仕様の取り込み元は既存equipment-planner（apps/web/lib/planner/engine.ts・types.ts、tests/planner.test.ts）。目標補正へのインクリ・エンチャント手順を既存の費用・期間・リスクの評価で比較する。目的の再決定や相場の公式開示待ちは不要。実装・検証で確認する事項：既存plannerの入出力・制約に沿った計算定義とチャット・シミュレータへの接続、および既存テストとの一致検証。"
       ],
       "confidence": null,
       "assumption": false,
-      "scope": "既存の確率説明を保持する。最適化・試行結果を推測しない。",
+      "scope": "既存equipment-plannerのインクリ・エンチャント計画を取り込む。費用・期間・リスクの候補比較と探索制限を保持し、全候補に対する最適性や方式の自動切替を追加で保証しない。",
       "source": [
         {
           "type": "external",
