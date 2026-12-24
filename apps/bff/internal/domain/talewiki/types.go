@@ -68,7 +68,12 @@ type Source struct {
 }
 
 type SimulatorGuidance struct {
-	RuleID           string `json:"ruleId"`
+	RuleID           string         `json:"ruleId"`
+	// RuleName is the confirmed Japanese display name, so several
+	// guidances on one entity can be told apart in search and view.
+	RuleName         string         `json:"ruleName,omitempty"`
+	// Inputs carries handoff initial values for the simulator screen.
+	Inputs           map[string]any `json:"inputs,omitempty"`
 	SimulatorID      string `json:"simulatorId,omitempty"`
 	FailureBehavior  string `json:"failureBehavior,omitempty"`
 	// FailureBasis separates a user confirmation from a source-table

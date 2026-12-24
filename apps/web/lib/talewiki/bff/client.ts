@@ -551,6 +551,8 @@ export function normalizeSimulatorGuidance(value: unknown): BffSimulatorGuidance
     }
     guidance.push({
       ruleId,
+      ruleName: str(item.ruleName) ?? str(item.rule_name),
+      inputs,
       simulatorId: str(item.simulatorId) ?? str(item.simulator_id),
       href: simulatorHref(ruleId, inputs),
       failureBehavior: str(item.failureBehavior),

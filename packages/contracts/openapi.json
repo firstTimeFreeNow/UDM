@@ -2846,6 +2846,30 @@
           "ruleId": {
             "type": "string"
           },
+          "ruleName": {
+            "type": "string",
+            "description": "Confirmed Japanese display name distinguishing several guidances on one entity."
+          },
+          "inputs": {
+            "type": "object",
+            "description": "Handoff initial input values for the simulator screen.",
+            "additionalProperties": {
+              "oneOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                }
+              ]
+            }
+          },
           "simulatorId": {
             "type": "string"
           },

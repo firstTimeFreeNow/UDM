@@ -483,7 +483,12 @@ def simulator_guidance(data_dir, specs):
         entry = registry.get(spec["rule_id"], {})
         simulator_id = entry.get("simulator_id")
         for key in spec["entity_refs"]:
-            item = {"ruleId": spec["rule_id"]}
+            # ruleName distinguishes several guidances on one entity in
+            # search/view; inputs carries handoff initial values (none are
+            # defaulted here, so it stays empty until a caller supplies them).
+            item = {"ruleId": spec["rule_id"],
+                    "ruleName": ready[spec["rule_id"]].get("name") or spec["rule_id"],
+                    "inputs": {}}
             if simulator_id:
                 item["simulatorId"] = simulator_id
             if spec["values"].get("failure_behavior") == "retain_level":
@@ -502,7 +507,9 @@ def simulator_guidance(data_dir, specs):
     # still guide from their rule entity_refs.
     for rule_id, rule in ready.items():
         for key in rule.get("entity_refs", []):
-            item = {"ruleId": rule_id}
+            item = {"ruleId": rule_id,
+                    "ruleName": rule.get("name") or rule_id,
+                    "inputs": {}}
             if rule.get("simulator_id"):
                 item["simulatorId"] = rule["simulator_id"]
             items = guidance.setdefault(key, [])

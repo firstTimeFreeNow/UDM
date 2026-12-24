@@ -75,6 +75,10 @@ export type BffSection = {
 
 export type BffSimulatorGuidance = {
   ruleId: string;
+  /** 確定済みの日本版表示名。同一実体の複数案内を区別する */
+  ruleName?: string;
+  /** シミュレータ画面へ引き継ぐ初期入力値 */
+  inputs: Record<string, string | number | string[]>;
   /** 計算機など simulator_id が無い規則では undefined。案内先は ruleId で決まる */
   simulatorId?: string;
   /** シミュレータ画面へのリンク（rule と入力値の引き継ぎ込み） */

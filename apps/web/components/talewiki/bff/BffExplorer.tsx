@@ -171,7 +171,7 @@ export default function BffExplorer({ sidebarTarget, onSearchStart }: { sidebarT
                   <span className={styles.cardMeta}>
                     {result.simulatorGuidance.map((guidance) => (
                       <Link key={guidance.ruleId} href={guidance.href} className={styles.ragSourceLink}>
-                        シミュレータで確認する
+                        {guidance.ruleName ? `${guidance.ruleName}をシミュレータで確認する` : "シミュレータで確認する"}
                       </Link>
                     ))}
                   </span>

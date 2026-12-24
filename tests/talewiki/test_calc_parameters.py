@@ -322,6 +322,10 @@ class CalcParametersTest(unittest.TestCase):
         for item in flat:
             if item["ruleId"].startswith("calculator:"):
                 self.assertNotIn("simulatorId", item)
+        # Guidance carries the confirmed display name and handoff inputs so
+        # search/view can tell several guidances on one entity apart.
+        self.assertTrue(all(item.get("ruleName") and isinstance(item.get("inputs"), dict)
+                            for item in flat))
         self.assertNotIn("calculator:equipment", rule_ids)
         self.assertNotIn("calculator:damage", rule_ids)
 
