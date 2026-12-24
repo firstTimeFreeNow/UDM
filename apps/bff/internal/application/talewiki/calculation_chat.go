@@ -892,7 +892,7 @@ func encryptConsultationGuardrail(question string, catalog calculationCatalog, c
 	}
 	if trials, ok := capturedInt(ambiguousTrialPattern, q); ok && !explicitAtLeastOneSuccess.MatchString(q) {
 		return encryptConsultation{result: guidanceCalculation("ambiguous_trial_purpose",
-			fmt.Sprintf("%d回試す目的を確認させてください。%d回試行して少なくとも1回成功する確率ですか、それともあと%d回成功させる話ですか。後者は連続成功として現在の規則では計算できません。前者であれば「少なくとも1回成功する確率」と明示してください。", trials, trials, trials),
+			fmt.Sprintf("%d回試す目的を確認させてください。%d回試行して少なくとも1回成功する確率ですか、それともあと%d回成功させる話ですか。後者の複数回成功する確率は、現在の規則では計算できません。前者であれば「少なくとも1回成功する確率」と明示してください。", trials, trials, trials),
 			*ready, inputs)}
 	}
 	consultation := encryptConsultation{}

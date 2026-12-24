@@ -519,6 +519,7 @@ def simulator_guidance(data_dir, specs):
 
 
 FAILURE_SECTION = "失敗時の扱い"
+FAILURE_SUBHEADING = "失敗時の段階維持（ユーザー確認）"
 
 
 def failure_section_blocks(specs):
@@ -541,10 +542,18 @@ def failure_section_blocks(specs):
         text = (f"{confirmation['statement']}"
                 f"原文の表に失敗時挙動の明示はなく、{confirmation['confirmed_at']}に"
                 "ユーザー確認済みの前提である。期待値の計算もこの前提で出す。")
-        block = {"sub": f"calc:failure-behavior:{spec['id']}", "text": text}
+        block = {"sub": FAILURE_SUBHEADING, "text": text}
         for key in spec["entity_refs"]:
             wanted.setdefault(key, []).append(block)
     return wanted
+
+
+def is_failure_section_block(block):
+    # Recognise both the readable subheading and the older marker form so
+    # seed documents carrying either are replaced, not duplicated.
+    return isinstance(block, dict) and (
+        block.get("sub") == FAILURE_SUBHEADING
+        or str(block.get("sub", "")).startswith("calc:failure-behavior:"))
 
 
 def apply_failure_sections(doc, blocks):
@@ -553,8 +562,7 @@ def apply_failure_sections(doc, blocks):
     if not isinstance(sections, dict):
         return False
     existing = sections.get(FAILURE_SECTION)
-    kept = [b for b in existing if not (
-        isinstance(b, dict) and str(b.get("sub", "")).startswith("calc:failure-behavior:"))] \
+    kept = [b for b in existing if not is_failure_section_block(b)] \
         if isinstance(existing, list) else []
     merged = kept + blocks
     if merged:
@@ -571,8 +579,7 @@ def failure_section_blocks_of(doc):
     existing = sections.get(FAILURE_SECTION)
     if not isinstance(existing, list):
         return []
-    return [b for b in existing if isinstance(b, dict)
-            and str(b.get("sub", "")).startswith("calc:failure-behavior:")]
+    return [b for b in existing if is_failure_section_block(b)]
 
 
 def apply_parameters(data_dir, knowledge_dir, root_dir):
