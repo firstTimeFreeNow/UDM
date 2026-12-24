@@ -115,3 +115,32 @@ func TestUsageFrom(t *testing.T) {
 		})
 	}
 }
+
+func TestDatabaseErrorDiagnosticsDistinguishTimeoutAndCancellation(t *testing.T) {
+	previous := slog.Default()
+	slog.SetDefault(slog.New(slog.NewJSONHandler(&bytes.Buffer{}, nil)))
+	defer slog.SetDefault(previous)
+	for _, tc := range []struct {
+		name string
+		err  error
+		want string
+	}{
+		{"local deadline", fmt.Errorf("query: %w", context.DeadlineExceeded), observability.ContextDeadlineExceeded},
+		{"cancellation", fmt.Errorf("query: %w", context.Canceled), observability.ContextCanceled},
+		// SQLSTATE 57014 with a still-active context is a database-side
+		// cancellation, not proof that the local deadline fired.
+		{"database cancellation", &pgconn.PgError{Code: "57014", Message: "canceling statement"}, observability.ContextActive},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			ctx, diagnostics := observability.WithDiagnostics(context.Background())
+			err := databaseError(ctx, "ranked", tc.err)
+			if knowledge.CodeOf(err) != "DATABASE_ERROR" {
+				t.Fatal(err)
+			}
+			got := diagnostics.Snapshot()
+			if len(got) != 1 || got[0].Operation != "ranked" || got[0].ContextState != tc.want {
+				t.Fatalf("diagnostics = %+v, want context state %q", got, tc.want)
+			}
+		})
+	}
+}

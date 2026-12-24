@@ -22,6 +22,7 @@ import (
 	app "github.com/firstTimeFreeNow/UDM/apps/bff/internal/application/talewiki"
 	"github.com/firstTimeFreeNow/UDM/apps/bff/internal/config"
 	knowledge "github.com/firstTimeFreeNow/UDM/apps/bff/internal/domain/talewiki"
+	"github.com/firstTimeFreeNow/UDM/apps/bff/internal/observability"
 )
 
 type question struct {
@@ -48,6 +49,10 @@ type result struct {
 	ElapsedSeconds  float64               `json:"elapsed_seconds"`
 	AskCount        int                   `json:"local_ask_count"`
 	Error           string                `json:"error,omitempty"`
+	// Diagnostics holds allowlisted failure metadata for this question
+	// (component, operation, code, SQLSTATE, context state). It never
+	// contains error messages, SQL, connection details or credentials.
+	Diagnostics []observability.Diagnostic `json:"diagnostics,omitempty"`
 }
 type usage struct {
 	QuestionID      string `json:"question_id"`
@@ -67,6 +72,9 @@ type report struct {
 	EmbeddingModel   string                         `json:"embedding_model"`
 	Definition       *knowledge.CalculationIdentity `json:"definition,omitempty"`
 	DefinitionStatus string                         `json:"definition_status"`
+	// DefinitionDiagnostics is the same allowlisted metadata for the
+	// calculation-definition read, which is not tied to one question.
+	DefinitionDiagnostics []observability.Diagnostic `json:"definition_diagnostics,omitempty"`
 	Results          []result                       `json:"results"`
 	Requests         []usage                        `json:"requests"`
 	LimitReached     bool                           `json:"request_limit_reached"`
@@ -166,7 +174,8 @@ func evaluate(ctx context.Context, p plan, cfg config.TaleWiki, db *postgres.Rea
 		Limitations: []string{"Not a browser, Firebase authentication, Cloud Run deployment, production quota/session or load test.",
 			"Human review pending. Keyword presence is not an automatic correctness judgment.",
 			"Active Neon definitions are used as-is; no local definitions or missing data are injected."}}
-	if raw, err := db.CalculationDocument(ctx); err != nil {
+	definitionCtx, definitionDiagnostics := observability.WithDiagnostics(ctx)
+	if raw, err := db.CalculationDocument(definitionCtx); err != nil {
 		out.DefinitionStatus = "read_failed"
 	} else if len(raw) > 0 {
 		if engine, err := knowledge.NewCalculationEngine(raw); err == nil {
@@ -177,8 +186,11 @@ func evaluate(ctx context.Context, p plan, cfg config.TaleWiki, db *postgres.Rea
 			out.DefinitionStatus = "invalid"
 		}
 	}
+	out.DefinitionDiagnostics = definitionDiagnostics.Snapshot()
 	for _, q := range p.Questions {
 		ctx := context.WithValue(ctx, questionContextKey{}, q.ID)
+		ctx = observability.WithRequestID(ctx, q.ID)
+		ctx, diagnostics := observability.WithDiagnostics(ctx)
 		start := time.Now()
 		store := &evaluationStore{ReadOnlyPGStore: db, sessions: map[string]app.CalculationSessionRecord{}}
 		options := cfg.Options()
@@ -226,6 +238,7 @@ func evaluate(ctx context.Context, p plan, cfg config.TaleWiki, db *postgres.Rea
 				r.ReferenceErrors = append(r.ReferenceErrors, title)
 			}
 		}
+		r.Diagnostics = diagnostics.Snapshot()
 		out.Results = append(out.Results, r)
 	}
 	return out
