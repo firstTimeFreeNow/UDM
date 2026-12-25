@@ -1068,93 +1068,184 @@
    "entity_refs": [],
    "inputs": [
     {
-     "name": "zone",
-     "type": "entity_key",
-     "unit": "stable_key",
+     "name": "mode",
+     "label": "方式（0=全段エタ上限仮定、1=実測1段ダメージ）",
+     "type": "integer",
+     "unit": "mode",
      "range": {
-      "min": null,
-      "max": null
+      "min": 0,
+      "max": 1
      },
      "required": true,
      "default": null,
-     "repeated": false,
-     "label": "狩場"
+     "repeated": false
     },
     {
-     "name": "character",
-     "type": "entity_key",
-     "unit": "stable_key",
+     "name": "enemy_hp",
+     "label": "敵HP",
+     "type": "integer",
+     "unit": "HP",
      "range": {
-      "min": null,
+      "min": 0,
       "max": null
      },
      "required": true,
      "default": null,
-     "repeated": false,
-     "label": "キャラクター"
+     "repeated": false
     },
     {
-     "name": "skill",
-     "type": "string",
-     "unit": "name",
+     "name": "hits",
+     "label": "スキル段数",
+     "type": "integer",
+     "unit": "hits",
      "range": {
-      "min": null,
+      "min": 1,
       "max": null
      },
      "required": true,
      "default": null,
-     "repeated": false,
-     "label": "スキル"
+     "repeated": false
     },
     {
-     "name": "equipment",
-     "type": "record",
-     "unit": "equipment",
+     "name": "weapon_additional",
+     "label": "武器強化の追加ダメージ",
+     "type": "integer",
+     "unit": "damage",
      "range": {
-      "min": null,
+      "min": 0,
       "max": null
      },
      "required": true,
      "default": null,
-     "repeated": true,
-     "label": "装備"
+     "repeated": false
+    },
+    {
+     "name": "correction_percent",
+     "label": "補正率合計（%）",
+     "type": "decimal",
+     "unit": "percent",
+     "range": {
+      "min": 0,
+      "max": null
+     },
+     "required": true,
+     "default": null,
+     "repeated": false
+    },
+    {
+     "name": "eta_cap_per_hit",
+     "label": "エタ上限の1段ダメージ",
+     "type": "integer",
+     "unit": "damage",
+     "range": {
+      "min": 0,
+      "max": null
+     },
+     "required": false,
+     "default": null,
+     "repeated": false,
+     "required_when": {
+      "input": "mode",
+      "equals": 0
+     }
+    },
+    {
+     "name": "measured_per_hit",
+     "label": "実測1段ダメージ",
+     "type": "integer",
+     "unit": "damage",
+     "range": {
+      "min": 0,
+      "max": null
+     },
+     "required": false,
+     "default": null,
+     "repeated": false,
+     "required_when": {
+      "input": "mode",
+      "equals": 1
+     }
     }
    ],
    "outputs": [
     {
-     "name": "requirements",
-     "type": "record",
-     "unit": "conditions",
+     "name": "total_damage",
+     "label": "合計ダメージ",
+     "type": "decimal",
+     "unit": "damage",
      "rounding": {
-      "mode": "unresolved",
-      "digits": null
-     },
-     "label": "必要条件"
+      "mode": "half_up",
+      "digits": 0
+     }
+    },
+    {
+     "name": "can_one_kill",
+     "label": "1キル可否（1=可、0=不可）",
+     "type": "integer",
+     "unit": "mode",
+     "rounding": {
+      "mode": "half_up",
+      "digits": 0
+     }
+    },
+    {
+     "name": "required_per_hit",
+     "label": "必要1段ダメージ目安",
+     "type": "decimal",
+     "unit": "damage",
+     "rounding": {
+      "mode": "half_up",
+      "digits": 2
+     }
     }
    ],
    "methods": [
     {
-     "type": null,
+     "type": "declared_calculation",
      "parameter_refs": [],
      "formula_refs": [],
-     "bindings": {}
+     "bindings": {
+      "formula": "one_kill",
+      "inputs": {
+       "mode": "input:mode",
+       "enemy_hp": "input:enemy_hp",
+       "hits": "input:hits",
+       "weapon_additional": "input:weapon_additional",
+       "correction_percent": "input:correction_percent",
+       "eta_cap_per_hit": "input:eta_cap_per_hit",
+       "measured_per_hit": "input:measured_per_hit"
+      },
+      "outputs": [
+       "total_damage",
+       "can_one_kill",
+       "required_per_hit"
+      ],
+      "table": {}
+     }
     }
    ],
-   "prerequisites": [],
-   "status": "blocked",
-   "blocked_reasons": [
-    "TWCPages参照版e9c4ad5e55c202d1c2417d3afa80d965fca627beの仕様は参照済み（再利用条件なしのためコード複製なし）。未接続は入力の型付き規則化、既存total-damage正データとの丸め照合、エンジン接続である。参照元モデルを日本版実測済みと扱わない。"
+   "prerequisites": [
+    {
+     "id": "declared_definition",
+     "status": "required",
+     "description": "TWCPages参照版の仕様を参照したモデル（コード複製なし）。基礎値＝1段×段数＋武器強化追加ダメージ、補正率合計を掛けて切り捨て加算し敵HPと比較する。全段上限仮定は条件付き試算であり命中保証や装備一式からの自動算出ではない。エタ上限値は入力で与える。韓国版仕様を根拠とし、日本版同一性は未確認。日本版で確認済みの仕様とは区別して表示する。",
+     "condition": {
+      "type": "definition"
+     }
+    }
    ],
-   "confidence": null,
+   "status": "ready",
+   "blocked_reasons": [],
+   "confidence": "inferred",
    "assumption": false,
-   "scope": "1キル条件の判定。",
+   "scope": "TWCPages参照版の仕様を参照したモデル（コード複製なし）。基礎値＝1段×段数＋武器強化追加ダメージ、補正率合計を掛けて切り捨て加算し敵HPと比較する。全段上限仮定は条件付き試算であり命中保証や装備一式からの自動算出ではない。エタ上限値は入力で与える。韓国版仕様を根拠とし、日本版同一性は未確認。日本版で確認済みの仕様とは区別して表示する。",
    "source": [
     {
      "type": "external",
      "ref": "https://talesdb.xyz/calculator/onekill/"
     }
    ],
-   "chat": "blocked",
+   "chat": "eligible_after_engine",
    "simulator_id": null,
    "random_trials": {
     "supported": false,
@@ -1325,104 +1416,166 @@
    "inputs": [
     {
      "name": "level",
+     "label": "到達レベル",
      "type": "integer",
      "unit": "level",
      "range": {
-      "min": null,
-      "max": null
+      "min": 1,
+      "max": 310
      },
      "required": true,
      "default": null,
-     "repeated": false,
-     "label": "レベル"
+     "repeated": false
     },
     {
-     "name": "current_stats",
-     "type": "record",
+     "name": "bonus_points",
+     "label": "ボーナスポイント",
+     "type": "integer",
      "unit": "points",
      "range": {
-      "min": null,
+      "min": 0,
       "max": null
      },
      "required": true,
      "default": null,
-     "repeated": false,
-     "label": "現在のステータス"
+     "repeated": false
     },
     {
-     "name": "target_stats",
-     "type": "record",
+     "name": "allocated_points",
+     "label": "配分済みポイント",
+     "type": "integer",
      "unit": "points",
      "range": {
-      "min": null,
+      "min": 0,
       "max": null
      },
      "required": true,
      "default": null,
-     "repeated": false,
-     "label": "目標ステータス"
+     "repeated": false
     }
    ],
    "outputs": [
     {
      "name": "total_points",
-     "type": "decimal",
+     "label": "再配分可能ポイント合計",
+     "type": "integer",
      "unit": "points",
      "rounding": {
-      "mode": "unresolved",
-      "digits": null
-     },
-     "label": "合計ポイント"
-    },
-    {
-     "name": "interval",
-     "type": "record",
-     "unit": "levels",
-     "rounding": {
-      "mode": "unresolved",
-      "digits": null
-     },
-     "label": "区間"
+      "mode": "half_up",
+      "digits": 0
+     }
     },
     {
      "name": "remaining_points",
-     "type": "decimal",
+     "label": "残りポイント",
+     "type": "integer",
      "unit": "points",
      "rounding": {
-      "mode": "unresolved",
-      "digits": null
-     },
-     "label": "残りポイント"
+      "mode": "half_up",
+      "digits": 0
+     }
     }
    ],
    "methods": [
     {
-     "type": "table_lookup",
+     "type": "declared_calculation",
      "parameter_refs": [],
      "formula_refs": [],
-     "bindings": {}
+     "bindings": {
+      "formula": "redistribution",
+      "inputs": {
+       "level": "input:level",
+       "bonus_points": "input:bonus_points",
+       "allocated_points": "input:allocated_points"
+      },
+      "outputs": [
+       "total_points",
+       "remaining_points"
+      ],
+      "table": {
+       "intervals": [
+        [
+         2,
+         6,
+         2
+        ],
+        [
+         7,
+         22,
+         3
+        ],
+        [
+         23,
+         48,
+         4
+        ],
+        [
+         49,
+         80,
+         5
+        ],
+        [
+         81,
+         129,
+         6
+        ],
+        [
+         130,
+         175,
+         7
+        ],
+        [
+         176,
+         235,
+         8
+        ],
+        [
+         236,
+         265,
+         9
+        ],
+        [
+         266,
+         290,
+         12
+        ],
+        [
+         291,
+         310,
+         15
+        ]
+       ]
+      }
+     }
     }
    ],
-   "prerequisites": [],
-   "status": "blocked",
-   "blocked_reasons": [
-    "区間表の型付き日本版対応、ボーナス算出式、コスト式が未確定。確認事項：レベル区間ごとの配分可能ポイント、再配分コスト（クエスト・ポイント）の日本版仕様を確認すること。"
+   "prerequisites": [
+    {
+     "id": "declared_definition",
+     "status": "required",
+     "description": "レベルアップポイントは到達レベル区間ごとの表引き（Lv310までの合計2,288pt）にボーナスポイントを加える。区間表は韓国版仕様を根拠とし、日本版同一性は未確認。日本版で確認済みの仕様とは区別して表示する。再配分コストとボーナス算出式は含めず、ボーナスは入力で与える。",
+     "condition": {
+      "type": "definition"
+     }
+    }
    ],
-   "confidence": null,
+   "status": "ready",
+   "blocked_reasons": [],
+   "confidence": "inferred",
    "assumption": false,
-   "scope": "区間・合計と実際の再配分可能性を区別する。",
+   "scope": "レベルアップポイントは到達レベル区間ごとの表引き（Lv310までの合計2,288pt）にボーナスポイントを加える。区間表は韓国版仕様を根拠とし、日本版同一性は未確認。日本版で確認済みの仕様とは区別して表示する。再配分コストとボーナス算出式は含めず、ボーナスは入力で与える。",
    "source": [
     {
      "type": "external",
      "ref": "https://talesdb.xyz/simulator/"
     }
    ],
-   "chat": "blocked",
+   "chat": "eligible_after_engine",
    "simulator_id": "redistribution",
    "random_trials": {
-    "supported": true,
+    "supported": false,
     "limit_ref": null,
-    "status": "pending_engine"
+    "status": "not_applicable"
    },
    "guidance": "simulator"
   },

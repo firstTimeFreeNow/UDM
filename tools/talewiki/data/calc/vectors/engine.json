@@ -474,20 +474,6 @@
    "outputs": {}
   },
   {
-   "id": "blocked-calculator:onekill",
-   "rule_id": "calculator:onekill",
-   "inputs": {},
-   "status": "blocked",
-   "outputs": {}
-  },
-  {
-   "id": "blocked-simulator:redistribution",
-   "rule_id": "simulator:redistribution",
-   "inputs": {},
-   "status": "blocked",
-   "outputs": {}
-  },
-  {
    "id": "blocked-simulator:relic",
    "rule_id": "simulator:relic",
    "inputs": {},
@@ -2002,6 +1988,70 @@
    "status": "ok",
    "outputs": {
     "coefficient_percent": "399.60"
+   }
+  },
+  {
+   "id": "onekill-155",
+   "rule_id": "calculator:onekill",
+   "inputs": {
+    "mode": 1,
+    "enemy_hp": 3000,
+    "hits": 3,
+    "weapon_additional": 500,
+    "correction_percent": 10,
+    "measured_per_hit": 1000
+   },
+   "status": "ok",
+   "outputs": {
+    "total_damage": "3850",
+    "can_one_kill": "1",
+    "required_per_hit": "833.33"
+   }
+  },
+  {
+   "id": "onekill-156",
+   "rule_id": "calculator:onekill",
+   "inputs": {
+    "mode": 0,
+    "enemy_hp": 10000,
+    "hits": 2,
+    "weapon_additional": 0,
+    "correction_percent": 0,
+    "eta_cap_per_hit": 2000
+   },
+   "status": "ok",
+   "outputs": {
+    "total_damage": "4000",
+    "can_one_kill": "0",
+    "required_per_hit": "5000.00"
+   }
+  },
+  {
+   "id": "redistribution-157",
+   "rule_id": "simulator:redistribution",
+   "inputs": {
+    "level": 310,
+    "bonus_points": 10,
+    "allocated_points": 100
+   },
+   "status": "ok",
+   "outputs": {
+    "total_points": "2298",
+    "remaining_points": "2198"
+   }
+  },
+  {
+   "id": "redistribution-158",
+   "rule_id": "simulator:redistribution",
+   "inputs": {
+    "level": 6,
+    "bonus_points": 0,
+    "allocated_points": 5
+   },
+   "status": "ok",
+   "outputs": {
+    "total_points": "10",
+    "remaining_points": "5"
    }
   }
  ]
