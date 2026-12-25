@@ -2127,7 +2127,9 @@
     "discount": 0,
     "scroll_kind": 0,
     "scroll_price": 5000000,
-    "eta_fee": 10000000
+    "eta_fee": 10000000,
+    "current_scroll_kind": 5,
+    "remaining_increments": 1
    },
    "status": "ok",
    "outputs": {
@@ -2143,7 +2145,10 @@
     "eta_expected_seed": "0",
     "eta_expected_elso": "0",
     "recommended_method": "0",
-    "seed_difference": "0"
+    "seed_difference": "0",
+    "increments_used": "0",
+    "scroll_replacements_needed": "0",
+    "feasible": "1"
    }
   },
   {
@@ -2159,7 +2164,9 @@
     "bianu_fee": 10000000,
     "discount": 0,
     "scroll_kind": 0,
-    "scroll_price": 5000000
+    "scroll_price": 5000000,
+    "current_scroll_kind": 5,
+    "remaining_increments": 1
    },
    "status": "ok",
    "outputs": {
@@ -2175,7 +2182,10 @@
     "eta_expected_seed": "0",
     "eta_expected_elso": "0",
     "recommended_method": "0",
-    "seed_difference": "0"
+    "seed_difference": "0",
+    "increments_used": "0",
+    "scroll_replacements_needed": "0",
+    "feasible": "1"
    }
   },
   {
@@ -2192,7 +2202,9 @@
     "discount": 0,
     "scroll_kind": 0,
     "scroll_price": 5000000,
-    "eta_fee": 10000000
+    "eta_fee": 10000000,
+    "current_scroll_kind": 5,
+    "remaining_increments": 1
    },
    "status": "ok",
    "outputs": {
@@ -2201,14 +2213,17 @@
     "reached_value": "140",
     "scroll_expected_trials": "100.00",
     "scroll_expected_cost": "5000000",
-    "bianu_expected_trials": "56579.37",
-    "bianu_expected_seed": "565793650794",
+    "bianu_expected_trials": "2222.22",
+    "bianu_expected_seed": "22222222222",
     "eta_available": "1",
-    "eta_expected_trials": "1000.00",
-    "eta_expected_seed": "210000000000",
-    "eta_expected_elso": "30000000",
+    "eta_expected_trials": "100.00",
+    "eta_expected_seed": "21000000000",
+    "eta_expected_elso": "3000000",
     "recommended_method": "2",
-    "seed_difference": "355793650794"
+    "seed_difference": "1222222222",
+    "increments_used": "1",
+    "scroll_replacements_needed": "9",
+    "feasible": "1"
    }
   },
   {
@@ -2225,7 +2240,9 @@
     "discount": 1,
     "scroll_kind": 3,
     "scroll_price": 1000,
-    "eta_fee": 10000000
+    "eta_fee": 10000000,
+    "current_scroll_kind": 5,
+    "remaining_increments": 1
    },
    "status": "ok",
    "outputs": {
@@ -2234,14 +2251,17 @@
     "reached_value": "144",
     "scroll_expected_trials": "600.00",
     "scroll_expected_cost": "600000",
-    "bianu_expected_trials": "120000.00",
-    "bianu_expected_seed": "960000000000",
+    "bianu_expected_trials": "10000.00",
+    "bianu_expected_seed": "80000000000",
     "eta_available": "1",
-    "eta_expected_trials": "1200.00",
-    "eta_expected_seed": "249600000000",
-    "eta_expected_elso": "36000000",
+    "eta_expected_trials": "100.00",
+    "eta_expected_seed": "20800000000",
+    "eta_expected_elso": "3000000",
     "recommended_method": "2",
-    "seed_difference": "710400000000"
+    "seed_difference": "59200000000",
+    "increments_used": "1",
+    "scroll_replacements_needed": "11",
+    "feasible": "1"
    }
   },
   {
@@ -2397,6 +2417,44 @@
    "status": "ok",
    "outputs": {
     "multiplier": "4.3000"
+   }
+  },
+  {
+   "id": "encrypt-opt-scroll-history",
+   "rule_id": "calculator:encrypt",
+   "inputs": {
+    "current_value": 100,
+    "target_value": 160,
+    "cap_value": 200,
+    "mix_count": 4,
+    "current_successes": 5,
+    "eta_eligible": 0,
+    "bianu_fee": 10000000,
+    "discount": 0,
+    "scroll_kind": 2,
+    "scroll_price": 5000000,
+    "current_scroll_kind": 0,
+    "current_scroll_stat": "MR",
+    "remaining_increments": 1
+   },
+   "status": "ok",
+   "outputs": {
+    "enchants_needed": "8",
+    "increments_needed": "8",
+    "reached_value": "162",
+    "scroll_expected_trials": "80.00",
+    "scroll_expected_cost": "5000000",
+    "bianu_expected_trials": "2222.22",
+    "bianu_expected_seed": "22222222222",
+    "eta_available": "0",
+    "eta_expected_trials": "0.00",
+    "eta_expected_seed": "0",
+    "eta_expected_elso": "0",
+    "recommended_method": "1",
+    "seed_difference": "0",
+    "increments_used": "1",
+    "scroll_replacements_needed": "7",
+    "feasible": "1"
    }
   }
  ]

@@ -1232,17 +1232,45 @@ func (e *CalculationEngine) calculateRule(rule calculationRule, inputs map[strin
 				bianuFeeRaw, e7 := num("bianu_fee")
 				discount, e8 := num("discount")
 				price, e9 := inp("scroll_price")
-				if err != nil || e1 != nil || e2 != nil || e3 != nil || e4 != nil || e5 != nil || e6 != nil || e7 != nil || e8 != nil || e9 != nil || target > capValue {
+				currentKind, e10 := num("current_scroll_kind")
+				remaining, e11 := num("remaining_increments")
+				if err != nil || e1 != nil || e2 != nil || e3 != nil || e4 != nil || e5 != nil || e6 != nil || e7 != nil || e8 != nil || e9 != nil || e10 != nil || e11 != nil || target > capValue || currentKind < 0 || currentKind > 5 || remaining < 0 || remaining > 1 {
 					return nil, nil, fail
 				}
-				enchants := 0
-				if target > current {
-					enchants = int(math.Ceil((target - current) / gain))
+				currentGain := 0.0
+				if currentKind < 5 {
+					if cs, ok := scrolls[int(currentKind)].([]any); ok && len(cs) == 3 {
+						currentGain, _ = number(cs[0])
+					}
 				}
-				reached := int(math.Min(capValue, current+float64(enchants)*gain))
-				increments := enchants - (4 - int(mix))
-				if increments < 0 {
-					increments = 0
+				plan := func(enchants int) (needed, used, replacements, reached int) {
+					needed = enchants - (4 - int(mix))
+					if needed < 0 {
+						needed = 0
+					}
+					used = needed
+					if used > int(remaining) {
+						used = int(remaining)
+					}
+					replacements = needed - used
+					reached = int(math.Min(capValue, current+float64(enchants)*gain-float64(replacements)*currentGain))
+					return
+				}
+				enchants := 0
+				for {
+					_, _, _, reachedNow := plan(enchants)
+					if reachedNow >= int(target) || enchants >= 1000 {
+						break
+					}
+					enchants++
+					if _, _, _, reachedNext := plan(enchants); reachedNext >= int(capValue) {
+						break
+					}
+				}
+				increments, used, replacements, reached := plan(enchants)
+				feasible := 0
+				if reached >= int(target) {
+					feasible = 1
 				}
 				scrollTrials := new(big.Rat).Quo(big.NewRat(int64(enchants), 1), rate)
 				scrollCost := new(big.Rat)
@@ -1252,7 +1280,7 @@ func (e *CalculationEngine) calculateRule(rule calculationRule, inputs map[strin
 					scrollCost.Set(price)
 				}
 				bianuTrials := new(big.Rat)
-				for i := 0; i < increments; i++ {
+				for i := 0; i < used; i++ {
 					step := int(successes) + i
 					if step > 12 {
 						step = 12
@@ -1283,12 +1311,12 @@ func (e *CalculationEngine) calculateRule(rule calculationRule, inputs map[strin
 					}
 					etaScrollSeed, _ := number(b.Table["eta_scroll_seed"])
 					etaScrollElso, _ := number(b.Table["eta_scroll_elso"])
-					etaTrials.SetInt64(int64(increments * 100))
+					etaTrials.SetInt64(int64(used * 100))
 					etaSeed.Mul(etaTrials, big.NewRat(discountFee(etaFeeRaw)+int64(etaScrollSeed), 1))
 					etaElso.Mul(etaTrials, big.NewRat(int64(etaScrollElso), 1))
 				}
 				recommended := 0
-				if increments > 0 {
+				if used > 0 {
 					if etaAvailable == 0 || bianuSeed.Cmp(etaSeed) <= 0 {
 						recommended = 1
 					} else {
@@ -1312,6 +1340,9 @@ func (e *CalculationEngine) calculateRule(rule calculationRule, inputs map[strin
 				set(10, etaElso)
 				set(11, big.NewRat(int64(recommended), 1))
 				set(12, seedDiff)
+				set(13, big.NewRat(int64(used), 1))
+				set(14, big.NewRat(int64(replacements), 1))
+				set(15, big.NewRat(int64(feasible), 1))
 			case "equipment_materials":
 				if len(m.ParameterRefs) != 1 {
 					return nil, nil, fail

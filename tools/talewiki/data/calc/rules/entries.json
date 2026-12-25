@@ -401,7 +401,7 @@
     },
     {
      "name": "scroll_kind",
-     "label": "エンチャント呪文書の種類（0=上昇14、1=上昇17、2=上昇20、3=ELSO上昇12、4=ELSO上昇14）",
+     "label": "付けるエンチャント呪文書の種類（0=上昇14、1=上昇17、2=上昇20、3=ELSO上昇12、4=ELSO上昇14）",
      "type": "integer",
      "unit": "mode",
      "range": {
@@ -420,6 +420,45 @@
      "range": {
       "min": 0,
       "max": null
+     },
+     "required": true,
+     "default": null,
+     "repeated": false
+    },
+    {
+     "name": "current_scroll_kind",
+     "label": "現在ついている呪文書の種類（0=上昇14、1=上昇17、2=上昇20、3=ELSO上昇12、4=ELSO上昇14、5=なし）",
+     "type": "integer",
+     "unit": "mode",
+     "range": {
+      "min": 0,
+      "max": 5
+     },
+     "required": true,
+     "default": null,
+     "repeated": false
+    },
+    {
+     "name": "current_scroll_stat",
+     "label": "現在ついている呪文書の能力値（例：MR）",
+     "type": "string",
+     "unit": "stat",
+     "range": {
+      "min": null,
+      "max": null
+     },
+     "required": false,
+     "default": null,
+     "repeated": false
+    },
+    {
+     "name": "remaining_increments",
+     "label": "残りインクリ可能回数（仕様上最大1）",
+     "type": "integer",
+     "unit": "count",
+     "range": {
+      "min": 0,
+      "max": 1
      },
      "required": true,
      "default": null,
@@ -556,6 +595,36 @@
       "mode": "half_up",
       "digits": 0
      }
+    },
+    {
+     "name": "increments_used",
+     "label": "使うインクリ回数",
+     "type": "integer",
+     "unit": "count",
+     "rounding": {
+      "mode": "half_up",
+      "digits": 0
+     }
+    },
+    {
+     "name": "scroll_replacements_needed",
+     "label": "必要な呪文書付け替え回数",
+     "type": "integer",
+     "unit": "count",
+     "rounding": {
+      "mode": "half_up",
+      "digits": 0
+     }
+    },
+    {
+     "name": "feasible",
+     "label": "目標到達可能か（0/1）",
+     "type": "integer",
+     "unit": "mode",
+     "rounding": {
+      "mode": "half_up",
+      "digits": 0
+     }
     }
    ],
    "methods": [
@@ -576,7 +645,10 @@
        "eta_fee": "input:eta_fee",
        "discount": "input:discount",
        "scroll_kind": "input:scroll_kind",
-       "scroll_price": "input:scroll_price"
+       "scroll_price": "input:scroll_price",
+       "current_scroll_kind": "input:current_scroll_kind",
+       "current_scroll_stat": "input:current_scroll_stat",
+       "remaining_increments": "input:remaining_increments"
       },
       "outputs": [
        "enchants_needed",
@@ -591,7 +663,10 @@
        "eta_expected_seed",
        "eta_expected_elso",
        "recommended_method",
-       "seed_difference"
+       "seed_difference",
+       "increments_used",
+       "scroll_replacements_needed",
+       "feasible"
       ],
       "table": {
        "scrolls": [
@@ -632,7 +707,7 @@
     {
      "id": "declared_definition",
      "status": "required",
-     "description": "1部位・1補正・呪文書1種固定で、目標到達に必要なエンチャント回数とインクリ回数を求め、ビアヌとエタの期待試行回数・期待費用を比較する。空き合成枠がある間はインクリを挟まない。呪文書の種類選択・在庫・予算・期間の探索は含めない。",
+     "description": "1部位・1補正のインクリ最適化。現在ついている呪文書の種類と履歴、付ける呪文書の種類、残りインクリ可能回数（仕様上最大1）を前提に、目標到達に必要なエンチャント回数・インクリ回数・呪文書付け替え回数と、ビアヌ／エタの期待試行回数・期待費用、推奨方式を出す。空き合成枠ではインクリを挟まず、残りインクリ回数を超える分は呪文書付け替えで賄う。付け替えでは現在ついている呪文書の上昇分を差し引く。SEED払いとELSO払いは代替として分けて出し、合算しない。在庫・予算・期間の探索は含めない。韓国版で確認した仕様に基づく。",
      "condition": {
       "type": "definition"
      }
@@ -642,7 +717,7 @@
    "blocked_reasons": [],
    "confidence": "inferred",
    "assumption": false,
-   "scope": "1部位・1補正・呪文書1種固定のインクリ最適化。目標到達に必要なエンチャント回数とインクリ回数、ビアヌ／エタの期待試行回数・期待費用と推奨方式を出す。空き合成枠ではインクリを挟まない。SEED払いとELSO払いは代替として分けて出し、合算しない。韓国版で確認した仕様に基づく。",
+   "scope": "1部位・1補正のインクリ最適化。現在ついている呪文書の種類と履歴、付ける呪文書の種類、残りインクリ可能回数（仕様上最大1）を前提に、目標到達に必要なエンチャント回数・インクリ回数・呪文書付け替え回数と、ビアヌ／エタの期待試行回数・期待費用、推奨方式を出す。空き合成枠ではインクリを挟まず、残りインクリ回数を超える分は呪文書付け替えで賄う。付け替えでは現在ついている呪文書の上昇分を差し引く。SEED払いとELSO払いは代替として分けて出し、合算しない。在庫・予算・期間の探索は含めない。韓国版で確認した仕様に基づく。",
    "source": [
     {
      "type": "external",
