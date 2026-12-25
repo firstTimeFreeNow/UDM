@@ -3091,7 +3091,7 @@
      "original_region": "jp",
      "input": "data",
      "path": "calc/parameters/equipment-materials.json",
-     "sha256": "dce558b8c2fe07a71e3c40a155774508935ed5fe6f1635f3733448e029b0dde8",
+     "sha256": "a71a507bd8d4565f7ea3b9825cadc9e197e9d641af48bd16c2a28bc7ddb49978",
      "url": "https://talewiki.com/?%C1%F5%C8%F7%A5%B7%A5%B9%A5%C6%A5%E0/%BF%CA%B2%BD",
      "snapshot": "2026-12-25"
     }
@@ -4242,6 +4242,33 @@
      },
      {
       "name": "武器：アビス双剣→エクリプス双剣",
+      "part": "武器",
+      "route_type": "evolution",
+      "materials": [
+       {
+        "name": "偽・月の女王の軍の武器の破片",
+        "quantity": 2
+       },
+       {
+        "name": "加工された月の鉱物",
+        "quantity": 1
+       },
+       {
+        "name": "ルーンの原石",
+        "quantity": 10
+       },
+       {
+        "name": "月の薬草",
+        "quantity": 40
+       },
+       {
+        "name": "偽・月の女王の軍の印章",
+        "quantity": 3
+       }
+      ]
+     },
+     {
+      "name": "武器：アビス双剣sub→エクリプス双剣sub",
       "part": "武器",
       "route_type": "evolution",
       "materials": [

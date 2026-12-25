@@ -2717,6 +2717,24 @@
    "outputs": {
     "multiplier": "5.0000"
    }
+  },
+  {
+   "id": "equipment-materials-dual-sub-eclipse",
+   "rule_id": "calculator:equipment",
+   "inputs": {
+    "calculation_kind": 0,
+    "recipe_name": "武器：アビス双剣sub→エクリプス双剣sub"
+   },
+   "status": "ok",
+   "outputs": {
+    "required_materials": {
+     "偽・月の女王の軍の武器の破片": "2",
+     "加工された月の鉱物": "1",
+     "ルーンの原石": "10",
+     "月の薬草": "40",
+     "偽・月の女王の軍の印章": "3"
+    }
+   }
   }
  ]
 }
