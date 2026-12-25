@@ -38,10 +38,8 @@ CRAWL_SHA256 = "44b7ae115c52295a941005df53d4abfd1c6741e03203efebfa2ddd8c004da191
 # 段階宣言: (段階名, 入力, 出力, 処理スクリプト列)
 APPLY_ORDER = [
     "validate_calc_registry", "validate_calc_parameters", "validate_calc_rules", "validate_calc_vectors",
-    "apply_kanjo_wave", "apply_encrypt_probability", "apply_talesdb_context",
-    "apply_talesdb_tables", "apply_talesdb_pages",
-    "apply_talesdb_ability", "apply_talesdb_equipment", "apply_talesdb_bonus",
-    "apply_talesdb_skill", "apply_missing_items", "apply_missing_other_types",
+    "apply_kanjo_wave", "apply_encrypt_probability", "apply_entity_sections",
+    "apply_missing_items", "apply_missing_other_types",
     "apply_abbreviations_context", "apply_context_reinforcement",
     "apply_causal_events", "apply_accuracy_audit",
     "apply_knowledge_depth_audit", "apply_pixelwatch_answers",
@@ -131,7 +129,7 @@ def ingestion_counts_from_data():
         .read_text(encoding="utf-8")).get("observations", []))
     for name in ("abbreviations-context-data", "causal-events-data",
                  "research-notes-data", "talesdb-context-data",
-                 "talesdb-embedded"):
+                 "entity-sections", "talesdb-embedded"):
         p = DATA / "context" / f"{name}.json"
         counts[name] = 1 if p.exists() and p.stat().st_size > 2 else 0
     counts["official_notice_index"] = 1 if (

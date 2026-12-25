@@ -8,6 +8,7 @@
 - `causal-events-data.json`: 事象と影響先の因果。`confidenceLevels` と `events` を持つ。確度は confirmed、inferred、planned で分ける。
 - `context-reinforcement-data.json`: 情勢の補強注記。`notes`、`priceYardstick`（相場の物差し）、`conflicts`、`held` を持つ。
 - `talesdb-context-data.json`: talesdb.xyz取り込みの記録。`source`、`incorporated`、`conflicts`、`held` を持つ。
+- `entity-sections.json`: 旧HTML取り込み節の構造化正データ。`entries`（対象stem・見出し・構造化ブロック・出典・gaps）と `characterSkill` を持ち、`apply_entity_sections` が実体文書の `sections` へ冪等に書く。死に節は含めない。
 - `research-notes-data.json`: 調査の結論。`confidenceLabels` と `notes` を持つ。
 - `elso-kanjo-buff-final-data.json`: ELSO額、感情隔離室、バフ重複の確認結果。`checkedAt`、`entries`、`findings`、`questEntries` を持つ。
 - `balance-entities-officialcheck-data.json`: バランス調整の公式確認。`balanceSource`、`characters`、`newEntities`、`questOfficial`、`recipeOfficial` を持つ。
