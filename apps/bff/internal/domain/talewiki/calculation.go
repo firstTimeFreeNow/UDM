@@ -1135,42 +1135,134 @@ func (e *CalculationEngine) calculateRule(rule calculationRule, inputs map[strin
 				}
 				set(0, expected)
 				set(1, increase)
-			case "relic_expectation":
-				kind, e1 := num("kind")
-				currentStat, e2 := num("current_stat")
-				maxStat, e3 := num("max_stat")
-				statRate, e4 := rational(b.Table["stat_rate_mean"])
+			case "relic_success":
+				series, e1 := num("series")
+				stage, e2 := num("stage")
+				difficulty, e3 := num("difficulty")
+				kinds, e4 := num("remaining_kinds")
 				if e1 != nil || e2 != nil || e3 != nil || e4 != nil {
 					return nil, nil, fail
 				}
-				remaining := maxStat - currentStat
-				if kind == 0 {
-					base, err := inp("base_success_percent")
-					bonus, err2 := rational(b.Table["success_bonus_mean"])
-					if err != nil || err2 != nil {
+				diff := int(difficulty) - (int(series)*10 + int(stage))
+				percent := 0
+				switch {
+				case diff <= -3:
+					percent = 0
+				case diff <= -1:
+					percent = 10
+				case diff <= 2:
+					percent = 20
+				default:
+					percent = 16 + 2*diff
+				}
+				if percent <= 0 {
+					return nil, nil, fail
+				}
+				set(0, big.NewRat(int64(percent), 1))
+				set(1, big.NewRat(100, int64(percent)))
+				set(2, big.NewRat(int64(100*int(kinds)), int64(percent)))
+			case "encrypt_optimization":
+				scrolls, ok := b.Table["scrolls"].([]any)
+				kind, e0 := num("scroll_kind")
+				if !ok || e0 != nil || int(kind) < 0 || int(kind) >= len(scrolls) {
+					return nil, nil, fail
+				}
+				scroll, ok := scrolls[int(kind)].([]any)
+				if !ok || len(scroll) != 3 {
+					return nil, nil, fail
+				}
+				gain, _ := number(scroll[0])
+				rate, err := rational(scroll[1])
+				consumable, _ := number(scroll[2])
+				current, e1 := num("current_value")
+				target, e2 := num("target_value")
+				capValue, e3 := num("cap_value")
+				mix, e4 := num("mix_count")
+				successes, e5 := num("current_successes")
+				etaEligible, e6 := num("eta_eligible")
+				bianuFeeRaw, e7 := num("bianu_fee")
+				discount, e8 := num("discount")
+				price, e9 := inp("scroll_price")
+				if err != nil || e1 != nil || e2 != nil || e3 != nil || e4 != nil || e5 != nil || e6 != nil || e7 != nil || e8 != nil || e9 != nil || target > capValue {
+					return nil, nil, fail
+				}
+				enchants := 0
+				if target > current {
+					enchants = int(math.Ceil((target - current) / gain))
+				}
+				reached := int(math.Min(capValue, current+float64(enchants)*gain))
+				increments := enchants - (4 - int(mix))
+				if increments < 0 {
+					increments = 0
+				}
+				scrollTrials := new(big.Rat).Quo(big.NewRat(int64(enchants), 1), rate)
+				scrollCost := new(big.Rat)
+				if consumable == 1 {
+					scrollCost.Mul(scrollTrials, price)
+				} else if enchants > 0 {
+					scrollCost.Set(price)
+				}
+				bianuTrials := new(big.Rat)
+				for i := 0; i < increments; i++ {
+					step := int(successes) + i
+					if step > 12 {
+						step = 12
+					}
+					bianuTrials.Add(bianuTrials, big.NewRat(20000, int64(14-step)))
+				}
+				discountFee := func(fee float64) int64 {
+					if discount == 1 {
+						return int64(fee) * 4 / 5
+					}
+					return int64(fee)
+				}
+				minFee, _ := number(b.Table["bianu_min_fee"])
+				bianuFee := discountFee(bianuFeeRaw)
+				if bianuFee < int64(minFee) {
+					bianuFee = int64(minFee)
+				}
+				bianuSeed := new(big.Rat).Mul(bianuTrials, big.NewRat(bianuFee, 1))
+				etaAvailable := 0
+				etaTrials := new(big.Rat)
+				etaSeed := new(big.Rat)
+				etaElso := new(big.Rat)
+				if etaEligible == 1 {
+					etaAvailable = 1
+					etaFeeRaw, err := num("eta_fee")
+					if err != nil {
 						return nil, nil, fail
 					}
-					success := new(big.Rat)
-					if base.Sign() != 0 {
-						success.Add(base, bonus)
-					}
-					if success.Cmp(big.NewRat(100, 1)) > 0 {
-						success = big.NewRat(100, 1)
-					}
-					if remaining > 0 {
-						set(0, new(big.Rat).Mul(new(big.Rat).Mul(success, big.NewRat(1, 100)), statRate))
-					} else {
-						set(0, new(big.Rat))
-					}
-					set(1, success)
-				} else {
-					if remaining > 0 {
-						set(0, statRate)
-					} else {
-						set(0, new(big.Rat))
-					}
-					set(1, big.NewRat(100, 1))
+					etaScrollSeed, _ := number(b.Table["eta_scroll_seed"])
+					etaScrollElso, _ := number(b.Table["eta_scroll_elso"])
+					etaTrials.SetInt64(int64(increments * 100))
+					etaSeed.Mul(etaTrials, big.NewRat(discountFee(etaFeeRaw)+int64(etaScrollSeed), 1))
+					etaElso.Mul(etaTrials, big.NewRat(int64(etaScrollElso), 1))
 				}
+				recommended := 0
+				if increments > 0 {
+					if etaAvailable == 0 || bianuSeed.Cmp(etaSeed) <= 0 {
+						recommended = 1
+					} else {
+						recommended = 2
+					}
+				}
+				seedDiff := new(big.Rat)
+				if etaAvailable == 1 {
+					seedDiff.Sub(bianuSeed, etaSeed)
+				}
+				set(0, big.NewRat(int64(enchants), 1))
+				set(1, big.NewRat(int64(increments), 1))
+				set(2, big.NewRat(int64(reached), 1))
+				set(3, scrollTrials)
+				set(4, scrollCost)
+				set(5, bianuTrials)
+				set(6, bianuSeed)
+				set(7, big.NewRat(int64(etaAvailable), 1))
+				set(8, etaTrials)
+				set(9, etaSeed)
+				set(10, etaElso)
+				set(11, big.NewRat(int64(recommended), 1))
+				set(12, seedDiff)
 			case "material_shortage":
 				required, e1 := num("required_count")
 				owned, e2 := num("owned_count")
@@ -1253,7 +1345,7 @@ func (e *CalculationEngine) calculateRule(rule calculationRule, inputs map[strin
 				values[b.Outputs[2]] = calculationValue{scalar: new(big.Rat).Inv(probability)}
 			} else if m.Type == "exclusive_draw" {
 				existing, ok := inputs[strings.TrimPrefix(b.Existing, "input:")].([]any)
-				if !ok || len(existing) != 0 {
+				if !ok {
 					return nil, nil, fail
 				}
 				target, ok := inputs[strings.TrimPrefix(b.Target, "input:")].(string)
@@ -1265,6 +1357,7 @@ func (e *CalculationEngine) calculateRule(rule calculationRule, inputs map[strin
 					return nil, nil, fail
 				}
 				probability := new(big.Rat)
+				excluded := new(big.Rat)
 				found := false
 				for _, raw := range rows {
 					row, ok := raw.(map[string]any)
@@ -1284,6 +1377,39 @@ func (e *CalculationEngine) calculateRule(rule calculationRule, inputs map[strin
 						probability.Add(probability, q)
 					}
 				}
+				for _, rawName := range existing {
+					name, ok := rawName.(string)
+					if !ok || name == target {
+						return nil, nil, fail
+					}
+					matched := false
+					for _, raw := range rows {
+						row, ok := raw.(map[string]any)
+						if !ok {
+							return nil, nil, fail
+						}
+						if row["name"] == name {
+							matched = true
+							probText, ok := row["probability"].(string)
+							if !ok {
+								return nil, nil, fail
+							}
+							q, err := rational(probText)
+							if err != nil {
+								return nil, nil, err
+							}
+							excluded.Add(excluded, q)
+						}
+					}
+					if !matched {
+						return nil, nil, fail
+					}
+				}
+				rest := new(big.Rat).Sub(big.NewRat(1, 1), excluded)
+				if rest.Sign() <= 0 {
+					return nil, nil, fail
+				}
+				probability.Quo(probability, rest)
 				trials, err := operand(b.Trials, inputs)
 				if !found || probability.Sign() <= 0 || probability.Cmp(big.NewRat(1, 1)) > 0 || err != nil || trials < 0 || trials != math.Trunc(trials) || len(b.Outputs) != 3 {
 					return nil, nil, fail

@@ -72,6 +72,7 @@ function rational(value: number | string): Rational {
 function gcd(a: bigint, b: bigint): bigint { while (b !== ZERO) [a, b] = [b, a % b]; return a < ZERO ? -a : a; }
 function add(a: Rational, b: Rational): Rational { const n = a[0]*b[1]+b[0]*a[1], d=a[1]*b[1], g=gcd(n,d); return [n/g,d/g]; }
 function mul(a: Rational, b: Rational): Rational { const n=a[0]*b[0], d=a[1]*b[1], g=gcd(n,d); return [n/g,d/g]; }
+function divRat(a: Rational, b: Rational): Rational { if (b[0] === ZERO) throw Error("division by zero"); const n=a[0]*b[1], d=a[1]*b[0], g=gcd(n,d); return d < ZERO ? [-n/g,-d/g] : [n/g,d/g]; }
 function floorRat(a: Rational): Rational { const q = a[0] >= ZERO ? a[0]/a[1] : -((-a[0]+a[1]-ONE)/a[1]); return [q, ONE]; }
 function format(value: Rational, digits: number): string {
   // Negative results are legitimate (e.g. a hit value below zero). Round the
@@ -335,19 +336,44 @@ export function createCalculationEngine(document: CalculationDocument): Calculat
               if (value > current) increase = add(increase, rational(prob));
             }
             set(0, expected); set(1, increase);
-          } else if (formula === "relic_expectation") {
-            const remaining = Math.max(0, num("max_stat") - num("current_stat"));
-            const statRate = rational(text(table.stat_rate_mean));
-            if (num("kind") === 0) {
-              const base = inp("base_success_percent");
-              const success = base[0] === ZERO ? [ZERO, ONE] as Rational : add(base, rational(text(table.success_bonus_mean)));
-              const capped = success[0] > BigInt(100) * success[1] ? [BigInt(100), ONE] as Rational : success;
-              set(0, remaining > 0 ? mul(mul(capped, [ONE, BigInt(100)]), statRate) : [ZERO, ONE]);
-              set(1, capped);
-            } else {
-              set(0, remaining > 0 ? statRate : [ZERO, ONE]);
-              set(1, [BigInt(100), ONE]);
+          } else if (formula === "relic_success") {
+            const seriesIndex = num("series") * 10 + num("stage");
+            const diff = num("difficulty") - seriesIndex;
+            const percent = diff <= -3 ? 0 : diff <= -1 ? 10 : diff <= 2 ? 20 : 16 + 2 * diff;
+            if (percent <= 0) throw Error("relic_success_zero");
+            const kinds = num("remaining_kinds");
+            set(0, [BigInt(percent), ONE]);
+            set(1, [BigInt(100), BigInt(percent)]);
+            set(2, [BigInt(100 * kinds), BigInt(percent)]);
+          } else if (formula === "encrypt_optimization") {
+            const scroll = (table.scrolls as [number, string, number][])[num("scroll_kind")];
+            if (!scroll) throw Error("invalid_scroll_kind");
+            const [gain, rateText, consumable] = scroll;
+            const current = num("current_value"), target = num("target_value"), cap = num("cap_value");
+            if (target > cap) throw Error("target_over_cap");
+            const enchants = target <= current ? 0 : Math.ceil((target - current) / gain);
+            const reached = Math.min(cap, current + enchants * gain);
+            const increments = Math.max(0, enchants - (4 - num("mix_count")));
+            const scrollTrials = mul([BigInt(enchants), ONE], divRat([ONE, ONE], rational(rateText)));
+            const scrollCost = consumable ? mul(scrollTrials, inp("scroll_price")) : (enchants > 0 ? inp("scroll_price") : [ZERO, ONE] as Rational);
+            let bianuTrials: Rational = [ZERO, ONE];
+            for (let i = 0; i < increments; i++) {
+              const step = Math.min(num("current_successes") + i, 12);
+              bianuTrials = add(bianuTrials, [BigInt(20000), BigInt(14 - step)]);
             }
+            const discountFee = (fee: number) => num("discount") === 1 ? Math.floor(fee * 4 / 5) : fee;
+            const bianuFee = Math.max(discountFee(num("bianu_fee")), Number(table.bianu_min_fee));
+            const bianuSeed = mul(bianuTrials, [BigInt(bianuFee), ONE]);
+            const etaAvailable = num("eta_eligible") === 1 ? 1 : 0;
+            const etaTrials: Rational = etaAvailable ? [BigInt(increments * 100), ONE] : [ZERO, ONE];
+            const etaSeed = etaAvailable ? mul(etaTrials, [BigInt(discountFee(num("eta_fee")) + Number(table.eta_scroll_seed)), ONE]) : [ZERO, ONE] as Rational;
+            const etaElso = etaAvailable ? mul(etaTrials, [BigInt(Number(table.eta_scroll_elso)), ONE]) : [ZERO, ONE] as Rational;
+            const recommended = increments === 0 ? 0 : (!etaAvailable || bianuSeed[0] * etaSeed[1] <= etaSeed[0] * bianuSeed[1] ? 1 : 2);
+            const seedDiff = etaAvailable ? add(bianuSeed, mul(etaSeed, [-ONE, ONE])) : [ZERO, ONE] as Rational;
+            set(0, [BigInt(enchants), ONE]); set(1, [BigInt(increments), ONE]); set(2, [BigInt(reached), ONE]);
+            set(3, scrollTrials); set(4, scrollCost); set(5, bianuTrials); set(6, bianuSeed);
+            set(7, [BigInt(etaAvailable), ONE]); set(8, etaTrials); set(9, etaSeed); set(10, etaElso);
+            set(11, [BigInt(recommended), ONE]); set(12, seedDiff);
           } else if (formula === "material_shortage") {
             const required = num("required_count"), owned = num("owned_count");
             set(0, [BigInt(Math.max(0, required - owned)), ONE]);
@@ -378,12 +404,23 @@ export function createCalculationEngine(document: CalculationDocument): Calculat
             outputs.set(names[2], [probability[1], probability[0]]);
           } else if (method.type === "exclusive_draw") {
             const existing = inputs[text(b.existing).slice(6)] as string[];
-            if (!Array.isArray(existing) || existing.length) throw Error("existing_options_unresolved");
+            if (!Array.isArray(existing)) throw Error("existing_options_unresolved");
             const target = inputs[text(b.target).slice(6)];
-            const rows = (values.rows as Record<string, unknown>[]).filter(r => r.name === target);
+            if (existing.includes(target as string)) throw Error("target_already_existing");
+            const allRows = values.rows as Record<string, unknown>[];
+            const rows = allRows.filter(r => r.name === target);
             if (!rows.length) throw Error("unknown_option");
-            let probability: Rational = [ZERO, ONE];
-            for (const row of rows) probability = add(probability, rational(text(row.probability)));
+            let targetProbability: Rational = [ZERO, ONE];
+            for (const row of rows) targetProbability = add(targetProbability, rational(text(row.probability)));
+            let excluded: Rational = [ZERO, ONE];
+            for (const name of existing) {
+              const matched = allRows.filter(r => r.name === name);
+              if (!matched.length) throw Error("unknown_existing_option");
+              for (const row of matched) excluded = add(excluded, rational(text(row.probability)));
+            }
+            const rest = add([ONE, ONE], mul(excluded, [-ONE, ONE]));
+            if (rest[0] <= ZERO) throw Error("existing_options_unresolved");
+            const probability = divRat(targetProbability, rest);
             if (probability[0] <= ZERO || probability[0] > probability[1]) throw Error("invalid_probability");
             recordSpec({ kind: "bernoulli", probability });
             const trials = resolve(b.trials, inputs);

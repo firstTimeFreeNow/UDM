@@ -280,7 +280,7 @@ def validate_ready_method(method, rule, parameters):
             # display condition; they are not JP parameter sets.
             if refs or method['formula_refs'] or bindings['formula'] not in (
                     'weapon_damage', 'damage_coefficient', 'one_kill', 'redistribution',
-                    'hammer_reroll', 'relic_expectation', 'material_shortage'):
+                    'hammer_reroll', 'relic_success', 'material_shortage', 'encrypt_optimization'):
                 raise ValueError('calc rules: invalid declared calculation contract')
             fields(bindings['inputs'], {name: str for name in bindings['inputs']}, 'declared inputs')
             strings(bindings['outputs'], 'declared outputs')
@@ -346,11 +346,8 @@ def validate_ready_method(method, rule, parameters):
                 if units != ['probability', 'probability', 'trials']:
                     raise ValueError('calc rules: invalid probability output units')
             if kind == 'exclusive_draw':
-                # Existing-option renormalisation is unconfirmed; the ready
-                # contract is only valid while existing options stay empty.
-                if not any(p['condition'] == {'type': 'empty_repeated', 'input': bindings['existing']}
-                           for p in rule['prerequisites']):
-                    raise ValueError('calc rules: exclusive draw needs empty-existing prerequisite')
+                # Existing options are renormalised by the confirmed
+                # reset-probability formula; same-type duplication stays off.
                 if values.get('duplicate_same_type') is not False or values.get('max_slots') != 3:
                     raise ValueError('calc rules: exclusive draw slot contract mismatch')
     outputs = set(outputs_by_name)

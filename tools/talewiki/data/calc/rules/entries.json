@@ -259,90 +259,377 @@
    ],
    "inputs": [
     {
-     "name": "current_stage",
+     "name": "current_value",
+     "label": "現在の補正値",
      "type": "integer",
-     "unit": "stage",
+     "unit": "points",
      "range": {
-      "min": null,
+      "min": 0,
       "max": null
      },
      "required": true,
      "default": null,
-     "repeated": false,
-     "label": "現在の段階"
+     "repeated": false
     },
     {
-     "name": "target_stage",
+     "name": "target_value",
+     "label": "目標の補正値",
      "type": "integer",
-     "unit": "stage",
+     "unit": "points",
      "range": {
-      "min": null,
+      "min": 0,
       "max": null
      },
      "required": true,
      "default": null,
+     "repeated": false
+    },
+    {
+     "name": "cap_value",
+     "label": "補正値の上限",
+     "type": "integer",
+     "unit": "points",
+     "range": {
+      "min": 0,
+      "max": null
+     },
+     "required": true,
+     "default": null,
+     "repeated": false
+    },
+    {
+     "name": "mix_count",
+     "label": "現在の合成回数（1〜4）",
+     "type": "integer",
+     "unit": "count",
+     "range": {
+      "min": 1,
+      "max": 4
+     },
+     "required": true,
+     "default": null,
+     "repeated": false
+    },
+    {
+     "name": "current_successes",
+     "label": "成功済みインクリ回数",
+     "type": "integer",
+     "unit": "successes",
+     "range": {
+      "min": 0,
+      "max": null
+     },
+     "required": true,
+     "default": null,
+     "repeated": false
+    },
+    {
+     "name": "eta_eligible",
+     "label": "エタレベルが必要な装備か（0=いいえ、1=はい）",
+     "type": "integer",
+     "unit": "mode",
+     "range": {
+      "min": 0,
+      "max": 1
+     },
+     "required": true,
+     "default": null,
+     "repeated": false
+    },
+    {
+     "name": "bianu_fee",
+     "label": "ビアヌのインクリ手数料（SEED）",
+     "type": "integer",
+     "unit": "SEED",
+     "range": {
+      "min": 0,
+      "max": null
+     },
+     "required": true,
+     "default": null,
+     "repeated": false
+    },
+    {
+     "name": "eta_fee",
+     "label": "エタインクリ手数料（SEED）",
+     "type": "integer",
+     "unit": "SEED",
+     "range": {
+      "min": 0,
+      "max": null
+     },
+     "required": false,
+     "default": null,
      "repeated": false,
-     "label": "目標の段階"
+     "required_when": {
+      "input": "eta_eligible",
+      "equals": 1
+     }
+    },
+    {
+     "name": "discount",
+     "label": "手数料割引（0=なし、1=あり）",
+     "type": "integer",
+     "unit": "mode",
+     "range": {
+      "min": 0,
+      "max": 1
+     },
+     "required": true,
+     "default": null,
+     "repeated": false
+    },
+    {
+     "name": "scroll_kind",
+     "label": "エンチャント呪文書の種類（0=上昇14、1=上昇17、2=上昇20、3=ELSO上昇12、4=ELSO上昇14）",
+     "type": "integer",
+     "unit": "mode",
+     "range": {
+      "min": 0,
+      "max": 4
+     },
+     "required": true,
+     "default": null,
+     "repeated": false
     },
     {
      "name": "scroll_price",
-     "type": "decimal",
+     "label": "呪文書の価格（相場）",
+     "type": "integer",
      "unit": "SEED",
      "range": {
-      "min": null,
+      "min": 0,
       "max": null
      },
      "required": true,
      "default": null,
-     "repeated": false,
-     "label": "スクロール価格"
+     "repeated": false
     }
    ],
    "outputs": [
     {
-     "name": "success_probability",
-     "type": "decimal",
-     "unit": "probability",
+     "name": "enchants_needed",
+     "label": "必要なエンチャント回数",
+     "type": "integer",
+     "unit": "count",
      "rounding": {
-      "mode": "unresolved",
-      "digits": null
-     },
-     "label": "成功確率"
+      "mode": "half_up",
+      "digits": 0
+     }
     },
     {
-     "name": "expected_cost",
+     "name": "increments_needed",
+     "label": "必要なインクリ回数",
+     "type": "integer",
+     "unit": "count",
+     "rounding": {
+      "mode": "half_up",
+      "digits": 0
+     }
+    },
+    {
+     "name": "reached_value",
+     "label": "到達する補正値",
+     "type": "integer",
+     "unit": "points",
+     "rounding": {
+      "mode": "half_up",
+      "digits": 0
+     }
+    },
+    {
+     "name": "scroll_expected_trials",
+     "label": "エンチャントの期待試行回数",
+     "type": "decimal",
+     "unit": "trials",
+     "rounding": {
+      "mode": "half_up",
+      "digits": 2
+     }
+    },
+    {
+     "name": "scroll_expected_cost",
+     "label": "呪文書の期待費用",
      "type": "decimal",
      "unit": "SEED",
      "rounding": {
-      "mode": "unresolved",
-      "digits": null
-     },
-     "label": "期待費用"
+      "mode": "half_up",
+      "digits": 0
+     }
+    },
+    {
+     "name": "bianu_expected_trials",
+     "label": "ビアヌの期待試行回数",
+     "type": "decimal",
+     "unit": "trials",
+     "rounding": {
+      "mode": "half_up",
+      "digits": 2
+     }
+    },
+    {
+     "name": "bianu_expected_seed",
+     "label": "ビアヌの期待費用（SEED）",
+     "type": "decimal",
+     "unit": "SEED",
+     "rounding": {
+      "mode": "half_up",
+      "digits": 0
+     }
+    },
+    {
+     "name": "eta_available",
+     "label": "エタインクリが使えるか（0/1）",
+     "type": "integer",
+     "unit": "mode",
+     "rounding": {
+      "mode": "half_up",
+      "digits": 0
+     }
+    },
+    {
+     "name": "eta_expected_trials",
+     "label": "エタの期待試行回数",
+     "type": "decimal",
+     "unit": "trials",
+     "rounding": {
+      "mode": "half_up",
+      "digits": 2
+     }
+    },
+    {
+     "name": "eta_expected_seed",
+     "label": "エタの期待費用（SEED払い）",
+     "type": "decimal",
+     "unit": "SEED",
+     "rounding": {
+      "mode": "half_up",
+      "digits": 0
+     }
+    },
+    {
+     "name": "eta_expected_elso",
+     "label": "エタの期待費用（ELSO払い）",
+     "type": "decimal",
+     "unit": "ELSO",
+     "rounding": {
+      "mode": "half_up",
+      "digits": 0
+     }
+    },
+    {
+     "name": "recommended_method",
+     "label": "推奨方式（0=到達済み、1=ビアヌ、2=エタ）",
+     "type": "integer",
+     "unit": "mode",
+     "rounding": {
+      "mode": "half_up",
+      "digits": 0
+     }
+    },
+    {
+     "name": "seed_difference",
+     "label": "期待費用の差（ビアヌ−エタ、SEED）",
+     "type": "decimal",
+     "unit": "SEED",
+     "rounding": {
+      "mode": "half_up",
+      "digits": 0
+     }
     }
    ],
    "methods": [
     {
-     "type": "linear_expression",
+     "type": "declared_calculation",
      "parameter_refs": [],
      "formula_refs": [],
-     "bindings": {}
+     "bindings": {
+      "formula": "encrypt_optimization",
+      "inputs": {
+       "current_value": "input:current_value",
+       "target_value": "input:target_value",
+       "cap_value": "input:cap_value",
+       "mix_count": "input:mix_count",
+       "current_successes": "input:current_successes",
+       "eta_eligible": "input:eta_eligible",
+       "bianu_fee": "input:bianu_fee",
+       "eta_fee": "input:eta_fee",
+       "discount": "input:discount",
+       "scroll_kind": "input:scroll_kind",
+       "scroll_price": "input:scroll_price"
+      },
+      "outputs": [
+       "enchants_needed",
+       "increments_needed",
+       "reached_value",
+       "scroll_expected_trials",
+       "scroll_expected_cost",
+       "bianu_expected_trials",
+       "bianu_expected_seed",
+       "eta_available",
+       "eta_expected_trials",
+       "eta_expected_seed",
+       "eta_expected_elso",
+       "recommended_method",
+       "seed_difference"
+      ],
+      "table": {
+       "scrolls": [
+        [
+         14,
+         "0.1",
+         0
+        ],
+        [
+         17,
+         "0.1",
+         0
+        ],
+        [
+         20,
+         "0.1",
+         0
+        ],
+        [
+         12,
+         "0.02",
+         1
+        ],
+        [
+         14,
+         "0.02",
+         1
+        ]
+       ],
+       "eta_scroll_seed": 200000000,
+       "eta_scroll_elso": 30000,
+       "bianu_min_fee": 3000000
+      }
+     }
     }
    ],
-   "prerequisites": [],
-   "status": "blocked",
-   "blocked_reasons": [
-    "設計案：入力は現在補正・目標補正・合成回数・成功済みインクリ回数・上限・有効なエンチャント呪文書・方式（ビアヌ／エタ）・手数料と割引・在庫・SEEDとELSOの予算、出力は手順候補（各手順の方式・成功確率・期待費用・期間・リスク評価）と候補の比較。空き合成枠がある場合は不要なインクリを挟まない。/equipment-plannerは方向性参照であり、planner機能取り込みは別項目。未接続は候補探索の実装と検証であり、探索上限のため最適性は保証しない。"
+   "prerequisites": [
+    {
+     "id": "declared_definition",
+     "status": "required",
+     "description": "1部位・1補正・呪文書1種固定で、目標到達に必要なエンチャント回数とインクリ回数を求め、ビアヌとエタの期待試行回数・期待費用を比較する。空き合成枠がある間はインクリを挟まない。呪文書の種類選択・在庫・予算・期間の探索は含めない。",
+     "condition": {
+      "type": "definition"
+     }
+    }
    ],
-   "confidence": null,
+   "status": "ready",
+   "blocked_reasons": [],
+   "confidence": "inferred",
    "assumption": false,
-   "scope": "既存の確率説明を保持する。最適化・試行結果を推測しない。",
+   "scope": "1部位・1補正・呪文書1種固定のインクリ最適化。目標到達に必要なエンチャント回数とインクリ回数、ビアヌ／エタの期待試行回数・期待費用と推奨方式を出す。空き合成枠ではインクリを挟まない。SEED払いとELSO払いは代替として分けて出し、合算しない。韓国版で確認した仕様に基づく。",
    "source": [
     {
      "type": "external",
      "ref": "https://talesdb.xyz/calculator/encrypt/"
     }
    ],
-   "chat": "blocked",
+   "chat": "eligible_after_engine",
    "simulator_id": null,
    "random_trials": {
     "supported": false,
@@ -1795,8 +2082,8 @@
    "entity_refs": [],
    "inputs": [
     {
-     "name": "kind",
-     "label": "種類（0=ペンダント、1=ブレスレット）",
+     "name": "series",
+     "label": "系列（0=神鳥、1=ルナリア）",
      "type": "integer",
      "unit": "mode",
      "range": {
@@ -1808,43 +2095,39 @@
      "repeated": false
     },
     {
-     "name": "base_success_percent",
-     "label": "基本成功率（%）",
-     "type": "decimal",
-     "unit": "percent",
-     "range": {
-      "min": 0,
-      "max": 100
-     },
-     "required": false,
-     "default": null,
-     "repeated": false,
-     "required_when": {
-      "input": "kind",
-      "equals": 0
-     }
-    },
-    {
-     "name": "current_stat",
-     "label": "現在の付加ステータス値",
+     "name": "stage",
+     "label": "レリック段階（+1〜+10）",
      "type": "integer",
-     "unit": "points",
+     "unit": "stage",
      "range": {
-      "min": 0,
-      "max": null
+      "min": 1,
+      "max": 10
      },
      "required": true,
      "default": null,
      "repeated": false
     },
     {
-     "name": "max_stat",
-     "label": "付加ステータス最大値",
+     "name": "difficulty",
+     "label": "古代レリックの聖域の難易度（1〜20）",
      "type": "integer",
-     "unit": "points",
+     "unit": "stage",
      "range": {
-      "min": 0,
-      "max": null
+      "min": 1,
+      "max": 20
+     },
+     "required": true,
+     "default": null,
+     "repeated": false
+    },
+    {
+     "name": "remaining_kinds",
+     "label": "MAX未達の能力値の種類数",
+     "type": "integer",
+     "unit": "count",
+     "range": {
+      "min": 1,
+      "max": 5
      },
      "required": true,
      "default": null,
@@ -1853,20 +2136,30 @@
    ],
    "outputs": [
     {
-     "name": "assumed_expectation",
-     "label": "付加オプション増加量の期待値（1回あたり、仮定）",
+     "name": "success_percent",
+     "label": "強化成功率（%）",
      "type": "decimal",
-     "unit": "points",
+     "unit": "percent",
      "rounding": {
       "mode": "half_up",
-      "digits": 6
+      "digits": 2
      }
     },
     {
-     "name": "assumed_success_percent",
-     "label": "成功率（%、仮定）",
+     "name": "expected_trials",
+     "label": "能力値が1つ上がるまでの期待試行回数",
      "type": "decimal",
-     "unit": "percent",
+     "unit": "trials",
+     "rounding": {
+      "mode": "half_up",
+      "digits": 2
+     }
+    },
+    {
+     "name": "expected_trials_specific",
+     "label": "特定の能力値が上がるまでの期待試行回数",
+     "type": "decimal",
+     "unit": "trials",
      "rounding": {
       "mode": "half_up",
       "digits": 2
@@ -1879,21 +2172,19 @@
      "parameter_refs": [],
      "formula_refs": [],
      "bindings": {
-      "formula": "relic_expectation",
+      "formula": "relic_success",
       "inputs": {
-       "kind": "input:kind",
-       "base_success_percent": "input:base_success_percent",
-       "current_stat": "input:current_stat",
-       "max_stat": "input:max_stat"
+       "series": "input:series",
+       "stage": "input:stage",
+       "difficulty": "input:difficulty",
+       "remaining_kinds": "input:remaining_kinds"
       },
       "outputs": [
-       "assumed_expectation",
-       "assumed_success_percent"
+       "success_percent",
+       "expected_trials",
+       "expected_trials_specific"
       ],
-      "table": {
-       "stat_rate_mean": "0.03",
-       "success_bonus_mean": "5.5"
-      }
+      "table": {}
      }
     }
    ],
@@ -1901,7 +2192,7 @@
     {
      "id": "declared_definition",
      "status": "required",
-     "description": "公式式はない。ペンダントは強化確率増加1〜10%（平均5.5%を基本成功率に加算、基本0%は0%）と付加ステータス増加1〜5%（平均3%で成功時に+1、最大値超えなし）、ブレスレットは後者のみという仮定に基づく。期待値は付加オプション増加量の期待値であり成功確率ではなく、公式値として扱わない。ルナ1段階以上でのみ付く。",
+     "description": "強化成功率はレリック段階と難易度で決まる。成功時はMAX未達の能力値の中から等確率で1つが選ばれて+1される。韓国版で確認した仕様に基づく。",
      "condition": {
       "type": "definition"
      }
@@ -1910,8 +2201,8 @@
    "status": "ready",
    "blocked_reasons": [],
    "confidence": "inferred",
-   "assumption": true,
-   "scope": "公式式はない。ペンダントは強化確率増加1〜10%（平均5.5%を基本成功率に加算、基本0%は0%）と付加ステータス増加1〜5%（平均3%で成功時に+1、最大値超えなし）、ブレスレットは後者のみという仮定に基づく。期待値は付加オプション増加量の期待値であり成功確率ではなく、公式値として扱わない。ルナ1段階以上でのみ付く。",
+   "assumption": false,
+   "scope": "神鳥・ルナリアレリックの強化成功率と、能力値が上がるまでの期待試行回数。成功時はMAX未達の能力値から等確率で1つが+1される。韓国版で確認した仕様に基づく。",
    "source": [
     {
      "type": "external",
@@ -1925,7 +2216,7 @@
     "limit_ref": null,
     "status": "not_applicable"
    },
-   "guidance": "assumption_notice"
+   "guidance": "simulator"
   },
   {
    "id": "simulator:enhance",
@@ -2310,22 +2601,13 @@
      "condition": {
       "type": "independent_constant_probability"
      }
-    },
-    {
-     "id": "no_existing_options",
-     "status": "required",
-     "description": "既存オプションがある場合の除外後再配分は計算対象に含めない。最大3枠・同一種類重複なし・再設定2種は正データに記録済み。",
-     "condition": {
-      "type": "empty_repeated",
-      "input": "input:existing_options"
-     }
     }
    ],
    "status": "ready",
    "blocked_reasons": [],
    "confidence": "observed",
    "assumption": false,
-   "scope": "シエナのオーラ追加オプション。既存オプションなしの場合の対象種類の出現確率・累積・期待試行回数。帯内刻み・分布は使わない。",
+   "scope": "シエナのオーラ追加オプション。対象種類の出現確率・累積・期待試行回数。既存オプションがある場合は、除外された種類の表記確率合計で割り直す再設定確率の式を使う。帯内は整数刻み・等確率。韓国版で確認した仕様に基づく。回避率増加は公式表に値・確率がないため含めていない。",
    "source": [
     {
      "type": "external",
@@ -2460,7 +2742,7 @@
    "blocked_reasons": [],
    "confidence": "inferred",
    "assumption": false,
-   "scope": "再抽選分布は韓国版で確認した仕様に基づく。値3は分布表にないため対象外とし、結果を返さない。",
+   "scope": "再抽選分布は韓国版で確認した仕様に基づく。攻撃系能力値は下帯1〜2／中帯4〜5／上帯6〜10で、値3は出現しない仕様のため対象外とする。",
    "source": [
     {
      "type": "external",

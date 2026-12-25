@@ -460,13 +460,6 @@
    "outputs": {}
   },
   {
-   "id": "blocked-calculator:encrypt",
-   "rule_id": "calculator:encrypt",
-   "inputs": {},
-   "status": "blocked",
-   "outputs": {}
-  },
-  {
    "id": "blocked-simulator:kit",
    "rule_id": "simulator:kit",
    "inputs": {},
@@ -2058,35 +2051,6 @@
    }
   },
   {
-   "id": "relic-161",
-   "rule_id": "simulator:relic",
-   "inputs": {
-    "kind": 0,
-    "base_success_percent": 50,
-    "current_stat": 10,
-    "max_stat": 20
-   },
-   "status": "ok",
-   "outputs": {
-    "assumed_expectation": "0.016650",
-    "assumed_success_percent": "55.50"
-   }
-  },
-  {
-   "id": "relic-162",
-   "rule_id": "simulator:relic",
-   "inputs": {
-    "kind": 1,
-    "current_stat": 20,
-    "max_stat": 20
-   },
-   "status": "ok",
-   "outputs": {
-    "assumed_expectation": "0.000000",
-    "assumed_success_percent": "100.00"
-   }
-  },
-  {
    "id": "equipment-163",
    "rule_id": "calculator:equipment",
    "inputs": {
@@ -2110,6 +2074,198 @@
    "outputs": {
     "shortage_count": "0",
     "surplus_count": "7"
+   }
+  },
+  {
+   "id": "sienaaura-attack-existing-hp",
+   "rule_id": "simulator:sienaaura",
+   "inputs": {
+    "target_option": "攻撃力増加",
+    "existing_options": [
+     "HP増加"
+    ],
+    "trial_count": 100
+   },
+   "status": "ok",
+   "outputs": {
+    "appearance_probability": "0.018026",
+    "cumulative_probability": "0.837825",
+    "expected_trials": "55.47"
+   }
+  },
+  {
+   "id": "relic-shincho1-diff20",
+   "rule_id": "simulator:relic",
+   "inputs": {
+    "series": 0,
+    "stage": 1,
+    "difficulty": 20,
+    "remaining_kinds": 5
+   },
+   "status": "ok",
+   "outputs": {
+    "success_percent": "54.00",
+    "expected_trials": "1.85",
+    "expected_trials_specific": "9.26"
+   }
+  },
+  {
+   "id": "relic-luna10-diff20",
+   "rule_id": "simulator:relic",
+   "inputs": {
+    "series": 1,
+    "stage": 10,
+    "difficulty": 20,
+    "remaining_kinds": 4
+   },
+   "status": "ok",
+   "outputs": {
+    "success_percent": "20.00",
+    "expected_trials": "5.00",
+    "expected_trials_specific": "20.00"
+   }
+  },
+  {
+   "id": "relic-shincho10-diff1",
+   "rule_id": "simulator:relic",
+   "inputs": {
+    "series": 0,
+    "stage": 10,
+    "difficulty": 1,
+    "remaining_kinds": 5
+   },
+   "status": "blocked",
+   "outputs": {}
+  },
+  {
+   "id": "encrypt-opt-reached",
+   "rule_id": "calculator:encrypt",
+   "inputs": {
+    "current_value": 100,
+    "target_value": 100,
+    "cap_value": 200,
+    "mix_count": 4,
+    "current_successes": 5,
+    "eta_eligible": 1,
+    "bianu_fee": 10000000,
+    "discount": 0,
+    "scroll_kind": 0,
+    "scroll_price": 5000000,
+    "eta_fee": 10000000
+   },
+   "status": "ok",
+   "outputs": {
+    "enchants_needed": "0",
+    "increments_needed": "0",
+    "reached_value": "100",
+    "scroll_expected_trials": "0.00",
+    "scroll_expected_cost": "0",
+    "bianu_expected_trials": "0.00",
+    "bianu_expected_seed": "0",
+    "eta_available": "1",
+    "eta_expected_trials": "0.00",
+    "eta_expected_seed": "0",
+    "eta_expected_elso": "0",
+    "recommended_method": "0",
+    "seed_difference": "0"
+   }
+  },
+  {
+   "id": "encrypt-opt-open-slots",
+   "rule_id": "calculator:encrypt",
+   "inputs": {
+    "current_value": 0,
+    "target_value": 28,
+    "cap_value": 200,
+    "mix_count": 2,
+    "current_successes": 0,
+    "eta_eligible": 0,
+    "bianu_fee": 10000000,
+    "discount": 0,
+    "scroll_kind": 0,
+    "scroll_price": 5000000
+   },
+   "status": "ok",
+   "outputs": {
+    "enchants_needed": "2",
+    "increments_needed": "0",
+    "reached_value": "28",
+    "scroll_expected_trials": "20.00",
+    "scroll_expected_cost": "5000000",
+    "bianu_expected_trials": "0.00",
+    "bianu_expected_seed": "0",
+    "eta_available": "0",
+    "eta_expected_trials": "0.00",
+    "eta_expected_seed": "0",
+    "eta_expected_elso": "0",
+    "recommended_method": "0",
+    "seed_difference": "0"
+   }
+  },
+  {
+   "id": "encrypt-opt-bianu",
+   "rule_id": "calculator:encrypt",
+   "inputs": {
+    "current_value": 0,
+    "target_value": 140,
+    "cap_value": 200,
+    "mix_count": 4,
+    "current_successes": 5,
+    "eta_eligible": 1,
+    "bianu_fee": 10000000,
+    "discount": 0,
+    "scroll_kind": 0,
+    "scroll_price": 5000000,
+    "eta_fee": 10000000
+   },
+   "status": "ok",
+   "outputs": {
+    "enchants_needed": "10",
+    "increments_needed": "10",
+    "reached_value": "140",
+    "scroll_expected_trials": "100.00",
+    "scroll_expected_cost": "5000000",
+    "bianu_expected_trials": "56579.37",
+    "bianu_expected_seed": "565793650794",
+    "eta_available": "1",
+    "eta_expected_trials": "1000.00",
+    "eta_expected_seed": "210000000000",
+    "eta_expected_elso": "30000000",
+    "recommended_method": "2",
+    "seed_difference": "355793650794"
+   }
+  },
+  {
+   "id": "encrypt-opt-eta",
+   "rule_id": "calculator:encrypt",
+   "inputs": {
+    "current_value": 0,
+    "target_value": 140,
+    "cap_value": 200,
+    "mix_count": 4,
+    "current_successes": 12,
+    "eta_eligible": 1,
+    "bianu_fee": 10000000,
+    "discount": 1,
+    "scroll_kind": 3,
+    "scroll_price": 1000,
+    "eta_fee": 10000000
+   },
+   "status": "ok",
+   "outputs": {
+    "enchants_needed": "12",
+    "increments_needed": "12",
+    "reached_value": "144",
+    "scroll_expected_trials": "600.00",
+    "scroll_expected_cost": "600000",
+    "bianu_expected_trials": "120000.00",
+    "bianu_expected_seed": "960000000000",
+    "eta_available": "1",
+    "eta_expected_trials": "1200.00",
+    "eta_expected_seed": "249600000000",
+    "eta_expected_elso": "36000000",
+    "recommended_method": "2",
+    "seed_difference": "710400000000"
    }
   }
  ]
