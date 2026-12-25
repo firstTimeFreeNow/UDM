@@ -2761,7 +2761,7 @@
      "original_region": "jp",
      "input": "data",
      "path": "calc/parameters/buffs.json",
-     "sha256": "11199d7c5e9a159a35e6339b340a8846cb29f20bbfd47264d96956f90ef852f6",
+     "sha256": "3fcd6403f06af2b6484aaf1b0a74ab94a704206a260ecad1bac9e47dadf52030",
      "url": "https://talewiki.com/?%B7%D7%BB%BB%BC%B0%A4%DE%A4%C8%A4%E1",
      "snapshot": "2026-12-25"
     }
@@ -3067,7 +3067,7 @@
      "original_region": "jp",
      "input": "data",
      "path": "calc/parameters/buffs.json",
-     "sha256": "11199d7c5e9a159a35e6339b340a8846cb29f20bbfd47264d96956f90ef852f6",
+     "sha256": "3fcd6403f06af2b6484aaf1b0a74ab94a704206a260ecad1bac9e47dadf52030",
      "url": "https://talewiki.com/?%B7%D7%BB%BB%BC%B0%A4%DE%A4%C8%A4%E1",
      "snapshot": "2026-12-25"
     }
@@ -4990,6 +4990,854 @@
     "coverage": "防具6部位・盾・武器の進化、エクリプス製作、アルカ・フォシル武器製作、セイクリッド製作、継承の結晶体製作、エーテリアルチューブ製作。未収録：ヘリア・フォシル／エンキリア自体の入手素材、インファーナルブレスレット→アクィルス、アビス双剣sub→エクリプス双剣sub、改・セイクリッド化で消費するギャラクシーストーンの個数、エーテリアルチューブ（ディフェンシオ）化で消費するエーテルオーブの個数、SEED費用。",
     "failure_behavior": "not_applicable"
    }
+  },
+  {
+   "id": "jp:combat-buffs",
+   "rule_id": "calculator:damage",
+   "entity_refs": [
+    "system:ステータス"
+   ],
+   "region": "jp",
+   "values": {
+    "type": "combat_buffs",
+    "kind": "combat",
+    "composition": "category sums capped at cap_percent; attack categories add into X, final_damage multiplies separately as L; same exclusive_group letters mutually exclusive",
+    "categories": [
+     {
+      "category": "attack_isabel",
+      "label": "攻撃ダメージ（イザベル）",
+      "cap_percent": 50,
+      "buffs": [
+       {
+        "name": "ユキダルマン族の特製ポーション（攻撃ダメージ）",
+        "add_percent": 20,
+        "exclusive_group": "AB"
+       },
+       {
+        "name": "イルミネーション祭りのドリンク（攻撃ダメージ）",
+        "add_percent": 10,
+        "exclusive_group": "A"
+       },
+       {
+        "name": "バフ濃縮液（攻撃ダメージ）",
+        "add_percent": 10,
+        "exclusive_group": "A"
+       },
+       {
+        "name": "月光のポーション",
+        "add_percent": 10,
+        "exclusive_group": "B"
+       },
+       {
+        "name": "怪力のポーション",
+        "add_percent": 10,
+        "exclusive_group": "B"
+       },
+       {
+        "name": "イザベルの秘法（ダメージ）",
+        "add_percent": 10,
+        "exclusive_group": "C"
+       },
+       {
+        "name": "桜枝のヒトカタ（攻撃ダメージ）",
+        "add_percent": 10,
+        "exclusive_group": "CE"
+       },
+       {
+        "name": "イザベルの特選秘薬（ダメージ）",
+        "add_percent": 10,
+        "exclusive_group": "D"
+       },
+       {
+        "name": "＜シルバーソード＞のクリームシチュー",
+        "add_percent": 20,
+        "exclusive_group": "D"
+       },
+       {
+        "name": "朧塚商店街のクリームパン",
+        "add_percent": 10,
+        "exclusive_group": "BCD"
+       },
+       {
+        "name": "おいしいフェスティバル料理（攻撃ダメージ）",
+        "add_percent": 20,
+        "exclusive_group": "E"
+       }
+      ]
+     },
+     {
+      "category": "attack_general",
+      "label": "攻撃ダメージ（一般）",
+      "cap_percent": 30,
+      "buffs": [
+       {
+        "name": "覚醒の秘薬",
+        "add_percent": 5,
+        "exclusive_group": "k"
+       },
+       {
+        "name": "改・覚醒の秘薬",
+        "add_percent": 5,
+        "exclusive_group": "k"
+       },
+       {
+        "name": "クラブ商店バフTypeP",
+        "add_percent": 5
+       },
+       {
+        "name": "怪力のハム",
+        "add_percent": 10
+       },
+       {
+        "name": "双子のお団子（攻撃ダメージ）",
+        "add_percent": 10
+       },
+       {
+        "name": "テイルズウィーバーのエネルギー（攻撃ダメージ）",
+        "add_percent": 5
+       },
+       {
+        "name": "攻撃力増加（Cランク）",
+        "add_percent": 5
+       },
+       {
+        "name": "スペシャル出席チェックバフ（攻撃ダメージ）",
+        "add_percent": 10
+       },
+       {
+        "name": "定着支援バフ（デイリーバーニング・攻撃ダメージ）",
+        "add_percent": 10
+       },
+       {
+        "name": "攻撃力+5%（1時間）",
+        "add_percent": 5,
+        "exclusive_group": "s"
+       },
+       {
+        "name": "攻撃力+5%（10時間）",
+        "add_percent": 5,
+        "exclusive_group": "s"
+       }
+      ]
+     },
+     {
+      "category": "attack_base",
+      "label": "攻撃ダメージ（基本発動）",
+      "cap_percent": 80,
+      "buffs": [
+       {
+        "name": "フィーバー（攻撃ダメージ）",
+        "add_percent": 10
+       }
+      ]
+     },
+     {
+      "category": "attack_skill",
+      "label": "攻撃ダメージ（スキル）",
+      "cap_percent": 65,
+      "buffs": [
+       {
+        "name": "勉強用チンキ剤",
+        "add_percent": 10
+       },
+       {
+        "name": "赤い目の名薬",
+        "add_percent": 20
+       },
+       {
+        "name": "アップライジング（攻撃ダメージ）",
+        "add_percent": 10
+       },
+       {
+        "name": "トランススピリット",
+        "add_percent": 10
+       },
+       {
+        "name": "光の歌（攻撃）",
+        "add_percent": 10
+       },
+       {
+        "name": "カース・ペンジュラム（攻撃ダメージ）",
+        "add_percent": 15
+       },
+       {
+        "name": "エンカレッジ（攻撃ダメージ）",
+        "add_percent": 3
+       },
+       {
+        "name": "ハーモニックスピリット",
+        "add_percent": 7
+       },
+       {
+        "name": "アルトリスティックスピリット（自身）",
+        "add_percent": 7
+       },
+       {
+        "name": "アルトリスティックスピリット（PT）",
+        "add_percent": 5
+       },
+       {
+        "name": "攻撃の熱気（PT）",
+        "add_percent": 5
+       },
+       {
+        "name": "鉄壁（PT・攻撃ダメージ）",
+        "add_percent": 5
+       },
+       {
+        "name": "ノン・ルトゥール（攻撃ダメージ）",
+        "add_percent": 4
+       },
+       {
+        "name": "ファイヤーオーラ",
+        "add_percent": 5
+       }
+      ]
+     },
+     {
+      "category": "attack_special",
+      "label": "攻撃ダメージ（特殊）",
+      "cap_percent": 65,
+      "buffs": [
+       {
+        "name": "エフェクト（装着時攻撃力+3%）",
+        "add_percent": 3
+       }
+      ]
+     },
+     {
+      "category": "attack_jp",
+      "label": "攻撃ダメージ（日本独自）",
+      "cap_percent": 30,
+      "buffs": [
+       {
+        "name": "略奪パン",
+        "add_percent": 20
+       },
+       {
+        "name": "茹でミミック",
+        "add_percent": 10
+       },
+       {
+        "name": "武器（装着時与ダメージ+3%）",
+        "add_percent": 3
+       }
+      ]
+     },
+     {
+      "category": "final_damage",
+      "label": "最終ダメージ",
+      "cap_percent": 45,
+      "buffs": [
+       {
+        "name": "古代レリックの聖域ミニゲームバフ",
+        "add_percent": 15
+       },
+       {
+        "name": "守護者のためのポーション（最終ダメージ）",
+        "add_percent": 10
+       },
+       {
+        "name": "クラブSエフェクト（攻撃力+5%）",
+        "add_percent": 5
+       }
+      ]
+     },
+     {
+      "category": "stat_ratio",
+      "label": "能力値割合増加（素ステータスに対する割合）",
+      "cap_percent": null,
+      "buffs": [
+       {
+        "name": "ユキダルマン族の特製ポーション（能力値）",
+        "add_percent": 30,
+        "exclusive_group": "ab"
+       },
+       {
+        "name": "イルミネーション祭りのドリンク（能力値）",
+        "add_percent": 30,
+        "exclusive_group": "ab"
+       },
+       {
+        "name": "充填の秘薬",
+        "add_percent": 20,
+        "exclusive_group": "a"
+       },
+       {
+        "name": "バフ濃縮液（能力値）",
+        "add_percent": 10,
+        "exclusive_group": "b"
+       },
+       {
+        "name": "イソレットの成長支援ポーション（能力値）",
+        "add_percent": 50,
+        "exclusive_group": "ab"
+       },
+       {
+        "name": "ノクターンの成長支援ポーション（能力値）",
+        "add_percent": 50,
+        "exclusive_group": "ab"
+       },
+       {
+        "name": "アナイスの成長支援ポーション（能力値）",
+        "add_percent": 50,
+        "exclusive_group": "ab"
+       },
+       {
+        "name": "守護者のためのポーション（能力値）",
+        "add_percent": 10
+       },
+       {
+        "name": "イザベルの特選秘薬（割合能力値）",
+        "add_percent": 50
+       },
+       {
+        "name": "イベントバフ（能力値）",
+        "add_percent": 10
+       }
+      ]
+     },
+     {
+      "category": "stat_fixed",
+      "label": "能力値固定値増加",
+      "cap_percent": null,
+      "buffs": [
+       {
+        "name": "祝福のポーション",
+        "add_percent": 20,
+        "exclusive_group": "f"
+       },
+       {
+        "name": "イザベルの秘法（固定能力値）",
+        "add_percent": 20,
+        "exclusive_group": "f"
+       },
+       {
+        "name": "イザベルの特選秘薬（固定能力値）",
+        "add_percent": 100
+       },
+       {
+        "name": "フィーバー（能力値）",
+        "add_percent": 30
+       },
+       {
+        "name": "ウガンポの葉っぱ",
+        "add_percent": 50
+       }
+      ]
+     },
+     {
+      "category": "damage_reduction_elixir",
+      "label": "被ダメージ減少（秘薬）",
+      "cap_percent": 20,
+      "buffs": [
+       {
+        "name": "保護の秘薬",
+        "add_percent": 10
+       }
+      ]
+     },
+     {
+      "category": "damage_reduction_general",
+      "label": "被ダメージ減少（一般）",
+      "cap_percent": 15,
+      "buffs": [
+       {
+        "name": "スペシャル出席チェックバフ（被ダメージ減少）",
+        "add_percent": 10
+       },
+       {
+        "name": "定着支援バフ（デイリーバーニング・被ダメージ減少）",
+        "add_percent": 10
+       },
+       {
+        "name": "双子のお団子（被ダメージ減少）",
+        "add_percent": 10
+       },
+       {
+        "name": "防御力+5%（1時間）",
+        "add_percent": 5,
+        "exclusive_group": "s"
+       },
+       {
+        "name": "防御力+5%（10時間）",
+        "add_percent": 5,
+        "exclusive_group": "s"
+       }
+      ]
+     },
+     {
+      "category": "damage_absorption",
+      "label": "物理/魔法ダメージ吸収",
+      "cap_percent": 70,
+      "buffs": [
+       {
+        "name": "テイルズウィーバーのエネルギー（ダメージ吸収）",
+        "add_percent": 70
+       },
+       {
+        "name": "カリル家のバフスクロール（ダメージ吸収）",
+        "add_percent": 70
+       },
+       {
+        "name": "イソレットの成長支援ポーション（ダメージ吸収）",
+        "add_percent": 70
+       },
+       {
+        "name": "ノクターンの成長支援ポーション（ダメージ吸収）",
+        "add_percent": 70
+       },
+       {
+        "name": "アナイスの成長支援ポーション（ダメージ吸収）",
+        "add_percent": 70
+       }
+      ]
+     }
+    ],
+    "failure_behavior": "not_applicable"
+   },
+   "source": [
+    {
+     "type": "existing",
+     "original_region": "jp",
+     "input": "data",
+     "path": "calc/parameters/buffs.json",
+     "sha256": "3fcd6403f06af2b6484aaf1b0a74ab94a704206a260ecad1bac9e47dadf52030",
+     "url": "https://talesweaver.nexon.co.jp/notice/newest.aspx?no=154936",
+     "snapshot": "2026-12-25"
+    }
+   ],
+   "observed_at": "2026-12-25",
+   "confidence": "observed",
+   "field_confidence": {
+    "values": "observed"
+   },
+   "status": "ready",
+   "blocked_reasons": []
+  },
+  {
+   "id": "jp:combat-buffs-onekill",
+   "rule_id": "calculator:onekill",
+   "entity_refs": [
+    "system:ステータス"
+   ],
+   "region": "jp",
+   "values": {
+    "type": "combat_buffs",
+    "kind": "combat",
+    "composition": "category sums capped at cap_percent; attack categories add into X, final_damage multiplies separately as L; same exclusive_group letters mutually exclusive",
+    "categories": [
+     {
+      "category": "attack_isabel",
+      "label": "攻撃ダメージ（イザベル）",
+      "cap_percent": 50,
+      "buffs": [
+       {
+        "name": "ユキダルマン族の特製ポーション（攻撃ダメージ）",
+        "add_percent": 20,
+        "exclusive_group": "AB"
+       },
+       {
+        "name": "イルミネーション祭りのドリンク（攻撃ダメージ）",
+        "add_percent": 10,
+        "exclusive_group": "A"
+       },
+       {
+        "name": "バフ濃縮液（攻撃ダメージ）",
+        "add_percent": 10,
+        "exclusive_group": "A"
+       },
+       {
+        "name": "月光のポーション",
+        "add_percent": 10,
+        "exclusive_group": "B"
+       },
+       {
+        "name": "怪力のポーション",
+        "add_percent": 10,
+        "exclusive_group": "B"
+       },
+       {
+        "name": "イザベルの秘法（ダメージ）",
+        "add_percent": 10,
+        "exclusive_group": "C"
+       },
+       {
+        "name": "桜枝のヒトカタ（攻撃ダメージ）",
+        "add_percent": 10,
+        "exclusive_group": "CE"
+       },
+       {
+        "name": "イザベルの特選秘薬（ダメージ）",
+        "add_percent": 10,
+        "exclusive_group": "D"
+       },
+       {
+        "name": "＜シルバーソード＞のクリームシチュー",
+        "add_percent": 20,
+        "exclusive_group": "D"
+       },
+       {
+        "name": "朧塚商店街のクリームパン",
+        "add_percent": 10,
+        "exclusive_group": "BCD"
+       },
+       {
+        "name": "おいしいフェスティバル料理（攻撃ダメージ）",
+        "add_percent": 20,
+        "exclusive_group": "E"
+       }
+      ]
+     },
+     {
+      "category": "attack_general",
+      "label": "攻撃ダメージ（一般）",
+      "cap_percent": 30,
+      "buffs": [
+       {
+        "name": "覚醒の秘薬",
+        "add_percent": 5,
+        "exclusive_group": "k"
+       },
+       {
+        "name": "改・覚醒の秘薬",
+        "add_percent": 5,
+        "exclusive_group": "k"
+       },
+       {
+        "name": "クラブ商店バフTypeP",
+        "add_percent": 5
+       },
+       {
+        "name": "怪力のハム",
+        "add_percent": 10
+       },
+       {
+        "name": "双子のお団子（攻撃ダメージ）",
+        "add_percent": 10
+       },
+       {
+        "name": "テイルズウィーバーのエネルギー（攻撃ダメージ）",
+        "add_percent": 5
+       },
+       {
+        "name": "攻撃力増加（Cランク）",
+        "add_percent": 5
+       },
+       {
+        "name": "スペシャル出席チェックバフ（攻撃ダメージ）",
+        "add_percent": 10
+       },
+       {
+        "name": "定着支援バフ（デイリーバーニング・攻撃ダメージ）",
+        "add_percent": 10
+       },
+       {
+        "name": "攻撃力+5%（1時間）",
+        "add_percent": 5,
+        "exclusive_group": "s"
+       },
+       {
+        "name": "攻撃力+5%（10時間）",
+        "add_percent": 5,
+        "exclusive_group": "s"
+       }
+      ]
+     },
+     {
+      "category": "attack_base",
+      "label": "攻撃ダメージ（基本発動）",
+      "cap_percent": 80,
+      "buffs": [
+       {
+        "name": "フィーバー（攻撃ダメージ）",
+        "add_percent": 10
+       }
+      ]
+     },
+     {
+      "category": "attack_skill",
+      "label": "攻撃ダメージ（スキル）",
+      "cap_percent": 65,
+      "buffs": [
+       {
+        "name": "勉強用チンキ剤",
+        "add_percent": 10
+       },
+       {
+        "name": "赤い目の名薬",
+        "add_percent": 20
+       },
+       {
+        "name": "アップライジング（攻撃ダメージ）",
+        "add_percent": 10
+       },
+       {
+        "name": "トランススピリット",
+        "add_percent": 10
+       },
+       {
+        "name": "光の歌（攻撃）",
+        "add_percent": 10
+       },
+       {
+        "name": "カース・ペンジュラム（攻撃ダメージ）",
+        "add_percent": 15
+       },
+       {
+        "name": "エンカレッジ（攻撃ダメージ）",
+        "add_percent": 3
+       },
+       {
+        "name": "ハーモニックスピリット",
+        "add_percent": 7
+       },
+       {
+        "name": "アルトリスティックスピリット（自身）",
+        "add_percent": 7
+       },
+       {
+        "name": "アルトリスティックスピリット（PT）",
+        "add_percent": 5
+       },
+       {
+        "name": "攻撃の熱気（PT）",
+        "add_percent": 5
+       },
+       {
+        "name": "鉄壁（PT・攻撃ダメージ）",
+        "add_percent": 5
+       },
+       {
+        "name": "ノン・ルトゥール（攻撃ダメージ）",
+        "add_percent": 4
+       },
+       {
+        "name": "ファイヤーオーラ",
+        "add_percent": 5
+       }
+      ]
+     },
+     {
+      "category": "attack_special",
+      "label": "攻撃ダメージ（特殊）",
+      "cap_percent": 65,
+      "buffs": [
+       {
+        "name": "エフェクト（装着時攻撃力+3%）",
+        "add_percent": 3
+       }
+      ]
+     },
+     {
+      "category": "attack_jp",
+      "label": "攻撃ダメージ（日本独自）",
+      "cap_percent": 30,
+      "buffs": [
+       {
+        "name": "略奪パン",
+        "add_percent": 20
+       },
+       {
+        "name": "茹でミミック",
+        "add_percent": 10
+       },
+       {
+        "name": "武器（装着時与ダメージ+3%）",
+        "add_percent": 3
+       }
+      ]
+     },
+     {
+      "category": "final_damage",
+      "label": "最終ダメージ",
+      "cap_percent": 45,
+      "buffs": [
+       {
+        "name": "古代レリックの聖域ミニゲームバフ",
+        "add_percent": 15
+       },
+       {
+        "name": "守護者のためのポーション（最終ダメージ）",
+        "add_percent": 10
+       },
+       {
+        "name": "クラブSエフェクト（攻撃力+5%）",
+        "add_percent": 5
+       }
+      ]
+     },
+     {
+      "category": "stat_ratio",
+      "label": "能力値割合増加（素ステータスに対する割合）",
+      "cap_percent": null,
+      "buffs": [
+       {
+        "name": "ユキダルマン族の特製ポーション（能力値）",
+        "add_percent": 30,
+        "exclusive_group": "ab"
+       },
+       {
+        "name": "イルミネーション祭りのドリンク（能力値）",
+        "add_percent": 30,
+        "exclusive_group": "ab"
+       },
+       {
+        "name": "充填の秘薬",
+        "add_percent": 20,
+        "exclusive_group": "a"
+       },
+       {
+        "name": "バフ濃縮液（能力値）",
+        "add_percent": 10,
+        "exclusive_group": "b"
+       },
+       {
+        "name": "イソレットの成長支援ポーション（能力値）",
+        "add_percent": 50,
+        "exclusive_group": "ab"
+       },
+       {
+        "name": "ノクターンの成長支援ポーション（能力値）",
+        "add_percent": 50,
+        "exclusive_group": "ab"
+       },
+       {
+        "name": "アナイスの成長支援ポーション（能力値）",
+        "add_percent": 50,
+        "exclusive_group": "ab"
+       },
+       {
+        "name": "守護者のためのポーション（能力値）",
+        "add_percent": 10
+       },
+       {
+        "name": "イザベルの特選秘薬（割合能力値）",
+        "add_percent": 50
+       },
+       {
+        "name": "イベントバフ（能力値）",
+        "add_percent": 10
+       }
+      ]
+     },
+     {
+      "category": "stat_fixed",
+      "label": "能力値固定値増加",
+      "cap_percent": null,
+      "buffs": [
+       {
+        "name": "祝福のポーション",
+        "add_percent": 20,
+        "exclusive_group": "f"
+       },
+       {
+        "name": "イザベルの秘法（固定能力値）",
+        "add_percent": 20,
+        "exclusive_group": "f"
+       },
+       {
+        "name": "イザベルの特選秘薬（固定能力値）",
+        "add_percent": 100
+       },
+       {
+        "name": "フィーバー（能力値）",
+        "add_percent": 30
+       },
+       {
+        "name": "ウガンポの葉っぱ",
+        "add_percent": 50
+       }
+      ]
+     },
+     {
+      "category": "damage_reduction_elixir",
+      "label": "被ダメージ減少（秘薬）",
+      "cap_percent": 20,
+      "buffs": [
+       {
+        "name": "保護の秘薬",
+        "add_percent": 10
+       }
+      ]
+     },
+     {
+      "category": "damage_reduction_general",
+      "label": "被ダメージ減少（一般）",
+      "cap_percent": 15,
+      "buffs": [
+       {
+        "name": "スペシャル出席チェックバフ（被ダメージ減少）",
+        "add_percent": 10
+       },
+       {
+        "name": "定着支援バフ（デイリーバーニング・被ダメージ減少）",
+        "add_percent": 10
+       },
+       {
+        "name": "双子のお団子（被ダメージ減少）",
+        "add_percent": 10
+       },
+       {
+        "name": "防御力+5%（1時間）",
+        "add_percent": 5,
+        "exclusive_group": "s"
+       },
+       {
+        "name": "防御力+5%（10時間）",
+        "add_percent": 5,
+        "exclusive_group": "s"
+       }
+      ]
+     },
+     {
+      "category": "damage_absorption",
+      "label": "物理/魔法ダメージ吸収",
+      "cap_percent": 70,
+      "buffs": [
+       {
+        "name": "テイルズウィーバーのエネルギー（ダメージ吸収）",
+        "add_percent": 70
+       },
+       {
+        "name": "カリル家のバフスクロール（ダメージ吸収）",
+        "add_percent": 70
+       },
+       {
+        "name": "イソレットの成長支援ポーション（ダメージ吸収）",
+        "add_percent": 70
+       },
+       {
+        "name": "ノクターンの成長支援ポーション（ダメージ吸収）",
+        "add_percent": 70
+       },
+       {
+        "name": "アナイスの成長支援ポーション（ダメージ吸収）",
+        "add_percent": 70
+       }
+      ]
+     }
+    ],
+    "failure_behavior": "not_applicable"
+   },
+   "source": [
+    {
+     "type": "existing",
+     "original_region": "jp",
+     "input": "data",
+     "path": "calc/parameters/buffs.json",
+     "sha256": "3fcd6403f06af2b6484aaf1b0a74ab94a704206a260ecad1bac9e47dadf52030",
+     "url": "https://talesweaver.nexon.co.jp/notice/newest.aspx?no=154936",
+     "snapshot": "2026-12-25"
+    }
+   ],
+   "observed_at": "2026-12-25",
+   "confidence": "observed",
+   "field_confidence": {
+    "values": "observed"
+   },
+   "status": "ready",
+   "blocked_reasons": []
   }
  ]
 }

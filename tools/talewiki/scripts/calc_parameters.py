@@ -264,6 +264,15 @@ def extract_values(spec, data_dir, root_dir):
         return {"type": kind, "recipes": document["recipes"],
                 "coverage": document["coverage"],
                 "failure_behavior": "not_applicable"}
+    if kind == "combat_buffs":
+        # Combat buff categories: official buff-category limits with
+        # Tale Wiki status-page buff values (observed 2026-12-25).
+        document = json.loads(text)
+        section = document["combat"]
+        return {"type": kind, "kind": "combat",
+                "composition": section["composition"],
+                "categories": section["categories"],
+                "failure_behavior": "not_applicable"}
     if kind == "buff_composition":
         # Canonical JP buff table transcribed from Tale Wiki 計算式まとめ
         # (observed 2026-12-25). Blocks are that table's classification
@@ -374,6 +383,28 @@ def validate_values(spec):
                         or buff["name"] in buff_names \
                         or type(buff["add_percent"]) is not int or buff["add_percent"] < 0:
                     raise ValueError("calc parameters: buff add_percent must be a unique non-negative integer")
+                buff_names.add(buff["name"])
+    if values["type"] == "combat_buffs":
+        categories = values.get("categories")
+        if not isinstance(categories, list) or not categories:
+            raise ValueError("calc parameters: invalid combat buffs")
+        category_names, buff_names = set(), set()
+        for category in categories:
+            if not isinstance(category, dict) \
+                    or set(category) != {"category", "label", "cap_percent", "buffs"} \
+                    or category["category"] in category_names \
+                    or not category["buffs"] \
+                    or not (category["cap_percent"] is None
+                            or type(category["cap_percent"]) is int
+                            and category["cap_percent"] > 0):
+                raise ValueError("calc parameters: invalid combat buff category")
+            category_names.add(category["category"])
+            for buff in category["buffs"]:
+                if not isinstance(buff, dict) \
+                        or not {"name", "add_percent"} <= set(buff) <= {"name", "add_percent", "exclusive_group", "note"} \
+                        or buff["name"] in buff_names \
+                        or type(buff["add_percent"]) is not int or buff["add_percent"] < 0:
+                    raise ValueError("calc parameters: invalid combat buff")
                 buff_names.add(buff["name"])
     if values["type"] == "equipment_materials":
         recipes = values.get("recipes")

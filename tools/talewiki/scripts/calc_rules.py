@@ -278,7 +278,7 @@ def validate_ready_method(method, rule, parameters):
             # bound inputs and the table carried in the rule itself. Tables
             # rooted in Korean-version material stay in the rule scope as a
             # display condition; they are not JP parameter sets.
-            if method['formula_refs'] or (refs and bindings['formula'] != 'equipment_materials') or (bindings['formula'] == 'equipment_materials' and len(refs) != 1) or bindings['formula'] not in (
+            if method['formula_refs'] or (refs and bindings['formula'] not in ('equipment_materials', 'damage_estimate', 'one_kill')) or (bindings['formula'] in ('equipment_materials', 'damage_estimate', 'one_kill') and len(refs) != 1) or bindings['formula'] not in (
                     'weapon_damage', 'damage_coefficient', 'damage_estimate', 'one_kill', 'redistribution',
                     'hammer_reroll', 'relic_success', 'material_shortage', 'encrypt_optimization', 'equipment_materials'):
                 raise ValueError('calc rules: invalid declared calculation contract')
