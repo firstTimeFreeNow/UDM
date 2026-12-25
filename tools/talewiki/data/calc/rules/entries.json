@@ -1191,6 +1191,19 @@
    ],
    "inputs": [
     {
+     "name": "calculation_kind",
+     "label": "計算の種類（0=係数、1=与ダメージ概算）",
+     "type": "integer",
+     "unit": "mode",
+     "range": {
+      "min": 0,
+      "max": 1
+     },
+     "required": true,
+     "default": null,
+     "repeated": false
+    },
+    {
      "name": "power_percent",
      "label": "スキル威力（%）",
      "type": "decimal",
@@ -1215,6 +1228,176 @@
      "required": true,
      "default": null,
      "repeated": false
+    },
+    {
+     "name": "attack_power",
+     "label": "攻撃力A（概算）",
+     "type": "integer",
+     "unit": "points",
+     "range": {
+      "min": 0,
+      "max": null
+     },
+     "required": false,
+     "default": null,
+     "repeated": false,
+     "required_when": {
+      "input": "calculation_kind",
+      "equals": 1
+     }
+    },
+    {
+     "name": "defense",
+     "label": "対象の防御力C",
+     "type": "integer",
+     "unit": "points",
+     "range": {
+      "min": 0,
+      "max": null
+     },
+     "required": false,
+     "default": null,
+     "repeated": false,
+     "required_when": {
+      "input": "calculation_kind",
+      "equals": 1
+     }
+    },
+    {
+     "name": "hits",
+     "label": "スキル段数",
+     "type": "integer",
+     "unit": "count",
+     "range": {
+      "min": 1,
+      "max": null
+     },
+     "required": false,
+     "default": null,
+     "repeated": false,
+     "required_when": {
+      "input": "calculation_kind",
+      "equals": 1
+     }
+    },
+    {
+     "name": "skill_increase_percent",
+     "label": "スキル倍率増加E1（%）",
+     "type": "decimal",
+     "unit": "percent",
+     "range": {
+      "min": 0,
+      "max": null
+     },
+     "required": false,
+     "default": null,
+     "repeated": false,
+     "required_when": {
+      "input": "calculation_kind",
+      "equals": 1
+     }
+    },
+    {
+     "name": "skill_fixed_percent",
+     "label": "スキル倍率増加E2（%分）",
+     "type": "decimal",
+     "unit": "percent",
+     "range": {
+      "min": 0,
+      "max": null
+     },
+     "required": false,
+     "default": null,
+     "repeated": false,
+     "required_when": {
+      "input": "calculation_kind",
+      "equals": 1
+     }
+    },
+    {
+     "name": "critical_increase_percent",
+     "label": "クリティカルダメージ増加G（%）",
+     "type": "decimal",
+     "unit": "percent",
+     "range": {
+      "min": 0,
+      "max": null
+     },
+     "required": false,
+     "default": null,
+     "repeated": false,
+     "required_when": {
+      "input": "calculation_kind",
+      "equals": 1
+     }
+    },
+    {
+     "name": "element_difference",
+     "label": "属性差",
+     "type": "integer",
+     "unit": "points",
+     "range": {
+      "min": null,
+      "max": null
+     },
+     "required": false,
+     "default": null,
+     "repeated": false,
+     "required_when": {
+      "input": "calculation_kind",
+      "equals": 1
+     }
+    },
+    {
+     "name": "combo",
+     "label": "コンボボーナス（0=なし、1=あり）",
+     "type": "integer",
+     "unit": "mode",
+     "range": {
+      "min": 0,
+      "max": 1
+     },
+     "required": false,
+     "default": null,
+     "repeated": false,
+     "required_when": {
+      "input": "calculation_kind",
+      "equals": 1
+     }
+    },
+    {
+     "name": "other_multiplier_percent",
+     "label": "その他の倍率合計（100=等倍）",
+     "type": "decimal",
+     "unit": "percent",
+     "range": {
+      "min": 0,
+      "max": null
+     },
+     "required": false,
+     "default": null,
+     "repeated": false,
+     "required_when": {
+      "input": "calculation_kind",
+      "equals": 1
+     }
+    },
+    {
+     "name": "weapon_additional_total",
+     "label": "武器強化追加ダメージ総量",
+     "type": "integer",
+     "unit": "points",
+     "range": {
+      "min": 0,
+      "max": null
+     },
+     "required": false,
+     "default": null,
+     "repeated": false,
+     "required_when": {
+      "input": "calculation_kind",
+      "equals": 1
+     }
     }
    ],
    "outputs": [
@@ -1227,6 +1410,26 @@
       "mode": "half_up",
       "digits": 2
      }
+    },
+    {
+     "name": "estimated_per_hit",
+     "label": "概算1段ダメージ",
+     "type": "integer",
+     "unit": "points",
+     "rounding": {
+      "mode": "half_up",
+      "digits": 0
+     }
+    },
+    {
+     "name": "estimated_total",
+     "label": "概算総ダメージ",
+     "type": "integer",
+     "unit": "points",
+     "rounding": {
+      "mode": "half_up",
+      "digits": 0
+     }
     }
    ],
    "methods": [
@@ -1235,13 +1438,26 @@
      "parameter_refs": [],
      "formula_refs": [],
      "bindings": {
-      "formula": "damage_coefficient",
+      "formula": "damage_estimate",
       "inputs": {
+       "calculation_kind": "input:calculation_kind",
        "power_percent": "input:power_percent",
-       "critical_percent": "input:critical_percent"
+       "critical_percent": "input:critical_percent",
+       "attack_power": "input:attack_power",
+       "defense": "input:defense",
+       "hits": "input:hits",
+       "skill_increase_percent": "input:skill_increase_percent",
+       "skill_fixed_percent": "input:skill_fixed_percent",
+       "critical_increase_percent": "input:critical_increase_percent",
+       "element_difference": "input:element_difference",
+       "combo": "input:combo",
+       "other_multiplier_percent": "input:other_multiplier_percent",
+       "weapon_additional_total": "input:weapon_additional_total"
       },
       "outputs": [
-       "coefficient_percent"
+       "coefficient_percent",
+       "estimated_per_hit",
+       "estimated_total"
       ],
       "table": {}
      }
@@ -1251,7 +1467,7 @@
     {
      "id": "declared_definition",
      "status": "required",
-     "description": "係数（%）＝威力（%）×クリティカル倍率（%）÷100。打撃回数は含まない。係数の定義は韓国版で確認した仕様に基づく。与ダメージ本体は変数対応・丸め位置が未解決のため含めない。",
+     "description": "係数（%）＝威力（%）×クリティカル倍率（%）÷100。打撃回数は含まない。与ダメージは概算で、攻撃力A・対象防御力C・実効係数・属性・コンボ・その他の倍率合計から1段と総量を求め、武器強化追加ダメージは段数で割って切り捨てて加える。計算順序は確定していないため概算として表示する。",
      "condition": {
       "type": "definition"
      }
@@ -1261,11 +1477,11 @@
    "blocked_reasons": [],
    "confidence": "inferred",
    "assumption": false,
-   "scope": "係数（%）＝威力（%）×クリティカル倍率（%）÷100。打撃回数は含まない。係数の定義は韓国版で確認した仕様に基づく。与ダメージ本体は変数対応・丸め位置が未解決のため含めない。",
+   "scope": "係数（%）＝威力（%）×クリティカル倍率（%）÷100。打撃回数は含まない。与ダメージは概算で、攻撃力A・対象防御力C・実効係数・属性・コンボ・その他の倍率合計から1段と総量を求め、武器強化追加ダメージは段数で割って切り捨てて加える。計算順序は確定していないため概算として表示する。",
    "source": [
     {
      "type": "external",
-     "ref": "https://talesdb.xyz/calculator/damage/"
+     "ref": "https://talewiki.com/?%A5%B9%A5%C6%A1%BF%A5%B9"
     }
    ],
    "chat": "eligible_after_engine",

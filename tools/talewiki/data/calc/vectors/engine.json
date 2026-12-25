@@ -1942,6 +1942,7 @@
    "id": "damage-153",
    "rule_id": "calculator:damage",
    "inputs": {
+    "calculation_kind": 0,
     "power_percent": 500,
     "critical_percent": 150
    },
@@ -1954,6 +1955,7 @@
    "id": "damage-154",
    "rule_id": "calculator:damage",
    "inputs": {
+    "calculation_kind": 0,
     "power_percent": 333,
     "critical_percent": 120
    },
@@ -2266,6 +2268,81 @@
     "eta_expected_elso": "36000000",
     "recommended_method": "2",
     "seed_difference": "710400000000"
+   }
+  },
+  {
+   "id": "damage-estimate-1",
+   "rule_id": "calculator:damage",
+   "inputs": {
+    "calculation_kind": 1,
+    "power_percent": 150,
+    "critical_percent": 100,
+    "attack_power": 10000,
+    "defense": 2000,
+    "hits": 10,
+    "skill_increase_percent": 0,
+    "skill_fixed_percent": 0,
+    "critical_increase_percent": 0,
+    "element_difference": 0,
+    "combo": 0,
+    "other_multiplier_percent": 100,
+    "weapon_additional_total": 0
+   },
+   "status": "ok",
+   "outputs": {
+    "coefficient_percent": "150.00",
+    "estimated_per_hit": "12000",
+    "estimated_total": "120000"
+   }
+  },
+  {
+   "id": "damage-estimate-2",
+   "rule_id": "calculator:damage",
+   "inputs": {
+    "calculation_kind": 1,
+    "power_percent": 180,
+    "critical_percent": 270,
+    "attack_power": 12200,
+    "defense": 2000,
+    "hits": 5,
+    "skill_increase_percent": 0,
+    "skill_fixed_percent": 10,
+    "critical_increase_percent": 30,
+    "element_difference": 40,
+    "combo": 1,
+    "other_multiplier_percent": 100,
+    "weapon_additional_total": 100000
+   },
+   "status": "ok",
+   "outputs": {
+    "coefficient_percent": "486.00",
+    "estimated_per_hit": "97784",
+    "estimated_total": "588920"
+   }
+  },
+  {
+   "id": "damage-estimate-3",
+   "rule_id": "calculator:damage",
+   "inputs": {
+    "calculation_kind": 1,
+    "power_percent": 155,
+    "critical_percent": 275,
+    "attack_power": 10000,
+    "defense": 0,
+    "hits": 1,
+    "skill_increase_percent": 7,
+    "skill_fixed_percent": 3,
+    "critical_increase_percent": 7,
+    "element_difference": 0,
+    "combo": 0,
+    "other_multiplier_percent": 100,
+    "weapon_additional_total": 0
+   },
+   "status": "ok",
+   "outputs": {
+    "coefficient_percent": "426.25",
+    "estimated_per_hit": "49392",
+    "estimated_total": "49392"
    }
   }
  ]

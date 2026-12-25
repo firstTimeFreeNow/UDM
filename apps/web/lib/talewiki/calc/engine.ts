@@ -291,8 +291,23 @@ export function createCalculationEngine(document: CalculationDocument): Calculat
           const inp = (key: string) => rational(resolve(bound[key], inputs));
           const num = (key: string) => resolve(bound[key], inputs);
           const set = (i: number, v: Rational) => outputs.set(names[i], v);
-          if (formula === "damage_coefficient") {
+          if (formula === "damage_coefficient" || formula === "damage_estimate") {
             set(0, mul(mul(inp("power_percent"), inp("critical_percent")), [ONE, BigInt(100)]));
+            if (formula === "damage_estimate" && num("calculation_kind") === 1) {
+              const trunc2 = (q: Rational): Rational => [q[0] * BigInt(100) / q[1], BigInt(100)];
+              const d = trunc2(add(mul(mul(inp("power_percent"), [ONE, BigInt(100)]), add([ONE, ONE], mul(inp("skill_increase_percent"), [ONE, BigInt(100)]))), mul(inp("skill_fixed_percent"), [ONE, BigInt(100)])));
+              const f = trunc2(mul(mul(inp("critical_percent"), [ONE, BigInt(100)]), add([ONE, ONE], mul(inp("critical_increase_percent"), [ONE, BigInt(100)]))));
+              const elem = Math.min(Math.max(num("element_difference"), 0), 80);
+              const iMul: Rational = [BigInt(100000 + elem * 625), BigInt(100000)];
+              const hMul: Rational = num("combo") === 1 ? [BigInt(115), BigInt(100)] : [ONE, ONE];
+              const base = Math.max(num("attack_power") - num("defense"), 0);
+              let per: Rational = [BigInt(base), ONE];
+              for (const m of [d, f, iMul, hMul, mul(inp("other_multiplier_percent"), [ONE, BigInt(100)])]) per = mul(per, m);
+              const perHit = floorRat(per);
+              const hits = num("hits");
+              const total = add(mul(perHit, [BigInt(hits), ONE]), [BigInt(Math.floor(num("weapon_additional_total") / hits) * hits), ONE]);
+              set(1, perHit); set(2, total);
+            }
           } else if (formula === "weapon_damage") {
             const series = (table.series as string[][])[num("series")];
             const bands = (table.bands as Record<string, string[][]>)[String(num("stage"))];
@@ -499,8 +514,8 @@ export function createCalculationEngine(document: CalculationDocument): Calculat
           }
         }
       }
-      if (outputs.size !== rule.outputs.length) throw Error("output_mismatch");
-      const formatted = rule.outputs.map(port => {
+      if (!outputs.size || outputs.size > rule.outputs.length || [...outputs.keys()].some(k => !rule.outputs.some(p => p.name === k))) throw Error("output_mismatch");
+      const formatted = rule.outputs.filter(port => outputs.has(port.name)).map(port => {
         const value = outputs.get(port.name), rounding = port.rounding;
         if (!value || rounding?.mode !== "half_up" || rounding.digits === null || !Number.isInteger(rounding.digits) || rounding.digits < 0 || rounding.digits > 12) throw Error("invalid_output");
         if (value === "infinity") {

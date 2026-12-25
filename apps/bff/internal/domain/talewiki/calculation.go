@@ -978,13 +978,62 @@ func (e *CalculationEngine) calculateRule(rule calculationRule, inputs map[strin
 			}
 			set := func(i int, q *big.Rat) { values[b.Outputs[i]] = calculationValue{scalar: q} }
 			switch b.Formula {
-			case "damage_coefficient":
+			case "damage_coefficient", "damage_estimate":
 				power, err1 := inp("power_percent")
 				crit, err2 := inp("critical_percent")
 				if err1 != nil || err2 != nil {
 					return nil, nil, fail
 				}
 				set(0, new(big.Rat).Mul(new(big.Rat).Mul(power, crit), big.NewRat(1, 100)))
+			if b.Formula == "damage_estimate" {
+				kind, err := num("calculation_kind")
+				if err != nil {
+					return nil, nil, fail
+				}
+				if kind == 1 {
+					attack, e1 := num("attack_power")
+					defense, e2 := num("defense")
+					hits, e3 := num("hits")
+					elemDiff, e4 := num("element_difference")
+					combo, e5 := num("combo")
+					weapon, e6 := num("weapon_additional_total")
+					skillInc, e7 := inp("skill_increase_percent")
+					skillFixed, e8 := inp("skill_fixed_percent")
+					critInc, e9 := inp("critical_increase_percent")
+					other, e10 := inp("other_multiplier_percent")
+					if e1 != nil || e2 != nil || e3 != nil || e4 != nil || e5 != nil || e6 != nil || e7 != nil || e8 != nil || e9 != nil || e10 != nil || hits < 1 {
+						return nil, nil, fail
+					}
+					trunc2 := func(q *big.Rat) *big.Rat {
+						scaled := new(big.Rat).Mul(q, big.NewRat(100, 1))
+						return new(big.Rat).SetFrac(new(big.Int).Quo(scaled.Num(), scaled.Denom()), big.NewInt(100))
+					}
+					d := trunc2(new(big.Rat).Add(new(big.Rat).Mul(new(big.Rat).Mul(power, big.NewRat(1, 100)), new(big.Rat).Add(big.NewRat(1, 1), new(big.Rat).Mul(skillInc, big.NewRat(1, 100)))), new(big.Rat).Mul(skillFixed, big.NewRat(1, 100))))
+					f := trunc2(new(big.Rat).Mul(new(big.Rat).Mul(crit, big.NewRat(1, 100)), new(big.Rat).Add(big.NewRat(1, 1), new(big.Rat).Mul(critInc, big.NewRat(1, 100)))))
+					elem := elemDiff
+					if elem < 0 {
+						elem = 0
+					}
+					if elem > 80 {
+						elem = 80
+					}
+					base := attack - defense
+					if base < 0 {
+						base = 0
+					}
+					per := big.NewRat(int64(base), 1)
+					for _, m := range []*big.Rat{d, f, big.NewRat(int64(100000+elem*625), 100000), new(big.Rat).Mul(other, big.NewRat(1, 100))} {
+						per.Mul(per, m)
+					}
+					if combo == 1 {
+						per.Mul(per, big.NewRat(115, 100))
+					}
+					perHit := floorRat(per)
+					total := new(big.Rat).Add(new(big.Rat).Mul(perHit, big.NewRat(int64(hits), 1)), big.NewRat(int64(int(weapon)/int(hits)*int(hits)), 1))
+					set(1, perHit)
+					set(2, total)
+				}
+			}
 			case "weapon_damage":
 				seriesIdx, err1 := num("series")
 				stage, err2 := num("stage")
@@ -1477,14 +1526,17 @@ func (e *CalculationEngine) calculateRule(rule calculationRule, inputs map[strin
 			return nil, nil, fail
 		}
 	}
-	if len(values) != len(rule.Outputs) {
+	if len(values) == 0 || len(values) > len(rule.Outputs) {
 		return nil, nil, fail
 	}
 	outputs := map[string]any{}
 	for _, port := range rule.Outputs {
 		value, ok := values[port.Name]
+		if !ok {
+			continue
+		}
 		r := port.Rounding
-		if !ok || r == nil || r.Mode != "half_up" || r.Digits == nil || *r.Digits < 0 || *r.Digits > 12 {
+		if r == nil || r.Mode != "half_up" || r.Digits == nil || *r.Digits < 0 || *r.Digits > 12 {
 			return nil, nil, fail
 		}
 		switch {
