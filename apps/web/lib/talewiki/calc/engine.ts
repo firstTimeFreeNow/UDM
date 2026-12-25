@@ -368,8 +368,8 @@ export function createCalculationEngine(document: CalculationDocument): Calculat
             const currentKind = num("current_scroll_kind");
             const current = num("current_value"), target = num("target_value"), cap = num("cap_value");
             if (target > cap) throw Error("target_over_cap");
-            const mixMax = num("mix_max");
-            if (mixMax < 2 || num("mix_count") < 1 || num("mix_count") > mixMax) throw Error("invalid_mix_count");
+            const mixMax = 4; // 合成回数上限はどの装備でも4で固定
+            if (num("mix_count") < 1 || num("mix_count") > mixMax) throw Error("invalid_mix_count");
             const plan = (enchants: number) => {
               let mix = num("mix_count"), needed = 0;
               for (let i = 0; i < enchants; i++) {

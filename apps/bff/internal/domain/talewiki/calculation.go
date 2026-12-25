@@ -1233,8 +1233,8 @@ func (e *CalculationEngine) calculateRule(rule calculationRule, inputs map[strin
 				discount, e8 := num("discount")
 				price, e9 := inp("scroll_price")
 				currentKind, e10 := num("current_scroll_kind")
-				mixMax, e11 := num("mix_max")
-				if err != nil || e1 != nil || e2 != nil || e3 != nil || e4 != nil || e5 != nil || e6 != nil || e7 != nil || e8 != nil || e9 != nil || e10 != nil || e11 != nil || target > capValue || currentKind < 0 || currentKind > 5 || mixMax < 2 || mix < 1 || mix > mixMax {
+				mixMax := 4.0 // 合成回数上限はどの装備でも4で固定
+				if err != nil || e1 != nil || e2 != nil || e3 != nil || e4 != nil || e5 != nil || e6 != nil || e7 != nil || e8 != nil || e9 != nil || e10 != nil || target > capValue || currentKind < 0 || currentKind > 5 || mix < 1 || mix > mixMax {
 					return nil, nil, fail
 				}
 				plan := func(enchants int) (needed, used, finalMix, reached int) {

@@ -2128,8 +2128,7 @@
     "scroll_kind": 0,
     "scroll_price": 5000000,
     "eta_fee": 10000000,
-    "current_scroll_kind": 5,
-    "mix_max": 4
+    "current_scroll_kind": 5
    },
    "status": "ok",
    "outputs": {
@@ -2164,8 +2163,7 @@
     "discount": 0,
     "scroll_kind": 0,
     "scroll_price": 5000000,
-    "current_scroll_kind": 5,
-    "mix_max": 4
+    "current_scroll_kind": 5
    },
    "status": "ok",
    "outputs": {
@@ -2201,8 +2199,7 @@
     "scroll_kind": 0,
     "scroll_price": 5000000,
     "eta_fee": 10000000,
-    "current_scroll_kind": 5,
-    "mix_max": 4
+    "current_scroll_kind": 5
    },
    "status": "ok",
    "outputs": {
@@ -2238,8 +2235,7 @@
     "scroll_kind": 3,
     "scroll_price": 1000,
     "eta_fee": 10000000,
-    "current_scroll_kind": 5,
-    "mix_max": 4
+    "current_scroll_kind": 5
    },
    "status": "ok",
    "outputs": {
@@ -2430,8 +2426,7 @@
     "scroll_kind": 2,
     "scroll_price": 5000000,
     "current_scroll_kind": 0,
-    "current_scroll_stat": "MR",
-    "mix_max": 4
+    "current_scroll_stat": "MR"
    },
    "status": "ok",
    "outputs": {
@@ -2460,7 +2455,6 @@
     "target_value": 51,
     "cap_value": 200,
     "mix_count": 3,
-    "mix_max": 4,
     "current_successes": 0,
     "eta_eligible": 0,
     "bianu_fee": 10000000,
