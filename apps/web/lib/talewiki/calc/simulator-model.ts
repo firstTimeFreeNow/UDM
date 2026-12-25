@@ -302,6 +302,26 @@ function presetsFor(ruleId: string, parameters: ParameterSet[]): InputPreset[] {
       }
       continue;
     }
+    if (set.values.type === "monster_agi") {
+      for (const row of records(set.values.monsters)) {
+        const name = text(row.name);
+        if (!name) continue;
+        const values: Record<string, string> = {};
+        if (typeof row.agi_total === "number") values.enemy_agi_total = String(row.agi_total);
+        if (typeof row.hp === "number") values.enemy_hp = String(row.hp);
+        if (!Object.keys(values).length) continue;
+        const context = text(row.context) || text(row.section);
+        presets.push({
+          label: context ? `${name}（${context}）` : name,
+          values,
+          detail: [
+            typeof row.agi_total === "number" ? `AGI合計${row.agi_total}${row.agi_approx ? "（推定）" : ""}` : "",
+            typeof row.hp === "number" ? `HP${row.hp.toLocaleString("ja-JP")}` : "",
+          ].filter(Boolean).join("・"),
+        });
+      }
+      continue;
+    }
     if (set.values.type !== "skill_stats") continue;
     const name = text(set.values.name);
     const power = text(set.values.power_percent);

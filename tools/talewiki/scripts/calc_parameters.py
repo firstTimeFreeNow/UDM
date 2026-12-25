@@ -280,6 +280,15 @@ def extract_values(spec, data_dir, root_dir):
         return {"type": kind, "coverage": document["coverage"],
                 "skills": document["skills"],
                 "failure_behavior": "not_applicable"}
+    if kind == "monster_agi":
+        # Monster AGI from the saved hunting-ground list and monster pages
+        # (2026-11-04 crawl). Rows without a fixed AGI keep agi_total null;
+        # the total is never inferred from the base value alone.
+        document = json.loads(text)
+        return {"type": kind, "coverage": document["coverage"],
+                "formula": document["formula"],
+                "monsters": document["monsters"],
+                "failure_behavior": "not_applicable"}
     if kind == "combat_buffs":
         # Combat buff categories: official buff-category limits with
         # Tale Wiki status-page buff values (observed 2026-12-25).
@@ -487,6 +496,25 @@ def validate_values(spec):
                         raise ValueError("calc parameters: invalid skill stats value")
                 except (InvalidOperation, TypeError):
                     raise ValueError("calc parameters: invalid skill stats value") from None
+    if values["type"] == "monster_agi":
+        monsters = values.get("monsters")
+        if not isinstance(monsters, list) or not monsters or not values.get("coverage") \
+                or not isinstance(values.get("formula"), dict):
+            raise ValueError("calc parameters: invalid monster AGI")
+        for row in monsters:
+            if not isinstance(row, dict) \
+                    or set(row) != {"name", "context", "section", "level",
+                                    "agi_base", "agi_fixed", "agi_total",
+                                    "agi_approx", "hp", "source_url", "source_page"} \
+                    or not row["name"] or not isinstance(row["agi_approx"], bool):
+                raise ValueError("calc parameters: invalid monster AGI row")
+            for field in ("agi_base", "agi_fixed", "agi_total", "hp", "level"):
+                if row[field] is not None and (type(row[field]) is not int or row[field] < 0):
+                    raise ValueError("calc parameters: invalid monster AGI value")
+            if row["agi_base"] is not None and row["agi_fixed"] is not None \
+                    and row["agi_total"] is not None \
+                    and row["agi_base"] + row["agi_fixed"] != row["agi_total"]:
+                raise ValueError("calc parameters: monster AGI total mismatch")
     if values["type"] in ("siena_amplification", "equipment_enhancement", "eta_growth"):
         steps = [(r["from"], r["to"]) for r in values["rows"]]
         if not steps or any(b != a + 1 for a, b in steps) \

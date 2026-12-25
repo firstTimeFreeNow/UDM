@@ -1606,6 +1606,23 @@ func (e *CalculationEngine) calculateRule(rule calculationRule, inputs map[strin
 					}
 					values[b.Outputs[1]] = calculationValue{record: shortage}
 				}
+			case "hit_value":
+				dex, e1 := inp("final_dex")
+				correction, e2 := inp("hit_correction")
+				if e1 != nil || e2 != nil {
+					return nil, nil, fail
+				}
+				set(0, new(big.Rat).Add(dex, correction))
+				if _, present := inputs["enemy_agi_total"]; present {
+					agi, err := num("enemy_agi_total")
+					if err != nil || agi < 0 || agi != math.Trunc(agi) {
+						return nil, nil, fail
+					}
+					// 回避P = floor(15 + AGI合計 × 1.2), 必中命中P = 回避P + 100
+					evasion := int64(150+int64(agi)*12) / 10
+					set(1, big.NewRat(evasion, 1))
+					set(2, big.NewRat(evasion+100, 1))
+				}
 			case "material_shortage":
 				required, e1 := num("required_count")
 				owned, e2 := num("owned_count")

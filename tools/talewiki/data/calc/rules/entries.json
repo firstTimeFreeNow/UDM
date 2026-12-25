@@ -2035,6 +2035,19 @@
      "default": null,
      "repeated": false,
      "label": "命中補正合計"
+    },
+    {
+     "name": "enemy_agi_total",
+     "label": "敵AGI合計（任意。モンスター名から引くか手入力）",
+     "type": "integer",
+     "unit": "AGI",
+     "range": {
+      "min": 0,
+      "max": null
+     },
+     "required": false,
+     "default": null,
+     "repeated": false
     }
    ],
    "outputs": [
@@ -2047,25 +2060,46 @@
       "digits": 0
      },
      "label": "命中値"
+    },
+    {
+     "name": "enemy_evasion_p",
+     "label": "敵の回避P",
+     "type": "decimal",
+     "unit": "hit",
+     "rounding": {
+      "mode": "half_up",
+      "digits": 0
+     }
+    },
+    {
+     "name": "required_hit_p",
+     "label": "必中命中P",
+     "type": "decimal",
+     "unit": "hit",
+     "rounding": {
+      "mode": "half_up",
+      "digits": 0
+     }
     }
    ],
    "methods": [
     {
-     "type": "linear_expression",
+     "type": "declared_calculation",
      "parameter_refs": [],
      "formula_refs": [],
      "bindings": {
-      "terms": [
-       {
-        "input": "input:final_dex",
-        "coefficient": 1
-       },
-       {
-        "input": "input:hit_correction",
-        "coefficient": 1
-       }
+      "formula": "hit_value",
+      "inputs": {
+       "final_dex": "input:final_dex",
+       "hit_correction": "input:hit_correction",
+       "enemy_agi_total": "input:enemy_agi_total"
+      },
+      "outputs": [
+       "hit_value",
+       "enemy_evasion_p",
+       "required_hit_p"
       ],
-      "output": "hit_value"
+      "table": {}
      }
     }
    ],
@@ -2073,7 +2107,7 @@
     {
      "id": "hit_definition",
      "status": "required",
-     "description": "命中値=最終DEX+命中補正合計。狩場別必要命中との不足判定は含めない。",
+     "description": "命中値=最終DEX+命中補正合計。敵AGI合計を与えた場合は回避P=floor(15+AGI合計×1.2)、必中命中P=回避P+100を出す。命中値は命中Pそのものではないため不足判定は含めない。",
      "condition": {
       "type": "definition"
      }
@@ -2083,11 +2117,15 @@
    "blocked_reasons": [],
    "confidence": "observed",
    "assumption": false,
-   "scope": "命中値の算出のみ。狩場別必要命中との判定は含めない。",
+   "scope": "命中値の算出と、敵AGI合計から必中命中Pの算出。命中値と必中命中Pの不足判定は含めない。",
    "source": [
     {
      "type": "external",
      "ref": "https://talesdb.xyz/calculator/hit/"
+    },
+    {
+     "type": "talewiki",
+     "ref": "狩り場情報一覧・計算式まとめ（2026-11-04取得）"
     }
    ],
    "chat": "eligible_after_engine",

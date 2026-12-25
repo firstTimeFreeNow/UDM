@@ -512,6 +512,16 @@ export function createCalculationEngine(document: CalculationDocument): Calculat
               for (const m of recipe.materials) shortage.set(m.name, [BigInt(Math.max(0, m.quantity - (owned.get(m.name) || 0))), ONE]);
               outputs.set(names[1], shortage);
             }
+          } else if (formula === "hit_value") {
+            set(0, add(inp("final_dex"), inp("hit_correction")));
+            if (Object.hasOwn(inputs, "enemy_agi_total")) {
+              const agi = num("enemy_agi_total");
+              if (!Number.isSafeInteger(agi) || agi < 0) throw Error("invalid_agi");
+              // 回避P = floor(15 + AGI合計 × 1.2), 必中命中P = 回避P + 100
+              const evasion = Math.floor((150 + agi * 12) / 10);
+              set(1, [BigInt(evasion), ONE]);
+              set(2, [BigInt(evasion + 100), ONE]);
+            }
           } else if (formula === "material_shortage") {
             const required = num("required_count"), owned = num("owned_count");
             set(0, [BigInt(Math.max(0, required - owned)), ONE]);

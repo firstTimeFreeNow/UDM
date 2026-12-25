@@ -3045,6 +3045,21 @@
     "band_highest_max": "28680",
     "own_band": "5"
    }
+  },
+  {
+   "id": "hit-required",
+   "rule_id": "calculator:hit",
+   "inputs": {
+    "final_dex": 1000,
+    "hit_correction": 250,
+    "enemy_agi_total": 2350
+   },
+   "status": "ok",
+   "outputs": {
+    "hit_value": "1250",
+    "enemy_evasion_p": "2835",
+    "required_hit_p": "2935"
+   }
   }
  ]
 }
