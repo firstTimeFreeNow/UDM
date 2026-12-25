@@ -259,6 +259,11 @@ def extract_values(spec, data_dir, root_dir):
                 "skill_level": number(r[7]), "power_percent": attack[1],
                 "hit_count": int(attack[2]), "critical_multiplier": critical[1],
                 "failure_behavior": "not_applicable"}
+    if kind == "equipment_materials":
+        document = json.loads(text)
+        return {"type": kind, "recipes": document["recipes"],
+                "coverage": document["coverage"],
+                "failure_behavior": "not_applicable"}
     if kind == "buff_composition":
         # Canonical JP buff table transcribed from Tale Wiki 計算式まとめ
         # (observed 2026-12-25). Blocks are that table's classification
@@ -370,6 +375,21 @@ def validate_values(spec):
                         or type(buff["add_percent"]) is not int or buff["add_percent"] < 0:
                     raise ValueError("calc parameters: buff add_percent must be a unique non-negative integer")
                 buff_names.add(buff["name"])
+    if values["type"] == "equipment_materials":
+        recipes = values.get("recipes")
+        if not isinstance(recipes, list) or not recipes or not values.get("coverage"):
+            raise ValueError("calc parameters: invalid equipment materials")
+        names = set()
+        for recipe in recipes:
+            if not isinstance(recipe, dict) or set(recipe) != {"name", "part", "route_type", "materials"} \
+                    or not recipe["name"] or recipe["name"] in names or not recipe["materials"]:
+                raise ValueError("calc parameters: invalid equipment recipe")
+            names.add(recipe["name"])
+            for material in recipe["materials"]:
+                if not isinstance(material, dict) or set(material) != {"name", "quantity"} \
+                        or not material["name"] or type(material["quantity"]) is not int \
+                        or material["quantity"] <= 0:
+                    raise ValueError("calc parameters: invalid equipment material")
     if values["type"] in ("siena_amplification", "equipment_enhancement", "eta_growth"):
         steps = [(r["from"], r["to"]) for r in values["rows"]]
         if not steps or any(b != a + 1 for a, b in steps) \

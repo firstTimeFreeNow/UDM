@@ -2053,32 +2053,6 @@
    }
   },
   {
-   "id": "equipment-163",
-   "rule_id": "calculator:equipment",
-   "inputs": {
-    "required_count": 10,
-    "owned_count": 3
-   },
-   "status": "ok",
-   "outputs": {
-    "shortage_count": "7",
-    "surplus_count": "0"
-   }
-  },
-  {
-   "id": "equipment-164",
-   "rule_id": "calculator:equipment",
-   "inputs": {
-    "required_count": 3,
-    "owned_count": 10
-   },
-   "status": "ok",
-   "outputs": {
-    "shortage_count": "0",
-    "surplus_count": "7"
-   }
-  },
-  {
    "id": "sienaaura-attack-existing-hp",
    "rule_id": "simulator:sienaaura",
    "inputs": {
@@ -2344,6 +2318,57 @@
     "estimated_per_hit": "49392",
     "estimated_total": "49392"
    }
+  },
+  {
+   "id": "equipment-materials-required",
+   "rule_id": "calculator:equipment",
+   "inputs": {
+    "calculation_kind": 0,
+    "recipe_name": "兜：アクィルス→アビス"
+   },
+   "status": "ok",
+   "outputs": {
+    "required_materials": {
+     "古代騎士の兜の破片": "5",
+     "要塞守護者の防具の欠片": "3",
+     "アークロン激闘の証": "50"
+    }
+   }
+  },
+  {
+   "id": "equipment-materials-shortage",
+   "rule_id": "calculator:equipment",
+   "inputs": {
+    "calculation_kind": 1,
+    "recipe_name": "兜：アクィルス→アビス",
+    "owned_materials": [
+     "古代騎士の兜の破片=2",
+     "アークロン激闘の証=60"
+    ]
+   },
+   "status": "ok",
+   "outputs": {
+    "required_materials": {
+     "古代騎士の兜の破片": "5",
+     "要塞守護者の防具の欠片": "3",
+     "アークロン激闘の証": "50"
+    },
+    "shortage_materials": {
+     "古代騎士の兜の破片": "3",
+     "要塞守護者の防具の欠片": "3",
+     "アークロン激闘の証": "0"
+    }
+   }
+  },
+  {
+   "id": "equipment-materials-unknown",
+   "rule_id": "calculator:equipment",
+   "inputs": {
+    "calculation_kind": 0,
+    "recipe_name": "存在しないレシピ"
+   },
+   "status": "blocked",
+   "outputs": {}
   }
  ]
 }

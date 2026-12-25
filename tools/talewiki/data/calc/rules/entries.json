@@ -8,12 +8,25 @@
    "entity_refs": [],
    "inputs": [
     {
-     "name": "required_count",
-     "label": "必要材料数",
+     "name": "calculation_kind",
+     "label": "計算の種類（0=必要材料、1=不足材料）",
      "type": "integer",
-     "unit": "items",
+     "unit": "mode",
      "range": {
       "min": 0,
+      "max": 1
+     },
+     "required": true,
+     "default": null,
+     "repeated": false
+    },
+    {
+     "name": "recipe_name",
+     "label": "レシピ名（例：兜：アクィルス→アビス）",
+     "type": "string",
+     "unit": "recipe",
+     "range": {
+      "min": null,
       "max": null
      },
      "required": true,
@@ -21,24 +34,28 @@
      "repeated": false
     },
     {
-     "name": "owned_count",
-     "label": "所持材料数",
-     "type": "integer",
-     "unit": "items",
+     "name": "owned_materials",
+     "label": "所持材料（素材名=個数、読点区切り）",
+     "type": "string",
+     "unit": "material",
      "range": {
-      "min": 0,
+      "min": null,
       "max": null
      },
-     "required": true,
+     "required": false,
      "default": null,
-     "repeated": false
+     "repeated": true,
+     "required_when": {
+      "input": "calculation_kind",
+      "equals": 1
+     }
     }
    ],
    "outputs": [
     {
-     "name": "shortage_count",
-     "label": "不足数",
-     "type": "integer",
+     "name": "required_materials",
+     "label": "必要材料",
+     "type": "record",
      "unit": "items",
      "rounding": {
       "mode": "half_up",
@@ -46,9 +63,9 @@
      }
     },
     {
-     "name": "surplus_count",
-     "label": "余り数",
-     "type": "integer",
+     "name": "shortage_materials",
+     "label": "不足材料",
+     "type": "record",
      "unit": "items",
      "rounding": {
       "mode": "half_up",
@@ -59,17 +76,20 @@
    "methods": [
     {
      "type": "declared_calculation",
-     "parameter_refs": [],
+     "parameter_refs": [
+      "jp:equipment-materials"
+     ],
      "formula_refs": [],
      "bindings": {
-      "formula": "material_shortage",
+      "formula": "equipment_materials",
       "inputs": {
-       "required_count": "input:required_count",
-       "owned_count": "input:owned_count"
+       "calculation_kind": "input:calculation_kind",
+       "recipe_name": "input:recipe_name",
+       "owned_materials": "input:owned_materials"
       },
       "outputs": [
-       "shortage_count",
-       "surplus_count"
+       "required_materials",
+       "shortage_materials"
       ],
       "table": {}
      }
@@ -79,7 +99,7 @@
     {
      "id": "declared_definition",
      "status": "required",
-     "description": "材料1種類ごとの不足・余りの差引。必要数は日本版の装備ページ・レシピ記載を入力で与える。装備ごとの製作材料表の全件型付き化は未完了であり、韓国構造データの個別値を日本版材料として補完しない。",
+     "description": "装備進化・製作の必要材料表（92レシピ）から、レシピ名で必要材料を出し、所持材料を与えると不足材料を出す。未収録：ヘリア・フォシル／エンキリア自体の入手素材、インファーナルブレスレット→アクィルス、アビス双剣sub→エクリプス双剣sub、改・セイクリッド化等の使用個数、SEED費用、通常進化の成功率。",
      "condition": {
       "type": "definition"
      }
@@ -89,11 +109,11 @@
    "blocked_reasons": [],
    "confidence": "inferred",
    "assumption": false,
-   "scope": "材料1種類ごとの不足・余りの差引。必要数は日本版の装備ページ・レシピ記載を入力で与える。装備ごとの製作材料表の全件型付き化は未完了であり、韓国構造データの個別値を日本版材料として補完しない。",
+   "scope": "装備進化・製作の必要材料表（92レシピ）から、レシピ名で必要材料を出し、所持材料を与えると不足材料を出す。未収録：ヘリア・フォシル／エンキリア自体の入手素材、インファーナルブレスレット→アクィルス、アビス双剣sub→エクリプス双剣sub、改・セイクリッド化等の使用個数、SEED費用、通常進化の成功率。",
    "source": [
     {
      "type": "external",
-     "ref": "https://talesdb.xyz/calculator/"
+     "ref": "https://talewiki.com/?%C1%F5%C8%F7%A5%B7%A5%B9%A5%C6%A5%E0/%BF%CA%B2%BD"
     }
    ],
    "chat": "eligible_after_engine",

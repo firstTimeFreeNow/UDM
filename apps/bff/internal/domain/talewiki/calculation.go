@@ -957,7 +957,7 @@ func (e *CalculationEngine) calculateRule(rule calculationRule, inputs map[strin
 			}
 			values[b.Output] = calculationValue{scalar: big.NewRat(count, 1)}
 		case "declared_calculation":
-			if len(m.ParameterRefs) != 0 {
+			if len(m.ParameterRefs) > 1 {
 				return nil, nil, fail
 			}
 			inp := func(key string) (*big.Rat, error) {
@@ -1312,6 +1312,82 @@ func (e *CalculationEngine) calculateRule(rule calculationRule, inputs map[strin
 				set(10, etaElso)
 				set(11, big.NewRat(int64(recommended), 1))
 				set(12, seedDiff)
+			case "equipment_materials":
+				if len(m.ParameterRefs) != 1 {
+					return nil, nil, fail
+				}
+				parameter := e.parameters[m.ParameterRefs[0]]
+				recipes, ok := parameter.Values["recipes"].([]any)
+				recipeName, _ := inputs["recipe_name"].(string)
+				if !ok || recipeName == "" {
+					return nil, nil, fail
+				}
+				var materials []any
+				for _, raw := range recipes {
+					recipe, ok := raw.(map[string]any)
+					if ok && recipe["name"] == recipeName {
+						materials, _ = recipe["materials"].([]any)
+						break
+					}
+				}
+				if materials == nil {
+					return nil, nil, fail
+				}
+				required := map[string]*big.Rat{}
+				type mat struct {
+					name string
+					qty  int64
+				}
+				var mats []mat
+				for _, raw := range materials {
+					entry, ok := raw.(map[string]any)
+					if !ok {
+						return nil, nil, fail
+					}
+					name, _ := entry["name"].(string)
+					qty, err := rational(entry["quantity"])
+					if name == "" || err != nil || !qty.IsInt() {
+						return nil, nil, fail
+					}
+					required[name] = qty
+					mats = append(mats, mat{name, qty.Num().Int64()})
+				}
+				values[b.Outputs[0]] = calculationValue{record: required}
+				kind, err := num("calculation_kind")
+				if err != nil {
+					return nil, nil, fail
+				}
+				if kind == 1 {
+					owned := map[string]int64{}
+					entries, ok := inputs["owned_materials"].([]any)
+					if !ok {
+						return nil, nil, fail
+					}
+					for _, raw := range entries {
+						entry, ok := raw.(string)
+						if !ok {
+							return nil, nil, fail
+						}
+						parts := strings.Split(entry, "=")
+						if len(parts) != 2 {
+							return nil, nil, fail
+						}
+						qty, err := strconv.ParseInt(parts[1], 10, 64)
+						if err != nil || qty < 0 {
+							return nil, nil, fail
+						}
+						owned[parts[0]] = qty
+					}
+					shortage := map[string]*big.Rat{}
+					for _, m := range mats {
+						diff := m.qty - owned[m.name]
+						if diff < 0 {
+							diff = 0
+						}
+						shortage[m.name] = big.NewRat(diff, 1)
+					}
+					values[b.Outputs[1]] = calculationValue{record: shortage}
+				}
 			case "material_shortage":
 				required, e1 := num("required_count")
 				owned, e2 := num("owned_count")

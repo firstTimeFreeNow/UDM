@@ -285,7 +285,7 @@ export function createCalculationEngine(document: CalculationDocument): Calculat
           } else throw Error("invalid_inherit_kind");
           outputs.set(text(b.output), [BigInt(count), ONE]);
         } else if (method.type === "declared_calculation") {
-          if (method.parameter_refs.length) throw Error("invalid_declared");
+          if (method.parameter_refs.length > 1) throw Error("invalid_declared");
           const formula = text(b.formula), bound = object(b.inputs), table = object(b.table);
           const names = b.outputs as string[];
           const inp = (key: string) => rational(resolve(bound[key], inputs));
@@ -389,6 +389,25 @@ export function createCalculationEngine(document: CalculationDocument): Calculat
             set(3, scrollTrials); set(4, scrollCost); set(5, bianuTrials); set(6, bianuSeed);
             set(7, [BigInt(etaAvailable), ONE]); set(8, etaTrials); set(9, etaSeed); set(10, etaElso);
             set(11, [BigInt(recommended), ONE]); set(12, seedDiff);
+          } else if (formula === "equipment_materials") {
+            const parameter = parameters.get(method.parameter_refs[0]);
+            const recipes = parameter?.values.recipes as {name: string; materials: {name: string; quantity: number}[]}[] | undefined;
+            const recipe = recipes?.find(r => r.name === inputs.recipe_name);
+            if (!recipe) throw Error("unknown_recipe");
+            const required = new Map<string, Rational>();
+            for (const m of recipe.materials) required.set(m.name, [BigInt(m.quantity), ONE]);
+            outputs.set(names[0], required);
+            if (num("calculation_kind") === 1) {
+              const owned = new Map<string, number>();
+              for (const entry of inputs.owned_materials as string[]) {
+                const [name, qty] = entry.split("=");
+                if (!name || !/^\d+$/.test(qty || "")) throw Error("invalid_owned");
+                owned.set(name, Number(qty));
+              }
+              const shortage = new Map<string, Rational>();
+              for (const m of recipe.materials) shortage.set(m.name, [BigInt(Math.max(0, m.quantity - (owned.get(m.name) || 0))), ONE]);
+              outputs.set(names[1], shortage);
+            }
           } else if (formula === "material_shortage") {
             const required = num("required_count"), owned = num("owned_count");
             set(0, [BigInt(Math.max(0, required - owned)), ONE]);

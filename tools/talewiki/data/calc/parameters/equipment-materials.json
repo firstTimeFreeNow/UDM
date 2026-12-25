@@ -1,0 +1,1887 @@
+{
+ "generatedAt": "2026-12-25",
+ "source": "Tale Wiki「装備システム/進化」ほか日本版資料（2026-12-25確認）",
+ "coverage": "防具6部位・盾・武器の進化、エクリプス製作、アルカ・フォシル武器製作、セイクリッド製作、継承の結晶体製作、エーテリアルチューブ製作。未収録：ヘリア・フォシル／エンキリア自体の入手素材、インファーナルブレスレット→アクィルス、アビス双剣sub→エクリプス双剣sub、改・セイクリッド化とエーテリアルチューブ（ディフェンシオ）の使用個数、SEED費用、通常進化の成功率。",
+ "recipes": [
+  {
+   "name": "兜：ヘリア・フォシル→ヘリア・ブラッド",
+   "part": "兜",
+   "route_type": "evolution",
+   "materials": [
+    {
+     "name": "真紅の血石",
+     "quantity": 100
+    },
+    {
+     "name": "古代魔法師の遺骨",
+     "quantity": 3
+    }
+   ]
+  },
+  {
+   "name": "兜：エンキリア→真・エンキリア",
+   "part": "兜",
+   "route_type": "evolution",
+   "materials": [
+    {
+     "name": "エリドゥ合金",
+     "quantity": 500
+    }
+   ]
+  },
+  {
+   "name": "兜：真・エンキリア→インファーナル",
+   "part": "兜",
+   "route_type": "evolution",
+   "materials": [
+    {
+     "name": "フェアリーテイルリーフ",
+     "quantity": 10
+    },
+    {
+     "name": "狂戦士の兜の破片",
+     "quantity": 2
+    }
+   ]
+  },
+  {
+   "name": "兜：インファーナル→アクィルス",
+   "part": "兜",
+   "route_type": "evolution",
+   "materials": [
+    {
+     "name": "シトリン",
+     "quantity": 10
+    },
+    {
+     "name": "古代精霊の霊薬",
+     "quantity": 6
+    },
+    {
+     "name": "プシーキーの破片 - 分離",
+     "quantity": 4
+    }
+   ]
+  },
+  {
+   "name": "兜：アクィルス→アビス",
+   "part": "兜",
+   "route_type": "evolution",
+   "materials": [
+    {
+     "name": "古代騎士の兜の破片",
+     "quantity": 5
+    },
+    {
+     "name": "要塞守護者の防具の欠片",
+     "quantity": 3
+    },
+    {
+     "name": "アークロン激闘の証",
+     "quantity": 50
+    }
+   ]
+  },
+  {
+   "name": "兜：アビス→エクリプス",
+   "part": "兜",
+   "route_type": "evolution",
+   "materials": [
+    {
+     "name": "偽・月の女王の軍の兜の飾り",
+     "quantity": 3
+    },
+    {
+     "name": "加工された月の鉱物",
+     "quantity": 1
+    },
+    {
+     "name": "ルーンの原石",
+     "quantity": 20
+    },
+    {
+     "name": "月の薬草",
+     "quantity": 100
+    },
+    {
+     "name": "偽・月の女王の軍の印章",
+     "quantity": 6
+    }
+   ]
+  },
+  {
+   "name": "鎧：ヘリア・フォシル→ヘリア・ブラッド",
+   "part": "鎧",
+   "route_type": "evolution",
+   "materials": [
+    {
+     "name": "真紅の血石",
+     "quantity": 100
+    },
+    {
+     "name": "古代魔法師の守護石",
+     "quantity": 3
+    }
+   ]
+  },
+  {
+   "name": "鎧：エンキリア→真・エンキリア",
+   "part": "鎧",
+   "route_type": "evolution",
+   "materials": [
+    {
+     "name": "エリドゥ合金",
+     "quantity": 500
+    }
+   ]
+  },
+  {
+   "name": "鎧：真・エンキリア→インファーナル",
+   "part": "鎧",
+   "route_type": "evolution",
+   "materials": [
+    {
+     "name": "フェアリーテイルリーフ",
+     "quantity": 10
+    },
+    {
+     "name": "凶悪な執行人アンクの骸骨の飾り",
+     "quantity": 2
+    }
+   ]
+  },
+  {
+   "name": "鎧：インファーナル→アクィルス",
+   "part": "鎧",
+   "route_type": "evolution",
+   "materials": [
+    {
+     "name": "シトリン",
+     "quantity": 10
+    },
+    {
+     "name": "古代精霊の霊薬",
+     "quantity": 6
+    },
+    {
+     "name": "プシーキーの破片 - 断絶",
+     "quantity": 4
+    }
+   ]
+  },
+  {
+   "name": "鎧：アクィルス→アビス",
+   "part": "鎧",
+   "route_type": "evolution",
+   "materials": [
+    {
+     "name": "古代騎士の鎧の破片",
+     "quantity": 5
+    },
+    {
+     "name": "要塞紋様入りの板金の欠片",
+     "quantity": 3
+    },
+    {
+     "name": "アークロン激闘の証",
+     "quantity": 50
+    }
+   ]
+  },
+  {
+   "name": "鎧：アビス→エクリプス",
+   "part": "鎧",
+   "route_type": "evolution",
+   "materials": [
+    {
+     "name": "偽・月の女王の軍の鎧の破片",
+     "quantity": 3
+    },
+    {
+     "name": "加工された月の鉱物",
+     "quantity": 1
+    },
+    {
+     "name": "ルーンの原石",
+     "quantity": 20
+    },
+    {
+     "name": "月の薬草",
+     "quantity": 100
+    },
+    {
+     "name": "偽・月の女王の軍の印章",
+     "quantity": 6
+    }
+   ]
+  },
+  {
+   "name": "頭：ヘリア・フォシル→ヘリア・ブラッド",
+   "part": "頭",
+   "route_type": "evolution",
+   "materials": [
+    {
+     "name": "真紅の血石",
+     "quantity": 100
+    },
+    {
+     "name": "古代魔法師のネックレス",
+     "quantity": 3
+    }
+   ]
+  },
+  {
+   "name": "頭：エンキリア→真・エンキリア",
+   "part": "頭",
+   "route_type": "evolution",
+   "materials": [
+    {
+     "name": "エリドゥ合金",
+     "quantity": 500
+    }
+   ]
+  },
+  {
+   "name": "頭：真・エンキリア→インファーナル",
+   "part": "頭",
+   "route_type": "evolution",
+   "materials": [
+    {
+     "name": "フェアリーテイルリーフ",
+     "quantity": 10
+    },
+    {
+     "name": "凶悪な司書ゴンプの宝石の破片",
+     "quantity": 2
+    }
+   ]
+  },
+  {
+   "name": "頭：インファーナル→アクィルス",
+   "part": "頭",
+   "route_type": "evolution",
+   "materials": [
+    {
+     "name": "シトリン",
+     "quantity": 10
+    },
+    {
+     "name": "古代精霊の霊薬",
+     "quantity": 6
+    },
+    {
+     "name": "プシーキーの破片 - 形成",
+     "quantity": 4
+    }
+   ]
+  },
+  {
+   "name": "頭：アクィルス→アビス",
+   "part": "頭",
+   "route_type": "evolution",
+   "materials": [
+    {
+     "name": "古代騎士のペンダントの破片",
+     "quantity": 5
+    },
+    {
+     "name": "要塞紋様入りのネックレスの欠片",
+     "quantity": 3
+    },
+    {
+     "name": "アークロン激闘の証",
+     "quantity": 50
+    }
+   ]
+  },
+  {
+   "name": "頭：アビス→エクリプス",
+   "part": "頭",
+   "route_type": "evolution",
+   "materials": [
+    {
+     "name": "偽・月の女王の軍のペンダントの破片",
+     "quantity": 3
+    },
+    {
+     "name": "加工された月の鉱物",
+     "quantity": 1
+    },
+    {
+     "name": "ルーンの原石",
+     "quantity": 20
+    },
+    {
+     "name": "月の薬草",
+     "quantity": 100
+    },
+    {
+     "name": "偽・月の女王の軍の印章",
+     "quantity": 6
+    }
+   ]
+  },
+  {
+   "name": "体：ヘリア・フォシル→ヘリア・ブラッド",
+   "part": "体",
+   "route_type": "evolution",
+   "materials": [
+    {
+     "name": "真紅の血石",
+     "quantity": 100
+    },
+    {
+     "name": "古代魔法師の髪",
+     "quantity": 3
+    }
+   ]
+  },
+  {
+   "name": "体：エンキリア→真・エンキリア",
+   "part": "体",
+   "route_type": "evolution",
+   "materials": [
+    {
+     "name": "エリドゥ合金",
+     "quantity": 500
+    }
+   ]
+  },
+  {
+   "name": "体：真・エンキリア→インファーナル",
+   "part": "体",
+   "route_type": "evolution",
+   "materials": [
+    {
+     "name": "フェアリーテイルリーフ",
+     "quantity": 10
+    },
+    {
+     "name": "凶悪なモリアンの肩飾り",
+     "quantity": 2
+    }
+   ]
+  },
+  {
+   "name": "体：インファーナル→アクィルス",
+   "part": "体",
+   "route_type": "evolution",
+   "materials": [
+    {
+     "name": "シトリン",
+     "quantity": 10
+    },
+    {
+     "name": "古代精霊の霊薬",
+     "quantity": 6
+    },
+    {
+     "name": "プシーキーの破片 - 安定",
+     "quantity": 4
+    }
+   ]
+  },
+  {
+   "name": "体：アクィルス→アビス",
+   "part": "体",
+   "route_type": "evolution",
+   "materials": [
+    {
+     "name": "古代騎士の徽章の欠片",
+     "quantity": 5
+    },
+    {
+     "name": "要塞守護者の飾り羽根",
+     "quantity": 3
+    },
+    {
+     "name": "アークロン激闘の証",
+     "quantity": 50
+    }
+   ]
+  },
+  {
+   "name": "体：アビス→エクリプス",
+   "part": "体",
+   "route_type": "evolution",
+   "materials": [
+    {
+     "name": "偽・月の女王の軍の徽章の飾り",
+     "quantity": 3
+    },
+    {
+     "name": "加工された月の鉱物",
+     "quantity": 1
+    },
+    {
+     "name": "ルーンの原石",
+     "quantity": 20
+    },
+    {
+     "name": "月の薬草",
+     "quantity": 100
+    },
+    {
+     "name": "偽・月の女王の軍の印章",
+     "quantity": 6
+    }
+   ]
+  },
+  {
+   "name": "手：ヘリア・フォシル→ヘリア・ブラッド",
+   "part": "手",
+   "route_type": "evolution",
+   "materials": [
+    {
+     "name": "真紅の血石",
+     "quantity": 100
+    },
+    {
+     "name": "古代魔法師の指輪",
+     "quantity": 3
+    }
+   ]
+  },
+  {
+   "name": "手：エンキリア→真・エンキリア",
+   "part": "手",
+   "route_type": "evolution",
+   "materials": [
+    {
+     "name": "エリドゥ合金",
+     "quantity": 500
+    }
+   ]
+  },
+  {
+   "name": "手：真・エンキリア→インファーナル",
+   "part": "手",
+   "route_type": "evolution",
+   "materials": [
+    {
+     "name": "フェアリーテイルリーフ",
+     "quantity": 10
+    },
+    {
+     "name": "凶悪なフレイムゴードンのガントレットの破片",
+     "quantity": 2
+    }
+   ]
+  },
+  {
+   "name": "手：インファーナル→アクィルス",
+   "part": "手",
+   "route_type": "evolution",
+   "materials": [
+    {
+     "name": "シトリン",
+     "quantity": 10
+    },
+    {
+     "name": "古代精霊の霊薬",
+     "quantity": 6
+    },
+    {
+     "name": "プシーキーの破片 - 固定",
+     "quantity": 4
+    }
+   ]
+  },
+  {
+   "name": "手：アクィルス→アビス",
+   "part": "手",
+   "route_type": "evolution",
+   "materials": [
+    {
+     "name": "古代騎士のガントレットの破片",
+     "quantity": 5
+    },
+    {
+     "name": "要塞紋様入りの革端切れ",
+     "quantity": 3
+    },
+    {
+     "name": "アークロン激闘の証",
+     "quantity": 50
+    }
+   ]
+  },
+  {
+   "name": "手：アビス→エクリプス",
+   "part": "手",
+   "route_type": "evolution",
+   "materials": [
+    {
+     "name": "偽・月の女王の軍のガントレットの破片",
+     "quantity": 3
+    },
+    {
+     "name": "加工された月の鉱物",
+     "quantity": 1
+    },
+    {
+     "name": "ルーンの原石",
+     "quantity": 20
+    },
+    {
+     "name": "月の薬草",
+     "quantity": 100
+    },
+    {
+     "name": "偽・月の女王の軍の印章",
+     "quantity": 6
+    }
+   ]
+  },
+  {
+   "name": "足：ヘリア・フォシル→ヘリア・ブラッド",
+   "part": "足",
+   "route_type": "evolution",
+   "materials": [
+    {
+     "name": "真紅の血石",
+     "quantity": 100
+    },
+    {
+     "name": "古代魔法師の紋様",
+     "quantity": 3
+    }
+   ]
+  },
+  {
+   "name": "足：エンキリア→真・エンキリア",
+   "part": "足",
+   "route_type": "evolution",
+   "materials": [
+    {
+     "name": "エリドゥ合金",
+     "quantity": 500
+    }
+   ]
+  },
+  {
+   "name": "足：真・エンキリア→インファーナル",
+   "part": "足",
+   "route_type": "evolution",
+   "materials": [
+    {
+     "name": "フェアリーテイルリーフ",
+     "quantity": 10
+    },
+    {
+     "name": "凶悪な囚人バルバロルの柱の破片",
+     "quantity": 2
+    }
+   ]
+  },
+  {
+   "name": "足：インファーナル→アクィルス",
+   "part": "足",
+   "route_type": "evolution",
+   "materials": [
+    {
+     "name": "シトリン",
+     "quantity": 10
+    },
+    {
+     "name": "古代精霊の霊薬",
+     "quantity": 6
+    },
+    {
+     "name": "プシーキーの破片 - 救援",
+     "quantity": 4
+    }
+   ]
+  },
+  {
+   "name": "足：アクィルス→アビス",
+   "part": "足",
+   "route_type": "evolution",
+   "materials": [
+    {
+     "name": "古代騎士のグリーブの破片",
+     "quantity": 5
+    },
+    {
+     "name": "要塞守護者のブーツの欠片",
+     "quantity": 3
+    },
+    {
+     "name": "アークロン激闘の証",
+     "quantity": 50
+    }
+   ]
+  },
+  {
+   "name": "足：アビス→エクリプス",
+   "part": "足",
+   "route_type": "evolution",
+   "materials": [
+    {
+     "name": "偽・月の女王の軍のグリーブの破片",
+     "quantity": 3
+    },
+    {
+     "name": "加工された月の鉱物",
+     "quantity": 1
+    },
+    {
+     "name": "ルーンの原石",
+     "quantity": 20
+    },
+    {
+     "name": "月の薬草",
+     "quantity": 100
+    },
+    {
+     "name": "偽・月の女王の軍の印章",
+     "quantity": 6
+    }
+   ]
+  },
+  {
+   "name": "盾：エンキリア→真・エンキリア",
+   "part": "盾",
+   "route_type": "evolution",
+   "materials": [
+    {
+     "name": "エリドゥ合金",
+     "quantity": 100
+    }
+   ]
+  },
+  {
+   "name": "盾：真・エンキリア→インファーナル",
+   "part": "盾",
+   "route_type": "evolution",
+   "materials": [
+    {
+     "name": "フェアリーテイルリーフ",
+     "quantity": 1
+    }
+   ]
+  },
+  {
+   "name": "盾：アカド・アヌブレスレット→インファーナルブレスレット",
+   "part": "盾",
+   "route_type": "evolution",
+   "materials": [
+    {
+     "name": "フェアリーテイルリーフ",
+     "quantity": 3
+    }
+   ]
+  },
+  {
+   "name": "盾：インファーナル→アクィルス",
+   "part": "盾",
+   "route_type": "evolution",
+   "materials": [
+    {
+     "name": "シトリン",
+     "quantity": 10
+    },
+    {
+     "name": "古代精霊の霊薬",
+     "quantity": 6
+    },
+    {
+     "name": "プシーキーの破片 - 導き",
+     "quantity": 4
+    }
+   ]
+  },
+  {
+   "name": "盾：アクィルス→アビス",
+   "part": "盾",
+   "route_type": "evolution",
+   "materials": [
+    {
+     "name": "古代騎士の盾の破片",
+     "quantity": 5
+    },
+    {
+     "name": "要塞紋様入りの金属の破片",
+     "quantity": 3
+    },
+    {
+     "name": "アークロン激闘の証",
+     "quantity": 50
+    }
+   ]
+  },
+  {
+   "name": "盾：アビス→エクリプス",
+   "part": "盾",
+   "route_type": "evolution",
+   "materials": [
+    {
+     "name": "偽・月の女王の軍の盾の欠片",
+     "quantity": 3
+    },
+    {
+     "name": "加工された月の鉱物",
+     "quantity": 1
+    },
+    {
+     "name": "ルーンの原石",
+     "quantity": 20
+    },
+    {
+     "name": "月の薬草",
+     "quantity": 100
+    },
+    {
+     "name": "偽・月の女王の軍の印章",
+     "quantity": 6
+    }
+   ]
+  },
+  {
+   "name": "武器：ルベ→ベイラス",
+   "part": "武器",
+   "route_type": "evolution",
+   "materials": [
+    {
+     "name": "精霊の核",
+     "quantity": 2
+    },
+    {
+     "name": "真実の書",
+     "quantity": 2
+    }
+   ]
+  },
+  {
+   "name": "武器：ベイラス→真・ベイラス",
+   "part": "武器",
+   "route_type": "evolution",
+   "materials": [
+    {
+     "name": "神託の証拠",
+     "quantity": 2
+    },
+    {
+     "name": "抗戦の意思",
+     "quantity": 2
+    }
+   ]
+  },
+  {
+   "name": "武器：ベイラス→シエナ",
+   "part": "武器",
+   "route_type": "evolution",
+   "materials": [
+    {
+     "name": "大地の傷",
+     "quantity": 4
+    }
+   ]
+  },
+  {
+   "name": "武器：真・ベイラス→シエナ",
+   "part": "武器",
+   "route_type": "evolution",
+   "materials": [
+    {
+     "name": "大地の傷",
+     "quantity": 2
+    }
+   ]
+  },
+  {
+   "name": "武器：シエナ→真・シエナ",
+   "part": "武器",
+   "route_type": "evolution",
+   "materials": [
+    {
+     "name": "エーリア・コートン",
+     "quantity": 2
+    },
+    {
+     "name": "エデルのコア",
+     "quantity": 2
+    }
+   ]
+  },
+  {
+   "name": "武器：シエナ→ブリニクル",
+   "part": "武器",
+   "route_type": "evolution",
+   "materials": [
+    {
+     "name": "ルーン文字の刻まれた石",
+     "quantity": 4
+    },
+    {
+     "name": "ラインの書",
+     "quantity": 4
+    },
+    {
+     "name": "イシドルの意志",
+     "quantity": 4
+    },
+    {
+     "name": "星の残骸",
+     "quantity": 4
+    }
+   ]
+  },
+  {
+   "name": "武器：真・シエナ→ブリニクル",
+   "part": "武器",
+   "route_type": "evolution",
+   "materials": [
+    {
+     "name": "ルーン文字の刻まれた石",
+     "quantity": 2
+    },
+    {
+     "name": "ラインの書",
+     "quantity": 2
+    },
+    {
+     "name": "イシドルの意志",
+     "quantity": 2
+    },
+    {
+     "name": "星の残骸",
+     "quantity": 2
+    }
+   ]
+  },
+  {
+   "name": "武器：ブリニクル→真・ブリニクル",
+   "part": "武器",
+   "route_type": "evolution",
+   "materials": [
+    {
+     "name": "エタの痕跡",
+     "quantity": 4
+    },
+    {
+     "name": "寒気の結晶",
+     "quantity": 4
+    },
+    {
+     "name": "世界樹の実",
+     "quantity": 4
+    },
+    {
+     "name": "霜のたてがみ",
+     "quantity": 4
+    }
+   ]
+  },
+  {
+   "name": "武器：真・ブリニクル→レーテ",
+   "part": "武器",
+   "route_type": "evolution",
+   "materials": [
+    {
+     "name": "冷気の花",
+     "quantity": 50
+    },
+    {
+     "name": "世捨て人の沈黙",
+     "quantity": 50
+    },
+    {
+     "name": "凝縮された暗黒",
+     "quantity": 50
+    },
+    {
+     "name": "祈願の光",
+     "quantity": 50
+    },
+    {
+     "name": "不滅の結晶",
+     "quantity": 50
+    }
+   ]
+  },
+  {
+   "name": "武器：レーテ→真・レーテ",
+   "part": "武器",
+   "route_type": "evolution",
+   "materials": [
+    {
+     "name": "冷気の果実",
+     "quantity": 130
+    },
+    {
+     "name": "世捨て人の瞳",
+     "quantity": 130
+    },
+    {
+     "name": "捻じれた暗黒",
+     "quantity": 130
+    },
+    {
+     "name": "爆走した祈願の光",
+     "quantity": 130
+    },
+    {
+     "name": "呪われた不滅の結晶",
+     "quantity": 130
+    }
+   ]
+  },
+  {
+   "name": "武器：レーテ→アニマ",
+   "part": "武器",
+   "route_type": "evolution",
+   "materials": [
+    {
+     "name": "妖精の火花",
+     "quantity": 10
+    },
+    {
+     "name": "チタニウム",
+     "quantity": 10
+    },
+    {
+     "name": "テシスの魔石",
+     "quantity": 10
+    },
+    {
+     "name": "ビブラニウム",
+     "quantity": 10
+    }
+   ]
+  },
+  {
+   "name": "武器：真・レーテ→アニマ",
+   "part": "武器",
+   "route_type": "evolution",
+   "materials": [
+    {
+     "name": "妖精の火花",
+     "quantity": 4
+    },
+    {
+     "name": "チタニウム",
+     "quantity": 4
+    },
+    {
+     "name": "テシスの魔石",
+     "quantity": 4
+    },
+    {
+     "name": "ビブラニウム",
+     "quantity": 4
+    }
+   ]
+  },
+  {
+   "name": "武器：アニマ→真・アニマ",
+   "part": "武器",
+   "route_type": "evolution",
+   "materials": [
+    {
+     "name": "最後の試練",
+     "quantity": 8
+    },
+    {
+     "name": "エルテル",
+     "quantity": 8
+    },
+    {
+     "name": "オリハルコン",
+     "quantity": 8
+    },
+    {
+     "name": "アダマンティウム",
+     "quantity": 8
+    }
+   ]
+  },
+  {
+   "name": "武器：アルカ・ブラッド→アカド",
+   "part": "武器",
+   "route_type": "evolution",
+   "materials": [
+    {
+     "name": "パンドラの箱",
+     "quantity": 10
+    },
+    {
+     "name": "アカドの証",
+     "quantity": 4
+    }
+   ]
+  },
+  {
+   "name": "武器：アカド→インファーナル",
+   "part": "武器",
+   "route_type": "evolution",
+   "materials": [
+    {
+     "name": "スルトの武器の破片",
+     "quantity": 2
+    },
+    {
+     "name": "フェアリーテイルリーフ",
+     "quantity": 10
+    }
+   ]
+  },
+  {
+   "name": "武器：インファーナル→アクィルス",
+   "part": "武器",
+   "route_type": "evolution",
+   "materials": [
+    {
+     "name": "シトリン",
+     "quantity": 10
+    },
+    {
+     "name": "古代精霊の霊薬",
+     "quantity": 6
+    },
+    {
+     "name": "プシーキーの破片 - 破壊",
+     "quantity": 4
+    }
+   ]
+  },
+  {
+   "name": "武器：アクィルス→アビス",
+   "part": "武器",
+   "route_type": "evolution",
+   "materials": [
+    {
+     "name": "古代騎士の武器の破片",
+     "quantity": 5
+    },
+    {
+     "name": "要塞守護者の宝石の破片",
+     "quantity": 3
+    },
+    {
+     "name": "深淵のコア",
+     "quantity": 1
+    },
+    {
+     "name": "アークロン激闘の証",
+     "quantity": 100
+    }
+   ]
+  },
+  {
+   "name": "武器：アクィルス双剣→アビス双剣",
+   "part": "武器",
+   "route_type": "evolution",
+   "materials": [
+    {
+     "name": "古代騎士の武器の破片",
+     "quantity": 3
+    },
+    {
+     "name": "要塞守護者の宝石の破片",
+     "quantity": 2
+    },
+    {
+     "name": "深淵のコア",
+     "quantity": 1
+    },
+    {
+     "name": "アークロン激闘の証",
+     "quantity": 50
+    }
+   ]
+  },
+  {
+   "name": "武器：アクィルス双剣sub→アビス双剣sub",
+   "part": "武器",
+   "route_type": "evolution",
+   "materials": [
+    {
+     "name": "古代騎士の武器の破片",
+     "quantity": 3
+    },
+    {
+     "name": "要塞守護者の宝石の破片",
+     "quantity": 2
+    },
+    {
+     "name": "アークロン激闘の証",
+     "quantity": 50
+    }
+   ]
+  },
+  {
+   "name": "武器：アビス→エクリプス",
+   "part": "武器",
+   "route_type": "evolution",
+   "materials": [
+    {
+     "name": "偽・月の女王の軍の武器の破片",
+     "quantity": 3
+    },
+    {
+     "name": "加工された月の鉱物",
+     "quantity": 1
+    },
+    {
+     "name": "ルーンの原石",
+     "quantity": 20
+    },
+    {
+     "name": "月の薬草",
+     "quantity": 100
+    },
+    {
+     "name": "偽・月の女王の軍の印章",
+     "quantity": 6
+    }
+   ]
+  },
+  {
+   "name": "武器：アビス双剣→エクリプス双剣",
+   "part": "武器",
+   "route_type": "evolution",
+   "materials": [
+    {
+     "name": "偽・月の女王の軍の武器の破片",
+     "quantity": 2
+    },
+    {
+     "name": "加工された月の鉱物",
+     "quantity": 1
+    },
+    {
+     "name": "ルーンの原石",
+     "quantity": 10
+    },
+    {
+     "name": "月の薬草",
+     "quantity": 40
+    },
+    {
+     "name": "偽・月の女王の軍の印章",
+     "quantity": 3
+    }
+   ]
+  },
+  {
+   "name": "武器：アニマ→アルカ・ブラッド（斬撃系）",
+   "part": "武器",
+   "route_type": "evolution",
+   "materials": [
+    {
+     "name": "古代武器の残骸",
+     "quantity": 8
+    },
+    {
+     "name": "真紅の血石",
+     "quantity": 120
+    },
+    {
+     "name": "魔力の練磨石",
+     "quantity": 24
+    },
+    {
+     "name": "高潔なユークレイス",
+     "quantity": 16
+    }
+   ]
+  },
+  {
+   "name": "武器：アニマ→アルカ・ブラッド（槍・棒・鞭など）",
+   "part": "武器",
+   "route_type": "evolution",
+   "materials": [
+    {
+     "name": "古代人形の心臓",
+     "quantity": 8
+    },
+    {
+     "name": "真紅の血石",
+     "quantity": 120
+    },
+    {
+     "name": "魔力の練磨石",
+     "quantity": 24
+    },
+    {
+     "name": "高潔なユークレイス",
+     "quantity": 16
+    }
+   ]
+  },
+  {
+   "name": "武器：アニマ→アルカ・ブラッド（魔杖・聖杖・戦杖など）",
+   "part": "武器",
+   "route_type": "evolution",
+   "materials": [
+    {
+     "name": "古代魔力の石",
+     "quantity": 8
+    },
+    {
+     "name": "真紅の血石",
+     "quantity": 120
+    },
+    {
+     "name": "魔力の練磨石",
+     "quantity": 24
+    },
+    {
+     "name": "高潔なユークレイス",
+     "quantity": 16
+    }
+   ]
+  },
+  {
+   "name": "武器：アニマ→アルカ・ブラッド（双剣）",
+   "part": "武器",
+   "route_type": "evolution",
+   "materials": [
+    {
+     "name": "古代魔力の石",
+     "quantity": 4
+    },
+    {
+     "name": "真紅の血石",
+     "quantity": 60
+    },
+    {
+     "name": "魔力の練磨石",
+     "quantity": 12
+    },
+    {
+     "name": "高潔なユークレイス",
+     "quantity": 8
+    }
+   ]
+  },
+  {
+   "name": "武器：真・アニマ→アルカ・ブラッド（斬撃系）",
+   "part": "武器",
+   "route_type": "evolution",
+   "materials": [
+    {
+     "name": "古代武器の残骸",
+     "quantity": 4
+    },
+    {
+     "name": "真紅の血石",
+     "quantity": 60
+    },
+    {
+     "name": "魔力の練磨石",
+     "quantity": 12
+    },
+    {
+     "name": "高潔なユークレイス",
+     "quantity": 8
+    }
+   ]
+  },
+  {
+   "name": "武器：真・アニマ→アルカ・ブラッド（槍・棒・鞭など）",
+   "part": "武器",
+   "route_type": "evolution",
+   "materials": [
+    {
+     "name": "古代人形の心臓",
+     "quantity": 4
+    },
+    {
+     "name": "真紅の血石",
+     "quantity": 60
+    },
+    {
+     "name": "魔力の練磨石",
+     "quantity": 12
+    },
+    {
+     "name": "高潔なユークレイス",
+     "quantity": 8
+    }
+   ]
+  },
+  {
+   "name": "武器：真・アニマ→アルカ・ブラッド（魔杖・聖杖・戦杖など）",
+   "part": "武器",
+   "route_type": "evolution",
+   "materials": [
+    {
+     "name": "古代魔力の石",
+     "quantity": 4
+    },
+    {
+     "name": "真紅の血石",
+     "quantity": 60
+    },
+    {
+     "name": "魔力の練磨石",
+     "quantity": 12
+    },
+    {
+     "name": "高潔なユークレイス",
+     "quantity": 8
+    }
+   ]
+  },
+  {
+   "name": "武器：真・アニマ→アルカ・ブラッド（双剣）",
+   "part": "武器",
+   "route_type": "evolution",
+   "materials": [
+    {
+     "name": "古代魔力の石",
+     "quantity": 2
+    },
+    {
+     "name": "真紅の血石",
+     "quantity": 30
+    },
+    {
+     "name": "魔力の練磨石",
+     "quantity": 6
+    },
+    {
+     "name": "高潔なユークレイス",
+     "quantity": 4
+    }
+   ]
+  },
+  {
+   "name": "武器：アルカ・フォシル→アルカ・ブラッド（斬撃系）",
+   "part": "武器",
+   "route_type": "evolution",
+   "materials": [
+    {
+     "name": "古代武器の破片",
+     "quantity": 6
+    },
+    {
+     "name": "真紅の血石",
+     "quantity": 100
+    },
+    {
+     "name": "魔力の練磨石",
+     "quantity": 18
+    },
+    {
+     "name": "鮮明なルベライト",
+     "quantity": 16
+    }
+   ]
+  },
+  {
+   "name": "武器：アルカ・フォシル→アルカ・ブラッド（槍・棒・鞭など）",
+   "part": "武器",
+   "route_type": "evolution",
+   "materials": [
+    {
+     "name": "古代人形の核",
+     "quantity": 6
+    },
+    {
+     "name": "真紅の血石",
+     "quantity": 100
+    },
+    {
+     "name": "魔力の練磨石",
+     "quantity": 18
+    },
+    {
+     "name": "鮮明なルベライト",
+     "quantity": 16
+    }
+   ]
+  },
+  {
+   "name": "武器：アルカ・フォシル→アルカ・ブラッド（魔杖・聖杖・戦杖など）",
+   "part": "武器",
+   "route_type": "evolution",
+   "materials": [
+    {
+     "name": "古代魔力のペンダント",
+     "quantity": 6
+    },
+    {
+     "name": "真紅の血石",
+     "quantity": 100
+    },
+    {
+     "name": "魔力の練磨石",
+     "quantity": 18
+    },
+    {
+     "name": "鮮明なルベライト",
+     "quantity": 16
+    }
+   ]
+  },
+  {
+   "name": "武器：アルカ・フォシル→アルカ・ブラッド（双剣）",
+   "part": "武器",
+   "route_type": "evolution",
+   "materials": [
+    {
+     "name": "古代魔力のペンダント",
+     "quantity": 3
+    },
+    {
+     "name": "真紅の血石",
+     "quantity": 50
+    },
+    {
+     "name": "魔力の練磨石",
+     "quantity": 9
+    },
+    {
+     "name": "鮮明なルベライト",
+     "quantity": 8
+    }
+   ]
+  },
+  {
+   "name": "エクリプス製作：武器（双剣以外）",
+   "part": "武器（双剣以外）",
+   "route_type": "craft",
+   "materials": [
+    {
+     "name": "偽・月の女王の軍の武具",
+     "quantity": 1
+    },
+    {
+     "name": "偽・月の女王の軍の武器の破片",
+     "quantity": 3
+    },
+    {
+     "name": "加工された月の鉱物",
+     "quantity": 1
+    },
+    {
+     "name": "ルーンの原石",
+     "quantity": 20
+    },
+    {
+     "name": "月の薬草",
+     "quantity": 100
+    },
+    {
+     "name": "偽・月の女王の軍の印章",
+     "quantity": 6
+    }
+   ]
+  },
+  {
+   "name": "エクリプス製作：武器（双剣）",
+   "part": "武器（双剣）",
+   "route_type": "craft",
+   "materials": [
+    {
+     "name": "偽・月の女王の軍の武具",
+     "quantity": 1
+    },
+    {
+     "name": "偽・月の女王の軍の武器の破片",
+     "quantity": 2
+    },
+    {
+     "name": "加工された月の鉱物",
+     "quantity": 1
+    },
+    {
+     "name": "ルーンの原石",
+     "quantity": 10
+    },
+    {
+     "name": "月の薬草",
+     "quantity": 40
+    },
+    {
+     "name": "偽・月の女王の軍の印章",
+     "quantity": 3
+    }
+   ]
+  },
+  {
+   "name": "エクリプス製作：鎧",
+   "part": "鎧",
+   "route_type": "craft",
+   "materials": [
+    {
+     "name": "偽・月の女王の軍の武具",
+     "quantity": 1
+    },
+    {
+     "name": "偽・月の女王の軍の鎧の破片",
+     "quantity": 3
+    },
+    {
+     "name": "加工された月の鉱物",
+     "quantity": 1
+    },
+    {
+     "name": "ルーンの原石",
+     "quantity": 20
+    },
+    {
+     "name": "月の薬草",
+     "quantity": 100
+    },
+    {
+     "name": "偽・月の女王の軍の印章",
+     "quantity": 6
+    }
+   ]
+  },
+  {
+   "name": "エクリプス製作：盾",
+   "part": "盾",
+   "route_type": "craft",
+   "materials": [
+    {
+     "name": "偽・月の女王の軍の武具",
+     "quantity": 1
+    },
+    {
+     "name": "偽・月の女王の軍の盾の欠片",
+     "quantity": 3
+    },
+    {
+     "name": "加工された月の鉱物",
+     "quantity": 1
+    },
+    {
+     "name": "ルーンの原石",
+     "quantity": 20
+    },
+    {
+     "name": "月の薬草",
+     "quantity": 100
+    },
+    {
+     "name": "偽・月の女王の軍の印章",
+     "quantity": 6
+    }
+   ]
+  },
+  {
+   "name": "エクリプス製作：ガントレット",
+   "part": "ガントレット",
+   "route_type": "craft",
+   "materials": [
+    {
+     "name": "偽・月の女王の軍の武具",
+     "quantity": 1
+    },
+    {
+     "name": "偽・月の女王の軍のガントレットの破片",
+     "quantity": 3
+    },
+    {
+     "name": "加工された月の鉱物",
+     "quantity": 1
+    },
+    {
+     "name": "ルーンの原石",
+     "quantity": 20
+    },
+    {
+     "name": "月の薬草",
+     "quantity": 100
+    },
+    {
+     "name": "偽・月の女王の軍の印章",
+     "quantity": 6
+    }
+   ]
+  },
+  {
+   "name": "エクリプス製作：ヘルム",
+   "part": "ヘルム",
+   "route_type": "craft",
+   "materials": [
+    {
+     "name": "偽・月の女王の軍の武具",
+     "quantity": 1
+    },
+    {
+     "name": "偽・月の女王の軍の兜の飾り",
+     "quantity": 3
+    },
+    {
+     "name": "加工された月の鉱物",
+     "quantity": 1
+    },
+    {
+     "name": "ルーンの原石",
+     "quantity": 20
+    },
+    {
+     "name": "月の薬草",
+     "quantity": 100
+    },
+    {
+     "name": "偽・月の女王の軍の印章",
+     "quantity": 6
+    }
+   ]
+  },
+  {
+   "name": "エクリプス製作：アミュレット",
+   "part": "アミュレット",
+   "route_type": "craft",
+   "materials": [
+    {
+     "name": "偽・月の女王の軍の武具",
+     "quantity": 1
+    },
+    {
+     "name": "偽・月の女王の軍のペンダントの破片",
+     "quantity": 3
+    },
+    {
+     "name": "加工された月の鉱物",
+     "quantity": 1
+    },
+    {
+     "name": "ルーンの原石",
+     "quantity": 20
+    },
+    {
+     "name": "月の薬草",
+     "quantity": 100
+    },
+    {
+     "name": "偽・月の女王の軍の印章",
+     "quantity": 6
+    }
+   ]
+  },
+  {
+   "name": "エクリプス製作：ウィング",
+   "part": "ウィング",
+   "route_type": "craft",
+   "materials": [
+    {
+     "name": "偽・月の女王の軍の武具",
+     "quantity": 1
+    },
+    {
+     "name": "偽・月の女王の軍の徽章の飾り",
+     "quantity": 3
+    },
+    {
+     "name": "加工された月の鉱物",
+     "quantity": 1
+    },
+    {
+     "name": "ルーンの原石",
+     "quantity": 20
+    },
+    {
+     "name": "月の薬草",
+     "quantity": 100
+    },
+    {
+     "name": "偽・月の女王の軍の印章",
+     "quantity": 6
+    }
+   ]
+  },
+  {
+   "name": "エクリプス製作：ブーツ",
+   "part": "ブーツ",
+   "route_type": "craft",
+   "materials": [
+    {
+     "name": "偽・月の女王の軍の武具",
+     "quantity": 1
+    },
+    {
+     "name": "偽・月の女王の軍のグリーブの破片",
+     "quantity": 3
+    },
+    {
+     "name": "加工された月の鉱物",
+     "quantity": 1
+    },
+    {
+     "name": "ルーンの原石",
+     "quantity": 20
+    },
+    {
+     "name": "月の薬草",
+     "quantity": 100
+    },
+    {
+     "name": "偽・月の女王の軍の印章",
+     "quantity": 6
+    }
+   ]
+  },
+  {
+   "name": "アルカ・フォシル武器製作（斬撃系）",
+   "part": "武器",
+   "route_type": "craft",
+   "materials": [
+    {
+     "name": "古代王国の宝剣",
+     "quantity": 4
+    },
+    {
+     "name": "純白の化石",
+     "quantity": 80
+    },
+    {
+     "name": "レッドアレキサンドライト",
+     "quantity": 6
+    },
+    {
+     "name": "ブルーベニトアイト",
+     "quantity": 8
+    }
+   ]
+  },
+  {
+   "name": "アルカ・フォシル武器製作（槍・棒・鞭など）",
+   "part": "武器",
+   "route_type": "craft",
+   "materials": [
+    {
+     "name": "古代王国の紋様",
+     "quantity": 4
+    },
+    {
+     "name": "純白の化石",
+     "quantity": 80
+    },
+    {
+     "name": "レッドアレキサンドライト",
+     "quantity": 6
+    },
+    {
+     "name": "ブルーベニトアイト",
+     "quantity": 8
+    }
+   ]
+  },
+  {
+   "name": "アルカ・フォシル武器製作（魔杖・聖杖・戦杖など）",
+   "part": "武器",
+   "route_type": "craft",
+   "materials": [
+    {
+     "name": "古代王国のオーブ",
+     "quantity": 4
+    },
+    {
+     "name": "純白の化石",
+     "quantity": 80
+    },
+    {
+     "name": "レッドアレキサンドライト",
+     "quantity": 6
+    },
+    {
+     "name": "ブルーベニトアイト",
+     "quantity": 8
+    }
+   ]
+  },
+  {
+   "name": "アルカ・フォシル武器製作（双剣）",
+   "part": "武器",
+   "route_type": "craft",
+   "materials": [
+    {
+     "name": "古代王国のオーブ",
+     "quantity": 2
+    },
+    {
+     "name": "純白の化石",
+     "quantity": 40
+    },
+    {
+     "name": "レッドアレキサンドライト",
+     "quantity": 3
+    },
+    {
+     "name": "ブルーベニトアイト",
+     "quantity": 4
+    }
+   ]
+  },
+  {
+   "name": "セイクリッド装備製作",
+   "part": "装備",
+   "route_type": "craft",
+   "materials": [
+    {
+     "name": "セイクリッドコイン",
+     "quantity": 50
+    },
+    {
+     "name": "セイクリッドルーンストーン",
+     "quantity": 10
+    },
+    {
+     "name": "エモティス",
+     "quantity": 5
+    }
+   ]
+  },
+  {
+   "name": "継承の結晶体（武器、盾）製作",
+   "part": "素材",
+   "route_type": "craft",
+   "materials": [
+    {
+     "name": "セイクリッドコイン袋",
+     "quantity": 65
+    },
+    {
+     "name": "セイクリッドルーンストーン",
+     "quantity": 13
+    },
+    {
+     "name": "エモティス",
+     "quantity": 7
+    }
+   ]
+  },
+  {
+   "name": "継承の結晶体（防具）製作",
+   "part": "素材",
+   "route_type": "craft",
+   "materials": [
+    {
+     "name": "セイクリッドコイン袋",
+     "quantity": 55
+    },
+    {
+     "name": "セイクリッドルーンストーン",
+     "quantity": 11
+    },
+    {
+     "name": "エモティス",
+     "quantity": 6
+    }
+   ]
+  },
+  {
+   "name": "エーテリアルチューブ製作",
+   "part": "素材",
+   "route_type": "craft",
+   "materials": [
+    {
+     "name": "錬金術師の試験管",
+     "quantity": 2
+    },
+    {
+     "name": "錬金術師のエーテル注射器",
+     "quantity": 2
+    }
+   ]
+  }
+ ]
+}
