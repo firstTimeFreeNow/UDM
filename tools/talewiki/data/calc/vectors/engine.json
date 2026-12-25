@@ -2850,6 +2850,51 @@
     "second_truncated_amount": "0",
     "second_last_enchant_min_gain": "17"
    }
+  },
+  {
+   "id": "encrypt-opt-single-stat-optional",
+   "rule_id": "calculator:encrypt",
+   "inputs": {
+    "current_value": 0,
+    "target_value": 140,
+    "cap_value": 200,
+    "mix_count": 4,
+    "current_successes": 5,
+    "eta_eligible": 1,
+    "bianu_fee": 10000000,
+    "discount": 0,
+    "scroll_kind": 0,
+    "scroll_price": 5000000,
+    "eta_fee": 10000000,
+    "current_scroll_kind": 5,
+    "scroll_stat": 4,
+    "current_scroll_stat": 5
+   },
+   "status": "ok",
+   "outputs": {
+    "enchants_needed": "10",
+    "increments_needed": "10",
+    "reached_value": "140",
+    "scroll_expected_trials": "100.00",
+    "scroll_expected_cost": "5000000",
+    "bianu_expected_trials": "56579.37",
+    "bianu_expected_seed": "565793650794",
+    "eta_available": "1",
+    "eta_expected_trials": "1000.00",
+    "eta_expected_seed": "210000000000",
+    "eta_expected_elso": "31500000",
+    "recommended_method": "2",
+    "seed_difference": "355793650794",
+    "final_mix_count": "4",
+    "feasible": "1",
+    "truncated_amount": "0",
+    "last_enchant_min_gain": "14",
+    "second_enchants_needed": "0",
+    "second_reached_value": "0",
+    "second_feasible": "1",
+    "second_truncated_amount": "0",
+    "second_last_enchant_min_gain": "0"
+   }
   }
  ]
 }

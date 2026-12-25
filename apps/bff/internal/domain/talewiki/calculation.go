@@ -1380,7 +1380,10 @@ func (e *CalculationEngine) calculateRule(rule calculationRule, inputs map[strin
 					return r, true
 				}
 				primary, ok1 := statPlan("")
-				secondEnabled, eSecond := num("second_enabled")
+				secondEnabled, eSecond := 0.0, error(nil)
+				if _, present := inputs["second_enabled"]; present {
+					secondEnabled, eSecond = num("second_enabled")
+				}
 				second := statResult{trials: new(big.Rat), cost: new(big.Rat), feasible: 1}
 				ok2 := true
 				if secondEnabled == 1 {

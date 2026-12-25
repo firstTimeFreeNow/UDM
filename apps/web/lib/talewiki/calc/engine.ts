@@ -428,7 +428,7 @@ export function createCalculationEngine(document: CalculationDocument): Calculat
               return {enchants, reached, trials, cost, truncated, lastMinGain, feasible: reached >= target ? 1 : 0};
             };
             const primary = statPlan("");
-            const secondEnabled = num("second_enabled");
+            const secondEnabled = inputs.second_enabled === undefined ? 0 : num("second_enabled");
             if (secondEnabled !== 0 && secondEnabled !== 1) throw Error("invalid_second_enabled");
             const second = secondEnabled === 1 ? statPlan("second_")
               : {enchants: 0, reached: 0, trials: [ZERO, ONE] as Rational, cost: [ZERO, ONE] as Rational, truncated: 0, lastMinGain: 0, feasible: 1};
