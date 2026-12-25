@@ -6,7 +6,7 @@ export type CalculationDocument = { schema_version: number; version: string; sha
 export type CalculationEquipment = { slot: string; level: number };
 type Port = { name: string; type: string; unit: string; range?: { min: number | null; max: number | null }; required?: boolean; required_when?: { input: string; equals: number }; default?: unknown; repeated?: boolean; rounding?: { mode: string; digits: number | null } };
 type Method = { type: string; parameter_refs: string[]; formula_refs: string[]; bindings: Record<string, unknown> };
-type Rule = { id: string; status: string; blocked_reasons: string[]; assumption: boolean; inputs: Port[]; outputs: Port[]; prerequisites: {status: string; condition: {type: string; left?: string; right?: string}}[]; methods: Method[] };
+type Rule = { id: string; status: string; blocked_reasons: string[]; assumption: boolean; inputs: Port[]; outputs: Port[]; prerequisites: {status: string; condition: {type: string; left?: string; right?: string; absent?: number}}[]; methods: Method[] };
 type Parameter = { id: string; rule_id: string; region: string; status: string; confidence: string; field_confidence: Record<string, string | null>; values: Record<string, unknown> };
 type Payload = { registry: unknown[]; rules: Rule[]; parameter_sets: Parameter[]; formulas: unknown[] };
 export type CalculationResult = { status: "ok" | "blocked" | "invalid_input" | "unavailable"; rule_id: string; version: string; sha256: string; outputs: Record<string, unknown>; reasons: string[] };
@@ -220,6 +220,13 @@ export function createCalculationEngine(document: CalculationDocument): Calculat
         if (p.status !== "required") throw Error("unknown_premise");
         if (p.condition.type === "less_than_or_equal") {
           if (resolve(p.condition.left, inputs) > resolve(p.condition.right, inputs)) throw Error("reversed_range");
+        } else if (p.condition.type === "equal_or_absent" || p.condition.type === "absent_together") {
+          const left = resolve(p.condition.left, inputs), right = resolve(p.condition.right, inputs), absent = p.condition.absent;
+          if (!Number.isSafeInteger(absent)) throw Error("unknown_premise");
+          const holds = p.condition.type === "equal_or_absent"
+            ? left === absent || left === right
+            : (left === absent) === (right === absent);
+          if (!holds) throw Error("premise_not_met");
         } else if (!["independent_constant_probability", "mode_applicability", "same_block_exclusive", "definition", "empty_repeated"].includes(p.condition.type)) throw Error("unknown_premise");
       }
     } catch { result.status = "invalid_input"; result.reasons = ["invalid_input"]; return { result, spec }; }
@@ -400,6 +407,15 @@ export function createCalculationEngine(document: CalculationDocument): Calculat
             if (!scroll) throw Error("invalid_scroll_kind");
             const [gain, rateText, consumable] = scroll;
             const currentKind = num("current_scroll_kind");
+            // 呪文書の能力値種類は刺突・斬撃・硬化・魔力・抗魔の5種。
+            // 現在ついている種類（5=なし）が付ける種類と一致しない場合は
+            // 1部位・1補正の前提に合わないため計算しない。
+            const scrollStat = num("scroll_stat"), currentStat = num("current_scroll_stat");
+            if (scrollStat < 0 || scrollStat > 4 || currentStat < 0 || currentStat > 5 ||
+                (currentKind === 5) !== (currentStat === 5) ||
+                (currentStat !== 5 && currentStat !== scrollStat)) throw Error("scroll_stat_mismatch");
+            const stock = num("scroll_stock");
+            if (!Number.isSafeInteger(stock) || stock < 0) throw Error("invalid_scroll_stock");
             const current = num("current_value"), target = num("target_value"), cap = num("cap_value");
             if (current > cap) throw Error("current_over_cap");
             const effectiveTarget = Math.min(target, cap); // 目標が装備の強化上限値を超える場合は上限到達までを出し、到達不可とする
@@ -414,15 +430,15 @@ export function createCalculationEngine(document: CalculationDocument): Calculat
               const reached = Math.min(cap, current + enchants * gain);
               return {needed, used: needed, finalMix: mix, reached};
             };
-            let enchants = 0;
-            while (plan(enchants).reached < effectiveTarget && enchants < 1000) {
-              enchants++;
-              if (plan(enchants).reached >= cap) break;
-            }
-            const {needed: increments, used, finalMix, reached} = plan(enchants);
-            const feasible = reached >= target ? 1 : 0;
-            const scrollTrials = mul([BigInt(enchants), ONE], divRat([ONE, ONE], rational(rateText)));
-            const scrollCost = consumable ? mul(scrollTrials, inp("scroll_price")) : (enchants > 0 ? inp("scroll_price") : [ZERO, ONE] as Rational);
+            // 必要回数は上限で切り捨てた目標から直接求める。エンチャントは
+            // 無限にはできず、在庫を超える分は不足として到達不可にする。
+            const enchants = current >= effectiveTarget ? 0 : Math.ceil((effectiveTarget - current) / gain);
+            const withinStock = Math.min(enchants, stock);
+            const shortage = enchants - withinStock;
+            const {needed: increments, used, finalMix, reached} = plan(withinStock);
+            const feasible = reached >= target && shortage === 0 ? 1 : 0;
+            const scrollTrials = mul([BigInt(withinStock), ONE], divRat([ONE, ONE], rational(rateText)));
+            const scrollCost = consumable ? mul(scrollTrials, inp("scroll_price")) : (withinStock > 0 ? inp("scroll_price") : [ZERO, ONE] as Rational);
             let bianuTrials: Rational = [ZERO, ONE];
             for (let i = 0; i < used; i++) {
               const step = Math.min(num("current_successes") + i, 12);
@@ -445,6 +461,7 @@ export function createCalculationEngine(document: CalculationDocument): Calculat
             const truncated = Math.max(0, current + enchants * gain - cap);
             const lastMinGain = enchants === 0 ? 0 : Math.max(0, effectiveTarget - (current + (enchants - 1) * gain));
             set(15, [BigInt(truncated), ONE]); set(16, [BigInt(lastMinGain), ONE]);
+            set(17, [BigInt(withinStock), ONE]); set(18, [BigInt(shortage), ONE]);
           } else if (formula === "equipment_materials") {
             const parameter = parameters.get(method.parameter_refs[0]);
             const recipes = parameter?.values.recipes as {name: string; materials: {name: string; quantity: number}[]}[] | undefined;

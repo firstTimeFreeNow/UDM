@@ -103,10 +103,11 @@ type calculationPort struct {
 	} `json:"rounding"`
 }
 type calculationCondition struct {
-	Type  string `json:"type"`
-	Left  string `json:"left"`
-	Right string `json:"right"`
-	Input string `json:"input"`
+	Type   string   `json:"type"`
+	Left   string   `json:"left"`
+	Right  string   `json:"right"`
+	Input  string   `json:"input"`
+	Absent *float64 `json:"absent"`
 }
 type calculationBindings struct {
 	Rows             string            `json:"rows"`
@@ -365,6 +366,20 @@ func validateCalculationInputs(rule calculationRule, inputs map[string]any) erro
 			b, err2 := operand(p.Condition.Right, inputs)
 			if err != nil || err2 != nil || a > b {
 				return errors.New("reversed range")
+			}
+		case "equal_or_absent", "absent_together":
+			a, err := operand(p.Condition.Left, inputs)
+			b, err2 := operand(p.Condition.Right, inputs)
+			if err != nil || err2 != nil || p.Condition.Absent == nil || *p.Condition.Absent != math.Trunc(*p.Condition.Absent) {
+				return errors.New("unknown premise")
+			}
+			absent := *p.Condition.Absent
+			holds := a == absent || a == b
+			if p.Condition.Type == "absent_together" {
+				holds = (a == absent) == (b == absent)
+			}
+			if !holds {
+				return errors.New("premise not met")
 			}
 		default:
 			return errors.New("unknown premise")
@@ -1321,8 +1336,14 @@ func (e *CalculationEngine) calculateRule(rule calculationRule, inputs map[strin
 				discount, e8 := num("discount")
 				price, e9 := inp("scroll_price")
 				currentKind, e10 := num("current_scroll_kind")
+				// 呪文書の能力値種類は刺突・斬撃・硬化・魔力・抗魔の5種。
+				// 現在ついている種類（5=なし）が付ける種類と一致しない場合は
+				// 1部位・1補正の前提に合わないため計算しない。
+				scrollStat, e11 := num("scroll_stat")
+				currentStat, e12 := num("current_scroll_stat")
+				stock, e13 := num("scroll_stock")
 				mixMax := 4.0 // 合成回数上限はどの装備でも4で固定
-				if err != nil || e1 != nil || e2 != nil || e3 != nil || e4 != nil || e5 != nil || e6 != nil || e7 != nil || e8 != nil || e9 != nil || e10 != nil || current > capValue || currentKind < 0 || currentKind > 5 || mix < 1 || mix > mixMax {
+				if err != nil || e1 != nil || e2 != nil || e3 != nil || e4 != nil || e5 != nil || e6 != nil || e7 != nil || e8 != nil || e9 != nil || e10 != nil || e11 != nil || e12 != nil || e13 != nil || current > capValue || currentKind < 0 || currentKind > 5 || scrollStat < 0 || scrollStat > 4 || currentStat < 0 || currentStat > 5 || (currentKind == 5) != (currentStat == 5) || (currentStat != 5 && currentStat != scrollStat) || stock < 0 || stock != math.Trunc(stock) || mix < 1 || mix > mixMax {
 					return nil, nil, fail
 				}
 				plan := func(enchants int) (needed, used, finalMix, reached int) {
@@ -1343,27 +1364,27 @@ func (e *CalculationEngine) calculateRule(rule calculationRule, inputs map[strin
 				if effectiveTarget > capValue {
 					effectiveTarget = capValue
 				}
+				// 必要回数は上限で切り捨てた目標から直接求める。エンチャントは
+				// 無限にはできず、在庫を超える分は不足として到達不可にする。
 				enchants := 0
-				for {
-					_, _, _, reachedNow := plan(enchants)
-					if reachedNow >= int(effectiveTarget) || enchants >= 1000 {
-						break
-					}
-					enchants++
-					if _, _, _, reachedNext := plan(enchants); reachedNext >= int(capValue) {
-						break
-					}
+				if current < effectiveTarget {
+					enchants = int(math.Ceil((effectiveTarget - current) / gain))
 				}
-				increments, used, finalMix, reached := plan(enchants)
+				withinStock := enchants
+				if int(stock) < withinStock {
+					withinStock = int(stock)
+				}
+				shortage := enchants - withinStock
+				increments, used, finalMix, reached := plan(withinStock)
 				feasible := 0
-				if reached >= int(target) {
+				if reached >= int(target) && shortage == 0 {
 					feasible = 1
 				}
-				scrollTrials := new(big.Rat).Quo(big.NewRat(int64(enchants), 1), rate)
+				scrollTrials := new(big.Rat).Quo(big.NewRat(int64(withinStock), 1), rate)
 				scrollCost := new(big.Rat)
 				if consumable == 1 {
 					scrollCost.Mul(scrollTrials, price)
-				} else if enchants > 0 {
+				} else if withinStock > 0 {
 					scrollCost.Set(price)
 				}
 				bianuTrials := new(big.Rat)
@@ -1442,6 +1463,8 @@ func (e *CalculationEngine) calculateRule(rule calculationRule, inputs map[strin
 				}
 				set(15, big.NewRat(int64(truncated), 1))
 				set(16, big.NewRat(int64(lastMinGain), 1))
+				set(17, big.NewRat(int64(withinStock), 1))
+				set(18, big.NewRat(int64(shortage), 1))
 			case "equipment_materials":
 				if len(m.ParameterRefs) != 1 {
 					return nil, nil, fail

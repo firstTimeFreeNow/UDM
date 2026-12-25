@@ -2130,7 +2130,10 @@
     "scroll_kind": 0,
     "scroll_price": 5000000,
     "eta_fee": 10000000,
-    "current_scroll_kind": 5
+    "current_scroll_kind": 5,
+    "scroll_stat": 4,
+    "current_scroll_stat": 5,
+    "scroll_stock": 0
    },
    "status": "ok",
    "outputs": {
@@ -2150,7 +2153,9 @@
     "final_mix_count": "4",
     "feasible": "1",
     "truncated_amount": "0",
-    "last_enchant_min_gain": "0"
+    "last_enchant_min_gain": "0",
+    "enchants_within_stock": "0",
+    "stock_shortage": "0"
    }
   },
   {
@@ -2167,7 +2172,10 @@
     "discount": 0,
     "scroll_kind": 0,
     "scroll_price": 5000000,
-    "current_scroll_kind": 5
+    "current_scroll_kind": 5,
+    "scroll_stat": 4,
+    "current_scroll_stat": 5,
+    "scroll_stock": 2
    },
    "status": "ok",
    "outputs": {
@@ -2187,7 +2195,9 @@
     "final_mix_count": "4",
     "feasible": "1",
     "truncated_amount": "0",
-    "last_enchant_min_gain": "14"
+    "last_enchant_min_gain": "14",
+    "enchants_within_stock": "2",
+    "stock_shortage": "0"
    }
   },
   {
@@ -2205,7 +2215,10 @@
     "scroll_kind": 0,
     "scroll_price": 5000000,
     "eta_fee": 10000000,
-    "current_scroll_kind": 5
+    "current_scroll_kind": 5,
+    "scroll_stat": 4,
+    "current_scroll_stat": 5,
+    "scroll_stock": 10
    },
    "status": "ok",
    "outputs": {
@@ -2225,7 +2238,9 @@
     "final_mix_count": "4",
     "feasible": "1",
     "truncated_amount": "0",
-    "last_enchant_min_gain": "14"
+    "last_enchant_min_gain": "14",
+    "enchants_within_stock": "10",
+    "stock_shortage": "0"
    }
   },
   {
@@ -2243,7 +2258,10 @@
     "scroll_kind": 3,
     "scroll_price": 1000,
     "eta_fee": 10000000,
-    "current_scroll_kind": 5
+    "current_scroll_kind": 5,
+    "scroll_stat": 4,
+    "current_scroll_stat": 5,
+    "scroll_stock": 12
    },
    "status": "ok",
    "outputs": {
@@ -2263,7 +2281,9 @@
     "final_mix_count": "4",
     "feasible": "1",
     "truncated_amount": "0",
-    "last_enchant_min_gain": "8"
+    "last_enchant_min_gain": "8",
+    "enchants_within_stock": "12",
+    "stock_shortage": "0"
    }
   },
   {
@@ -2439,7 +2459,9 @@
     "scroll_kind": 2,
     "scroll_price": 5000000,
     "current_scroll_kind": 0,
-    "current_scroll_stat": "MR"
+    "current_scroll_stat": 4,
+    "scroll_stat": 4,
+    "scroll_stock": 3
    },
    "status": "ok",
    "outputs": {
@@ -2459,7 +2481,9 @@
     "final_mix_count": "4",
     "feasible": "1",
     "truncated_amount": "0",
-    "last_enchant_min_gain": "20"
+    "last_enchant_min_gain": "20",
+    "enchants_within_stock": "3",
+    "stock_shortage": "0"
    }
   },
   {
@@ -2477,7 +2501,9 @@
     "scroll_kind": 1,
     "scroll_price": 5000000,
     "current_scroll_kind": 1,
-    "current_scroll_stat": "抗魔"
+    "current_scroll_stat": 4,
+    "scroll_stat": 4,
+    "scroll_stock": 2
    },
    "status": "ok",
    "outputs": {
@@ -2497,7 +2523,9 @@
     "final_mix_count": "4",
     "feasible": "1",
     "truncated_amount": "0",
-    "last_enchant_min_gain": "17"
+    "last_enchant_min_gain": "17",
+    "enchants_within_stock": "2",
+    "stock_shortage": "0"
    }
   },
   {
@@ -2514,7 +2542,10 @@
     "discount": 0,
     "scroll_kind": 3,
     "scroll_price": 1000,
-    "current_scroll_kind": 5
+    "current_scroll_kind": 5,
+    "scroll_stat": 4,
+    "current_scroll_stat": 5,
+    "scroll_stock": 1
    },
    "status": "ok",
    "outputs": {
@@ -2534,7 +2565,9 @@
     "final_mix_count": "4",
     "feasible": "1",
     "truncated_amount": "2",
-    "last_enchant_min_gain": "10"
+    "last_enchant_min_gain": "10",
+    "enchants_within_stock": "1",
+    "stock_shortage": "0"
    }
   },
   {
@@ -2551,7 +2584,10 @@
     "discount": 0,
     "scroll_kind": 3,
     "scroll_price": 1000,
-    "current_scroll_kind": 5
+    "current_scroll_kind": 5,
+    "scroll_stat": 4,
+    "current_scroll_stat": 5,
+    "scroll_stock": 1
    },
    "status": "ok",
    "outputs": {
@@ -2571,8 +2607,75 @@
     "final_mix_count": "4",
     "feasible": "0",
     "truncated_amount": "2",
-    "last_enchant_min_gain": "10"
+    "last_enchant_min_gain": "10",
+    "enchants_within_stock": "1",
+    "stock_shortage": "0"
    }
+  },
+  {
+   "id": "encrypt-opt-stock-shortage",
+   "rule_id": "calculator:encrypt",
+   "inputs": {
+    "current_value": 0,
+    "target_value": 140,
+    "cap_value": 200,
+    "mix_count": 4,
+    "current_successes": 5,
+    "eta_eligible": 1,
+    "bianu_fee": 10000000,
+    "discount": 0,
+    "scroll_stat": 4,
+    "scroll_kind": 0,
+    "scroll_price": 5000000,
+    "scroll_stock": 3,
+    "eta_fee": 10000000,
+    "current_scroll_kind": 5,
+    "current_scroll_stat": 5
+   },
+   "status": "ok",
+   "outputs": {
+    "enchants_needed": "10",
+    "increments_needed": "3",
+    "reached_value": "42",
+    "scroll_expected_trials": "30.00",
+    "scroll_expected_cost": "5000000",
+    "bianu_expected_trials": "7579.37",
+    "bianu_expected_seed": "75793650794",
+    "eta_available": "1",
+    "eta_expected_trials": "300.00",
+    "eta_expected_seed": "63000000000",
+    "eta_expected_elso": "9450000",
+    "recommended_method": "2",
+    "seed_difference": "12793650794",
+    "final_mix_count": "4",
+    "feasible": "0",
+    "truncated_amount": "0",
+    "last_enchant_min_gain": "14",
+    "enchants_within_stock": "3",
+    "stock_shortage": "7"
+   }
+  },
+  {
+   "id": "encrypt-opt-stat-mismatch",
+   "rule_id": "calculator:encrypt",
+   "inputs": {
+    "current_value": 17,
+    "target_value": 51,
+    "cap_value": 200,
+    "mix_count": 3,
+    "current_successes": 0,
+    "eta_eligible": 0,
+    "bianu_fee": 10000000,
+    "discount": 0,
+    "scroll_stat": 3,
+    "scroll_kind": 1,
+    "scroll_price": 5000000,
+    "scroll_stock": 2,
+    "current_scroll_kind": 1,
+    "current_scroll_stat": 4
+   },
+   "status": "invalid_input",
+   "outputs": {}
   },
   {
    "id": "damage-combat-buffs",

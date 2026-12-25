@@ -408,8 +408,13 @@ def read_rules(data_dir, root_dir):
             if prerequisite['status'] not in ('required', 'unknown') or prerequisite['status'] == 'unknown' and rule['status'] == 'ready':
                 raise ValueError('calc rules: unknown ready prerequisite')
             condition = prerequisite['condition']
-            if condition.get('type') == 'less_than_or_equal':
-                fields(condition, {'type': str, 'left': str, 'right': str}, 'condition')
+            if condition.get('type') in ('less_than_or_equal', 'equal_or_absent', 'absent_together'):
+                expected = {'type': str, 'left': str, 'right': str}
+                if condition['type'] != 'less_than_or_equal':
+                    expected['absent'] = int
+                fields(condition, expected, 'condition')
+                if condition['type'] != 'less_than_or_equal' and isinstance(condition['absent'], bool):
+                    raise ValueError('calc rules: invalid prerequisite absent value')
                 ports = {p['name'] for p in rule['inputs']}
                 if any(not condition[k].startswith('input:') or condition[k][6:] not in ports for k in ('left', 'right')):
                     raise ValueError('calc rules: unresolved prerequisite operand')
