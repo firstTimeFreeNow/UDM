@@ -86,67 +86,136 @@
    "entity_refs": [],
    "inputs": [
     {
-     "name": "current_stage",
+     "name": "inherit_kind",
+     "label": "継承の種類",
      "type": "integer",
-     "unit": "stage",
+     "unit": "mode",
      "range": {
-      "min": null,
-      "max": null
+      "min": 0,
+      "max": 1
      },
      "required": true,
      "default": null,
-     "repeated": false,
-     "label": "現在の段階"
+     "repeated": false
     },
     {
-     "name": "target_stage",
+     "name": "current_successes",
+     "label": "インクリ成功回数",
+     "type": "integer",
+     "unit": "successes",
+     "range": {
+      "min": 0,
+      "max": null
+     },
+     "required": false,
+     "default": null,
+     "repeated": false,
+     "required_when": {
+      "input": "inherit_kind",
+      "equals": 0
+     }
+    },
+    {
+     "name": "enchant_total",
+     "label": "エンチャント値合計",
+     "type": "integer",
+     "unit": "points",
+     "range": {
+      "min": 0,
+      "max": null
+     },
+     "required": false,
+     "default": null,
+     "repeated": false,
+     "required_when": {
+      "input": "inherit_kind",
+      "equals": 0
+     }
+    },
+    {
+     "name": "target_level",
+     "label": "継承先装備レベル",
+     "type": "integer",
+     "unit": "level",
+     "range": {
+      "min": 0,
+      "max": null
+     },
+     "required": false,
+     "default": null,
+     "repeated": false,
+     "required_when": {
+      "input": "inherit_kind",
+      "equals": 0
+     }
+    },
+    {
+     "name": "enhancement_stage",
+     "label": "装備強化値",
      "type": "integer",
      "unit": "stage",
      "range": {
-      "min": null,
-      "max": null
+      "min": 0,
+      "max": 15
      },
-     "required": true,
+     "required": false,
      "default": null,
      "repeated": false,
-     "label": "目標の段階"
+     "required_when": {
+      "input": "inherit_kind",
+      "equals": 1
+     }
     }
    ],
    "outputs": [
     {
      "name": "required_count",
+     "label": "継承書の必要枚数",
      "type": "integer",
      "unit": "items",
      "rounding": {
-      "mode": "unresolved",
-      "digits": null
-     },
-     "label": "必要数"
+      "mode": "half_up",
+      "digits": 0
+     }
     }
    ],
    "methods": [
     {
-     "type": null,
+     "type": "inherit_count",
      "parameter_refs": [],
      "formula_refs": [],
-     "bindings": {}
+     "bindings": {
+      "kind": "input:inherit_kind",
+      "current_successes": "input:current_successes",
+      "enchant_total": "input:enchant_total",
+      "target_level": "input:target_level",
+      "enhancement_stage": "input:enhancement_stage",
+      "output": "required_count"
+     }
     }
    ],
-   "prerequisites": [],
-   "status": "blocked",
-   "blocked_reasons": [
-    "保存済み日本版Wiki「装備システム/継承」（crawl archive/originals/37cc540da71e44754eed7e8a.utf8.html、2026-11-04）の必要枚数規則は確認済み。未接続は入力形の仕様確認とエンジン接続・検証である。資料不足を理由に止めず、韓国版の必要数を既定値にしない。"
+   "prerequisites": [
+    {
+     "id": "inherit_kind_applicability",
+     "status": "required",
+     "description": "エンチャント継承と装備強化値継承を種類で分け、関係する入力だけを必須にする。継承先レベル301以上へのエンチャント継承は値が70%残り切り捨て、合成MAXが条件で、アビス装備と「小林さんちのメイドラゴン」タイアップ装備は例外。",
+     "condition": {
+      "type": "definition"
+     }
+    }
    ],
-   "confidence": null,
+   "status": "ready",
+   "blocked_reasons": [],
+   "confidence": "observed",
    "assumption": false,
-   "scope": "必要数のみを対象とし、成功期待値は含めない。",
+   "scope": "日本版Wiki「装備システム/継承」の必要枚数（参考位置付け）。種類でエンチャント継承と装備強化値継承を分け、関係する入力だけを必須・表示にする。継承先レベル301以上はエンチャント継承の消費2倍。値70%残り切り捨て・合成MAX条件・アビスと「小林さんちのメイドラゴン」例外は本文で案内する。",
    "source": [
     {
      "type": "external",
      "ref": "https://talesdb.xyz/calculator/inherit/"
     }
    ],
-   "chat": "blocked",
+   "chat": "eligible_after_engine",
    "simulator_id": null,
    "random_trials": {
     "supported": false,

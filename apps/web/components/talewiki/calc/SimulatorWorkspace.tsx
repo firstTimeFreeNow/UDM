@@ -10,6 +10,7 @@ import {
 } from "../../../lib/talewiki/calc/engine.ts";
 import { loadCalculationDocument } from "../../../lib/talewiki/calc/loader.ts";
 import {
+  applicableInputs,
   coerceInputs,
   formatOutputValue,
   needsEquipmentContext,
@@ -262,12 +263,12 @@ export default function SimulatorWorkspace() {
                     run();
                   }}
                 >
-                  {rule.inputs.map((port) => (
+                  {applicableInputs(rule, rawInputs).map((port) => (
                     <label key={port.name} className={styles.field}>
                       <span>
                         {portLabel(port)}
                         {unitLabel(port.unit) ? `（${unitLabel(port.unit)}）` : ""}
-                        {port.required ? " ※必須" : ""}
+                        {port.required || port.requiredWhen ? " ※必須" : ""}
                         {port.range?.min != null || port.range?.max != null
                           ? ` ${port.range.min ?? "−∞"}〜${port.range.max ?? "∞"}`
                           : ""}
@@ -277,7 +278,7 @@ export default function SimulatorWorkspace() {
                         step={port.type === "integer" ? 1 : "any"}
                         min={port.range?.min ?? undefined}
                         max={port.range?.max ?? undefined}
-                        required={port.required && !(port.type === "string" && port.repeated)}
+                        required={(port.required || port.requiredWhen !== undefined) && !(port.type === "string" && port.repeated)}
                         value={rawInputs[port.name] ?? ""}
                         onChange={(event) => { setResult(null); setTrialResult(null); setRawInputs((current) => ({ ...current, [port.name]: event.target.value })); }}
                         aria-invalid={Boolean(fieldErrors[port.name])}

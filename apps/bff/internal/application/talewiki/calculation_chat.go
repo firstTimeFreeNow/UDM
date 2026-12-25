@@ -25,6 +25,11 @@ type CalculationInput struct {
 	Type     string `json:"type"`
 	Unit     string `json:"unit"`
 	Required bool   `json:"required"`
+	// RequiredWhen: applicable only when the selector input equals Equals.
+	RequiredWhen *struct {
+		Input  string  `json:"input"`
+		Equals float64 `json:"equals"`
+	} `json:"required_when"`
 	Repeated bool   `json:"repeated"`
 	Range    *struct {
 		Min *float64 `json:"min"`
@@ -326,6 +331,8 @@ func selectorOptions(port CalculationInput) []string {
 		return []string{"マーキュリアル／アビス", "その他"}
 	case "core_class":
 		return []string{"火力", "補助"}
+	case "inherit_kind":
+		return []string{"エンチャント継承", "装備強化値継承"}
 	}
 	return nil
 }
@@ -1343,6 +1350,18 @@ func calculationUnitLabel(unit string) string {
 	return calculationUnitLabels[unit]
 }
 
+// applicableCalculationInput reports whether a port applies for the
+// collected selector values. Conditionally required inputs are asked only
+// for their declared selector value; before the selector is known, only
+// unconditional inputs are asked, so the form never demands a dummy 0.
+func applicableCalculationInput(port CalculationInput, inputs map[string]any) bool {
+	if port.RequiredWhen == nil {
+		return true
+	}
+	selector, ok := inputs[port.RequiredWhen.Input].(float64)
+	return ok && selector == port.RequiredWhen.Equals
+}
+
 // missingInputForPort uses the existing missing-input shape: selector
 // ports become a select of their fixed labels, string and repeated
 // string ports become text, and the rest stay numeric.
@@ -1375,7 +1394,7 @@ func (s *Service) evaluateCalculation(ctx context.Context, uid string, engine *k
 	result := &chatCalculation{result: engine.Calculate(rule.ID, state.Inputs, equipment...)}
 	if rule.Status == "ready" {
 		for _, port := range rule.Inputs {
-			if _, ok := state.Inputs[port.Name]; !ok {
+			if _, ok := state.Inputs[port.Name]; !ok && applicableCalculationInput(port, state.Inputs) {
 				result.missing = append(result.missing, missingInputForPort(port))
 			}
 		}
@@ -1383,7 +1402,9 @@ func (s *Service) evaluateCalculation(ctx context.Context, uid string, engine *k
 	correction := len(result.missing) == 0 && result.result.Status == "invalid_input" && rule.Status == "ready"
 	if correction {
 		for _, port := range rule.Inputs {
-			result.missing = append(result.missing, missingInputForPort(port))
+			if applicableCalculationInput(port, state.Inputs) {
+				result.missing = append(result.missing, missingInputForPort(port))
+			}
 		}
 	}
 	if len(result.missing) > 0 {

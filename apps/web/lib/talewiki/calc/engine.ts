@@ -4,7 +4,7 @@
 export type CalculationDocument = { schema_version: number; version: string; sha256: string; payload: string };
 /** Resolved canonical item context; do not derive this from model output. */
 export type CalculationEquipment = { slot: string; level: number };
-type Port = { name: string; type: string; unit: string; range?: { min: number | null; max: number | null }; required?: boolean; default?: unknown; repeated?: boolean; rounding?: { mode: string; digits: number | null } };
+type Port = { name: string; type: string; unit: string; range?: { min: number | null; max: number | null }; required?: boolean; required_when?: { input: string; equals: number }; default?: unknown; repeated?: boolean; rounding?: { mode: string; digits: number | null } };
 type Method = { type: string; parameter_refs: string[]; formula_refs: string[]; bindings: Record<string, unknown> };
 type Rule = { id: string; status: string; blocked_reasons: string[]; assumption: boolean; inputs: Port[]; outputs: Port[]; prerequisites: {status: string; condition: {type: string; left?: string; right?: string}}[]; methods: Method[] };
 type Parameter = { id: string; rule_id: string; region: string; status: string; confidence: string; field_confidence: Record<string, string | null>; values: Record<string, unknown> };
@@ -128,7 +128,7 @@ function resolve(reference: unknown, inputs: Record<string, unknown>): number {
   if (!ref.startsWith("input:") || !Object.hasOwn(inputs, ref.slice(6))) throw Error("missing operand");
   return numeric(inputs[ref.slice(6)]);
 }
-const supported = new Set(["table_lookup", "level_transition", "cumulative_probability", "expectation", "encrypt_probability", "exclusive_draw", "buff_composition", "linear_expression"]);
+const supported = new Set(["table_lookup", "level_transition", "cumulative_probability", "expectation", "encrypt_probability", "exclusive_draw", "buff_composition", "linear_expression", "inherit_count"]);
 const randomTrialMethods = new Set(["cumulative_probability", "expectation", "encrypt_probability", "exclusive_draw", "level_transition"]);
 type TrialSpec =
   | { kind: "bernoulli"; probability: Rational }
@@ -195,6 +195,12 @@ export function createCalculationEngine(document: CalculationDocument): Calculat
       const allowed = new Set(rule.inputs.map(p => p.name));
       if (Object.keys(inputs).some(key => !allowed.has(key))) throw Error("unknown_input");
       for (const port of rule.inputs) {
+        // Conditionally required inputs apply only when the selector input
+        // equals the declared value. An unrelated input may be absent, and
+        // a supplied unrelated value is ignored rather than demanded as 0.
+        const applicable = port.required === true ||
+          (port.required_when !== undefined && inputs[port.required_when.input] === port.required_when.equals);
+        if (!applicable) continue;
         if (!Object.hasOwn(inputs, port.name)) throw Error("missing_input");
         if (port.default !== null) throw Error("invalid_input");
         if (port.type === "string") {
@@ -257,6 +263,24 @@ export function createCalculationEngine(document: CalculationDocument): Calculat
             sum = add(sum, [BigInt(v) * BigInt(term.coefficient), ONE]);
           }
           outputs.set(text(b.output), sum);
+        } else if (method.type === "inherit_count") {
+          if (method.parameter_refs.length) throw Error("invalid_inherit");
+          const kind = resolve(b.kind, inputs);
+          let count: number;
+          if (kind === 0) {
+            const successes = resolve(b.current_successes, inputs);
+            const total = resolve(b.enchant_total, inputs);
+            const targetLevel = resolve(b.target_level, inputs);
+            if (![successes, total, targetLevel].every(v => Number.isSafeInteger(v) && v >= 0)) throw Error("invalid_inherit");
+            count = successes <= 1 ? 1 + (total >= 19 ? 1 : 0)
+              : successes + (total >= 25 + (successes - 2) * 6 ? 1 : 0);
+            if (targetLevel >= 301) count *= 2;
+          } else if (kind === 1) {
+            const stage = resolve(b.enhancement_stage, inputs);
+            if (!Number.isSafeInteger(stage) || stage < 1 || stage > 11) throw Error("inherit_not_possible");
+            count = stage <= 8 ? 1 : stage <= 10 ? 2 : 3;
+          } else throw Error("invalid_inherit_kind");
+          outputs.set(text(b.output), [BigInt(count), ONE]);
         } else if (method.type === "encrypt_probability" || method.type === "exclusive_draw" || method.type === "buff_composition") {
           if (method.parameter_refs.length !== 1) throw Error("invalid_parameter_method");
           const parameter = parameters.get(method.parameter_refs[0])!;

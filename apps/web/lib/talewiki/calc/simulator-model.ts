@@ -17,6 +17,8 @@ export type SimulatorPort = {
   unit: string;
   range?: { min: number | null; max: number | null };
   required?: boolean;
+  /** Applicable only when the selector input equals this value. */
+  requiredWhen?: { input: string; equals: number };
   default?: unknown;
   repeated?: boolean;
 };
@@ -83,6 +85,9 @@ function ports(value: unknown): SimulatorPort[] {
         }
       : undefined,
     required: port.required === true,
+    requiredWhen: isRecord(port.required_when) && typeof port.required_when.input === "string" && typeof port.required_when.equals === "number"
+      ? { input: port.required_when.input, equals: port.required_when.equals }
+      : undefined,
     default: port.default ?? null,
     repeated: port.repeated === true,
   }));
@@ -156,23 +161,35 @@ export type CoercedInputs =
   | { ok: true; values: Record<string, number | string | string[]> }
   | { ok: false; errors: Record<string, string> };
 
+/** Inputs applicable for the current selector values. A conditionally
+ * required input is shown and demanded only for its declared selector
+ * value; before the selector is chosen only unconditional inputs apply. */
+export function applicableInputs(rule: SimulatorRule, raw: Record<string, string>): SimulatorPort[] {
+  return rule.inputs.filter((port) => {
+    if (!port.requiredWhen) return true;
+    const selector = (raw[port.requiredWhen.input] ?? "").trim();
+    return selector !== "" && Number(selector) === port.requiredWhen.equals;
+  });
+}
+
 export function coerceInputs(rule: SimulatorRule, raw: Record<string, string>): CoercedInputs {
   const values: Record<string, number | string | string[]> = {};
   const errors: Record<string, string> = {};
-  for (const port of rule.inputs) {
+  for (const port of applicableInputs(rule, raw)) {
+    const required = port.required === true || port.requiredWhen !== undefined;
     const value = (raw[port.name] ?? "").trim();
     if (port.type === "string") {
       if (port.repeated) {
         values[port.name] = value ? value.split(/[、,\n]/).map((v) => v.trim()).filter(Boolean) : [];
       } else if (!value) {
-        if (port.required) errors[port.name] = "必須項目です。";
+        if (required) errors[port.name] = "必須項目です。";
       } else {
         values[port.name] = value;
       }
       continue;
     }
     if (!value) {
-      if (port.required) errors[port.name] = "必須項目です。";
+      if (required) errors[port.name] = "必須項目です。";
       continue;
     }
     const parsed = Number(value);

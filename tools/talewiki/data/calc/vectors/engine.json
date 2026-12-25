@@ -467,13 +467,6 @@
    "outputs": {}
   },
   {
-   "id": "blocked-calculator:inherit",
-   "rule_id": "calculator:inherit",
-   "inputs": {},
-   "status": "blocked",
-   "outputs": {}
-  },
-  {
    "id": "blocked-calculator:encrypt",
    "rule_id": "calculator:encrypt",
    "inputs": {},
@@ -1843,6 +1836,146 @@
    "status": "ok",
    "outputs": {
     "hit_value": "1250"
+   }
+  },
+  {
+   "id": "inherit-141",
+   "rule_id": "calculator:inherit",
+   "inputs": {
+    "inherit_kind": 0,
+    "current_successes": 0,
+    "enchant_total": 0,
+    "target_level": 300
+   },
+   "status": "ok",
+   "outputs": {
+    "required_count": "1"
+   }
+  },
+  {
+   "id": "inherit-142",
+   "rule_id": "calculator:inherit",
+   "inputs": {
+    "inherit_kind": 0,
+    "current_successes": 1,
+    "enchant_total": 19,
+    "target_level": 300
+   },
+   "status": "ok",
+   "outputs": {
+    "required_count": "2"
+   }
+  },
+  {
+   "id": "inherit-143",
+   "rule_id": "calculator:inherit",
+   "inputs": {
+    "inherit_kind": 0,
+    "current_successes": 2,
+    "enchant_total": 24,
+    "target_level": 300
+   },
+   "status": "ok",
+   "outputs": {
+    "required_count": "2"
+   }
+  },
+  {
+   "id": "inherit-144",
+   "rule_id": "calculator:inherit",
+   "inputs": {
+    "inherit_kind": 0,
+    "current_successes": 2,
+    "enchant_total": 25,
+    "target_level": 300
+   },
+   "status": "ok",
+   "outputs": {
+    "required_count": "3"
+   }
+  },
+  {
+   "id": "inherit-145",
+   "rule_id": "calculator:inherit",
+   "inputs": {
+    "inherit_kind": 0,
+    "current_successes": 5,
+    "enchant_total": 43,
+    "target_level": 301
+   },
+   "status": "ok",
+   "outputs": {
+    "required_count": "12"
+   }
+  },
+  {
+   "id": "inherit-146",
+   "rule_id": "calculator:inherit",
+   "inputs": {
+    "inherit_kind": 1,
+    "enhancement_stage": 8
+   },
+   "status": "ok",
+   "outputs": {
+    "required_count": "1"
+   }
+  },
+  {
+   "id": "inherit-147",
+   "rule_id": "calculator:inherit",
+   "inputs": {
+    "inherit_kind": 1,
+    "enhancement_stage": 9
+   },
+   "status": "ok",
+   "outputs": {
+    "required_count": "2"
+   }
+  },
+  {
+   "id": "inherit-148",
+   "rule_id": "calculator:inherit",
+   "inputs": {
+    "inherit_kind": 1,
+    "enhancement_stage": 11
+   },
+   "status": "ok",
+   "outputs": {
+    "required_count": "3"
+   }
+  },
+  {
+   "id": "inherit-149",
+   "rule_id": "calculator:inherit",
+   "inputs": {
+    "inherit_kind": 1,
+    "enhancement_stage": 12
+   },
+   "status": "blocked",
+   "outputs": {}
+  },
+  {
+   "id": "inherit-150",
+   "rule_id": "calculator:inherit",
+   "inputs": {
+    "inherit_kind": 0,
+    "current_successes": 2,
+    "target_level": 300
+   },
+   "status": "invalid_input",
+   "outputs": {}
+  },
+  {
+   "id": "inherit-151",
+   "rule_id": "calculator:inherit",
+   "inputs": {
+    "inherit_kind": 1,
+    "enhancement_stage": 9,
+    "enchant_total": 999
+   },
+   "status": "ok",
+   "outputs": {
+    "required_count": "2"
    }
   }
  ]

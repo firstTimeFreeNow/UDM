@@ -48,8 +48,8 @@ class CalcRulesTest(unittest.TestCase):
     def test_catalog_coverage_and_explicit_unavailable_modes(self):
         result = rules.verify_rules(self.data, self.root)
         self.assertEqual(result['by_kind'], {'calculator': 10, 'simulator': 9, 'term': 1})
-        self.assertEqual(result['ready_definitions'], ['simulator:encrypt', 'calculator:eta', 'calculator:hit', 'calculator:exp', 'calculator:rare', 'simulator:core', 'simulator:enhance', 'simulator:siena', 'simulator:sienaaura', 'term:cumulative-probability'])
-        self.assertEqual(len(result['blocked']), 10)
+        self.assertEqual(result['ready_definitions'], ['calculator:inherit', 'simulator:encrypt', 'calculator:eta', 'calculator:hit', 'calculator:exp', 'calculator:rare', 'simulator:core', 'simulator:enhance', 'simulator:siena', 'simulator:sienaaura', 'term:cumulative-probability'])
+        self.assertEqual(len(result['blocked']), 9)
         self.assertEqual(set(result['blocked']), {
             'calculator:equipment', 'calculator:inherit', 'calculator:encrypt',
             'calculator:weapon', 'calculator:damage', 'calculator:onekill',
@@ -71,12 +71,8 @@ class CalcRulesTest(unittest.TestCase):
             for port in rule['inputs']:
                 self.assertIsNone(port['default'])
             if rule['random_trials']['supported']:
-                if rule['status'] == 'ready':
-                    self.assertEqual(rule['random_trials']['status'], 'available')
-                    self.assertEqual(rule['random_trials']['limit_ref'], 'chat_random_trial_limit')
-                else:
-                    self.assertEqual(rule['random_trials']['status'], 'pending_engine')
-                    self.assertIsNone(rule['random_trials']['limit_ref'])
+                self.assertEqual(rule['random_trials']['status'], 'pending_engine')
+                self.assertIsNone(rule['random_trials']['limit_ref'])
 
     def test_zero_missing_and_duplicate_catalog_fail(self):
         for edit in (lambda d: d.update(rules=[]), lambda d: d['rules'].pop(),

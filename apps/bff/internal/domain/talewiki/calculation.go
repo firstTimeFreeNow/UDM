@@ -88,6 +88,13 @@ type calculationPort struct {
 		Max *float64 `json:"max"`
 	} `json:"range"`
 	Required bool            `json:"required"`
+	// RequiredWhen makes an input applicable only when the selector input
+	// equals the declared value; unrelated inputs may be absent and a
+	// supplied unrelated value is ignored.
+	RequiredWhen *struct {
+		Input  string  `json:"input"`
+		Equals float64 `json:"equals"`
+	} `json:"required_when"`
 	Default  json.RawMessage `json:"default"`
 	Repeated bool            `json:"repeated"`
 	Rounding *struct {
@@ -122,6 +129,10 @@ type calculationBindings struct {
 	Modes            string            `json:"modes"`
 	Mode             string            `json:"mode"`
 	CurrentSuccesses string            `json:"current_successes"`
+	Kind             string            `json:"kind"`
+	EnchantTotal     string            `json:"enchant_total"`
+	TargetLevel      string            `json:"target_level"`
+	EnhancementStage string            `json:"enhancement_stage"`
 	Target           string            `json:"target"`
 	Existing         string            `json:"existing"`
 	Blocks           string            `json:"blocks"`
@@ -278,11 +289,28 @@ func rational(v any) (*big.Rat, error) {
 }
 func validConfidence(v string) bool { return v == "confirmed" || v == "observed" }
 func validateCalculationInputs(rule calculationRule, inputs map[string]any) error {
-	if inputs == nil || len(inputs) != len(rule.Inputs) {
+	if inputs == nil {
 		return errors.New("missing/unknown input")
 	}
+	declared := map[string]bool{}
 	for _, p := range rule.Inputs {
-		if !p.Required || string(p.Default) != "null" {
+		declared[p.Name] = true
+	}
+	for name := range inputs {
+		if !declared[name] {
+			return errors.New("missing/unknown input")
+		}
+	}
+	for _, p := range rule.Inputs {
+		applicable := p.Required
+		if p.RequiredWhen != nil {
+			selector, err := number(inputs[p.RequiredWhen.Input])
+			applicable = err == nil && selector == p.RequiredWhen.Equals
+		}
+		if !applicable {
+			continue
+		}
+		if _, ok := inputs[p.Name]; !ok || string(p.Default) != "null" {
 			return errors.New("invalid input")
 		}
 		if p.Type == "string" {
@@ -878,6 +906,53 @@ func (e *CalculationEngine) calculateRule(rule calculationRule, inputs map[strin
 				sum.Add(sum, new(big.Rat).SetInt64(int64(value)*term.Coefficient))
 			}
 			values[b.Output] = calculationValue{scalar: sum}
+		case "inherit_count":
+			if len(m.ParameterRefs) != 0 {
+				return nil, nil, fail
+			}
+			kind, err := operand(b.Kind, inputs)
+			if err != nil || kind != math.Trunc(kind) {
+				return nil, nil, fail
+			}
+			var count int64
+			if kind == 0 {
+				successes, err1 := operand(b.CurrentSuccesses, inputs)
+				total, err2 := operand(b.EnchantTotal, inputs)
+				targetLevel, err3 := operand(b.TargetLevel, inputs)
+				if err1 != nil || err2 != nil || err3 != nil || successes < 0 || total < 0 || targetLevel < 0 || successes != math.Trunc(successes) || total != math.Trunc(total) || targetLevel != math.Trunc(targetLevel) {
+					return nil, nil, fail
+				}
+				if successes <= 1 {
+					count = 1
+					if total >= 19 {
+						count++
+					}
+				} else {
+					count = int64(successes)
+					if total >= 25+(successes-2)*6 {
+						count++
+					}
+				}
+				if targetLevel >= 301 {
+					count *= 2
+				}
+			} else if kind == 1 {
+				stage, err := operand(b.EnhancementStage, inputs)
+				if err != nil || stage != math.Trunc(stage) || stage < 1 || stage > 11 {
+					return nil, nil, fail
+				}
+				switch {
+				case stage <= 8:
+					count = 1
+				case stage <= 10:
+					count = 2
+				default:
+					count = 3
+				}
+			} else {
+				return nil, nil, fail
+			}
+			values[b.Output] = calculationValue{scalar: big.NewRat(count, 1)}
 		case "encrypt_probability", "exclusive_draw", "buff_composition":
 			if len(m.ParameterRefs) != 1 {
 				return nil, nil, fail

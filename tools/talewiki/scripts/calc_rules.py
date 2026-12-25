@@ -25,7 +25,7 @@ METHOD_FIELDS = {'type': (str, type(None)), 'parameter_refs': list,
                  'formula_refs': list, 'bindings': dict}
 METHODS = ('expectation', 'cumulative_probability', 'exclusive_draw',
            'uniform_range', 'discount', 'level_transition', 'table_lookup',
-           'linear_expression', 'buff_composition', 'encrypt_probability')
+           'linear_expression', 'buff_composition', 'encrypt_probability', 'inherit_count')
 TYPES = ('integer', 'decimal', 'decimal_or_infinity', 'string', 'record', 'entity_key')
 
 
@@ -77,7 +77,12 @@ def validate_ports(rule):
             raise ValueError(f'calc rules: zero {name}')
         seen = set()
         for port in rule[name]:
-            fields(port, schema, name)
+            # Inputs may carry one optional conditional-requirement
+            # declaration; every other field stays exact.
+            port_schema = dict(schema)
+            if name == 'inputs' and 'required_when' in port:
+                port_schema['required_when'] = dict
+            fields(port, port_schema, name)
             if port['type'] not in TYPES or port['name'] in seen:
                 raise ValueError('calc rules: invalid/duplicate port')
             seen.add(port['name'])
@@ -86,6 +91,23 @@ def validate_ports(rule):
                 lo, hi = port['range']['min'], port['range']['max']
                 if isinstance(lo, bool) or isinstance(hi, bool) or lo is not None and hi is not None and lo > hi:
                     raise ValueError('calc rules: invalid input range')
+                if 'required_when' in port:
+                    # Conditionally required inputs are not unconditionally
+                    # required; the selector decides applicability, so an
+                    # unrelated input is neither demanded nor displayed.
+                    condition = port['required_when']
+                    fields(condition, {'input': str, 'equals': int}, 'required_when')
+                    if port['required'] or isinstance(condition['equals'], bool) \
+                            or condition['input'] == port['name']:
+                        raise ValueError('calc rules: invalid required_when')
+                    selectors = {q['name']: q for q in rule['inputs']}
+                    selector = selectors.get(condition['input'], {})
+                    if selector.get('type') != 'integer' or selector.get('required') is not True \
+                            or 'required_when' in selector \
+                            or selector.get('range', {}).get('min') is None \
+                            or selector.get('range', {}).get('max') is None \
+                            or not selector['range']['min'] <= condition['equals'] <= selector['range']['max']:
+                        raise ValueError('calc rules: required_when selector must be a bounded required integer input')
             else:
                 rounding = port['rounding']
                 fields(rounding, {'mode': str, 'digits': (int, type(None))}, 'rounding')
@@ -112,6 +134,8 @@ def validate_ready_method(method, rule, parameters):
         'exclusive_draw': {'rows': str, 'target': str, 'existing': str, 'trials': str, 'outputs': list},
         'buff_composition': {'blocks': str, 'buffs': str, 'output': str},
         'linear_expression': {'terms': list, 'output': str},
+        'inherit_count': {'kind': str, 'current_successes': str, 'enchant_total': str,
+                          'target_level': str, 'enhancement_stage': str, 'output': str},
     }
     # Optional level-transition selectors (core dungeon category / class).
     if kind == 'level_transition':
@@ -213,7 +237,7 @@ def validate_ready_method(method, rule, parameters):
                             raise ValueError('invalid cost')
                 except (KeyError, TypeError, InvalidOperation, ValueError):
                     raise ValueError('calc rules: invalid per-attempt probability/cost') from None
-    elif kind not in ('encrypt_probability', 'exclusive_draw', 'buff_composition', 'linear_expression'):
+    elif kind not in ('encrypt_probability', 'exclusive_draw', 'buff_composition', 'linear_expression', 'inherit_count'):
         raise ValueError('calc rules: ready method lacks a defined operand contract')
     outputs_by_name = {p['name']: p for p in rule['outputs']}
     if kind in ('cumulative_probability', 'expectation'):
@@ -245,10 +269,25 @@ def validate_ready_method(method, rule, parameters):
     if kind in ('cumulative_probability', 'expectation', 'level_transition'):
         if not any(p['condition'] == {'type': 'independent_constant_probability'} for p in rule['prerequisites']):
             raise ValueError('calc rules: missing independence prerequisite')
-    if kind in ('encrypt_probability', 'exclusive_draw', 'buff_composition', 'linear_expression'):
+    if kind in ('encrypt_probability', 'exclusive_draw', 'buff_composition', 'linear_expression', 'inherit_count'):
         refs = method['parameter_refs']
         inputs = {p['name']: p for p in rule['inputs']}
-        if kind == 'linear_expression':
+        if kind == 'inherit_count':
+            if refs or method['formula_refs']:
+                raise ValueError('calc rules: invalid inherit contract')
+            kind_port = inputs.get(bindings['kind'].removeprefix('input:'), {})
+            if kind_port.get('type') != 'integer' or kind_port.get('required') is not True \
+                    or 'required_when' in kind_port:
+                raise ValueError('calc rules: inherit kind must be an unconditional integer input')
+            for key in ('current_successes', 'enchant_total', 'target_level', 'enhancement_stage'):
+                port = inputs.get(bindings[key].removeprefix('input:'), {})
+                if port.get('type') != 'integer' \
+                        or port.get('required_when', {}).get('input') != bindings['kind'].removeprefix('input:'):
+                    raise ValueError('calc rules: inherit inputs must be conditionally required by kind')
+            port = outputs_by_name.get(bindings['output'], {})
+            if (port.get('type'), port.get('unit')) != ('integer', 'items'):
+                raise ValueError('calc rules: invalid inherit output')
+        elif kind == 'linear_expression':
             if refs or method['formula_refs'] or not bindings['terms']:
                 raise ValueError('calc rules: invalid linear contract')
             for term in bindings['terms']:
@@ -402,7 +441,7 @@ def read_rules(data_dir, root_dir):
             if rule['status'] == 'ready':
                 bound_outputs.update(validate_ready_method(method, rule, parameters))
         if rule['status'] == 'ready':
-            if not rule['prerequisites'] or any(not p['required'] or (p['repeated'] and p['type'] != 'string') for p in rule['inputs']) \
+            if not rule['prerequisites'] or any(not p['required'] and 'required_when' not in p or (p['repeated'] and p['type'] != 'string') for p in rule['inputs']) \
                     or bound_outputs != {p['name'] for p in rule['outputs']}:
                 raise ValueError('calc rules: incomplete ready input/output contract')
             # Every declared input must be consumed by a binding or a
