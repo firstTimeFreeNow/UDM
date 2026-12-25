@@ -245,9 +245,61 @@ const EQUIPMENT_STAT_PRESETS = [
   { key: "M", label: "MR", scrollStat: "4" },
 ] as const;
 
+/** Weapon series by main/sub stat. The equipment master carries no
+ * weapon type, so the series is inferred from the base stats and shown
+ * in the preset detail; every filled value stays editable. */
+const WEAPON_SERIES = [
+  { label: "STAB系", main: "S", sub: "H" },
+  { label: "STAB+HACK系", main: "S", sub: "H" },
+  { label: "HACK系", main: "H", sub: "S" },
+  { label: "INT系", main: "I", sub: "M" },
+  { label: "INT+HACK系", main: "I", sub: "H" },
+  { label: "MR系", main: "M", sub: "I" },
+] as const;
+
+function weaponSeriesIndex(base: Record<string, unknown>): number {
+  const stat = (key: string) => (typeof base[key] === "number" ? base[key] : 0);
+  const s = stat("S"), h = stat("H"), i = stat("I"), m = stat("M");
+  const top = Math.max(s, h, i, m);
+  if (i >= top * 0.7 && h >= top * 0.7 && s < top * 0.7 && m < top * 0.7) return 4;
+  if (s >= top * 0.7 && h >= top * 0.7 && i < top * 0.7 && m < top * 0.7) return 1;
+  if (top === s) return 0;
+  if (top === h) return 2;
+  if (top === i) return 3;
+  return 5;
+}
+
 function presetsFor(ruleId: string, parameters: ParameterSet[]): InputPreset[] {
   const presets: InputPreset[] = [];
-  for (const set of parameters.filter((candidate) => candidate.ruleId === ruleId)) {
+  for (const set of parameters.filter(
+    (candidate) => candidate.ruleId === ruleId
+      || (ruleId === "calculator:weapon" && candidate.values.type === "equipment_master"),
+  )) {
+    if (set.values.type === "equipment_master" && ruleId === "calculator:weapon") {
+      // Weapon name search over the shared equipment master: choosing a
+      // weapon fills its series and base main/sub stats. Sub dual-blades
+      // are included because the series table lists them; other sub
+      // equipment is not a weapon here.
+      for (const row of records(set.values.equipment)) {
+        const name = text(row.name);
+        const slot = text(row.slot);
+        if (!name || (slot !== "weapon" && !(slot === "sub" && /双剣|クリス|グラディウス/.test(name)))) continue;
+        const base = isRecord(row.base) ? row.base : {};
+        const series = weaponSeriesIndex(base);
+        const spec = WEAPON_SERIES[series];
+        const main = typeof base[spec.main] === "number" ? base[spec.main] : 0;
+        const sub = typeof base[spec.sub] === "number" ? base[spec.sub] : 0;
+        const characters = Array.isArray(row.characters) && row.characters.length
+          ? `（${row.characters.filter((c): c is string => typeof c === "string").join("・")}）`
+          : "";
+        presets.push({
+          label: name,
+          values: { series: String(series), main_stat: String(main), sub_stat: String(sub) },
+          detail: `${spec.label}${characters}・主${main}・副${sub}`,
+        });
+      }
+      continue;
+    }
     if (set.values.type === "equipment_master" && ruleId === "calculator:encrypt") {
       // One preset per equipment and cap stat: choosing it fills the cap,
       // the initial value, the initial mix count, and the known fees from

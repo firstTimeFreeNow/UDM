@@ -1154,6 +1154,27 @@ func (e *CalculationEngine) calculateRule(rule calculationRule, inputs map[strin
 					}
 					return v
 				}
+				// Optional own damage: which band it falls in (0=lowest ..
+				// 4=highest, 5=outside any band or no band below +12,
+				// -1=not entered).
+				ownBand := func(bandValues []*big.Rat) *big.Rat {
+					ownRaw, present := inputs["own_damage"]
+					if !present {
+						return big.NewRat(-1, 1)
+					}
+					own, ownErr := number(ownRaw)
+					if ownErr != nil || bandValues == nil {
+						return big.NewRat(5, 1)
+					}
+					for band := 0; band < 5; band++ {
+						lo := float64(bandValues[band*2].Num().Int64())
+						hi := float64(bandValues[band*2+1].Num().Int64())
+						if own >= lo && own <= hi {
+							return big.NewRat(int64(band), 1)
+						}
+					}
+					return big.NewRat(5, 1)
+				}
 				if fixedRaw, hasFixed := fixedByStage[strconv.Itoa(int(stage))]; hasFixed {
 					fixed, err := rational(fixedRaw)
 					if err != nil {
@@ -1163,6 +1184,7 @@ func (e *CalculationEngine) calculateRule(rule calculationRule, inputs map[strin
 					for i := 0; i < 13; i++ {
 						set(i, new(big.Rat).Set(value))
 					}
+					set(13, ownBand(nil))
 				} else {
 					bands, okB := bandsByStage[strconv.Itoa(int(stage))].([]any)
 					if !okB || len(bands) == 0 {
@@ -1202,6 +1224,7 @@ func (e *CalculationEngine) calculateRule(rule calculationRule, inputs map[strin
 					for i, value := range bandValues {
 						set(3+i, value)
 					}
+					set(13, ownBand(bandValues))
 				}
 			case "one_kill":
 				mode, err := num("mode")

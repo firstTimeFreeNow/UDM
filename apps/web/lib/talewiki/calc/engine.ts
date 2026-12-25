@@ -353,9 +353,23 @@ export function createCalculationEngine(document: CalculationDocument): Calculat
             if (!series || (!bands && !fixed)) throw Error("invalid_weapon");
             const correction = floorRat(add(mul(inp("main_stat"), rational(series[0])), mul(inp("sub_stat"), rational(series[1]))));
             const apply = (mult: Rational) => { const v = floorRat(mul(correction, mult)); return v[0] % BigInt(2) !== ZERO ? [v[0]-ONE, ONE] as Rational : v; };
+            // Optional own damage: which band it falls in (0=lowest ..
+            // 4=highest, 5=outside any band or no band below +12,
+            // -1=not entered).
+            const ownBand = (bandValues: Rational[] | null): Rational => {
+              if (inputs.own_damage === undefined) return [-ONE, ONE];
+              const own = num("own_damage");
+              if (!bandValues) return [BigInt(5), ONE];
+              for (let band = 0; band < 5; band++) {
+                const lo = Number(bandValues[band * 2][0]), hi = Number(bandValues[band * 2 + 1][0]);
+                if (own >= lo && own <= hi) return [BigInt(band), ONE];
+              }
+              return [BigInt(5), ONE];
+            };
             if (fixed) {
               const value = apply(rational(fixed));
               for (let i = 0; i < 13; i++) set(i, value);
+              set(13, ownBand(null));
             } else if (bands) {
               // +12〜+15: 強化定数は区分内で整数一様。倍率は定数/5。
               let expected: Rational = [ZERO, ONE];
@@ -371,6 +385,7 @@ export function createCalculationEngine(document: CalculationDocument): Calculat
               set(1, bandValues[0]);
               set(2, bandValues[bandValues.length - 1]);
               bandValues.forEach((value, i) => set(3 + i, value));
+              set(13, ownBand(bandValues));
             }
           } else if (formula === "one_kill") {
             const perHit = num("mode") === 0 ? inp("eta_cap_per_hit") : inp("measured_per_hit");

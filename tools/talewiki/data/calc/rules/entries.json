@@ -1125,11 +1125,11 @@
    "inputs": [
     {
      "name": "stage",
-     "label": "装備強化段階（+1〜+15）",
+     "label": "装備強化段階（+0〜+15。+12からは等級が確率で決まる）",
      "type": "integer",
      "unit": "stage",
      "range": {
-      "min": 1,
+      "min": 0,
       "max": 15
      },
      "required": true,
@@ -1138,7 +1138,7 @@
     },
     {
      "name": "series",
-     "label": "武器系統（0=STAB系、1=STAB+HACK系、2=HACK系、3=INT系、4=INT+HACK系、5=MR系）",
+     "label": "武器系統（0=STAB系・突き、1=STAB+HACK系・物理複合、2=HACK系・斬り、3=INT系・魔法攻撃、4=INT+HACK系・魔法と斬り、5=MR系・魔法防御）",
      "type": "integer",
      "unit": "mode",
      "range": {
@@ -1172,6 +1172,19 @@
       "max": null
      },
      "required": true,
+     "default": null,
+     "repeated": false
+    },
+    {
+     "name": "own_damage",
+     "label": "自分の追加ダメージ（任意。入力すると等級を判定）",
+     "type": "integer",
+     "unit": "damage",
+     "range": {
+      "min": 0,
+      "max": null
+     },
+     "required": false,
      "default": null,
      "repeated": false
     }
@@ -1306,6 +1319,16 @@
       "mode": "half_up",
       "digits": 0
      }
+    },
+    {
+     "name": "own_band",
+     "label": "自分の等級（0=最下、1=下、2=中、3=上、4=最上、5=範囲外・等級なし、-1=未入力）",
+     "type": "integer",
+     "unit": "mode",
+     "rounding": {
+      "mode": "half_up",
+      "digits": 0
+     }
     }
    ],
    "methods": [
@@ -1319,7 +1342,8 @@
        "stage": "input:stage",
        "series": "input:series",
        "main_stat": "input:main_stat",
-       "sub_stat": "input:sub_stat"
+       "sub_stat": "input:sub_stat",
+       "own_damage": "input:own_damage"
       },
       "outputs": [
        "expected_damage",
@@ -1334,7 +1358,8 @@
        "band_high_min",
        "band_high_max",
        "band_highest_min",
-       "band_highest_max"
+       "band_highest_max",
+       "own_band"
       ],
       "table": {
        "series": [
@@ -1474,6 +1499,7 @@
         ]
        },
        "fixed": {
+        "0": "0",
         "1": "0.4",
         "2": "1.0",
         "3": "1.8",
@@ -1494,7 +1520,7 @@
     {
      "id": "declared_definition",
      "status": "required",
-     "description": "+1〜+11は固定倍率、+12〜+15は区分ごとにランダムです。能力値は武器固有＋エンチャント分のみで、キャラクターのステータスやアビリティ等は含みません。区分境界・確率は韓国版で確認した仕様に基づきます。",
+     "description": "+0〜+11は固定倍率（+0は追加ダメージなし）、+12〜+15は等級ごとにランダムです。能力値は武器固有＋エンチャント分のみで、キャラクターのステータスやアビリティ等は含みません。自分の追加ダメージを入力すると等級を判定します。等級境界・確率は韓国版で確認した仕様に基づきます。",
      "condition": {
       "type": "definition"
      }
@@ -1504,7 +1530,7 @@
    "blocked_reasons": [],
    "confidence": "inferred",
    "assumption": false,
-   "scope": "+1〜+11は固定倍率、+12〜+15は区分ごとにランダムです。能力値は武器固有＋エンチャント分のみで、キャラクターのステータスやアビリティ等は含みません。区分境界・確率は韓国版で確認した仕様に基づきます。",
+   "scope": "+0〜+11は固定倍率（+0は追加ダメージなし）、+12〜+15は等級ごとにランダムです。能力値は武器固有＋エンチャント分のみで、キャラクターのステータスやアビリティ等は含みません。自分の追加ダメージを入力すると等級を判定します。等級境界・確率は韓国版で確認した仕様に基づきます。",
    "source": [
     {
      "type": "external",
@@ -1519,7 +1545,7 @@
     "status": "not_applicable"
    },
    "guidance": "simulator",
-   "description": "武器の系統と能力値、強化段階から、追加ダメージの期待値と区分ごとの範囲を出します。"
+   "description": "武器の系統と能力値、強化段階から、追加ダメージの期待値と等級ごとの範囲を出します。自分の追加ダメージを入力すると等級も判定します。"
   },
   {
    "id": "calculator:eta",
