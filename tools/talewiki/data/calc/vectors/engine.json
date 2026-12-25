@@ -474,20 +474,6 @@
    "outputs": {}
   },
   {
-   "id": "blocked-calculator:weapon",
-   "rule_id": "calculator:weapon",
-   "inputs": {},
-   "status": "blocked",
-   "outputs": {}
-  },
-  {
-   "id": "blocked-calculator:damage",
-   "rule_id": "calculator:damage",
-   "inputs": {},
-   "status": "blocked",
-   "outputs": {}
-  },
-  {
    "id": "blocked-calculator:onekill",
    "rule_id": "calculator:onekill",
    "inputs": {},
@@ -1976,6 +1962,46 @@
    "status": "ok",
    "outputs": {
     "required_count": "2"
+   }
+  },
+  {
+   "id": "weapon-152",
+   "rule_id": "calculator:weapon",
+   "inputs": {
+    "stage": 12,
+    "series": 0,
+    "main_stat": 100,
+    "sub_stat": 50
+   },
+   "status": "ok",
+   "outputs": {
+    "expected_damage": "141013.32",
+    "min_damage": "100380",
+    "max_damage": "200760"
+   }
+  },
+  {
+   "id": "damage-153",
+   "rule_id": "calculator:damage",
+   "inputs": {
+    "power_percent": 500,
+    "critical_percent": 150
+   },
+   "status": "ok",
+   "outputs": {
+    "coefficient_percent": "750.00"
+   }
+  },
+  {
+   "id": "damage-154",
+   "rule_id": "calculator:damage",
+   "inputs": {
+    "power_percent": 333,
+    "critical_percent": 120
+   },
+   "status": "ok",
+   "outputs": {
+    "coefficient_percent": "399.60"
    }
   }
  ]

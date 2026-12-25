@@ -25,7 +25,7 @@ METHOD_FIELDS = {'type': (str, type(None)), 'parameter_refs': list,
                  'formula_refs': list, 'bindings': dict}
 METHODS = ('expectation', 'cumulative_probability', 'exclusive_draw',
            'uniform_range', 'discount', 'level_transition', 'table_lookup',
-           'linear_expression', 'buff_composition', 'encrypt_probability', 'inherit_count')
+           'linear_expression', 'buff_composition', 'encrypt_probability', 'inherit_count', 'declared_calculation')
 TYPES = ('integer', 'decimal', 'decimal_or_infinity', 'string', 'record', 'entity_key')
 
 
@@ -136,6 +136,7 @@ def validate_ready_method(method, rule, parameters):
         'linear_expression': {'terms': list, 'output': str},
         'inherit_count': {'kind': str, 'current_successes': str, 'enchant_total': str,
                           'target_level': str, 'enhancement_stage': str, 'output': str},
+        'declared_calculation': {'formula': str, 'inputs': dict, 'outputs': list, 'table': dict},
     }
     # Optional level-transition selectors (core dungeon category / class).
     if kind == 'level_transition':
@@ -237,7 +238,7 @@ def validate_ready_method(method, rule, parameters):
                             raise ValueError('invalid cost')
                 except (KeyError, TypeError, InvalidOperation, ValueError):
                     raise ValueError('calc rules: invalid per-attempt probability/cost') from None
-    elif kind not in ('encrypt_probability', 'exclusive_draw', 'buff_composition', 'linear_expression', 'inherit_count'):
+    elif kind not in ('encrypt_probability', 'exclusive_draw', 'buff_composition', 'linear_expression', 'inherit_count', 'declared_calculation'):
         raise ValueError('calc rules: ready method lacks a defined operand contract')
     outputs_by_name = {p['name']: p for p in rule['outputs']}
     if kind in ('cumulative_probability', 'expectation'):
@@ -269,10 +270,23 @@ def validate_ready_method(method, rule, parameters):
     if kind in ('cumulative_probability', 'expectation', 'level_transition'):
         if not any(p['condition'] == {'type': 'independent_constant_probability'} for p in rule['prerequisites']):
             raise ValueError('calc rules: missing independence prerequisite')
-    if kind in ('encrypt_probability', 'exclusive_draw', 'buff_composition', 'linear_expression', 'inherit_count'):
+    if kind in ('encrypt_probability', 'exclusive_draw', 'buff_composition', 'linear_expression', 'inherit_count', 'declared_calculation'):
         refs = method['parameter_refs']
         inputs = {p['name']: p for p in rule['inputs']}
-        if kind == 'inherit_count':
+        if kind == 'declared_calculation':
+            # Declared formulas interpret only the named formula with the
+            # bound inputs and the table carried in the rule itself. Tables
+            # rooted in Korean-version material stay in the rule scope as a
+            # display condition; they are not JP parameter sets.
+            if refs or method['formula_refs'] or bindings['formula'] not in (
+                    'weapon_damage', 'damage_coefficient', 'one_kill', 'redistribution',
+                    'hammer_reroll', 'relic_expectation', 'material_shortage'):
+                raise ValueError('calc rules: invalid declared calculation contract')
+            fields(bindings['inputs'], {name: str for name in bindings['inputs']}, 'declared inputs')
+            strings(bindings['outputs'], 'declared outputs')
+            if any(not v.startswith('input:') or v[6:] not in inputs for v in bindings['inputs'].values()):
+                raise ValueError('calc rules: unresolved declared input')
+        elif kind == 'inherit_count':
             if refs or method['formula_refs']:
                 raise ValueError('calc rules: invalid inherit contract')
             kind_port = inputs.get(bindings['kind'].removeprefix('input:'), {})
@@ -342,6 +356,8 @@ def validate_ready_method(method, rule, parameters):
     outputs = set(outputs_by_name)
     bound = set(bindings.get('outputs', [])) | set(bindings.get('cost_fields', {}))
     bound.update(bindings[k] for k in ('output', 'attempts_output') if k in bindings)
+    if kind == 'declared_calculation':
+        bound.update(bindings['outputs'])
     if not bound or bound - outputs:
         raise ValueError('calc rules: unresolved output binding')
     return bound
@@ -378,7 +394,7 @@ def read_rules(data_dir, root_dir):
             raise ValueError('calc rules: invalid blocked/chat state')
         if rule['confidence'] not in (*CONFIDENCE, None) \
                 or rule['status'] == 'blocked' and rule['confidence'] is not None \
-                or rule['assumption'] and rule['status'] != 'blocked':
+                or rule['assumption'] and rule['guidance'] != 'assumption_notice':
             raise ValueError('calc rules: unsupported confidence/assumption')
         if rule['guidance'] not in ('simulator', 'assumption_notice', 'korean_reference_notice') \
                 or rule['assumption'] and rule['guidance'] != 'assumption_notice':

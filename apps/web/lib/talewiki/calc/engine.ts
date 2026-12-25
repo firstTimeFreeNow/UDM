@@ -71,6 +71,8 @@ function rational(value: number | string): Rational {
 }
 function gcd(a: bigint, b: bigint): bigint { while (b !== ZERO) [a, b] = [b, a % b]; return a < ZERO ? -a : a; }
 function add(a: Rational, b: Rational): Rational { const n = a[0]*b[1]+b[0]*a[1], d=a[1]*b[1], g=gcd(n,d); return [n/g,d/g]; }
+function mul(a: Rational, b: Rational): Rational { const n=a[0]*b[0], d=a[1]*b[1], g=gcd(n,d); return [n/g,d/g]; }
+function floorRat(a: Rational): Rational { const q = a[0] >= ZERO ? a[0]/a[1] : -((-a[0]+a[1]-ONE)/a[1]); return [q, ONE]; }
 function format(value: Rational, digits: number): string {
   // Negative results are legitimate (e.g. a hit value below zero). Round the
   // magnitude half-up and reapply the sign, matching Go big.Rat.FloatString
@@ -128,7 +130,7 @@ function resolve(reference: unknown, inputs: Record<string, unknown>): number {
   if (!ref.startsWith("input:") || !Object.hasOwn(inputs, ref.slice(6))) throw Error("missing operand");
   return numeric(inputs[ref.slice(6)]);
 }
-const supported = new Set(["table_lookup", "level_transition", "cumulative_probability", "expectation", "encrypt_probability", "exclusive_draw", "buff_composition", "linear_expression", "inherit_count"]);
+const supported = new Set(["table_lookup", "level_transition", "cumulative_probability", "expectation", "encrypt_probability", "exclusive_draw", "buff_composition", "linear_expression", "inherit_count", "declared_calculation"]);
 const randomTrialMethods = new Set(["cumulative_probability", "expectation", "encrypt_probability", "exclusive_draw", "level_transition"]);
 type TrialSpec =
   | { kind: "bernoulli"; probability: Rational }
@@ -232,7 +234,7 @@ export function createCalculationEngine(document: CalculationDocument): Calculat
         else if (equipmentParameters.some(p => !Number.isSafeInteger(p!.values.equipment_level) || Number(p!.values.equipment_level) <= 0 || p!.values.equipment_level !== equipment.level)) reason = "equipment_level_unavailable";
         if (reason) { result.status = "blocked"; result.reasons = [reason]; return { result, spec }; }
       }
-      if (rule.assumption || !rule.methods.length || !rule.prerequisites.length) throw Error("unknown_premise");
+      if (!rule.methods.length || !rule.prerequisites.length) throw Error("unknown_premise");
       const outputs = new Map<string, Rational | Cumulative | Map<string, Rational> | "infinity">();
       for (const method of rule.methods) {
         if (!supported.has(method.type) || method.formula_refs.length) throw Error("unsupported_method");
@@ -281,6 +283,76 @@ export function createCalculationEngine(document: CalculationDocument): Calculat
             count = stage <= 8 ? 1 : stage <= 10 ? 2 : 3;
           } else throw Error("invalid_inherit_kind");
           outputs.set(text(b.output), [BigInt(count), ONE]);
+        } else if (method.type === "declared_calculation") {
+          if (method.parameter_refs.length) throw Error("invalid_declared");
+          const formula = text(b.formula), bound = object(b.inputs), table = object(b.table);
+          const names = b.outputs as string[];
+          const inp = (key: string) => rational(resolve(bound[key], inputs));
+          const num = (key: string) => resolve(bound[key], inputs);
+          const set = (i: number, v: Rational) => outputs.set(names[i], v);
+          if (formula === "damage_coefficient") {
+            set(0, mul(mul(inp("power_percent"), inp("critical_percent")), [ONE, BigInt(100)]));
+          } else if (formula === "weapon_damage") {
+            const series = (table.series as string[][])[num("series")];
+            const bands = (table.bands as Record<string, string[][]>)[String(num("stage"))];
+            if (!series || !bands) throw Error("invalid_weapon");
+            const correction = floorRat(add(mul(inp("main_stat"), rational(series[0])), mul(inp("sub_stat"), rational(series[1]))));
+            const apply = (mult: Rational) => { const v = floorRat(mul(correction, mult)); return v[0] % BigInt(2) !== ZERO ? [v[0]-ONE, ONE] as Rational : v; };
+            let expected: Rational = [ZERO, ONE];
+            for (const [prob, lo, hi] of bands) {
+              const mid = mul(add(rational(lo), rational(hi)), [ONE, BigInt(2)]);
+              expected = add(expected, mul(rational(prob), apply(mid)));
+            }
+            set(0, expected);
+            set(1, apply(rational(bands[bands.length-1][1])));
+            set(2, apply(rational(bands[0][2])));
+          } else if (formula === "one_kill") {
+            const perHit = num("mode") === 0 ? inp("eta_cap_per_hit") : inp("measured_per_hit");
+            const base = add(mul(perHit, inp("hits")), inp("weapon_additional"));
+            const total = add(base, floorRat(mul(base, mul(inp("correction_percent"), [ONE, BigInt(100)]))));
+            set(0, total);
+            set(1, total[0] * rational(num("enemy_hp"))[1] >= rational(num("enemy_hp"))[0] * total[1] ? [ONE, ONE] : [ZERO, ONE]);
+            const required = add(inp("enemy_hp"), mul(inp("weapon_additional"), [-ONE, ONE]));
+            set(2, mul(required, [ONE, BigInt(Math.max(1, num("hits")))]));
+          } else if (formula === "redistribution") {
+            const level = num("level");
+            let points = 0;
+            for (const [from, to, per] of table.intervals as number[][]) {
+              const hi = Math.min(level, to);
+              if (hi >= from) points += (hi - from + 1) * per;
+            }
+            const total = points + num("bonus_points");
+            set(0, [BigInt(total), ONE]);
+            set(1, [BigInt(total - num("allocated_points")), ONE]);
+          } else if (formula === "hammer_reroll") {
+            const current = num("current_value");
+            const bands = table.bands as Record<string, [number, string][]>;
+            const band = Object.entries(bands).find(([range]) => { const [lo, hi] = range.split("-").map(Number); return current >= lo && current <= hi; });
+            if (!band || current === 3) throw Error("hammer_value_unresolved");
+            let expected: Rational = [ZERO, ONE], increase: Rational = [ZERO, ONE];
+            for (const [value, prob] of band[1]) {
+              expected = add(expected, mul(rational(prob), [BigInt(value), ONE]));
+              if (value > current) increase = add(increase, rational(prob));
+            }
+            set(0, expected); set(1, increase);
+          } else if (formula === "relic_expectation") {
+            const remaining = Math.max(0, num("max_stat") - num("current_stat"));
+            const statRate = rational(text(table.stat_rate_mean));
+            if (num("kind") === 0) {
+              const base = inp("base_success_percent");
+              const success = base[0] === ZERO ? [ZERO, ONE] as Rational : add(base, rational(text(table.success_bonus_mean)));
+              const capped = success[0] * BigInt(100) > BigInt(100) * success[1] ? [BigInt(100), ONE] as Rational : success;
+              set(0, remaining > 0 ? mul(mul(capped, [ONE, BigInt(100)]), statRate) : [ZERO, ONE]);
+              set(1, capped);
+            } else {
+              set(0, remaining > 0 ? statRate : [ZERO, ONE]);
+              set(1, [BigInt(100), ONE]);
+            }
+          } else if (formula === "material_shortage") {
+            const required = num("required_count"), owned = num("owned_count");
+            set(0, [BigInt(Math.max(0, required - owned)), ONE]);
+            set(1, [BigInt(Math.max(0, owned - required)), ONE]);
+          } else throw Error("unknown_declared_formula");
         } else if (method.type === "encrypt_probability" || method.type === "exclusive_draw" || method.type === "buff_composition") {
           if (method.parameter_refs.length !== 1) throw Error("invalid_parameter_method");
           const parameter = parameters.get(method.parameter_refs[0])!;

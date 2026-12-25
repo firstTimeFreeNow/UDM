@@ -472,77 +472,271 @@
    ],
    "inputs": [
     {
-     "name": "weapon_family",
-     "type": "string",
-     "unit": "category",
-     "range": {
-      "min": null,
-      "max": null
-     },
-     "required": true,
-     "default": null,
-     "repeated": false,
-     "label": "武器系列"
-    },
-    {
      "name": "stage",
+     "label": "装備強化値（+12〜+15）",
      "type": "integer",
      "unit": "stage",
      "range": {
-      "min": null,
+      "min": 12,
+      "max": 15
+     },
+     "required": true,
+     "default": null,
+     "repeated": false
+    },
+    {
+     "name": "series",
+     "label": "武器系列（0=刺し主、1=物理複合、2=斬り主、3=魔法攻撃主、4=魔法斬り、5=魔法防御主）",
+     "type": "integer",
+     "unit": "mode",
+     "range": {
+      "min": 0,
+      "max": 5
+     },
+     "required": true,
+     "default": null,
+     "repeated": false
+    },
+    {
+     "name": "main_stat",
+     "label": "主ステータス値",
+     "type": "integer",
+     "unit": "points",
+     "range": {
+      "min": 0,
       "max": null
      },
      "required": true,
      "default": null,
-     "repeated": false,
-     "label": "段階"
+     "repeated": false
+    },
+    {
+     "name": "sub_stat",
+     "label": "副ステータス値",
+     "type": "integer",
+     "unit": "points",
+     "range": {
+      "min": 0,
+      "max": null
+     },
+     "required": true,
+     "default": null,
+     "repeated": false
     }
    ],
    "outputs": [
     {
-     "name": "damage_distribution",
-     "type": "record",
-     "unit": "damage",
-     "rounding": {
-      "mode": "unresolved",
-      "digits": null
-     },
-     "label": "ダメージ分布"
-    },
-    {
      "name": "expected_damage",
+     "label": "追加ダメージ期待値",
      "type": "decimal",
      "unit": "damage",
      "rounding": {
-      "mode": "unresolved",
-      "digits": null
-     },
-     "label": "期待ダメージ"
+      "mode": "half_up",
+      "digits": 2
+     }
+    },
+    {
+     "name": "min_damage",
+     "label": "追加ダメージ最小値",
+     "type": "decimal",
+     "unit": "damage",
+     "rounding": {
+      "mode": "half_up",
+      "digits": 0
+     }
+    },
+    {
+     "name": "max_damage",
+     "label": "追加ダメージ最大値",
+     "type": "decimal",
+     "unit": "damage",
+     "rounding": {
+      "mode": "half_up",
+      "digits": 0
+     }
     }
    ],
    "methods": [
     {
-     "type": "exclusive_draw",
+     "type": "declared_calculation",
      "parameter_refs": [],
      "formula_refs": [],
-     "bindings": {}
+     "bindings": {
+      "formula": "weapon_damage",
+      "inputs": {
+       "stage": "input:stage",
+       "series": "input:series",
+       "main_stat": "input:main_stat",
+       "sub_stat": "input:sub_stat"
+      },
+      "outputs": [
+       "expected_damage",
+       "min_damage",
+       "max_damage"
+      ],
+      "table": {
+       "series": [
+        [
+         "6.67",
+         "1.00"
+        ],
+        [
+         "4.55",
+         "4.55"
+        ],
+        [
+         "6.67",
+         "1.00"
+        ],
+        [
+         "6.95",
+         "1.05"
+        ],
+        [
+         "4.55",
+         "3.85"
+        ],
+        [
+         "7.70",
+         "0.70"
+        ]
+       ],
+       "bands": {
+        "12": [
+         [
+          "0.02",
+          "273",
+          "280"
+         ],
+         [
+          "0.10",
+          "238",
+          "272.8"
+         ],
+         [
+          "0.45",
+          "182",
+          "237.8"
+         ],
+         [
+          "0.38",
+          "154",
+          "181.8"
+         ],
+         [
+          "0.05",
+          "140",
+          "153.8"
+         ]
+        ],
+        "13": [
+         [
+          "0.02",
+          "452",
+          "460"
+         ],
+         [
+          "0.10",
+          "412",
+          "451.8"
+         ],
+         [
+          "0.45",
+          "346",
+          "411.8"
+         ],
+         [
+          "0.38",
+          "316",
+          "345.8"
+         ],
+         [
+          "0.05",
+          "300",
+          "315.8"
+         ]
+        ],
+        "14": [
+         [
+          "0.02",
+          "651",
+          "660"
+         ],
+         [
+          "0.10",
+          "606",
+          "650.8"
+         ],
+         [
+          "0.45",
+          "546",
+          "605.8"
+         ],
+         [
+          "0.38",
+          "498",
+          "545.8"
+         ],
+         [
+          "0.05",
+          "480",
+          "497.8"
+         ]
+        ],
+        "15": [
+         [
+          "0.02",
+          "870",
+          "880"
+         ],
+         [
+          "0.10",
+          "820",
+          "869.8"
+         ],
+         [
+          "0.45",
+          "740",
+          "819.8"
+         ],
+         [
+          "0.38",
+          "698",
+          "739.8"
+         ],
+         [
+          "0.05",
+          "680",
+          "697.8"
+         ]
+        ]
+       }
+      }
+     }
     }
    ],
-   "prerequisites": [],
-   "status": "blocked",
-   "blocked_reasons": [
-    "日本版Wikiの計算式・系列係数・倍率（crawl archive/originals/0240bb9ff56430c7f07be72e.utf8.html）は確認済み。区分境界・確率は韓国公式参考値として分離し、韓国定数÷5の換算モデルは推定として扱う。未接続は型付きパラメータ化とエンジン接続、ゲーム内サンプル照合である。"
+   "prerequisites": [
+    {
+     "id": "declared_definition",
+     "status": "required",
+     "description": "日本版Wikiの倍率（+12:140〜280、+13:300〜460、+14:480〜660、+15:680〜880）と系列別補正切り捨て→倍率を掛けて切り捨て→奇数なら1引く処理が基本。区分境界・確率（最上2%／上10%／中45%／下38%／最下5%）と系列係数は韓国版仕様を根拠とし、日本版同一性は未確認。日本版で確認済みの仕様とは区別して表示する。韓国定数を5で割る換算モデルは推定であり、日本版実測ではない。期待値は区分中央値で求める。ゲーム内サンプル照合は未実施。",
+     "condition": {
+      "type": "definition"
+     }
+    }
    ],
-   "confidence": null,
+   "status": "ready",
+   "blocked_reasons": [],
+   "confidence": "inferred",
    "assumption": false,
-   "scope": "韓国の分布・係数を日本版へ適用しない。",
+   "scope": "日本版Wikiの倍率（+12:140〜280、+13:300〜460、+14:480〜660、+15:680〜880）と系列別補正切り捨て→倍率を掛けて切り捨て→奇数なら1引く処理が基本。区分境界・確率（最上2%／上10%／中45%／下38%／最下5%）と系列係数は韓国版仕様を根拠とし、日本版同一性は未確認。日本版で確認済みの仕様とは区別して表示する。韓国定数を5で割る換算モデルは推定であり、日本版実測ではない。期待値は区分中央値で求める。ゲーム内サンプル照合は未実施。",
    "source": [
     {
      "type": "external",
      "ref": "https://talesdb.xyz/calculator/weapon/"
     }
    ],
-   "chat": "blocked",
+   "chat": "eligible_after_engine",
    "simulator_id": null,
    "random_trials": {
     "supported": false,
@@ -684,97 +878,84 @@
    ],
    "inputs": [
     {
-     "name": "character",
-     "type": "entity_key",
-     "unit": "stable_key",
+     "name": "power_percent",
+     "label": "スキル威力（%）",
+     "type": "decimal",
+     "unit": "percent",
      "range": {
-      "min": null,
+      "min": 0,
       "max": null
      },
      "required": true,
      "default": null,
-     "repeated": false,
-     "label": "キャラクター"
+     "repeated": false
     },
     {
-     "name": "skill",
-     "type": "string",
-     "unit": "name",
+     "name": "critical_percent",
+     "label": "クリティカル倍率（%）",
+     "type": "decimal",
+     "unit": "percent",
      "range": {
-      "min": null,
+      "min": 0,
       "max": null
      },
      "required": true,
      "default": null,
-     "repeated": false,
-     "label": "スキル"
-    },
-    {
-     "name": "dependency",
-     "type": "record",
-     "unit": "points",
-     "range": {
-      "min": null,
-      "max": null
-     },
-     "required": true,
-     "default": null,
-     "repeated": false,
-     "label": "依存ステータス"
-    },
-    {
-     "name": "target",
-     "type": "entity_key",
-     "unit": "stable_key",
-     "range": {
-      "min": null,
-      "max": null
-     },
-     "required": true,
-     "default": null,
-     "repeated": false,
-     "label": "対象"
+     "repeated": false
     }
    ],
    "outputs": [
     {
-     "name": "damage",
+     "name": "coefficient_percent",
+     "label": "係数（%）",
      "type": "decimal",
-     "unit": "damage",
+     "unit": "percent",
      "rounding": {
-      "mode": "unresolved",
-      "digits": null
-     },
-     "label": "ダメージ"
+      "mode": "half_up",
+      "digits": 2
+     }
     }
    ],
    "methods": [
     {
-     "type": null,
-     "parameter_refs": [
-      "jp:lucian-vortex"
-     ],
-     "formula_refs": [
-      "damage"
-     ],
-     "bindings": {}
+     "type": "declared_calculation",
+     "parameter_refs": [],
+     "formula_refs": [],
+     "bindings": {
+      "formula": "damage_coefficient",
+      "inputs": {
+       "power_percent": "input:power_percent",
+       "critical_percent": "input:critical_percent"
+      },
+      "outputs": [
+       "coefficient_percent"
+      ],
+      "table": {}
+     }
     }
    ],
-   "prerequisites": [],
-   "status": "blocked",
-   "blocked_reasons": [
-    "既存damage式（supplements/formulas）はあるが、変数A〜W等と入力（キャラクター・スキル・依存・対象）の対応、丸め位置、未確定事項が未解決。スキル性能（jp:lucian-vortex）だけでは与ダメージを確定できない。確認事項：変数ごとの入力源と対象側パラメータの取得方法を決めること。"
+   "prerequisites": [
+    {
+     "id": "declared_definition",
+     "status": "required",
+     "description": "係数（%）＝威力（%）×クリティカル倍率（%）÷100。打撃回数は含まない。係数の定義は韓国版仕様を根拠とし、日本版同一性は未確認。日本版で確認済みの仕様とは区別して表示する。与ダメージ本体は変数対応・丸め位置が未解決のため含めない。",
+     "condition": {
+      "type": "definition"
+     }
+    }
    ],
-   "confidence": null,
+   "status": "ready",
+   "blocked_reasons": [],
+   "confidence": "inferred",
    "assumption": false,
-   "scope": "既存damage式は参照のみ。係数は威力×クリティカル倍率であり打撃回数を含まない。",
+   "scope": "係数（%）＝威力（%）×クリティカル倍率（%）÷100。打撃回数は含まない。係数の定義は韓国版仕様を根拠とし、日本版同一性は未確認。日本版で確認済みの仕様とは区別して表示する。与ダメージ本体は変数対応・丸め位置が未解決のため含めない。",
    "source": [
     {
      "type": "external",
      "ref": "https://talesdb.xyz/calculator/damage/"
     }
    ],
-   "chat": "blocked",
+   "chat": "eligible_after_engine",
    "simulator_id": null,
    "random_trials": {
     "supported": false,

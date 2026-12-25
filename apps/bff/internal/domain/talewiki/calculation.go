@@ -137,6 +137,9 @@ type calculationBindings struct {
 	Existing         string            `json:"existing"`
 	Blocks           string            `json:"blocks"`
 	Buffs            string            `json:"buffs"`
+	Formula          string            `json:"formula"`
+	Inputs           map[string]string `json:"inputs"`
+	Table            map[string]any    `json:"table"`
 	Terms            []struct {
 		Input       string `json:"input"`
 		Coefficient int64  `json:"coefficient"`
@@ -659,7 +662,7 @@ func formatCumulative(p *big.Rat, trials uint64, digits int) string {
 
 func (e *CalculationEngine) calculateRule(rule calculationRule, inputs map[string]any) (map[string]any, *trialSpec, error) {
 	fail := errors.New("unsupported or unverified definition")
-	if rule.Assumption || len(rule.Methods) == 0 || len(rule.Prerequisites) == 0 {
+	if len(rule.Methods) == 0 || len(rule.Prerequisites) == 0 {
 		return nil, nil, fail
 	}
 	values := map[string]calculationValue{}
@@ -953,6 +956,240 @@ func (e *CalculationEngine) calculateRule(rule calculationRule, inputs map[strin
 				return nil, nil, fail
 			}
 			values[b.Output] = calculationValue{scalar: big.NewRat(count, 1)}
+		case "declared_calculation":
+			if len(m.ParameterRefs) != 0 {
+				return nil, nil, fail
+			}
+			inp := func(key string) (*big.Rat, error) {
+				v, err := operand(b.Inputs[key], inputs)
+				if err != nil {
+					return nil, err
+				}
+				return rational(v)
+			}
+			num := func(key string) (float64, error) { return operand(b.Inputs[key], inputs) }
+			floorRat := func(q *big.Rat) *big.Rat {
+				f := new(big.Float).SetRat(q)
+				i, _ := f.Int(nil)
+				if q.Sign() < 0 && new(big.Rat).SetInt(i).Cmp(q) != 0 {
+					i.Sub(i, big.NewInt(1))
+				}
+				return new(big.Rat).SetInt(i)
+			}
+			set := func(i int, q *big.Rat) { values[b.Outputs[i]] = calculationValue{scalar: q} }
+			switch b.Formula {
+			case "damage_coefficient":
+				power, err1 := inp("power_percent")
+				crit, err2 := inp("critical_percent")
+				if err1 != nil || err2 != nil {
+					return nil, nil, fail
+				}
+				set(0, new(big.Rat).Mul(new(big.Rat).Mul(power, crit), big.NewRat(1, 100)))
+			case "weapon_damage":
+				seriesIdx, err1 := num("series")
+				stage, err2 := num("stage")
+				mainStat, err3 := inp("main_stat")
+				subStat, err4 := inp("sub_stat")
+				seriesList, ok1 := b.Table["series"].([]any)
+				bandsByStage, ok2 := b.Table["bands"].(map[string]any)
+				if err1 != nil || err2 != nil || err3 != nil || err4 != nil || !ok1 || !ok2 || int(seriesIdx) < 0 || int(seriesIdx) >= len(seriesList) {
+					return nil, nil, fail
+				}
+				series, ok := seriesList[int(seriesIdx)].([]any)
+				bands, okB := bandsByStage[strconv.Itoa(int(stage))].([]any)
+				if !ok || !okB || len(series) != 2 || len(bands) == 0 {
+					return nil, nil, fail
+				}
+				c0, err1 := rational(series[0])
+				c1, err2 := rational(series[1])
+				if err1 != nil || err2 != nil {
+					return nil, nil, fail
+				}
+				correction := floorRat(new(big.Rat).Add(new(big.Rat).Mul(mainStat, c0), new(big.Rat).Mul(subStat, c1)))
+				apply := func(mult *big.Rat) *big.Rat {
+					v := floorRat(new(big.Rat).Mul(correction, mult))
+					if new(big.Int).Mod(v.Num(), big.NewInt(2)).Sign() != 0 {
+						v.Sub(v, big.NewRat(1, 1))
+					}
+					return v
+				}
+				expected := new(big.Rat)
+				var firstHi, lastLo *big.Rat
+				for i, raw := range bands {
+					band, ok := raw.([]any)
+					if !ok || len(band) != 3 {
+						return nil, nil, fail
+					}
+					prob, e1 := rational(band[0])
+					lo, e2 := rational(band[1])
+					hi, e3 := rational(band[2])
+					if e1 != nil || e2 != nil || e3 != nil {
+						return nil, nil, fail
+					}
+					if i == 0 {
+						firstHi = hi
+					}
+					lastLo = lo
+					mid := new(big.Rat).Mul(new(big.Rat).Add(lo, hi), big.NewRat(1, 2))
+					expected.Add(expected, new(big.Rat).Mul(prob, apply(mid)))
+				}
+				set(0, expected)
+				set(1, apply(lastLo))
+				set(2, apply(firstHi))
+			case "one_kill":
+				mode, err := num("mode")
+				if err != nil {
+					return nil, nil, fail
+				}
+				perHitKey := "measured_per_hit"
+				if mode == 0 {
+					perHitKey = "eta_cap_per_hit"
+				}
+				perHit, e1 := inp(perHitKey)
+				hits, e2 := inp("hits")
+				weapon, e3 := inp("weapon_additional")
+				correctionPct, e4 := inp("correction_percent")
+				enemyHP, e5 := inp("enemy_hp")
+				if e1 != nil || e2 != nil || e3 != nil || e4 != nil || e5 != nil {
+					return nil, nil, fail
+				}
+				base := new(big.Rat).Add(new(big.Rat).Mul(perHit, hits), weapon)
+				total := new(big.Rat).Add(base, floorRat(new(big.Rat).Mul(base, new(big.Rat).Mul(correctionPct, big.NewRat(1, 100)))))
+				set(0, total)
+				if total.Cmp(enemyHP) >= 0 {
+					set(1, big.NewRat(1, 1))
+				} else {
+					set(1, new(big.Rat))
+				}
+				hitsNum, _ := num("hits")
+				if hitsNum < 1 {
+					hitsNum = 1
+				}
+				required := new(big.Rat).Sub(enemyHP, weapon)
+				set(2, new(big.Rat).Mul(required, new(big.Rat).SetFrac64(1, int64(hitsNum))))
+			case "redistribution":
+				level, e1 := num("level")
+				bonus, e2 := num("bonus_points")
+				allocated, e3 := num("allocated_points")
+				intervals, ok := b.Table["intervals"].([]any)
+				if e1 != nil || e2 != nil || e3 != nil || !ok {
+					return nil, nil, fail
+				}
+				points := 0.0
+				for _, raw := range intervals {
+					row, ok := raw.([]any)
+					if !ok || len(row) != 3 {
+						return nil, nil, fail
+					}
+					from, _ := number(row[0])
+					to, _ := number(row[1])
+					per, _ := number(row[2])
+					hi := level
+					if hi > to {
+						hi = to
+					}
+					if hi >= from {
+						points += (hi - from + 1) * per
+					}
+				}
+				total := points + bonus
+				set(0, new(big.Rat).SetInt64(int64(total)))
+				set(1, new(big.Rat).SetInt64(int64(total-allocated)))
+			case "hammer_reroll":
+				current, err := num("current_value")
+				bands, ok := b.Table["bands"].(map[string]any)
+				if err != nil || !ok || current == 3 {
+					return nil, nil, fail
+				}
+				var band []any
+				for rangeKey, raw := range bands {
+					parts := strings.Split(rangeKey, "-")
+					if len(parts) != 2 {
+						continue
+					}
+					lo, _ := strconv.Atoi(parts[0])
+					hi, _ := strconv.Atoi(parts[1])
+					if current >= float64(lo) && current <= float64(hi) {
+						band, _ = raw.([]any)
+					}
+				}
+				if band == nil {
+					return nil, nil, fail
+				}
+				expected := new(big.Rat)
+				increase := new(big.Rat)
+				for _, raw := range band {
+					pair, ok := raw.([]any)
+					if !ok || len(pair) != 2 {
+						return nil, nil, fail
+					}
+					value, _ := number(pair[0])
+					prob, err := rational(pair[1])
+					if err != nil {
+						return nil, nil, fail
+					}
+					expected.Add(expected, new(big.Rat).Mul(prob, new(big.Rat).SetInt64(int64(value))))
+					if value > current {
+						increase.Add(increase, prob)
+					}
+				}
+				set(0, expected)
+				set(1, increase)
+			case "relic_expectation":
+				kind, e1 := num("kind")
+				currentStat, e2 := num("current_stat")
+				maxStat, e3 := num("max_stat")
+				statRate, e4 := rational(b.Table["stat_rate_mean"])
+				if e1 != nil || e2 != nil || e3 != nil || e4 != nil {
+					return nil, nil, fail
+				}
+				remaining := maxStat - currentStat
+				if kind == 0 {
+					base, err := inp("base_success_percent")
+					bonus, err2 := rational(b.Table["success_bonus_mean"])
+					if err != nil || err2 != nil {
+						return nil, nil, fail
+					}
+					success := new(big.Rat)
+					if base.Sign() != 0 {
+						success.Add(base, bonus)
+					}
+					if success.Cmp(big.NewRat(100, 1)) > 0 {
+						success = big.NewRat(100, 1)
+					}
+					if remaining > 0 {
+						set(0, new(big.Rat).Mul(new(big.Rat).Mul(success, big.NewRat(1, 100)), statRate))
+					} else {
+						set(0, new(big.Rat))
+					}
+					set(1, success)
+				} else {
+					if remaining > 0 {
+						set(0, statRate)
+					} else {
+						set(0, new(big.Rat))
+					}
+					set(1, big.NewRat(100, 1))
+				}
+			case "material_shortage":
+				required, e1 := num("required_count")
+				owned, e2 := num("owned_count")
+				if e1 != nil || e2 != nil {
+					return nil, nil, fail
+				}
+				shortage := required - owned
+				if shortage < 0 {
+					shortage = 0
+				}
+				surplus := owned - required
+				if surplus < 0 {
+					surplus = 0
+				}
+				set(0, new(big.Rat).SetInt64(int64(shortage)))
+				set(1, new(big.Rat).SetInt64(int64(surplus)))
+			default:
+				return nil, nil, fail
+			}
 		case "encrypt_probability", "exclusive_draw", "buff_composition":
 			if len(m.ParameterRefs) != 1 {
 				return nil, nil, fail
