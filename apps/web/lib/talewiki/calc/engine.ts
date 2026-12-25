@@ -403,42 +403,46 @@ export function createCalculationEngine(document: CalculationDocument): Calculat
             set(2, [BigInt(100 * kinds), BigInt(percent)]);
           } else if (formula === "encrypt_optimization") {
             const scrolls = table.scrolls as [number, string, number][];
-            const scroll = scrolls[num("scroll_kind")];
-            if (!scroll) throw Error("invalid_scroll_kind");
-            const [gain, rateText, consumable] = scroll;
-            const currentKind = num("current_scroll_kind");
-            // 呪文書の能力値種類は刺突・斬撃・硬化・魔力・抗魔の5種。
-            // 現在ついている種類（5=なし）が付ける種類と一致しない場合は
-            // 1部位・1補正の前提に合わないため計算しない。
-            const scrollStat = num("scroll_stat"), currentStat = num("current_scroll_stat");
-            if (scrollStat < 0 || scrollStat > 4 || currentStat < 0 || currentStat > 5 ||
-                (currentKind === 5) !== (currentStat === 5) ||
-                (currentStat !== 5 && currentStat !== scrollStat)) throw Error("scroll_stat_mismatch");
-            const stock = num("scroll_stock");
-            if (!Number.isSafeInteger(stock) || stock < 0) throw Error("invalid_scroll_stock");
-            const current = num("current_value"), target = num("target_value"), cap = num("cap_value");
-            if (current > cap) throw Error("current_over_cap");
-            const effectiveTarget = Math.min(target, cap); // 目標が装備の強化上限値を超える場合は上限到達までを出し、到達不可とする
+            // 1回のエンチャント上昇値は呪文書の種類と段階で決まる固定値であり、
+            // 任意の値を無限に上げられる前提にはしない。在庫・予算・期間は後追い。
+            // MRとINTのように異なる能力値の呪文書を組み合わせられるため、
+            // 種類が一致しないこと自体はエラーにしない。
+            const statPlan = (prefix: string) => {
+              const scroll = scrolls[num(prefix + "scroll_kind")];
+              if (!scroll) throw Error("invalid_scroll_kind");
+              const [gain, rateText, consumable] = scroll;
+              const currentKind = num(prefix + "current_scroll_kind");
+              const scrollStat = num(prefix + "scroll_stat"), currentStat = num(prefix + "current_scroll_stat");
+              if (scrollStat < 0 || scrollStat > 4 || currentStat < 0 || currentStat > 5 ||
+                  currentKind < 0 || currentKind > 5 ||
+                  (currentKind === 5) !== (currentStat === 5)) throw Error("scroll_stat_mismatch");
+              const current = num(prefix + "current_value"), target = num(prefix + "target_value"), cap = num(prefix + "cap_value");
+              if (current > cap) throw Error("current_over_cap");
+              const effectiveTarget = Math.min(target, cap);
+              const enchants = current >= effectiveTarget ? 0 : Math.ceil((effectiveTarget - current) / gain);
+              const reached = Math.min(cap, current + enchants * gain);
+              const trials = mul([BigInt(enchants), ONE], divRat([ONE, ONE], rational(rateText)));
+              const cost = consumable ? mul(trials, inp(prefix + "scroll_price")) : (enchants > 0 ? inp(prefix + "scroll_price") : [ZERO, ONE] as Rational);
+              const truncated = Math.max(0, current + enchants * gain - cap);
+              const lastMinGain = enchants === 0 ? 0 : Math.max(0, effectiveTarget - (current + (enchants - 1) * gain));
+              return {enchants, reached, trials, cost, truncated, lastMinGain, feasible: reached >= target ? 1 : 0};
+            };
+            const primary = statPlan("");
+            const secondEnabled = num("second_enabled");
+            if (secondEnabled !== 0 && secondEnabled !== 1) throw Error("invalid_second_enabled");
+            const second = secondEnabled === 1 ? statPlan("second_")
+              : {enchants: 0, reached: 0, trials: [ZERO, ONE] as Rational, cost: [ZERO, ONE] as Rational, truncated: 0, lastMinGain: 0, feasible: 1};
             const mixMax = 4; // 合成回数上限はどの装備でも4で固定
             if (num("mix_count") < 1 || num("mix_count") > mixMax) throw Error("invalid_mix_count");
-            const plan = (enchants: number) => {
-              let mix = num("mix_count"), needed = 0;
-              for (let i = 0; i < enchants; i++) {
-                if (mix >= mixMax) { if (mix < 2) throw Error("mix_count_floor"); mix--; needed++; }
-                mix++;
-              }
-              const reached = Math.min(cap, current + enchants * gain);
-              return {needed, used: needed, finalMix: mix, reached};
-            };
-            // 必要回数は上限で切り捨てた目標から直接求める。エンチャントは
-            // 無限にはできず、在庫を超える分は不足として到達不可にする。
-            const enchants = current >= effectiveTarget ? 0 : Math.ceil((effectiveTarget - current) / gain);
-            const withinStock = Math.min(enchants, stock);
-            const shortage = enchants - withinStock;
-            const {needed: increments, used, finalMix, reached} = plan(withinStock);
-            const feasible = reached >= target && shortage === 0 ? 1 : 0;
-            const scrollTrials = mul([BigInt(withinStock), ONE], divRat([ONE, ONE], rational(rateText)));
-            const scrollCost = consumable ? mul(scrollTrials, inp("scroll_price")) : (withinStock > 0 ? inp("scroll_price") : [ZERO, ONE] as Rational);
+            let mix = num("mix_count"), increments = 0;
+            for (let i = 0; i < primary.enchants + second.enchants; i++) {
+              if (mix >= mixMax) { mix--; increments++; }
+              mix++;
+            }
+            const finalMix = mix, used = increments;
+            const feasible = primary.feasible;
+            const scrollTrials = add(primary.trials, second.trials);
+            const scrollCost = add(primary.cost, second.cost);
             let bianuTrials: Rational = [ZERO, ONE];
             for (let i = 0; i < used; i++) {
               const step = Math.min(num("current_successes") + i, 12);
@@ -450,18 +454,18 @@ export function createCalculationEngine(document: CalculationDocument): Calculat
             const etaAvailable = num("eta_eligible") === 1 ? 1 : 0;
             const etaTrials: Rational = etaAvailable ? [BigInt(used * 100), ONE] : [ZERO, ONE];
             const etaSeed = etaAvailable ? mul(etaTrials, [BigInt(discountFee(num("eta_fee")) + Number(table.eta_scroll_seed)), ONE]) : [ZERO, ONE] as Rational;
-            const etaElso = etaAvailable ? mul(etaTrials, [BigInt(Number(table.eta_scroll_elso) + Math.ceil(discountFee(num("eta_fee")) * 3 / 20000)), ONE]) : [ZERO, ONE] as Rational; // planner: ELSO払いは手数料もELSO換算（切り上げ）して合算
+            const etaElso = etaAvailable ? mul(etaTrials, [BigInt(Number(table.eta_scroll_elso) + Math.ceil(discountFee(num("eta_fee")) * 3 / 20000)), ONE]) : [ZERO, ONE] as Rational;
             const recommended = used === 0 ? 0 : (!etaAvailable || bianuSeed[0] * etaSeed[1] <= etaSeed[0] * bianuSeed[1] ? 1 : 2);
             const seedDiff = etaAvailable ? add(bianuSeed, mul(etaSeed, [-ONE, ONE])) : [ZERO, ONE] as Rational;
-            set(0, [BigInt(enchants), ONE]); set(1, [BigInt(increments), ONE]); set(2, [BigInt(reached), ONE]);
+            set(0, [BigInt(primary.enchants), ONE]); set(1, [BigInt(increments), ONE]); set(2, [BigInt(primary.reached), ONE]);
             set(3, scrollTrials); set(4, scrollCost); set(5, bianuTrials); set(6, bianuSeed);
             set(7, [BigInt(etaAvailable), ONE]); set(8, etaTrials); set(9, etaSeed); set(10, etaElso);
             set(11, [BigInt(recommended), ONE]); set(12, seedDiff);
             set(13, [BigInt(finalMix), ONE]); set(14, [BigInt(feasible), ONE]);
-            const truncated = Math.max(0, current + enchants * gain - cap);
-            const lastMinGain = enchants === 0 ? 0 : Math.max(0, effectiveTarget - (current + (enchants - 1) * gain));
-            set(15, [BigInt(truncated), ONE]); set(16, [BigInt(lastMinGain), ONE]);
-            set(17, [BigInt(withinStock), ONE]); set(18, [BigInt(shortage), ONE]);
+            set(15, [BigInt(primary.truncated), ONE]); set(16, [BigInt(primary.lastMinGain), ONE]);
+            set(17, [BigInt(second.enchants), ONE]); set(18, [BigInt(second.reached), ONE]);
+            set(19, [BigInt(second.feasible), ONE]); set(20, [BigInt(second.truncated), ONE]);
+            set(21, [BigInt(second.lastMinGain), ONE]);
           } else if (formula === "equipment_materials") {
             const parameter = parameters.get(method.parameter_refs[0]);
             const recipes = parameter?.values.recipes as {name: string; materials: {name: string; quantity: number}[]}[] | undefined;

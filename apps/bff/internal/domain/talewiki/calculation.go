@@ -1315,78 +1315,99 @@ func (e *CalculationEngine) calculateRule(rule calculationRule, inputs map[strin
 				set(2, big.NewRat(int64(100*int(kinds)), int64(percent)))
 			case "encrypt_optimization":
 				scrolls, ok := b.Table["scrolls"].([]any)
-				kind, e0 := num("scroll_kind")
-				if !ok || e0 != nil || int(kind) < 0 || int(kind) >= len(scrolls) {
+				if !ok {
 					return nil, nil, fail
 				}
-				scroll, ok := scrolls[int(kind)].([]any)
-				if !ok || len(scroll) != 3 {
-					return nil, nil, fail
+				// 1回のエンチャント上昇値は呪文書の種類と段階で決まる固定値であり、
+				// 任意の値を無限に上げられる前提にはしない。在庫・予算・期間は後追い。
+				// MRとINTのように異なる能力値の呪文書を組み合わせられるため、
+				// 種類が一致しないこと自体はエラーにしない。
+				type statResult struct {
+					enchants, reached, truncated, lastMinGain, feasible int
+					trials, cost                                        *big.Rat
 				}
-				gain, _ := number(scroll[0])
-				rate, err := rational(scroll[1])
-				consumable, _ := number(scroll[2])
-				current, e1 := num("current_value")
-				target, e2 := num("target_value")
-				capValue, e3 := num("cap_value")
+				statPlan := func(prefix string) (statResult, bool) {
+					var r statResult
+					kind, e0 := num(prefix + "scroll_kind")
+					if e0 != nil || int(kind) < 0 || int(kind) >= len(scrolls) {
+						return r, false
+					}
+					scroll, ok := scrolls[int(kind)].([]any)
+					if !ok || len(scroll) != 3 {
+						return r, false
+					}
+					gain, _ := number(scroll[0])
+					rate, err := rational(scroll[1])
+					consumable, _ := number(scroll[2])
+					current, e1 := num(prefix + "current_value")
+					target, e2 := num(prefix + "target_value")
+					capValue, e3 := num(prefix + "cap_value")
+					price, e4 := inp(prefix + "scroll_price")
+					currentKind, e5 := num(prefix + "current_scroll_kind")
+					scrollStat, e6 := num(prefix + "scroll_stat")
+					currentStat, e7 := num(prefix + "current_scroll_stat")
+					if err != nil || e1 != nil || e2 != nil || e3 != nil || e4 != nil || e5 != nil || e6 != nil || e7 != nil || current > capValue || currentKind < 0 || currentKind > 5 || scrollStat < 0 || scrollStat > 4 || currentStat < 0 || currentStat > 5 || (currentKind == 5) != (currentStat == 5) {
+						return r, false
+					}
+					effectiveTarget := target
+					if effectiveTarget > capValue {
+						effectiveTarget = capValue
+					}
+					if current < effectiveTarget {
+						r.enchants = int(math.Ceil((effectiveTarget - current) / gain))
+					}
+					r.reached = int(math.Min(capValue, current+float64(r.enchants)*gain))
+					r.trials = new(big.Rat).Quo(big.NewRat(int64(r.enchants), 1), rate)
+					r.cost = new(big.Rat)
+					if consumable == 1 {
+						r.cost.Mul(r.trials, price)
+					} else if r.enchants > 0 {
+						r.cost.Set(price)
+					}
+					r.truncated = int(current) + r.enchants*int(gain) - int(capValue)
+					if r.truncated < 0 {
+						r.truncated = 0
+					}
+					if r.enchants > 0 {
+						r.lastMinGain = int(effectiveTarget) - (int(current) + (r.enchants-1)*int(gain))
+						if r.lastMinGain < 0 {
+							r.lastMinGain = 0
+						}
+					}
+					if r.reached >= int(target) {
+						r.feasible = 1
+					}
+					return r, true
+				}
+				primary, ok1 := statPlan("")
+				secondEnabled, eSecond := num("second_enabled")
+				second := statResult{trials: new(big.Rat), cost: new(big.Rat), feasible: 1}
+				ok2 := true
+				if secondEnabled == 1 {
+					second, ok2 = statPlan("second_")
+				}
 				mix, e4 := num("mix_count")
 				successes, e5 := num("current_successes")
 				etaEligible, e6 := num("eta_eligible")
 				bianuFeeRaw, e7 := num("bianu_fee")
 				discount, e8 := num("discount")
-				price, e9 := inp("scroll_price")
-				currentKind, e10 := num("current_scroll_kind")
-				// 呪文書の能力値種類は刺突・斬撃・硬化・魔力・抗魔の5種。
-				// 現在ついている種類（5=なし）が付ける種類と一致しない場合は
-				// 1部位・1補正の前提に合わないため計算しない。
-				scrollStat, e11 := num("scroll_stat")
-				currentStat, e12 := num("current_scroll_stat")
-				stock, e13 := num("scroll_stock")
 				mixMax := 4.0 // 合成回数上限はどの装備でも4で固定
-				if err != nil || e1 != nil || e2 != nil || e3 != nil || e4 != nil || e5 != nil || e6 != nil || e7 != nil || e8 != nil || e9 != nil || e10 != nil || e11 != nil || e12 != nil || e13 != nil || current > capValue || currentKind < 0 || currentKind > 5 || scrollStat < 0 || scrollStat > 4 || currentStat < 0 || currentStat > 5 || (currentKind == 5) != (currentStat == 5) || (currentStat != 5 && currentStat != scrollStat) || stock < 0 || stock != math.Trunc(stock) || mix < 1 || mix > mixMax {
+				if !ok1 || !ok2 || eSecond != nil || (secondEnabled != 0 && secondEnabled != 1) || e4 != nil || e5 != nil || e6 != nil || e7 != nil || e8 != nil || mix < 1 || mix > mixMax {
 					return nil, nil, fail
 				}
-				plan := func(enchants int) (needed, used, finalMix, reached int) {
-					mixNow := int(mix)
-					for i := 0; i < enchants; i++ {
-						if mixNow >= int(mixMax) {
-							mixNow--
-							needed++
-						}
-						mixNow++
+				mixNow := int(mix)
+				increments := 0
+				for i := 0; i < primary.enchants+second.enchants; i++ {
+					if mixNow >= int(mixMax) {
+						mixNow--
+						increments++
 					}
-					used = needed
-					finalMix = mixNow
-					reached = int(math.Min(capValue, current+float64(enchants)*gain))
-					return
+					mixNow++
 				}
-				effectiveTarget := target
-				if effectiveTarget > capValue {
-					effectiveTarget = capValue
-				}
-				// 必要回数は上限で切り捨てた目標から直接求める。エンチャントは
-				// 無限にはできず、在庫を超える分は不足として到達不可にする。
-				enchants := 0
-				if current < effectiveTarget {
-					enchants = int(math.Ceil((effectiveTarget - current) / gain))
-				}
-				withinStock := enchants
-				if int(stock) < withinStock {
-					withinStock = int(stock)
-				}
-				shortage := enchants - withinStock
-				increments, used, finalMix, reached := plan(withinStock)
-				feasible := 0
-				if reached >= int(target) && shortage == 0 {
-					feasible = 1
-				}
-				scrollTrials := new(big.Rat).Quo(big.NewRat(int64(withinStock), 1), rate)
-				scrollCost := new(big.Rat)
-				if consumable == 1 {
-					scrollCost.Mul(scrollTrials, price)
-				} else if withinStock > 0 {
-					scrollCost.Set(price)
-				}
+				used := increments
+				finalMix := mixNow
+				scrollTrials := new(big.Rat).Add(primary.trials, second.trials)
+				scrollCost := new(big.Rat).Add(primary.cost, second.cost)
 				bianuTrials := new(big.Rat)
 				for i := 0; i < used; i++ {
 					step := int(successes) + i
@@ -1435,9 +1456,9 @@ func (e *CalculationEngine) calculateRule(rule calculationRule, inputs map[strin
 				if etaAvailable == 1 {
 					seedDiff.Sub(bianuSeed, etaSeed)
 				}
-				set(0, big.NewRat(int64(enchants), 1))
+				set(0, big.NewRat(int64(primary.enchants), 1))
 				set(1, big.NewRat(int64(increments), 1))
-				set(2, big.NewRat(int64(reached), 1))
+				set(2, big.NewRat(int64(primary.reached), 1))
 				set(3, scrollTrials)
 				set(4, scrollCost)
 				set(5, bianuTrials)
@@ -1449,22 +1470,14 @@ func (e *CalculationEngine) calculateRule(rule calculationRule, inputs map[strin
 				set(11, big.NewRat(int64(recommended), 1))
 				set(12, seedDiff)
 				set(13, big.NewRat(int64(finalMix), 1))
-				set(14, big.NewRat(int64(feasible), 1))
-				truncated := int(current) + enchants*int(gain) - int(capValue)
-				if truncated < 0 {
-					truncated = 0
-				}
-				lastMinGain := 0
-				if enchants > 0 {
-					lastMinGain = int(effectiveTarget) - (int(current) + (enchants-1)*int(gain))
-					if lastMinGain < 0 {
-						lastMinGain = 0
-					}
-				}
-				set(15, big.NewRat(int64(truncated), 1))
-				set(16, big.NewRat(int64(lastMinGain), 1))
-				set(17, big.NewRat(int64(withinStock), 1))
-				set(18, big.NewRat(int64(shortage), 1))
+				set(14, big.NewRat(int64(primary.feasible), 1))
+				set(15, big.NewRat(int64(primary.truncated), 1))
+				set(16, big.NewRat(int64(primary.lastMinGain), 1))
+				set(17, big.NewRat(int64(second.enchants), 1))
+				set(18, big.NewRat(int64(second.reached), 1))
+				set(19, big.NewRat(int64(second.feasible), 1))
+				set(20, big.NewRat(int64(second.truncated), 1))
+				set(21, big.NewRat(int64(second.lastMinGain), 1))
 			case "equipment_materials":
 				if len(m.ParameterRefs) != 1 {
 					return nil, nil, fail
