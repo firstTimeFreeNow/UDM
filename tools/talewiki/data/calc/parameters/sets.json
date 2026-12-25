@@ -2343,6 +2343,50 @@
        }
       ],
       "applicability": "eta_level_required"
+     },
+     "ロードのインクリ": {
+      "rows": [
+       {
+        "stage": 0,
+        "probability": "0.21"
+       }
+      ],
+      "applicability": "enchantable_equipment",
+      "destruction_on_failure": true,
+      "protection_cap": 60
+     },
+     "加護のインクリ": {
+      "rows": [
+       {
+        "stage": 0,
+        "probability": "0.26"
+       }
+      ],
+      "applicability": "enchantable_equipment",
+      "destruction_on_failure": true,
+      "protection_cap": 50
+     },
+     "祝福のインクリ": {
+      "rows": [
+       {
+        "stage": 0,
+        "probability": "0.31"
+       }
+      ],
+      "applicability": "enchantable_equipment",
+      "destruction_on_failure": true,
+      "protection_cap": 40
+     },
+     "王室のインクリ": {
+      "rows": [
+       {
+        "stage": 0,
+        "probability": "0.36"
+       }
+      ],
+      "applicability": "enchantable_equipment",
+      "destruction_on_failure": true,
+      "protection_cap": 30
      }
     },
     "failure_behavior": "retain_level"
@@ -2361,6 +2405,12 @@
       "confirmed_at": "2026-12-25",
       "scope": "ビアヌは原文の12回以降0.010%を採用し、エタインクリは原文の1%・エタレベル条件を別規則として採用するというユーザー確認。旧共通減少式を置換する。"
      }
+    },
+    {
+     "type": "external",
+     "ref": "https://static.tales.nexon.com/Probability/Game/3",
+     "observed_at": "2026-12-25",
+     "note": "通常4方式の成功率と保護上限。韓国版で確認した仕様に基づく。日本版Wikiも同値を掲載。費用は未確認。"
     }
    ],
    "observed_at": "2026-11-04",

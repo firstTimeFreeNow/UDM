@@ -4,7 +4,7 @@
    "id": "probability-0-0",
    "rule_id": "term:cumulative-probability",
    "inputs": {
-    "probability": 0.0,
+    "probability": 0,
     "trial_count": 0
    },
    "status": "ok",
@@ -31,7 +31,7 @@
    "id": "probability-0-100",
    "rule_id": "term:cumulative-probability",
    "inputs": {
-    "probability": 0.0,
+    "probability": 0,
     "trial_count": 100
    },
    "status": "ok",
@@ -58,7 +58,7 @@
    "id": "probability-1-0",
    "rule_id": "term:cumulative-probability",
    "inputs": {
-    "probability": 1.0,
+    "probability": 1,
     "trial_count": 0
    },
    "status": "ok",
@@ -77,7 +77,7 @@
    "id": "probability-1-1",
    "rule_id": "term:cumulative-probability",
    "inputs": {
-    "probability": 1.0,
+    "probability": 1,
     "trial_count": 1
    },
    "status": "ok",
@@ -567,7 +567,7 @@
     "current_stage": 11,
     "target_stage": 13
    },
-   "status": "invalid_input",
+   "status": "blocked",
    "outputs": {}
   },
   {
@@ -2318,7 +2318,9 @@
     "expected_trials": "2222.22",
     "trials_for_50": "1540",
     "trials_for_90": "5116",
-    "trials_for_99": "10232"
+    "trials_for_99": "10232",
+    "destruction_probability": "0.000000",
+    "protection_cap": "0"
    }
   },
   {
@@ -2336,7 +2338,9 @@
     "expected_trials": "10000.00",
     "trials_for_50": "6932",
     "trials_for_90": "23025",
-    "trials_for_99": "46050"
+    "trials_for_99": "46050",
+    "destruction_probability": "0.000000",
+    "protection_cap": "0"
    }
   },
   {
@@ -2354,7 +2358,9 @@
     "expected_trials": "100.00",
     "trials_for_50": "69",
     "trials_for_90": "230",
-    "trials_for_99": "459"
+    "trials_for_99": "459",
+    "destruction_probability": "0.000000",
+    "protection_cap": "0"
    }
   },
   {
@@ -2372,7 +2378,10 @@
     "expected_trials": "72.99",
     "trials_for_50": "51",
     "trials_for_90": "167",
-    "trials_for_99": "334"
+    "trials_for_99": "334",
+    "expected_books": "72.99",
+    "expected_book_points": "6569",
+    "book_seed_price": "150000000"
    }
   },
   {
@@ -2727,7 +2736,9 @@
     "maintain_probability": "0.200000",
     "decrease_probability": "0.000000",
     "at_least_target_probability": "0.800000",
-    "expected_trials_to_target": "1"
+    "expected_trials_to_target": "1",
+    "required_hammers": "1",
+    "required_seed": "1000000"
    }
   },
   {
@@ -2743,7 +2754,9 @@
     "maintain_probability": "0.350000",
     "decrease_probability": "0.000000",
     "at_least_target_probability": "0.650000",
-    "expected_trials_to_target": "2"
+    "expected_trials_to_target": "2",
+    "required_hammers": "1",
+    "required_seed": "1000000"
    }
   },
   {
@@ -2763,7 +2776,10 @@
     "expected_trials": "55.47",
     "trials_for_50": "39",
     "trials_for_90": "127",
-    "trials_for_99": "254"
+    "trials_for_99": "254",
+    "expected_books": "55.47",
+    "expected_book_points": "4993",
+    "book_seed_price": "150000000"
    }
   },
   {
@@ -2783,7 +2799,11 @@
     "trials_for_50_specific": "7",
     "trials_for_90_specific": "21",
     "expected_trials_all": "0.00",
-    "expected_cost_all": "0"
+    "expected_cost_all": "0",
+    "trial_powder": "3",
+    "trial_seed": "3000000",
+    "evolution_material": "0",
+    "evolution_seed": "0"
    }
   },
   {
@@ -2803,7 +2823,11 @@
     "trials_for_50_specific": "14",
     "trials_for_90_specific": "45",
     "expected_trials_all": "0.00",
-    "expected_cost_all": "0"
+    "expected_cost_all": "0",
+    "trial_powder": "0",
+    "trial_seed": "0",
+    "evolution_material": "0",
+    "evolution_seed": "0"
    }
   },
   {
@@ -3888,7 +3912,10 @@
     "expected_trials": "2000.00",
     "trials_for_50": "1386",
     "trials_for_90": "4605",
-    "trials_for_99": "9209"
+    "trials_for_99": "9209",
+    "expected_books": "2000.00",
+    "expected_book_points": "180000",
+    "book_seed_price": "150000000"
    }
   },
   {
@@ -3905,7 +3932,9 @@
     "maintain_probability": "0.350000",
     "decrease_probability": "0.000000",
     "at_least_target_probability": "0.050000",
-    "expected_trials_to_target": "20"
+    "expected_trials_to_target": "20",
+    "required_hammers": "1",
+    "required_seed": "1000000"
    }
   },
   {
@@ -3927,7 +3956,11 @@
     "trials_for_50_specific": "8",
     "trials_for_90_specific": "26",
     "expected_trials_all": "46.15",
-    "expected_cost_all": "230769231"
+    "expected_cost_all": "230769231",
+    "trial_powder": "12",
+    "trial_seed": "16000000",
+    "evolution_material": "15",
+    "evolution_seed": "200000000"
    }
   },
   {
@@ -4018,6 +4051,152 @@
     "required_count": "4",
     "inherited_value": "70",
     "next_threshold_distance": "5"
+   }
+  },
+  {
+   "id": "encrypt-royal-protection",
+   "rule_id": "simulator:encrypt",
+   "inputs": {
+    "mode": 5,
+    "current_successes": 0,
+    "trial_count": 1,
+    "protection_scrolls": 30
+   },
+   "status": "ok",
+   "outputs": {
+    "success_probability": "0.360000",
+    "cumulative_probability": "0.360000",
+    "expected_trials": "2.78",
+    "trials_for_50": "2",
+    "trials_for_90": "6",
+    "trials_for_99": "11",
+    "destruction_probability": "0.448000",
+    "protection_cap": "30"
+   }
+  },
+  {
+   "id": "encrypt-lord-no-protection",
+   "rule_id": "simulator:encrypt",
+   "inputs": {
+    "mode": 2,
+    "current_successes": 0,
+    "trial_count": 1
+   },
+   "status": "ok",
+   "outputs": {
+    "success_probability": "0.210000",
+    "cumulative_probability": "0.210000",
+    "expected_trials": "4.76",
+    "trials_for_50": "3",
+    "trials_for_90": "10",
+    "trials_for_99": "20",
+    "destruction_probability": "0.790000",
+    "protection_cap": "60"
+   }
+  },
+  {
+   "id": "hammer-lock-3",
+   "rule_id": "simulator:hammer",
+   "inputs": {
+    "current_value": 5,
+    "target_value": 6,
+    "lock_count": 3
+   },
+   "status": "ok",
+   "outputs": {
+    "expected_value": "4.70",
+    "increase_probability": "0.000000",
+    "maintain_probability": "0.700000",
+    "decrease_probability": "0.300000",
+    "at_least_target_probability": "0.000000",
+    "expected_trials_to_target": {
+     "kind": "infinity"
+    },
+    "required_hammers": "2",
+    "required_seed": "4000000"
+   }
+  },
+  {
+   "id": "relic-shincho-cost",
+   "rule_id": "simulator:relic",
+   "inputs": {
+    "series": 0,
+    "stage": 5,
+    "difficulty": 5,
+    "remaining_kinds": 2,
+    "remaining_total": 10
+   },
+   "status": "ok",
+   "outputs": {
+    "success_percent": "20.00",
+    "expected_trials": "5.00",
+    "expected_trials_specific": "10.00",
+    "trials_for_50_specific": "7",
+    "trials_for_90_specific": "22",
+    "expected_trials_all": "50.00",
+    "expected_cost_all": "0",
+    "trial_powder": "12",
+    "trial_seed": "16000000",
+    "evolution_material": "15",
+    "evolution_seed": "200000000"
+   }
+  },
+  {
+   "id": "sienaaura-reset-seikan",
+   "rule_id": "simulator:sienaaura",
+   "inputs": {
+    "target_option": "攻撃力増加",
+    "existing_options": [],
+    "trial_count": 1,
+    "reset_kind": 1
+   },
+   "status": "ok",
+   "outputs": {
+    "appearance_probability": "0.013700",
+    "cumulative_probability": "0.013700",
+    "expected_trials": "72.99",
+    "trials_for_50": "51",
+    "trials_for_90": "167",
+    "trials_for_99": "334",
+    "expected_books": "72.99",
+    "expected_book_points": "14599",
+    "book_seed_price": "0"
+   }
+  },
+  {
+   "id": "enhance-6-7",
+   "rule_id": "simulator:enhance",
+   "inputs": {
+    "current_stage": 6,
+    "target_stage": 7
+   },
+   "status": "ok",
+   "outputs": {
+    "expected_trials": "14.29",
+    "expected_seed_cost": "0.00",
+    "expected_stones": "0.00",
+    "shortage_seed": "0",
+    "stage_count": "1",
+    "next_stage_probability_percent": "7.0000"
+   }
+  },
+  {
+   "id": "enhance-10-11-items",
+   "rule_id": "simulator:enhance",
+   "inputs": {
+    "current_stage": 10,
+    "target_stage": 11,
+    "luck_stones": 5,
+    "protection_tags": 5
+   },
+   "status": "ok",
+   "outputs": {
+    "expected_trials": "6810.16",
+    "expected_seed_cost": "0.00",
+    "expected_stones": "0.00",
+    "shortage_seed": "0",
+    "stage_count": "1",
+    "next_stage_probability_percent": "10.0000"
    }
   }
  ]

@@ -529,6 +529,10 @@ export function createCalculationEngine(document: CalculationDocument): Calculat
             }
             set(0, expected); set(1, increase); set(2, maintain); set(3, decrease); set(4, atLeast);
             set(5, atLeast[0] === ZERO ? "infinity" as unknown as Rational : [atLeast[1], atLeast[0]]);
+            const lockCount = inputs.lock_count === undefined ? 0 : num("lock_count");
+            if (!Number.isSafeInteger(lockCount) || lockCount < 0 || lockCount > 9) throw Error("invalid_lock_count");
+            set(6, [BigInt(Math.ceil((lockCount + 1) / 2)), ONE]);
+            set(7, [BigInt((lockCount + 1) * 1000000), ONE]);
           } else if (formula === "relic_success") {
             const seriesIndex = num("series") * 10 + num("stage");
             const diff = num("difficulty") - seriesIndex;
@@ -546,6 +550,9 @@ export function createCalculationEngine(document: CalculationDocument): Calculat
             set(5, expectedAll);
             const costPerTrial = inputs.cost_per_trial === undefined ? 0 : num("cost_per_trial");
             set(6, mul(expectedAll, [BigInt(costPerTrial), ONE]));
+            const costs = num("series") === 0 ? (table.shincho_costs as number[][])[num("stage") - 1] : [0, 0, 0, 0];
+            set(7, [BigInt(costs[0]), ONE]); set(8, [BigInt(costs[1]), ONE]);
+            set(9, [BigInt(costs[2]), ONE]); set(10, [BigInt(costs[3]), ONE]);
           } else if (formula === "encrypt_optimization") {
             const scrolls = table.scrolls as [number, string, number][];
             // 1回のエンチャント上昇値は呪文書の種類と段階で決まる固定値であり、
@@ -674,7 +681,7 @@ export function createCalculationEngine(document: CalculationDocument): Calculat
           const values = parameter.values;
           if (method.type === "encrypt_probability") {
             const modes = object(values.modes);
-            const modeNames = ["ビアヌのインクリ", "エタインクリ"];
+            const modeNames = ["ビアヌのインクリ", "エタインクリ", "ロードのインクリ", "加護のインクリ", "祝福のインクリ", "王室のインクリ"];
             const mode = modeNames[resolve(b.mode, inputs)];
             if (!mode) throw Error("invalid_mode");
             const modeData = object(modes[mode]);
@@ -691,10 +698,20 @@ export function createCalculationEngine(document: CalculationDocument): Calculat
             outputs.set(names[0], probability);
             outputs.set(names[1], {probability, trials});
             outputs.set(names[2], [probability[1], probability[0]]);
-            if (names.length === 6) {
+            if (names.length >= 6) {
               outputs.set(names[3], trialsFor(probability, 0.5));
               outputs.set(names[4], trialsFor(probability, 0.9));
               outputs.set(names[5], trialsFor(probability, 0.99));
+            }
+            if (names.length === 8) {
+              const cap = typeof modeData.protection_cap === "number" ? modeData.protection_cap : 0;
+              const scrolls = inputs.protection_scrolls === undefined ? 0 : numeric(inputs.protection_scrolls);
+              if (!Number.isSafeInteger(scrolls) || scrolls < 0) throw Error("invalid_protection_scrolls");
+              const destruction = modeData.destruction_on_failure === true
+                ? mul(add([ONE, ONE], mul(probability, [-ONE, ONE])), [BigInt(100 - Math.min(scrolls, cap)), BigInt(100)])
+                : [ZERO, ONE] as Rational;
+              outputs.set(names[6], destruction);
+              outputs.set(names[7], [BigInt(cap), ONE]);
             }
           } else if (method.type === "exclusive_draw") {
             const existing = inputs[text(b.existing).slice(6)] as string[];
@@ -726,10 +743,18 @@ export function createCalculationEngine(document: CalculationDocument): Calculat
             outputs.set(names[0], probability);
             outputs.set(names[1], {probability, trials});
             outputs.set(names[2], [probability[1], probability[0]]);
-            if (names.length === 6) {
+            if (names.length >= 6) {
               outputs.set(names[3], trialsFor(probability, 0.5));
               outputs.set(names[4], trialsFor(probability, 0.9));
               outputs.set(names[5], trialsFor(probability, 0.99));
+            }
+            if (names.length === 9) {
+              const resetKind = inputs.reset_kind === undefined ? 0 : numeric(inputs.reset_kind);
+              if (![0, 1].includes(resetKind)) throw Error("invalid_reset_kind");
+              const expectedBooks: Rational = [probability[1], probability[0]];
+              outputs.set(names[6], expectedBooks);
+              outputs.set(names[7], mul(expectedBooks, [BigInt(resetKind === 0 ? 90 : 200), ONE]));
+              outputs.set(names[8], [BigInt(resetKind === 0 ? 150000000 : 0), ONE]);
             }
           } else {
             const selected = inputs[text(b.buffs).slice(6)] as string[];
@@ -769,9 +794,10 @@ export function createCalculationEngine(document: CalculationDocument): Calculat
           const rows = values.rows as Record<string, unknown>[];
           if (!Array.isArray(rows) || !rows.length) throw Error("empty_table");
           const from = resolve(b.from, inputs), to = resolve(b.to, inputs);
-          if (from > to || from < numeric(rows[0].from) || to > numeric(rows.at(-1)!.to)) throw Error("uncovered_range");
-          const selected = rows.filter(r => numeric(r.from) >= from && numeric(r.to) <= to);
-          if (selected.length !== to-from || selected.some((r,i) => numeric(r.from) !== from+i || numeric(r.to) !== from+i+1)) throw Error("table_gap");
+          const lowEnhance = values.type === "equipment_enhancement" && to <= 11;
+          if (from > to || (!lowEnhance && (from < numeric(rows[0].from) || to > numeric(rows.at(-1)!.to)))) throw Error("uncovered_range");
+          const selected = lowEnhance ? [] : rows.filter(r => numeric(r.from) >= from && numeric(r.to) <= to);
+          if (!lowEnhance && (selected.length !== to-from || selected.some((r,i) => numeric(r.from) !== from+i || numeric(r.to) !== from+i+1))) throw Error("table_gap");
           if (method.type === "table_lookup") {
             if (values.type !== "eta_growth" || values.failure_behavior !== "not_applicable") throw Error("unknown_table");
             const aggregate = b.aggregate as string[];
@@ -805,6 +831,59 @@ export function createCalculationEngine(document: CalculationDocument): Calculat
               }
               outputs.set(extra[1], shortage);
             }
+          } else if (values.type === "equipment_enhancement" && to <= 11) {
+            // +0〜+11: 韓国版で確認した仕様に基づく成功率・下落モデル。
+            // 失敗時は+7以上でのみ下落し、幸運石は成功率+1%/個（最大5）、
+            // 札はペナルティ発生確率-10%/個（最大5）。
+            const basePercent = [100, 70, 50, 30, 20, 10, 7, 7, 5, 5, 5];
+            const dropTo = [0, 0, 0, 0, 0, 0, 0, 6, 6, 6, 0];
+            const luck = inputs.luck_stones === undefined ? 0 : numeric(inputs.luck_stones);
+            const tags = inputs.protection_tags === undefined ? 0 : numeric(inputs.protection_tags);
+            if (![luck, tags].every(v => Number.isSafeInteger(v) && v >= 0 && v <= 5)) throw Error("invalid_enhance_items");
+            const attempts = text(b.attempts_output);
+            let expected: Rational = [ZERO, ONE];
+            if (from < to) {
+              const n = to;
+              const matrix: Rational[][] = [], rhs: Rational[] = [];
+              for (let i = 0; i < n; i++) {
+                const row: Rational[] = Array.from({length: n}, () => [ZERO, ONE] as Rational);
+                const p: Rational = [BigInt(Math.min(100, basePercent[i] + luck)), BigInt(100)];
+                const fail = add([ONE, ONE], mul(p, [-ONE, ONE]));
+                row[i] = [ONE, ONE];
+                if (i + 1 < n) row[i + 1] = add(row[i + 1], mul(p, [-ONE, ONE]));
+                if (i >= 7) {
+                  const drop = mul(fail, [BigInt(10 - tags), BigInt(10)]);
+                  row[dropTo[i]] = add(row[dropTo[i]], mul(drop, [-ONE, ONE]));
+                  row[i] = add(row[i], mul(add(fail, mul(drop, [-ONE, ONE])), [-ONE, ONE]));
+                } else {
+                  row[i] = add(row[i], mul(fail, [-ONE, ONE]));
+                }
+                matrix.push(row); rhs.push([ONE, ONE]);
+              }
+              for (let c = 0; c < n; c++) {
+                let pivot = c;
+                while (pivot < n && matrix[pivot][c][0] === ZERO) pivot++;
+                if (pivot === n) throw Error("enhance_solve_failed");
+                [matrix[c], matrix[pivot]] = [matrix[pivot], matrix[c]];
+                [rhs[c], rhs[pivot]] = [rhs[pivot], rhs[c]];
+                for (let r2 = 0; r2 < n; r2++) {
+                  if (r2 === c || matrix[r2][c][0] === ZERO) continue;
+                  const factor = divRat(matrix[r2][c], matrix[c][c]);
+                  matrix[r2] = matrix[r2].map((v, j) => add(v, mul(factor, mul(matrix[c][j], [-ONE, ONE]))));
+                  rhs[r2] = add(rhs[r2], mul(factor, mul(rhs[c], [-ONE, ONE])));
+                }
+              }
+              expected = divRat(rhs[from], matrix[from][from]);
+            }
+            outputs.set(attempts, expected);
+            for (const name of Object.keys(object(b.cost_fields))) outputs.set(name, [ZERO, ONE]);
+            const extra = b.extra_outputs as string[] | undefined;
+            if (extra) {
+              outputs.set(extra[0], [ZERO, ONE]);
+              outputs.set(extra[1], [BigInt(to - from), ONE]);
+              outputs.set(extra[2], from < to ? [BigInt(Math.min(100, basePercent[from] + luck)), ONE] : [ZERO, ONE]);
+            }
+            recordSpec({ kind: "level_transition", probabilities: from < to ? [[BigInt(Math.min(100, basePercent[from] + luck)), BigInt(100)] as Rational] : [], expectedTrials: expected });
           } else {
             if (!["equipment_enhancement", "siena_amplification", "core_enhancement"].includes(String(values.type)) || values.failure_behavior !== "retain_level" || b.failure_behavior !== parameter.id + "#/values/failure_behavior" || b.consume_on_failure !== true || b.discount !== "none" || b.aggregate !== "sum_geometric_expectations") throw Error("unknown_transition");
             const costs = object(b.cost_fields), attempts = text(b.attempts_output);

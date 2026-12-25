@@ -1123,12 +1123,12 @@
      "unit": "mode",
      "range": {
       "min": 0,
-      "max": 1
+      "max": 5
      },
      "required": true,
      "default": null,
      "repeated": false,
-     "label": "インクリの種類"
+     "label": "インクリの種類（0=ビアヌ、1=エタ、2=ロード、3=加護、4=祝福、5=王室）"
     },
     {
      "name": "current_successes",
@@ -1155,6 +1155,19 @@
      "default": null,
      "repeated": false,
      "label": "試行回数"
+    },
+    {
+     "name": "protection_scrolls",
+     "label": "装備破壊保護呪文書の使用枚数（任意、通常方式のみ）",
+     "type": "integer",
+     "unit": "count",
+     "range": {
+      "min": 0,
+      "max": 60
+     },
+     "required": false,
+     "default": null,
+     "repeated": false
     }
    ],
    "outputs": [
@@ -1217,6 +1230,26 @@
       "mode": "half_up",
       "digits": 0
      }
+    },
+    {
+     "name": "destruction_probability",
+     "label": "1回で装備が破壊される確率",
+     "type": "decimal",
+     "unit": "probability",
+     "rounding": {
+      "mode": "half_up",
+      "digits": 6
+     }
+    },
+    {
+     "name": "protection_cap",
+     "label": "装備破壊保護呪文書の上限枚数",
+     "type": "integer",
+     "unit": "count",
+     "rounding": {
+      "mode": "half_up",
+      "digits": 0
+     }
     }
    ],
    "methods": [
@@ -1237,7 +1270,9 @@
        "expected_trials",
        "trials_for_50",
        "trials_for_90",
-       "trials_for_99"
+       "trials_for_99",
+       "destruction_probability",
+       "protection_cap"
       ]
      }
     }
@@ -1264,7 +1299,7 @@
    "blocked_reasons": [],
    "confidence": "observed",
    "assumption": false,
-   "scope": "ビアヌのインクリ（成功済み回数で確率変化、12回以降0.010%）とエタインクリ（1%、エタレベル必要装備）を分離した次回成功の確率・累積・期待試行回数。",
+   "scope": "ビアヌ（成功済み回数で確率変化、12回以降0.010%）、エタ（1%）、通常4方式（ロード21%・加護26%・祝福31%・王室36%。失敗時は装備破壊、保護呪文書で軽減）の成功確率・累積・期待試行回数と破壊確率。通常方式の費用は未確認のため出さない。",
    "source": [
     {
      "type": "external",
@@ -3777,6 +3812,46 @@
       "mode": "half_up",
       "digits": 0
      }
+    },
+    {
+     "name": "trial_powder",
+     "label": "1回試行の凝縮された神鳥の粉",
+     "type": "integer",
+     "unit": "items",
+     "rounding": {
+      "mode": "half_up",
+      "digits": 0
+     }
+    },
+    {
+     "name": "trial_seed",
+     "label": "1回試行のSEED",
+     "type": "integer",
+     "unit": "SEED",
+     "rounding": {
+      "mode": "half_up",
+      "digits": 0
+     }
+    },
+    {
+     "name": "evolution_material",
+     "label": "進化コスト表の神鳥の浄水",
+     "type": "integer",
+     "unit": "items",
+     "rounding": {
+      "mode": "half_up",
+      "digits": 0
+     }
+    },
+    {
+     "name": "evolution_seed",
+     "label": "進化コスト表のSEED",
+     "type": "integer",
+     "unit": "SEED",
+     "rounding": {
+      "mode": "half_up",
+      "digits": 0
+     }
     }
    ],
    "methods": [
@@ -3801,9 +3876,76 @@
        "trials_for_50_specific",
        "trials_for_90_specific",
        "expected_trials_all",
-       "expected_cost_all"
+       "expected_cost_all",
+       "trial_powder",
+       "trial_seed",
+       "evolution_material",
+       "evolution_seed"
       ],
-      "table": {}
+      "table": {
+       "shincho_costs": [
+        [
+         3,
+         3000000,
+         0,
+         0
+        ],
+        [
+         5,
+         9000000,
+         3,
+         140000000
+        ],
+        [
+         7,
+         15000000,
+         6,
+         160000000
+        ],
+        [
+         10,
+         15000000,
+         10,
+         160000000
+        ],
+        [
+         12,
+         16000000,
+         15,
+         200000000
+        ],
+        [
+         14,
+         16500000,
+         21,
+         220000000
+        ],
+        [
+         16,
+         17000000,
+         28,
+         240000000
+        ],
+        [
+         17,
+         17500000,
+         36,
+         260000000
+        ],
+        [
+         18,
+         18000000,
+         45,
+         280000000
+        ],
+        [
+         19,
+         18500000,
+         54,
+         300000000
+        ]
+       ]
+      }
      }
     }
    ],
@@ -3821,7 +3963,7 @@
    "blocked_reasons": [],
    "confidence": "inferred",
    "assumption": false,
-   "scope": "神鳥・ルナリアレリックの強化成功率と、能力値が上がるまでの期待試行回数。成功時はMAX未達の能力値から等確率で1つが+1される。韓国版で確認した仕様に基づく。",
+   "scope": "神鳥・ルナリアレリックの強化成功率と、能力値が上がるまでの期待試行回数。成功時はMAX未達の能力値から等確率で1つが+1される。韓国版で確認した仕様に基づく。 神鳥は試行・進化コスト表の値も出す。進化コストが1回分／累計かは未確定のため表の値として表示する。",
    "source": [
     {
      "type": "external",
@@ -3850,7 +3992,7 @@
      "type": "integer",
      "unit": "stage",
      "range": {
-      "min": 12,
+      "min": 0,
       "max": 15
      },
      "required": true,
@@ -3863,7 +4005,7 @@
      "type": "integer",
      "unit": "stage",
      "range": {
-      "min": 12,
+      "min": 0,
       "max": 15
      },
      "required": true,
@@ -3892,6 +4034,32 @@
      "range": {
       "min": 0,
       "max": null
+     },
+     "required": false,
+     "default": null,
+     "repeated": false
+    },
+    {
+     "name": "luck_stones",
+     "label": "強化幸運石の使用個数（任意、0〜5、+11まで）",
+     "type": "integer",
+     "unit": "count",
+     "range": {
+      "min": 0,
+      "max": 5
+     },
+     "required": false,
+     "default": null,
+     "repeated": false
+    },
+    {
+     "name": "protection_tags",
+     "label": "強化の札の使用個数（任意、0〜5、+7以上）",
+     "type": "integer",
+     "unit": "count",
+     "range": {
+      "min": 0,
+      "max": 5
      },
      "required": false,
      "default": null,
@@ -4016,7 +4184,7 @@
    "blocked_reasons": [],
    "confidence": "observed",
    "assumption": false,
-   "scope": "Lv310武器・鎧の+12から+15までの強化。+12以降は失敗しても強化値が下がらない。割引・所持SEEDを与えると不足分も出す。",
+   "scope": "装備強化。+12〜+15は失敗時段階維持で期待試行回数・SEED・強化石を出す。+0〜+11は韓国版で確認した仕様に基づく成功率・下落モデル（+7以上で失敗時下落、幸運石と札で軽減）で期待試行回数を出す。+11以下のSEED・強化石の段階別表は未確認のため0として出す。+11から+12への接続は未対応。",
    "source": [
     {
      "type": "external",
@@ -4297,6 +4465,19 @@
      "required": false,
      "default": null,
      "repeated": false
+    },
+    {
+     "name": "reset_kind",
+     "label": "再設定の書（0=還流の書・全スロット、1=精還の書・1スロット。任意）",
+     "type": "integer",
+     "unit": "mode",
+     "range": {
+      "min": 0,
+      "max": 1
+     },
+     "required": false,
+     "default": null,
+     "repeated": false
     }
    ],
    "outputs": [
@@ -4359,6 +4540,36 @@
       "mode": "half_up",
       "digits": 0
      }
+    },
+    {
+     "name": "expected_books",
+     "label": "期待消費冊数",
+     "type": "decimal",
+     "unit": "items",
+     "rounding": {
+      "mode": "half_up",
+      "digits": 2
+     }
+    },
+    {
+     "name": "expected_book_points",
+     "label": "期待消費NEXONポイント",
+     "type": "decimal",
+     "unit": "points",
+     "rounding": {
+      "mode": "half_up",
+      "digits": 0
+     }
+    },
+    {
+     "name": "book_seed_price",
+     "label": "書1冊のSEED価格（精還は未確認のため0）",
+     "type": "integer",
+     "unit": "SEED",
+     "rounding": {
+      "mode": "half_up",
+      "digits": 0
+     }
     }
    ],
    "methods": [
@@ -4379,7 +4590,10 @@
        "expected_trials",
        "trials_for_50",
        "trials_for_90",
-       "trials_for_99"
+       "trials_for_99",
+       "expected_books",
+       "expected_book_points",
+       "book_seed_price"
       ],
       "target_band": "input:target_band"
      }
@@ -4399,7 +4613,7 @@
    "blocked_reasons": [],
    "confidence": "observed",
    "assumption": false,
-   "scope": "シエナのオーラ追加オプション。対象種類・目標帯の出現確率・累積・期待試行回数と、50/90/99%到達に必要な試行回数。既存オプションがある場合は、除外された種類の表記確率合計で割り直す再設定確率の式を使う。帯内は整数刻み・等確率。韓国版で確認した仕様に基づく。回避率増加は公式表に値・確率がないため含めていない。",
+   "scope": "シエナのオーラ追加オプション。対象種類・目標帯の出現確率・累積・期待試行回数と、50/90/99%到達に必要な試行回数。既存オプションがある場合は、除外された種類の表記確率合計で割り直す再設定確率の式を使う。帯内は整数刻み・等確率。韓国版で確認した仕様に基づく。回避率増加は公式表に値・確率がないため含めていない。 還流の書（全スロット、90pt）と精還の書（1スロット、200pt）を区別し、期待消費冊数とポイントも出す。追加SEED費用は未確認のため出さない。",
    "source": [
     {
      "type": "external",
@@ -4442,6 +4656,19 @@
      "range": {
       "min": 1,
       "max": 10
+     },
+     "required": false,
+     "default": null,
+     "repeated": false
+    },
+    {
+     "name": "lock_count",
+     "label": "ロック（保護）するスロット数（任意、0〜9）",
+     "type": "integer",
+     "unit": "count",
+     "range": {
+      "min": 0,
+      "max": 9
      },
      "required": false,
      "default": null,
@@ -4508,6 +4735,26 @@
       "mode": "half_up",
       "digits": 0
      }
+    },
+    {
+     "name": "required_hammers",
+     "label": "必要なエイラのハンマー個数",
+     "type": "integer",
+     "unit": "items",
+     "rounding": {
+      "mode": "half_up",
+      "digits": 0
+     }
+    },
+    {
+     "name": "required_seed",
+     "label": "必要なSEED",
+     "type": "integer",
+     "unit": "SEED",
+     "rounding": {
+      "mode": "half_up",
+      "digits": 0
+     }
     }
    ],
    "methods": [
@@ -4519,7 +4766,8 @@
       "formula": "hammer_reroll",
       "inputs": {
        "current_value": "input:current_value",
-       "target_value": "input:target_value"
+       "target_value": "input:target_value",
+       "lock_count": "input:lock_count"
       },
       "outputs": [
        "expected_value",
@@ -4527,7 +4775,9 @@
        "maintain_probability",
        "decrease_probability",
        "at_least_target_probability",
-       "expected_trials_to_target"
+       "expected_trials_to_target",
+       "required_hammers",
+       "required_seed"
       ],
       "table": {
        "bands": {
@@ -4592,7 +4842,7 @@
    "blocked_reasons": [],
    "confidence": "inferred",
    "assumption": false,
-   "scope": "再抽選分布は韓国版で確認した仕様に基づく。攻撃系能力値は下帯1〜2／中帯4〜5／上帯6〜10で、値3は出現しない仕様のため対象外とする。目標値を与えると到達確率と期待試行回数も出す。",
+   "scope": "再抽選分布は韓国版で確認した仕様に基づく。攻撃系能力値は下帯1〜2／中帯4〜5／上帯6〜10で、値3は出現しない仕様のため対象外とする。目標値を与えると到達確率と期待試行回数も出す。 ロック数を与えると必要なハンマー個数とSEEDも出す。部位別分布は武器・盾とその他部位で異なり、その他部位の分布は未接続。",
    "source": [
     {
      "type": "external",
