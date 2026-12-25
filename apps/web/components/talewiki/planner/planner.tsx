@@ -484,7 +484,7 @@ export function Planner() {
           <div className="mb-2 text-xs font-medium tracking-widest text-emerald-700">
             EQUIPMENT PLANNER
           </div>
-          <h1 className="!text-xl">装備条件・強化計画</h1>
+          <h1 className="!text-xl">TalesNote 装備条件・強化計画</h1>
         </div>
         <select
           aria-label="表示する画面"
@@ -1594,6 +1594,9 @@ export function Planner() {
                 <summary className="cursor-pointer text-sm font-medium">
                   使用する呪文書・価格・所持数
                 </summary>
+                <p className="mt-2 text-xs text-muted-foreground">
+                  価格の既定値は相場観測に基づく初期値です（2026-12-25確認）。編集できますが、入力は必須ではありません。既定値のまま計算できます。
+                </p>
                 <div className="mt-3 overflow-x-auto">
                   <table className="planner-table">
                     <thead>
