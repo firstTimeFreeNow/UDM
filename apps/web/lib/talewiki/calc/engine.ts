@@ -514,6 +514,10 @@ export function createCalculationEngine(document: CalculationDocument): Calculat
             set(1, [BigInt(total - num("allocated_points")), ONE]);
             set(2, [BigInt(points), ONE]);
             set(3, [BigInt(Math.max(0, num("allocated_points") - total)), ONE]);
+            const typeChange = inputs.type_change === undefined ? 0 : num("type_change");
+            const useScroll = inputs.use_scroll === undefined ? 0 : num("use_scroll");
+            const costPoints = useScroll === 1 ? 50000 : level <= 309 ? 0 : typeChange === 1 ? 12493 : 9610;
+            set(4, [BigInt(costPoints), ONE]);
           } else if (formula === "hammer_reroll") {
             const current = num("current_value");
             const bands = table.bands as Record<string, [number, string][]>;
@@ -626,7 +630,7 @@ export function createCalculationEngine(document: CalculationDocument): Calculat
             set(24, recommended === 2 ? etaTotal : bianuTotal);
           } else if (formula === "equipment_materials") {
             const parameter = parameters.get(method.parameter_refs[0]);
-            const recipes = parameter?.values.recipes as {name: string; materials: {name: string; quantity: number}[]}[] | undefined;
+            const recipes = parameter?.values.recipes as {name: string; route_type?: string; materials: {name: string; quantity: number}[]}[] | undefined;
             const recipe = recipes?.find(r => r.name === inputs.recipe_name);
             if (!recipe) throw Error("unknown_recipe");
             const craftCount = inputs.craft_count === undefined ? 1 : num("craft_count");
@@ -636,6 +640,7 @@ export function createCalculationEngine(document: CalculationDocument): Calculat
             outputs.set(names[0], required);
             outputs.set(names[3], [BigInt(recipe.materials.length), ONE]);
             outputs.set(names[4], [BigInt(recipe.materials.reduce((sum, m) => sum + m.quantity * craftCount, 0)), ONE]);
+            outputs.set(names[5], [BigInt(recipe.route_type === "evolution" ? craftCount : 0), ONE]);
             if (num("calculation_kind") === 1) {
               const owned = new Map<string, number>();
               for (const entry of inputs.owned_materials as string[]) {

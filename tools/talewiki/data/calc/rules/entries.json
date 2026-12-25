@@ -114,6 +114,16 @@
       "mode": "half_up",
       "digits": 0
      }
+    },
+    {
+     "name": "pre_evolution_equipment_count",
+     "label": "必要な進化前装備の個数（進化レシピのみ）",
+     "type": "integer",
+     "unit": "items",
+     "rounding": {
+      "mode": "half_up",
+      "digits": 0
+     }
     }
    ],
    "methods": [
@@ -136,7 +146,8 @@
        "shortage_materials",
        "surplus_materials",
        "total_material_kinds",
-       "total_material_count"
+       "total_material_count",
+       "pre_evolution_equipment_count"
       ],
       "table": {}
      }
@@ -146,7 +157,7 @@
     {
      "id": "declared_definition",
      "status": "required",
-     "description": "装備進化・製作の必要材料表（111レシピ）から、レシピ名で必要材料を出し、所持材料を与えると不足材料を出す。ヘリア・フォシル作成、エンキリア作成とヘリア・ブラッドからのアップグレードを含む。インファーナルブレスレットはアクィルス盾進化の対象外のため進化レシピはない。ギャラクシーストーンとエーテルオーブの消費個数、SEED費用は資料で確定できず未収録（理由と確認方法は正データのunresolvedに記録）。",
+     "description": "装備進化・製作の必要材料表（111レシピ）から、レシピ名で必要材料を出し、所持材料を与えると不足材料を出す。進化レシピ（82件）は進化前装備が別途必要で、その個数を出す。代替ルートとしてエクリプス製作（偽・月の女王の軍の武具をアビス装備の代わりに使用）、セイクリッド製作（エクリプスの進化型ではなく独立製作）、継承の結晶体製作、エーテリアルチューブ製作、ヘリア・フォシル作成、エンキリア作成とヘリア・ブラッドからのアップグレードを含む。インファーナルブレスレットはアクィルス盾進化の対象外のため進化レシピはない。ギャラクシーストーンとエーテルオーブの消費個数、進化・製作のSEED費用は資料で確定できず未収録（理由と確認方法は正データのunresolvedに記録）。",
      "condition": {
       "type": "definition"
      }
@@ -156,7 +167,7 @@
    "blocked_reasons": [],
    "confidence": "inferred",
    "assumption": false,
-   "scope": "装備進化・製作の必要材料表（111レシピ）から、レシピ名で必要材料を出し、所持材料を与えると不足材料を出す。ヘリア・フォシル作成、エンキリア作成とヘリア・ブラッドからのアップグレードを含む。インファーナルブレスレットはアクィルス盾進化の対象外のため進化レシピはない。ギャラクシーストーンとエーテルオーブの消費個数、SEED費用は資料で確定できず未収録（理由と確認方法は正データのunresolvedに記録）。",
+   "scope": "装備進化・製作の必要材料表（111レシピ）から、レシピ名で必要材料を出し、所持材料を与えると不足材料を出す。進化レシピ（82件）は進化前装備が別途必要で、その個数を出す。代替ルートとしてエクリプス製作（偽・月の女王の軍の武具をアビス装備の代わりに使用）、セイクリッド製作（エクリプスの進化型ではなく独立製作）、継承の結晶体製作、エーテリアルチューブ製作、ヘリア・フォシル作成、エンキリア作成とヘリア・ブラッドからのアップグレードを含む。インファーナルブレスレットはアクィルス盾進化の対象外のため進化レシピはない。ギャラクシーストーンとエーテルオーブの消費個数、進化・製作のSEED費用は資料で確定できず未収録（理由と確認方法は正データのunresolvedに記録）。",
    "source": [
     {
      "type": "external",
@@ -3276,6 +3287,32 @@
      "required": true,
      "default": null,
      "repeated": false
+    },
+    {
+     "name": "type_change",
+     "label": "タイプ（スタイル）変更を含むか（任意、0=含まない、1=含む）",
+     "type": "integer",
+     "unit": "mode",
+     "range": {
+      "min": 0,
+      "max": 1
+     },
+     "required": false,
+     "default": null,
+     "repeated": false
+    },
+    {
+     "name": "use_scroll",
+     "label": "タイプ変更スクロールを使うか（任意、0=イセルダ直接、1=スクロール）",
+     "type": "integer",
+     "unit": "mode",
+     "range": {
+      "min": 0,
+      "max": 1
+     },
+     "required": false,
+     "default": null,
+     "repeated": false
     }
    ],
    "outputs": [
@@ -3318,6 +3355,16 @@
       "mode": "half_up",
       "digits": 0
      }
+    },
+    {
+     "name": "redistribution_cost_points",
+     "label": "再配分に必要なネニャフルポイント",
+     "type": "integer",
+     "unit": "points",
+     "rounding": {
+      "mode": "half_up",
+      "digits": 0
+     }
     }
    ],
    "methods": [
@@ -3330,13 +3377,16 @@
       "inputs": {
        "level": "input:level",
        "bonus_points": "input:bonus_points",
-       "allocated_points": "input:allocated_points"
+       "allocated_points": "input:allocated_points",
+       "type_change": "input:type_change",
+       "use_scroll": "input:use_scroll"
       },
       "outputs": [
        "total_points",
        "remaining_points",
        "level_points",
-       "over_allocated"
+       "over_allocated",
+       "redistribution_cost_points"
       ],
       "table": {
        "intervals": [
@@ -3399,7 +3449,7 @@
     {
      "id": "declared_definition",
      "status": "required",
-     "description": "レベルアップポイントは到達レベル区間ごとの表引き（Lv310までの合計2,288pt）にボーナスポイントを加える。区間表は韓国版で確認した仕様に基づく。再配分コストとボーナス算出式は含めず、ボーナスは入力で与える。",
+     "description": "レベルアップポイントは到達レベル区間ごとの表引き（Lv310までの合計2,288pt）にボーナスポイントを加える。区間表は韓国版で確認した仕様に基づく。実施費用はLv309以下はネニャフルのNPC「イセルダ」から無料（2024-10-23公式）、Lv310はイセルダ直接でステータス再配分9,610pt・タイプ（スタイル）変更込み12,493pt（Tale Wiki式Lv×31、タイプ変更込みは×1.3からの算出）、タイプ変更スクロール交換は50,000pt（公式確認済み、自動再配分用）。再配分判定は累計経験値を参照するとTale Wikiにあり、再配分途中でレベルが下がっても元のレベル基準で消費される。ボーナス算出式は含めず、ボーナスは入力で与える。",
      "condition": {
       "type": "definition"
      }
@@ -3409,11 +3459,19 @@
    "blocked_reasons": [],
    "confidence": "inferred",
    "assumption": false,
-   "scope": "レベルアップポイントは到達レベル区間ごとの表引き（Lv310までの合計2,288pt）にボーナスポイントを加える。区間表は韓国版で確認した仕様に基づく。再配分コストとボーナス算出式は含めず、ボーナスは入力で与える。",
+   "scope": "レベルアップポイントは到達レベル区間ごとの表引き（Lv310までの合計2,288pt）にボーナスポイントを加える。区間表は韓国版で確認した仕様に基づく。実施費用はLv309以下はネニャフルのNPC「イセルダ」から無料（2024-10-23公式）、Lv310はイセルダ直接でステータス再配分9,610pt・タイプ（スタイル）変更込み12,493pt（Tale Wiki式Lv×31、タイプ変更込みは×1.3からの算出）、タイプ変更スクロール交換は50,000pt（公式確認済み、自動再配分用）。再配分判定は累計経験値を参照するとTale Wikiにあり、再配分途中でレベルが下がっても元のレベル基準で消費される。ボーナス算出式は含めず、ボーナスは入力で与える。",
    "source": [
     {
      "type": "external",
      "ref": "https://talesdb.xyz/simulator/"
+    },
+    {
+     "type": "external",
+     "ref": "http://talesweaver.nexon.co.jp/notice/newest.aspx?no=153583&p=6"
+    },
+    {
+     "type": "external",
+     "ref": "https://talesweaver.nexon.co.jp/notice/notice.aspx?no=151629&p=15"
     }
    ],
    "chat": "eligible_after_engine",

@@ -1681,6 +1681,19 @@ func (e *CalculationEngine) calculateRule(rule calculationRule, inputs map[strin
 					over = 0
 				}
 				set(3, new(big.Rat).SetInt64(int64(over)))
+				typeChange, _ := num("type_change")
+				useScroll, _ := num("use_scroll")
+				costPoints := int64(0)
+				if useScroll == 1 {
+					costPoints = 50000
+				} else if level >= 310 {
+					if typeChange == 1 {
+						costPoints = 12493
+					} else {
+						costPoints = 9610
+					}
+				}
+				set(4, new(big.Rat).SetInt64(costPoints))
 			case "hammer_reroll":
 				current, err := num("current_value")
 				bands, ok := b.Table["bands"].(map[string]any)
@@ -1991,10 +2004,12 @@ func (e *CalculationEngine) calculateRule(rule calculationRule, inputs map[strin
 					return nil, nil, fail
 				}
 				var materials []any
+				routeType := ""
 				for _, raw := range recipes {
 					recipe, ok := raw.(map[string]any)
 					if ok && recipe["name"] == recipeName {
 						materials, _ = recipe["materials"].([]any)
+						routeType, _ = recipe["route_type"].(string)
 						break
 					}
 				}
@@ -2034,6 +2049,11 @@ func (e *CalculationEngine) calculateRule(rule calculationRule, inputs map[strin
 				values[b.Outputs[0]] = calculationValue{record: required}
 					values[b.Outputs[3]] = calculationValue{scalar: big.NewRat(int64(len(mats)), 1)}
 					values[b.Outputs[4]] = calculationValue{scalar: big.NewRat(totalCount, 1)}
+				preEvolution := int64(0)
+				if routeType == "evolution" {
+					preEvolution = craftCount
+				}
+				values[b.Outputs[5]] = calculationValue{scalar: big.NewRat(preEvolution, 1)}
 				kind, err := num("calculation_kind")
 				if err != nil {
 					return nil, nil, fail
