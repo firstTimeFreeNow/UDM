@@ -1312,7 +1312,7 @@ func (e *CalculationEngine) calculateRule(rule calculationRule, inputs map[strin
 					etaScrollElso, _ := number(b.Table["eta_scroll_elso"])
 					etaTrials.SetInt64(int64(used * 100))
 					etaSeed.Mul(etaTrials, big.NewRat(discountFee(etaFeeRaw)+int64(etaScrollSeed), 1))
-					etaElso.Mul(etaTrials, big.NewRat(int64(etaScrollElso), 1))
+					etaElso.Mul(etaTrials, big.NewRat(int64(etaScrollElso)+(discountFee(etaFeeRaw)*3+19999)/20000, 1))
 				}
 				recommended := 0
 				if used > 0 {

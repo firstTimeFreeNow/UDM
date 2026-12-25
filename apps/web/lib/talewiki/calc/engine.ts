@@ -400,7 +400,7 @@ export function createCalculationEngine(document: CalculationDocument): Calculat
             const etaAvailable = num("eta_eligible") === 1 ? 1 : 0;
             const etaTrials: Rational = etaAvailable ? [BigInt(used * 100), ONE] : [ZERO, ONE];
             const etaSeed = etaAvailable ? mul(etaTrials, [BigInt(discountFee(num("eta_fee")) + Number(table.eta_scroll_seed)), ONE]) : [ZERO, ONE] as Rational;
-            const etaElso = etaAvailable ? mul(etaTrials, [BigInt(Number(table.eta_scroll_elso)), ONE]) : [ZERO, ONE] as Rational;
+            const etaElso = etaAvailable ? mul(etaTrials, [BigInt(Number(table.eta_scroll_elso) + Math.ceil(discountFee(num("eta_fee")) * 3 / 20000)), ONE]) : [ZERO, ONE] as Rational; // planner: ELSO払いは手数料もELSO換算（切り上げ）して合算
             const recommended = used === 0 ? 0 : (!etaAvailable || bianuSeed[0] * etaSeed[1] <= etaSeed[0] * bianuSeed[1] ? 1 : 2);
             const seedDiff = etaAvailable ? add(bianuSeed, mul(etaSeed, [-ONE, ONE])) : [ZERO, ONE] as Rational;
             set(0, [BigInt(enchants), ONE]); set(1, [BigInt(increments), ONE]); set(2, [BigInt(reached), ONE]);
