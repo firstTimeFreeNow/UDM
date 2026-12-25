@@ -1863,7 +1863,7 @@
    "blocked_reasons": [],
    "confidence": "observed",
    "assumption": false,
-   "scope": "日本版カテゴリAの合成倍率のみ。分類ブロックはTale Wiki計算式まとめの読み。イベント等の他カテゴリは含めない。",
+   "scope": "日本版カテゴリAの合成倍率のみ。分類ブロックはTale Wiki計算式まとめの読みに、日本版Wiki・公式告知・クロール保存原文で確認できた表外バフを加えたもの。数値未確定・根拠のないバフは含めず、倍率直接入力とする。イベント等の他カテゴリは含めない。",
    "source": [
     {
      "type": "external",
@@ -1939,7 +1939,7 @@
    "blocked_reasons": [],
    "confidence": "observed",
    "assumption": false,
-   "scope": "日本版カテゴリAの合成倍率のみ。分類ブロックはTale Wiki計算式まとめの読み。イベント等の他カテゴリは含めない。",
+   "scope": "日本版カテゴリAの合成倍率のみ。分類ブロックはTale Wiki計算式まとめの読みに、日本版Wiki・公式告知・クロール保存原文で確認できた表外バフを加えたもの。数値未確定・根拠のないバフは含めず、倍率直接入力とする。イベント等の他カテゴリは含めない。",
    "source": [
     {
      "type": "external",

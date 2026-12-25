@@ -2369,6 +2369,35 @@
    },
    "status": "blocked",
    "outputs": {}
+  },
+  {
+   "id": "exp-buffs-expanded",
+   "rule_id": "calculator:exp",
+   "inputs": {
+    "buffs": [
+     "宝ケロバフ",
+     "リンクステータス「経験値獲得量増加」（最大）"
+    ]
+   },
+   "status": "ok",
+   "outputs": {
+    "multiplier": "6.5000"
+   }
+  },
+  {
+   "id": "rare-buffs-expanded",
+   "rule_id": "calculator:rare",
+   "inputs": {
+    "buffs": [
+     "幸運の紋章",
+     "幸運のお守り",
+     "(激)幸運の紋章"
+    ]
+   },
+   "status": "ok",
+   "outputs": {
+    "multiplier": "4.3000"
+   }
   }
  ]
 }

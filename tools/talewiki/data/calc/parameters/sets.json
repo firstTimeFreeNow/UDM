@@ -2649,6 +2649,108 @@
         "add_percent": 10
        }
       ]
+     },
+     {
+      "block": "E19",
+      "buffs": [
+       {
+        "name": "経験値増加（カードスキル・最大）",
+        "add_percent": 9
+       }
+      ]
+     },
+     {
+      "block": "E22",
+      "buffs": [
+       {
+        "name": "シオカンヘイムコアセット効果（3セット・進化無し）",
+        "add_percent": 3
+       },
+       {
+        "name": "シオカンヘイムコアセット効果（6セット・4進化）",
+        "add_percent": 100
+       }
+      ]
+     },
+     {
+      "block": "E23",
+      "buffs": [
+       {
+        "name": "研究（設計者の研究室・永続バフB・最大）",
+        "add_percent": 100
+       }
+      ]
+     },
+     {
+      "block": "E24",
+      "buffs": [
+       {
+        "name": "リンクステータス「経験値獲得量増加」（最大）",
+        "add_percent": 150
+       }
+      ]
+     },
+     {
+      "block": "E25",
+      "buffs": [
+       {
+        "name": "宝ケロバフ",
+        "add_percent": 400
+       }
+      ]
+     },
+     {
+      "block": "E26",
+      "buffs": [
+       {
+        "name": "プチ修練の石焼き芋",
+        "add_percent": 400
+       }
+      ]
+     },
+     {
+      "block": "E27",
+      "buffs": [
+       {
+        "name": "ルーンクリスタル（テイルズパス）",
+        "add_percent": 100
+       }
+      ]
+     },
+     {
+      "block": "E28",
+      "buffs": [
+       {
+        "name": "クラブSエフェクト（経験値）",
+        "add_percent": 100
+       }
+      ]
+     },
+     {
+      "block": "E29",
+      "buffs": [
+       {
+        "name": "ゼリッピの結晶（経験）",
+        "add_percent": 100
+       }
+      ]
+     },
+     {
+      "block": "E30",
+      "buffs": [
+       {
+        "name": "名誉の証（さざ波）",
+        "add_percent": 50
+       },
+       {
+        "name": "名誉の証（超加速）",
+        "add_percent": 150
+       },
+       {
+        "name": "バーニングラッシュマスター",
+        "add_percent": 30
+       }
+      ]
      }
     ],
     "failure_behavior": "not_applicable"
@@ -2659,7 +2761,7 @@
      "original_region": "jp",
      "input": "data",
      "path": "calc/parameters/buffs.json",
-     "sha256": "daaf98eb4aa5436c5623b86f1473b7d86cc3c7abcfe195f885662f0595ef332b",
+     "sha256": "11199d7c5e9a159a35e6339b340a8846cb29f20bbfd47264d96956f90ef852f6",
      "url": "https://talewiki.com/?%B7%D7%BB%BB%BC%B0%A4%DE%A4%C8%A4%E1",
      "snapshot": "2026-12-25"
     }
@@ -2821,6 +2923,26 @@
        {
         "name": "維持する者",
         "add_percent": 50
+       },
+       {
+        "name": "ルーンの絆",
+        "add_percent": 50
+       },
+       {
+        "name": "ルーンの絆Ⅱ",
+        "add_percent": 50
+       },
+       {
+        "name": "ルーンの絆Ⅲ",
+        "add_percent": 50
+       },
+       {
+        "name": "ルーンの絆Ⅳ",
+        "add_percent": 80
+       },
+       {
+        "name": "ルーンの絆Ⅴ",
+        "add_percent": 100
        }
       ]
      },
@@ -2863,6 +2985,78 @@
         "add_percent": 50
        }
       ]
+     },
+     {
+      "block": "R15",
+      "buffs": [
+       {
+        "name": "発掘のルーン（最大）",
+        "add_percent": 40
+       }
+      ]
+     },
+     {
+      "block": "R16",
+      "buffs": [
+       {
+        "name": "女神の微笑（カードスキル・最大）",
+        "add_percent": 20
+       }
+      ]
+     },
+     {
+      "block": "R18",
+      "buffs": [
+       {
+        "name": "幸運のお守り",
+        "add_percent": 30
+       }
+      ]
+     },
+     {
+      "block": "R19",
+      "buffs": [
+       {
+        "name": "(激)幸運の紋章",
+        "add_percent": 200
+       }
+      ]
+     },
+     {
+      "block": "R20",
+      "buffs": [
+       {
+        "name": "[新学期]ネニャフルのお守り",
+        "add_percent": 100
+       }
+      ]
+     },
+     {
+      "block": "R21",
+      "buffs": [
+       {
+        "name": "幸運のいちご",
+        "add_percent": 400
+       }
+      ]
+     },
+     {
+      "block": "R22",
+      "buffs": [
+       {
+        "name": "クラブSエフェクト（レア）",
+        "add_percent": 30
+       }
+      ]
+     },
+     {
+      "block": "R23",
+      "buffs": [
+       {
+        "name": "フラワーゼリッピの結晶（レアドロップ）",
+        "add_percent": 100
+       }
+      ]
      }
     ],
     "failure_behavior": "not_applicable"
@@ -2873,7 +3067,7 @@
      "original_region": "jp",
      "input": "data",
      "path": "calc/parameters/buffs.json",
-     "sha256": "daaf98eb4aa5436c5623b86f1473b7d86cc3c7abcfe195f885662f0595ef332b",
+     "sha256": "11199d7c5e9a159a35e6339b340a8846cb29f20bbfd47264d96956f90ef852f6",
      "url": "https://talewiki.com/?%B7%D7%BB%BB%BC%B0%A4%DE%A4%C8%A4%E1",
      "snapshot": "2026-12-25"
     }
