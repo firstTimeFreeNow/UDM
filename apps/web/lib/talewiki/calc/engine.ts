@@ -386,6 +386,21 @@ export function createCalculationEngine(document: CalculationDocument): Calculat
               const hits = num("hits");
               const total = add(mul(perHit, [BigInt(hits), ONE]), [BigInt(Math.floor(num("weapon_additional_total") / hits) * hits), ONE]);
               set(1, perHit); set(2, total);
+              set(3, mul(mul(inp("power_percent"), inp("critical_percent")), [BigInt(hits), BigInt(100)]));
+              const noncrit = f[0] === ZERO ? perHit : floorRat(divRat(per, f));
+              set(4, noncrit);
+              const critRate = inputs.critical_rate_percent === undefined ? [BigInt(100), ONE] as Rational : inp("critical_rate_percent");
+              const weaponAdd = Math.floor(num("weapon_additional_total") / hits) * hits;
+              const noncritTotal = add(mul(noncrit, [BigInt(hits), ONE]), [BigInt(weaponAdd), ONE]);
+              set(5, add(noncritTotal, mul(divRat(critRate, [BigInt(100), ONE]), add(total, mul(noncritTotal, [-ONE, ONE])))));
+              const targetTotal = inputs.target_total_damage === undefined ? 0 : num("target_total_damage");
+              const denom = mul(mul(d, f), mul(iMul, mul(hMul, mul(mul(inp("other_multiplier_percent"), [ONE, BigInt(100)]), mul([BigInt(100 + buff.attack), BigInt(100)] as Rational, [BigInt(100 + buff.final), BigInt(100)] as Rational)))));
+              const neededBase = targetTotal <= weaponAdd || denom[0] === ZERO ? [ZERO, ONE] as Rational
+                : divRat([BigInt(targetTotal - weaponAdd), BigInt(hits)], denom);
+              const needed = targetTotal === 0 ? [ZERO, ONE] as Rational : add(neededBase, [BigInt(num("defense")), ONE]);
+              set(6, [needed[0] / needed[1] + (needed[0] % needed[1] === ZERO ? ZERO : ONE), ONE]);
+            } else {
+              set(3, mul(mul(inp("power_percent"), inp("critical_percent")), [ONE, BigInt(100)]));
             }
           } else if (formula === "weapon_damage") {
             const series = (table.series as string[][])[num("series")];
@@ -439,6 +454,11 @@ export function createCalculationEngine(document: CalculationDocument): Calculat
             set(1, total[0] * rational(num("enemy_hp"))[1] >= rational(num("enemy_hp"))[0] * total[1] ? [ONE, ONE] : [ZERO, ONE]);
             const required = add(inp("enemy_hp"), mul(inp("weapon_additional"), [-ONE, ONE]));
             set(2, mul(required, [ONE, BigInt(Math.max(1, num("hits")))]));
+            const hp = inp("enemy_hp");
+            const diff = add(total, mul(hp, [-ONE, ONE]));
+            set(3, diff[0] < ZERO ? mul(diff, [-ONE, ONE]) : [ZERO, ONE]);
+            set(4, hp[0] === ZERO ? [ZERO, ONE] : mul(divRat(diff, hp), [BigInt(100), ONE]));
+            set(5, base[0] === ZERO ? [ZERO, ONE] : mul(add(divRat(hp, base), [-ONE, ONE]), [BigInt(100), ONE]));
           } else if (formula === "redistribution") {
             const level = num("level");
             let points = 0;
@@ -553,9 +573,13 @@ export function createCalculationEngine(document: CalculationDocument): Calculat
             const recipes = parameter?.values.recipes as {name: string; materials: {name: string; quantity: number}[]}[] | undefined;
             const recipe = recipes?.find(r => r.name === inputs.recipe_name);
             if (!recipe) throw Error("unknown_recipe");
+            const craftCount = inputs.craft_count === undefined ? 1 : num("craft_count");
+            if (!Number.isSafeInteger(craftCount) || craftCount < 1) throw Error("invalid_craft_count");
             const required = new Map<string, Rational>();
-            for (const m of recipe.materials) required.set(m.name, [BigInt(m.quantity), ONE]);
+            for (const m of recipe.materials) required.set(m.name, [BigInt(m.quantity * craftCount), ONE]);
             outputs.set(names[0], required);
+            outputs.set(names[3], [BigInt(recipe.materials.length), ONE]);
+            outputs.set(names[4], [BigInt(recipe.materials.reduce((sum, m) => sum + m.quantity * craftCount, 0)), ONE]);
             if (num("calculation_kind") === 1) {
               const owned = new Map<string, number>();
               for (const entry of inputs.owned_materials as string[]) {
@@ -564,18 +588,33 @@ export function createCalculationEngine(document: CalculationDocument): Calculat
                 owned.set(name, Number(qty));
               }
               const shortage = new Map<string, Rational>();
-              for (const m of recipe.materials) shortage.set(m.name, [BigInt(Math.max(0, m.quantity - (owned.get(m.name) || 0))), ONE]);
+              const surplus = new Map<string, Rational>();
+              for (const m of recipe.materials) {
+                shortage.set(m.name, [BigInt(Math.max(0, m.quantity * craftCount - (owned.get(m.name) || 0))), ONE]);
+                surplus.set(m.name, [BigInt(Math.max(0, (owned.get(m.name) || 0) - m.quantity * craftCount)), ONE]);
+              }
               outputs.set(names[1], shortage);
+              outputs.set(names[2], surplus);
             }
           } else if (formula === "hit_value") {
-            set(0, add(inp("final_dex"), inp("hit_correction")));
+            const opt = (key: string, fallback = 0) => inputs[key] === undefined ? fallback : num(key);
+            const skill = inputs.skill_hit === undefined ? 0 : num("skill_hit") + 15;
+            const inner = num("final_dex") + num("hit_correction") + skill
+              + opt("dependency_bonus") - opt("dependency_penalty") + opt("hit_p_increase");
+            const ratio = opt("hit_ratio_percent", 100);
+            const hitP = Math.floor(inner * ratio / 100) + opt("random_option");
+            set(0, [BigInt(hitP), ONE]);
             if (Object.hasOwn(inputs, "enemy_agi_total")) {
               const agi = num("enemy_agi_total");
               if (!Number.isSafeInteger(agi) || agi < 0) throw Error("invalid_agi");
-              // 回避P = floor(15 + AGI合計 × 1.2), 必中命中P = 回避P + 100
-              const evasion = Math.floor((150 + agi * 12) / 10);
+              // 回避P = floor(15 + AGI合計 × 1.2 + 回避補正), 必中命中P = 回避P + 100
+              const evasion = Math.floor((150 + agi * 12) / 10) + opt("enemy_evasion_correction");
               set(1, [BigInt(evasion), ONE]);
               set(2, [BigInt(evasion + 100), ONE]);
+              set(3, [BigInt(hitP - evasion), ONE]);
+              const shortfall = Math.max(0, evasion + 100 - hitP);
+              set(4, [BigInt(shortfall), ONE]);
+              set(5, [BigInt(ratio > 0 ? Math.ceil(shortfall * 100 / ratio) : shortfall), ONE]);
             }
           } else if (formula === "material_shortage") {
             const required = num("required_count"), owned = num("owned_count");
@@ -662,7 +701,18 @@ export function createCalculationEngine(document: CalculationDocument): Calculat
               total += found[0].buff.add_percent;
               if (!Number.isSafeInteger(total)) throw Error("invalid_buff_percent");
             }
-            outputs.set(text(b.output), [BigInt(100 + total), BigInt(100)]);
+            const categoryA: Rational = [BigInt(100 + total), BigInt(100)];
+            outputs.set(text(b.output), categoryA);
+            const extra = b.extra_outputs as string[] | undefined;
+            if (extra) {
+              const other = inputs.other_category_multiplier_percent === undefined
+                ? [ONE, ONE] as Rational : mul(rational(inputs.other_category_multiplier_percent as number), [ONE, BigInt(100)]);
+              const totalMultiplier = mul(categoryA, other);
+              outputs.set(extra[0], totalMultiplier);
+              const baseAmount = inputs.base_amount === undefined ? [ZERO, ONE] as Rational : rational(inputs.base_amount as number);
+              outputs.set(extra[1], mul(baseAmount, totalMultiplier));
+              outputs.set(extra[2], [BigInt(selected.length), ONE]);
+            }
           }
         } else {
           if (method.parameter_refs.length !== 1) throw Error("invalid_table");
@@ -688,6 +738,26 @@ export function createCalculationEngine(document: CalculationDocument): Calculat
             }
             // Preserve the material record's type for the zero-length interval.
             if (!selected.length) for (const port of rule.outputs) if (port.type === "record") outputs.set(port.name, new Map());
+            const extra = b.extra_outputs as string[] | undefined;
+            if (extra) {
+              const seedTotal = outputs.get("seed_cost") as Rational;
+              const ownedSeed = inputs.owned_seed === undefined ? 0 : numeric(inputs.owned_seed);
+              const shortageSeed = add(seedTotal, [BigInt(-ownedSeed), ONE]);
+              outputs.set(extra[0], shortageSeed[0] < ZERO ? [ZERO, ONE] : shortageSeed);
+              const owned = new Map<string, number>();
+              for (const entry of (inputs.owned_materials as string[] | undefined) || []) {
+                const [name, qty] = entry.split("=");
+                if (!name || !/^\d+$/.test(qty || "")) throw Error("invalid_owned");
+                owned.set(name, Number(qty));
+              }
+              const materials = outputs.get("materials") as Map<string, Rational>;
+              const shortage = new Map<string, Rational>();
+              for (const [name, qty] of materials) {
+                const need = Number(qty[0] / qty[1]);
+                shortage.set(name, [BigInt(Math.max(0, need - (owned.get(name) || 0))), ONE]);
+              }
+              outputs.set(extra[1], shortage);
+            }
           } else {
             if (!["equipment_enhancement", "siena_amplification", "core_enhancement"].includes(String(values.type)) || values.failure_behavior !== "retain_level" || b.failure_behavior !== parameter.id + "#/values/failure_behavior" || b.consume_on_failure !== true || b.discount !== "none" || b.aggregate !== "sum_geometric_expectations") throw Error("unknown_transition");
             const costs = object(b.cost_fields), attempts = text(b.attempts_output);

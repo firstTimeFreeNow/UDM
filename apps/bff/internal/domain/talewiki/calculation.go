@@ -125,6 +125,10 @@ type calculationBindings struct {
 	CostPerTrial     string            `json:"cost_per_trial"`
 	Budget           string            `json:"budget"`
 	TargetBand       string            `json:"target_band"`
+	OwnedSeed        string            `json:"owned_seed"`
+	OwnedMaterials   string            `json:"owned_materials"`
+	OtherCategory    string            `json:"other_category_multiplier_percent"`
+	BaseAmount       string            `json:"base_amount"`
 	FailureBehavior  string            `json:"failure_behavior"`
 	ProbabilityField string            `json:"probability_field"`
 	CostFields       map[string]string `json:"cost_fields"`
@@ -909,6 +913,41 @@ func (e *CalculationEngine) calculateRule(rule calculationRule, inputs map[strin
 						}
 					}
 				}
+				if len(b.ExtraOutputs) == 2 {
+					ownedSeed, _ := operand(b.OwnedSeed, inputs)
+					shortageSeed := new(big.Rat).Sub(values["seed_cost"].scalar, new(big.Rat).SetInt64(int64(ownedSeed)))
+					if shortageSeed.Sign() < 0 {
+						shortageSeed = new(big.Rat)
+					}
+					values[b.ExtraOutputs[0]] = calculationValue{scalar: shortageSeed}
+					owned := map[string]int64{}
+					if entries, ok := inputs["owned_materials"].([]any); ok {
+						for _, raw := range entries {
+							entry, ok := raw.(string)
+							if !ok {
+								return nil, nil, fail
+							}
+							parts := strings.Split(entry, "=")
+							if len(parts) != 2 {
+								return nil, nil, fail
+							}
+							qty, err := strconv.ParseInt(parts[1], 10, 64)
+							if err != nil || qty < 0 {
+								return nil, nil, fail
+							}
+							owned[parts[0]] = qty
+						}
+					}
+					shortage := map[string]*big.Rat{}
+					for name, qty := range values["materials"].record {
+						diff := qty.Num().Int64() - owned[name]
+						if diff < 0 {
+							diff = 0
+						}
+						shortage[name] = big.NewRat(diff, 1)
+					}
+					values[b.ExtraOutputs[1]] = calculationValue{record: shortage}
+				}
 			} else {
 				var aggregate string
 				if (parameter.Values["type"] != "equipment_enhancement" && parameter.Values["type"] != "siena_amplification" && parameter.Values["type"] != "core_enhancement") || parameter.Values["failure_behavior"] != "retain_level" || b.FailureBehavior != parameter.ID+"#/values/failure_behavior" || !b.ConsumeOnFailure || b.Discount != "none" || json.Unmarshal(b.Aggregate, &aggregate) != nil || aggregate != "sum_geometric_expectations" {
@@ -1183,6 +1222,43 @@ func (e *CalculationEngine) calculateRule(rule calculationRule, inputs map[strin
 					total := new(big.Rat).Add(new(big.Rat).Mul(perHit, big.NewRat(int64(hits), 1)), big.NewRat(int64(int(weapon)/int(hits)*int(hits)), 1))
 					set(1, perHit)
 					set(2, total)
+					set(3, new(big.Rat).Mul(new(big.Rat).Mul(power, crit), big.NewRat(int64(hits), 100)))
+					noncrit := perHit
+					if f.Sign() != 0 {
+						noncrit = floorRat(new(big.Rat).Quo(per, f))
+					}
+					set(4, noncrit)
+					critRate := big.NewRat(100, 1)
+					if v, err := inp("critical_rate_percent"); err == nil {
+						critRate = v
+					}
+					weaponAdd := int64(int(weapon) / int(hits) * int(hits))
+					noncritTotal := new(big.Rat).Add(new(big.Rat).Mul(noncrit, big.NewRat(int64(hits), 1)), big.NewRat(weaponAdd, 1))
+					set(5, new(big.Rat).Add(noncritTotal, new(big.Rat).Mul(new(big.Rat).Quo(critRate, big.NewRat(100, 1)), new(big.Rat).Sub(total, noncritTotal))))
+					targetTotal, _ := num("target_total_damage")
+					denom := new(big.Rat).Mul(d, f)
+					denom.Mul(denom, big.NewRat(int64(100000+elem*625), 100000))
+					denom.Mul(denom, new(big.Rat).Mul(other, big.NewRat(1, 100)))
+					denom.Mul(denom, big.NewRat(100+buffAttack, 100))
+					denom.Mul(denom, big.NewRat(100+buffFinal, 100))
+					if combo == 1 {
+						denom.Mul(denom, big.NewRat(115, 100))
+					}
+					neededBase := new(big.Rat)
+					if int64(targetTotal) > weaponAdd && denom.Sign() != 0 {
+						neededBase = new(big.Rat).Quo(big.NewRat(int64(targetTotal)-weaponAdd, int64(hits)), denom)
+					}
+					needed := new(big.Rat)
+					if targetTotal != 0 {
+						needed.Add(neededBase, big.NewRat(int64(defense), 1))
+					}
+					ceil := new(big.Int).Quo(needed.Num(), needed.Denom())
+					if new(big.Int).Rem(needed.Num(), needed.Denom()).Sign() != 0 {
+						ceil.Add(ceil, big.NewInt(1))
+					}
+					set(6, new(big.Rat).SetInt(ceil))
+				} else {
+					set(3, new(big.Rat).Mul(new(big.Rat).Mul(power, crit), big.NewRat(1, 100)))
 				}
 			}
 			case "weapon_damage":
@@ -1327,6 +1403,22 @@ func (e *CalculationEngine) calculateRule(rule calculationRule, inputs map[strin
 				}
 				required := new(big.Rat).Sub(enemyHP, weapon)
 				set(2, new(big.Rat).Mul(required, new(big.Rat).SetFrac64(1, int64(hitsNum))))
+				diff := new(big.Rat).Sub(total, enemyHP)
+				if diff.Sign() < 0 {
+					set(3, new(big.Rat).Neg(diff))
+				} else {
+					set(3, new(big.Rat))
+				}
+				if enemyHP.Sign() == 0 {
+					set(4, new(big.Rat))
+				} else {
+					set(4, new(big.Rat).Mul(new(big.Rat).Quo(diff, enemyHP), big.NewRat(100, 1)))
+				}
+				if base.Sign() == 0 {
+					set(5, new(big.Rat))
+				} else {
+					set(5, new(big.Rat).Mul(new(big.Rat).Sub(new(big.Rat).Quo(enemyHP, base), big.NewRat(1, 1)), big.NewRat(100, 1)))
+				}
 			case "redistribution":
 				level, e1 := num("level")
 				bonus, e2 := num("bonus_points")
@@ -1658,10 +1750,23 @@ func (e *CalculationEngine) calculateRule(rule calculationRule, inputs map[strin
 					if name == "" || err != nil || !qty.IsInt() {
 						return nil, nil, fail
 					}
-					required[name] = qty
-					mats = append(mats, mat{name, qty.Num().Int64()})
+						mats = append(mats, mat{name, qty.Num().Int64()})
+					}
+					craftCount := int64(1)
+					if v, err := num("craft_count"); err == nil {
+						craftCount = int64(v)
+					}
+					if craftCount < 1 {
+						return nil, nil, fail
+					}
+					totalCount := int64(0)
+					for _, m := range mats {
+						required[m.name] = big.NewRat(m.qty*craftCount, 1)
+						totalCount += m.qty * craftCount
 				}
 				values[b.Outputs[0]] = calculationValue{record: required}
+					values[b.Outputs[3]] = calculationValue{scalar: big.NewRat(int64(len(mats)), 1)}
+					values[b.Outputs[4]] = calculationValue{scalar: big.NewRat(totalCount, 1)}
 				kind, err := num("calculation_kind")
 				if err != nil {
 					return nil, nil, fail
@@ -1688,31 +1793,62 @@ func (e *CalculationEngine) calculateRule(rule calculationRule, inputs map[strin
 						owned[parts[0]] = qty
 					}
 					shortage := map[string]*big.Rat{}
+					surplus := map[string]*big.Rat{}
 					for _, m := range mats {
-						diff := m.qty - owned[m.name]
+						diff := m.qty*craftCount - owned[m.name]
 						if diff < 0 {
 							diff = 0
 						}
 						shortage[m.name] = big.NewRat(diff, 1)
+						extra := owned[m.name] - m.qty*craftCount
+						if extra < 0 {
+							extra = 0
+						}
+						surplus[m.name] = big.NewRat(extra, 1)
 					}
 					values[b.Outputs[1]] = calculationValue{record: shortage}
+					values[b.Outputs[2]] = calculationValue{record: surplus}
 				}
 			case "hit_value":
-				dex, e1 := inp("final_dex")
-				correction, e2 := inp("hit_correction")
+				dex, e1 := num("final_dex")
+				correction, e2 := num("hit_correction")
 				if e1 != nil || e2 != nil {
 					return nil, nil, fail
 				}
-				set(0, new(big.Rat).Add(dex, correction))
+				opt := func(key string, fallback float64) float64 {
+					if v, err := num(key); err == nil {
+						return v
+					}
+					return fallback
+				}
+				skill := 0.0
+				if _, present := inputs["skill_hit"]; present {
+					skill = opt("skill_hit", 0) + 15
+				}
+				inner := dex + correction + skill + opt("dependency_bonus", 0) - opt("dependency_penalty", 0) + opt("hit_p_increase", 0)
+				ratio := opt("hit_ratio_percent", 100)
+				hitP := int64(math.Floor(inner*ratio/100)) + int64(opt("random_option", 0))
+				set(0, big.NewRat(hitP, 1))
 				if _, present := inputs["enemy_agi_total"]; present {
 					agi, err := num("enemy_agi_total")
 					if err != nil || agi < 0 || agi != math.Trunc(agi) {
 						return nil, nil, fail
 					}
-					// 回避P = floor(15 + AGI合計 × 1.2), 必中命中P = 回避P + 100
-					evasion := int64(150+int64(agi)*12) / 10
+					// 回避P = floor(15 + AGI合計 × 1.2 + 回避補正), 必中命中P = 回避P + 100
+					evasion := int64(150+int64(agi)*12)/10 + int64(opt("enemy_evasion_correction", 0))
 					set(1, big.NewRat(evasion, 1))
 					set(2, big.NewRat(evasion+100, 1))
+					set(3, big.NewRat(hitP-evasion, 1))
+					shortfall := evasion + 100 - hitP
+					if shortfall < 0 {
+						shortfall = 0
+					}
+					set(4, big.NewRat(shortfall, 1))
+					dexShortfall := shortfall
+					if ratio > 0 {
+						dexShortfall = int64(math.Ceil(float64(shortfall) * 100 / ratio))
+					}
+					set(5, big.NewRat(dexShortfall, 1))
 				}
 			case "material_shortage":
 				required, e1 := num("required_count")
@@ -1944,7 +2080,26 @@ func (e *CalculationEngine) calculateRule(rule calculationRule, inputs map[strin
 						return nil, nil, fail
 					}
 				}
-				values[b.Output] = calculationValue{scalar: new(big.Rat).SetFrac64(100+total, 100)}
+				categoryA := new(big.Rat).SetFrac64(100+total, 100)
+				values[b.Output] = calculationValue{scalar: categoryA}
+				if len(b.ExtraOutputs) == 3 {
+					other := big.NewRat(1, 1)
+					if v, err := operand(b.OtherCategory, inputs); err == nil {
+						if q, err := rational(v); err == nil {
+							other = new(big.Rat).Mul(q, big.NewRat(1, 100))
+						}
+					}
+					totalMultiplier := new(big.Rat).Mul(categoryA, other)
+					values[b.ExtraOutputs[0]] = calculationValue{scalar: totalMultiplier}
+					baseAmount := new(big.Rat)
+					if v, err := operand(b.BaseAmount, inputs); err == nil {
+						if q, err := rational(v); err == nil {
+							baseAmount = q
+						}
+					}
+					values[b.ExtraOutputs[1]] = calculationValue{scalar: new(big.Rat).Mul(baseAmount, totalMultiplier)}
+					values[b.ExtraOutputs[2]] = calculationValue{scalar: big.NewRat(int64(len(selected)), 1)}
+				}
 			}
 		default:
 			return nil, nil, fail

@@ -126,13 +126,13 @@ def validate_ready_method(method, rule, parameters):
     schemas = {
         'cumulative_probability': {'probability': str, 'trials': str, 'output': str, 'extra_outputs': list, 'cost_per_trial': str, 'budget': str},
         'expectation': {'distribution': str, 'probability': str, 'output': str, 'zero_probability': str},
-        'table_lookup': {'rows': str, 'from': str, 'to': str, 'interval': str, 'aggregate': list, 'outputs': list},
+        'table_lookup': {'rows': str, 'from': str, 'to': str, 'interval': str, 'aggregate': list, 'outputs': list, 'extra_outputs': list, 'owned_seed': str, 'owned_materials': str},
         'level_transition': {'rows': str, 'from': str, 'to': str, 'interval': str, 'failure_behavior': str,
                              'probability_field': str, 'cost_fields': dict, 'aggregate': str,
                              'attempts_output': str, 'consume_on_failure': bool, 'discount': str},
         'encrypt_probability': {'modes': str, 'mode': str, 'current_successes': str, 'trials': str, 'outputs': list},
         'exclusive_draw': {'rows': str, 'target': str, 'existing': str, 'trials': str, 'outputs': list, 'target_band': str},
-        'buff_composition': {'blocks': str, 'buffs': str, 'output': str},
+        'buff_composition': {'blocks': str, 'buffs': str, 'output': str, 'extra_outputs': list, 'other_category_multiplier_percent': str, 'base_amount': str},
         'linear_expression': {'terms': list, 'output': str},
         'inherit_count': {'kind': str, 'current_successes': str, 'enchant_total': str,
                           'target_level': str, 'enhancement_stage': str, 'output': str},
@@ -185,7 +185,7 @@ def validate_ready_method(method, rule, parameters):
                     or port.get('range') != {'min': rows[0]['from'], 'max': rows[-1]['to']}:
                 raise ValueError('calc rules: transition input exceeds parameter coverage')
         if kind == 'table_lookup':
-            expected = {'rows', 'from', 'to', 'interval', 'aggregate', 'outputs'}
+            expected = {'rows', 'from', 'to', 'interval', 'aggregate', 'outputs', 'extra_outputs', 'owned_seed', 'owned_materials'}
             if set(bindings) != expected or bindings['aggregate'] != bindings['outputs'] \
                     or not bindings['aggregate'] or any(field not in r for field in bindings['aggregate'] for r in rows):
                 raise ValueError('calc rules: invalid table aggregation')

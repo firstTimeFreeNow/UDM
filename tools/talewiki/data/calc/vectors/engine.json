@@ -217,7 +217,9 @@
    "outputs": {
     "experience": "0",
     "seed_cost": "0",
-    "materials": {}
+    "materials": {},
+    "shortage_seed": "0",
+    "shortage_materials": {}
    }
   },
   {
@@ -231,7 +233,9 @@
    "outputs": {
     "experience": "0",
     "seed_cost": "0",
-    "materials": {}
+    "materials": {},
+    "shortage_seed": "0",
+    "shortage_materials": {}
    }
   },
   {
@@ -246,6 +250,10 @@
     "experience": "5000000000",
     "seed_cost": "300000000",
     "materials": {
+     "経験の聖水": "100"
+    },
+    "shortage_seed": "300000000",
+    "shortage_materials": {
      "経験の聖水": "100"
     }
    }
@@ -262,6 +270,13 @@
     "experience": "15000000000",
     "seed_cost": "900000000",
     "materials": {
+     "経験の聖水": "325",
+     "ルイナ・ラピス": "120",
+     "エオニス・ラピス": "1",
+     "ルイナ・ジェマ": "25"
+    },
+    "shortage_seed": "900000000",
+    "shortage_materials": {
      "経験の聖水": "325",
      "ルイナ・ラピス": "120",
      "エオニス・ラピス": "1",
@@ -284,6 +299,12 @@
      "経験の聖水": "500",
      "ジェネロ・ジェマ": "40",
      "レイティアの枯れた花": "40"
+    },
+    "shortage_seed": "1000000000",
+    "shortage_materials": {
+     "経験の聖水": "500",
+     "ジェネロ・ジェマ": "40",
+     "レイティアの枯れた花": "40"
     }
    }
   },
@@ -299,6 +320,16 @@
     "experience": "690000000000",
     "seed_cost": "49000000000",
     "materials": {
+     "経験の聖水": "23000",
+     "ルイナ・ラピス": "960",
+     "エオニス・ラピス": "15",
+     "ルイナ・ジェマ": "500",
+     "ジェネロ・ジェマ": "1960",
+     "レイティアの枯れた花": "760",
+     "設計者の指輪": "1"
+    },
+    "shortage_seed": "49000000000",
+    "shortage_materials": {
      "経験の聖水": "23000",
      "ルイナ・ラピス": "960",
      "エオニス・ラピス": "15",
@@ -1471,6 +1502,11 @@
     "materials": {
      "経験の聖水": "1900",
      "ルイナ・ラピス": "900"
+    },
+    "shortage_seed": "5700000000",
+    "shortage_materials": {
+     "経験の聖水": "1900",
+     "ルイナ・ラピス": "900"
     }
    }
   },
@@ -1486,6 +1522,12 @@
     "experience": "5000000000",
     "seed_cost": "300000000",
     "materials": {
+     "経験の聖水": "100",
+     "ルイナ・ラピス": "60",
+     "エオニス・ラピス": "1"
+    },
+    "shortage_seed": "300000000",
+    "shortage_materials": {
      "経験の聖水": "100",
      "ルイナ・ラピス": "60",
      "エオニス・ラピス": "1"
@@ -1506,6 +1548,11 @@
     "materials": {
      "経験の聖水": "2375",
      "ルイナ・ジェマ": "475"
+    },
+    "shortage_seed": "5700000000",
+    "shortage_materials": {
+     "経験の聖水": "2375",
+     "ルイナ・ジェマ": "475"
     }
    }
   },
@@ -1521,6 +1568,12 @@
     "experience": "5000000000",
     "seed_cost": "300000000",
     "materials": {
+     "経験の聖水": "125",
+     "ルイナ・ジェマ": "25",
+     "エオニス・ラピス": "3"
+    },
+    "shortage_seed": "300000000",
+    "shortage_materials": {
      "経験の聖水": "125",
      "ルイナ・ジェマ": "25",
      "エオニス・ラピス": "3"
@@ -1541,6 +1594,11 @@
     "materials": {
      "経験の聖水": "3325",
      "ジェネロ・ジェマ": "570"
+    },
+    "shortage_seed": "5700000000",
+    "shortage_materials": {
+     "経験の聖水": "3325",
+     "ジェネロ・ジェマ": "570"
     }
    }
   },
@@ -1556,6 +1614,12 @@
     "experience": "5000000000",
     "seed_cost": "300000000",
     "materials": {
+     "経験の聖水": "175",
+     "ジェネロ・ジェマ": "30",
+     "エオニス・ラピス": "3"
+    },
+    "shortage_seed": "300000000",
+    "shortage_materials": {
      "経験の聖水": "175",
      "ジェネロ・ジェマ": "30",
      "エオニス・ラピス": "3"
@@ -1576,6 +1640,11 @@
     "materials": {
      "経験の聖水": "5200",
      "ジェネロ・ジェマ": "570"
+    },
+    "shortage_seed": "11400000000",
+    "shortage_materials": {
+     "経験の聖水": "5200",
+     "ジェネロ・ジェマ": "570"
     }
    }
   },
@@ -1594,6 +1663,12 @@
      "経験の聖水": "300",
      "ジェネロ・ジェマ": "30",
      "エオニス・ラピス": "3"
+    },
+    "shortage_seed": "600000000",
+    "shortage_materials": {
+     "経験の聖水": "300",
+     "ジェネロ・ジェマ": "30",
+     "エオニス・ラピス": "3"
     }
    }
   },
@@ -1609,6 +1684,12 @@
     "experience": "90000000000",
     "seed_cost": "9000000000",
     "materials": {
+     "経験の聖水": "4500",
+     "ジェネロ・ジェマ": "360",
+     "レイティアの枯れた花": "360"
+    },
+    "shortage_seed": "9000000000",
+    "shortage_materials": {
      "経験の聖水": "4500",
      "ジェネロ・ジェマ": "360",
      "レイティアの枯れた花": "360"
@@ -1632,6 +1713,14 @@
      "エオニス・ラピス": "5",
      "レイティアの枯れた花": "40",
      "設計者の指輪": "1"
+    },
+    "shortage_seed": "1000000000",
+    "shortage_materials": {
+     "経験の聖水": "500",
+     "ジェネロ・ジェマ": "40",
+     "エオニス・ラピス": "5",
+     "レイティアの枯れた花": "40",
+     "設計者の指輪": "1"
     }
    }
   },
@@ -1650,6 +1739,12 @@
      "経験の聖水": "4500",
      "ジェネロ・ジェマ": "360",
      "レイティアの枯れた花": "360"
+    },
+    "shortage_seed": "9000000000",
+    "shortage_materials": {
+     "経験の聖水": "4500",
+     "ジェネロ・ジェマ": "360",
+     "レイティアの枯れた花": "360"
     }
    }
   },
@@ -1665,6 +1760,16 @@
     "experience": "690000000000",
     "seed_cost": "49000000000",
     "materials": {
+     "経験の聖水": "23000",
+     "ルイナ・ラピス": "960",
+     "エオニス・ラピス": "15",
+     "ルイナ・ジェマ": "500",
+     "ジェネロ・ジェマ": "1960",
+     "レイティアの枯れた花": "760",
+     "設計者の指輪": "1"
+    },
+    "shortage_seed": "49000000000",
+    "shortage_materials": {
      "経験の聖水": "23000",
      "ルイナ・ラピス": "960",
      "エオニス・ラピス": "15",
@@ -2239,7 +2344,10 @@
    },
    "status": "ok",
    "outputs": {
-    "multiplier": "2.5000"
+    "multiplier": "2.5000",
+    "total_multiplier": "2.5000",
+    "expected_amount": "0.00",
+    "selected_count": "2"
    }
   },
   {
@@ -2253,7 +2361,10 @@
    },
    "status": "ok",
    "outputs": {
-    "multiplier": "2.3000"
+    "multiplier": "2.3000",
+    "total_multiplier": "2.3000",
+    "expected_amount": "0.00",
+    "selected_count": "2"
    }
   },
   {
@@ -2445,7 +2556,8 @@
    },
    "status": "ok",
    "outputs": {
-    "coefficient_percent": "750.00"
+    "coefficient_percent": "750.00",
+    "total_coefficient_percent": "750.00"
    }
   },
   {
@@ -2458,7 +2570,8 @@
    },
    "status": "ok",
    "outputs": {
-    "coefficient_percent": "399.60"
+    "coefficient_percent": "399.60",
+    "total_coefficient_percent": "399.60"
    }
   },
   {
@@ -2477,7 +2590,10 @@
    "outputs": {
     "total_damage": "3850",
     "can_one_kill": "1",
-    "required_per_hit": "833.33"
+    "required_per_hit": "833.33",
+    "shortage_damage": "0",
+    "margin_percent": "28.33",
+    "required_correction_percent": "-14.29"
    }
   },
   {
@@ -2496,7 +2612,10 @@
    "outputs": {
     "total_damage": "4000",
     "can_one_kill": "0",
-    "required_per_hit": "5000.00"
+    "required_per_hit": "5000.00",
+    "shortage_damage": "6000",
+    "margin_percent": "-60.00",
+    "required_correction_percent": "150.00"
    }
   },
   {
@@ -2837,7 +2956,11 @@
    "outputs": {
     "coefficient_percent": "150.00",
     "estimated_per_hit": "12000",
-    "estimated_total": "120000"
+    "estimated_total": "120000",
+    "total_coefficient_percent": "1500.00",
+    "noncritical_per_hit": "12000",
+    "expected_total": "120000",
+    "required_attack_power": "0"
    }
   },
   {
@@ -2863,7 +2986,11 @@
    "outputs": {
     "coefficient_percent": "486.00",
     "estimated_per_hit": "97784",
-    "estimated_total": "588920"
+    "estimated_total": "588920",
+    "total_coefficient_percent": "2430.00",
+    "noncritical_per_hit": "27858",
+    "expected_total": "588920",
+    "required_attack_power": "0"
    }
   },
   {
@@ -2889,7 +3016,11 @@
    "outputs": {
     "coefficient_percent": "426.25",
     "estimated_per_hit": "49392",
-    "estimated_total": "49392"
+    "estimated_total": "49392",
+    "total_coefficient_percent": "426.25",
+    "noncritical_per_hit": "16800",
+    "expected_total": "49392",
+    "required_attack_power": "0"
    }
   },
   {
@@ -2905,7 +3036,9 @@
      "古代騎士の兜の破片": "5",
      "要塞守護者の防具の欠片": "3",
      "アークロン激闘の証": "50"
-    }
+    },
+    "total_material_kinds": "3",
+    "total_material_count": "58"
    }
   },
   {
@@ -2930,6 +3063,13 @@
      "古代騎士の兜の破片": "3",
      "要塞守護者の防具の欠片": "3",
      "アークロン激闘の証": "0"
+    },
+    "total_material_kinds": "3",
+    "total_material_count": "58",
+    "surplus_materials": {
+     "古代騎士の兜の破片": "0",
+     "要塞守護者の防具の欠片": "0",
+     "アークロン激闘の証": "10"
     }
    }
   },
@@ -2954,7 +3094,10 @@
    },
    "status": "ok",
    "outputs": {
-    "multiplier": "6.5000"
+    "multiplier": "6.5000",
+    "total_multiplier": "6.5000",
+    "expected_amount": "0.00",
+    "selected_count": "2"
    }
   },
   {
@@ -2969,7 +3112,10 @@
    },
    "status": "ok",
    "outputs": {
-    "multiplier": "4.3000"
+    "multiplier": "4.3000",
+    "total_multiplier": "4.3000",
+    "expected_amount": "0.00",
+    "selected_count": "3"
    }
   },
   {
@@ -3183,7 +3329,11 @@
    "outputs": {
     "coefficient_percent": "150.00",
     "estimated_per_hit": "24480",
-    "estimated_total": "244800"
+    "estimated_total": "244800",
+    "total_coefficient_percent": "1500.00",
+    "required_attack_power": "0",
+    "noncritical_per_hit": "24480",
+    "expected_total": "244800"
    }
   },
   {
@@ -3218,7 +3368,11 @@
    "outputs": {
     "coefficient_percent": "150.00",
     "estimated_per_hit": "21600",
-    "estimated_total": "216000"
+    "estimated_total": "216000",
+    "total_coefficient_percent": "1500.00",
+    "required_attack_power": "0",
+    "noncritical_per_hit": "21600",
+    "expected_total": "216000"
    }
   },
   {
@@ -3266,7 +3420,10 @@
    "outputs": {
     "total_damage": "5180",
     "can_one_kill": "1",
-    "required_per_hit": "1500.00"
+    "required_per_hit": "1500.00",
+    "shortage_damage": "0",
+    "margin_percent": "3.60",
+    "required_correction_percent": "42.86"
    }
   },
   {
@@ -3280,7 +3437,9 @@
    "outputs": {
     "required_materials": {
      "アブリエンキラ": "1050"
-    }
+    },
+    "total_material_kinds": "1",
+    "total_material_count": "1050"
    }
   },
   {
@@ -3293,7 +3452,10 @@
    },
    "status": "ok",
    "outputs": {
-    "multiplier": "5.0000"
+    "multiplier": "5.0000",
+    "total_multiplier": "5.0000",
+    "expected_amount": "0.00",
+    "selected_count": "1"
    }
   },
   {
@@ -3311,7 +3473,9 @@
      "ルーンの原石": "10",
      "月の薬草": "40",
      "偽・月の女王の軍の印章": "3"
-    }
+    },
+    "total_material_kinds": "5",
+    "total_material_count": "56"
    }
   },
   {
@@ -3563,7 +3727,10 @@
    "outputs": {
     "hit_value": "1250",
     "enemy_evasion_p": "2835",
-    "required_hit_p": "2935"
+    "required_hit_p": "2935",
+    "hit_rate_percent": "-1585",
+    "shortfall_p": "1685",
+    "dex_shortfall": "1685"
    }
   },
   {
@@ -3643,6 +3810,55 @@
     "trials_for_90_specific": "26",
     "expected_trials_all": "46.15",
     "expected_cost_all": "230769231"
+   }
+  },
+  {
+   "id": "hit-full-formula",
+   "rule_id": "calculator:hit",
+   "inputs": {
+    "final_dex": 500,
+    "hit_correction": 100,
+    "skill_hit": 85,
+    "dependency_bonus": 50,
+    "dependency_penalty": 10,
+    "hit_p_increase": 20,
+    "hit_ratio_percent": 105,
+    "random_option": 5,
+    "enemy_agi_total": 600,
+    "enemy_evasion_correction": 10
+   },
+   "status": "ok",
+   "outputs": {
+    "hit_value": "803",
+    "enemy_evasion_p": "745",
+    "required_hit_p": "845",
+    "hit_rate_percent": "58",
+    "shortfall_p": "42",
+    "dex_shortfall": "40"
+   }
+  },
+  {
+   "id": "eta-owned-shortage",
+   "rule_id": "calculator:eta",
+   "inputs": {
+    "current_level": 1,
+    "target_level": 2,
+    "owned_seed": 100000000,
+    "owned_materials": [
+     "経験の聖水=40"
+    ]
+   },
+   "status": "ok",
+   "outputs": {
+    "experience": "5000000000",
+    "seed_cost": "300000000",
+    "materials": {
+     "経験の聖水": "100"
+    },
+    "shortage_seed": "200000000",
+    "shortage_materials": {
+     "経験の聖水": "60"
+    }
    }
   }
  ]

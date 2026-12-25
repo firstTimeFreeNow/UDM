@@ -49,6 +49,19 @@
       "input": "calculation_kind",
       "equals": 1
      }
+    },
+    {
+     "name": "craft_count",
+     "label": "作成・進化する個数（任意、未入力は1）",
+     "type": "integer",
+     "unit": "count",
+     "range": {
+      "min": 1,
+      "max": null
+     },
+     "required": false,
+     "default": null,
+     "repeated": false
     }
    ],
    "outputs": [
@@ -71,6 +84,36 @@
       "mode": "half_up",
       "digits": 0
      }
+    },
+    {
+     "name": "surplus_materials",
+     "label": "余る材料",
+     "type": "record",
+     "unit": "items",
+     "rounding": {
+      "mode": "half_up",
+      "digits": 0
+     }
+    },
+    {
+     "name": "total_material_kinds",
+     "label": "必要材料の種類数",
+     "type": "integer",
+     "unit": "count",
+     "rounding": {
+      "mode": "half_up",
+      "digits": 0
+     }
+    },
+    {
+     "name": "total_material_count",
+     "label": "必要材料の総個数",
+     "type": "integer",
+     "unit": "count",
+     "rounding": {
+      "mode": "half_up",
+      "digits": 0
+     }
     }
    ],
    "methods": [
@@ -85,11 +128,15 @@
       "inputs": {
        "calculation_kind": "input:calculation_kind",
        "recipe_name": "input:recipe_name",
-       "owned_materials": "input:owned_materials"
+       "owned_materials": "input:owned_materials",
+       "craft_count": "input:craft_count"
       },
       "outputs": [
        "required_materials",
-       "shortage_materials"
+       "shortage_materials",
+       "surplus_materials",
+       "total_material_kinds",
+       "total_material_count"
       ],
       "table": {}
      }
@@ -1613,6 +1660,32 @@
      "default": null,
      "repeated": false,
      "label": "目標のレベル"
+    },
+    {
+     "name": "owned_seed",
+     "label": "所持SEED（任意）",
+     "type": "integer",
+     "unit": "SEED",
+     "range": {
+      "min": 0,
+      "max": null
+     },
+     "required": false,
+     "default": null,
+     "repeated": false
+    },
+    {
+     "name": "owned_materials",
+     "label": "所持材料（材料名=個数、任意）",
+     "type": "string",
+     "unit": "items",
+     "range": {
+      "min": null,
+      "max": null
+     },
+     "required": false,
+     "default": null,
+     "repeated": true
     }
    ],
    "outputs": [
@@ -1645,6 +1718,26 @@
       "digits": 0
      },
      "label": "材料"
+    },
+    {
+     "name": "shortage_seed",
+     "label": "不足SEED",
+     "type": "integer",
+     "unit": "SEED",
+     "rounding": {
+      "mode": "half_up",
+      "digits": 0
+     }
+    },
+    {
+     "name": "shortage_materials",
+     "label": "不足材料",
+     "type": "record",
+     "unit": "items",
+     "rounding": {
+      "mode": "half_up",
+      "digits": 0
+     }
     }
    ],
    "methods": [
@@ -1668,7 +1761,13 @@
        "experience",
        "seed_cost",
        "materials"
-      ]
+      ],
+      "extra_outputs": [
+       "shortage_seed",
+       "shortage_materials"
+      ],
+      "owned_seed": "input:owned_seed",
+      "owned_materials": "input:owned_materials"
      }
     }
    ],
@@ -1688,7 +1787,7 @@
    "blocked_reasons": [],
    "confidence": "observed",
    "assumption": false,
-   "scope": "1→100の指定区間の総必要量のみ。所持素材との差引・100→101は対象外。",
+   "scope": "現在レベルから目標レベルまでの必要経験値・SEED・材料。所持SEED・所持材料を与えると不足分も出す。",
    "source": [
     {
      "type": "external",
@@ -1937,6 +2036,32 @@
       "input": "calculation_kind",
       "equals": 1
      }
+    },
+    {
+     "name": "critical_rate_percent",
+     "label": "クリティカル発生率（%・任意）",
+     "type": "decimal",
+     "unit": "percent",
+     "range": {
+      "min": 0,
+      "max": 100
+     },
+     "required": false,
+     "default": null,
+     "repeated": false
+    },
+    {
+     "name": "target_total_damage",
+     "label": "目標合計ダメージ（任意）",
+     "type": "integer",
+     "unit": "damage",
+     "range": {
+      "min": 0,
+      "max": null
+     },
+     "required": false,
+     "default": null,
+     "repeated": false
     }
    ],
    "outputs": [
@@ -1969,6 +2094,46 @@
       "mode": "half_up",
       "digits": 0
      }
+    },
+    {
+     "name": "total_coefficient_percent",
+     "label": "合計係数（係数×ヒット数・%）",
+     "type": "decimal",
+     "unit": "percent",
+     "rounding": {
+      "mode": "half_up",
+      "digits": 2
+     }
+    },
+    {
+     "name": "noncritical_per_hit",
+     "label": "非クリティカル時1ヒット概算",
+     "type": "decimal",
+     "unit": "damage",
+     "rounding": {
+      "mode": "half_up",
+      "digits": 0
+     }
+    },
+    {
+     "name": "expected_total",
+     "label": "クリティカル発生率込み期待合計",
+     "type": "decimal",
+     "unit": "damage",
+     "rounding": {
+      "mode": "half_up",
+      "digits": 0
+     }
+    },
+    {
+     "name": "required_attack_power",
+     "label": "目標合計に必要な攻撃力概算",
+     "type": "decimal",
+     "unit": "points",
+     "rounding": {
+      "mode": "half_up",
+      "digits": 0
+     }
     }
    ],
    "methods": [
@@ -1994,12 +2159,18 @@
        "combo": "input:combo",
        "other_multiplier_percent": "input:other_multiplier_percent",
        "weapon_additional_total": "input:weapon_additional_total",
-       "combat_buffs": "input:combat_buffs"
+       "combat_buffs": "input:combat_buffs",
+       "critical_rate_percent": "input:critical_rate_percent",
+       "target_total_damage": "input:target_total_damage"
       },
       "outputs": [
        "coefficient_percent",
        "estimated_per_hit",
-       "estimated_total"
+       "estimated_total",
+       "total_coefficient_percent",
+       "noncritical_per_hit",
+       "expected_total",
+       "required_attack_power"
       ],
       "table": {}
      }
@@ -2081,6 +2252,97 @@
      "required": false,
      "default": null,
      "repeated": false
+    },
+    {
+     "name": "skill_hit",
+     "label": "スキル命中（Wiki表記値。任意）",
+     "type": "integer",
+     "unit": "points",
+     "range": {
+      "min": 0,
+      "max": null
+     },
+     "required": false,
+     "default": null,
+     "repeated": false
+    },
+    {
+     "name": "dependency_bonus",
+     "label": "依存ステータス補正（任意）",
+     "type": "integer",
+     "unit": "points",
+     "range": {
+      "min": null,
+      "max": null
+     },
+     "required": false,
+     "default": null,
+     "repeated": false
+    },
+    {
+     "name": "dependency_penalty",
+     "label": "依存ステータス減算（任意）",
+     "type": "integer",
+     "unit": "points",
+     "range": {
+      "min": 0,
+      "max": null
+     },
+     "required": false,
+     "default": null,
+     "repeated": false
+    },
+    {
+     "name": "hit_p_increase",
+     "label": "命中P増加（任意）",
+     "type": "integer",
+     "unit": "points",
+     "range": {
+      "min": 0,
+      "max": null
+     },
+     "required": false,
+     "default": null,
+     "repeated": false
+    },
+    {
+     "name": "hit_ratio_percent",
+     "label": "命中P比率（%・任意、未入力は100。集中105／的中剣135）",
+     "type": "integer",
+     "unit": "percent",
+     "range": {
+      "min": 1,
+      "max": null
+     },
+     "required": false,
+     "default": null,
+     "repeated": false
+    },
+    {
+     "name": "random_option",
+     "label": "ランダムオプション命中P（任意）",
+     "type": "integer",
+     "unit": "points",
+     "range": {
+      "min": 0,
+      "max": null
+     },
+     "required": false,
+     "default": null,
+     "repeated": false
+    },
+    {
+     "name": "enemy_evasion_correction",
+     "label": "敵の回避補正（装備回避率・敏捷補正等の合計。任意）",
+     "type": "integer",
+     "unit": "points",
+     "range": {
+      "min": 0,
+      "max": null
+     },
+     "required": false,
+     "default": null,
+     "repeated": false
     }
    ],
    "outputs": [
@@ -2092,7 +2354,7 @@
       "mode": "half_up",
       "digits": 0
      },
-     "label": "命中値"
+     "label": "命中P"
     },
     {
      "name": "enemy_evasion_p",
@@ -2113,6 +2375,36 @@
       "mode": "half_up",
       "digits": 0
      }
+    },
+    {
+     "name": "hit_rate_percent",
+     "label": "命中率（%）",
+     "type": "decimal",
+     "unit": "percent",
+     "rounding": {
+      "mode": "half_up",
+      "digits": 0
+     }
+    },
+    {
+     "name": "shortfall_p",
+     "label": "必中に不足する命中P",
+     "type": "decimal",
+     "unit": "points",
+     "rounding": {
+      "mode": "half_up",
+      "digits": 0
+     }
+    },
+    {
+     "name": "dex_shortfall",
+     "label": "必中に不足するDEX換算",
+     "type": "decimal",
+     "unit": "points",
+     "rounding": {
+      "mode": "half_up",
+      "digits": 0
+     }
     }
    ],
    "methods": [
@@ -2125,12 +2417,22 @@
       "inputs": {
        "final_dex": "input:final_dex",
        "hit_correction": "input:hit_correction",
-       "enemy_agi_total": "input:enemy_agi_total"
+       "enemy_agi_total": "input:enemy_agi_total",
+       "skill_hit": "input:skill_hit",
+       "dependency_bonus": "input:dependency_bonus",
+       "dependency_penalty": "input:dependency_penalty",
+       "hit_p_increase": "input:hit_p_increase",
+       "hit_ratio_percent": "input:hit_ratio_percent",
+       "random_option": "input:random_option",
+       "enemy_evasion_correction": "input:enemy_evasion_correction"
       },
       "outputs": [
        "hit_value",
        "enemy_evasion_p",
-       "required_hit_p"
+       "required_hit_p",
+       "hit_rate_percent",
+       "shortfall_p",
+       "dex_shortfall"
       ],
       "table": {}
      }
@@ -2150,7 +2452,7 @@
    "blocked_reasons": [],
    "confidence": "observed",
    "assumption": false,
-   "scope": "命中値の算出と、敵AGI合計から必中命中Pの算出。命中値と必中命中Pの不足判定は含めない。",
+   "scope": "命中P＝floor((DEX＋装備命中補正＋(スキル命中＋15)＋依存補正−依存減算＋命中P増加)×命中P比率＋ランダムオプション)。回避P＝floor(15＋敵AGI合計×1.2＋敵回避補正)。命中率＝命中P−回避Pで、100以上で必中。不足分はDEX換算でも出す。",
    "source": [
     {
      "type": "external",
@@ -2336,6 +2638,36 @@
       "mode": "half_up",
       "digits": 2
      }
+    },
+    {
+     "name": "shortage_damage",
+     "label": "1キルに不足するダメージ",
+     "type": "decimal",
+     "unit": "damage",
+     "rounding": {
+      "mode": "half_up",
+      "digits": 0
+     }
+    },
+    {
+     "name": "margin_percent",
+     "label": "敵HPに対する余裕（%）",
+     "type": "decimal",
+     "unit": "percent",
+     "rounding": {
+      "mode": "half_up",
+      "digits": 2
+     }
+    },
+    {
+     "name": "required_correction_percent",
+     "label": "1キルに必要な補正合計（%）",
+     "type": "decimal",
+     "unit": "percent",
+     "rounding": {
+      "mode": "half_up",
+      "digits": 2
+     }
     }
    ],
    "methods": [
@@ -2361,7 +2693,10 @@
       "outputs": [
        "total_damage",
        "can_one_kill",
-       "required_per_hit"
+       "required_per_hit",
+       "shortage_damage",
+       "margin_percent",
+       "required_correction_percent"
       ],
       "table": {}
      }
@@ -2415,6 +2750,32 @@
      "default": null,
      "repeated": true,
      "label": "バフ名（読点区切り）"
+    },
+    {
+     "name": "other_category_multiplier_percent",
+     "label": "他カテゴリ倍率（%・任意、未入力は100。イベント等の倍率は乗算）",
+     "type": "decimal",
+     "unit": "percent",
+     "range": {
+      "min": 0,
+      "max": null
+     },
+     "required": false,
+     "default": null,
+     "repeated": false
+    },
+    {
+     "name": "base_amount",
+     "label": "元の値（任意。経験値は基本経験値、レアは元のドロップ率%）",
+     "type": "decimal",
+     "unit": "points",
+     "range": {
+      "min": 0,
+      "max": null
+     },
+     "required": false,
+     "default": null,
+     "repeated": false
     }
    ],
    "outputs": [
@@ -2427,6 +2788,36 @@
       "digits": 4
      },
      "label": "合成倍率"
+    },
+    {
+     "name": "total_multiplier",
+     "label": "合計倍率（他カテゴリ込み）",
+     "type": "decimal",
+     "unit": "multiplier",
+     "rounding": {
+      "mode": "half_up",
+      "digits": 4
+     }
+    },
+    {
+     "name": "expected_amount",
+     "label": "適用後の値",
+     "type": "decimal",
+     "unit": "points",
+     "rounding": {
+      "mode": "half_up",
+      "digits": 2
+     }
+    },
+    {
+     "name": "selected_count",
+     "label": "選択中のバフ数",
+     "type": "integer",
+     "unit": "count",
+     "rounding": {
+      "mode": "half_up",
+      "digits": 0
+     }
     }
    ],
    "methods": [
@@ -2439,7 +2830,14 @@
      "bindings": {
       "blocks": "jp:experience-buffs#/values/blocks",
       "buffs": "input:buffs",
-      "output": "multiplier"
+      "output": "multiplier",
+      "extra_outputs": [
+       "total_multiplier",
+       "expected_amount",
+       "selected_count"
+      ],
+      "other_category_multiplier_percent": "input:other_category_multiplier_percent",
+      "base_amount": "input:base_amount"
      }
     }
    ],
@@ -2491,6 +2889,32 @@
      "default": null,
      "repeated": true,
      "label": "バフ名（読点区切り）"
+    },
+    {
+     "name": "other_category_multiplier_percent",
+     "label": "他カテゴリ倍率（%・任意、未入力は100。イベント等の倍率は乗算）",
+     "type": "decimal",
+     "unit": "percent",
+     "range": {
+      "min": 0,
+      "max": null
+     },
+     "required": false,
+     "default": null,
+     "repeated": false
+    },
+    {
+     "name": "base_amount",
+     "label": "元の値（任意。経験値は基本経験値、レアは元のドロップ率%）",
+     "type": "decimal",
+     "unit": "points",
+     "range": {
+      "min": 0,
+      "max": null
+     },
+     "required": false,
+     "default": null,
+     "repeated": false
     }
    ],
    "outputs": [
@@ -2503,6 +2927,36 @@
       "digits": 4
      },
      "label": "合成倍率"
+    },
+    {
+     "name": "total_multiplier",
+     "label": "合計倍率（他カテゴリ込み）",
+     "type": "decimal",
+     "unit": "multiplier",
+     "rounding": {
+      "mode": "half_up",
+      "digits": 4
+     }
+    },
+    {
+     "name": "expected_amount",
+     "label": "適用後の値",
+     "type": "decimal",
+     "unit": "points",
+     "rounding": {
+      "mode": "half_up",
+      "digits": 2
+     }
+    },
+    {
+     "name": "selected_count",
+     "label": "選択中のバフ数",
+     "type": "integer",
+     "unit": "count",
+     "rounding": {
+      "mode": "half_up",
+      "digits": 0
+     }
     }
    ],
    "methods": [
@@ -2515,7 +2969,14 @@
      "bindings": {
       "blocks": "jp:rare-buffs#/values/blocks",
       "buffs": "input:buffs",
-      "output": "multiplier"
+      "output": "multiplier",
+      "extra_outputs": [
+       "total_multiplier",
+       "expected_amount",
+       "selected_count"
+      ],
+      "other_category_multiplier_percent": "input:other_category_multiplier_percent",
+      "base_amount": "input:base_amount"
      }
     }
    ],
