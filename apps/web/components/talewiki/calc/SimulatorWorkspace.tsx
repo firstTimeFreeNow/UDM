@@ -250,6 +250,11 @@ export default function SimulatorWorkspace() {
       <header className={styles.header}>
         <div>
           <h1>シミュレータ</h1>
+          <p>
+            装備一式・予算・期間・在庫を含めた計画は
+            <a href="../planner/">TalesNote 装備条件・強化計画</a>
+            で確認できます。
+          </p>
           <p className={styles.meta}>
             ログイン不要。計算定義の版 {catalog.version}（SHA-256 {catalog.sha256.slice(0, 12)}…）
           </p>

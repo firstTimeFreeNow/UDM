@@ -825,6 +825,34 @@ func guidanceCalculation(reason, message string, rule CalculationCandidate, inpu
 	}
 }
 
+// plannerGuidanceCalculation guides consultations that span a full
+// equipment set, budget, period, or inventory to the TalesNote planner
+// screen, carrying the inputs collected so far. Single-part, one-or-two
+// stat calculations stay in chat; the boundary is whether the question
+// is a plan for a whole set rather than a single calculation.
+func plannerGuidanceCalculation(reason, message string, rule CalculationCandidate, inputs map[string]any) *chatCalculation {
+	query := url.Values{}
+	for _, port := range rule.Inputs {
+		value, ok := inputs[port.Name]
+		if !ok {
+			continue
+		}
+		if text, ok := guidanceInputText(value); ok {
+			query.Set(port.Name, text)
+		}
+	}
+	link := "/talewiki/planner/"
+	if encoded := query.Encode(); encoded != "" {
+		link += "?" + encoded
+	}
+	return &chatCalculation{
+		result: knowledge.CalculationResult{Status: "unavailable", RuleID: rule.ID, Outputs: map[string]any{}, Reasons: []string{reason}},
+		answer: message + "\n装備一式・予算・期間・在庫を含めた計画はTalesNoteの装備条件・強化計画で確認できます: " + link,
+	}
+}
+
+var plannerPlanIntent = regexp.MustCompile(`装備一式|予算|期間|在庫|いつまで|週間収入|到達週|資金計画`)
+
 func capturedInt(pattern *regexp.Regexp, question string) (int, bool) {
 	match := pattern.FindStringSubmatch(question)
 	if match == nil {
@@ -918,6 +946,11 @@ func encryptConsultationGuardrail(question string, catalog calculationCatalog, c
 	}
 	inputs := map[string]any{}
 	applyDeterministicCalculationInputs(q, *ready, inputs)
+	if plannerPlanIntent.MatchString(q) {
+		return encryptConsultation{result: plannerGuidanceCalculation("planner_plan_guidance",
+			"装備一式・予算・期間・在庫が絡む相談は、1部位の単体計算ではなく計画として扱います。",
+			*ready, inputs)}
+	}
 	if trials, ok := capturedInt(trialCountPattern, q); ok {
 		inputs["trial_count"] = float64(trials)
 	}
