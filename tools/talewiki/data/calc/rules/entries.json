@@ -1125,11 +1125,11 @@
    "inputs": [
     {
      "name": "stage",
-     "label": "装備強化値（+12〜+15）",
+     "label": "装備強化段階（+1〜+15）",
      "type": "integer",
      "unit": "stage",
      "range": {
-      "min": 12,
+      "min": 1,
       "max": 15
      },
      "required": true,
@@ -1138,7 +1138,7 @@
     },
     {
      "name": "series",
-     "label": "武器系列（0=刺し主、1=物理複合、2=斬り主、3=魔法攻撃主、4=魔法斬り、5=魔法防御主）",
+     "label": "武器系統（0=STAB系、1=STAB+HACK系、2=HACK系、3=INT系、4=INT+HACK系、5=MR系）",
      "type": "integer",
      "unit": "mode",
      "range": {
@@ -1151,7 +1151,7 @@
     },
     {
      "name": "main_stat",
-     "label": "主ステータス値",
+     "label": "武器の主能力値（固有＋エンチャント分のみ）",
      "type": "integer",
      "unit": "points",
      "range": {
@@ -1164,7 +1164,7 @@
     },
     {
      "name": "sub_stat",
-     "label": "副ステータス値",
+     "label": "武器の副能力値（固有＋エンチャント分のみ）",
      "type": "integer",
      "unit": "points",
      "range": {
@@ -1206,6 +1206,106 @@
       "mode": "half_up",
       "digits": 0
      }
+    },
+    {
+     "name": "band_lowest_min",
+     "label": "最下（5%）最小",
+     "type": "decimal",
+     "unit": "damage",
+     "rounding": {
+      "mode": "half_up",
+      "digits": 0
+     }
+    },
+    {
+     "name": "band_lowest_max",
+     "label": "最下（5%）最大",
+     "type": "decimal",
+     "unit": "damage",
+     "rounding": {
+      "mode": "half_up",
+      "digits": 0
+     }
+    },
+    {
+     "name": "band_low_min",
+     "label": "下（38%）最小",
+     "type": "decimal",
+     "unit": "damage",
+     "rounding": {
+      "mode": "half_up",
+      "digits": 0
+     }
+    },
+    {
+     "name": "band_low_max",
+     "label": "下（38%）最大",
+     "type": "decimal",
+     "unit": "damage",
+     "rounding": {
+      "mode": "half_up",
+      "digits": 0
+     }
+    },
+    {
+     "name": "band_middle_min",
+     "label": "中（45%）最小",
+     "type": "decimal",
+     "unit": "damage",
+     "rounding": {
+      "mode": "half_up",
+      "digits": 0
+     }
+    },
+    {
+     "name": "band_middle_max",
+     "label": "中（45%）最大",
+     "type": "decimal",
+     "unit": "damage",
+     "rounding": {
+      "mode": "half_up",
+      "digits": 0
+     }
+    },
+    {
+     "name": "band_high_min",
+     "label": "上（10%）最小",
+     "type": "decimal",
+     "unit": "damage",
+     "rounding": {
+      "mode": "half_up",
+      "digits": 0
+     }
+    },
+    {
+     "name": "band_high_max",
+     "label": "上（10%）最大",
+     "type": "decimal",
+     "unit": "damage",
+     "rounding": {
+      "mode": "half_up",
+      "digits": 0
+     }
+    },
+    {
+     "name": "band_highest_min",
+     "label": "最上（2%）最小",
+     "type": "decimal",
+     "unit": "damage",
+     "rounding": {
+      "mode": "half_up",
+      "digits": 0
+     }
+    },
+    {
+     "name": "band_highest_max",
+     "label": "最上（2%）最大",
+     "type": "decimal",
+     "unit": "damage",
+     "rounding": {
+      "mode": "half_up",
+      "digits": 0
+     }
     }
    ],
    "methods": [
@@ -1224,7 +1324,17 @@
       "outputs": [
        "expected_damage",
        "min_damage",
-       "max_damage"
+       "max_damage",
+       "band_lowest_min",
+       "band_lowest_max",
+       "band_low_min",
+       "band_low_max",
+       "band_middle_min",
+       "band_middle_max",
+       "band_high_min",
+       "band_high_max",
+       "band_highest_min",
+       "band_highest_max"
       ],
       "table": {
        "series": [
@@ -1362,6 +1472,19 @@
           "697.8"
          ]
         ]
+       },
+       "fixed": {
+        "1": "0.4",
+        "2": "1.0",
+        "3": "1.8",
+        "4": "3.0",
+        "5": "4.6",
+        "6": "6.8",
+        "7": "9.6",
+        "8": "14.2",
+        "9": "20.6",
+        "10": "28.8",
+        "11": "40.0"
        }
       }
      }
@@ -1371,7 +1494,7 @@
     {
      "id": "declared_definition",
      "status": "required",
-     "description": "日本版Wikiの倍率（+12:140〜280、+13:300〜460、+14:480〜660、+15:680〜880）と系列別補正切り捨て→倍率を掛けて切り捨て→奇数なら1引く処理が基本。区分境界・確率（最上2%／上10%／中45%／下38%／最下5%）と系列係数は韓国版で確認した仕様に基づく。韓国定数を5で割る換算で求め、期待値は区分中央値で計算する。",
+     "description": "+1〜+11は固定倍率、+12〜+15は区分ごとにランダムです。能力値は武器固有＋エンチャント分のみで、キャラクターのステータスやアビリティ等は含みません。区分境界・確率は韓国版で確認した仕様に基づきます。",
      "condition": {
       "type": "definition"
      }
@@ -1381,7 +1504,7 @@
    "blocked_reasons": [],
    "confidence": "inferred",
    "assumption": false,
-   "scope": "日本版Wikiの倍率（+12:140〜280、+13:300〜460、+14:480〜660、+15:680〜880）と系列別補正切り捨て→倍率を掛けて切り捨て→奇数なら1引く処理が基本。区分境界・確率（最上2%／上10%／中45%／下38%／最下5%）と系列係数は韓国版で確認した仕様に基づく。韓国定数を5で割る換算で求め、期待値は区分中央値で計算する。",
+   "scope": "+1〜+11は固定倍率、+12〜+15は区分ごとにランダムです。能力値は武器固有＋エンチャント分のみで、キャラクターのステータスやアビリティ等は含みません。区分境界・確率は韓国版で確認した仕様に基づきます。",
    "source": [
     {
      "type": "external",
@@ -1395,7 +1518,8 @@
     "limit_ref": null,
     "status": "not_applicable"
    },
-   "guidance": "simulator"
+   "guidance": "simulator",
+   "description": "武器の系統と能力値、強化段階から、追加ダメージの期待値と区分ごとの範囲を出します。"
   },
   {
    "id": "calculator:eta",

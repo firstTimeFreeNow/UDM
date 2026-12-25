@@ -349,17 +349,29 @@ export function createCalculationEngine(document: CalculationDocument): Calculat
           } else if (formula === "weapon_damage") {
             const series = (table.series as string[][])[num("series")];
             const bands = (table.bands as Record<string, string[][]>)[String(num("stage"))];
-            if (!series || !bands) throw Error("invalid_weapon");
+            const fixed = (table.fixed as Record<string, string> | undefined)?.[String(num("stage"))];
+            if (!series || (!bands && !fixed)) throw Error("invalid_weapon");
             const correction = floorRat(add(mul(inp("main_stat"), rational(series[0])), mul(inp("sub_stat"), rational(series[1]))));
             const apply = (mult: Rational) => { const v = floorRat(mul(correction, mult)); return v[0] % BigInt(2) !== ZERO ? [v[0]-ONE, ONE] as Rational : v; };
-            let expected: Rational = [ZERO, ONE];
-            for (const [prob, lo, hi] of bands) {
-              const mid = mul(add(rational(lo), rational(hi)), [ONE, BigInt(2)]);
-              expected = add(expected, mul(rational(prob), apply(mid)));
+            if (fixed) {
+              const value = apply(rational(fixed));
+              for (let i = 0; i < 13; i++) set(i, value);
+            } else if (bands) {
+              // +12〜+15: 強化定数は区分内で整数一様。倍率は定数/5。
+              let expected: Rational = [ZERO, ONE];
+              const bandValues: Rational[] = [];
+              for (const [prob, lo, hi] of [...bands].reverse()) {
+                const loK = Math.round(Number(lo) * 5), hiK = Math.round(Number(hi) * 5);
+                bandValues.push(apply([BigInt(loK), BigInt(5)]), apply([BigInt(hiK), BigInt(5)]));
+                let sum: Rational = [ZERO, ONE];
+                for (let k = loK; k <= hiK; k++) sum = add(sum, apply([BigInt(k), BigInt(5)]));
+                expected = add(expected, mul(rational(prob), mul(sum, [ONE, BigInt(hiK - loK + 1)])));
+              }
+              set(0, expected);
+              set(1, bandValues[0]);
+              set(2, bandValues[bandValues.length - 1]);
+              bandValues.forEach((value, i) => set(3 + i, value));
             }
-            set(0, expected);
-            set(1, apply(rational(bands[bands.length-1][1])));
-            set(2, apply(rational(bands[0][2])));
           } else if (formula === "one_kill") {
             const perHit = num("mode") === 0 ? inp("eta_cap_per_hit") : inp("measured_per_hit");
             const base = add(mul(perHit, inp("hits")), inp("weapon_additional"));

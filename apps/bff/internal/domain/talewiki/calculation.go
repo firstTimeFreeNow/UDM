@@ -1132,13 +1132,13 @@ func (e *CalculationEngine) calculateRule(rule calculationRule, inputs map[strin
 				mainStat, err3 := inp("main_stat")
 				subStat, err4 := inp("sub_stat")
 				seriesList, ok1 := b.Table["series"].([]any)
-				bandsByStage, ok2 := b.Table["bands"].(map[string]any)
-				if err1 != nil || err2 != nil || err3 != nil || err4 != nil || !ok1 || !ok2 || int(seriesIdx) < 0 || int(seriesIdx) >= len(seriesList) {
+				bandsByStage, _ := b.Table["bands"].(map[string]any)
+				fixedByStage, _ := b.Table["fixed"].(map[string]any)
+				if err1 != nil || err2 != nil || err3 != nil || err4 != nil || !ok1 || int(seriesIdx) < 0 || int(seriesIdx) >= len(seriesList) {
 					return nil, nil, fail
 				}
 				series, ok := seriesList[int(seriesIdx)].([]any)
-				bands, okB := bandsByStage[strconv.Itoa(int(stage))].([]any)
-				if !ok || !okB || len(series) != 2 || len(bands) == 0 {
+				if !ok || len(series) != 2 {
 					return nil, nil, fail
 				}
 				c0, err1 := rational(series[0])
@@ -1154,29 +1154,55 @@ func (e *CalculationEngine) calculateRule(rule calculationRule, inputs map[strin
 					}
 					return v
 				}
-				expected := new(big.Rat)
-				var firstHi, lastLo *big.Rat
-				for i, raw := range bands {
-					band, ok := raw.([]any)
-					if !ok || len(band) != 3 {
+				if fixedRaw, hasFixed := fixedByStage[strconv.Itoa(int(stage))]; hasFixed {
+					fixed, err := rational(fixedRaw)
+					if err != nil {
 						return nil, nil, fail
 					}
-					prob, e1 := rational(band[0])
-					lo, e2 := rational(band[1])
-					hi, e3 := rational(band[2])
-					if e1 != nil || e2 != nil || e3 != nil {
+					value := apply(fixed)
+					for i := 0; i < 13; i++ {
+						set(i, new(big.Rat).Set(value))
+					}
+				} else {
+					bands, okB := bandsByStage[strconv.Itoa(int(stage))].([]any)
+					if !okB || len(bands) == 0 {
 						return nil, nil, fail
 					}
-					if i == 0 {
-						firstHi = hi
+					// +12〜+15: 強化定数は区分内で整数一様。倍率は定数/5。
+					expected := new(big.Rat)
+					var bandValues []*big.Rat
+					for i := len(bands) - 1; i >= 0; i-- {
+						band, ok := bands[i].([]any)
+						if !ok || len(band) != 3 {
+							return nil, nil, fail
+						}
+						prob, e1 := rational(band[0])
+						lo, e2 := rational(band[1])
+						hi, e3 := rational(band[2])
+						if e1 != nil || e2 != nil || e3 != nil {
+							return nil, nil, fail
+						}
+						loK := new(big.Rat).Mul(lo, big.NewRat(5, 1))
+						hiK := new(big.Rat).Mul(hi, big.NewRat(5, 1))
+						if !loK.IsInt() || !hiK.IsInt() {
+							return nil, nil, fail
+						}
+						loInt, hiInt := loK.Num().Int64(), hiK.Num().Int64()
+						bandValues = append(bandValues, apply(big.NewRat(loInt, 5)), apply(big.NewRat(hiInt, 5)))
+						sum := new(big.Rat)
+						for k := loInt; k <= hiInt; k++ {
+							sum.Add(sum, apply(big.NewRat(k, 5)))
+						}
+						mean := new(big.Rat).Mul(sum, big.NewRat(1, hiInt-loInt+1))
+						expected.Add(expected, new(big.Rat).Mul(prob, mean))
 					}
-					lastLo = lo
-					mid := new(big.Rat).Mul(new(big.Rat).Add(lo, hi), big.NewRat(1, 2))
-					expected.Add(expected, new(big.Rat).Mul(prob, apply(mid)))
+					set(0, expected)
+					set(1, bandValues[0])
+					set(2, bandValues[len(bandValues)-1])
+					for i, value := range bandValues {
+						set(3+i, value)
+					}
 				}
-				set(0, expected)
-				set(1, apply(lastLo))
-				set(2, apply(firstHi))
 			case "one_kill":
 				mode, err := num("mode")
 				if err != nil {

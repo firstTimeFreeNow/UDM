@@ -1933,9 +1933,19 @@
    },
    "status": "ok",
    "outputs": {
-    "expected_damage": "141013.32",
+    "expected_damage": "141012.92",
     "min_damage": "100380",
-    "max_damage": "200760"
+    "max_damage": "200760",
+    "band_lowest_min": "100380",
+    "band_lowest_max": "110274",
+    "band_low_min": "110418",
+    "band_low_max": "130350",
+    "band_middle_min": "130494",
+    "band_middle_max": "170502",
+    "band_high_min": "170646",
+    "band_high_max": "195596",
+    "band_highest_min": "195740",
+    "band_highest_max": "200760"
    }
   },
   {
@@ -2894,6 +2904,32 @@
     "second_feasible": "1",
     "second_truncated_amount": "0",
     "second_last_enchant_min_gain": "0"
+   }
+  },
+  {
+   "id": "weapon-fixed-11",
+   "rule_id": "calculator:weapon",
+   "inputs": {
+    "stage": 11,
+    "series": 2,
+    "main_stat": 100,
+    "sub_stat": 50
+   },
+   "status": "ok",
+   "outputs": {
+    "expected_damage": "28680.00",
+    "min_damage": "28680",
+    "max_damage": "28680",
+    "band_lowest_min": "28680",
+    "band_lowest_max": "28680",
+    "band_low_min": "28680",
+    "band_low_max": "28680",
+    "band_middle_min": "28680",
+    "band_middle_max": "28680",
+    "band_high_min": "28680",
+    "band_high_max": "28680",
+    "band_highest_min": "28680",
+    "band_highest_max": "28680"
    }
   }
  ]

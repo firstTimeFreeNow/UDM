@@ -33,7 +33,7 @@ class CalcVectorsTest(unittest.TestCase):
 
     def test_numeric_oracle_and_shared_case_coverage(self):
         cases = vectors.read_vectors(self.data)
-        self.assertEqual(len(cases), 181)
+        self.assertEqual(len(cases), 182)
         self.assertEqual(len(vectors.boundary_cases()), 60)
         outputs = vectors.probability_outputs(0.06376098137281204, 2)
         self.assertEqual(outputs['cumulative_probability'], '0.123456')
