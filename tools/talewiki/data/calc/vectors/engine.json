@@ -3420,12 +3420,12 @@
    "status": "ok",
    "outputs": {
     "coefficient_percent": "150.00",
-    "estimated_per_hit": "24480",
-    "estimated_total": "244800",
+    "estimated_per_hit": "23040",
+    "estimated_total": "230400",
     "total_coefficient_percent": "1500.00",
     "required_attack_power": "0",
-    "noncritical_per_hit": "24480",
-    "expected_total": "244800"
+    "noncritical_per_hit": "23040",
+    "expected_total": "230400"
    }
   },
   {

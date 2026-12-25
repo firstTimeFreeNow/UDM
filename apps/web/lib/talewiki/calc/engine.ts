@@ -865,7 +865,16 @@ export function createCalculationEngine(document: CalculationDocument): Calculat
         return [port.name,format(value,rounding.digits)];
       });
       result.outputs = Object.fromEntries(formatted); result.status = "ok";
-    } catch { result.status = "blocked"; result.outputs = {}; result.reasons = ["unsupported_or_unverified_definition"]; spec = null; }
+    } catch (error) {
+      // A conflicting or unknown buff name is the caller's input error,
+      // not an unsupported definition.
+      if (error instanceof Error && error.message === "buff_conflict_or_unknown") {
+        result.status = "invalid_input"; result.reasons = ["invalid_input"];
+      } else {
+        result.status = "blocked"; result.reasons = ["unsupported_or_unverified_definition"];
+      }
+      result.outputs = {}; spec = null;
+    }
     return { result, spec };
   };
   const engine = ((ruleId: string, inputs: Record<string, unknown>, equipment?: CalculationEquipment) =>

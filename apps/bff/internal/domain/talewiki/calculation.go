@@ -474,8 +474,15 @@ func (e *CalculationEngine) calculateInternal(ruleID string, inputs map[string]a
 	}
 	outputs, spec, err := e.calculateRule(rule, inputs)
 	if err != nil {
-		result.Status = "blocked"
-		result.Reasons = []string{"unsupported_or_unverified_definition"}
+		// A conflicting or unknown buff name is the caller's input
+		// error, not an unsupported definition.
+		if err.Error() == "buff_conflict_or_unknown" {
+			result.Status = "invalid_input"
+			result.Reasons = []string{"invalid_input"}
+		} else {
+			result.Status = "blocked"
+			result.Reasons = []string{"unsupported_or_unverified_definition"}
+		}
 		return result, nil
 	}
 	result.Status = "ok"
