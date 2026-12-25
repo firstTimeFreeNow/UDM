@@ -2566,7 +2566,7 @@
         "add_percent": 150
        },
        {
-        "name": "挑戦課題完了スタンプ",
+        "name": "挑戦課題完了スタンプ（500個消費）",
         "add_percent": 400
        }
       ]
@@ -2761,7 +2761,7 @@
      "original_region": "jp",
      "input": "data",
      "path": "calc/parameters/buffs.json",
-     "sha256": "3fcd6403f06af2b6484aaf1b0a74ab94a704206a260ecad1bac9e47dadf52030",
+     "sha256": "47bac780216083441f128b138d0010beca2548a67501ab031763a73c5a435a6d",
      "url": "https://talewiki.com/?%B7%D7%BB%BB%BC%B0%A4%DE%A4%C8%A4%E1",
      "snapshot": "2026-12-25"
     }
@@ -2891,7 +2891,7 @@
         "add_percent": 150
        },
        {
-        "name": "挑戦課題完了スタンプ",
+        "name": "挑戦課題完了スタンプ（500個消費）",
         "add_percent": 400
        }
       ]
@@ -3067,7 +3067,7 @@
      "original_region": "jp",
      "input": "data",
      "path": "calc/parameters/buffs.json",
-     "sha256": "3fcd6403f06af2b6484aaf1b0a74ab94a704206a260ecad1bac9e47dadf52030",
+     "sha256": "47bac780216083441f128b138d0010beca2548a67501ab031763a73c5a435a6d",
      "url": "https://talewiki.com/?%B7%D7%BB%BB%BC%B0%A4%DE%A4%C8%A4%E1",
      "snapshot": "2026-12-25"
     }
@@ -5624,7 +5624,7 @@
      "original_region": "jp",
      "input": "data",
      "path": "calc/parameters/buffs.json",
-     "sha256": "3fcd6403f06af2b6484aaf1b0a74ab94a704206a260ecad1bac9e47dadf52030",
+     "sha256": "47bac780216083441f128b138d0010beca2548a67501ab031763a73c5a435a6d",
      "url": "https://talesweaver.nexon.co.jp/notice/newest.aspx?no=154936",
      "snapshot": "2026-12-25"
     }
@@ -6048,7 +6048,7 @@
      "original_region": "jp",
      "input": "data",
      "path": "calc/parameters/buffs.json",
-     "sha256": "3fcd6403f06af2b6484aaf1b0a74ab94a704206a260ecad1bac9e47dadf52030",
+     "sha256": "47bac780216083441f128b138d0010beca2548a67501ab031763a73c5a435a6d",
      "url": "https://talesweaver.nexon.co.jp/notice/newest.aspx?no=154936",
      "snapshot": "2026-12-25"
     }

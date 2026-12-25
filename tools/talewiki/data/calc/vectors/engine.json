@@ -2704,6 +2704,19 @@
      "アブリエンキラ": "1050"
     }
    }
+  },
+  {
+   "id": "exp-buffs-challenge-stamp",
+   "rule_id": "calculator:exp",
+   "inputs": {
+    "buffs": [
+     "挑戦課題完了スタンプ（500個消費）"
+    ]
+   },
+   "status": "ok",
+   "outputs": {
+    "multiplier": "5.0000"
+   }
   }
  ]
 }
