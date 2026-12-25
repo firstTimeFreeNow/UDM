@@ -105,6 +105,32 @@ type calculationCatalog struct {
 					Name string `json:"name"`
 				} `json:"buffs"`
 			} `json:"categories"`
+			Equipment []struct {
+				Name     string              `json:"name"`
+				Slot     string              `json:"slot"`
+				Level    float64             `json:"level"`
+				Base     map[string]*float64 `json:"base"`
+				Caps     map[string]*float64 `json:"caps"`
+				Mix      *float64            `json:"mix"`
+				BianuFee *float64            `json:"bianuFee"`
+				EtaFee   *float64            `json:"etaFee"`
+				Eta      bool                `json:"eta"`
+			} `json:"equipment"`
+			Skills []struct {
+				Character          string `json:"character"`
+				Name               string `json:"name"`
+				DisplayName        string `json:"display_name"`
+				PowerPercent       string `json:"power_percent"`
+				HitCount           int    `json:"hit_count"`
+				CriticalMultiplier string `json:"critical_multiplier"`
+				TotalCheck         string `json:"total_check"`
+			} `json:"skills"`
+			Monsters []struct {
+				Name     string   `json:"name"`
+				Context  string   `json:"context"`
+				AGITotal *float64 `json:"agi_total"`
+				HP       *float64 `json:"hp"`
+			} `json:"monsters"`
 			Modes map[string]json.RawMessage `json:"modes"`
 		} `json:"values"`
 	} `json:"parameter_sets"`
@@ -903,6 +929,209 @@ func applyDeterministicCalculationInputs(question string, rule CalculationCandid
 	}
 }
 
+// applyMasterNameInputs fills inputs from the shared canonical masters
+// when the question names an equipment, skill, or monster verbatim. Only
+// absent inputs are filled, only unambiguous matches are used, and unknown
+// master values (null caps/fees/AGI) stay manual. This mirrors the
+// simulator presets so chat and simulator read the same values.
+func applyMasterNameInputs(question string, catalog calculationCatalog, rule CalculationCandidate, values map[string]any) {
+	q := norm.NFKC.String(question)
+	fill := func(name string, value float64) {
+		if _, ok := values[name]; !ok && calculationPort(rule, name) != nil {
+			values[name] = value
+		}
+	}
+	for _, parameter := range catalog.Parameters {
+		if parameter.RuleID != rule.ID {
+			continue
+		}
+		if rule.ID == "calculator:encrypt" && len(parameter.Values.Equipment) > 0 {
+			best := ""
+			for _, row := range parameter.Values.Equipment {
+				if row.Name != "" && strings.Contains(q, norm.NFKC.String(row.Name)) && len(row.Name) > len(best) {
+					best = row.Name
+				}
+			}
+			if best == "" {
+				continue
+			}
+			var rows []int
+			for i, row := range parameter.Values.Equipment {
+				if row.Name == best {
+					rows = append(rows, i)
+				}
+			}
+			common := func(get func(int) *float64) (float64, bool) {
+				var found *float64
+				for _, i := range rows {
+					value := get(i)
+					if value == nil {
+						return 0, false
+					}
+					if found == nil {
+						found = value
+					} else if *found != *value {
+						return 0, false
+					}
+				}
+				if found == nil {
+					return 0, false
+				}
+				return *found, true
+			}
+			if value, ok := common(func(i int) *float64 { return parameter.Values.Equipment[i].Mix }); ok {
+				fill("mix_count", value)
+			}
+			if value, ok := common(func(i int) *float64 { return parameter.Values.Equipment[i].BianuFee }); ok {
+				fill("bianu_fee", value)
+			}
+			if value, ok := common(func(i int) *float64 { return parameter.Values.Equipment[i].EtaFee }); ok {
+				fill("eta_fee", value)
+			}
+			eta := parameter.Values.Equipment[rows[0]].Eta
+			sameEta := true
+			for _, i := range rows {
+				if parameter.Values.Equipment[i].Eta != eta {
+					sameEta = false
+				}
+			}
+			if sameEta {
+				if eta {
+					fill("eta_eligible", 1)
+				} else {
+					fill("eta_eligible", 0)
+				}
+			}
+			stat := ""
+			if scrollStat, ok := values["scroll_stat"].(float64); ok {
+				stat = map[float64]string{0: "S", 1: "H", 3: "I", 4: "M"}[scrollStat]
+			} else {
+				for keyword, key := range map[string]string{
+					"MR": "M", "抗魔": "M", "INT": "I", "魔力": "I",
+					"STAB": "S", "刺突": "S", "HACK": "H", "斬撃": "H",
+				} {
+					if strings.Contains(q, keyword) {
+						if stat != "" && stat != key {
+							stat = ""
+							break
+						}
+						stat = key
+					}
+				}
+			}
+			if stat != "" {
+				if value, ok := common(func(i int) *float64 { return parameter.Values.Equipment[i].Caps[stat] }); ok && value > 0 {
+					fill("cap_value", value)
+				}
+				if value, ok := common(func(i int) *float64 { return parameter.Values.Equipment[i].Base[stat] }); ok {
+					fill("current_value", value)
+				}
+			}
+		}
+		if rule.ID == "calculator:damage" && len(parameter.Values.Skills) > 0 {
+			best := ""
+			for _, row := range parameter.Values.Skills {
+				name := row.DisplayName
+				if name == "" {
+					name = row.Name
+				}
+				if name != "" && strings.Contains(q, norm.NFKC.String(name)) && len(name) > len(best) {
+					best = name
+				}
+			}
+			if best == "" {
+				continue
+			}
+			var matched []int
+			for i, row := range parameter.Values.Skills {
+				name := row.DisplayName
+				if name == "" {
+					name = row.Name
+				}
+				if name == best && row.TotalCheck != "mismatch" {
+					matched = append(matched, i)
+				}
+			}
+			// Same-name skills across characters need the character named
+			// when their values differ; identical values fill directly.
+			if len(matched) > 1 {
+				var narrowed []int
+				for _, i := range matched {
+					if strings.Contains(q, norm.NFKC.String(parameter.Values.Skills[i].Character)) {
+						narrowed = append(narrowed, i)
+					}
+				}
+				if len(narrowed) > 0 {
+					matched = narrowed
+				}
+			}
+			if len(matched) == 0 {
+				continue
+			}
+			first := parameter.Values.Skills[matched[0]]
+			same := true
+			for _, i := range matched {
+				row := parameter.Values.Skills[i]
+				if row.PowerPercent != first.PowerPercent || row.HitCount != first.HitCount || row.CriticalMultiplier != first.CriticalMultiplier {
+					same = false
+				}
+			}
+			if !same {
+				continue
+			}
+			if power, err := strconv.ParseFloat(first.PowerPercent, 64); err == nil {
+				fill("power_percent", power)
+			}
+			if multiplier, err := strconv.ParseFloat(first.CriticalMultiplier, 64); err == nil {
+				fill("critical_percent", math.Round(multiplier*10000)/100)
+			}
+			fill("hits", float64(first.HitCount))
+		}
+		if (rule.ID == "calculator:hit" || rule.ID == "calculator:onekill") && len(parameter.Values.Monsters) > 0 {
+			best := ""
+			for _, row := range parameter.Values.Monsters {
+				if row.Name != "" && strings.Contains(q, norm.NFKC.String(row.Name)) && len(row.Name) > len(best) {
+					best = row.Name
+				}
+			}
+			if best == "" {
+				continue
+			}
+			var agi, hp *float64
+			ambiguous := false
+			for _, row := range parameter.Values.Monsters {
+				if row.Name != best {
+					continue
+				}
+				if row.Context != "" && !strings.Contains(q, norm.NFKC.String(row.Context)) {
+					continue
+				}
+				if row.AGITotal != nil {
+					if agi != nil && *agi != *row.AGITotal {
+						ambiguous = true
+					}
+					agi = row.AGITotal
+				}
+				if row.HP != nil {
+					if hp != nil && *hp != *row.HP {
+						ambiguous = true
+					}
+					hp = row.HP
+				}
+			}
+			if ambiguous {
+				continue
+			}
+			if agi != nil {
+				fill("enemy_agi_total", *agi)
+			}
+			if hp != nil {
+				fill("enemy_hp", *hp)
+			}
+		}
+	}
+}
+
 var purchaseOptionPatterns = []*regexp.Regexp{
 	regexp.MustCompile(`SEED`),
 	regexp.MustCompile(`NP`),
@@ -1163,6 +1392,7 @@ func (s *Service) prepareCalculation(ctx context.Context, uid string, req AskReq
 		return nil, nil
 	} // No fabricated input is sent to the engine.
 	applyDeterministicCalculationInputs(req.Question, rule, values)
+	applyMasterNameInputs(req.Question, catalog, rule, values)
 	if !mergeCalculationInputs(rule, values, req.Inputs) {
 		return guidanceCalculation("invalid_inputs", "入力値が計算条件に合いません。数値・範囲を確認してください。", rule, values), nil
 	}
@@ -1366,6 +1596,7 @@ func (s *Service) continueCalculation(ctx context.Context, uid string, req AskRe
 			}
 		}
 		applyDeterministicCalculationInputs(req.Question, rule, values)
+		applyMasterNameInputs(req.Question, catalog, rule, values)
 		for key, value := range values {
 			if old, exists := state.Inputs[key]; exists && !reflect.DeepEqual(old, value) {
 				correctedFields++
