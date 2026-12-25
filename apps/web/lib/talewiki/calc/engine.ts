@@ -397,6 +397,8 @@ export function createCalculationEngine(document: CalculationDocument): Calculat
               const base = Math.max(num("attack_power") - num("defense"), 0);
               let per: Rational = [BigInt(base), ONE];
               const buff = combatBuffs();
+              buff.attack = Math.min(290, buff.attack + (inputs.attack_damage_percent === undefined ? 0 : numeric(inputs.attack_damage_percent)));
+              buff.final = Math.min(45, buff.final + (inputs.final_damage_percent === undefined ? 0 : numeric(inputs.final_damage_percent)));
               for (const m of [d, f, iMul, hMul, mul(inp("other_multiplier_percent"), [ONE, BigInt(100)]), [BigInt(100 + buff.attack), BigInt(100)] as Rational, [BigInt(100 + buff.final), BigInt(100)] as Rational]) per = mul(per, m);
               const perHit = floorRat(per);
               const hits = num("hits");

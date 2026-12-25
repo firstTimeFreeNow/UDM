@@ -2254,6 +2254,32 @@
      "required": false,
      "default": null,
      "repeated": false
+    },
+    {
+     "name": "attack_damage_percent",
+     "label": "追加の攻撃ダメージ合計（%・任意、グループ限度290%）",
+     "type": "decimal",
+     "unit": "percent",
+     "range": {
+      "min": 0,
+      "max": 290
+     },
+     "required": false,
+     "default": null,
+     "repeated": false
+    },
+    {
+     "name": "final_damage_percent",
+     "label": "追加の最終ダメージ（%・任意、限度45%）",
+     "type": "decimal",
+     "unit": "percent",
+     "range": {
+      "min": 0,
+      "max": 45
+     },
+     "required": false,
+     "default": null,
+     "repeated": false
     }
    ],
    "outputs": [
@@ -2353,7 +2379,9 @@
        "weapon_additional_total": "input:weapon_additional_total",
        "combat_buffs": "input:combat_buffs",
        "critical_rate_percent": "input:critical_rate_percent",
-       "target_total_damage": "input:target_total_damage"
+       "target_total_damage": "input:target_total_damage",
+       "attack_damage_percent": "input:attack_damage_percent",
+       "final_damage_percent": "input:final_damage_percent"
       },
       "outputs": [
        "coefficient_percent",
@@ -2382,7 +2410,7 @@
    "blocked_reasons": [],
    "confidence": "observed",
    "assumption": false,
-   "scope": "係数（%）＝威力（%）×クリティカル倍率（%）÷100。打撃回数は含まない。与ダメージは概算で、攻撃力A・対象防御力C・実効係数・属性・コンボ・その他の倍率合計から1段と総量を求め、武器強化追加ダメージは段数で割って切り捨てて加える。能力値バフを指定すると、公式バフカテゴリーの限度で切り捨てた攻撃ダメージ合計と最終ダメージを倍率へ反映する。計算順序は確定していないため概算として表示する。",
+   "scope": "係数（%）＝威力（%）×クリティカル倍率（%）÷100。打撃回数は含まない。与ダメージは概算で、攻撃力A・対象防御力C・実効係数・属性・コンボ・その他の倍率合計から1段と総量を求め、武器強化追加ダメージは段数で割って切り捨てて加える。能力値バフを指定すると、公式バフカテゴリーの限度で切り捨てた攻撃ダメージ合計と最終ダメージを倍率へ反映する。計算順序は確定していないため概算として表示する。 カテゴリ別倍率は攻撃ダメージ合計と最終ダメージを直接入力でき、戦闘バフと合算して限度（攻撃290%・最終45%）で切り捨てる。",
    "source": [
     {
      "type": "external",

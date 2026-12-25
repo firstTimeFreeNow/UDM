@@ -153,7 +153,7 @@
    "id": "probability-0.0000005-1",
    "rule_id": "term:cumulative-probability",
    "inputs": {
-    "probability": 5e-07,
+    "probability": 5e-7,
     "trial_count": 1
    },
    "status": "ok",
@@ -598,7 +598,7 @@
    "id": "rounding-boundary-0.0000005-2-0",
    "rule_id": "term:cumulative-probability",
    "inputs": {
-    "probability": 2.5000003125000775e-07,
+    "probability": 2.5000003125000775e-7,
     "trial_count": 2
    },
    "status": "ok",
@@ -617,7 +617,7 @@
    "id": "rounding-boundary-0.0000005-2-1",
    "rule_id": "term:cumulative-probability",
    "inputs": {
-    "probability": 2.500000312500078e-07,
+    "probability": 2.500000312500078e-7,
     "trial_count": 2
    },
    "status": "ok",
@@ -636,7 +636,7 @@
    "id": "rounding-boundary-0.0000005-2-2",
    "rule_id": "term:cumulative-probability",
    "inputs": {
-    "probability": 2.5000003125000786e-07,
+    "probability": 2.5000003125000786e-7,
     "trial_count": 2
    },
    "status": "ok",
@@ -655,7 +655,7 @@
    "id": "rounding-boundary-0.0000005-7-0",
    "rule_id": "term:cumulative-probability",
    "inputs": {
-    "probability": 7.142858673469861e-08,
+    "probability": 7.142858673469861e-8,
     "trial_count": 7
    },
    "status": "ok",
@@ -674,7 +674,7 @@
    "id": "rounding-boundary-0.0000005-7-1",
    "rule_id": "term:cumulative-probability",
    "inputs": {
-    "probability": 7.142858673469862e-08,
+    "probability": 7.142858673469862e-8,
     "trial_count": 7
    },
    "status": "ok",
@@ -693,7 +693,7 @@
    "id": "rounding-boundary-0.0000005-7-2",
    "rule_id": "term:cumulative-probability",
    "inputs": {
-    "probability": 7.142858673469863e-08,
+    "probability": 7.142858673469863e-8,
     "trial_count": 7
    },
    "status": "ok",
@@ -712,7 +712,7 @@
    "id": "rounding-boundary-0.0000005-100-0",
    "rule_id": "term:cumulative-probability",
    "inputs": {
-    "probability": 5.00000123750041e-09,
+    "probability": 5.00000123750041e-9,
     "trial_count": 100
    },
    "status": "ok",
@@ -731,7 +731,7 @@
    "id": "rounding-boundary-0.0000005-100-1",
    "rule_id": "term:cumulative-probability",
    "inputs": {
-    "probability": 5.0000012375004106e-09,
+    "probability": 5.0000012375004106e-9,
     "trial_count": 100
    },
    "status": "ok",
@@ -750,7 +750,7 @@
    "id": "rounding-boundary-0.0000005-100-2",
    "rule_id": "term:cumulative-probability",
    "inputs": {
-    "probability": 5.000001237500411e-09,
+    "probability": 5.000001237500411e-9,
     "trial_count": 100
    },
    "status": "ok",
@@ -997,7 +997,7 @@
    "id": "rounding-boundary-0.1234565-10000-0",
    "rule_id": "term:cumulative-probability",
    "inputs": {
-    "probability": 1.3176807849631078e-05,
+    "probability": 0.000013176807849631078,
     "trial_count": 10000
    },
    "status": "ok",
@@ -1016,7 +1016,7 @@
    "id": "rounding-boundary-0.1234565-10000-1",
    "rule_id": "term:cumulative-probability",
    "inputs": {
-    "probability": 1.317680784963108e-05,
+    "probability": 0.00001317680784963108,
     "trial_count": 10000
    },
    "status": "ok",
@@ -1035,7 +1035,7 @@
    "id": "rounding-boundary-0.1234565-10000-2",
    "rule_id": "term:cumulative-probability",
    "inputs": {
-    "probability": 1.3176807849631082e-05,
+    "probability": 0.000013176807849631082,
     "trial_count": 10000
    },
    "status": "ok",
@@ -1225,7 +1225,7 @@
    "id": "rounding-boundary-0.4999995-10000-0",
    "rule_id": "term:cumulative-probability",
    "inputs": {
-    "probability": 6.93122158534093e-05,
+    "probability": 0.0000693122158534093,
     "trial_count": 10000
    },
    "status": "ok",
@@ -1244,7 +1244,7 @@
    "id": "rounding-boundary-0.4999995-10000-1",
    "rule_id": "term:cumulative-probability",
    "inputs": {
-    "probability": 6.931221585340931e-05,
+    "probability": 0.00006931221585340931,
     "trial_count": 10000
    },
    "status": "ok",
@@ -1263,7 +1263,7 @@
    "id": "rounding-boundary-0.4999995-10000-2",
    "rule_id": "term:cumulative-probability",
    "inputs": {
-    "probability": 6.931221585340933e-05,
+    "probability": 0.00006931221585340933,
     "trial_count": 10000
    },
    "status": "ok",
@@ -1908,7 +1908,7 @@
    "id": "rounding-tie-or-extreme-2",
    "rule_id": "term:cumulative-probability",
    "inputs": {
-    "probability": 5e-07,
+    "probability": 5e-7,
     "trial_count": 1
    },
    "status": "ok",
@@ -1927,7 +1927,7 @@
    "id": "rounding-tie-or-extreme-3",
    "rule_id": "term:cumulative-probability",
    "inputs": {
-    "probability": 1.5e-06,
+    "probability": 0.0000015,
     "trial_count": 1
    },
    "status": "ok",
@@ -4197,6 +4197,38 @@
     "shortage_seed": "0",
     "stage_count": "1",
     "next_stage_probability_percent": "10.0000"
+   }
+  },
+  {
+   "id": "damage-category-inputs",
+   "rule_id": "calculator:damage",
+   "inputs": {
+    "calculation_kind": 1,
+    "power_percent": 100,
+    "critical_percent": 100,
+    "attack_power": 10000,
+    "defense": 0,
+    "hits": 1,
+    "skill_increase_percent": 0,
+    "skill_fixed_percent": 0,
+    "critical_increase_percent": 0,
+    "element_difference": 0,
+    "combo": 0,
+    "other_multiplier_percent": 100,
+    "weapon_additional_total": 0,
+    "combat_buffs": [],
+    "attack_damage_percent": 50,
+    "final_damage_percent": 20
+   },
+   "status": "ok",
+   "outputs": {
+    "coefficient_percent": "100.00",
+    "estimated_per_hit": "18000",
+    "estimated_total": "18000",
+    "total_coefficient_percent": "100.00",
+    "noncritical_per_hit": "18000",
+    "expected_total": "18000",
+    "required_attack_power": "0"
    }
   }
  ]

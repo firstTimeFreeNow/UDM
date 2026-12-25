@@ -1372,6 +1372,18 @@ func (e *CalculationEngine) calculateRule(rule calculationRule, inputs map[strin
 					if !buffOK {
 						return nil, nil, fail
 					}
+					if v, err := num("attack_damage_percent"); err == nil {
+						buffAttack += int64(v)
+						if buffAttack > 290 {
+							buffAttack = 290
+						}
+					}
+					if v, err := num("final_damage_percent"); err == nil {
+						buffFinal += int64(v)
+						if buffFinal > 45 {
+							buffFinal = 45
+						}
+					}
 					for _, m := range []*big.Rat{d, f, big.NewRat(int64(100000+elem*625), 100000), new(big.Rat).Mul(other, big.NewRat(1, 100)), big.NewRat(100+buffAttack, 100), big.NewRat(100+buffFinal, 100)} {
 						per.Mul(per, m)
 					}
