@@ -1,6 +1,5 @@
-import type { Metadata } from "next";
-import { Planner } from "@/components/planner/planner";
-export const metadata: Metadata = { title: "装備条件・強化計画" };
+import { notFound } from "next/navigation";
+// Moved under TalesNote at /talewiki/planner/. The old URL is not kept.
 export default function EquipmentPlannerPage() {
-  return <Planner />;
+  notFound();
 }
