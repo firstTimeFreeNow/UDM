@@ -460,29 +460,8 @@
    "outputs": {}
   },
   {
-   "id": "blocked-calculator:equipment",
-   "rule_id": "calculator:equipment",
-   "inputs": {},
-   "status": "blocked",
-   "outputs": {}
-  },
-  {
    "id": "blocked-calculator:encrypt",
    "rule_id": "calculator:encrypt",
-   "inputs": {},
-   "status": "blocked",
-   "outputs": {}
-  },
-  {
-   "id": "blocked-simulator:relic",
-   "rule_id": "simulator:relic",
-   "inputs": {},
-   "status": "blocked",
-   "outputs": {}
-  },
-  {
-   "id": "blocked-simulator:hammer",
-   "rule_id": "simulator:hammer",
    "inputs": {},
    "status": "blocked",
    "outputs": {}
@@ -2052,6 +2031,85 @@
    "outputs": {
     "total_points": "10",
     "remaining_points": "5"
+   }
+  },
+  {
+   "id": "hammer-159",
+   "rule_id": "simulator:hammer",
+   "inputs": {
+    "current_value": 1
+   },
+   "status": "ok",
+   "outputs": {
+    "expected_value": "1.80",
+    "increase_probability": "0.800000"
+   }
+  },
+  {
+   "id": "hammer-160",
+   "rule_id": "simulator:hammer",
+   "inputs": {
+    "current_value": 6
+   },
+   "status": "ok",
+   "outputs": {
+    "expected_value": "7.20",
+    "increase_probability": "0.650000"
+   }
+  },
+  {
+   "id": "relic-161",
+   "rule_id": "simulator:relic",
+   "inputs": {
+    "kind": 0,
+    "base_success_percent": 50,
+    "current_stat": 10,
+    "max_stat": 20
+   },
+   "status": "ok",
+   "outputs": {
+    "assumed_expectation": "0.016650",
+    "assumed_success_percent": "55.50"
+   }
+  },
+  {
+   "id": "relic-162",
+   "rule_id": "simulator:relic",
+   "inputs": {
+    "kind": 1,
+    "current_stat": 20,
+    "max_stat": 20
+   },
+   "status": "ok",
+   "outputs": {
+    "assumed_expectation": "0.000000",
+    "assumed_success_percent": "100.00"
+   }
+  },
+  {
+   "id": "equipment-163",
+   "rule_id": "calculator:equipment",
+   "inputs": {
+    "required_count": 10,
+    "owned_count": 3
+   },
+   "status": "ok",
+   "outputs": {
+    "shortage_count": "7",
+    "surplus_count": "0"
+   }
+  },
+  {
+   "id": "equipment-164",
+   "rule_id": "calculator:equipment",
+   "inputs": {
+    "required_count": 3,
+    "owned_count": 10
+   },
+   "status": "ok",
+   "outputs": {
+    "shortage_count": "0",
+    "surplus_count": "7"
    }
   }
  ]

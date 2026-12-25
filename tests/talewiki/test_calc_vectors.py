@@ -33,7 +33,7 @@ class CalcVectorsTest(unittest.TestCase):
 
     def test_numeric_oracle_and_shared_case_coverage(self):
         cases = vectors.read_vectors(self.data)
-        self.assertEqual(len(cases), 154)
+        self.assertEqual(len(cases), 157)
         self.assertEqual(len(vectors.boundary_cases()), 60)
         outputs = vectors.probability_outputs(0.06376098137281204, 2)
         self.assertEqual(outputs['cumulative_probability'], '0.123456')
@@ -75,7 +75,7 @@ class CalcVectorsTest(unittest.TestCase):
         with mock.patch.object(vectors, 'source_text', return_value='local source'), \
              mock.patch.object(vectors, 'tables', side_effect=[['','',summary], ['']*14+[enhancement]]):
             cases = {c['id']: c for c in vectors.source_cases(self.data, self.root)}
-        self.assertEqual(len(cases), 154)
+        self.assertEqual(len(cases), 157)
         self.assertEqual(cases['source-eta-total']['outputs'],
                          {'experience':'2200000000','seed_cost':'330000','materials':{'素材A':'44'}})
         self.assertEqual(cases['source-enhance-12-13']['outputs'],

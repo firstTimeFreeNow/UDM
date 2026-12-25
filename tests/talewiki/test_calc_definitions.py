@@ -33,7 +33,7 @@ class CalculationDefinitionsTest(unittest.TestCase):
         self.assertTrue(all(p['region'] == 'jp' for p in payload['parameter_sets']))
         self.assertNotIn('シエナ気運', canonical_json(self.document))
         self.assertNotIn('forbidden_names', self.document['payload'])
-        self.assertEqual(sum(r['status'] == 'ready' for r in payload['rules']), 15)
+        self.assertEqual(sum(r['status'] == 'ready' for r in payload['rules']), 18)
 
     def test_shared_vectors_are_nonempty_unique_and_cover_every_rule(self):
         cases=json.loads((ROOT/'tools/talewiki/data/calc/vectors/engine.json').read_text())['cases']

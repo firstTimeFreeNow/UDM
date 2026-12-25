@@ -341,7 +341,7 @@ export function createCalculationEngine(document: CalculationDocument): Calculat
             if (num("kind") === 0) {
               const base = inp("base_success_percent");
               const success = base[0] === ZERO ? [ZERO, ONE] as Rational : add(base, rational(text(table.success_bonus_mean)));
-              const capped = success[0] * BigInt(100) > BigInt(100) * success[1] ? [BigInt(100), ONE] as Rational : success;
+              const capped = success[0] > BigInt(100) * success[1] ? [BigInt(100), ONE] as Rational : success;
               set(0, remaining > 0 ? mul(mul(capped, [ONE, BigInt(100)]), statRate) : [ZERO, ONE]);
               set(1, capped);
             } else {

@@ -49,7 +49,7 @@ class CalcRulesTest(unittest.TestCase):
         result = rules.verify_rules(self.data, self.root)
         self.assertEqual(result['by_kind'], {'calculator': 10, 'simulator': 9, 'term': 1})
         self.assertEqual(result['ready_definitions'], ['calculator:inherit', 'simulator:encrypt', 'calculator:eta', 'calculator:hit', 'calculator:exp', 'calculator:rare', 'simulator:core', 'simulator:enhance', 'simulator:siena', 'simulator:sienaaura', 'term:cumulative-probability'])
-        self.assertEqual(len(result['blocked']), 5)
+        self.assertEqual(len(result['blocked']), 2)
         self.assertEqual(set(result['blocked']), {
             'calculator:equipment', 'calculator:inherit', 'calculator:encrypt',
             'calculator:weapon', 'calculator:damage', 'calculator:onekill',

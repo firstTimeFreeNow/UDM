@@ -8,69 +8,95 @@
    "entity_refs": [],
    "inputs": [
     {
-     "name": "equipment",
-     "type": "entity_key",
-     "unit": "stable_key",
-     "range": {
-      "min": null,
-      "max": null
-     },
-     "required": true,
-     "default": null,
-     "repeated": false,
-     "label": "装備"
-    },
-    {
-     "name": "owned_materials",
-     "type": "record",
+     "name": "required_count",
+     "label": "必要材料数",
+     "type": "integer",
      "unit": "items",
      "range": {
-      "min": null,
+      "min": 0,
       "max": null
      },
      "required": true,
      "default": null,
-     "repeated": true,
-     "label": "所持材料"
+     "repeated": false
+    },
+    {
+     "name": "owned_count",
+     "label": "所持材料数",
+     "type": "integer",
+     "unit": "items",
+     "range": {
+      "min": 0,
+      "max": null
+     },
+     "required": true,
+     "default": null,
+     "repeated": false
     }
    ],
    "outputs": [
     {
-     "name": "missing_materials",
-     "type": "record",
+     "name": "shortage_count",
+     "label": "不足数",
+     "type": "integer",
      "unit": "items",
      "rounding": {
-      "mode": "unresolved",
-      "digits": null
-     },
-     "label": "不足材料"
+      "mode": "half_up",
+      "digits": 0
+     }
+    },
+    {
+     "name": "surplus_count",
+     "label": "余り数",
+     "type": "integer",
+     "unit": "items",
+     "rounding": {
+      "mode": "half_up",
+      "digits": 0
+     }
     }
    ],
    "methods": [
     {
-     "type": "table_lookup",
-     "parameter_refs": [
-      "jp:abyss-helm"
-     ],
+     "type": "declared_calculation",
+     "parameter_refs": [],
      "formula_refs": [],
-     "bindings": {}
+     "bindings": {
+      "formula": "material_shortage",
+      "inputs": {
+       "required_count": "input:required_count",
+       "owned_count": "input:owned_count"
+      },
+      "outputs": [
+       "shortage_count",
+       "surplus_count"
+      ],
+      "table": {}
+     }
     }
    ],
-   "prerequisites": [],
-   "status": "blocked",
-   "blocked_reasons": [
-    "日本版の装備ごとの製作材料・必要数の型付き表が未記録。アビスヘルムの能力値範囲（jp:abyss-helm）は材料表ではないため代用しない。確認事項：対象装備の範囲、材料名の日本版正式名称、所持素材との差引規則を日本版資料で確認すること。"
+   "prerequisites": [
+    {
+     "id": "declared_definition",
+     "status": "required",
+     "description": "材料1種類ごとの不足・余りの差引。必要数は日本版の装備ページ・レシピ記載を入力で与える。装備ごとの製作材料表の全件型付き化は未完了であり、韓国構造データの個別値を日本版材料として補完しない。",
+     "condition": {
+      "type": "definition"
+     }
+    }
    ],
-   "confidence": null,
+   "status": "ready",
+   "blocked_reasons": [],
+   "confidence": "inferred",
    "assumption": false,
-   "scope": "装備材料の不足計算。能力値表だけでは計算しない。",
+   "scope": "材料1種類ごとの不足・余りの差引。必要数は日本版の装備ページ・レシピ記載を入力で与える。装備ごとの製作材料表の全件型付き化は未完了であり、韓国構造データの個別値を日本版材料として補完しない。",
    "source": [
     {
      "type": "external",
      "ref": "https://talesdb.xyz/calculator/"
     }
    ],
-   "chat": "blocked",
+   "chat": "eligible_after_engine",
    "simulator_id": null,
    "random_trials": {
     "supported": false,
@@ -305,7 +331,7 @@
    "prerequisites": [],
    "status": "blocked",
    "blocked_reasons": [
-    "既存/equipment-plannerは仕様の方向性として参照し、planner処理そのものへの置き換えやplanner接続完了を完成と扱わない。未接続はインクリ最適化としての入力・出力・手順候補の設計・実装と検証である。equipment-planner機能の取り込みは別項目。"
+    "設計案：入力は現在補正・目標補正・合成回数・成功済みインクリ回数・上限・有効なエンチャント呪文書・方式（ビアヌ／エタ）・手数料と割引・在庫・SEEDとELSOの予算、出力は手順候補（各手順の方式・成功確率・期待費用・期間・リスク評価）と候補の比較。空き合成枠がある場合は不要なインクリを挟まない。/equipment-plannerは方向性参照であり、planner機能取り込みは別項目。未接続は候補探索の実装と検証であり、探索上限のため最適性は保証しない。"
    ],
    "confidence": null,
    "assumption": false,
@@ -1769,59 +1795,135 @@
    "entity_refs": [],
    "inputs": [
     {
-     "name": "stage",
+     "name": "kind",
+     "label": "種類（0=ペンダント、1=ブレスレット）",
      "type": "integer",
-     "unit": "stage",
+     "unit": "mode",
      "range": {
-      "min": null,
+      "min": 0,
+      "max": 1
+     },
+     "required": true,
+     "default": null,
+     "repeated": false
+    },
+    {
+     "name": "base_success_percent",
+     "label": "基本成功率（%）",
+     "type": "decimal",
+     "unit": "percent",
+     "range": {
+      "min": 0,
+      "max": 100
+     },
+     "required": false,
+     "default": null,
+     "repeated": false,
+     "required_when": {
+      "input": "kind",
+      "equals": 0
+     }
+    },
+    {
+     "name": "current_stat",
+     "label": "現在の付加ステータス値",
+     "type": "integer",
+     "unit": "points",
+     "range": {
+      "min": 0,
       "max": null
      },
      "required": true,
      "default": null,
-     "repeated": false,
-     "label": "段階"
+     "repeated": false
+    },
+    {
+     "name": "max_stat",
+     "label": "付加ステータス最大値",
+     "type": "integer",
+     "unit": "points",
+     "range": {
+      "min": 0,
+      "max": null
+     },
+     "required": true,
+     "default": null,
+     "repeated": false
     }
    ],
    "outputs": [
     {
      "name": "assumed_expectation",
+     "label": "付加オプション増加量の期待値（1回あたり、仮定）",
      "type": "decimal",
      "unit": "points",
      "rounding": {
-      "mode": "unresolved",
-      "digits": null
-     },
-     "label": "仮定に基づく期待値"
+      "mode": "half_up",
+      "digits": 6
+     }
+    },
+    {
+     "name": "assumed_success_percent",
+     "label": "成功率（%、仮定）",
+     "type": "decimal",
+     "unit": "percent",
+     "rounding": {
+      "mode": "half_up",
+      "digits": 2
+     }
     }
    ],
    "methods": [
     {
-     "type": "expectation",
+     "type": "declared_calculation",
      "parameter_refs": [],
      "formula_refs": [],
-     "bindings": {}
+     "bindings": {
+      "formula": "relic_expectation",
+      "inputs": {
+       "kind": "input:kind",
+       "base_success_percent": "input:base_success_percent",
+       "current_stat": "input:current_stat",
+       "max_stat": "input:max_stat"
+      },
+      "outputs": [
+       "assumed_expectation",
+       "assumed_success_percent"
+      ],
+      "table": {
+       "stat_rate_mean": "0.03",
+       "success_bonus_mean": "5.5"
+      }
+     }
     }
    ],
-   "prerequisites": [],
-   "status": "blocked",
-   "blocked_reasons": [
-    "公式式がなく、シミュレータ仮定の定義も型付き規則として未確認。付加オプション増加量の期待値であり成功確率ではない。確認事項：仮定の定義を明示したうえで仮定として出すか、公式根拠が得られるまで案内のみにするかを決めること。公式結果として計算しない。"
+   "prerequisites": [
+    {
+     "id": "declared_definition",
+     "status": "required",
+     "description": "公式式はない。ペンダントは強化確率増加1〜10%（平均5.5%を基本成功率に加算、基本0%は0%）と付加ステータス増加1〜5%（平均3%で成功時に+1、最大値超えなし）、ブレスレットは後者のみという仮定に基づく。期待値は付加オプション増加量の期待値であり成功確率ではなく、公式値として扱わない。ルナ1段階以上でのみ付く。",
+     "condition": {
+      "type": "definition"
+     }
+    }
    ],
-   "confidence": null,
+   "status": "ready",
+   "blocked_reasons": [],
+   "confidence": "inferred",
    "assumption": true,
-   "scope": "仮定を明示して案内する対象。公式の期待値として回答しない。",
+   "scope": "公式式はない。ペンダントは強化確率増加1〜10%（平均5.5%を基本成功率に加算、基本0%は0%）と付加ステータス増加1〜5%（平均3%で成功時に+1、最大値超えなし）、ブレスレットは後者のみという仮定に基づく。期待値は付加オプション増加量の期待値であり成功確率ではなく、公式値として扱わない。ルナ1段階以上でのみ付く。",
    "source": [
     {
      "type": "external",
      "ref": "https://talesdb.xyz/simulator/relic/"
     }
    ],
-   "chat": "blocked",
+   "chat": "eligible_after_engine",
    "simulator_id": "relic",
    "random_trials": {
-    "supported": true,
+    "supported": false,
     "limit_ref": null,
-    "status": "pending_engine"
+    "status": "not_applicable"
    },
    "guidance": "assumption_notice"
   },
@@ -2246,82 +2348,131 @@
    "entity_refs": [],
    "inputs": [
     {
-     "name": "reroll_count",
-     "type": "integer",
-     "unit": "trials",
-     "range": {
-      "min": null,
-      "max": null
-     },
-     "required": true,
-     "default": null,
-     "repeated": false,
-     "label": "再抽選回数"
-    },
-    {
-     "name": "target_value",
+     "name": "current_value",
+     "label": "現在の値（1〜10、3は表にないため対象外）",
      "type": "integer",
      "unit": "points",
      "range": {
-      "min": null,
-      "max": null
+      "min": 1,
+      "max": 10
      },
      "required": true,
      "default": null,
-     "repeated": false,
-     "label": "目標値"
+     "repeated": false
     }
    ],
    "outputs": [
     {
-     "name": "distribution",
-     "type": "record",
-     "unit": "probability",
+     "name": "expected_value",
+     "label": "再抽選後の期待値",
+     "type": "decimal",
+     "unit": "points",
      "rounding": {
-      "mode": "unresolved",
-      "digits": null
-     },
-     "label": "分布"
+      "mode": "half_up",
+      "digits": 2
+     }
     },
     {
-     "name": "reach_probability",
+     "name": "increase_probability",
+     "label": "値が上がる確率",
      "type": "decimal",
      "unit": "probability",
      "rounding": {
-      "mode": "unresolved",
-      "digits": null
-     },
-     "label": "到達確率"
+      "mode": "half_up",
+      "digits": 6
+     }
     }
    ],
    "methods": [
     {
-     "type": "exclusive_draw",
+     "type": "declared_calculation",
      "parameter_refs": [],
      "formula_refs": [],
-     "bindings": {}
+     "bindings": {
+      "formula": "hammer_reroll",
+      "inputs": {
+       "current_value": "input:current_value"
+      },
+      "outputs": [
+       "expected_value",
+       "increase_probability"
+      ],
+      "table": {
+       "bands": {
+        "1-2": [
+         [
+          1,
+          "0.20"
+         ],
+         [
+          2,
+          "0.80"
+         ]
+        ],
+        "4-5": [
+         [
+          4,
+          "0.30"
+         ],
+         [
+          5,
+          "0.70"
+         ]
+        ],
+        "6-10": [
+         [
+          6,
+          "0.35"
+         ],
+         [
+          7,
+          "0.30"
+         ],
+         [
+          8,
+          "0.20"
+         ],
+         [
+          9,
+          "0.10"
+         ],
+         [
+          10,
+          "0.05"
+         ]
+        ]
+       }
+      }
+     }
     }
    ],
-   "prerequisites": [],
-   "status": "blocked",
-   "blocked_reasons": [
-    "値3の扱いと日本版同一性が未確認。確認事項：再抽選分布の日本版根拠と、値3が分布に含まれるかを確認すること。韓国参考値を日本版分布にしない。"
+   "prerequisites": [
+    {
+     "id": "declared_definition",
+     "status": "required",
+     "description": "再抽選分布は韓国版仕様を根拠とし、日本版同一性は未確認。日本版で確認済みの仕様とは区別して表示する。値3は分布表にないため対象外とし、結果を返さない。",
+     "condition": {
+      "type": "definition"
+     }
+    }
    ],
-   "confidence": null,
+   "status": "ready",
+   "blocked_reasons": [],
+   "confidence": "inferred",
    "assumption": false,
-   "scope": "韓国参考値を日本版の再抽選分布にしない。",
+   "scope": "再抽選分布は韓国版仕様を根拠とし、日本版同一性は未確認。日本版で確認済みの仕様とは区別して表示する。値3は分布表にないため対象外とし、結果を返さない。",
    "source": [
     {
      "type": "external",
      "ref": "https://talesdb.xyz/simulator/hammer/"
     }
    ],
-   "chat": "blocked",
+   "chat": "eligible_after_engine",
    "simulator_id": "hammer",
    "random_trials": {
-    "supported": true,
+    "supported": false,
     "limit_ref": null,
-    "status": "pending_engine"
+    "status": "not_applicable"
    },
    "guidance": "simulator"
   },
