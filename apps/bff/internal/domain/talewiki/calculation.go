@@ -121,6 +121,10 @@ type calculationBindings struct {
 	ZeroProbability  string            `json:"zero_probability"`
 	Aggregate        json.RawMessage   `json:"aggregate"`
 	Outputs          []string          `json:"outputs"`
+	ExtraOutputs     []string          `json:"extra_outputs"`
+	CostPerTrial     string            `json:"cost_per_trial"`
+	Budget           string            `json:"budget"`
+	TargetBand       string            `json:"target_band"`
 	FailureBehavior  string            `json:"failure_behavior"`
 	ProbabilityField string            `json:"probability_field"`
 	CostFields       map[string]string `json:"cost_fields"`
@@ -675,6 +679,43 @@ func formatCumulative(p *big.Rat, trials uint64, digits int) string {
 	}
 }
 
+// trialsFor returns ceil(log(1-q)/log(1-p)); nil means infinity (p=0).
+func trialsFor(p *big.Rat, q float64) *big.Rat {
+	if p.Sign() <= 0 {
+		return nil
+	}
+	if p.Cmp(big.NewRat(1, 1)) >= 0 {
+		return big.NewRat(1, 1)
+	}
+	pf, _ := p.Float64()
+	if pf >= 0.5 {
+		n := math.Ceil(math.Log(1-q)/math.Log1p(-pf) - 1e-12)
+		if n < 1 {
+			n = 1
+		}
+		return new(big.Rat).SetInt64(int64(n))
+	}
+	// Rational form so tiny probabilities stay exact in both engines:
+	// n = ceil(C / (p * (1 + p/2 + p^2/3 + ... + p^6/7))), C = -log(1-q).
+	constants := map[float64]*big.Rat{
+		0.5:  new(big.Rat).SetFrac(big.NewInt(693147180559945309), big.NewInt(1000000000000000000)),
+		0.9:  new(big.Rat).SetFrac(big.NewInt(2302585092994045684), big.NewInt(1000000000000000000)),
+		0.99: new(big.Rat).SetFrac(big.NewInt(4605170185988091368), big.NewInt(1000000000000000000)),
+	}
+	factor := big.NewRat(1, 1)
+	power := big.NewRat(1, 1)
+	for k := int64(1); k <= 6; k++ {
+		power.Mul(power, p)
+		factor.Add(factor, new(big.Rat).Quo(power, new(big.Rat).SetInt64(k+1)))
+	}
+	ratio := new(big.Rat).Quo(constants[q], new(big.Rat).Mul(p, factor))
+	n := new(big.Int).Quo(new(big.Int).Add(ratio.Num(), new(big.Int).Sub(ratio.Denom(), big.NewInt(1))), ratio.Denom())
+	if n.Sign() <= 0 {
+		n = big.NewInt(1)
+	}
+	return new(big.Rat).SetInt(n)
+}
+
 func (e *CalculationEngine) calculateRule(rule calculationRule, inputs map[string]any) (map[string]any, *trialSpec, error) {
 	fail := errors.New("unsupported or unverified definition")
 	if len(rule.Methods) == 0 || len(rule.Prerequisites) == 0 {
@@ -749,6 +790,24 @@ func (e *CalculationEngine) calculateRule(rule calculationRule, inputs map[strin
 					return nil, nil, err
 				}
 				values[b.Output] = calculationValue{probability: q, trials: uint64(n)}
+				if len(b.ExtraOutputs) == 6 {
+					values[b.ExtraOutputs[0]] = calculationValue{scalar: new(big.Rat).Mul(q, new(big.Rat).SetInt64(int64(n)))}
+					for i, quantile := range []float64{0.5, 0.9, 0.99} {
+						if v := trialsFor(q, quantile); v != nil {
+							values[b.ExtraOutputs[1+i]] = calculationValue{scalar: v}
+						} else {
+							values[b.ExtraOutputs[1+i]] = calculationValue{infinity: true}
+						}
+					}
+					cost, costErr := operand(b.CostPerTrial, inputs)
+					budget, budgetErr := operand(b.Budget, inputs)
+					affordable := int64(0)
+					if costErr == nil && budgetErr == nil && cost > 0 {
+						affordable = int64(budget / cost)
+					}
+					values[b.ExtraOutputs[4]] = calculationValue{scalar: new(big.Rat).SetInt64(affordable)}
+					values[b.ExtraOutputs[5]] = calculationValue{probability: q, trials: uint64(affordable)}
+				}
 			}
 		case "table_lookup", "level_transition":
 			if len(m.ParameterRefs) != 1 {
@@ -1319,6 +1378,13 @@ func (e *CalculationEngine) calculateRule(rule calculationRule, inputs map[strin
 				}
 				expected := new(big.Rat)
 				increase := new(big.Rat)
+				maintain := new(big.Rat)
+				decrease := new(big.Rat)
+				atLeast := new(big.Rat)
+				target := current + 1
+				if v, err := num("target_value"); err == nil {
+					target = v
+				}
 				for _, raw := range band {
 					pair, ok := raw.([]any)
 					if !ok || len(pair) != 2 {
@@ -1333,9 +1399,26 @@ func (e *CalculationEngine) calculateRule(rule calculationRule, inputs map[strin
 					if value > current {
 						increase.Add(increase, prob)
 					}
+					if value == current {
+						maintain.Add(maintain, prob)
+					}
+					if value < current {
+						decrease.Add(decrease, prob)
+					}
+					if value >= target {
+						atLeast.Add(atLeast, prob)
+					}
 				}
 				set(0, expected)
 				set(1, increase)
+				set(2, maintain)
+				set(3, decrease)
+				set(4, atLeast)
+				if atLeast.Sign() == 0 {
+					values[b.Outputs[5]] = calculationValue{infinity: true}
+				} else {
+					set(5, new(big.Rat).Inv(atLeast))
+				}
 			case "relic_success":
 				series, e1 := num("series")
 				stage, e2 := num("stage")
@@ -1362,6 +1445,14 @@ func (e *CalculationEngine) calculateRule(rule calculationRule, inputs map[strin
 				set(0, big.NewRat(int64(percent), 1))
 				set(1, big.NewRat(100, int64(percent)))
 				set(2, big.NewRat(int64(100*int(kinds)), int64(percent)))
+				specific := big.NewRat(int64(percent), int64(100*int(kinds)))
+				set(3, trialsFor(specific, 0.5))
+				set(4, trialsFor(specific, 0.9))
+				remainingTotal, _ := num("remaining_total")
+				expectedAll := new(big.Rat).Mul(big.NewRat(int64(100*int(remainingTotal)), int64(percent)), big.NewRat(1, 1))
+				set(5, expectedAll)
+				costPerTrial, _ := num("cost_per_trial")
+				set(6, new(big.Rat).Mul(expectedAll, new(big.Rat).SetInt64(int64(costPerTrial))))
 			case "encrypt_optimization":
 				scrolls, ok := b.Table["scrolls"].([]any)
 				if !ok {
@@ -1696,13 +1787,18 @@ func (e *CalculationEngine) calculateRule(rule calculationRule, inputs map[strin
 					}
 				}
 				trials, err := operand(b.Trials, inputs)
-				if probability == nil || probability.Sign() <= 0 || probability.Cmp(big.NewRat(1, 1)) > 0 || err != nil || trials < 0 || trials != math.Trunc(trials) || len(b.Outputs) != 3 {
+				if probability == nil || probability.Sign() <= 0 || probability.Cmp(big.NewRat(1, 1)) > 0 || err != nil || trials < 0 || trials != math.Trunc(trials) || (len(b.Outputs) != 3 && len(b.Outputs) != 6) {
 					return nil, nil, fail
 				}
 				recordSpec(&trialSpec{kind: "bernoulli", probability: new(big.Rat).Set(probability)})
 				values[b.Outputs[0]] = calculationValue{scalar: probability}
 				values[b.Outputs[1]] = calculationValue{probability: probability, trials: uint64(trials)}
 				values[b.Outputs[2]] = calculationValue{scalar: new(big.Rat).Inv(probability)}
+				if len(b.Outputs) == 6 {
+					for i, quantile := range []float64{0.5, 0.9, 0.99} {
+						values[b.Outputs[3+i]] = calculationValue{scalar: trialsFor(probability, quantile)}
+					}
+				}
 			} else if m.Type == "exclusive_draw" {
 				existing, ok := inputs[strings.TrimPrefix(b.Existing, "input:")].([]any)
 				if !ok {
@@ -1719,12 +1815,24 @@ func (e *CalculationEngine) calculateRule(rule calculationRule, inputs map[strin
 				probability := new(big.Rat)
 				excluded := new(big.Rat)
 				found := false
+				targetBand := 0.0
+				if v, err := operand(b.TargetBand, inputs); err == nil {
+					targetBand = v
+				}
+				if targetBand != 0 && targetBand != 1 && targetBand != 2 {
+					return nil, nil, fail
+				}
+				targetIndex := -1
 				for _, raw := range rows {
 					row, ok := raw.(map[string]any)
 					if !ok {
 						return nil, nil, fail
 					}
 					if row["name"] == target {
+						targetIndex++
+						if targetBand == 1 && targetIndex < 1 || targetBand == 2 && targetIndex < 2 {
+							continue
+						}
 						found = true
 						probText, ok := row["probability"].(string)
 						if !ok {
@@ -1771,13 +1879,18 @@ func (e *CalculationEngine) calculateRule(rule calculationRule, inputs map[strin
 				}
 				probability.Quo(probability, rest)
 				trials, err := operand(b.Trials, inputs)
-				if !found || probability.Sign() <= 0 || probability.Cmp(big.NewRat(1, 1)) > 0 || err != nil || trials < 0 || trials != math.Trunc(trials) || len(b.Outputs) != 3 {
+				if !found || probability.Sign() <= 0 || probability.Cmp(big.NewRat(1, 1)) > 0 || err != nil || trials < 0 || trials != math.Trunc(trials) || (len(b.Outputs) != 3 && len(b.Outputs) != 6) {
 					return nil, nil, fail
 				}
 				recordSpec(&trialSpec{kind: "bernoulli", probability: new(big.Rat).Set(probability)})
 				values[b.Outputs[0]] = calculationValue{scalar: probability}
 				values[b.Outputs[1]] = calculationValue{probability: probability, trials: uint64(trials)}
 				values[b.Outputs[2]] = calculationValue{scalar: new(big.Rat).Inv(probability)}
+				if len(b.Outputs) == 6 {
+					for i, quantile := range []float64{0.5, 0.9, 0.99} {
+						values[b.Outputs[3+i]] = calculationValue{scalar: trialsFor(probability, quantile)}
+					}
+				}
 			} else {
 				selected, ok := inputs[strings.TrimPrefix(b.Buffs, "input:")].([]any)
 				if !ok || len(selected) == 0 {

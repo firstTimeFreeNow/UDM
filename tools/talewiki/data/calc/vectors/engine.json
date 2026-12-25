@@ -12,7 +12,19 @@
     "cumulative_probability": "0.000000",
     "expected_trials": {
      "kind": "infinity"
-    }
+    },
+    "expected_successes": "0.00",
+    "trials_for_50": {
+     "kind": "infinity"
+    },
+    "trials_for_90": {
+     "kind": "infinity"
+    },
+    "trials_for_99": {
+     "kind": "infinity"
+    },
+    "affordable_trials": "0",
+    "budget_cumulative_probability": "0.000000"
    }
   },
   {
@@ -27,7 +39,19 @@
     "cumulative_probability": "0.000000",
     "expected_trials": {
      "kind": "infinity"
-    }
+    },
+    "expected_successes": "0.00",
+    "trials_for_50": {
+     "kind": "infinity"
+    },
+    "trials_for_90": {
+     "kind": "infinity"
+    },
+    "trials_for_99": {
+     "kind": "infinity"
+    },
+    "affordable_trials": "0",
+    "budget_cumulative_probability": "0.000000"
    }
   },
   {
@@ -40,7 +64,13 @@
    "status": "ok",
    "outputs": {
     "cumulative_probability": "0.000000",
-    "expected_trials": "1.00"
+    "expected_trials": "1.00",
+    "expected_successes": "0.00",
+    "trials_for_50": "1",
+    "trials_for_90": "1",
+    "trials_for_99": "1",
+    "affordable_trials": "0",
+    "budget_cumulative_probability": "0.000000"
    }
   },
   {
@@ -53,7 +83,13 @@
    "status": "ok",
    "outputs": {
     "cumulative_probability": "1.000000",
-    "expected_trials": "1.00"
+    "expected_trials": "1.00",
+    "expected_successes": "1.00",
+    "trials_for_50": "1",
+    "trials_for_90": "1",
+    "trials_for_99": "1",
+    "affordable_trials": "0",
+    "budget_cumulative_probability": "0.000000"
    }
   },
   {
@@ -66,7 +102,13 @@
    "status": "ok",
    "outputs": {
     "cumulative_probability": "0.750000",
-    "expected_trials": "2.00"
+    "expected_trials": "2.00",
+    "expected_successes": "1.00",
+    "trials_for_50": "1",
+    "trials_for_90": "4",
+    "trials_for_99": "7",
+    "affordable_trials": "0",
+    "budget_cumulative_probability": "0.000000"
    }
   },
   {
@@ -79,7 +121,13 @@
    "status": "ok",
    "outputs": {
     "cumulative_probability": "0.632139",
-    "expected_trials": "10000.00"
+    "expected_trials": "10000.00",
+    "expected_successes": "1.00",
+    "trials_for_50": "6932",
+    "trials_for_90": "23025",
+    "trials_for_99": "46050",
+    "affordable_trials": "0",
+    "budget_cumulative_probability": "0.000000"
    }
   },
   {
@@ -92,7 +140,13 @@
    "status": "ok",
    "outputs": {
     "cumulative_probability": "0.632121",
-    "expected_trials": "1000000000000.00"
+    "expected_trials": "1000000000000.00",
+    "expected_successes": "1.00",
+    "trials_for_50": "693147180560",
+    "trials_for_90": "2302585092993",
+    "trials_for_99": "4605170185986",
+    "affordable_trials": "0",
+    "budget_cumulative_probability": "0.000000"
    }
   },
   {
@@ -105,7 +159,13 @@
    "status": "ok",
    "outputs": {
     "cumulative_probability": "0.000001",
-    "expected_trials": "2000000.00"
+    "expected_trials": "2000000.00",
+    "expected_successes": "0.00",
+    "trials_for_50": "1386295",
+    "trials_for_90": "4605170",
+    "trials_for_99": "9210339",
+    "affordable_trials": "0",
+    "budget_cumulative_probability": "0.000000"
    }
   },
   {
@@ -118,7 +178,13 @@
    "status": "ok",
    "outputs": {
     "cumulative_probability": "1.000000",
-    "expected_trials": "1.00"
+    "expected_trials": "1.00",
+    "expected_successes": "1.00",
+    "trials_for_50": "1",
+    "trials_for_90": "1",
+    "trials_for_99": "1",
+    "affordable_trials": "0",
+    "budget_cumulative_probability": "0.000000"
    }
   },
   {
@@ -131,7 +197,13 @@
    "status": "ok",
    "outputs": {
     "cumulative_probability": "1.000000",
-    "expected_trials": "2.00"
+    "expected_trials": "2.00",
+    "expected_successes": "4503599627370495.50",
+    "trials_for_50": "1",
+    "trials_for_90": "4",
+    "trials_for_99": "7",
+    "affordable_trials": "0",
+    "budget_cumulative_probability": "0.000000"
    }
   },
   {
@@ -483,7 +555,13 @@
    "status": "ok",
    "outputs": {
     "cumulative_probability": "0.000000",
-    "expected_trials": "3999999.50"
+    "expected_trials": "3999999.50",
+    "expected_successes": "0.00",
+    "trials_for_50": "2772589",
+    "trials_for_90": "9210339",
+    "trials_for_99": "18420677",
+    "affordable_trials": "0",
+    "budget_cumulative_probability": "0.000000"
    }
   },
   {
@@ -496,7 +574,13 @@
    "status": "ok",
    "outputs": {
     "cumulative_probability": "0.000000",
-    "expected_trials": "3999999.50"
+    "expected_trials": "3999999.50",
+    "expected_successes": "0.00",
+    "trials_for_50": "2772589",
+    "trials_for_90": "9210339",
+    "trials_for_99": "18420677",
+    "affordable_trials": "0",
+    "budget_cumulative_probability": "0.000000"
    }
   },
   {
@@ -509,7 +593,13 @@
    "status": "ok",
    "outputs": {
     "cumulative_probability": "0.000001",
-    "expected_trials": "3999999.50"
+    "expected_trials": "3999999.50",
+    "expected_successes": "0.00",
+    "trials_for_50": "2772589",
+    "trials_for_90": "9210339",
+    "trials_for_99": "18420677",
+    "affordable_trials": "0",
+    "budget_cumulative_probability": "0.000000"
    }
   },
   {
@@ -522,7 +612,13 @@
    "status": "ok",
    "outputs": {
     "cumulative_probability": "0.000000",
-    "expected_trials": "13999997.00"
+    "expected_trials": "13999997.00",
+    "expected_successes": "0.00",
+    "trials_for_50": "9704059",
+    "trials_for_90": "32236184",
+    "trials_for_99": "64472367",
+    "affordable_trials": "0",
+    "budget_cumulative_probability": "0.000000"
    }
   },
   {
@@ -535,7 +631,13 @@
    "status": "ok",
    "outputs": {
     "cumulative_probability": "0.000001",
-    "expected_trials": "13999997.00"
+    "expected_trials": "13999997.00",
+    "expected_successes": "0.00",
+    "trials_for_50": "9704059",
+    "trials_for_90": "32236184",
+    "trials_for_99": "64472367",
+    "affordable_trials": "0",
+    "budget_cumulative_probability": "0.000000"
    }
   },
   {
@@ -548,7 +650,13 @@
    "status": "ok",
    "outputs": {
     "cumulative_probability": "0.000001",
-    "expected_trials": "13999997.00"
+    "expected_trials": "13999997.00",
+    "expected_successes": "0.00",
+    "trials_for_50": "9704059",
+    "trials_for_90": "32236184",
+    "trials_for_99": "64472367",
+    "affordable_trials": "0",
+    "budget_cumulative_probability": "0.000000"
    }
   },
   {
@@ -561,7 +669,13 @@
    "status": "ok",
    "outputs": {
     "cumulative_probability": "0.000000",
-    "expected_trials": "199999950.50"
+    "expected_trials": "199999950.50",
+    "expected_successes": "0.00",
+    "trials_for_50": "138629402",
+    "trials_for_90": "460516904",
+    "trials_for_99": "921033807",
+    "affordable_trials": "0",
+    "budget_cumulative_probability": "0.000000"
    }
   },
   {
@@ -574,7 +688,13 @@
    "status": "ok",
    "outputs": {
     "cumulative_probability": "0.000001",
-    "expected_trials": "199999950.50"
+    "expected_trials": "199999950.50",
+    "expected_successes": "0.00",
+    "trials_for_50": "138629402",
+    "trials_for_90": "460516904",
+    "trials_for_99": "921033807",
+    "affordable_trials": "0",
+    "budget_cumulative_probability": "0.000000"
    }
   },
   {
@@ -587,7 +707,13 @@
    "status": "ok",
    "outputs": {
     "cumulative_probability": "0.000001",
-    "expected_trials": "199999950.50"
+    "expected_trials": "199999950.50",
+    "expected_successes": "0.00",
+    "trials_for_50": "138629402",
+    "trials_for_90": "460516904",
+    "trials_for_99": "921033807",
+    "affordable_trials": "0",
+    "budget_cumulative_probability": "0.000000"
    }
   },
   {
@@ -600,7 +726,13 @@
    "status": "ok",
    "outputs": {
     "cumulative_probability": "0.000000",
-    "expected_trials": "19999995000.50"
+    "expected_trials": "19999995000.50",
+    "expected_successes": "0.00",
+    "trials_for_50": "13862940146",
+    "trials_for_90": "46051690347",
+    "trials_for_99": "92103380694",
+    "affordable_trials": "0",
+    "budget_cumulative_probability": "0.000000"
    }
   },
   {
@@ -613,7 +745,13 @@
    "status": "ok",
    "outputs": {
     "cumulative_probability": "0.000001",
-    "expected_trials": "19999995000.50"
+    "expected_trials": "19999995000.50",
+    "expected_successes": "0.00",
+    "trials_for_50": "13862940146",
+    "trials_for_90": "46051690347",
+    "trials_for_99": "92103380694",
+    "affordable_trials": "0",
+    "budget_cumulative_probability": "0.000000"
    }
   },
   {
@@ -626,7 +764,13 @@
    "status": "ok",
    "outputs": {
     "cumulative_probability": "0.000001",
-    "expected_trials": "19999995000.50"
+    "expected_trials": "19999995000.50",
+    "expected_successes": "0.00",
+    "trials_for_50": "13862940146",
+    "trials_for_90": "46051690347",
+    "trials_for_99": "92103380694",
+    "affordable_trials": "0",
+    "budget_cumulative_probability": "0.000000"
    }
   },
   {
@@ -639,7 +783,13 @@
    "status": "ok",
    "outputs": {
     "cumulative_probability": "0.123456",
-    "expected_trials": "15.68"
+    "expected_trials": "15.68",
+    "expected_successes": "0.13",
+    "trials_for_50": "11",
+    "trials_for_90": "35",
+    "trials_for_99": "70",
+    "affordable_trials": "0",
+    "budget_cumulative_probability": "0.000000"
    }
   },
   {
@@ -652,7 +802,13 @@
    "status": "ok",
    "outputs": {
     "cumulative_probability": "0.123456",
-    "expected_trials": "15.68"
+    "expected_trials": "15.68",
+    "expected_successes": "0.13",
+    "trials_for_50": "11",
+    "trials_for_90": "35",
+    "trials_for_99": "70",
+    "affordable_trials": "0",
+    "budget_cumulative_probability": "0.000000"
    }
   },
   {
@@ -665,7 +821,13 @@
    "status": "ok",
    "outputs": {
     "cumulative_probability": "0.123457",
-    "expected_trials": "15.68"
+    "expected_trials": "15.68",
+    "expected_successes": "0.13",
+    "trials_for_50": "11",
+    "trials_for_90": "35",
+    "trials_for_99": "70",
+    "affordable_trials": "0",
+    "budget_cumulative_probability": "0.000000"
    }
   },
   {
@@ -678,7 +840,13 @@
    "status": "ok",
    "outputs": {
     "cumulative_probability": "0.123456",
-    "expected_trials": "53.62"
+    "expected_trials": "53.62",
+    "expected_successes": "0.13",
+    "trials_for_50": "37",
+    "trials_for_90": "123",
+    "trials_for_99": "245",
+    "affordable_trials": "0",
+    "budget_cumulative_probability": "0.000000"
    }
   },
   {
@@ -691,7 +859,13 @@
    "status": "ok",
    "outputs": {
     "cumulative_probability": "0.123457",
-    "expected_trials": "53.62"
+    "expected_trials": "53.62",
+    "expected_successes": "0.13",
+    "trials_for_50": "37",
+    "trials_for_90": "123",
+    "trials_for_99": "245",
+    "affordable_trials": "0",
+    "budget_cumulative_probability": "0.000000"
    }
   },
   {
@@ -704,7 +878,13 @@
    "status": "ok",
    "outputs": {
     "cumulative_probability": "0.123457",
-    "expected_trials": "53.62"
+    "expected_trials": "53.62",
+    "expected_successes": "0.13",
+    "trials_for_50": "37",
+    "trials_for_90": "123",
+    "trials_for_99": "245",
+    "affordable_trials": "0",
+    "budget_cumulative_probability": "0.000000"
    }
   },
   {
@@ -717,7 +897,13 @@
    "status": "ok",
    "outputs": {
     "cumulative_probability": "0.123456",
-    "expected_trials": "759.40"
+    "expected_trials": "759.40",
+    "expected_successes": "0.13",
+    "trials_for_50": "527",
+    "trials_for_90": "1748",
+    "trials_for_99": "3495",
+    "affordable_trials": "0",
+    "budget_cumulative_probability": "0.000000"
    }
   },
   {
@@ -730,7 +916,13 @@
    "status": "ok",
    "outputs": {
     "cumulative_probability": "0.123456",
-    "expected_trials": "759.40"
+    "expected_trials": "759.40",
+    "expected_successes": "0.13",
+    "trials_for_50": "527",
+    "trials_for_90": "1748",
+    "trials_for_99": "3495",
+    "affordable_trials": "0",
+    "budget_cumulative_probability": "0.000000"
    }
   },
   {
@@ -743,7 +935,13 @@
    "status": "ok",
    "outputs": {
     "cumulative_probability": "0.123457",
-    "expected_trials": "759.40"
+    "expected_trials": "759.40",
+    "expected_successes": "0.13",
+    "trials_for_50": "527",
+    "trials_for_90": "1748",
+    "trials_for_99": "3495",
+    "affordable_trials": "0",
+    "budget_cumulative_probability": "0.000000"
    }
   },
   {
@@ -756,7 +954,13 @@
    "status": "ok",
    "outputs": {
     "cumulative_probability": "0.123456",
-    "expected_trials": "75890.91"
+    "expected_trials": "75890.91",
+    "expected_successes": "0.13",
+    "trials_for_50": "52604",
+    "trials_for_90": "174745",
+    "trials_for_99": "349489",
+    "affordable_trials": "0",
+    "budget_cumulative_probability": "0.000000"
    }
   },
   {
@@ -769,7 +973,13 @@
    "status": "ok",
    "outputs": {
     "cumulative_probability": "0.123456",
-    "expected_trials": "75890.91"
+    "expected_trials": "75890.91",
+    "expected_successes": "0.13",
+    "trials_for_50": "52604",
+    "trials_for_90": "174745",
+    "trials_for_99": "349489",
+    "affordable_trials": "0",
+    "budget_cumulative_probability": "0.000000"
    }
   },
   {
@@ -782,7 +992,13 @@
    "status": "ok",
    "outputs": {
     "cumulative_probability": "0.123457",
-    "expected_trials": "75890.91"
+    "expected_trials": "75890.91",
+    "expected_successes": "0.13",
+    "trials_for_50": "52604",
+    "trials_for_90": "174745",
+    "trials_for_99": "349489",
+    "affordable_trials": "0",
+    "budget_cumulative_probability": "0.000000"
    }
   },
   {
@@ -795,7 +1011,13 @@
    "status": "ok",
    "outputs": {
     "cumulative_probability": "0.499999",
-    "expected_trials": "3.41"
+    "expected_trials": "3.41",
+    "expected_successes": "0.59",
+    "trials_for_50": "3",
+    "trials_for_90": "7",
+    "trials_for_99": "14",
+    "affordable_trials": "0",
+    "budget_cumulative_probability": "0.000000"
    }
   },
   {
@@ -808,7 +1030,13 @@
    "status": "ok",
    "outputs": {
     "cumulative_probability": "0.500000",
-    "expected_trials": "3.41"
+    "expected_trials": "3.41",
+    "expected_successes": "0.59",
+    "trials_for_50": "3",
+    "trials_for_90": "7",
+    "trials_for_99": "14",
+    "affordable_trials": "0",
+    "budget_cumulative_probability": "0.000000"
    }
   },
   {
@@ -821,7 +1049,13 @@
    "status": "ok",
    "outputs": {
     "cumulative_probability": "0.500000",
-    "expected_trials": "3.41"
+    "expected_trials": "3.41",
+    "expected_successes": "0.59",
+    "trials_for_50": "3",
+    "trials_for_90": "7",
+    "trials_for_99": "14",
+    "affordable_trials": "0",
+    "budget_cumulative_probability": "0.000000"
    }
   },
   {
@@ -834,7 +1068,13 @@
    "status": "ok",
    "outputs": {
     "cumulative_probability": "0.499999",
-    "expected_trials": "10.61"
+    "expected_trials": "10.61",
+    "expected_successes": "0.66",
+    "trials_for_50": "8",
+    "trials_for_90": "24",
+    "trials_for_99": "47",
+    "affordable_trials": "0",
+    "budget_cumulative_probability": "0.000000"
    }
   },
   {
@@ -847,7 +1087,13 @@
    "status": "ok",
    "outputs": {
     "cumulative_probability": "0.500000",
-    "expected_trials": "10.61"
+    "expected_trials": "10.61",
+    "expected_successes": "0.66",
+    "trials_for_50": "8",
+    "trials_for_90": "24",
+    "trials_for_99": "47",
+    "affordable_trials": "0",
+    "budget_cumulative_probability": "0.000000"
    }
   },
   {
@@ -860,7 +1106,13 @@
    "status": "ok",
    "outputs": {
     "cumulative_probability": "0.500000",
-    "expected_trials": "10.61"
+    "expected_trials": "10.61",
+    "expected_successes": "0.66",
+    "trials_for_50": "8",
+    "trials_for_90": "24",
+    "trials_for_99": "47",
+    "affordable_trials": "0",
+    "budget_cumulative_probability": "0.000000"
    }
   },
   {
@@ -873,7 +1125,13 @@
    "status": "ok",
    "outputs": {
     "cumulative_probability": "0.499999",
-    "expected_trials": "144.77"
+    "expected_trials": "144.77",
+    "expected_successes": "0.69",
+    "trials_for_50": "101",
+    "trials_for_90": "333",
+    "trials_for_99": "665",
+    "affordable_trials": "0",
+    "budget_cumulative_probability": "0.000000"
    }
   },
   {
@@ -886,7 +1144,13 @@
    "status": "ok",
    "outputs": {
     "cumulative_probability": "0.500000",
-    "expected_trials": "144.77"
+    "expected_trials": "144.77",
+    "expected_successes": "0.69",
+    "trials_for_50": "101",
+    "trials_for_90": "333",
+    "trials_for_99": "665",
+    "affordable_trials": "0",
+    "budget_cumulative_probability": "0.000000"
    }
   },
   {
@@ -899,7 +1163,13 @@
    "status": "ok",
    "outputs": {
     "cumulative_probability": "0.500000",
-    "expected_trials": "144.77"
+    "expected_trials": "144.77",
+    "expected_successes": "0.69",
+    "trials_for_50": "101",
+    "trials_for_90": "333",
+    "trials_for_99": "665",
+    "affordable_trials": "0",
+    "budget_cumulative_probability": "0.000000"
    }
   },
   {
@@ -912,7 +1182,13 @@
    "status": "ok",
    "outputs": {
     "cumulative_probability": "0.499999",
-    "expected_trials": "14427.47"
+    "expected_trials": "14427.47",
+    "expected_successes": "0.69",
+    "trials_for_50": "10001",
+    "trials_for_90": "33220",
+    "trials_for_99": "66439",
+    "affordable_trials": "0",
+    "budget_cumulative_probability": "0.000000"
    }
   },
   {
@@ -925,7 +1201,13 @@
    "status": "ok",
    "outputs": {
     "cumulative_probability": "0.500000",
-    "expected_trials": "14427.47"
+    "expected_trials": "14427.47",
+    "expected_successes": "0.69",
+    "trials_for_50": "10001",
+    "trials_for_90": "33220",
+    "trials_for_99": "66439",
+    "affordable_trials": "0",
+    "budget_cumulative_probability": "0.000000"
    }
   },
   {
@@ -938,7 +1220,13 @@
    "status": "ok",
    "outputs": {
     "cumulative_probability": "0.500000",
-    "expected_trials": "14427.47"
+    "expected_trials": "14427.47",
+    "expected_successes": "0.69",
+    "trials_for_50": "10001",
+    "trials_for_90": "33220",
+    "trials_for_99": "66439",
+    "affordable_trials": "0",
+    "budget_cumulative_probability": "0.000000"
    }
   },
   {
@@ -951,7 +1239,13 @@
    "status": "ok",
    "outputs": {
     "cumulative_probability": "0.999998",
-    "expected_trials": "1.00"
+    "expected_trials": "1.00",
+    "expected_successes": "2.00",
+    "trials_for_50": "1",
+    "trials_for_90": "1",
+    "trials_for_99": "1",
+    "affordable_trials": "0",
+    "budget_cumulative_probability": "0.000000"
    }
   },
   {
@@ -964,7 +1258,13 @@
    "status": "ok",
    "outputs": {
     "cumulative_probability": "0.999998",
-    "expected_trials": "1.00"
+    "expected_trials": "1.00",
+    "expected_successes": "2.00",
+    "trials_for_50": "1",
+    "trials_for_90": "1",
+    "trials_for_99": "1",
+    "affordable_trials": "0",
+    "budget_cumulative_probability": "0.000000"
    }
   },
   {
@@ -977,7 +1277,13 @@
    "status": "ok",
    "outputs": {
     "cumulative_probability": "0.999999",
-    "expected_trials": "1.00"
+    "expected_trials": "1.00",
+    "expected_successes": "2.00",
+    "trials_for_50": "1",
+    "trials_for_90": "1",
+    "trials_for_99": "1",
+    "affordable_trials": "0",
+    "budget_cumulative_probability": "0.000000"
    }
   },
   {
@@ -990,7 +1296,13 @@
    "status": "ok",
    "outputs": {
     "cumulative_probability": "0.999998",
-    "expected_trials": "1.17"
+    "expected_trials": "1.17",
+    "expected_successes": "5.97",
+    "trials_for_50": "1",
+    "trials_for_90": "2",
+    "trials_for_99": "3",
+    "affordable_trials": "0",
+    "budget_cumulative_probability": "0.000000"
    }
   },
   {
@@ -1003,7 +1315,13 @@
    "status": "ok",
    "outputs": {
     "cumulative_probability": "0.999998",
-    "expected_trials": "1.17"
+    "expected_trials": "1.17",
+    "expected_successes": "5.97",
+    "trials_for_50": "1",
+    "trials_for_90": "2",
+    "trials_for_99": "3",
+    "affordable_trials": "0",
+    "budget_cumulative_probability": "0.000000"
    }
   },
   {
@@ -1016,7 +1334,13 @@
    "status": "ok",
    "outputs": {
     "cumulative_probability": "0.999999",
-    "expected_trials": "1.17"
+    "expected_trials": "1.17",
+    "expected_successes": "5.97",
+    "trials_for_50": "1",
+    "trials_for_90": "2",
+    "trials_for_99": "3",
+    "affordable_trials": "0",
+    "budget_cumulative_probability": "0.000000"
    }
   },
   {
@@ -1029,7 +1353,13 @@
    "status": "ok",
    "outputs": {
     "cumulative_probability": "0.999998",
-    "expected_trials": "7.97"
+    "expected_trials": "7.97",
+    "expected_successes": "12.55",
+    "trials_for_50": "6",
+    "trials_for_90": "18",
+    "trials_for_99": "35",
+    "affordable_trials": "0",
+    "budget_cumulative_probability": "0.000000"
    }
   },
   {
@@ -1042,7 +1372,13 @@
    "status": "ok",
    "outputs": {
     "cumulative_probability": "0.999999",
-    "expected_trials": "7.97"
+    "expected_trials": "7.97",
+    "expected_successes": "12.55",
+    "trials_for_50": "6",
+    "trials_for_90": "18",
+    "trials_for_99": "35",
+    "affordable_trials": "0",
+    "budget_cumulative_probability": "0.000000"
    }
   },
   {
@@ -1055,7 +1391,13 @@
    "status": "ok",
    "outputs": {
     "cumulative_probability": "0.999999",
-    "expected_trials": "7.97"
+    "expected_trials": "7.97",
+    "expected_successes": "12.55",
+    "trials_for_50": "6",
+    "trials_for_90": "18",
+    "trials_for_99": "35",
+    "affordable_trials": "0",
+    "budget_cumulative_probability": "0.000000"
    }
   },
   {
@@ -1068,7 +1410,13 @@
    "status": "ok",
    "outputs": {
     "cumulative_probability": "0.999998",
-    "expected_trials": "746.21"
+    "expected_trials": "746.21",
+    "expected_successes": "13.40",
+    "trials_for_50": "517",
+    "trials_for_90": "1718",
+    "trials_for_99": "3435",
+    "affordable_trials": "0",
+    "budget_cumulative_probability": "0.000000"
    }
   },
   {
@@ -1081,7 +1429,13 @@
    "status": "ok",
    "outputs": {
     "cumulative_probability": "0.999998",
-    "expected_trials": "746.21"
+    "expected_trials": "746.21",
+    "expected_successes": "13.40",
+    "trials_for_50": "517",
+    "trials_for_90": "1718",
+    "trials_for_99": "3435",
+    "affordable_trials": "0",
+    "budget_cumulative_probability": "0.000000"
    }
   },
   {
@@ -1094,7 +1448,13 @@
    "status": "ok",
    "outputs": {
     "cumulative_probability": "0.999999",
-    "expected_trials": "746.21"
+    "expected_trials": "746.21",
+    "expected_successes": "13.40",
+    "trials_for_50": "517",
+    "trials_for_90": "1718",
+    "trials_for_99": "3435",
+    "affordable_trials": "0",
+    "budget_cumulative_probability": "0.000000"
    }
   },
   {
@@ -1381,7 +1741,13 @@
    "status": "ok",
    "outputs": {
     "cumulative_probability": "0.992188",
-    "expected_trials": "2.00"
+    "expected_trials": "2.00",
+    "expected_successes": "3.50",
+    "trials_for_50": "1",
+    "trials_for_90": "4",
+    "trials_for_99": "7",
+    "affordable_trials": "0",
+    "budget_cumulative_probability": "0.000000"
    }
   },
   {
@@ -1394,7 +1760,13 @@
    "status": "ok",
    "outputs": {
     "cumulative_probability": "0.500000",
-    "expected_trials": "2.00"
+    "expected_trials": "2.00",
+    "expected_successes": "0.50",
+    "trials_for_50": "1",
+    "trials_for_90": "4",
+    "trials_for_99": "7",
+    "affordable_trials": "0",
+    "budget_cumulative_probability": "0.000000"
    }
   },
   {
@@ -1407,7 +1779,13 @@
    "status": "ok",
    "outputs": {
     "cumulative_probability": "0.000001",
-    "expected_trials": "2000000.00"
+    "expected_trials": "2000000.00",
+    "expected_successes": "0.00",
+    "trials_for_50": "1386295",
+    "trials_for_90": "4605170",
+    "trials_for_99": "9210339",
+    "affordable_trials": "0",
+    "budget_cumulative_probability": "0.000000"
    }
   },
   {
@@ -1420,7 +1798,13 @@
    "status": "ok",
    "outputs": {
     "cumulative_probability": "0.000002",
-    "expected_trials": "666666.67"
+    "expected_trials": "666666.67",
+    "expected_successes": "0.00",
+    "trials_for_50": "462098",
+    "trials_for_90": "1535056",
+    "trials_for_99": "3070112",
+    "affordable_trials": "0",
+    "budget_cumulative_probability": "0.000000"
    }
   },
   {
@@ -1433,7 +1817,13 @@
    "status": "ok",
    "outputs": {
     "cumulative_probability": "0.000000",
-    "expected_trials": "200000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000.00"
+    "expected_trials": "200000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000.00",
+    "expected_successes": "0.00",
+    "trials_for_50": "138629436111989061800000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+    "trials_for_90": "460517018598809136799999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999",
+    "trials_for_99": "921034037197618273599999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999998",
+    "affordable_trials": "0",
+    "budget_cumulative_probability": "0.000000"
    }
   },
   {
@@ -1446,7 +1836,13 @@
    "status": "ok",
    "outputs": {
     "cumulative_probability": "0.000090",
-    "expected_trials": "100000000000000000000.00"
+    "expected_trials": "100000000000000000000.00",
+    "expected_successes": "0.00",
+    "trials_for_50": "69314718055994530900",
+    "trials_for_90": "230258509299404568399",
+    "trials_for_99": "460517018598809136798",
+    "affordable_trials": "0",
+    "budget_cumulative_probability": "0.000000"
    }
   },
   {
@@ -1459,7 +1855,13 @@
    "status": "ok",
    "outputs": {
     "cumulative_probability": "1.000000",
-    "expected_trials": "1.00"
+    "expected_trials": "1.00",
+    "expected_successes": "9007199254740990.10",
+    "trials_for_50": "1",
+    "trials_for_90": "1",
+    "trials_for_99": "1",
+    "affordable_trials": "0",
+    "budget_cumulative_probability": "0.000000"
    }
   },
   {
@@ -1472,7 +1874,13 @@
    "status": "ok",
    "outputs": {
     "cumulative_probability": "0.000000",
-    "expected_trials": "18014394005881981578230.76"
+    "expected_trials": "18014394005881981578230.76",
+    "expected_successes": "0.00",
+    "trials_for_50": "12486626414673074361834",
+    "trials_for_90": "41479675097265141704875",
+    "trials_for_99": "82959350194530283409749",
+    "affordable_trials": "0",
+    "budget_cumulative_probability": "0.000000"
    }
   },
   {
@@ -1485,7 +1893,13 @@
    "status": "ok",
    "outputs": {
     "cumulative_probability": "0.000001",
-    "expected_trials": "18014394005881978333046.85"
+    "expected_trials": "18014394005881978333046.85",
+    "expected_successes": "0.00",
+    "trials_for_50": "12486626414673072112444",
+    "trials_for_90": "41479675097265134232562",
+    "trials_for_99": "82959350194530268465124",
+    "affordable_trials": "0",
+    "budget_cumulative_probability": "0.000000"
    }
   },
   {
@@ -1498,7 +1912,13 @@
    "status": "ok",
    "outputs": {
     "cumulative_probability": "0.000001",
-    "expected_trials": "18014394005881975087862.94"
+    "expected_trials": "18014394005881975087862.94",
+    "expected_successes": "0.00",
+    "trials_for_50": "12486626414673069863054",
+    "trials_for_90": "41479675097265126760250",
+    "trials_for_99": "82959350194530253520500",
+    "affordable_trials": "0",
+    "budget_cumulative_probability": "0.000000"
    }
   },
   {
@@ -1511,7 +1931,13 @@
    "status": "ok",
    "outputs": {
     "cumulative_probability": "0.123456",
-    "expected_trials": "68356008635247145.25"
+    "expected_trials": "68356008635247145.25",
+    "expected_successes": "0.13",
+    "trials_for_50": "47380774659852834",
+    "trials_for_90": "157395526500092337",
+    "trials_for_99": "314791053000184674",
+    "affordable_trials": "0",
+    "budget_cumulative_probability": "0.000000"
    }
   },
   {
@@ -1524,7 +1950,13 @@
    "status": "ok",
    "outputs": {
     "cumulative_probability": "0.123457",
-    "expected_trials": "68356008635247131.24"
+    "expected_trials": "68356008635247131.24",
+    "expected_successes": "0.13",
+    "trials_for_50": "47380774659852824",
+    "trials_for_90": "157395526500092305",
+    "trials_for_99": "314791053000184609",
+    "affordable_trials": "0",
+    "budget_cumulative_probability": "0.000000"
    }
   },
   {
@@ -1537,7 +1969,13 @@
    "status": "ok",
    "outputs": {
     "cumulative_probability": "0.123457",
-    "expected_trials": "68356008635247117.22"
+    "expected_trials": "68356008635247117.22",
+    "expected_successes": "0.13",
+    "trials_for_50": "47380774659852814",
+    "trials_for_90": "157395526500092273",
+    "trials_for_99": "314791053000184545",
+    "affordable_trials": "0",
+    "budget_cumulative_probability": "0.000000"
    }
   },
   {
@@ -1550,7 +1988,13 @@
    "status": "ok",
    "outputs": {
     "cumulative_probability": "0.499999",
-    "expected_trials": "12994660444436403.31"
+    "expected_trials": "12994660444436403.31",
+    "expected_successes": "0.69",
+    "trials_for_50": "9007212249394939",
+    "trials_for_90": "29921311427878642",
+    "trials_for_99": "59842622855757284",
+    "affordable_trials": "0",
+    "budget_cumulative_probability": "0.000000"
    }
   },
   {
@@ -1563,7 +2007,13 @@
    "status": "ok",
    "outputs": {
     "cumulative_probability": "0.500000",
-    "expected_trials": "12994660444436401.62"
+    "expected_trials": "12994660444436401.62",
+    "expected_successes": "0.69",
+    "trials_for_50": "9007212249394938",
+    "trials_for_90": "29921311427878638",
+    "trials_for_99": "59842622855757276",
+    "affordable_trials": "0",
+    "budget_cumulative_probability": "0.000000"
    }
   },
   {
@@ -1576,7 +2026,13 @@
    "status": "ok",
    "outputs": {
     "cumulative_probability": "0.500000",
-    "expected_trials": "12994660444436399.93"
+    "expected_trials": "12994660444436399.93",
+    "expected_successes": "0.69",
+    "trials_for_50": "9007212249394937",
+    "trials_for_90": "29921311427878634",
+    "trials_for_99": "59842622855757268",
+    "affordable_trials": "0",
+    "budget_cumulative_probability": "0.000000"
    }
   },
   {
@@ -1589,7 +2045,13 @@
    "status": "ok",
    "outputs": {
     "cumulative_probability": "0.999998",
-    "expected_trials": "671675520297184.89"
+    "expected_trials": "671675520297184.89",
+    "expected_successes": "13.41",
+    "trials_for_50": "465569993145128",
+    "trials_for_90": "1546590040365317",
+    "trials_for_99": "3093180080730633",
+    "affordable_trials": "0",
+    "budget_cumulative_probability": "0.000000"
    }
   },
   {
@@ -1602,7 +2064,13 @@
    "status": "ok",
    "outputs": {
     "cumulative_probability": "0.999998",
-    "expected_trials": "671675520297184.80"
+    "expected_trials": "671675520297184.80",
+    "expected_successes": "13.41",
+    "trials_for_50": "465569993145128",
+    "trials_for_90": "1546590040365317",
+    "trials_for_99": "3093180080730633",
+    "affordable_trials": "0",
+    "budget_cumulative_probability": "0.000000"
    }
   },
   {
@@ -1615,7 +2083,13 @@
    "status": "ok",
    "outputs": {
     "cumulative_probability": "0.999999",
-    "expected_trials": "671675520297184.71"
+    "expected_trials": "671675520297184.71",
+    "expected_successes": "13.41",
+    "trials_for_50": "465569993145128",
+    "trials_for_90": "1546590040365316",
+    "trials_for_99": "3093180080730632",
+    "affordable_trials": "0",
+    "budget_cumulative_probability": "0.000000"
    }
   },
   {
@@ -1694,7 +2168,10 @@
    "outputs": {
     "success_probability": "0.000450",
     "cumulative_probability": "0.004491",
-    "expected_trials": "2222.22"
+    "expected_trials": "2222.22",
+    "trials_for_50": "1540",
+    "trials_for_90": "5116",
+    "trials_for_99": "10232"
    }
   },
   {
@@ -1709,7 +2186,10 @@
    "outputs": {
     "success_probability": "0.000100",
     "cumulative_probability": "0.009951",
-    "expected_trials": "10000.00"
+    "expected_trials": "10000.00",
+    "trials_for_50": "6932",
+    "trials_for_90": "23025",
+    "trials_for_99": "46050"
    }
   },
   {
@@ -1724,7 +2204,10 @@
    "outputs": {
     "success_probability": "0.010000",
     "cumulative_probability": "0.095618",
-    "expected_trials": "100.00"
+    "expected_trials": "100.00",
+    "trials_for_50": "69",
+    "trials_for_90": "230",
+    "trials_for_99": "459"
    }
   },
   {
@@ -1739,7 +2222,10 @@
    "outputs": {
     "appearance_probability": "0.013700",
     "cumulative_probability": "0.748288",
-    "expected_trials": "72.99"
+    "expected_trials": "72.99",
+    "trials_for_50": "51",
+    "trials_for_90": "167",
+    "trials_for_99": "334"
    }
   },
   {
@@ -2050,7 +2536,11 @@
    "status": "ok",
    "outputs": {
     "expected_value": "1.80",
-    "increase_probability": "0.800000"
+    "increase_probability": "0.800000",
+    "maintain_probability": "0.200000",
+    "decrease_probability": "0.000000",
+    "at_least_target_probability": "0.800000",
+    "expected_trials_to_target": "1"
    }
   },
   {
@@ -2062,7 +2552,11 @@
    "status": "ok",
    "outputs": {
     "expected_value": "7.20",
-    "increase_probability": "0.650000"
+    "increase_probability": "0.650000",
+    "maintain_probability": "0.350000",
+    "decrease_probability": "0.000000",
+    "at_least_target_probability": "0.650000",
+    "expected_trials_to_target": "2"
    }
   },
   {
@@ -2079,7 +2573,10 @@
    "outputs": {
     "appearance_probability": "0.018026",
     "cumulative_probability": "0.837825",
-    "expected_trials": "55.47"
+    "expected_trials": "55.47",
+    "trials_for_50": "39",
+    "trials_for_90": "127",
+    "trials_for_99": "254"
    }
   },
   {
@@ -2095,7 +2592,11 @@
    "outputs": {
     "success_percent": "54.00",
     "expected_trials": "1.85",
-    "expected_trials_specific": "9.26"
+    "expected_trials_specific": "9.26",
+    "trials_for_50_specific": "7",
+    "trials_for_90_specific": "21",
+    "expected_trials_all": "0.00",
+    "expected_cost_all": "0"
    }
   },
   {
@@ -2111,7 +2612,11 @@
    "outputs": {
     "success_percent": "20.00",
     "expected_trials": "5.00",
-    "expected_trials_specific": "20.00"
+    "expected_trials_specific": "20.00",
+    "trials_for_50_specific": "14",
+    "trials_for_90_specific": "45",
+    "expected_trials_all": "0.00",
+    "expected_cost_all": "0"
    }
   },
   {
@@ -3059,6 +3564,85 @@
     "hit_value": "1250",
     "enemy_evasion_p": "2835",
     "required_hit_p": "2935"
+   }
+  },
+  {
+   "id": "cumulative-budget",
+   "rule_id": "term:cumulative-probability",
+   "inputs": {
+    "probability": 0.01,
+    "trial_count": 100,
+    "cost_per_trial": 1000000,
+    "budget": 50000000
+   },
+   "status": "ok",
+   "outputs": {
+    "cumulative_probability": "0.633968",
+    "expected_trials": "100.00",
+    "expected_successes": "1.00",
+    "trials_for_50": "69",
+    "trials_for_90": "230",
+    "trials_for_99": "459",
+    "affordable_trials": "50",
+    "budget_cumulative_probability": "0.394994"
+   }
+  },
+  {
+   "id": "sienaaura-band-highest",
+   "rule_id": "simulator:sienaaura",
+   "inputs": {
+    "target_option": "攻撃力増加",
+    "existing_options": [],
+    "trial_count": 1000,
+    "target_band": 2
+   },
+   "status": "ok",
+   "outputs": {
+    "appearance_probability": "0.000500",
+    "cumulative_probability": "0.393545",
+    "expected_trials": "2000.00",
+    "trials_for_50": "1386",
+    "trials_for_90": "4605",
+    "trials_for_99": "9209"
+   }
+  },
+  {
+   "id": "hammer-target-10",
+   "rule_id": "simulator:hammer",
+   "inputs": {
+    "current_value": 6,
+    "target_value": 10
+   },
+   "status": "ok",
+   "outputs": {
+    "expected_value": "7.20",
+    "increase_probability": "0.650000",
+    "maintain_probability": "0.350000",
+    "decrease_probability": "0.000000",
+    "at_least_target_probability": "0.050000",
+    "expected_trials_to_target": "20"
+   }
+  },
+  {
+   "id": "relic-remaining-total",
+   "rule_id": "simulator:relic",
+   "inputs": {
+    "series": 0,
+    "stage": 5,
+    "difficulty": 10,
+    "remaining_kinds": 3,
+    "remaining_total": 12,
+    "cost_per_trial": 5000000
+   },
+   "status": "ok",
+   "outputs": {
+    "success_percent": "26.00",
+    "expected_trials": "3.85",
+    "expected_trials_specific": "11.54",
+    "trials_for_50_specific": "8",
+    "trials_for_90_specific": "26",
+    "expected_trials_all": "46.15",
+    "expected_cost_all": "230769231"
    }
   }
  ]

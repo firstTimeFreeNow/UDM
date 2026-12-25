@@ -117,6 +117,34 @@ function formatCumulative({probability: [p, d], trials}: Cumulative, digits: num
     // since the only possible exact midpoints were handled above.
   }
 }
+/** Trials needed for cumulative probability q: ceil(log(1-q)/log(1-p)).
+ * p=0 never reaches it (infinity); p=1 reaches it in one trial. */
+function trialsFor(probability: Rational, q: number): Rational | "infinity" {
+  if (probability[0] === ZERO) return "infinity";
+  if (probability[0] >= probability[1]) return [ONE, ONE];
+  const pf = Number(probability[0]) / Number(probability[1]);
+  if (pf >= 0.5) {
+    const n = Math.ceil(Math.log(1 - q) / Math.log1p(-pf) - 1e-12);
+    return [BigInt(Math.max(1, n)), ONE];
+  }
+  // Rational form so tiny probabilities stay exact in both engines:
+  // n = ceil(C / (p * (1 + p/2 + p^2/3 + ... + p^6/7))), C = -log(1-q).
+  const constants: Record<number, Rational> = {
+    0.5: [693147180559945309n, 1000000000000000000n],
+    0.9: [2302585092994045684n, 1000000000000000000n],
+    0.99: [4605170185988091368n, 1000000000000000000n],
+  };
+  let factor: Rational = [ONE, ONE];
+  let power: Rational = [ONE, ONE];
+  for (let k = 1; k <= 6; k++) {
+    power = mul(power, probability);
+    factor = add(factor, [power[0], power[1] * BigInt(k + 1)]);
+  }
+  const denom = mul(probability, factor);
+  const ratio = mul(constants[q], [denom[1], denom[0]]);
+  const n = (ratio[0] + ratio[1] - ONE) / ratio[1];
+  return [n < ONE ? ONE : n, ONE];
+}
 function object(value: unknown): Record<string, unknown> {
   if (!value || typeof value !== "object" || Array.isArray(value)) throw Error("expected object");
   return value as Record<string, unknown>;
@@ -263,6 +291,19 @@ export function createCalculationEngine(document: CalculationDocument): Calculat
             const n = resolve(b.trials, inputs);
             if (!Number.isSafeInteger(n) || n < 0) throw Error("invalid_trials");
             outputs.set(text(b.output), {probability:rational(p), trials:n});
+            const extra = b.extra_outputs as string[] | undefined;
+            if (extra) {
+              if (extra.length !== 6) throw Error("invalid_extra_outputs");
+              outputs.set(extra[0], mul(rational(p), [BigInt(n), ONE]));
+              outputs.set(extra[1], trialsFor(rational(p), 0.5));
+              outputs.set(extra[2], trialsFor(rational(p), 0.9));
+              outputs.set(extra[3], trialsFor(rational(p), 0.99));
+              const cost = inputs.cost_per_trial, budget = inputs.budget;
+              const affordable = typeof cost === "number" && typeof budget === "number" && cost > 0
+                ? Math.floor(budget / cost) : 0;
+              outputs.set(extra[4], [BigInt(affordable), ONE]);
+              outputs.set(extra[5], {probability:rational(p), trials:affordable});
+            }
           }
         } else if (method.type === "linear_expression") {
           if (method.parameter_refs.length) throw Error("invalid_linear");
@@ -414,11 +455,17 @@ export function createCalculationEngine(document: CalculationDocument): Calculat
             const band = Object.entries(bands).find(([range]) => { const [lo, hi] = range.split("-").map(Number); return current >= lo && current <= hi; });
             if (!band || current === 3) throw Error("hammer_value_unresolved");
             let expected: Rational = [ZERO, ONE], increase: Rational = [ZERO, ONE];
+            let maintain: Rational = [ZERO, ONE], decrease: Rational = [ZERO, ONE], atLeast: Rational = [ZERO, ONE];
+            const target = inputs.target_value === undefined ? current + 1 : num("target_value");
             for (const [value, prob] of band[1]) {
               expected = add(expected, mul(rational(prob), [BigInt(value), ONE]));
               if (value > current) increase = add(increase, rational(prob));
+              if (value === current) maintain = add(maintain, rational(prob));
+              if (value < current) decrease = add(decrease, rational(prob));
+              if (value >= target) atLeast = add(atLeast, rational(prob));
             }
-            set(0, expected); set(1, increase);
+            set(0, expected); set(1, increase); set(2, maintain); set(3, decrease); set(4, atLeast);
+            set(5, atLeast[0] === ZERO ? "infinity" as unknown as Rational : [atLeast[1], atLeast[0]]);
           } else if (formula === "relic_success") {
             const seriesIndex = num("series") * 10 + num("stage");
             const diff = num("difficulty") - seriesIndex;
@@ -428,6 +475,14 @@ export function createCalculationEngine(document: CalculationDocument): Calculat
             set(0, [BigInt(percent), ONE]);
             set(1, [BigInt(100), BigInt(percent)]);
             set(2, [BigInt(100 * kinds), BigInt(percent)]);
+            const specific: Rational = [BigInt(percent), BigInt(100 * kinds)];
+            set(3, trialsFor(specific, 0.5) as Rational);
+            set(4, trialsFor(specific, 0.9) as Rational);
+            const remainingTotal = inputs.remaining_total === undefined ? 0 : num("remaining_total");
+            const expectedAll: Rational = [BigInt(100 * remainingTotal), BigInt(percent)];
+            set(5, expectedAll);
+            const costPerTrial = inputs.cost_per_trial === undefined ? 0 : num("cost_per_trial");
+            set(6, mul(expectedAll, [BigInt(costPerTrial), ONE]));
           } else if (formula === "encrypt_optimization") {
             const scrolls = table.scrolls as [number, string, number][];
             // 1回のエンチャント上昇値は呪文書の種類と段階で決まる固定値であり、
@@ -550,13 +605,21 @@ export function createCalculationEngine(document: CalculationDocument): Calculat
             outputs.set(names[0], probability);
             outputs.set(names[1], {probability, trials});
             outputs.set(names[2], [probability[1], probability[0]]);
+            if (names.length === 6) {
+              outputs.set(names[3], trialsFor(probability, 0.5));
+              outputs.set(names[4], trialsFor(probability, 0.9));
+              outputs.set(names[5], trialsFor(probability, 0.99));
+            }
           } else if (method.type === "exclusive_draw") {
             const existing = inputs[text(b.existing).slice(6)] as string[];
             if (!Array.isArray(existing)) throw Error("existing_options_unresolved");
             const target = inputs[text(b.target).slice(6)];
             if (existing.includes(target as string)) throw Error("target_already_existing");
             const allRows = values.rows as Record<string, unknown>[];
-            const rows = allRows.filter(r => r.name === target);
+            const targetBand = inputs.target_band === undefined ? 0 : numeric(inputs.target_band);
+            if (![0, 1, 2].includes(targetBand)) throw Error("invalid_target_band");
+            const targetRows = allRows.filter(r => r.name === target);
+            const rows = targetRows.filter((_, index) => targetBand === 0 || (targetBand === 1 ? index >= 1 : index >= 2));
             if (!rows.length) throw Error("unknown_option");
             let targetProbability: Rational = [ZERO, ONE];
             for (const row of rows) targetProbability = add(targetProbability, rational(text(row.probability)));
@@ -577,6 +640,11 @@ export function createCalculationEngine(document: CalculationDocument): Calculat
             outputs.set(names[0], probability);
             outputs.set(names[1], {probability, trials});
             outputs.set(names[2], [probability[1], probability[0]]);
+            if (names.length === 6) {
+              outputs.set(names[3], trialsFor(probability, 0.5));
+              outputs.set(names[4], trialsFor(probability, 0.9));
+              outputs.set(names[5], trialsFor(probability, 0.99));
+            }
           } else {
             const selected = inputs[text(b.buffs).slice(6)] as string[];
             if (!Array.isArray(selected) || !selected.length) throw Error("no_buffs");

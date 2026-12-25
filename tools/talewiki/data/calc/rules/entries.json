@@ -1055,6 +1055,36 @@
       "digits": 2
      },
      "label": "期待試行回数"
+    },
+    {
+     "name": "trials_for_50",
+     "label": "50%到達に必要な試行回数",
+     "type": "decimal_or_infinity",
+     "unit": "trials",
+     "rounding": {
+      "mode": "half_up",
+      "digits": 0
+     }
+    },
+    {
+     "name": "trials_for_90",
+     "label": "90%到達に必要な試行回数",
+     "type": "decimal_or_infinity",
+     "unit": "trials",
+     "rounding": {
+      "mode": "half_up",
+      "digits": 0
+     }
+    },
+    {
+     "name": "trials_for_99",
+     "label": "99%到達に必要な試行回数",
+     "type": "decimal_or_infinity",
+     "unit": "trials",
+     "rounding": {
+      "mode": "half_up",
+      "digits": 0
+     }
     }
    ],
    "methods": [
@@ -1072,7 +1102,10 @@
       "outputs": [
        "success_probability",
        "cumulative_probability",
-       "expected_trials"
+       "expected_trials",
+       "trials_for_50",
+       "trials_for_90",
+       "trials_for_99"
       ]
      }
     }
@@ -2929,6 +2962,32 @@
      "required": true,
      "default": null,
      "repeated": false
+    },
+    {
+     "name": "remaining_total",
+     "label": "MAXまでの残り増加量合計（任意）",
+     "type": "integer",
+     "unit": "points",
+     "range": {
+      "min": 0,
+      "max": null
+     },
+     "required": false,
+     "default": null,
+     "repeated": false
+    },
+    {
+     "name": "cost_per_trial",
+     "label": "1回費用（任意）",
+     "type": "integer",
+     "unit": "SEED",
+     "range": {
+      "min": 0,
+      "max": null
+     },
+     "required": false,
+     "default": null,
+     "repeated": false
     }
    ],
    "outputs": [
@@ -2961,6 +3020,46 @@
       "mode": "half_up",
       "digits": 2
      }
+    },
+    {
+     "name": "trials_for_50_specific",
+     "label": "特定の能力値が50%で上がる試行回数",
+     "type": "decimal_or_infinity",
+     "unit": "trials",
+     "rounding": {
+      "mode": "half_up",
+      "digits": 0
+     }
+    },
+    {
+     "name": "trials_for_90_specific",
+     "label": "特定の能力値が90%で上がる試行回数",
+     "type": "decimal_or_infinity",
+     "unit": "trials",
+     "rounding": {
+      "mode": "half_up",
+      "digits": 0
+     }
+    },
+    {
+     "name": "expected_trials_all",
+     "label": "残り増加量をすべて上げる期待試行回数",
+     "type": "decimal",
+     "unit": "trials",
+     "rounding": {
+      "mode": "half_up",
+      "digits": 2
+     }
+    },
+    {
+     "name": "expected_cost_all",
+     "label": "残り増加量をすべて上げる期待費用",
+     "type": "decimal",
+     "unit": "SEED",
+     "rounding": {
+      "mode": "half_up",
+      "digits": 0
+     }
     }
    ],
    "methods": [
@@ -2974,12 +3073,18 @@
        "series": "input:series",
        "stage": "input:stage",
        "difficulty": "input:difficulty",
-       "remaining_kinds": "input:remaining_kinds"
+       "remaining_kinds": "input:remaining_kinds",
+       "remaining_total": "input:remaining_total",
+       "cost_per_trial": "input:cost_per_trial"
       },
       "outputs": [
        "success_percent",
        "expected_trials",
-       "expected_trials_specific"
+       "expected_trials_specific",
+       "trials_for_50_specific",
+       "trials_for_90_specific",
+       "expected_trials_all",
+       "expected_cost_all"
       ],
       "table": {}
      }
@@ -3336,6 +3441,19 @@
      "default": null,
      "repeated": false,
      "label": "試行回数"
+    },
+    {
+     "name": "target_band",
+     "label": "目標の帯（0=種類のみ、1=中帯以上、2=最上帯のみ。任意、未入力は0）",
+     "type": "integer",
+     "unit": "mode",
+     "range": {
+      "min": 0,
+      "max": 2
+     },
+     "required": false,
+     "default": null,
+     "repeated": false
     }
    ],
    "outputs": [
@@ -3368,6 +3486,36 @@
       "digits": 2
      },
      "label": "期待試行回数"
+    },
+    {
+     "name": "trials_for_50",
+     "label": "50%到達に必要な試行回数",
+     "type": "decimal_or_infinity",
+     "unit": "trials",
+     "rounding": {
+      "mode": "half_up",
+      "digits": 0
+     }
+    },
+    {
+     "name": "trials_for_90",
+     "label": "90%到達に必要な試行回数",
+     "type": "decimal_or_infinity",
+     "unit": "trials",
+     "rounding": {
+      "mode": "half_up",
+      "digits": 0
+     }
+    },
+    {
+     "name": "trials_for_99",
+     "label": "99%到達に必要な試行回数",
+     "type": "decimal_or_infinity",
+     "unit": "trials",
+     "rounding": {
+      "mode": "half_up",
+      "digits": 0
+     }
     }
    ],
    "methods": [
@@ -3385,8 +3533,12 @@
       "outputs": [
        "appearance_probability",
        "cumulative_probability",
-       "expected_trials"
-      ]
+       "expected_trials",
+       "trials_for_50",
+       "trials_for_90",
+       "trials_for_99"
+      ],
+      "target_band": "input:target_band"
      }
     }
    ],
@@ -3404,7 +3556,7 @@
    "blocked_reasons": [],
    "confidence": "observed",
    "assumption": false,
-   "scope": "シエナのオーラ追加オプション。対象種類の出現確率・累積・期待試行回数。既存オプションがある場合は、除外された種類の表記確率合計で割り直す再設定確率の式を使う。帯内は整数刻み・等確率。韓国版で確認した仕様に基づく。回避率増加は公式表に値・確率がないため含めていない。",
+   "scope": "シエナのオーラ追加オプション。対象種類・目標帯の出現確率・累積・期待試行回数と、50/90/99%到達に必要な試行回数。既存オプションがある場合は、除外された種類の表記確率合計で割り直す再設定確率の式を使う。帯内は整数刻み・等確率。韓国版で確認した仕様に基づく。回避率増加は公式表に値・確率がないため含めていない。",
    "source": [
     {
      "type": "external",
@@ -3438,6 +3590,19 @@
      "required": true,
      "default": null,
      "repeated": false
+    },
+    {
+     "name": "target_value",
+     "label": "目標値（任意。未入力は現在値より上）",
+     "type": "integer",
+     "unit": "points",
+     "range": {
+      "min": 1,
+      "max": 10
+     },
+     "required": false,
+     "default": null,
+     "repeated": false
     }
    ],
    "outputs": [
@@ -3460,6 +3625,46 @@
       "mode": "half_up",
       "digits": 6
      }
+    },
+    {
+     "name": "maintain_probability",
+     "label": "値が変わらない確率",
+     "type": "decimal",
+     "unit": "probability",
+     "rounding": {
+      "mode": "half_up",
+      "digits": 6
+     }
+    },
+    {
+     "name": "decrease_probability",
+     "label": "値が下がる確率",
+     "type": "decimal",
+     "unit": "probability",
+     "rounding": {
+      "mode": "half_up",
+      "digits": 6
+     }
+    },
+    {
+     "name": "at_least_target_probability",
+     "label": "目標値以上になる確率",
+     "type": "decimal",
+     "unit": "probability",
+     "rounding": {
+      "mode": "half_up",
+      "digits": 6
+     }
+    },
+    {
+     "name": "expected_trials_to_target",
+     "label": "目標値以上になるまでの期待試行回数",
+     "type": "decimal_or_infinity",
+     "unit": "trials",
+     "rounding": {
+      "mode": "half_up",
+      "digits": 0
+     }
     }
    ],
    "methods": [
@@ -3470,11 +3675,16 @@
      "bindings": {
       "formula": "hammer_reroll",
       "inputs": {
-       "current_value": "input:current_value"
+       "current_value": "input:current_value",
+       "target_value": "input:target_value"
       },
       "outputs": [
        "expected_value",
-       "increase_probability"
+       "increase_probability",
+       "maintain_probability",
+       "decrease_probability",
+       "at_least_target_probability",
+       "expected_trials_to_target"
       ],
       "table": {
        "bands": {
@@ -3539,7 +3749,7 @@
    "blocked_reasons": [],
    "confidence": "inferred",
    "assumption": false,
-   "scope": "再抽選分布は韓国版で確認した仕様に基づく。攻撃系能力値は下帯1〜2／中帯4〜5／上帯6〜10で、値3は出現しない仕様のため対象外とする。",
+   "scope": "再抽選分布は韓国版で確認した仕様に基づく。攻撃系能力値は下帯1〜2／中帯4〜5／上帯6〜10で、値3は出現しない仕様のため対象外とする。目標値を与えると到達確率と期待試行回数も出す。",
    "source": [
     {
      "type": "external",
@@ -3672,6 +3882,32 @@
      "default": null,
      "repeated": false,
      "label": "試行回数"
+    },
+    {
+     "name": "cost_per_trial",
+     "label": "1回費用（任意）",
+     "type": "integer",
+     "unit": "SEED",
+     "range": {
+      "min": 0,
+      "max": null
+     },
+     "required": false,
+     "default": null,
+     "repeated": false
+    },
+    {
+     "name": "budget",
+     "label": "予算（任意。1回費用と合わせて予算内到達確率を出す）",
+     "type": "integer",
+     "unit": "SEED",
+     "range": {
+      "min": 0,
+      "max": null
+     },
+     "required": false,
+     "default": null,
+     "repeated": false
     }
    ],
    "outputs": [
@@ -3694,6 +3930,66 @@
       "digits": 2
      },
      "label": "期待試行回数"
+    },
+    {
+     "name": "expected_successes",
+     "label": "期待成功回数",
+     "type": "decimal",
+     "unit": "count",
+     "rounding": {
+      "mode": "half_up",
+      "digits": 2
+     }
+    },
+    {
+     "name": "trials_for_50",
+     "label": "50%到達に必要な試行回数",
+     "type": "decimal_or_infinity",
+     "unit": "trials",
+     "rounding": {
+      "mode": "half_up",
+      "digits": 0
+     }
+    },
+    {
+     "name": "trials_for_90",
+     "label": "90%到達に必要な試行回数",
+     "type": "decimal_or_infinity",
+     "unit": "trials",
+     "rounding": {
+      "mode": "half_up",
+      "digits": 0
+     }
+    },
+    {
+     "name": "trials_for_99",
+     "label": "99%到達に必要な試行回数",
+     "type": "decimal_or_infinity",
+     "unit": "trials",
+     "rounding": {
+      "mode": "half_up",
+      "digits": 0
+     }
+    },
+    {
+     "name": "affordable_trials",
+     "label": "予算内で試せる回数",
+     "type": "integer",
+     "unit": "trials",
+     "rounding": {
+      "mode": "half_up",
+      "digits": 0
+     }
+    },
+    {
+     "name": "budget_cumulative_probability",
+     "label": "予算内で少なくとも1回成功する確率",
+     "type": "decimal",
+     "unit": "probability",
+     "rounding": {
+      "mode": "half_up",
+      "digits": 6
+     }
     }
    ],
    "methods": [
@@ -3704,7 +4000,17 @@
      "bindings": {
       "probability": "input:probability",
       "trials": "input:trial_count",
-      "output": "cumulative_probability"
+      "output": "cumulative_probability",
+      "extra_outputs": [
+       "expected_successes",
+       "trials_for_50",
+       "trials_for_90",
+       "trials_for_99",
+       "affordable_trials",
+       "budget_cumulative_probability"
+      ],
+      "cost_per_trial": "input:cost_per_trial",
+      "budget": "input:budget"
      }
     },
     {
@@ -3733,7 +4039,7 @@
    "blocked_reasons": [],
    "confidence": "confirmed",
    "assumption": false,
-   "scope": "独立かつ一定確率を入力する一般式のみ。n=0は累積確率0、p=0は期待回数が無限大。全利用者集計を取り込まない。",
+   "scope": "独立かつ一定確率を入力する一般式。累積確率・期待成功回数・期待試行回数と、50/90/99%到達に必要な試行回数を出す。1回費用と予算を与えると予算内で試せる回数と到達確率も出す。成功後に確率が変わる場合には使えない。",
    "source": [
     {
      "type": "existing",

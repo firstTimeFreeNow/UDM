@@ -124,14 +124,14 @@ def validate_ready_method(method, rule, parameters):
     bindings = method['bindings']
     kind = method['type']
     schemas = {
-        'cumulative_probability': {'probability': str, 'trials': str, 'output': str},
+        'cumulative_probability': {'probability': str, 'trials': str, 'output': str, 'extra_outputs': list, 'cost_per_trial': str, 'budget': str},
         'expectation': {'distribution': str, 'probability': str, 'output': str, 'zero_probability': str},
         'table_lookup': {'rows': str, 'from': str, 'to': str, 'interval': str, 'aggregate': list, 'outputs': list},
         'level_transition': {'rows': str, 'from': str, 'to': str, 'interval': str, 'failure_behavior': str,
                              'probability_field': str, 'cost_fields': dict, 'aggregate': str,
                              'attempts_output': str, 'consume_on_failure': bool, 'discount': str},
         'encrypt_probability': {'modes': str, 'mode': str, 'current_successes': str, 'trials': str, 'outputs': list},
-        'exclusive_draw': {'rows': str, 'target': str, 'existing': str, 'trials': str, 'outputs': list},
+        'exclusive_draw': {'rows': str, 'target': str, 'existing': str, 'trials': str, 'outputs': list, 'target_band': str},
         'buff_composition': {'blocks': str, 'buffs': str, 'output': str},
         'linear_expression': {'terms': list, 'output': str},
         'inherit_count': {'kind': str, 'current_successes': str, 'enchant_total': str,
@@ -152,7 +152,7 @@ def validate_ready_method(method, rule, parameters):
     if kind == 'level_transition':
         fields(bindings['cost_fields'], {name: str for name in bindings['cost_fields']}, 'cost_fields')
     if kind in ('cumulative_probability', 'expectation'):
-        expected = {'probability', 'trials', 'output'} if kind == 'cumulative_probability' else {
+        expected = {'probability', 'trials', 'output', 'extra_outputs', 'cost_per_trial', 'budget'} if kind == 'cumulative_probability' else {
             'distribution', 'probability', 'output', 'zero_probability'}
         if method['parameter_refs'] or method['formula_refs'] or set(bindings) != expected \
                 or bindings['probability'] != 'input:probability' \
@@ -340,10 +340,10 @@ def validate_ready_method(method, rule, parameters):
                     raise ValueError('calc rules: invalid buff multiplier output')
             if kind in ('encrypt_probability', 'exclusive_draw'):
                 strings(bindings['outputs'], 'probability outputs')
-                if len(bindings['outputs']) != 3:
-                    raise ValueError('calc rules: probability method needs three outputs')
+                if len(bindings['outputs']) not in (3, 6):
+                    raise ValueError('calc rules: probability method needs three or six outputs')
                 units = [outputs_by_name.get(name, {}).get('unit') for name in bindings['outputs']]
-                if units != ['probability', 'probability', 'trials']:
+                if units != ['probability', 'probability', 'trials'] + ['trials'] * (len(bindings['outputs']) - 3):
                     raise ValueError('calc rules: invalid probability output units')
             if kind == 'exclusive_draw':
                 # Existing options are renormalised by the confirmed
@@ -351,7 +351,7 @@ def validate_ready_method(method, rule, parameters):
                 if values.get('duplicate_same_type') is not False or values.get('max_slots') != 3:
                     raise ValueError('calc rules: exclusive draw slot contract mismatch')
     outputs = set(outputs_by_name)
-    bound = set(bindings.get('outputs', [])) | set(bindings.get('cost_fields', {}))
+    bound = set(bindings.get('outputs', [])) | set(bindings.get('extra_outputs', [])) | set(bindings.get('cost_fields', {}))
     bound.update(bindings[k] for k in ('output', 'attempts_output') if k in bindings)
     if kind == 'declared_calculation':
         bound.update(bindings['outputs'])
@@ -459,7 +459,7 @@ def read_rules(data_dir, root_dir):
             if rule['status'] == 'ready':
                 bound_outputs.update(validate_ready_method(method, rule, parameters))
         if rule['status'] == 'ready':
-            if not rule['prerequisites'] or any(not p['required'] and 'required_when' not in p or (p['repeated'] and p['type'] != 'string') for p in rule['inputs']) \
+            if not rule['prerequisites'] or any(p['repeated'] and p['type'] != 'string' for p in rule['inputs']) \
                     or bound_outputs != {p['name'] for p in rule['outputs']}:
                 raise ValueError('calc rules: incomplete ready input/output contract')
             # Every declared input must be consumed by a binding or a
