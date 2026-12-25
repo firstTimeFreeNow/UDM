@@ -87,3 +87,18 @@ test("equipment context reasons are explained in Japanese", () => {
   });
   assert.deepEqual(lines, ["対象装備の部位とレベルが必要です。"]);
 });
+
+test("inputs carry choices derived from the calculation definitions", () => {
+  const equipment = catalog.rules.find((rule) => rule.id === "calculator:equipment");
+  const recipe = equipment?.inputs.find((port) => port.name === "recipe_name");
+  assert.equal(recipe?.choiceKind, "datalist");
+  assert.ok((recipe?.choices?.length ?? 0) > 0);
+  const experience = catalog.rules.find((rule) => rule.id === "calculator:exp");
+  const buffs = experience?.inputs.find((port) => port.name === "buffs");
+  assert.equal(buffs?.choiceKind, "multi");
+  assert.ok(buffs?.choices?.every((choice) => choice.value && choice.label));
+  const encrypt = catalog.rules.find((rule) => rule.id === "simulator:encrypt");
+  const mode = encrypt?.inputs.find((port) => port.name === "mode");
+  assert.deepEqual(mode?.choices?.map((choice) => choice.label), ["ビアヌのインクリ", "エタインクリ"]);
+  assert.deepEqual(catalog.equipmentSlots, ["武器", "鎧"]);
+});

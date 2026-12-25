@@ -9,6 +9,18 @@ import type { CalculationDocument, CalculationResult, RandomTrialResult } from "
  * calculation stays in lib/talewiki/calc/engine.ts.
  */
 
+export type InputChoice = {
+  value: string;
+  label: string;
+  detail?: string;
+  group?: string;
+};
+
+export type InputPreset = {
+  label: string;
+  values: Record<string, string>;
+};
+
 export type SimulatorPort = {
   name: string;
   /** Japanese label declared in the rule definition (single source). */
@@ -21,6 +33,9 @@ export type SimulatorPort = {
   requiredWhen?: { input: string; equals: number };
   default?: unknown;
   repeated?: boolean;
+  /** Choices derived from the verified calculation definitions. */
+  choices?: InputChoice[];
+  choiceKind?: "select" | "datalist" | "multi";
 };
 
 export type SimulatorSource = { type: string; ref: string };
@@ -41,12 +56,16 @@ export type SimulatorRule = {
   requiresEquipment: boolean;
   /** Display hint only: the engine re-derives support in runRandomTrials. */
   randomTrialsSupported: boolean;
+  /** Named data rows that fill several inputs at once (e.g. a skill). */
+  presets: InputPreset[];
 };
 
 export type SimulatorCatalog = {
   version: string;
   sha256: string;
   rules: SimulatorRule[];
+  equipmentSlots: string[];
+  equipmentLevels: number[];
 };
 
 const EXCLUDED_SIMULATOR_IDS = new Set(["avatar", "simstats"]);
@@ -93,11 +112,156 @@ function ports(value: unknown): SimulatorPort[] {
   }));
 }
 
+const SELECTOR_LABELS: Record<string, string[]> = {
+  mode: ["ビアヌのインクリ", "エタインクリ"],
+  dungeon_category: ["マーキュリアル／アビス", "その他"],
+  core_class: ["火力", "補助"],
+  inherit_kind: ["エンチャント継承", "装備強化値継承"],
+};
+
+function enumChoices(port: SimulatorPort): InputChoice[] | undefined {
+  const label = port.label ?? "";
+  const enumerated = [...label.matchAll(/(?:^|[（、。])\s*(\d+)\s*=\s*([^、）]+)/g)]
+    .map((match) => ({ value: match[1], label: match[2].split("。")[0].trim() }));
+  if (enumerated.length >= 2) return enumerated;
+  const known = SELECTOR_LABELS[port.name];
+  if (known && port.type === "integer") {
+    return known.map((option, index) => ({ value: String(index), label: option }));
+  }
+  return undefined;
+}
+
+type ParameterSet = { id: string; ruleId: string; values: Record<string, unknown> };
+
+function parameterSets(payload: Record<string, unknown>): ParameterSet[] {
+  if (!Array.isArray(payload.parameter_sets)) return [];
+  return payload.parameter_sets.filter(isRecord).flatMap((set) => {
+    const id = text(set.id);
+    // Only Japanese definitions feed the screens, matching the engine.
+    if (!id.startsWith("jp:") || !isRecord(set.values)) return [];
+    return [{ id, ruleId: text(set.rule_id), values: set.values }];
+  });
+}
+
+function records(value: unknown): Record<string, unknown>[] {
+  return Array.isArray(value) ? value.filter(isRecord) : [];
+}
+
+function uniqueChoices(choices: InputChoice[]): InputChoice[] {
+  const seen = new Set<string>();
+  return choices.filter((choice) => {
+    const key = `${choice.group ?? ""}\u0000${choice.value}`;
+    if (seen.has(key)) return false;
+    seen.add(key);
+    return true;
+  });
+}
+
+/** Choices for one input, read from the same verified definitions the
+ * engine calculates with. Manual entry stays possible for datalist and
+ * multi inputs; the engine still rejects names the definitions do not
+ * declare, so a stale or mistyped name never becomes a silent result. */
+function choicesFor(
+  ruleId: string,
+  port: SimulatorPort,
+  parameters: ParameterSet[],
+): Pick<SimulatorPort, "choices" | "choiceKind"> {
+  const mine = parameters.filter((set) => set.ruleId === ruleId);
+  if (port.name === "recipe_name" || port.name === "owned_materials") {
+    const recipes = mine.flatMap((set) => records(set.values.recipes));
+    if (port.name === "recipe_name" && recipes.length) {
+      return {
+        choiceKind: "datalist",
+        choices: recipes.map((recipe) => ({
+          value: text(recipe.name),
+          label: text(recipe.name),
+          detail: records(recipe.materials)
+            .map((material) => `${text(material.name)}×${String(material.quantity ?? "")}`)
+            .join("、"),
+        })).filter((choice) => choice.value),
+      };
+    }
+    const materials = recipes.flatMap((recipe) => records(recipe.materials).map((m) => text(m.name)));
+    if (materials.length) {
+      return {
+        choiceKind: "datalist",
+        choices: uniqueChoices(materials.filter(Boolean).map((name) => ({ value: `${name}=`, label: name }))),
+      };
+    }
+  }
+  if (port.name === "buffs") {
+    const choices = mine.flatMap((set) =>
+      records(set.values.blocks).flatMap((block) =>
+        records(block.buffs).map((buff) => ({
+          value: text(buff.name),
+          label: text(buff.name),
+          detail: typeof buff.add_percent === "number" ? `+${buff.add_percent}%` : undefined,
+          group: text(block.block) || undefined,
+        })),
+      ),
+    ).filter((choice) => choice.value);
+    if (choices.length) return { choiceKind: "multi", choices: uniqueChoices(choices) };
+  }
+  if (port.name === "combat_buffs") {
+    const choices = mine.flatMap((set) =>
+      records(set.values.categories).flatMap((category) =>
+        records(category.buffs).map((buff) => ({
+          value: text(buff.name),
+          label: text(buff.name),
+          detail: typeof buff.add_percent === "number" ? `+${buff.add_percent}%` : undefined,
+          group: text(category.label) || undefined,
+        })),
+      ),
+    ).filter((choice) => choice.value);
+    if (choices.length) return { choiceKind: "multi", choices: uniqueChoices(choices) };
+  }
+  if (port.name === "target_option" || port.name === "existing_options") {
+    const rows = mine.flatMap((set) => records(set.values.rows));
+    const byName = new Map<string, string[]>();
+    for (const row of rows) {
+      const name = text(row.name);
+      if (!name) continue;
+      const band = `${String(row.min ?? "")}〜${String(row.max ?? "")}${row.unit === "percent" ? "%" : ""}`;
+      byName.set(name, [...(byName.get(name) ?? []), band]);
+    }
+    if (byName.size) {
+      return {
+        choiceKind: port.name === "target_option" ? "datalist" : "multi",
+        choices: [...byName].map(([name, bands]) => ({ value: name, label: name, detail: bands.join(" / ") })),
+      };
+    }
+  }
+  const enumerated = enumChoices(port);
+  if (enumerated) return { choiceKind: "select", choices: enumerated };
+  return {};
+}
+
+function presetsFor(ruleId: string, parameters: ParameterSet[]): InputPreset[] {
+  const presets: InputPreset[] = [];
+  for (const set of parameters.filter((candidate) => candidate.ruleId === ruleId)) {
+    if (set.values.type !== "skill_stats") continue;
+    const name = text(set.values.name);
+    const power = text(set.values.power_percent);
+    const multiplier = Number(set.values.critical_multiplier);
+    const hits = set.values.hit_count;
+    if (!name || !power || !Number.isFinite(multiplier)) continue;
+    const values: Record<string, string> = {
+      power_percent: power,
+      // Definitions store the multiplier (3.0); the input is percent.
+      critical_percent: String(multiplier * 100),
+    };
+    if (typeof hits === "number") values.hits = String(hits);
+    presets.push({ label: name, values });
+  }
+  return presets;
+}
+
 export function parseSimulatorCatalog(document: CalculationDocument): SimulatorCatalog {
   const payload: unknown = JSON.parse(document.payload);
   if (!isRecord(payload) || !Array.isArray(payload.rules) || !Array.isArray(payload.registry)) {
     throw Error("invalid calculation payload");
   }
+  const parameters = parameterSets(payload);
   const registry = new Map<string, Record<string, unknown>>();
   for (const entry of payload.registry) {
     if (isRecord(entry) && typeof entry.stable_key === "string") registry.set(entry.stable_key, entry);
@@ -129,7 +293,8 @@ export function parseSimulatorCatalog(document: CalculationDocument): SimulatorC
       sources: Array.isArray(raw.source)
         ? raw.source.filter(isRecord).map((s) => ({ type: text(s.type), ref: text(s.ref) })).filter((s) => s.ref)
         : [],
-      inputs: ports(raw.inputs),
+      inputs: ports(raw.inputs).map((port) => ({ ...port, ...choicesFor(raw.id, port, parameters) })),
+      presets: presetsFor(raw.id, parameters),
       outputs: ports(raw.outputs),
       assumption: raw.assumption === true,
       requiresEquipment: Array.isArray(raw.methods) && raw.methods.some((m) => isRecord(m) && Array.isArray(m.parameter_refs) && m.parameter_refs.includes("jp:equipment-enhancement")),
@@ -140,7 +305,18 @@ export function parseSimulatorCatalog(document: CalculationDocument): SimulatorC
         raw.methods.every((m) => isRecord(m) && typeof m.type === "string" && RANDOM_TRIAL_METHODS.has(m.type)),
     });
   }
-  return { version: document.version, sha256: document.sha256, rules };
+  const equipmentLevels = [...new Set(parameters
+    .filter((set) => set.values.type === "equipment_enhancement")
+    .map((set) => set.values.equipment_level)
+    .filter((level): level is number => typeof level === "number"))].sort((a, b) => a - b);
+  return {
+    version: document.version,
+    sha256: document.sha256,
+    rules,
+    // The engine only accepts these two slots for equipment enhancement.
+    equipmentSlots: ["武器", "鎧"],
+    equipmentLevels,
+  };
 }
 
 /** Inputs the current engine contract can accept from a plain form. */
@@ -243,4 +419,81 @@ export function randomTrialReasonLines(rule: SimulatorRule, result: RandomTrialR
 
 export function needsEquipmentContext(result: CalculationResult | null): boolean {
   return Boolean(result && result.reasons.some((reason) => reason.startsWith("equipment_")));
+}
+
+/** Entity lookup that fills inputs from knowledge data. Only values whose
+ * label is explicit in a view table are taken; anything else stays manual
+ * so an unrelated number on the page never becomes an input. */
+export type EntityLookup = {
+  entityType: string;
+  entityLabel: string;
+  fields: { input: string; labels: string[] }[];
+};
+
+export const ENTITY_LOOKUPS: Record<string, EntityLookup> = {
+  "calculator:onekill": {
+    entityType: "monster",
+    entityLabel: "モンスター",
+    fields: [{ input: "enemy_hp", labels: ["HP", "体力"] }],
+  },
+  "calculator:damage": {
+    entityType: "skill",
+    entityLabel: "スキル",
+    fields: [
+      { input: "power_percent", labels: ["スキル威力", "威力"] },
+      { input: "critical_percent", labels: ["クリティカル倍率", "クリティカル"] },
+      { input: "hits", labels: ["段数", "ヒット数", "攻撃回数"] },
+    ],
+  },
+};
+
+type ViewBlockLike = {
+  kind: string;
+  headers?: { text?: string; label?: string }[][];
+  rows?: { text?: string; label?: string }[][][];
+};
+type ViewSectionLike = { blocks?: ViewBlockLike[] };
+
+function cellText(cell: { text?: string; label?: string }[]): string {
+  return cell.map((inline) => inline.text ?? inline.label ?? "").join("").trim();
+}
+
+function numericCell(text: string): string | null {
+  const match = text.replace(/,/g, "").match(/-?\d+(?:\.\d+)?/);
+  return match ? match[0] : null;
+}
+
+/** Extract labelled values from view tables. A value is taken only when a
+ * cell equals one of the field labels and the next cell is numeric, or a
+ * header equals the label and the first data row has a numeric cell. */
+export function extractEntityValues(
+  sections: ViewSectionLike[],
+  lookup: EntityLookup,
+): Record<string, string> {
+  const values: Record<string, string> = {};
+  for (const section of sections) {
+    for (const block of section.blocks ?? []) {
+      if (block.kind !== "table") continue;
+      const headers = (block.headers ?? []).map(cellText);
+      const rows = (block.rows ?? []).map((row) => row.map(cellText));
+      for (const field of lookup.fields) {
+        if (values[field.input]) continue;
+        const headerIndex = headers.findIndex((header) => field.labels.includes(header));
+        if (headerIndex >= 0 && rows.length) {
+          const value = numericCell(rows[0][headerIndex] ?? "");
+          if (value) values[field.input] = value;
+          continue;
+        }
+        for (const row of rows) {
+          const labelIndex = row.findIndex((cell) => field.labels.includes(cell));
+          if (labelIndex >= 0 && labelIndex + 1 < row.length) {
+            const value = numericCell(row[labelIndex + 1]);
+            if (value) values[field.input] = value;
+            break;
+          }
+        }
+      }
+    }
+  }
+  return values;
 }

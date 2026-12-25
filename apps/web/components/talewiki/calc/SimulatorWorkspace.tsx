@@ -9,8 +9,11 @@ import {
   type RandomTrialResult,
 } from "../../../lib/talewiki/calc/engine.ts";
 import { loadCalculationDocument } from "../../../lib/talewiki/calc/loader.ts";
+import { fetchTalewikiView, searchTalewiki } from "../../../lib/talewiki/bff/client.ts";
 import {
   applicableInputs,
+  ENTITY_LOOKUPS,
+  extractEntityValues,
   coerceInputs,
   formatOutputValue,
   needsEquipmentContext,
@@ -21,6 +24,7 @@ import {
   unitLabel,
   unsupportedInputs,
   type SimulatorCatalog,
+  type SimulatorPort,
   type SimulatorRule,
 } from "../../../lib/talewiki/calc/simulator-model.ts";
 import styles from "./simulator.module.css";
@@ -51,6 +55,9 @@ export default function SimulatorWorkspace() {
   const [trialSeed, setTrialSeed] = useState("1");
   const [trialResult, setTrialResult] = useState<RandomTrialResult | null>(null);
   const [trialError, setTrialError] = useState("");
+  const [lookupQuery, setLookupQuery] = useState("");
+  const [lookupResults, setLookupResults] = useState<{ type: string; slug: string; title: string }[]>([]);
+  const [lookupNote, setLookupNote] = useState("");
 
   useEffect(() => {
     let cancelled = false;
@@ -99,6 +106,9 @@ export default function SimulatorWorkspace() {
     setTrialError("");
     setEquipmentSlot("");
     setEquipmentLevel("");
+    setLookupQuery("");
+    setLookupResults([]);
+    setLookupNote("");
     setSidebarOpen(false);
     const url = new URL(window.location.href);
     url.searchParams.set("rule", next.id);
@@ -161,6 +171,54 @@ export default function SimulatorWorkspace() {
         equipment,
       }),
     );
+  }
+
+  function setInput(name: string, value: string) {
+    setResult(null);
+    setTrialResult(null);
+    setRawInputs((current) => ({ ...current, [name]: value }));
+  }
+
+  function toggleChoice(port: SimulatorPort, value: string, checked: boolean) {
+    const current = (rawInputs[port.name] ?? "").split(/[、,\n]/).map((v) => v.trim()).filter(Boolean);
+    const next = checked ? [...new Set([...current, value])] : current.filter((v) => v !== value);
+    setInput(port.name, next.join("、"));
+  }
+
+  async function runLookup() {
+    if (!rule) return;
+    const lookup = ENTITY_LOOKUPS[rule.id];
+    if (!lookup || !lookupQuery.trim()) return;
+    setLookupNote("検索しています。");
+    try {
+      const response = await searchTalewiki(lookupQuery.trim(), { type: lookup.entityType, limit: 10 });
+      setLookupResults(response.results.map((r) => ({ type: r.type, slug: r.slug, title: r.title })));
+      setLookupNote(response.results.length ? "" : "見つかりませんでした。手入力してください。");
+    } catch {
+      setLookupResults([]);
+      setLookupNote("検索できませんでした。手入力してください。");
+    }
+  }
+
+  async function applyLookup(result: { type: string; slug: string; title: string }) {
+    if (!rule) return;
+    const lookup = ENTITY_LOOKUPS[rule.id];
+    if (!lookup) return;
+    try {
+      const view = await fetchTalewikiView(result.type, result.slug);
+      const values = extractEntityValues(view.sections, lookup);
+      const filled = Object.keys(values);
+      if (!filled.length) {
+        setLookupNote(`${result.title}の表に引ける値がありませんでした。手入力してください。`);
+        return;
+      }
+      setResult(null);
+      setTrialResult(null);
+      setRawInputs((current) => ({ ...current, ...values }));
+      setLookupNote(`${result.title}から${filled.length}項目を入れました。値は編集できます。`);
+    } catch {
+      setLookupNote("取得できませんでした。手入力してください。");
+    }
   }
 
   if (state.kind === "loading") return <main className={styles.container}><p>計算定義を読み込んでいます。</p></main>;
@@ -263,39 +321,158 @@ export default function SimulatorWorkspace() {
                     run();
                   }}
                 >
+                  {rule.presets.length ? (
+                    <div className={styles.field}>
+                      <span>データから入れる</span>
+                      <div className={styles.choiceRow}>
+                        {rule.presets.map((preset) => (
+                          <button
+                            key={preset.label}
+                            type="button"
+                            className={styles.toggle}
+                            onClick={() => {
+                              setResult(null);
+                              setTrialResult(null);
+                              setRawInputs((current) => ({ ...current, ...preset.values }));
+                            }}
+                          >
+                            {preset.label}
+                          </button>
+                        ))}
+                      </div>
+                    </div>
+                  ) : null}
+
+                  {ENTITY_LOOKUPS[rule.id] ? (
+                    <div className={styles.field}>
+                      <span>{ENTITY_LOOKUPS[rule.id].entityLabel}名から引く（任意）</span>
+                      <div className={styles.choiceRow}>
+                        <input
+                          value={lookupQuery}
+                          onChange={(event) => setLookupQuery(event.target.value)}
+                          placeholder={`${ENTITY_LOOKUPS[rule.id].entityLabel}名`}
+                        />
+                        <button type="button" className={styles.toggle} onClick={runLookup}>検索</button>
+                      </div>
+                      {lookupResults.length ? (
+                        <div className={styles.choiceRow}>
+                          {lookupResults.map((result) => (
+                            <button
+                              key={`${result.type}/${result.slug}`}
+                              type="button"
+                              className={styles.toggle}
+                              onClick={() => applyLookup(result)}
+                            >
+                              {result.title}
+                            </button>
+                          ))}
+                        </div>
+                      ) : null}
+                      {lookupNote ? <span className={styles.meta}>{lookupNote}</span> : null}
+                    </div>
+                  ) : null}
+
                   {applicableInputs(rule, rawInputs).map((port) => (
-                    <label key={port.name} className={styles.field}>
-                      <span>
-                        {portLabel(port)}
-                        {unitLabel(port.unit) ? `（${unitLabel(port.unit)}）` : ""}
-                        {port.required || port.requiredWhen ? " ※必須" : ""}
-                        {port.range?.min != null || port.range?.max != null
-                          ? ` ${port.range.min ?? "−∞"}〜${port.range.max ?? "∞"}`
-                          : ""}
-                      </span>
-                      <input
-                        inputMode={port.type === "string" ? "text" : "decimal"}
-                        step={port.type === "integer" ? 1 : "any"}
-                        min={port.range?.min ?? undefined}
-                        max={port.range?.max ?? undefined}
-                        required={(port.required || port.requiredWhen !== undefined) && !(port.type === "string" && port.repeated)}
-                        value={rawInputs[port.name] ?? ""}
-                        onChange={(event) => { setResult(null); setTrialResult(null); setRawInputs((current) => ({ ...current, [port.name]: event.target.value })); }}
-                        aria-invalid={Boolean(fieldErrors[port.name])}
-                      />
+                    <div key={port.name} className={styles.field}>
+                      <label>
+                        <span>
+                          {portLabel(port)}
+                          {unitLabel(port.unit) ? `（${unitLabel(port.unit)}）` : ""}
+                          {port.required || port.requiredWhen ? " ※必須" : ""}
+                          {port.range?.min != null || port.range?.max != null
+                            ? ` ${port.range.min ?? "−∞"}〜${port.range.max ?? "∞"}`
+                            : ""}
+                        </span>
+                        {port.choiceKind === "select" && port.choices?.length ? (
+                          <select
+                            required={port.required || port.requiredWhen !== undefined}
+                            value={rawInputs[port.name] ?? ""}
+                            onChange={(event) => setInput(port.name, event.target.value)}
+                            aria-invalid={Boolean(fieldErrors[port.name])}
+                          >
+                            <option value="">選択してください</option>
+                            {port.choices.map((choice) => (
+                              <option key={choice.value} value={choice.value}>{choice.label}</option>
+                            ))}
+                          </select>
+                        ) : (
+                          <>
+                            <input
+                              inputMode={port.type === "string" ? "text" : "decimal"}
+                              step={port.type === "integer" ? 1 : "any"}
+                              min={port.range?.min ?? undefined}
+                              max={port.range?.max ?? undefined}
+                              list={port.choiceKind === "datalist" ? `choices-${port.name}` : undefined}
+                              required={(port.required || port.requiredWhen !== undefined) && !(port.type === "string" && port.repeated)}
+                              value={rawInputs[port.name] ?? ""}
+                              onChange={(event) => setInput(port.name, event.target.value)}
+                              aria-invalid={Boolean(fieldErrors[port.name])}
+                            />
+                            {port.choiceKind === "datalist" && port.choices?.length ? (
+                              <datalist id={`choices-${port.name}`}>
+                                {port.choices.map((choice) => (
+                                  <option key={choice.value} value={choice.value}>
+                                    {choice.detail ? `${choice.label}（${choice.detail}）` : choice.label}
+                                  </option>
+                                ))}
+                              </datalist>
+                            ) : null}
+                          </>
+                        )}
+                      </label>
+                      {port.choiceKind === "multi" && port.choices?.length ? (
+                        <fieldset className={styles.choices}>
+                          <legend>一覧から選ぶ（手入力もできます）</legend>
+                          {[...new Set(port.choices.map((choice) => choice.group ?? ""))].map((group) => (
+                            <div key={group || "all"}>
+                              {group ? <p className={styles.meta}>{group}</p> : null}
+                              <div className={styles.choiceRow}>
+                                {port.choices!.filter((choice) => (choice.group ?? "") === group).map((choice) => {
+                                  const selected = (rawInputs[port.name] ?? "")
+                                    .split(/[、,\n]/).map((v) => v.trim()).includes(choice.value);
+                                  return (
+                                    <label key={choice.value} className={styles.choice}>
+                                      <input
+                                        type="checkbox"
+                                        checked={selected}
+                                        onChange={(event) => toggleChoice(port, choice.value, event.target.checked)}
+                                      />
+                                      {choice.label}{choice.detail ? `（${choice.detail}）` : ""}
+                                    </label>
+                                  );
+                                })}
+                              </div>
+                            </div>
+                          ))}
+                        </fieldset>
+                      ) : null}
                       {fieldErrors[port.name] ? <span className={styles.error}>{fieldErrors[port.name]}</span> : null}
-                    </label>
+                    </div>
                   ))}
 
                   {rule.requiresEquipment || needsEquipmentContext(result) ? (
                     <>
                       <label className={styles.field}>
                         <span>対象装備の部位 ※必須</span>
-                        <input value={equipmentSlot} onChange={(event) => { setResult(null); setTrialResult(null); setEquipmentSlot(event.target.value); }} required />
+                        <select value={equipmentSlot} onChange={(event) => { setResult(null); setTrialResult(null); setEquipmentSlot(event.target.value); }} required>
+                          <option value="">選択してください</option>
+                          {catalog.equipmentSlots.map((slot) => (
+                            <option key={slot} value={slot}>{slot}</option>
+                          ))}
+                        </select>
                       </label>
                       <label className={styles.field}>
                         <span>対象装備のレベル ※必須</span>
-                        <input inputMode="numeric" step={1} min={1} value={equipmentLevel} onChange={(event) => { setResult(null); setTrialResult(null); setEquipmentLevel(event.target.value); }} required />
+                        {catalog.equipmentLevels.length ? (
+                          <select value={equipmentLevel} onChange={(event) => { setResult(null); setTrialResult(null); setEquipmentLevel(event.target.value); }} required>
+                            <option value="">選択してください</option>
+                            {catalog.equipmentLevels.map((level) => (
+                              <option key={level} value={level}>{level}</option>
+                            ))}
+                          </select>
+                        ) : (
+                          <input inputMode="numeric" step={1} min={1} value={equipmentLevel} onChange={(event) => { setResult(null); setTrialResult(null); setEquipmentLevel(event.target.value); }} required />
+                        )}
                       </label>
                     </>
                   ) : null}
