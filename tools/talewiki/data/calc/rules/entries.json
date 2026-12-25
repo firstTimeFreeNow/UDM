@@ -258,6 +258,32 @@
       "input": "inherit_kind",
       "equals": 1
      }
+    },
+    {
+     "name": "current_enchant_value",
+     "label": "現在のエンチャント値（任意）",
+     "type": "integer",
+     "unit": "points",
+     "range": {
+      "min": 0,
+      "max": null
+     },
+     "required": false,
+     "default": null,
+     "repeated": false
+    },
+    {
+     "name": "is_effect",
+     "label": "エフェクト部位（0=いいえ、1=はい。任意）",
+     "type": "integer",
+     "unit": "mode",
+     "range": {
+      "min": 0,
+      "max": 1
+     },
+     "required": false,
+     "default": null,
+     "repeated": false
     }
    ],
    "outputs": [
@@ -266,6 +292,26 @@
      "label": "継承書の必要枚数",
      "type": "integer",
      "unit": "items",
+     "rounding": {
+      "mode": "half_up",
+      "digits": 0
+     }
+    },
+    {
+     "name": "inherited_value",
+     "label": "継承後の値",
+     "type": "integer",
+     "unit": "points",
+     "rounding": {
+      "mode": "half_up",
+      "digits": 0
+     }
+    },
+    {
+     "name": "next_threshold_distance",
+     "label": "継承書が1枚増えるまでのエンチャント合計の不足",
+     "type": "integer",
+     "unit": "points",
      "rounding": {
       "mode": "half_up",
       "digits": 0
@@ -283,7 +329,13 @@
       "enchant_total": "input:enchant_total",
       "target_level": "input:target_level",
       "enhancement_stage": "input:enhancement_stage",
-      "output": "required_count"
+      "output": "required_count",
+      "extra_outputs": [
+       "inherited_value",
+       "next_threshold_distance"
+      ],
+      "current_enchant_value": "input:current_enchant_value",
+      "is_effect": "input:is_effect"
      }
     }
    ],
@@ -301,7 +353,7 @@
    "blocked_reasons": [],
    "confidence": "observed",
    "assumption": false,
-   "scope": "日本版Wiki「装備システム/継承」の必要枚数（参考位置付け）。種類でエンチャント継承と装備強化値継承を分け、関係する入力だけを必須・表示にする。継承先レベル301以上はエンチャント継承の消費2倍。値70%残り切り捨て・合成MAX条件・アビスと「小林さんちのメイドラゴン」例外は本文で案内する。",
+   "scope": "継承書の必要枚数と継承後の値。エンチャント継承は成功回数とエンチャント合計で枚数が決まり、継承先Lv301以上は消費2倍。エフェクト部位で継承先Lv301以上の場合は値の70%（切り捨て）を継承する。装備強化値継承は+12以上不可。",
    "source": [
     {
      "type": "external",
@@ -881,6 +933,36 @@
       "mode": "half_up",
       "digits": 0
      }
+    },
+    {
+     "name": "bianu_total_cost",
+     "label": "ビアヌ方式の総期待費用（呪文書込み・SEED）",
+     "type": "decimal",
+     "unit": "SEED",
+     "rounding": {
+      "mode": "half_up",
+      "digits": 0
+     }
+    },
+    {
+     "name": "eta_total_seed",
+     "label": "エタ方式の総期待SEED（呪文書込み）",
+     "type": "decimal",
+     "unit": "SEED",
+     "rounding": {
+      "mode": "half_up",
+      "digits": 0
+     }
+    },
+    {
+     "name": "recommended_total_cost",
+     "label": "推奨方式の総期待費用（SEED）",
+     "type": "decimal",
+     "unit": "SEED",
+     "rounding": {
+      "mode": "half_up",
+      "digits": 0
+     }
     }
    ],
    "methods": [
@@ -937,7 +1019,10 @@
        "second_reached_value",
        "second_feasible",
        "second_truncated_amount",
-       "second_last_enchant_min_gain"
+       "second_last_enchant_min_gain",
+       "bianu_total_cost",
+       "eta_total_seed",
+       "recommended_total_cost"
       ],
       "table": {
        "scrolls": [
@@ -1267,6 +1352,32 @@
      "required": false,
      "default": null,
      "repeated": false
+    },
+    {
+     "name": "hits",
+     "label": "スキルヒット数（任意）",
+     "type": "integer",
+     "unit": "count",
+     "range": {
+      "min": 1,
+      "max": null
+     },
+     "required": false,
+     "default": null,
+     "repeated": false
+    },
+    {
+     "name": "soul_link_percent",
+     "label": "ソウルリンク武器強化効果増加（%・任意）",
+     "type": "decimal",
+     "unit": "percent",
+     "range": {
+      "min": 0,
+      "max": null
+     },
+     "required": false,
+     "default": null,
+     "repeated": false
     }
    ],
    "outputs": [
@@ -1409,6 +1520,46 @@
       "mode": "half_up",
       "digits": 0
      }
+    },
+    {
+     "name": "per_hit_expected",
+     "label": "1ヒットあたり期待追加ダメージ",
+     "type": "decimal",
+     "unit": "damage",
+     "rounding": {
+      "mode": "half_up",
+      "digits": 0
+     }
+    },
+    {
+     "name": "total_expected",
+     "label": "ソウルリンク込み期待追加ダメージ合計",
+     "type": "decimal",
+     "unit": "damage",
+     "rounding": {
+      "mode": "half_up",
+      "digits": 0
+     }
+    },
+    {
+     "name": "next_stage_expected",
+     "label": "次の強化段階の期待追加ダメージ",
+     "type": "decimal",
+     "unit": "damage",
+     "rounding": {
+      "mode": "half_up",
+      "digits": 2
+     }
+    },
+    {
+     "name": "next_stage_difference",
+     "label": "次の段階との期待値差",
+     "type": "decimal",
+     "unit": "damage",
+     "rounding": {
+      "mode": "half_up",
+      "digits": 2
+     }
     }
    ],
    "methods": [
@@ -1423,7 +1574,9 @@
        "series": "input:series",
        "main_stat": "input:main_stat",
        "sub_stat": "input:sub_stat",
-       "own_damage": "input:own_damage"
+       "own_damage": "input:own_damage",
+       "hits": "input:hits",
+       "soul_link_percent": "input:soul_link_percent"
       },
       "outputs": [
        "expected_damage",
@@ -1439,7 +1592,11 @@
        "band_high_max",
        "band_highest_min",
        "band_highest_max",
-       "own_band"
+       "own_band",
+       "per_hit_expected",
+       "total_expected",
+       "next_stage_expected",
+       "next_stage_difference"
       ],
       "table": {
        "series": [
@@ -3078,6 +3235,26 @@
       "mode": "half_up",
       "digits": 0
      }
+    },
+    {
+     "name": "level_points",
+     "label": "レベル分のポイント（ボーナス除く）",
+     "type": "integer",
+     "unit": "points",
+     "rounding": {
+      "mode": "half_up",
+      "digits": 0
+     }
+    },
+    {
+     "name": "over_allocated",
+     "label": "振り過ぎポイント",
+     "type": "integer",
+     "unit": "points",
+     "rounding": {
+      "mode": "half_up",
+      "digits": 0
+     }
     }
    ],
    "methods": [
@@ -3094,7 +3271,9 @@
       },
       "outputs": [
        "total_points",
-       "remaining_points"
+       "remaining_points",
+       "level_points",
+       "over_allocated"
       ],
       "table": {
        "intervals": [
@@ -3242,6 +3421,45 @@
      "default": null,
      "repeated": false,
      "label": "コア区分"
+    },
+    {
+     "name": "discount_percent",
+     "label": "SEED割引率（%・任意）",
+     "type": "decimal",
+     "unit": "percent",
+     "range": {
+      "min": 0,
+      "max": 100
+     },
+     "required": false,
+     "default": null,
+     "repeated": false
+    },
+    {
+     "name": "owned_seed",
+     "label": "所持SEED（任意）",
+     "type": "integer",
+     "unit": "SEED",
+     "range": {
+      "min": 0,
+      "max": null
+     },
+     "required": false,
+     "default": null,
+     "repeated": false
+    },
+    {
+     "name": "slot_count",
+     "label": "対象コア数（任意、未入力は1。3・6個でセット計画）",
+     "type": "integer",
+     "unit": "count",
+     "range": {
+      "min": 1,
+      "max": 6
+     },
+     "required": false,
+     "default": null,
+     "repeated": false
     }
    ],
    "outputs": [
@@ -3284,6 +3502,36 @@
       "digits": 2
      },
      "label": "期待結晶消費量"
+    },
+    {
+     "name": "shortage_seed",
+     "label": "不足SEED（期待値）",
+     "type": "decimal",
+     "unit": "SEED",
+     "rounding": {
+      "mode": "half_up",
+      "digits": 0
+     }
+    },
+    {
+     "name": "stage_count",
+     "label": "対象段階数",
+     "type": "integer",
+     "unit": "count",
+     "rounding": {
+      "mode": "half_up",
+      "digits": 0
+     }
+    },
+    {
+     "name": "next_stage_probability_percent",
+     "label": "次の段階の成功率（%）",
+     "type": "decimal",
+     "unit": "percent",
+     "rounding": {
+      "mode": "half_up",
+      "digits": 4
+     }
     }
    ],
    "methods": [
@@ -3322,7 +3570,15 @@
       "aggregate": "sum_geometric_expectations",
       "attempts_output": "expected_trials",
       "consume_on_failure": true,
-      "discount": "none"
+      "discount": "none",
+      "extra_outputs": [
+       "shortage_seed",
+       "stage_count",
+       "next_stage_probability_percent"
+      ],
+      "discount_percent": "input:discount_percent",
+      "owned_seed": "input:owned_seed",
+      "slot_count": "input:slot_count"
      }
     }
    ],
@@ -3350,7 +3606,7 @@
    "blocked_reasons": [],
    "confidence": "observed",
    "assumption": false,
-   "scope": "テシスコア強化の通し段階0→24。失敗時は段階維持（ユーザー確認済み）。補助系（物理防御力・回避率補正・敏捷性補正・命中率補正）は粉・結晶・SEEDがfloor(基準÷2)。魔法防御力・経験値獲得量コアは補助半量の対象外。",
+   "scope": "テシスコアのコア強化。失敗時は段階維持。対象コア数（3・6個）・割引・所持SEEDを与えるとセット単位の期待費用と不足分も出す。補助系は材料が半量（切り捨て）。",
    "source": [
     {
      "type": "external",
@@ -3614,6 +3870,32 @@
      "default": null,
      "repeated": false,
      "label": "目標の段階"
+    },
+    {
+     "name": "discount_percent",
+     "label": "SEED割引率（%・任意）",
+     "type": "decimal",
+     "unit": "percent",
+     "range": {
+      "min": 0,
+      "max": 100
+     },
+     "required": false,
+     "default": null,
+     "repeated": false
+    },
+    {
+     "name": "owned_seed",
+     "label": "所持SEED（任意）",
+     "type": "integer",
+     "unit": "SEED",
+     "range": {
+      "min": 0,
+      "max": null
+     },
+     "required": false,
+     "default": null,
+     "repeated": false
     }
    ],
    "outputs": [
@@ -3646,6 +3928,36 @@
       "digits": 2
      },
      "label": "期待強化石消費量"
+    },
+    {
+     "name": "shortage_seed",
+     "label": "不足SEED（期待値）",
+     "type": "decimal",
+     "unit": "SEED",
+     "rounding": {
+      "mode": "half_up",
+      "digits": 0
+     }
+    },
+    {
+     "name": "stage_count",
+     "label": "対象段階数",
+     "type": "integer",
+     "unit": "count",
+     "rounding": {
+      "mode": "half_up",
+      "digits": 0
+     }
+    },
+    {
+     "name": "next_stage_probability_percent",
+     "label": "次の段階の成功率（%）",
+     "type": "decimal",
+     "unit": "percent",
+     "rounding": {
+      "mode": "half_up",
+      "digits": 4
+     }
     }
    ],
    "methods": [
@@ -3669,7 +3981,14 @@
       "aggregate": "sum_geometric_expectations",
       "attempts_output": "expected_trials",
       "consume_on_failure": true,
-      "discount": "none"
+      "discount": "none",
+      "extra_outputs": [
+       "shortage_seed",
+       "stage_count",
+       "next_stage_probability_percent"
+      ],
+      "discount_percent": "input:discount_percent",
+      "owned_seed": "input:owned_seed"
      }
     }
    ],
@@ -3697,7 +4016,7 @@
    "blocked_reasons": [],
    "confidence": "observed",
    "assumption": false,
-   "scope": "Lv310の武器・鎧+12→+15の無割引・確率一定の各段階の期待回数と全試行消費量のみ。予算判定・乱数モードは後段。",
+   "scope": "Lv310武器・鎧の+12から+15までの強化。+12以降は失敗しても強化値が下がらない。割引・所持SEEDを与えると不足分も出す。",
    "source": [
     {
      "type": "external",
@@ -3746,6 +4065,32 @@
      "default": null,
      "repeated": false,
      "label": "目標の段階"
+    },
+    {
+     "name": "discount_percent",
+     "label": "SEED割引率（%・任意）",
+     "type": "decimal",
+     "unit": "percent",
+     "range": {
+      "min": 0,
+      "max": 100
+     },
+     "required": false,
+     "default": null,
+     "repeated": false
+    },
+    {
+     "name": "owned_seed",
+     "label": "所持SEED（任意）",
+     "type": "integer",
+     "unit": "SEED",
+     "range": {
+      "min": 0,
+      "max": null
+     },
+     "required": false,
+     "default": null,
+     "repeated": false
     }
    ],
    "outputs": [
@@ -3788,6 +4133,36 @@
       "digits": 2
      },
      "label": "期待職人の魂消費量"
+    },
+    {
+     "name": "shortage_seed",
+     "label": "不足SEED（期待値）",
+     "type": "decimal",
+     "unit": "SEED",
+     "rounding": {
+      "mode": "half_up",
+      "digits": 0
+     }
+    },
+    {
+     "name": "stage_count",
+     "label": "対象段階数",
+     "type": "integer",
+     "unit": "count",
+     "rounding": {
+      "mode": "half_up",
+      "digits": 0
+     }
+    },
+    {
+     "name": "next_stage_probability_percent",
+     "label": "次の段階の成功率（%）",
+     "type": "decimal",
+     "unit": "percent",
+     "rounding": {
+      "mode": "half_up",
+      "digits": 4
+     }
     }
    ],
    "methods": [
@@ -3812,7 +4187,14 @@
       "aggregate": "sum_geometric_expectations",
       "attempts_output": "expected_trials",
       "consume_on_failure": true,
-      "discount": "none"
+      "discount": "none",
+      "extra_outputs": [
+       "shortage_seed",
+       "stage_count",
+       "next_stage_probability_percent"
+      ],
+      "discount_percent": "input:discount_percent",
+      "owned_seed": "input:owned_seed"
      }
     }
    ],

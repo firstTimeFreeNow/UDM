@@ -332,6 +332,22 @@ export function createCalculationEngine(document: CalculationDocument): Calculat
             count = stage <= 8 ? 1 : stage <= 10 ? 2 : 3;
           } else throw Error("invalid_inherit_kind");
           outputs.set(text(b.output), [BigInt(count), ONE]);
+          const extra = b.extra_outputs as string[] | undefined;
+          if (extra) {
+            let inherited = 0, distance = 0;
+            if (kind === 0) {
+              const value = inputs.current_enchant_value === undefined ? 0 : numeric(inputs.current_enchant_value);
+              const isEffect = inputs.is_effect === undefined ? 0 : numeric(inputs.is_effect);
+              inherited = isEffect === 1 && resolve(b.target_level, inputs) >= 301 ? Math.floor(value * 70 / 100) : value;
+              const successes = resolve(b.current_successes, inputs), total = resolve(b.enchant_total, inputs);
+              const threshold = successes <= 1 ? 19 : 25 + (successes - 2) * 6;
+              distance = Math.max(0, threshold - total);
+            } else {
+              inherited = resolve(b.enhancement_stage, inputs);
+            }
+            outputs.set(extra[0], [BigInt(inherited), ONE]);
+            outputs.set(extra[1], [BigInt(distance), ONE]);
+          }
         } else if (method.type === "declared_calculation") {
           if (method.parameter_refs.length > 1) throw Error("invalid_declared");
           const formula = text(b.formula), bound = object(b.inputs), table = object(b.table);
@@ -443,6 +459,31 @@ export function createCalculationEngine(document: CalculationDocument): Calculat
               bandValues.forEach((value, i) => set(3 + i, value));
               set(13, ownBand(bandValues));
             }
+            const expectedFor = (stage: number): Rational => {
+              const stageBands = (table.bands as Record<string, string[][]>)[String(stage)];
+              const stageFixed = (table.fixed as Record<string, string> | undefined)?.[String(stage)];
+              if (stageFixed) return apply(rational(stageFixed));
+              if (!stageBands) return [ZERO, ONE];
+              let sum: Rational = [ZERO, ONE];
+              for (const [prob, lo, hi] of stageBands) {
+                const loK = Math.round(Number(lo) * 5), hiK = Math.round(Number(hi) * 5);
+                let bandSum: Rational = [ZERO, ONE];
+                for (let k = loK; k <= hiK; k++) bandSum = add(bandSum, apply([BigInt(k), BigInt(5)]));
+                sum = add(sum, mul(rational(prob), mul(bandSum, [ONE, BigInt(hiK - loK + 1)])));
+              }
+              return sum;
+            };
+            const stage = num("stage");
+            const expected = expectedFor(stage);
+            const hits = inputs.hits === undefined ? 1 : num("hits");
+            const link = inputs.soul_link_percent === undefined ? [ONE, ONE] as Rational
+              : add([ONE, ONE], mul(rational(inputs.soul_link_percent as number), [ONE, BigInt(100)]));
+            const totalExpected = mul(expected, link);
+            set(14, floorRat(divRat(totalExpected, [BigInt(Math.max(1, hits)), ONE])));
+            set(15, totalExpected);
+            const nextExpected = stage < 15 ? expectedFor(stage + 1) : expected;
+            set(16, nextExpected);
+            set(17, add(nextExpected, mul(expected, [-ONE, ONE])));
           } else if (formula === "one_kill") {
             const perHit = num("mode") === 0 ? inp("eta_cap_per_hit") : inp("measured_per_hit");
             const base = add(mul(perHit, inp("hits")), inp("weapon_additional"));
@@ -469,6 +510,8 @@ export function createCalculationEngine(document: CalculationDocument): Calculat
             const total = points + num("bonus_points");
             set(0, [BigInt(total), ONE]);
             set(1, [BigInt(total - num("allocated_points")), ONE]);
+            set(2, [BigInt(points), ONE]);
+            set(3, [BigInt(Math.max(0, num("allocated_points") - total)), ONE]);
           } else if (formula === "hammer_reroll") {
             const current = num("current_value");
             const bands = table.bands as Record<string, [number, string][]>;
@@ -568,6 +611,10 @@ export function createCalculationEngine(document: CalculationDocument): Calculat
             set(17, [BigInt(second.enchants), ONE]); set(18, [BigInt(second.reached), ONE]);
             set(19, [BigInt(second.feasible), ONE]); set(20, [BigInt(second.truncated), ONE]);
             set(21, [BigInt(second.lastMinGain), ONE]);
+            const bianuTotal = add(bianuSeed, scrollCost);
+            const etaTotal = etaAvailable ? add(etaSeed, scrollCost) : [ZERO, ONE] as Rational;
+            set(22, bianuTotal); set(23, etaTotal);
+            set(24, recommended === 2 ? etaTotal : bianuTotal);
           } else if (formula === "equipment_materials") {
             const parameter = parameters.get(method.parameter_refs[0]);
             const recipes = parameter?.values.recipes as {name: string; materials: {name: string; quantity: number}[]}[] | undefined;
@@ -780,6 +827,26 @@ export function createCalculationEngine(document: CalculationDocument): Calculat
                 if (costTransform === "floor_half") cost = Math.floor(cost / 2);
                 outputs.set(name,add(outputs.get(name) as Rational,[BigInt(cost)*d,n]));
               }
+            }
+            const slotCount = inputs.slot_count === undefined ? 1 : numeric(inputs.slot_count);
+            if (!Number.isSafeInteger(slotCount) || slotCount < 1) throw Error("invalid_slot_count");
+            if (slotCount !== 1) {
+              outputs.set(attempts, mul(outputs.get(attempts) as Rational, [BigInt(slotCount), ONE]));
+              for (const name of Object.keys(costs)) outputs.set(name, mul(outputs.get(name) as Rational, [BigInt(slotCount), ONE]));
+            }
+            const discountPercent = inputs.discount_percent === undefined ? [ZERO, ONE] as Rational : rational(inputs.discount_percent as number);
+            if (outputs.has("expected_seed_cost")) {
+              outputs.set("expected_seed_cost", mul(outputs.get("expected_seed_cost") as Rational,
+                add([ONE, ONE], mul(discountPercent, [-ONE, BigInt(100)]))));
+            }
+            const extra = b.extra_outputs as string[] | undefined;
+            if (extra) {
+              const ownedSeed = inputs.owned_seed === undefined ? 0 : numeric(inputs.owned_seed);
+              const seedCost = outputs.get("expected_seed_cost") as Rational;
+              const shortage = add(seedCost, [BigInt(-ownedSeed), ONE]);
+              outputs.set(extra[0], shortage[0] < ZERO ? [ZERO, ONE] : shortage);
+              outputs.set(extra[1], [BigInt(selected.length), ONE]);
+              outputs.set(extra[2], selected.length ? mul(stageProbabilities[0], [BigInt(100), ONE]) : [ZERO, ONE]);
             }
             recordSpec({ kind: "level_transition", probabilities: stageProbabilities, expectedTrials: outputs.get(attempts) as Rational });
           }

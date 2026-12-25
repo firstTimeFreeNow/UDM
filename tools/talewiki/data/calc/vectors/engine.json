@@ -351,7 +351,10 @@
    "outputs": {
     "expected_trials": "0.00",
     "expected_seed_cost": "0.00",
-    "expected_stones": "0.00"
+    "expected_stones": "0.00",
+    "shortage_seed": "0",
+    "stage_count": "0",
+    "next_stage_probability_percent": "0.0000"
    }
   },
   {
@@ -365,7 +368,10 @@
    "outputs": {
     "expected_trials": "0.00",
     "expected_seed_cost": "0.00",
-    "expected_stones": "0.00"
+    "expected_stones": "0.00",
+    "shortage_seed": "0",
+    "stage_count": "0",
+    "next_stage_probability_percent": "0.0000"
    }
   },
   {
@@ -379,7 +385,10 @@
    "outputs": {
     "expected_trials": "10000.00",
     "expected_seed_cost": "93000000000.00",
-    "expected_stones": "10000.00"
+    "expected_stones": "10000.00",
+    "shortage_seed": "93000000000",
+    "stage_count": "1",
+    "next_stage_probability_percent": "0.0100"
    }
   },
   {
@@ -393,7 +402,10 @@
    "outputs": {
     "expected_trials": "11111.11",
     "expected_seed_cost": "111944444444.44",
-    "expected_stones": "22222.22"
+    "expected_stones": "22222.22",
+    "shortage_seed": "111944444444",
+    "stage_count": "1",
+    "next_stage_probability_percent": "0.0090"
    }
   },
   {
@@ -407,7 +419,10 @@
    "outputs": {
     "expected_trials": "12500.00",
     "expected_seed_cost": "135625000000.00",
-    "expected_stones": "37500.00"
+    "expected_stones": "37500.00",
+    "shortage_seed": "135625000000",
+    "stage_count": "1",
+    "next_stage_probability_percent": "0.0080"
    }
   },
   {
@@ -421,7 +436,10 @@
    "outputs": {
     "expected_trials": "33611.11",
     "expected_seed_cost": "340569444444.44",
-    "expected_stones": "69722.22"
+    "expected_stones": "69722.22",
+    "shortage_seed": "340569444444",
+    "stage_count": "3",
+    "next_stage_probability_percent": "0.0100"
    }
   },
   {
@@ -1791,7 +1809,10 @@
    "outputs": {
     "expected_trials": "10000.00",
     "expected_seed_cost": "93000000000.00",
-    "expected_stones": "10000.00"
+    "expected_stones": "10000.00",
+    "shortage_seed": "93000000000",
+    "stage_count": "1",
+    "next_stage_probability_percent": "0.0100"
    }
   },
   {
@@ -1805,7 +1826,10 @@
    "outputs": {
     "expected_trials": "11111.11",
     "expected_seed_cost": "111944444444.44",
-    "expected_stones": "22222.22"
+    "expected_stones": "22222.22",
+    "shortage_seed": "111944444444",
+    "stage_count": "1",
+    "next_stage_probability_percent": "0.0090"
    }
   },
   {
@@ -1819,7 +1843,10 @@
    "outputs": {
     "expected_trials": "12500.00",
     "expected_seed_cost": "135625000000.00",
-    "expected_stones": "37500.00"
+    "expected_stones": "37500.00",
+    "shortage_seed": "135625000000",
+    "stage_count": "1",
+    "next_stage_probability_percent": "0.0080"
    }
   },
   {
@@ -1833,7 +1860,10 @@
    "outputs": {
     "expected_trials": "33611.11",
     "expected_seed_cost": "340569444444.44",
-    "expected_stones": "69722.22"
+    "expected_stones": "69722.22",
+    "shortage_seed": "340569444444",
+    "stage_count": "3",
+    "next_stage_probability_percent": "0.0100"
    }
   },
   {
@@ -2209,7 +2239,10 @@
     "expected_trials": "3.92",
     "expected_seed_cost": "439166666.67",
     "expected_powder": "48.33",
-    "expected_souls": "0.00"
+    "expected_souls": "0.00",
+    "shortage_seed": "439166667",
+    "stage_count": "3",
+    "next_stage_probability_percent": "100.0000"
    }
   },
   {
@@ -2224,7 +2257,10 @@
     "expected_trials": "200.00",
     "expected_seed_cost": "91078732800.00",
     "expected_powder": "23800.00",
-    "expected_souls": "600.00"
+    "expected_souls": "600.00",
+    "shortage_seed": "91078732800",
+    "stage_count": "1",
+    "next_stage_probability_percent": "0.5000"
    }
   },
   {
@@ -2241,7 +2277,10 @@
     "expected_trials": "9.43",
     "expected_seed_cost": "57357142.86",
     "expected_powder": "298.57",
-    "expected_crystals": "0.00"
+    "expected_crystals": "0.00",
+    "shortage_seed": "57357143",
+    "stage_count": "4",
+    "next_stage_probability_percent": "100.0000"
    }
   },
   {
@@ -2258,7 +2297,10 @@
     "expected_trials": "80.00",
     "expected_seed_cost": "750000000.00",
     "expected_powder": "11100.00",
-    "expected_crystals": "160.00"
+    "expected_crystals": "160.00",
+    "shortage_seed": "750000000",
+    "stage_count": "4",
+    "next_stage_probability_percent": "5.0000"
    }
   },
   {
@@ -2390,7 +2432,9 @@
    },
    "status": "ok",
    "outputs": {
-    "required_count": "1"
+    "required_count": "1",
+    "inherited_value": "0",
+    "next_threshold_distance": "19"
    }
   },
   {
@@ -2404,7 +2448,9 @@
    },
    "status": "ok",
    "outputs": {
-    "required_count": "2"
+    "required_count": "2",
+    "inherited_value": "0",
+    "next_threshold_distance": "0"
    }
   },
   {
@@ -2418,7 +2464,9 @@
    },
    "status": "ok",
    "outputs": {
-    "required_count": "2"
+    "required_count": "2",
+    "inherited_value": "0",
+    "next_threshold_distance": "1"
    }
   },
   {
@@ -2432,7 +2480,9 @@
    },
    "status": "ok",
    "outputs": {
-    "required_count": "3"
+    "required_count": "3",
+    "inherited_value": "0",
+    "next_threshold_distance": "0"
    }
   },
   {
@@ -2446,7 +2496,9 @@
    },
    "status": "ok",
    "outputs": {
-    "required_count": "12"
+    "required_count": "12",
+    "inherited_value": "0",
+    "next_threshold_distance": "0"
    }
   },
   {
@@ -2458,7 +2510,9 @@
    },
    "status": "ok",
    "outputs": {
-    "required_count": "1"
+    "required_count": "1",
+    "inherited_value": "8",
+    "next_threshold_distance": "0"
    }
   },
   {
@@ -2470,7 +2524,9 @@
    },
    "status": "ok",
    "outputs": {
-    "required_count": "2"
+    "required_count": "2",
+    "inherited_value": "9",
+    "next_threshold_distance": "0"
    }
   },
   {
@@ -2482,7 +2538,9 @@
    },
    "status": "ok",
    "outputs": {
-    "required_count": "3"
+    "required_count": "3",
+    "inherited_value": "11",
+    "next_threshold_distance": "0"
    }
   },
   {
@@ -2516,7 +2574,9 @@
    },
    "status": "ok",
    "outputs": {
-    "required_count": "2"
+    "required_count": "2",
+    "inherited_value": "9",
+    "next_threshold_distance": "0"
    }
   },
   {
@@ -2543,7 +2603,11 @@
     "band_high_max": "195596",
     "band_highest_min": "195740",
     "band_highest_max": "200760",
-    "own_band": "-1"
+    "own_band": "-1",
+    "per_hit_expected": "141012",
+    "total_expected": "141013",
+    "next_stage_expected": "260952.68",
+    "next_stage_difference": "119939.76"
    }
   },
   {
@@ -2629,7 +2693,9 @@
    "status": "ok",
    "outputs": {
     "total_points": "2298",
-    "remaining_points": "2198"
+    "remaining_points": "2198",
+    "level_points": "2288",
+    "over_allocated": "0"
    }
   },
   {
@@ -2643,7 +2709,9 @@
    "status": "ok",
    "outputs": {
     "total_points": "10",
-    "remaining_points": "5"
+    "remaining_points": "5",
+    "level_points": "10",
+    "over_allocated": "0"
    }
   },
   {
@@ -2793,7 +2861,10 @@
     "second_reached_value": "0",
     "second_feasible": "1",
     "second_truncated_amount": "0",
-    "second_last_enchant_min_gain": "0"
+    "second_last_enchant_min_gain": "0",
+    "bianu_total_cost": "0",
+    "eta_total_seed": "0",
+    "recommended_total_cost": "0"
    }
   },
   {
@@ -2838,7 +2909,10 @@
     "second_reached_value": "0",
     "second_feasible": "1",
     "second_truncated_amount": "0",
-    "second_last_enchant_min_gain": "0"
+    "second_last_enchant_min_gain": "0",
+    "bianu_total_cost": "5000000",
+    "eta_total_seed": "0",
+    "recommended_total_cost": "5000000"
    }
   },
   {
@@ -2884,7 +2958,10 @@
     "second_reached_value": "0",
     "second_feasible": "1",
     "second_truncated_amount": "0",
-    "second_last_enchant_min_gain": "0"
+    "second_last_enchant_min_gain": "0",
+    "bianu_total_cost": "565798650794",
+    "eta_total_seed": "210005000000",
+    "recommended_total_cost": "210005000000"
    }
   },
   {
@@ -2930,7 +3007,10 @@
     "second_reached_value": "0",
     "second_feasible": "1",
     "second_truncated_amount": "0",
-    "second_last_enchant_min_gain": "0"
+    "second_last_enchant_min_gain": "0",
+    "bianu_total_cost": "960000600000",
+    "eta_total_seed": "249600600000",
+    "recommended_total_cost": "249600600000"
    }
   },
   {
@@ -3160,7 +3240,10 @@
     "second_reached_value": "0",
     "second_feasible": "1",
     "second_truncated_amount": "0",
-    "second_last_enchant_min_gain": "0"
+    "second_last_enchant_min_gain": "0",
+    "bianu_total_cost": "75798650794",
+    "eta_total_seed": "0",
+    "recommended_total_cost": "75798650794"
    }
   },
   {
@@ -3205,7 +3288,10 @@
     "second_reached_value": "0",
     "second_feasible": "1",
     "second_truncated_amount": "0",
-    "second_last_enchant_min_gain": "0"
+    "second_last_enchant_min_gain": "0",
+    "bianu_total_cost": "14290714286",
+    "eta_total_seed": "0",
+    "recommended_total_cost": "14290714286"
    }
   },
   {
@@ -3250,7 +3336,10 @@
     "second_reached_value": "0",
     "second_feasible": "1",
     "second_truncated_amount": "0",
-    "second_last_enchant_min_gain": "0"
+    "second_last_enchant_min_gain": "0",
+    "bianu_total_cost": "14285764286",
+    "eta_total_seed": "0",
+    "recommended_total_cost": "14285764286"
    }
   },
   {
@@ -3295,7 +3384,10 @@
     "second_reached_value": "0",
     "second_feasible": "1",
     "second_truncated_amount": "0",
-    "second_last_enchant_min_gain": "0"
+    "second_last_enchant_min_gain": "0",
+    "bianu_total_cost": "14285764286",
+    "eta_total_seed": "0",
+    "recommended_total_cost": "14285764286"
    }
   },
   {
@@ -3528,7 +3620,10 @@
     "second_reached_value": "34",
     "second_feasible": "1",
     "second_truncated_amount": "0",
-    "second_last_enchant_min_gain": "17"
+    "second_last_enchant_min_gain": "17",
+    "bianu_total_cost": "29681329670",
+    "eta_total_seed": "0",
+    "recommended_total_cost": "29681329670"
    }
   },
   {
@@ -3573,7 +3668,10 @@
     "second_reached_value": "0",
     "second_feasible": "1",
     "second_truncated_amount": "0",
-    "second_last_enchant_min_gain": "0"
+    "second_last_enchant_min_gain": "0",
+    "bianu_total_cost": "565798650794",
+    "eta_total_seed": "210005000000",
+    "recommended_total_cost": "210005000000"
    }
   },
   {
@@ -3600,7 +3698,11 @@
     "band_high_max": "28680",
     "band_highest_min": "28680",
     "band_highest_max": "28680",
-    "own_band": "-1"
+    "own_band": "-1",
+    "per_hit_expected": "28680",
+    "total_expected": "28680",
+    "next_stage_expected": "141012.92",
+    "next_stage_difference": "112332.92"
    }
   },
   {
@@ -3628,7 +3730,11 @@
     "band_high_max": "0",
     "band_highest_min": "0",
     "band_highest_max": "0",
-    "own_band": "5"
+    "own_band": "5",
+    "per_hit_expected": "0",
+    "total_expected": "0",
+    "next_stage_expected": "998.00",
+    "next_stage_difference": "998.00"
    }
   },
   {
@@ -3656,7 +3762,11 @@
     "band_high_max": "195596",
     "band_highest_min": "195740",
     "band_highest_max": "200760",
-    "own_band": "2"
+    "own_band": "2",
+    "per_hit_expected": "141012",
+    "total_expected": "141013",
+    "next_stage_expected": "260952.68",
+    "next_stage_difference": "119939.76"
    }
   },
   {
@@ -3684,7 +3794,11 @@
     "band_high_max": "195596",
     "band_highest_min": "195740",
     "band_highest_max": "200760",
-    "own_band": "5"
+    "own_band": "5",
+    "per_hit_expected": "141012",
+    "total_expected": "141013",
+    "next_stage_expected": "260952.68",
+    "next_stage_difference": "119939.76"
    }
   },
   {
@@ -3712,7 +3826,11 @@
     "band_high_max": "28680",
     "band_highest_min": "28680",
     "band_highest_max": "28680",
-    "own_band": "5"
+    "own_band": "5",
+    "per_hit_expected": "28680",
+    "total_expected": "28680",
+    "next_stage_expected": "141012.92",
+    "next_stage_difference": "112332.92"
    }
   },
   {
@@ -3859,6 +3977,47 @@
     "shortage_materials": {
      "経験の聖水": "60"
     }
+   }
+  },
+  {
+   "id": "core-slots-discount",
+   "rule_id": "simulator:core",
+   "inputs": {
+    "current_stage": 0,
+    "target_stage": 1,
+    "dungeon_category": 1,
+    "core_class": 0,
+    "slot_count": 6,
+    "discount_percent": 20,
+    "owned_seed": 1000000
+   },
+   "status": "ok",
+   "outputs": {
+    "expected_trials": "6.00",
+    "expected_seed_cost": "24000000.00",
+    "expected_powder": "60.00",
+    "expected_crystals": "0.00",
+    "shortage_seed": "23000000",
+    "stage_count": "1",
+    "next_stage_probability_percent": "100.0000"
+   }
+  },
+  {
+   "id": "inherit-effect-70",
+   "rule_id": "calculator:inherit",
+   "inputs": {
+    "inherit_kind": 0,
+    "current_successes": 2,
+    "enchant_total": 20,
+    "target_level": 310,
+    "current_enchant_value": 101,
+    "is_effect": 1
+   },
+   "status": "ok",
+   "outputs": {
+    "required_count": "4",
+    "inherited_value": "70",
+    "next_threshold_distance": "5"
    }
   }
  ]

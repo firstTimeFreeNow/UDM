@@ -135,14 +135,15 @@ def validate_ready_method(method, rule, parameters):
         'buff_composition': {'blocks': str, 'buffs': str, 'output': str, 'extra_outputs': list, 'other_category_multiplier_percent': str, 'base_amount': str},
         'linear_expression': {'terms': list, 'output': str},
         'inherit_count': {'kind': str, 'current_successes': str, 'enchant_total': str,
-                          'target_level': str, 'enhancement_stage': str, 'output': str},
+                          'target_level': str, 'enhancement_stage': str, 'output': str,
+                          'extra_outputs': list, 'current_enchant_value': str, 'is_effect': str},
         'declared_calculation': {'formula': str, 'inputs': dict, 'outputs': list, 'table': dict},
     }
     # Optional level-transition selectors (core dungeon category / class).
     if kind == 'level_transition':
-        for optional in ('probability_field_by_input', 'cost_transform_by_input'):
+        for optional in ('probability_field_by_input', 'cost_transform_by_input', 'extra_outputs', 'discount_percent', 'owned_seed', 'slot_count'):
             if optional in bindings:
-                schemas[kind][optional] = dict
+                schemas[kind][optional] = list if optional == 'extra_outputs' else dict if optional.endswith('_by_input') else str
     if kind not in schemas:
         raise ValueError('calc rules: ready method lacks a defined operand contract')
     fields(bindings, schemas[kind], 'bindings')
@@ -192,7 +193,7 @@ def validate_ready_method(method, rule, parameters):
         else:
             expected = {'rows', 'from', 'to', 'interval', 'failure_behavior', 'probability_field',
                         'cost_fields', 'aggregate', 'attempts_output', 'consume_on_failure', 'discount'}
-            if not expected <= set(bindings) <= expected | {'probability_field_by_input', 'cost_transform_by_input'} or bindings['failure_behavior'] != refs[0] + '#/values/failure_behavior' \
+            if not expected <= set(bindings) <= expected | {'probability_field_by_input', 'cost_transform_by_input', 'extra_outputs', 'discount_percent', 'owned_seed', 'slot_count'} or bindings['failure_behavior'] != refs[0] + '#/values/failure_behavior' \
                     or pointer(bindings['failure_behavior'], parameters) != 'retain_level' \
                     or bindings['aggregate'] != 'sum_geometric_expectations' \
                     or bindings['consume_on_failure'] is not True or bindings['discount'] != 'none':

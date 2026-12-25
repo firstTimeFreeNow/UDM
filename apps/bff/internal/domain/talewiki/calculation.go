@@ -129,6 +129,10 @@ type calculationBindings struct {
 	OwnedMaterials   string            `json:"owned_materials"`
 	OtherCategory    string            `json:"other_category_multiplier_percent"`
 	BaseAmount       string            `json:"base_amount"`
+	DiscountPercent  string            `json:"discount_percent"`
+	SlotCount        string            `json:"slot_count"`
+	CurrentEnchant   string            `json:"current_enchant_value"`
+	IsEffect         string            `json:"is_effect"`
 	FailureBehavior  string            `json:"failure_behavior"`
 	ProbabilityField string            `json:"probability_field"`
 	CostFields       map[string]string `json:"cost_fields"`
@@ -1004,8 +1008,42 @@ func (e *CalculationEngine) calculateRule(rule calculationRule, inputs map[strin
 						totals[name].Add(totals[name], new(big.Rat).Mul(trials, q))
 					}
 				}
+				slotCount := int64(1)
+				if v, err := operand(b.SlotCount, inputs); err == nil {
+					slotCount = int64(v)
+				}
+				if slotCount < 1 {
+					return nil, nil, fail
+				}
+				if slotCount != 1 {
+					for name := range totals {
+						totals[name].Mul(totals[name], big.NewRat(slotCount, 1))
+					}
+				}
+				if v, err := operand(b.DiscountPercent, inputs); err == nil {
+					if q, err := rational(v); err == nil {
+						factor := new(big.Rat).Sub(big.NewRat(1, 1), new(big.Rat).Mul(q, big.NewRat(1, 100)))
+						if seed, ok := totals["expected_seed_cost"]; ok {
+							seed.Mul(seed, factor)
+						}
+					}
+				}
 				for name, q := range totals {
 					values[name] = calculationValue{scalar: q}
+				}
+				if len(b.ExtraOutputs) == 3 {
+					ownedSeed, _ := operand(b.OwnedSeed, inputs)
+					shortage := new(big.Rat).Sub(totals["expected_seed_cost"], new(big.Rat).SetInt64(int64(ownedSeed)))
+					if shortage.Sign() < 0 {
+						shortage = new(big.Rat)
+					}
+					values[b.ExtraOutputs[0]] = calculationValue{scalar: shortage}
+					values[b.ExtraOutputs[1]] = calculationValue{scalar: big.NewRat(int64(len(selected)), 1)}
+					nextProb := new(big.Rat)
+					if len(stageProbabilities) > 0 {
+						nextProb.Mul(stageProbabilities[0], big.NewRat(100, 1))
+					}
+					values[b.ExtraOutputs[2]] = calculationValue{scalar: nextProb}
 				}
 				recordSpec(&trialSpec{kind: "level_transition", probabilities: stageProbabilities, expectedTrials: new(big.Rat).Set(totals[b.AttemptsOutput])})
 			}
@@ -1069,6 +1107,32 @@ func (e *CalculationEngine) calculateRule(rule calculationRule, inputs map[strin
 				return nil, nil, fail
 			}
 			values[b.Output] = calculationValue{scalar: big.NewRat(count, 1)}
+			if len(b.ExtraOutputs) == 2 {
+				var inherited, distance int64
+				if kind == 0 {
+					value, _ := operand(b.CurrentEnchant, inputs)
+					isEffect, _ := operand(b.IsEffect, inputs)
+					targetLevel, _ := operand(b.TargetLevel, inputs)
+					inherited = int64(value)
+					if isEffect == 1 && targetLevel >= 301 {
+						inherited = int64(value) * 70 / 100
+					}
+					successes, _ := operand(b.CurrentSuccesses, inputs)
+					total, _ := operand(b.EnchantTotal, inputs)
+					threshold := 19.0
+					if successes > 1 {
+						threshold = 25 + (successes-2)*6
+					}
+					if threshold > total {
+						distance = int64(threshold - total)
+					}
+				} else {
+					stage, _ := operand(b.EnhancementStage, inputs)
+					inherited = int64(stage)
+				}
+				values[b.ExtraOutputs[0]] = calculationValue{scalar: big.NewRat(inherited, 1)}
+				values[b.ExtraOutputs[1]] = calculationValue{scalar: big.NewRat(distance, 1)}
+			}
 		case "declared_calculation":
 			if len(m.ParameterRefs) > 1 {
 				return nil, nil, fail
@@ -1361,6 +1425,62 @@ func (e *CalculationEngine) calculateRule(rule calculationRule, inputs map[strin
 					}
 					set(13, ownBand(bandValues))
 				}
+				expectedFor := func(stageValue int) *big.Rat {
+					if fixedRaw, hasFixed := fixedByStage[strconv.Itoa(stageValue)]; hasFixed {
+						fixed, err := rational(fixedRaw)
+						if err != nil {
+							return new(big.Rat)
+						}
+						return apply(fixed)
+					}
+					bands, okB := bandsByStage[strconv.Itoa(stageValue)].([]any)
+					if !okB {
+						return new(big.Rat)
+					}
+					expected := new(big.Rat)
+					for _, raw := range bands {
+						band, ok := raw.([]any)
+						if !ok || len(band) != 3 {
+							continue
+						}
+						prob, e1 := rational(band[0])
+						lo, e2 := rational(band[1])
+						hi, e3 := rational(band[2])
+						if e1 != nil || e2 != nil || e3 != nil {
+							continue
+						}
+						loInt := new(big.Rat).Mul(lo, big.NewRat(5, 1)).Num().Int64()
+						hiInt := new(big.Rat).Mul(hi, big.NewRat(5, 1)).Num().Int64()
+						sum := new(big.Rat)
+						for k := loInt; k <= hiInt; k++ {
+							sum.Add(sum, apply(big.NewRat(k, 5)))
+						}
+						mean := new(big.Rat).Mul(sum, big.NewRat(1, hiInt-loInt+1))
+						expected.Add(expected, new(big.Rat).Mul(prob, mean))
+					}
+					return expected
+				}
+				expected := expectedFor(int(stage))
+				hitsValue := 1.0
+				if v, err := num("hits"); err == nil {
+					hitsValue = v
+				}
+				if hitsValue < 1 {
+					hitsValue = 1
+				}
+				link := big.NewRat(1, 1)
+				if v, err := inp("soul_link_percent"); err == nil {
+					link.Add(link, new(big.Rat).Mul(v, big.NewRat(1, 100)))
+				}
+				totalExpected := new(big.Rat).Mul(expected, link)
+				set(14, floorRat(new(big.Rat).Quo(totalExpected, big.NewRat(int64(hitsValue), 1))))
+				set(15, totalExpected)
+				nextExpected := expected
+				if stage < 15 {
+					nextExpected = expectedFor(int(stage) + 1)
+				}
+				set(16, nextExpected)
+				set(17, new(big.Rat).Sub(nextExpected, expected))
 			case "one_kill":
 				mode, err := num("mode")
 				if err != nil {
@@ -1447,6 +1567,12 @@ func (e *CalculationEngine) calculateRule(rule calculationRule, inputs map[strin
 				total := points + bonus
 				set(0, new(big.Rat).SetInt64(int64(total)))
 				set(1, new(big.Rat).SetInt64(int64(total-allocated)))
+				set(2, new(big.Rat).SetInt64(int64(points)))
+				over := allocated - total
+				if over < 0 {
+					over = 0
+				}
+				set(3, new(big.Rat).SetInt64(int64(over)))
 			case "hammer_reroll":
 				current, err := num("current_value")
 				bands, ok := b.Table["bands"].(map[string]any)
@@ -1713,6 +1839,18 @@ func (e *CalculationEngine) calculateRule(rule calculationRule, inputs map[strin
 				set(19, big.NewRat(int64(second.feasible), 1))
 				set(20, big.NewRat(int64(second.truncated), 1))
 				set(21, big.NewRat(int64(second.lastMinGain), 1))
+				bianuTotal := new(big.Rat).Add(bianuSeed, scrollCost)
+				etaTotal := new(big.Rat)
+				if etaAvailable == 1 {
+					etaTotal.Add(etaSeed, scrollCost)
+				}
+				set(22, bianuTotal)
+				set(23, etaTotal)
+				if recommended == 2 {
+					set(24, etaTotal)
+				} else {
+					set(24, bianuTotal)
+				}
 			case "equipment_materials":
 				if len(m.ParameterRefs) != 1 {
 					return nil, nil, fail
