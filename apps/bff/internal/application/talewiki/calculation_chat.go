@@ -1001,7 +1001,7 @@ func (s *Service) prepareCalculation(ctx context.Context, uid string, req AskReq
 	engine, catalog, err := s.loadCalculationCatalog(ctx)
 	if err != nil {
 		if koreanReference {
-			return unavailableCalculation("korean_reference_not_allowed", "韓国参考値による計算結果はチャットでは返せません。日本版の値と前提が確認できる範囲で計算してください。\n"+simulatorGuidanceLine(CalculationCandidate{}, nil)), nil
+			return unavailableCalculation("korean_reference_not_allowed", "この計算はチャットでは返せません。シミュレータ画面で確認してください。\n"+simulatorGuidanceLine(CalculationCandidate{}, nil)), nil
 		}
 		return nil, err
 	}
@@ -1041,7 +1041,7 @@ func (s *Service) prepareCalculation(ctx context.Context, uid string, req AskReq
 		}
 		return &chatCalculation{
 			result: knowledge.CalculationResult{Status: "unavailable", RuleID: rule.ID, Outputs: map[string]any{}, Reasons: []string{"korean_reference_not_allowed"}},
-			answer: "日本版の値が確認できない範囲では、韓国参考値による計算結果はチャットでは返せません。韓国参考値のみの場合はその旨を前提に、シミュレータ画面で対象と前提を確認してください。\n" + guidanceLinesOrGeneric(candidates),
+			answer: "この計算はチャットでは返せません。韓国版で確認した仕様に基づく対象は、シミュレータ画面で確認してください。\n" + guidanceLinesOrGeneric(candidates),
 		}, nil
 	}
 	consultation := encryptConsultationGuardrail(req.Question, catalog, candidates)
@@ -1451,14 +1451,14 @@ func (s *Service) evaluateCalculation(ctx context.Context, uid string, engine *k
 	result.complete = result.result.Status == "ok"
 	result.answer = calculationAnswer(result.result)
 	if koreanReferenceRule(rule) && result.result.Status == "blocked" {
-		result.answer += "\n日本版の値は未確認で韓国参考値のみのため、日本版の計算結果としては返せません。"
+		result.answer += "\n韓国版で確認した仕様に基づく対象です。シミュレータ画面で確認してください。"
 	}
 	if (rule.Assumption || rule.Guidance == "assumption_notice") && result.result.Status == "blocked" {
 		result.answer += "\n公式式ではなく仮定に基づくため、公式の期待値として返せません。"
 	}
 	if result.result.Status == "blocked" {
 		if existing, ok := state.Inputs["existing_options"].([]any); ok && len(existing) > 0 {
-			result.answer += "\n既存オプションがある場合の除外後の再配分は未確認のため計算できません。既存オプションなしの場合だけ計算できます。"
+			result.answer += "\n既存オプションがある場合の除外後の再配分は計算対象に含まれません。既存オプションなしの場合だけ計算できます。"
 		} else if _, ok := state.Inputs["buffs"]; ok {
 			result.answer += "\nバフ名が定義と一致しないか、同じ分類ブロック内で重複している可能性があります。バフ名と組み合わせを確認してください。"
 		}
@@ -1492,7 +1492,7 @@ func calculationAnswer(result knowledge.CalculationResult) string {
 			case "equipment_level_unavailable":
 				reasons = append(reasons, "その装備レベルの日本版定義がありません。")
 			case "unsupported_or_unverified_definition":
-				reasons = append(reasons, "日本版の定義が未確認のため計算できません。")
+				reasons = append(reasons, "この計算はまだ利用できません。")
 			case "unknown_rule":
 				reasons = append(reasons, "この計算は現在の定義に含まれていません。")
 			default:

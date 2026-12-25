@@ -230,7 +230,7 @@ export function resultReasonLines(rule: SimulatorRule, result: CalculationResult
     equipment_level_unavailable: "その装備レベルの日本版定義がありません。",
     invalid_input: "入力値が計算定義の範囲外です。",
     unknown_rule: "この計算は現在の定義に含まれていません。",
-    unsupported_or_unverified_definition: "日本版の定義が未確認のため計算できません。",
+    unsupported_or_unverified_definition: "この計算はまだ利用できません。",
     random_trials_not_supported: "この計算は確率を導出できないため、乱数試行の対象外です。",
   };
   return result.reasons.map((reason) => labels[reason] ?? reason);

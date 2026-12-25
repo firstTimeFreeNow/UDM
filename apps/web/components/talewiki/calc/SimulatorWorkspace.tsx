@@ -244,7 +244,7 @@ export default function SimulatorWorkspace() {
 
               {blocked ? (
                 <div className={styles.notice} role="status">
-                  <p>日本版の値が未確認のため計算できません。</p>
+                  <p>この計算はまだ利用できません。</p>
                   <ul>
                     {rule.blockedReasons.map((reason) => <li key={reason}>{reason}</li>)}
                   </ul>
@@ -331,7 +331,7 @@ export default function SimulatorWorkspace() {
                 <section className={styles.result} aria-label="乱数試行">
                   <h3>乱数試行</h3>
                   <p>
-                    日本版の値のみで試行します。韓国参考値モードはなく、韓国参考値は理論値の計算にも乱数試行にも使いません。
+                    確認済みの値のみで試行します。
                   </p>
                   <p className={styles.meta}>
                     試行結果は確率そのものではありません。成功回数は試行ごとにばらつくため、理論値と並べて確認してください。
@@ -422,7 +422,7 @@ export default function SimulatorWorkspace() {
                         </dl>
                         <p className={styles.meta}>
                           上の成功回数はこの種での試行結果であり、確率そのものではありません。
-                          日本版のみ（韓国参考値モードなし）。計算定義の版 {trialResult.version}
+                          確認済みの値のみ。計算定義の版 {trialResult.version}
                         </p>
                       </div>
                     ) : (
