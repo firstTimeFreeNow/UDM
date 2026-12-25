@@ -1499,6 +1499,23 @@
       "input": "calculation_kind",
       "equals": 1
      }
+    },
+    {
+     "name": "combat_buffs",
+     "label": "能力値バフ名（読点区切り、なしは空）",
+     "type": "string",
+     "unit": "buff",
+     "range": {
+      "min": null,
+      "max": null
+     },
+     "required": false,
+     "default": null,
+     "repeated": true,
+     "required_when": {
+      "input": "calculation_kind",
+      "equals": 1
+     }
     }
    ],
    "outputs": [
@@ -1536,7 +1553,9 @@
    "methods": [
     {
      "type": "declared_calculation",
-     "parameter_refs": [],
+     "parameter_refs": [
+      "jp:combat-buffs"
+     ],
      "formula_refs": [],
      "bindings": {
       "formula": "damage_estimate",
@@ -1553,7 +1572,8 @@
        "element_difference": "input:element_difference",
        "combo": "input:combo",
        "other_multiplier_percent": "input:other_multiplier_percent",
-       "weapon_additional_total": "input:weapon_additional_total"
+       "weapon_additional_total": "input:weapon_additional_total",
+       "combat_buffs": "input:combat_buffs"
       },
       "outputs": [
        "coefficient_percent",
@@ -1568,7 +1588,7 @@
     {
      "id": "declared_definition",
      "status": "required",
-     "description": "係数（%）＝威力（%）×クリティカル倍率（%）÷100。打撃回数は含まない。与ダメージは概算で、攻撃力A・対象防御力C・実効係数・属性・コンボ・その他の倍率合計から1段と総量を求め、武器強化追加ダメージは段数で割って切り捨てて加える。計算順序は確定していないため概算として表示する。",
+     "description": "係数（%）＝威力（%）×クリティカル倍率（%）÷100。打撃回数は含まない。与ダメージは概算で、攻撃力A・対象防御力C・実効係数・属性・コンボ・その他の倍率合計から1段と総量を求め、武器強化追加ダメージは段数で割って切り捨てて加える。能力値バフを指定すると、公式バフカテゴリーの限度で切り捨てた攻撃ダメージ合計と最終ダメージを倍率へ反映する。計算順序は確定していないため概算として表示する。",
      "condition": {
       "type": "definition"
      }
@@ -1576,9 +1596,9 @@
    ],
    "status": "ready",
    "blocked_reasons": [],
-   "confidence": "inferred",
+   "confidence": "observed",
    "assumption": false,
-   "scope": "係数（%）＝威力（%）×クリティカル倍率（%）÷100。打撃回数は含まない。与ダメージは概算で、攻撃力A・対象防御力C・実効係数・属性・コンボ・その他の倍率合計から1段と総量を求め、武器強化追加ダメージは段数で割って切り捨てて加える。計算順序は確定していないため概算として表示する。",
+   "scope": "係数（%）＝威力（%）×クリティカル倍率（%）÷100。打撃回数は含まない。与ダメージは概算で、攻撃力A・対象防御力C・実効係数・属性・コンボ・その他の倍率合計から1段と総量を求め、武器強化追加ダメージは段数で割って切り捨てて加える。能力値バフを指定すると、公式バフカテゴリーの限度で切り捨てた攻撃ダメージ合計と最終ダメージを倍率へ反映する。計算順序は確定していないため概算として表示する。",
    "source": [
     {
      "type": "external",
@@ -1795,6 +1815,36 @@
       "input": "mode",
       "equals": 1
      }
+    },
+    {
+     "name": "use_combat_buffs",
+     "label": "能力値バフ指定（0=なし、1=あり）",
+     "type": "integer",
+     "unit": "mode",
+     "range": {
+      "min": 0,
+      "max": 1
+     },
+     "required": true,
+     "default": null,
+     "repeated": false
+    },
+    {
+     "name": "combat_buffs",
+     "label": "能力値バフ名（読点区切り）",
+     "type": "string",
+     "unit": "buff",
+     "range": {
+      "min": null,
+      "max": null
+     },
+     "required": false,
+     "default": null,
+     "repeated": true,
+     "required_when": {
+      "input": "use_combat_buffs",
+      "equals": 1
+     }
     }
    ],
    "outputs": [
@@ -1832,7 +1882,9 @@
    "methods": [
     {
      "type": "declared_calculation",
-     "parameter_refs": [],
+     "parameter_refs": [
+      "jp:combat-buffs-onekill"
+     ],
      "formula_refs": [],
      "bindings": {
       "formula": "one_kill",
@@ -1843,7 +1895,9 @@
        "weapon_additional": "input:weapon_additional",
        "correction_percent": "input:correction_percent",
        "eta_cap_per_hit": "input:eta_cap_per_hit",
-       "measured_per_hit": "input:measured_per_hit"
+       "measured_per_hit": "input:measured_per_hit",
+       "use_combat_buffs": "input:use_combat_buffs",
+       "combat_buffs": "input:combat_buffs"
       },
       "outputs": [
        "total_damage",
@@ -1858,7 +1912,7 @@
     {
      "id": "declared_definition",
      "status": "required",
-     "description": "TWCPages参照版の仕様を参照したモデル（コード複製なし）。基礎値＝1段×段数＋武器強化追加ダメージ、補正率合計を掛けて切り捨て加算し敵HPと比較する。全段上限仮定は条件付き試算であり命中保証や装備一式からの自動算出ではない。エタ上限値は入力で与える。韓国版で確認した仕様に基づく。",
+     "description": "TWCPages参照版の仕様を参照したモデル（コード複製なし）。基礎値＝1段×段数＋武器強化追加ダメージ、補正率合計を掛けて切り捨て加算し敵HPと比較する。全段上限仮定は条件付き試算であり命中保証や装備一式からの自動算出ではない。エタ上限値は入力で与える。韓国版で確認した仕様に基づく。能力値バフを指定すると、公式バフカテゴリーの限度で切り捨てた攻撃ダメージと最終ダメージを補正率へ加える。",
      "condition": {
       "type": "definition"
      }
@@ -1866,9 +1920,9 @@
    ],
    "status": "ready",
    "blocked_reasons": [],
-   "confidence": "inferred",
+   "confidence": "observed",
    "assumption": false,
-   "scope": "TWCPages参照版の仕様を参照したモデル（コード複製なし）。基礎値＝1段×段数＋武器強化追加ダメージ、補正率合計を掛けて切り捨て加算し敵HPと比較する。全段上限仮定は条件付き試算であり命中保証や装備一式からの自動算出ではない。エタ上限値は入力で与える。韓国版で確認した仕様に基づく。",
+   "scope": "TWCPages参照版の仕様を参照したモデル（コード複製なし）。基礎値＝1段×段数＋武器強化追加ダメージ、補正率合計を掛けて切り捨て加算し敵HPと比較する。全段上限仮定は条件付き試算であり命中保証や装備一式からの自動算出ではない。エタ上限値は入力で与える。韓国版で確認した仕様に基づく。能力値バフを指定すると、公式バフカテゴリーの限度で切り捨てた攻撃ダメージと最終ダメージを補正率へ加える。",
    "source": [
     {
      "type": "external",

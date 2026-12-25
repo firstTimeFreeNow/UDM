@@ -291,6 +291,36 @@ export function createCalculationEngine(document: CalculationDocument): Calculat
           const inp = (key: string) => rational(resolve(bound[key], inputs));
           const num = (key: string) => resolve(bound[key], inputs);
           const set = (i: number, v: Rational) => outputs.set(names[i], v);
+          const combatBuffs = (): {attack: number; final: number} => {
+            const selected = inputs.combat_buffs as string[] | undefined;
+            if (!selected || !selected.length) return {attack: 0, final: 0};
+            const parameter = parameters.get(method.parameter_refs[0]);
+            const categories = parameter?.values.categories as {category: string; cap_percent: number | null; buffs: {name: string; add_percent: number; exclusive_group?: string}[]}[] | undefined;
+            if (!categories) throw Error("combat_buffs_unresolved");
+            const sums = new Map<string, number>(), usedGroups = new Set<string>(), seen = new Set<string>();
+            for (const name of selected) {
+              if (seen.has(name)) throw Error("buff_conflict_or_unknown");
+              seen.add(name);
+              const found = categories.flatMap(c => c.buffs.filter(b => b.name === name).map(b => ({category: c, buff: b})));
+              if (found.length !== 1) throw Error("buff_conflict_or_unknown");
+              const {category, buff} = found[0];
+              for (const letter of buff.exclusive_group || "") {
+                const key = category.category + ":" + letter;
+                if (usedGroups.has(key)) throw Error("buff_conflict_or_unknown");
+                usedGroups.add(key);
+              }
+              if (!Number.isSafeInteger(buff.add_percent) || buff.add_percent < 0) throw Error("invalid_buff_percent");
+              sums.set(category.category, (sums.get(category.category) || 0) + buff.add_percent);
+            }
+            let attack = 0, final = 0;
+            for (const category of categories) {
+              const capped = Math.min(sums.get(category.category) || 0, category.cap_percent ?? Number.MAX_SAFE_INTEGER);
+              if (category.category.startsWith("attack_")) attack += capped;
+              else if (category.category === "final_damage") final += capped;
+              else if (sums.has(category.category)) throw Error("buff_not_damage");
+            }
+            return {attack, final};
+          };
           if (formula === "damage_coefficient" || formula === "damage_estimate") {
             set(0, mul(mul(inp("power_percent"), inp("critical_percent")), [ONE, BigInt(100)]));
             if (formula === "damage_estimate" && num("calculation_kind") === 1) {
@@ -302,7 +332,8 @@ export function createCalculationEngine(document: CalculationDocument): Calculat
               const hMul: Rational = num("combo") === 1 ? [BigInt(115), BigInt(100)] : [ONE, ONE];
               const base = Math.max(num("attack_power") - num("defense"), 0);
               let per: Rational = [BigInt(base), ONE];
-              for (const m of [d, f, iMul, hMul, mul(inp("other_multiplier_percent"), [ONE, BigInt(100)])]) per = mul(per, m);
+              const buff = combatBuffs();
+              for (const m of [d, f, iMul, hMul, mul(inp("other_multiplier_percent"), [ONE, BigInt(100)]), [BigInt(100 + buff.attack), BigInt(100)] as Rational, [BigInt(100 + buff.final), BigInt(100)] as Rational]) per = mul(per, m);
               const perHit = floorRat(per);
               const hits = num("hits");
               const total = add(mul(perHit, [BigInt(hits), ONE]), [BigInt(Math.floor(num("weapon_additional_total") / hits) * hits), ONE]);
@@ -325,7 +356,10 @@ export function createCalculationEngine(document: CalculationDocument): Calculat
           } else if (formula === "one_kill") {
             const perHit = num("mode") === 0 ? inp("eta_cap_per_hit") : inp("measured_per_hit");
             const base = add(mul(perHit, inp("hits")), inp("weapon_additional"));
-            const total = add(base, floorRat(mul(base, mul(inp("correction_percent"), [ONE, BigInt(100)]))));
+            const buff = num("use_combat_buffs") === 1 ? combatBuffs() : {attack: 0, final: 0};
+            const buffPercent: Rational = [BigInt((100 + buff.attack) * (100 + buff.final) - 10000), BigInt(100)];
+            const correction = add(inp("correction_percent"), buffPercent);
+            const total = add(base, floorRat(mul(base, mul(correction, [ONE, BigInt(100)]))));
             set(0, total);
             set(1, total[0] * rational(num("enemy_hp"))[1] >= rational(num("enemy_hp"))[0] * total[1] ? [ONE, ONE] : [ZERO, ONE]);
             const required = add(inp("enemy_hp"), mul(inp("weapon_additional"), [-ONE, ONE]));

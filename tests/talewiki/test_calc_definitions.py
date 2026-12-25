@@ -29,7 +29,7 @@ class CalculationDefinitionsTest(unittest.TestCase):
         self.assertEqual(fixture(), self.document)
         payload = validate_document(self.document)
         self.assertEqual(len(payload['rules']), 20)
-        self.assertEqual(len(payload['parameter_sets']), 12)
+        self.assertEqual(len(payload['parameter_sets']), 14)
         self.assertTrue(all(p['region'] == 'jp' for p in payload['parameter_sets']))
         self.assertNotIn('シエナ気運', canonical_json(self.document))
         self.assertNotIn('forbidden_names', self.document['payload'])

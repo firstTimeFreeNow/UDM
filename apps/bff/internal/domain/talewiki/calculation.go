@@ -977,6 +977,79 @@ func (e *CalculationEngine) calculateRule(rule calculationRule, inputs map[strin
 				return new(big.Rat).SetInt(i)
 			}
 			set := func(i int, q *big.Rat) { values[b.Outputs[i]] = calculationValue{scalar: q} }
+			combatBuffs := func() (int64, int64, bool) {
+				rawSelected, _ := inputs["combat_buffs"].([]any)
+				if len(rawSelected) == 0 {
+					return 0, 0, true
+				}
+				if len(m.ParameterRefs) != 1 {
+					return 0, 0, false
+				}
+				categories, ok := e.parameters[m.ParameterRefs[0]].Values["categories"].([]any)
+				if !ok {
+					return 0, 0, false
+				}
+				sums := map[string]int64{}
+				usedGroups := map[string]bool{}
+				seen := map[string]bool{}
+				for _, rawName := range rawSelected {
+					name, ok := rawName.(string)
+					if !ok || seen[name] {
+						return 0, 0, false
+					}
+					seen[name] = true
+					found := 0
+					for _, rawCategory := range categories {
+						category, ok := rawCategory.(map[string]any)
+						if !ok {
+							return 0, 0, false
+						}
+						buffs, _ := category["buffs"].([]any)
+						for _, rawBuff := range buffs {
+							buff, ok := rawBuff.(map[string]any)
+							if !ok || buff["name"] != name {
+								continue
+							}
+							found++
+							group, _ := buff["exclusive_group"].(string)
+							for _, letter := range group {
+								key, _ := category["category"].(string)
+								key += ":" + string(letter)
+								if usedGroups[key] {
+									return 0, 0, false
+								}
+								usedGroups[key] = true
+							}
+							add, err := number(buff["add_percent"])
+							if err != nil || add < 0 || add != float64(int64(add)) {
+								return 0, 0, false
+							}
+							categoryName, _ := category["category"].(string)
+							sums[categoryName] += int64(add)
+						}
+					}
+					if found != 1 {
+						return 0, 0, false
+					}
+				}
+				var attack, final int64
+				for _, rawCategory := range categories {
+					category, _ := rawCategory.(map[string]any)
+					name, _ := category["category"].(string)
+					capped := sums[name]
+					if capValue, err := number(category["cap_percent"]); err == nil && capped > int64(capValue) {
+						capped = int64(capValue)
+					}
+					if strings.HasPrefix(name, "attack_") {
+						attack += capped
+					} else if name == "final_damage" {
+						final += capped
+					} else if _, present := sums[name]; present {
+						return 0, 0, false
+					}
+				}
+				return attack, final, true
+			}
 			switch b.Formula {
 			case "damage_coefficient", "damage_estimate":
 				power, err1 := inp("power_percent")
@@ -1022,7 +1095,11 @@ func (e *CalculationEngine) calculateRule(rule calculationRule, inputs map[strin
 						base = 0
 					}
 					per := big.NewRat(int64(base), 1)
-					for _, m := range []*big.Rat{d, f, big.NewRat(int64(100000+elem*625), 100000), new(big.Rat).Mul(other, big.NewRat(1, 100))} {
+					buffAttack, buffFinal, buffOK := combatBuffs()
+					if !buffOK {
+						return nil, nil, fail
+					}
+					for _, m := range []*big.Rat{d, f, big.NewRat(int64(100000+elem*625), 100000), new(big.Rat).Mul(other, big.NewRat(1, 100)), big.NewRat(100+buffAttack, 100), big.NewRat(100+buffFinal, 100)} {
 						per.Mul(per, m)
 					}
 					if combo == 1 {
@@ -1101,6 +1178,17 @@ func (e *CalculationEngine) calculateRule(rule calculationRule, inputs map[strin
 				enemyHP, e5 := inp("enemy_hp")
 				if e1 != nil || e2 != nil || e3 != nil || e4 != nil || e5 != nil {
 					return nil, nil, fail
+				}
+				useBuffs, e6 := num("use_combat_buffs")
+				if e6 != nil {
+					return nil, nil, fail
+				}
+				if useBuffs == 1 {
+					buffAttack, buffFinal, buffOK := combatBuffs()
+					if !buffOK {
+						return nil, nil, fail
+					}
+					correctionPct = new(big.Rat).Add(correctionPct, big.NewRat((100+buffAttack)*(100+buffFinal)-10000, 100))
 				}
 				base := new(big.Rat).Add(new(big.Rat).Mul(perHit, hits), weapon)
 				total := new(big.Rat).Add(base, floorRat(new(big.Rat).Mul(base, new(big.Rat).Mul(correctionPct, big.NewRat(1, 100)))))

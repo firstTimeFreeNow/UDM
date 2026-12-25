@@ -1973,7 +1973,8 @@
     "hits": 3,
     "weapon_additional": 500,
     "correction_percent": 10,
-    "measured_per_hit": 1000
+    "measured_per_hit": 1000,
+    "use_combat_buffs": 0
    },
    "status": "ok",
    "outputs": {
@@ -1991,7 +1992,8 @@
     "hits": 2,
     "weapon_additional": 0,
     "correction_percent": 0,
-    "eta_cap_per_hit": 2000
+    "eta_cap_per_hit": 2000,
+    "use_combat_buffs": 0
    },
    "status": "ok",
    "outputs": {
@@ -2280,7 +2282,8 @@
     "element_difference": 0,
     "combo": 0,
     "other_multiplier_percent": 100,
-    "weapon_additional_total": 0
+    "weapon_additional_total": 0,
+    "combat_buffs": []
    },
    "status": "ok",
    "outputs": {
@@ -2305,7 +2308,8 @@
     "element_difference": 40,
     "combo": 1,
     "other_multiplier_percent": 100,
-    "weapon_additional_total": 100000
+    "weapon_additional_total": 100000,
+    "combat_buffs": []
    },
    "status": "ok",
    "outputs": {
@@ -2330,7 +2334,8 @@
     "element_difference": 0,
     "combo": 0,
     "other_multiplier_percent": 100,
-    "weapon_additional_total": 0
+    "weapon_additional_total": 0,
+    "combat_buffs": []
    },
    "status": "ok",
    "outputs": {
@@ -2567,6 +2572,123 @@
     "feasible": "0",
     "truncated_amount": "2",
     "last_enchant_min_gain": "10"
+   }
+  },
+  {
+   "id": "damage-combat-buffs",
+   "rule_id": "calculator:damage",
+   "inputs": {
+    "calculation_kind": 1,
+    "power_percent": 150,
+    "critical_percent": 100,
+    "attack_power": 10000,
+    "defense": 2000,
+    "hits": 10,
+    "skill_increase_percent": 0,
+    "skill_fixed_percent": 0,
+    "critical_increase_percent": 0,
+    "element_difference": 0,
+    "combo": 0,
+    "other_multiplier_percent": 100,
+    "weapon_additional_total": 0,
+    "combat_buffs": [
+     "ユキダルマン族の特製ポーション（攻撃ダメージ）",
+     "イザベルの秘法（ダメージ）",
+     "イザベルの特選秘薬（ダメージ）",
+     "スペシャル出席チェックバフ（攻撃ダメージ）",
+     "フィーバー（攻撃ダメージ）",
+     "古代レリックの聖域ミニゲームバフ",
+     "クラブSエフェクト（攻撃力+5%）"
+    ]
+   },
+   "status": "ok",
+   "outputs": {
+    "coefficient_percent": "150.00",
+    "estimated_per_hit": "24480",
+    "estimated_total": "244800"
+   }
+  },
+  {
+   "id": "damage-combat-buffs-cap",
+   "rule_id": "calculator:damage",
+   "inputs": {
+    "calculation_kind": 1,
+    "power_percent": 150,
+    "critical_percent": 100,
+    "attack_power": 10000,
+    "defense": 2000,
+    "hits": 10,
+    "skill_increase_percent": 0,
+    "skill_fixed_percent": 0,
+    "critical_increase_percent": 0,
+    "element_difference": 0,
+    "combo": 0,
+    "other_multiplier_percent": 100,
+    "weapon_additional_total": 0,
+    "combat_buffs": [
+     "おいしいフェスティバル料理（攻撃ダメージ）",
+     "＜シルバーソード＞のクリームシチュー",
+     "ユキダルマン族の特製ポーション（攻撃ダメージ）",
+     "覚醒の秘薬",
+     "クラブ商店バフTypeP",
+     "怪力のハム",
+     "双子のお団子（攻撃ダメージ）",
+     "スペシャル出席チェックバフ（攻撃ダメージ）"
+    ]
+   },
+   "status": "ok",
+   "outputs": {
+    "coefficient_percent": "150.00",
+    "estimated_per_hit": "21600",
+    "estimated_total": "216000"
+   }
+  },
+  {
+   "id": "damage-combat-buffs-conflict",
+   "rule_id": "calculator:damage",
+   "inputs": {
+    "calculation_kind": 1,
+    "power_percent": 150,
+    "critical_percent": 100,
+    "attack_power": 10000,
+    "defense": 2000,
+    "hits": 10,
+    "skill_increase_percent": 0,
+    "skill_fixed_percent": 0,
+    "critical_increase_percent": 0,
+    "element_difference": 0,
+    "combo": 0,
+    "other_multiplier_percent": 100,
+    "weapon_additional_total": 0,
+    "combat_buffs": [
+     "ユキダルマン族の特製ポーション（攻撃ダメージ）",
+     "イルミネーション祭りのドリンク（攻撃ダメージ）"
+    ]
+   },
+   "status": "invalid_input",
+   "outputs": {}
+  },
+  {
+   "id": "onekill-combat-buffs",
+   "rule_id": "calculator:onekill",
+   "inputs": {
+    "mode": 1,
+    "enemy_hp": 5000,
+    "hits": 3,
+    "weapon_additional": 500,
+    "correction_percent": 10,
+    "measured_per_hit": 1000,
+    "use_combat_buffs": 1,
+    "combat_buffs": [
+     "ユキダルマン族の特製ポーション（攻撃ダメージ）",
+     "古代レリックの聖域ミニゲームバフ"
+    ]
+   },
+   "status": "ok",
+   "outputs": {
+    "total_damage": "5180",
+    "can_one_kill": "1",
+    "required_per_hit": "1500.00"
    }
   }
  ]
