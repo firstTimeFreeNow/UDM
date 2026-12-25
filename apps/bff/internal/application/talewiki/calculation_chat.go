@@ -94,6 +94,17 @@ type calculationCatalog struct {
 			Rows []struct {
 				Name string `json:"name"`
 			} `json:"rows"`
+			Recipes []struct {
+				Name      string `json:"name"`
+				Materials []struct {
+					Name string `json:"name"`
+				} `json:"materials"`
+			} `json:"recipes"`
+			Categories []struct {
+				Buffs []struct {
+					Name string `json:"name"`
+				} `json:"buffs"`
+			} `json:"categories"`
 			Modes map[string]json.RawMessage `json:"modes"`
 		} `json:"values"`
 	} `json:"parameter_sets"`
@@ -212,6 +223,34 @@ func (s *Service) loadCalculationCatalog(ctx context.Context) (*knowledge.Calcul
 					catalog.Rules[i].StringValues = append(catalog.Rules[i].StringValues, row.Name)
 				}
 			}
+			for _, recipe := range parameter.Values.Recipes {
+				if recipe.Name != "" {
+					catalog.Rules[i].StringValues = append(catalog.Rules[i].StringValues, recipe.Name)
+				}
+				for _, material := range recipe.Materials {
+					if material.Name != "" {
+						catalog.Rules[i].StringValues = append(catalog.Rules[i].StringValues, material.Name)
+					}
+				}
+			}
+			for _, category := range parameter.Values.Categories {
+				for _, buff := range category.Buffs {
+					if buff.Name != "" {
+						catalog.Rules[i].StringValues = append(catalog.Rules[i].StringValues, buff.Name)
+					}
+				}
+			}
+		}
+		{
+			unique := catalog.Rules[i].StringValues[:0]
+			seenValues := map[string]bool{}
+			for _, value := range catalog.Rules[i].StringValues {
+				if !seenValues[value] {
+					seenValues[value] = true
+					unique = append(unique, value)
+				}
+			}
+			catalog.Rules[i].StringValues = unique
 		}
 		seen := map[string]bool{}
 		for _, method := range catalog.Rules[i].Methods {
@@ -323,7 +362,17 @@ func calculationPort(rule CalculationCandidate, name string) *CalculationInput {
 // question or the form. The label-to-value mapping is fixed here, next to
 // the missing-input options, so neither the extractor nor the form can
 // invent a different meaning for a number.
+var enumeratedOption = regexp.MustCompile(`(?:^|[（、。])\s*(\d+)\s*=\s*([^、）]+)`)
+
 func selectorOptions(port CalculationInput) []string {
+	if matches := enumeratedOption.FindAllStringSubmatch(port.Label, -1); len(matches) >= 2 {
+		options := make([]string, 0, len(matches))
+		for _, match := range matches {
+			label := strings.TrimSpace(strings.Split(match[2], "。")[0])
+			options = append(options, label)
+		}
+		return options
+	}
 	switch port.Name {
 	case "mode":
 		return []string{"ビアヌのインクリ", "エタインクリ"}
@@ -1365,7 +1414,7 @@ func applicableCalculationInput(port CalculationInput, inputs map[string]any) bo
 // missingInputForPort uses the existing missing-input shape: selector
 // ports become a select of their fixed labels, string and repeated
 // string ports become text, and the rest stay numeric.
-func missingInputForPort(port CalculationInput) knowledge.MissingInput {
+func missingInputForPort(rule CalculationCandidate, port CalculationInput) knowledge.MissingInput {
 	unit := calculationUnitLabel(port.Unit)
 	missing := knowledge.MissingInput{ID: port.Name, Label: calculationInputLabel(port), InputType: "number", Repeated: port.Repeated}
 	if unit != "" {
@@ -1374,6 +1423,12 @@ func missingInputForPort(port CalculationInput) knowledge.MissingInput {
 	if options := selectorOptions(port); options != nil {
 		missing.InputType = "select"
 		missing.Options = options
+	} else if port.Type == "string" && len(rule.StringValues) > 0 {
+		// Declared names (recipes, materials, buffs, options) become
+		// choices so the form offers the same values the simulator does.
+		// Repeated ports render as checkboxes; single ports as a select.
+		missing.InputType = "select"
+		missing.Options = rule.StringValues
 	} else if port.Type == "string" {
 		missing.InputType = "text"
 	}
@@ -1395,7 +1450,7 @@ func (s *Service) evaluateCalculation(ctx context.Context, uid string, engine *k
 	if rule.Status == "ready" {
 		for _, port := range rule.Inputs {
 			if _, ok := state.Inputs[port.Name]; !ok && applicableCalculationInput(port, state.Inputs) {
-				result.missing = append(result.missing, missingInputForPort(port))
+				result.missing = append(result.missing, missingInputForPort(rule, port))
 			}
 		}
 	}
@@ -1403,7 +1458,7 @@ func (s *Service) evaluateCalculation(ctx context.Context, uid string, engine *k
 	if correction {
 		for _, port := range rule.Inputs {
 			if applicableCalculationInput(port, state.Inputs) {
-				result.missing = append(result.missing, missingInputForPort(port))
+				result.missing = append(result.missing, missingInputForPort(rule, port))
 			}
 		}
 	}

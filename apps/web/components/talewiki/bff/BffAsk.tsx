@@ -555,7 +555,31 @@ export default function BffAsk({ initialTurns = [], onTurnsChange, visible = tru
                 {field.label}
                 {field.unit ? `（${field.unit}）` : ""}
                 {field.required ? "（必須）" : ""}
-                {field.type === "select" && field.options ? (
+                {field.type === "select" && field.options && field.repeated ? (
+                  <span className={styles.ragMissingChoices}>
+                    {field.options.map((option) => {
+                      const selected = (formValues[field.id] ?? "")
+                        .split(/[、,\n]/).map((part) => part.trim()).includes(option);
+                      return (
+                        <label key={option} className={styles.ragMissingChoice}>
+                          <input
+                            type="checkbox"
+                            checked={selected}
+                            onChange={(event) => {
+                              const current = (formValues[field.id] ?? "")
+                                .split(/[、,\n]/).map((part) => part.trim()).filter(Boolean);
+                              const next = event.target.checked
+                                ? [...new Set([...current, option])]
+                                : current.filter((part) => part !== option);
+                              setFormValues((prev) => ({ ...prev, [field.id]: next.join("、") }));
+                            }}
+                          />
+                          {option}
+                        </label>
+                      );
+                    })}
+                  </span>
+                ) : field.type === "select" && field.options ? (
                   <select
                     id={`talewiki-bff-missing-${field.id}`}
                     className={styles.ragMissingInput}
