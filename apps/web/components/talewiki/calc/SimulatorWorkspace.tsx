@@ -55,6 +55,7 @@ export default function SimulatorWorkspace() {
   const [trialSeed, setTrialSeed] = useState("1");
   const [trialResult, setTrialResult] = useState<RandomTrialResult | null>(null);
   const [trialError, setTrialError] = useState("");
+  const [presetQuery, setPresetQuery] = useState("");
   const [lookupQuery, setLookupQuery] = useState("");
   const [lookupResults, setLookupResults] = useState<{ type: string; slug: string; title: string }[]>([]);
   const [lookupNote, setLookupNote] = useState("");
@@ -329,22 +330,48 @@ export default function SimulatorWorkspace() {
                   {rule.presets.length ? (
                     <div className={styles.field}>
                       <span>データから入れる</span>
-                      <div className={styles.choiceRow}>
-                        {rule.presets.map((preset) => (
-                          <button
-                            key={preset.label}
-                            type="button"
-                            className={styles.toggle}
-                            onClick={() => {
-                              setResult(null);
-                              setTrialResult(null);
-                              setRawInputs((current) => ({ ...current, ...preset.values }));
+                      {rule.presets.length > 20 ? (
+                        <div className={styles.choiceRow}>
+                          <input
+                            value={presetQuery}
+                            list="talewiki-presets"
+                            onChange={(event) => {
+                              setPresetQuery(event.target.value);
+                              const preset = rule.presets.find(
+                                (candidate) => candidate.label === event.target.value,
+                              );
+                              if (preset) {
+                                setResult(null);
+                                setTrialResult(null);
+                                setRawInputs((current) => ({ ...current, ...preset.values }));
+                              }
                             }}
-                          >
-                            {preset.label}
-                          </button>
-                        ))}
-                      </div>
+                            placeholder="名前で検索して選ぶ"
+                          />
+                          <datalist id="talewiki-presets">
+                            {rule.presets.map((preset) => (
+                              <option key={preset.label} value={preset.label} />
+                            ))}
+                          </datalist>
+                        </div>
+                      ) : (
+                        <div className={styles.choiceRow}>
+                          {rule.presets.map((preset) => (
+                            <button
+                              key={preset.label}
+                              type="button"
+                              className={styles.toggle}
+                              onClick={() => {
+                                setResult(null);
+                                setTrialResult(null);
+                                setRawInputs((current) => ({ ...current, ...preset.values }));
+                              }}
+                            >
+                              {preset.label}
+                            </button>
+                          ))}
+                        </div>
+                      )}
                     </div>
                   ) : null}
 

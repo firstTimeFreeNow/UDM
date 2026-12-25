@@ -19,6 +19,8 @@ export type InputChoice = {
 export type InputPreset = {
   label: string;
   values: Record<string, string>;
+  /** Discriminator appended to the label only when labels collide. */
+  detail?: string;
 };
 
 export type SimulatorPort = {
@@ -236,9 +238,46 @@ function choicesFor(
   return {};
 }
 
+const EQUIPMENT_STAT_PRESETS = [
+  { key: "S", label: "STAB", scrollStat: "0" },
+  { key: "H", label: "HACK", scrollStat: "1" },
+  { key: "I", label: "INT", scrollStat: "3" },
+  { key: "M", label: "MR", scrollStat: "4" },
+] as const;
+
 function presetsFor(ruleId: string, parameters: ParameterSet[]): InputPreset[] {
   const presets: InputPreset[] = [];
   for (const set of parameters.filter((candidate) => candidate.ruleId === ruleId)) {
+    if (set.values.type === "equipment_master" && ruleId === "calculator:encrypt") {
+      // One preset per equipment and cap stat: choosing it fills the cap,
+      // the initial value, the initial mix count, and the known fees from
+      // the shared equipment master. Unknown caps/fees are never filled.
+      for (const row of records(set.values.equipment)) {
+        const name = text(row.name);
+        const base = isRecord(row.base) ? row.base : {};
+        const caps = isRecord(row.caps) ? row.caps : {};
+        if (!name) continue;
+        for (const stat of EQUIPMENT_STAT_PRESETS) {
+          const cap = caps[stat.key];
+          if (typeof cap !== "number" || cap <= 0) continue;
+          const values: Record<string, string> = {
+            cap_value: String(cap),
+            scroll_stat: stat.scrollStat,
+            eta_eligible: row.eta === true ? "1" : "0",
+          };
+          if (typeof base[stat.key] === "number") values.current_value = String(base[stat.key]);
+          if (typeof row.mix === "number") values.mix_count = String(row.mix);
+          if (typeof row.bianuFee === "number") values.bianu_fee = String(row.bianuFee);
+          if (typeof row.etaFee === "number") values.eta_fee = String(row.etaFee);
+          presets.push({
+            label: `${name}（${stat.label}）`,
+            values,
+            detail: `${text(row.slot)}・Lv${String(row.level ?? "")}・初期${String(base[stat.key] ?? "?")}・上限${cap}・合成${String(row.mix ?? "?")}`,
+          });
+        }
+      }
+      continue;
+    }
     if (set.values.type !== "skill_stats") continue;
     const name = text(set.values.name);
     const power = text(set.values.power_percent);
@@ -253,7 +292,25 @@ function presetsFor(ruleId: string, parameters: ParameterSet[]): InputPreset[] {
     if (typeof hits === "number") values.hits = String(hits);
     presets.push({ label: name, values });
   }
-  return presets;
+  // Identical labels with identical values collapse; identical labels with
+  // different values keep their discriminator so search stays unambiguous.
+  const byLabel = new Map<string, InputPreset[]>();
+  for (const preset of presets) {
+    byLabel.set(preset.label, [...(byLabel.get(preset.label) ?? []), preset]);
+  }
+  const deduped: InputPreset[] = [];
+  for (const [label, group] of byLabel) {
+    const distinct = new Map<string, InputPreset>();
+    for (const preset of group) distinct.set(JSON.stringify(preset.values), preset);
+    if (distinct.size === 1) {
+      deduped.push([...distinct.values()][0]);
+    } else {
+      for (const preset of distinct.values()) {
+        deduped.push({ ...preset, label: preset.detail ? `${label}［${preset.detail}］` : label });
+      }
+    }
+  }
+  return deduped;
 }
 
 export function parseSimulatorCatalog(document: CalculationDocument): SimulatorCatalog {

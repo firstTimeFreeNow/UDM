@@ -142,4 +142,17 @@ class CalculationDefinitionsTest(unittest.TestCase):
                 validate_staging(manifest,0,800)
 
 
+class EquipmentMasterSyncTest(unittest.TestCase):
+    def test_planner_equipment_matches_canonical_master(self):
+        # The planner, the encrypt calculator, the simulator presets, and
+        # chat name filling must all read the same equipment values.
+        master=json.loads((ROOT/'tools/talewiki/data/calc/parameters/equipment-master.json').read_text())
+        planner=json.loads((ROOT/'apps/web/lib/talewiki/planner/equipment.json').read_text())
+        self.assertEqual(master['equipment'],planner)
+        self.assertGreater(len(planner),0)
+        sets=json.loads((ROOT/'tools/talewiki/data/calc/parameters/sets.json').read_text())
+        entry=next(s for s in sets['parameter_sets'] if s['id']=='jp:equipment-master')
+        self.assertEqual(entry['values']['equipment'],planner)
+
+
 if __name__=='__main__':unittest.main()

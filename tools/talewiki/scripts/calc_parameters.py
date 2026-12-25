@@ -264,6 +264,14 @@ def extract_values(spec, data_dir, root_dir):
         return {"type": kind, "recipes": document["recipes"],
                 "coverage": document["coverage"],
                 "failure_behavior": "not_applicable"}
+    if kind == "equipment_master":
+        # Canonical equipment master shared by the equipment planner, the
+        # encrypt calculator, the simulator presets, and chat name filling.
+        # Unknown caps/fees stay null; they are never inferred here.
+        document = json.loads(text)
+        return {"type": kind, "coverage": document["coverage"],
+                "equipment": document["equipment"],
+                "failure_behavior": "not_applicable"}
     if kind == "combat_buffs":
         # Combat buff categories: official buff-category limits with
         # Tale Wiki status-page buff values (observed 2026-12-25).
@@ -421,6 +429,34 @@ def validate_values(spec):
                         or not material["name"] or type(material["quantity"]) is not int \
                         or material["quantity"] <= 0:
                     raise ValueError("calc parameters: invalid equipment material")
+    if values["type"] == "equipment_master":
+        equipment = values.get("equipment")
+        if not isinstance(equipment, list) or not equipment or not values.get("coverage"):
+            raise ValueError("calc parameters: invalid equipment master")
+        ids = set()
+        for row in equipment:
+            if not isinstance(row, dict) or set(row) != {
+                    "id", "name", "slot", "level", "characters", "base", "caps",
+                    "mix", "bianuFee", "etaFee", "eta", "upgradable", "source"} \
+                    or not row["id"] or row["id"] in ids or not row["name"] \
+                    or row["slot"] not in ("weapon", "armor", "head", "face", "body",
+                                           "sub", "hand", "feet", "effect", "artifact") \
+                    or type(row["level"]) is not int or row["level"] <= 0 \
+                    or type(row["mix"]) is not int or not 1 <= row["mix"] <= 4 \
+                    or not isinstance(row["characters"], list) \
+                    or not isinstance(row["eta"], bool) \
+                    or not isinstance(row["upgradable"], bool):
+                raise ValueError("calc parameters: invalid equipment master row")
+            ids.add(row["id"])
+            for field in ("base", "caps"):
+                stats = row[field]
+                if not isinstance(stats, dict) or set(stats) != {"S", "H", "I", "M"} \
+                        or any(v is not None and (type(v) is not int or v < 0)
+                               for v in stats.values()):
+                    raise ValueError("calc parameters: invalid equipment master stats")
+            for field in ("bianuFee", "etaFee"):
+                if row[field] is not None and (type(row[field]) is not int or row[field] < 0):
+                    raise ValueError("calc parameters: invalid equipment master fee")
     if values["type"] in ("siena_amplification", "equipment_enhancement", "eta_growth"):
         steps = [(r["from"], r["to"]) for r in values["rows"]]
         if not steps or any(b != a + 1 for a, b in steps) \
