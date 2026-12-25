@@ -39,7 +39,7 @@ CRAWL_SHA256 = "44b7ae115c52295a941005df53d4abfd1c6741e03203efebfa2ddd8c004da191
 APPLY_ORDER = [
     "validate_calc_registry", "validate_calc_parameters", "validate_calc_rules", "validate_calc_vectors",
     "apply_kanjo_wave", "apply_encrypt_probability", "apply_entity_sections",
-    "apply_missing_items", "apply_missing_other_types",
+    "apply_missing_items", "apply_kanjo_entities", "apply_missing_other_types",
     "apply_abbreviations_context", "apply_context_reinforcement",
     "apply_causal_events", "apply_accuracy_audit",
     "apply_knowledge_depth_audit", "apply_pixelwatch_answers",
