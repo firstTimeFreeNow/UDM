@@ -1234,7 +1234,7 @@ func (e *CalculationEngine) calculateRule(rule calculationRule, inputs map[strin
 				price, e9 := inp("scroll_price")
 				currentKind, e10 := num("current_scroll_kind")
 				mixMax := 4.0 // 合成回数上限はどの装備でも4で固定
-				if err != nil || e1 != nil || e2 != nil || e3 != nil || e4 != nil || e5 != nil || e6 != nil || e7 != nil || e8 != nil || e9 != nil || e10 != nil || target > capValue || currentKind < 0 || currentKind > 5 || mix < 1 || mix > mixMax {
+				if err != nil || e1 != nil || e2 != nil || e3 != nil || e4 != nil || e5 != nil || e6 != nil || e7 != nil || e8 != nil || e9 != nil || e10 != nil || current > capValue || currentKind < 0 || currentKind > 5 || mix < 1 || mix > mixMax {
 					return nil, nil, fail
 				}
 				plan := func(enchants int) (needed, used, finalMix, reached int) {
@@ -1251,10 +1251,14 @@ func (e *CalculationEngine) calculateRule(rule calculationRule, inputs map[strin
 					reached = int(math.Min(capValue, current+float64(enchants)*gain))
 					return
 				}
+				effectiveTarget := target
+				if effectiveTarget > capValue {
+					effectiveTarget = capValue
+				}
 				enchants := 0
 				for {
 					_, _, _, reachedNow := plan(enchants)
-					if reachedNow >= int(target) || enchants >= 1000 {
+					if reachedNow >= int(effectiveTarget) || enchants >= 1000 {
 						break
 					}
 					enchants++
@@ -1337,6 +1341,19 @@ func (e *CalculationEngine) calculateRule(rule calculationRule, inputs map[strin
 				set(12, seedDiff)
 				set(13, big.NewRat(int64(finalMix), 1))
 				set(14, big.NewRat(int64(feasible), 1))
+				truncated := int(current) + enchants*int(gain) - int(capValue)
+				if truncated < 0 {
+					truncated = 0
+				}
+				lastMinGain := 0
+				if enchants > 0 {
+					lastMinGain = int(effectiveTarget) - (int(current) + (enchants-1)*int(gain))
+					if lastMinGain < 0 {
+						lastMinGain = 0
+					}
+				}
+				set(15, big.NewRat(int64(truncated), 1))
+				set(16, big.NewRat(int64(lastMinGain), 1))
 			case "equipment_materials":
 				if len(m.ParameterRefs) != 1 {
 					return nil, nil, fail

@@ -367,7 +367,8 @@ export function createCalculationEngine(document: CalculationDocument): Calculat
             const [gain, rateText, consumable] = scroll;
             const currentKind = num("current_scroll_kind");
             const current = num("current_value"), target = num("target_value"), cap = num("cap_value");
-            if (target > cap) throw Error("target_over_cap");
+            if (current > cap) throw Error("current_over_cap");
+            const effectiveTarget = Math.min(target, cap); // 目標が装備の強化上限値を超える場合は上限到達までを出し、到達不可とする
             const mixMax = 4; // 合成回数上限はどの装備でも4で固定
             if (num("mix_count") < 1 || num("mix_count") > mixMax) throw Error("invalid_mix_count");
             const plan = (enchants: number) => {
@@ -380,7 +381,7 @@ export function createCalculationEngine(document: CalculationDocument): Calculat
               return {needed, used: needed, finalMix: mix, reached};
             };
             let enchants = 0;
-            while (plan(enchants).reached < target && enchants < 1000) {
+            while (plan(enchants).reached < effectiveTarget && enchants < 1000) {
               enchants++;
               if (plan(enchants).reached >= cap) break;
             }
@@ -407,6 +408,9 @@ export function createCalculationEngine(document: CalculationDocument): Calculat
             set(7, [BigInt(etaAvailable), ONE]); set(8, etaTrials); set(9, etaSeed); set(10, etaElso);
             set(11, [BigInt(recommended), ONE]); set(12, seedDiff);
             set(13, [BigInt(finalMix), ONE]); set(14, [BigInt(feasible), ONE]);
+            const truncated = Math.max(0, current + enchants * gain - cap);
+            const lastMinGain = enchants === 0 ? 0 : Math.max(0, effectiveTarget - (current + (enchants - 1) * gain));
+            set(15, [BigInt(truncated), ONE]); set(16, [BigInt(lastMinGain), ONE]);
           } else if (formula === "equipment_materials") {
             const parameter = parameters.get(method.parameter_refs[0]);
             const recipes = parameter?.values.recipes as {name: string; materials: {name: string; quantity: number}[]}[] | undefined;
