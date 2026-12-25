@@ -3091,7 +3091,7 @@
      "original_region": "jp",
      "input": "data",
      "path": "calc/parameters/equipment-materials.json",
-     "sha256": "5a5339f7c0b615e3f306b8c6ce878ec00653c77ce6384488bcde6c490ed83196",
+     "sha256": "dce558b8c2fe07a71e3c40a155774508935ed5fe6f1635f3733448e029b0dde8",
      "url": "https://talewiki.com/?%C1%F5%C8%F7%A5%B7%A5%B9%A5%C6%A5%E0/%BF%CA%B2%BD",
      "snapshot": "2026-12-25"
     }
@@ -4985,9 +4985,231 @@
         "quantity": 2
        }
       ]
+     },
+     {
+      "name": "兜：ヘリア・フォシル作成",
+      "part": "兜",
+      "route_type": "craft",
+      "materials": [
+       {
+        "name": "純白の化石",
+        "quantity": 100
+       },
+       {
+        "name": "古代幻獣の瞳",
+        "quantity": 3
+       }
+      ]
+     },
+     {
+      "name": "兜：エンキリア作成",
+      "part": "兜",
+      "route_type": "craft",
+      "materials": [
+       {
+        "name": "アブリエンキラ",
+        "quantity": 900
+       }
+      ]
+     },
+     {
+      "name": "兜：ヘリア・ブラッド→エンキリア",
+      "part": "兜",
+      "route_type": "evolution",
+      "materials": [
+       {
+        "name": "アブリエンキラ",
+        "quantity": 300
+       }
+      ]
+     },
+     {
+      "name": "頭：ヘリア・フォシル作成",
+      "part": "頭",
+      "route_type": "craft",
+      "materials": [
+       {
+        "name": "純白の化石",
+        "quantity": 100
+       },
+       {
+        "name": "古代幻獣の証",
+        "quantity": 3
+       }
+      ]
+     },
+     {
+      "name": "頭：エンキリア作成",
+      "part": "頭",
+      "route_type": "craft",
+      "materials": [
+       {
+        "name": "アブリエンキラ",
+        "quantity": 900
+       }
+      ]
+     },
+     {
+      "name": "頭：ヘリア・ブラッド→エンキリア",
+      "part": "頭",
+      "route_type": "evolution",
+      "materials": [
+       {
+        "name": "アブリエンキラ",
+        "quantity": 300
+       }
+      ]
+     },
+     {
+      "name": "手：ヘリア・フォシル作成",
+      "part": "手",
+      "route_type": "craft",
+      "materials": [
+       {
+        "name": "純白の化石",
+        "quantity": 100
+       },
+       {
+        "name": "古代幻獣の爪",
+        "quantity": 3
+       }
+      ]
+     },
+     {
+      "name": "手：エンキリア作成",
+      "part": "手",
+      "route_type": "craft",
+      "materials": [
+       {
+        "name": "アブリエンキラ",
+        "quantity": 900
+       }
+      ]
+     },
+     {
+      "name": "手：ヘリア・ブラッド→エンキリア",
+      "part": "手",
+      "route_type": "evolution",
+      "materials": [
+       {
+        "name": "アブリエンキラ",
+        "quantity": 300
+       }
+      ]
+     },
+     {
+      "name": "足：ヘリア・フォシル作成",
+      "part": "足",
+      "route_type": "craft",
+      "materials": [
+       {
+        "name": "純白の化石",
+        "quantity": 100
+       },
+       {
+        "name": "古代幻獣の蹄",
+        "quantity": 3
+       }
+      ]
+     },
+     {
+      "name": "足：エンキリア作成",
+      "part": "足",
+      "route_type": "craft",
+      "materials": [
+       {
+        "name": "アブリエンキラ",
+        "quantity": 900
+       }
+      ]
+     },
+     {
+      "name": "足：ヘリア・ブラッド→エンキリア",
+      "part": "足",
+      "route_type": "evolution",
+      "materials": [
+       {
+        "name": "アブリエンキラ",
+        "quantity": 300
+       }
+      ]
+     },
+     {
+      "name": "鎧：ヘリア・フォシル作成",
+      "part": "鎧",
+      "route_type": "craft",
+      "materials": [
+       {
+        "name": "純白の化石",
+        "quantity": 100
+       },
+       {
+        "name": "古代幻獣の表皮",
+        "quantity": 3
+       }
+      ]
+     },
+     {
+      "name": "鎧：エンキリア作成",
+      "part": "鎧",
+      "route_type": "craft",
+      "materials": [
+       {
+        "name": "アブリエンキラ",
+        "quantity": 1050
+       }
+      ]
+     },
+     {
+      "name": "鎧：ヘリア・ブラッド→エンキリア",
+      "part": "鎧",
+      "route_type": "evolution",
+      "materials": [
+       {
+        "name": "アブリエンキラ",
+        "quantity": 450
+       }
+      ]
+     },
+     {
+      "name": "体：ヘリア・フォシル作成",
+      "part": "体",
+      "route_type": "craft",
+      "materials": [
+       {
+        "name": "純白の化石",
+        "quantity": 100
+       },
+       {
+        "name": "古代幻獣の羽根",
+        "quantity": 3
+       }
+      ]
+     },
+     {
+      "name": "体：エンキリア作成",
+      "part": "体",
+      "route_type": "craft",
+      "materials": [
+       {
+        "name": "アブリエンキラ",
+        "quantity": 1200
+       }
+      ]
+     },
+     {
+      "name": "体：ヘリア・ブラッド→エンキリア",
+      "part": "体",
+      "route_type": "evolution",
+      "materials": [
+       {
+        "name": "アブリエンキラ",
+        "quantity": 600
+       }
+      ]
      }
     ],
-    "coverage": "防具6部位・盾・武器の進化、エクリプス製作、アルカ・フォシル武器製作、セイクリッド製作、継承の結晶体製作、エーテリアルチューブ製作。未収録：ヘリア・フォシル／エンキリア自体の入手素材、インファーナルブレスレット→アクィルス、アビス双剣sub→エクリプス双剣sub、改・セイクリッド化で消費するギャラクシーストーンの個数、エーテリアルチューブ（ディフェンシオ）化で消費するエーテルオーブの個数、SEED費用。",
+    "coverage": "防具6部位・盾・武器の進化、ヘリア・フォシル作成、エンキリア作成とヘリア・ブラッドからのアップグレード、エクリプス製作、アルカ・フォシル武器製作、セイクリッド製作、継承の結晶体製作、エーテリアルチューブ製作。インファーナルブレスレットはアクィルス盾進化の対象外と明記されているため進化レシピはない。未収録と理由は unresolved に記録する。",
     "failure_behavior": "not_applicable"
    }
   },

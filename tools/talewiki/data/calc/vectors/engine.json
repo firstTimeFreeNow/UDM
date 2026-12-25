@@ -2690,6 +2690,20 @@
     "can_one_kill": "1",
     "required_per_hit": "1500.00"
    }
+  },
+  {
+   "id": "equipment-materials-enkiria-craft",
+   "rule_id": "calculator:equipment",
+   "inputs": {
+    "calculation_kind": 0,
+    "recipe_name": "鎧：エンキリア作成"
+   },
+   "status": "ok",
+   "outputs": {
+    "required_materials": {
+     "アブリエンキラ": "1050"
+    }
+   }
   }
  ]
 }

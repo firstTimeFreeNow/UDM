@@ -1,7 +1,7 @@
 {
  "generatedAt": "2026-12-25",
- "source": "Tale Wiki「装備システム/進化」ほか日本版資料（2026-12-25確認）",
- "coverage": "防具6部位・盾・武器の進化、エクリプス製作、アルカ・フォシル武器製作、セイクリッド製作、継承の結晶体製作、エーテリアルチューブ製作。未収録：ヘリア・フォシル／エンキリア自体の入手素材、インファーナルブレスレット→アクィルス、アビス双剣sub→エクリプス双剣sub、改・セイクリッド化で消費するギャラクシーストーンの個数、エーテリアルチューブ（ディフェンシオ）化で消費するエーテルオーブの個数、SEED費用。",
+ "source": "Tale Wiki「装備システム/進化」ほか日本版資料（2026-12-25確認）。ヘリア・フォシル作成とエンキリア作成・アブリエンキラ個数は日本版攻略Wiki「高レベル装備」「武器作成」（https://wikiwiki.jp/chamomile-tw/%E9%AB%98%E3%83%AC%E3%83%99%E3%83%AB%E8%A3%85%E5%82%99 、https://wikiwiki.jp/chamomile-tw/%E6%AD%A6%E5%99%A8%E4%BD%9C%E6%88%90 ）で確認し、ヘリア・フォシル防具素材（純白の化石100個と部位別素材3個）は公式告知の材料箱構成とも一致する。",
+ "coverage": "防具6部位・盾・武器の進化、ヘリア・フォシル作成、エンキリア作成とヘリア・ブラッドからのアップグレード、エクリプス製作、アルカ・フォシル武器製作、セイクリッド製作、継承の結晶体製作、エーテリアルチューブ製作。インファーナルブレスレットはアクィルス盾進化の対象外と明記されているため進化レシピはない。未収録と理由は unresolved に記録する。",
  "recipes": [
   {
    "name": "兜：ヘリア・フォシル→ヘリア・ブラッド",
@@ -1882,6 +1882,250 @@
      "quantity": 2
     }
    ]
+  },
+  {
+   "name": "兜：ヘリア・フォシル作成",
+   "part": "兜",
+   "route_type": "craft",
+   "materials": [
+    {
+     "name": "純白の化石",
+     "quantity": 100
+    },
+    {
+     "name": "古代幻獣の瞳",
+     "quantity": 3
+    }
+   ]
+  },
+  {
+   "name": "兜：エンキリア作成",
+   "part": "兜",
+   "route_type": "craft",
+   "materials": [
+    {
+     "name": "アブリエンキラ",
+     "quantity": 900
+    }
+   ]
+  },
+  {
+   "name": "兜：ヘリア・ブラッド→エンキリア",
+   "part": "兜",
+   "route_type": "evolution",
+   "materials": [
+    {
+     "name": "アブリエンキラ",
+     "quantity": 300
+    }
+   ]
+  },
+  {
+   "name": "頭：ヘリア・フォシル作成",
+   "part": "頭",
+   "route_type": "craft",
+   "materials": [
+    {
+     "name": "純白の化石",
+     "quantity": 100
+    },
+    {
+     "name": "古代幻獣の証",
+     "quantity": 3
+    }
+   ]
+  },
+  {
+   "name": "頭：エンキリア作成",
+   "part": "頭",
+   "route_type": "craft",
+   "materials": [
+    {
+     "name": "アブリエンキラ",
+     "quantity": 900
+    }
+   ]
+  },
+  {
+   "name": "頭：ヘリア・ブラッド→エンキリア",
+   "part": "頭",
+   "route_type": "evolution",
+   "materials": [
+    {
+     "name": "アブリエンキラ",
+     "quantity": 300
+    }
+   ]
+  },
+  {
+   "name": "手：ヘリア・フォシル作成",
+   "part": "手",
+   "route_type": "craft",
+   "materials": [
+    {
+     "name": "純白の化石",
+     "quantity": 100
+    },
+    {
+     "name": "古代幻獣の爪",
+     "quantity": 3
+    }
+   ]
+  },
+  {
+   "name": "手：エンキリア作成",
+   "part": "手",
+   "route_type": "craft",
+   "materials": [
+    {
+     "name": "アブリエンキラ",
+     "quantity": 900
+    }
+   ]
+  },
+  {
+   "name": "手：ヘリア・ブラッド→エンキリア",
+   "part": "手",
+   "route_type": "evolution",
+   "materials": [
+    {
+     "name": "アブリエンキラ",
+     "quantity": 300
+    }
+   ]
+  },
+  {
+   "name": "足：ヘリア・フォシル作成",
+   "part": "足",
+   "route_type": "craft",
+   "materials": [
+    {
+     "name": "純白の化石",
+     "quantity": 100
+    },
+    {
+     "name": "古代幻獣の蹄",
+     "quantity": 3
+    }
+   ]
+  },
+  {
+   "name": "足：エンキリア作成",
+   "part": "足",
+   "route_type": "craft",
+   "materials": [
+    {
+     "name": "アブリエンキラ",
+     "quantity": 900
+    }
+   ]
+  },
+  {
+   "name": "足：ヘリア・ブラッド→エンキリア",
+   "part": "足",
+   "route_type": "evolution",
+   "materials": [
+    {
+     "name": "アブリエンキラ",
+     "quantity": 300
+    }
+   ]
+  },
+  {
+   "name": "鎧：ヘリア・フォシル作成",
+   "part": "鎧",
+   "route_type": "craft",
+   "materials": [
+    {
+     "name": "純白の化石",
+     "quantity": 100
+    },
+    {
+     "name": "古代幻獣の表皮",
+     "quantity": 3
+    }
+   ]
+  },
+  {
+   "name": "鎧：エンキリア作成",
+   "part": "鎧",
+   "route_type": "craft",
+   "materials": [
+    {
+     "name": "アブリエンキラ",
+     "quantity": 1050
+    }
+   ]
+  },
+  {
+   "name": "鎧：ヘリア・ブラッド→エンキリア",
+   "part": "鎧",
+   "route_type": "evolution",
+   "materials": [
+    {
+     "name": "アブリエンキラ",
+     "quantity": 450
+    }
+   ]
+  },
+  {
+   "name": "体：ヘリア・フォシル作成",
+   "part": "体",
+   "route_type": "craft",
+   "materials": [
+    {
+     "name": "純白の化石",
+     "quantity": 100
+    },
+    {
+     "name": "古代幻獣の羽根",
+     "quantity": 3
+    }
+   ]
+  },
+  {
+   "name": "体：エンキリア作成",
+   "part": "体",
+   "route_type": "craft",
+   "materials": [
+    {
+     "name": "アブリエンキラ",
+     "quantity": 1200
+    }
+   ]
+  },
+  {
+   "name": "体：ヘリア・ブラッド→エンキリア",
+   "part": "体",
+   "route_type": "evolution",
+   "materials": [
+    {
+     "name": "アブリエンキラ",
+     "quantity": 600
+    }
+   ]
+  }
+ ],
+ "unresolved": [
+  {
+   "item": "アビス双剣sub→エクリプス双剣sub",
+   "reason": "Tale Wiki「装備システム/進化」にはアビス双剣（main）→エクリプス双剣の行のみでsub行がなく、公式のエクリプス装備製作告知も双剣素材として一括表記のみ。subが同素材か別素材か資料で確定できない。",
+   "confirmation": "ゲーム内の進化UIでアビスグラディウス(Sub)を選択し、必要素材表示を確認する。"
+  },
+  {
+   "item": "改・セイクリッド化で消費するギャラクシーストーンの個数",
+   "reason": "Tale Wikiと公式告知は「ギャラクシーストーンをセイクリッド装備に使用してアップグレード（成功率75%）」とだけ書き、1回の使用で消費する個数を明記していない。アイテム使用型のため1個と推測できるが、推測で埋めない。",
+   "confirmation": "ゲーム内のギャラクシーストーンのアイテム説明、または使用確認画面の消費個数表示を確認する。"
+  },
+  {
+   "item": "エーテリアルチューブ（ディフェンシオ）化で消費するエーテルオーブの個数",
+   "reason": "Tale Wikiは「エーテルオーブをエーテリアルチューブに使用してアップグレード」とだけ書き、消費個数を明記していない。推測で埋めない。",
+   "confirmation": "ゲーム内のエーテルオーブのアイテム説明、または使用確認画面の消費個数表示を確認する。"
+  },
+  {
+   "item": "進化・製作のSEED費用",
+   "reason": "Tale Wiki「装備システム/進化」の必要素材表と公式告知のいずれにも、進化・製作時のSEED費用の記述がない。費用が存在しないのか、表に載っていないだけか資料では確定できない。",
+   "confirmation": "ゲーム内の進化UI・NPC製作画面で、素材と並んでSEED費用が表示されるか確認する。"
   }
  ]
 }
