@@ -366,23 +366,25 @@ export function createCalculationEngine(document: CalculationDocument): Calculat
             if (!scroll) throw Error("invalid_scroll_kind");
             const [gain, rateText, consumable] = scroll;
             const currentKind = num("current_scroll_kind");
-            const currentGain = currentKind < 5 ? scrolls[currentKind][0] : 0;
             const current = num("current_value"), target = num("target_value"), cap = num("cap_value");
             if (target > cap) throw Error("target_over_cap");
-            const empty = 4 - num("mix_count"), remaining = num("remaining_increments");
+            const mixMax = num("mix_max");
+            if (mixMax < 2 || num("mix_count") < 1 || num("mix_count") > mixMax) throw Error("invalid_mix_count");
             const plan = (enchants: number) => {
-              const needed = Math.max(0, enchants - empty);
-              const used = Math.min(needed, remaining);
-              const replacements = needed - used;
-              const reached = Math.min(cap, current + enchants * gain - replacements * currentGain);
-              return {needed, used, replacements, reached};
+              let mix = num("mix_count"), needed = 0;
+              for (let i = 0; i < enchants; i++) {
+                if (mix >= mixMax) { if (mix < 2) throw Error("mix_count_floor"); mix--; needed++; }
+                mix++;
+              }
+              const reached = Math.min(cap, current + enchants * gain);
+              return {needed, used: needed, finalMix: mix, reached};
             };
             let enchants = 0;
             while (plan(enchants).reached < target && enchants < 1000) {
               enchants++;
               if (plan(enchants).reached >= cap) break;
             }
-            const {needed: increments, used, replacements, reached} = plan(enchants);
+            const {needed: increments, used, finalMix, reached} = plan(enchants);
             const feasible = reached >= target ? 1 : 0;
             const scrollTrials = mul([BigInt(enchants), ONE], divRat([ONE, ONE], rational(rateText)));
             const scrollCost = consumable ? mul(scrollTrials, inp("scroll_price")) : (enchants > 0 ? inp("scroll_price") : [ZERO, ONE] as Rational);
@@ -404,7 +406,7 @@ export function createCalculationEngine(document: CalculationDocument): Calculat
             set(3, scrollTrials); set(4, scrollCost); set(5, bianuTrials); set(6, bianuSeed);
             set(7, [BigInt(etaAvailable), ONE]); set(8, etaTrials); set(9, etaSeed); set(10, etaElso);
             set(11, [BigInt(recommended), ONE]); set(12, seedDiff);
-            set(13, [BigInt(used), ONE]); set(14, [BigInt(replacements), ONE]); set(15, [BigInt(feasible), ONE]);
+            set(13, [BigInt(finalMix), ONE]); set(14, [BigInt(feasible), ONE]);
           } else if (formula === "equipment_materials") {
             const parameter = parameters.get(method.parameter_refs[0]);
             const recipes = parameter?.values.recipes as {name: string; materials: {name: string; quantity: number}[]}[] | undefined;
