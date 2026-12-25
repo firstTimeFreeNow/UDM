@@ -272,6 +272,14 @@ def extract_values(spec, data_dir, root_dir):
         return {"type": kind, "coverage": document["coverage"],
                 "equipment": document["equipment"],
                 "failure_behavior": "not_applicable"}
+    if kind == "skill_stats_table":
+        # Attack-skill performance table values at the listed skill level,
+        # extracted from the saved character skill pages (2026-11-04 crawl).
+        # Level-by-level detail tables carry older values and are not mixed.
+        document = json.loads(text)
+        return {"type": kind, "coverage": document["coverage"],
+                "skills": document["skills"],
+                "failure_behavior": "not_applicable"}
     if kind == "combat_buffs":
         # Combat buff categories: official buff-category limits with
         # Tale Wiki status-page buff values (observed 2026-12-25).
@@ -457,6 +465,28 @@ def validate_values(spec):
             for field in ("bianuFee", "etaFee"):
                 if row[field] is not None and (type(row[field]) is not int or row[field] < 0):
                     raise ValueError("calc parameters: invalid equipment master fee")
+    if values["type"] == "skill_stats_table":
+        skills = values.get("skills")
+        if not isinstance(skills, list) or not skills or not values.get("coverage"):
+            raise ValueError("calc parameters: invalid skill stats table")
+        for row in skills:
+            if not isinstance(row, dict) \
+                    or not {"character", "category", "name", "dependency",
+                            "skill_level", "power_percent", "hit_count",
+                            "critical_multiplier", "parse_status",
+                            "total_check", "source"} <= set(row) \
+                    or not row["character"] or not row["name"] \
+                    or type(row["skill_level"]) is not int or row["skill_level"] <= 0 \
+                    or type(row["hit_count"]) is not int or row["hit_count"] <= 0 \
+                    or row["parse_status"] not in ("ok", "variant") \
+                    or row["total_check"] not in ("ok", "mismatch", "uncheckable"):
+                raise ValueError("calc parameters: invalid skill stats row")
+            for field in ("power_percent", "critical_multiplier"):
+                try:
+                    if Decimal(row[field]) <= 0:
+                        raise ValueError("calc parameters: invalid skill stats value")
+                except (InvalidOperation, TypeError):
+                    raise ValueError("calc parameters: invalid skill stats value") from None
     if values["type"] in ("siena_amplification", "equipment_enhancement", "eta_growth"):
         steps = [(r["from"], r["to"]) for r in values["rows"]]
         if not steps or any(b != a + 1 for a, b in steps) \
