@@ -72,6 +72,7 @@ function rational(value: number | string): Rational {
 function gcd(a: bigint, b: bigint): bigint { while (b !== ZERO) [a, b] = [b, a % b]; return a < ZERO ? -a : a; }
 function add(a: Rational, b: Rational): Rational { const n = a[0]*b[1]+b[0]*a[1], d=a[1]*b[1], g=gcd(n,d); return [n/g,d/g]; }
 function mul(a: Rational, b: Rational): Rational { const n=a[0]*b[0], d=a[1]*b[1], g=gcd(n,d); return [n/g,d/g]; }
+function sub(a: Rational, b: Rational): Rational { return add(a, [-b[0], b[1]]); }
 function divRat(a: Rational, b: Rational): Rational { if (b[0] === ZERO) throw Error("division by zero"); const n=a[0]*b[1], d=a[1]*b[0], g=gcd(n,d); return d < ZERO ? [-n/g,-d/g] : [n/g,d/g]; }
 function floorRat(a: Rational): Rational { const q = a[0] >= ZERO ? a[0]/a[1] : -((-a[0]+a[1]-ONE)/a[1]); return [q, ONE]; }
 function format(value: Rational, digits: number): string {
@@ -519,26 +520,37 @@ export function createCalculationEngine(document: CalculationDocument): Calculat
             const costPoints = useScroll === 1 ? 50000 : level <= 309 ? 0 : typeChange === 1 ? 12493 : 9610;
             set(4, [BigInt(costPoints), ONE]);
           } else if (formula === "hammer_reroll") {
-            const current = num("current_value");
-            const bands = table.bands as Record<string, [number, string][]>;
-            const band = Object.entries(bands).find(([range]) => { const [lo, hi] = range.split("-").map(Number); return current >= lo && current <= hi; });
-            if (!band || current === 3) throw Error("hammer_value_unresolved");
-            let expected: Rational = [ZERO, ONE], increase: Rational = [ZERO, ONE];
-            let maintain: Rational = [ZERO, ONE], decrease: Rational = [ZERO, ONE], atLeast: Rational = [ZERO, ONE];
-            const target = inputs.target_value === undefined ? current + 1 : num("target_value");
-            for (const [value, prob] of band[1]) {
-              expected = add(expected, mul(rational(prob), [BigInt(value), ONE]));
-              if (value > current) increase = add(increase, rational(prob));
-              if (value === current) maintain = add(maintain, rational(prob));
-              if (value < current) decrease = add(decrease, rational(prob));
-              if (value >= target) atLeast = add(atLeast, rational(prob));
-            }
-            set(0, expected); set(1, increase); set(2, maintain); set(3, decrease); set(4, atLeast);
-            set(5, atLeast[0] === ZERO ? "infinity" as unknown as Rational : [atLeast[1], atLeast[0]]);
+            // ロックしていない全スロットが設定確率で選び直され、種類も変わり得る。
+            // 帯内の値は等確率。武器/盾とその他部位で表が異なる。
+            const kindIndex = num("target_kind");
+            const target = num("target_value"), slots = num("slot_count");
             const lockCount = inputs.lock_count === undefined ? 0 : num("lock_count");
-            if (!Number.isSafeInteger(lockCount) || lockCount < 0 || lockCount > 9) throw Error("invalid_lock_count");
-            set(6, [BigInt(Math.ceil((lockCount + 1) / 2)), ONE]);
-            set(7, [BigInt((lockCount + 1) * 1000000), ONE]);
+            const kinds = table.kinds as [number, [number, number, string][]][];
+            const kind = kinds[kindIndex];
+            if (!kind || slots < 1 || slots > 10 ||
+                lockCount < 0 || lockCount > 9 || lockCount + slots > 10) throw Error("invalid_hammer_input");
+            let perSlot: Rational = [ZERO, ONE];
+            for (const [lo, hi, prob] of kind[1]) {
+              const favorable = Math.max(0, hi - Math.max(lo, target) + 1);
+              if (favorable > 0) perSlot = add(perSlot, mul(rational(prob), [BigInt(favorable), BigInt(hi - lo + 1)]));
+            }
+            let miss: Rational = [ONE, ONE];
+            const missOne = sub([ONE, ONE], perSlot);
+            for (let i = 0; i < slots; i++) miss = mul(miss, missOne);
+            const anySlot = sub([ONE, ONE], miss);
+            const hammers = Math.ceil((lockCount + 1) / 2), seed = (lockCount + 1) * 1000000;
+            set(0, perSlot); set(1, anySlot);
+            if (anySlot[0] === ZERO) {
+              set(2, "infinity" as unknown as Rational);
+              set(5, "infinity" as unknown as Rational);
+              set(6, "infinity" as unknown as Rational);
+            } else {
+              const trials: Rational = [anySlot[1], anySlot[0]];
+              set(2, trials);
+              set(5, mul(trials, [BigInt(hammers), ONE]));
+              set(6, mul(trials, [BigInt(seed), ONE]));
+            }
+            set(3, [BigInt(hammers), ONE]); set(4, [BigInt(seed), ONE]);
           } else if (formula === "relic_success") {
             const seriesIndex = num("series") * 10 + num("stage");
             const diff = num("difficulty") - seriesIndex;
@@ -954,7 +966,7 @@ export function createCalculationEngine(document: CalculationDocument): Calculat
     } catch (error) {
       // A conflicting or unknown buff name is the caller's input error,
       // not an unsupported definition.
-      if (error instanceof Error && error.message === "buff_conflict_or_unknown") {
+      if (error instanceof Error && error.message === "buff_conflict_or_unknown" || error.message === "invalid_hammer_input") {
         result.status = "invalid_input"; result.reasons = ["invalid_input"];
       } else {
         result.status = "blocked"; result.reasons = ["unsupported_or_unverified_definition"];

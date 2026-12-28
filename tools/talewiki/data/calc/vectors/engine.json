@@ -2726,42 +2726,6 @@
    }
   },
   {
-   "id": "hammer-159",
-   "rule_id": "simulator:hammer",
-   "inputs": {
-    "current_value": 1
-   },
-   "status": "ok",
-   "outputs": {
-    "expected_value": "1.80",
-    "increase_probability": "0.800000",
-    "maintain_probability": "0.200000",
-    "decrease_probability": "0.000000",
-    "at_least_target_probability": "0.800000",
-    "expected_trials_to_target": "1",
-    "required_hammers": "1",
-    "required_seed": "1000000"
-   }
-  },
-  {
-   "id": "hammer-160",
-   "rule_id": "simulator:hammer",
-   "inputs": {
-    "current_value": 6
-   },
-   "status": "ok",
-   "outputs": {
-    "expected_value": "7.20",
-    "increase_probability": "0.650000",
-    "maintain_probability": "0.350000",
-    "decrease_probability": "0.000000",
-    "at_least_target_probability": "0.650000",
-    "expected_trials_to_target": "2",
-    "required_hammers": "1",
-    "required_seed": "1000000"
-   }
-  },
-  {
    "id": "sienaaura-attack-existing-hp",
    "rule_id": "simulator:sienaaura",
    "inputs": {
@@ -3925,25 +3889,6 @@
    }
   },
   {
-   "id": "hammer-target-10",
-   "rule_id": "simulator:hammer",
-   "inputs": {
-    "current_value": 6,
-    "target_value": 10
-   },
-   "status": "ok",
-   "outputs": {
-    "expected_value": "7.20",
-    "increase_probability": "0.650000",
-    "maintain_probability": "0.350000",
-    "decrease_probability": "0.000000",
-    "at_least_target_probability": "0.050000",
-    "expected_trials_to_target": "20",
-    "required_hammers": "1",
-    "required_seed": "1000000"
-   }
-  },
-  {
    "id": "relic-remaining-total",
    "rule_id": "simulator:relic",
    "inputs": {
@@ -4098,28 +4043,6 @@
     "trials_for_99": "20",
     "destruction_probability": "0.790000",
     "protection_cap": "60"
-   }
-  },
-  {
-   "id": "hammer-lock-3",
-   "rule_id": "simulator:hammer",
-   "inputs": {
-    "current_value": 5,
-    "target_value": 6,
-    "lock_count": 3
-   },
-   "status": "ok",
-   "outputs": {
-    "expected_value": "4.70",
-    "increase_probability": "0.000000",
-    "maintain_probability": "0.700000",
-    "decrease_probability": "0.300000",
-    "at_least_target_probability": "0.000000",
-    "expected_trials_to_target": {
-     "kind": "infinity"
-    },
-    "required_hammers": "2",
-    "required_seed": "4000000"
    }
   },
   {
@@ -4313,6 +4236,98 @@
     "total_material_count": "262",
     "pre_evolution_equipment_count": "0"
    }
+  },
+  {
+   "id": "hammer-weapon-stab-6",
+   "rule_id": "simulator:hammer",
+   "inputs": {
+    "target_kind": 0,
+    "target_value": 6,
+    "slot_count": 1,
+    "lock_count": 0
+   },
+   "status": "ok",
+   "outputs": {
+    "per_slot_probability": "0.005000",
+    "any_slot_probability": "0.005000",
+    "expected_trials": "200.00",
+    "hammers_per_trial": "1",
+    "seed_per_trial": "1000000",
+    "expected_hammers": "200.00",
+    "expected_seed": "200000000"
+   }
+  },
+  {
+   "id": "hammer-weapon-hack-2",
+   "rule_id": "simulator:hammer",
+   "inputs": {
+    "target_kind": 1,
+    "target_value": 2,
+    "slot_count": 3,
+    "lock_count": 2
+   },
+   "status": "ok",
+   "outputs": {
+    "per_slot_probability": "0.110000",
+    "any_slot_probability": "0.295031",
+    "expected_trials": "3.39",
+    "hammers_per_trial": "2",
+    "seed_per_trial": "3000000",
+    "expected_hammers": "6.78",
+    "expected_seed": "10168423"
+   }
+  },
+  {
+   "id": "hammer-other-hit-5",
+   "rule_id": "simulator:hammer",
+   "inputs": {
+    "target_kind": 9,
+    "target_value": 5,
+    "slot_count": 2,
+    "lock_count": 1
+   },
+   "status": "ok",
+   "outputs": {
+    "per_slot_probability": "0.018000",
+    "any_slot_probability": "0.035676",
+    "expected_trials": "28.03",
+    "hammers_per_trial": "1",
+    "seed_per_trial": "2000000",
+    "expected_hammers": "28.03",
+    "expected_seed": "56060096"
+   }
+  },
+  {
+   "id": "hammer-other-stab-7",
+   "rule_id": "simulator:hammer",
+   "inputs": {
+    "target_kind": 11,
+    "target_value": 7,
+    "slot_count": 1,
+    "lock_count": 0
+   },
+   "status": "ok",
+   "outputs": {
+    "per_slot_probability": "0.002000",
+    "any_slot_probability": "0.002000",
+    "expected_trials": "500.00",
+    "hammers_per_trial": "1",
+    "seed_per_trial": "1000000",
+    "expected_hammers": "500.00",
+    "expected_seed": "500000000"
+   }
+  },
+  {
+   "id": "hammer-slots-over-total",
+   "rule_id": "simulator:hammer",
+   "inputs": {
+    "target_kind": 9,
+    "target_value": 5,
+    "slot_count": 8,
+    "lock_count": 3
+   },
+   "status": "invalid_input",
+   "outputs": {}
   }
  ]
 }

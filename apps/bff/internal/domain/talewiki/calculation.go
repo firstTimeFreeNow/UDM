@@ -476,7 +476,7 @@ func (e *CalculationEngine) calculateInternal(ruleID string, inputs map[string]a
 	if err != nil {
 		// A conflicting or unknown buff name is the caller's input
 		// error, not an unsupported definition.
-		if err.Error() == "buff_conflict_or_unknown" {
+		if err.Error() == "buff_conflict_or_unknown" || err.Error() == "invalid_hammer_input" {
 			result.Status = "invalid_input"
 			result.Reasons = []string{"invalid_input"}
 		} else {
@@ -1695,75 +1695,65 @@ func (e *CalculationEngine) calculateRule(rule calculationRule, inputs map[strin
 				}
 				set(4, new(big.Rat).SetInt64(costPoints))
 			case "hammer_reroll":
-				current, err := num("current_value")
-				bands, ok := b.Table["bands"].(map[string]any)
-				if err != nil || !ok || current == 3 {
+				// ロックしていない全スロットが設定確率で選び直され、種類も変わり得る。
+				// 帯内の値は等確率。武器/盾とその他部位で表が異なる。
+				kindIndex, e2 := num("target_kind")
+				target, e3 := num("target_value")
+				slots, e4 := num("slot_count")
+				lockCount, _ := num("lock_count")
+				kinds, ok := b.Table["kinds"].([]any)
+				if e2 != nil || e3 != nil || e4 != nil || !ok ||
+					kindIndex < 0 || int(kindIndex) >= len(kinds) || slots < 1 || slots > 10 ||
+					lockCount < 0 || lockCount > 9 || lockCount+slots > 10 {
+					return nil, nil, errors.New("invalid_hammer_input")
+				}
+				kind, ok := kinds[int(kindIndex)].([]any)
+				if !ok || len(kind) != 2 {
 					return nil, nil, fail
 				}
-				var band []any
-				for rangeKey, raw := range bands {
-					parts := strings.Split(rangeKey, "-")
-					if len(parts) != 2 {
-						continue
-					}
-					lo, _ := strconv.Atoi(parts[0])
-					hi, _ := strconv.Atoi(parts[1])
-					if current >= float64(lo) && current <= float64(hi) {
-						band, _ = raw.([]any)
-					}
-				}
-				if band == nil {
+				bands, ok := kind[1].([]any)
+				if !ok {
 					return nil, nil, fail
 				}
-				expected := new(big.Rat)
-				increase := new(big.Rat)
-				maintain := new(big.Rat)
-				decrease := new(big.Rat)
-				atLeast := new(big.Rat)
-				target := current + 1
-				if v, err := num("target_value"); err == nil {
-					target = v
-				}
-				for _, raw := range band {
-					pair, ok := raw.([]any)
-					if !ok || len(pair) != 2 {
+				perSlot := new(big.Rat)
+				for _, raw := range bands {
+					band, ok := raw.([]any)
+					if !ok || len(band) != 3 {
 						return nil, nil, fail
 					}
-					value, _ := number(pair[0])
-					prob, err := rational(pair[1])
+					lo, _ := number(band[0])
+					hi, _ := number(band[1])
+					prob, err := rational(band[2])
 					if err != nil {
 						return nil, nil, fail
 					}
-					expected.Add(expected, new(big.Rat).Mul(prob, new(big.Rat).SetInt64(int64(value))))
-					if value > current {
-						increase.Add(increase, prob)
-					}
-					if value == current {
-						maintain.Add(maintain, prob)
-					}
-					if value < current {
-						decrease.Add(decrease, prob)
-					}
-					if value >= target {
-						atLeast.Add(atLeast, prob)
+					favorable := hi - math.Max(lo, target) + 1
+					if favorable > 0 {
+						perSlot.Add(perSlot, new(big.Rat).Mul(prob, big.NewRat(int64(favorable), int64(hi-lo+1))))
 					}
 				}
-				set(0, expected)
-				set(1, increase)
-				set(2, maintain)
-				set(3, decrease)
-				set(4, atLeast)
-				if atLeast.Sign() == 0 {
+				miss := big.NewRat(1, 1)
+				missOne := new(big.Rat).Sub(big.NewRat(1, 1), perSlot)
+				for i := 0; i < int(slots); i++ {
+					miss.Mul(miss, missOne)
+				}
+				anySlot := new(big.Rat).Sub(big.NewRat(1, 1), miss)
+				hammers := int64((int(lockCount) + 2) / 2)
+				seed := int64((int(lockCount) + 1) * 1000000)
+				set(0, perSlot)
+				set(1, anySlot)
+				if anySlot.Sign() == 0 {
+					values[b.Outputs[2]] = calculationValue{infinity: true}
 					values[b.Outputs[5]] = calculationValue{infinity: true}
+					values[b.Outputs[6]] = calculationValue{infinity: true}
 				} else {
-					set(5, new(big.Rat).Inv(atLeast))
+					trials := new(big.Rat).Inv(anySlot)
+					set(2, trials)
+					set(5, new(big.Rat).Mul(trials, big.NewRat(hammers, 1)))
+					set(6, new(big.Rat).Mul(trials, big.NewRat(seed, 1)))
 				}
-				lockCount, _ := num("lock_count")
-				if lockCount < 0 || lockCount > 9 || lockCount != math.Trunc(lockCount) {
-					return nil, nil, fail
-				}
-				set(6, big.NewRat(int64((int(lockCount)+2)/2), 1))
-				set(7, big.NewRat(int64((int(lockCount)+1)*1000000), 1))
+				set(3, big.NewRat(hammers, 1))
+				set(4, big.NewRat(seed, 1))
 			case "relic_success":
 				series, e1 := num("series")
 				stage, e2 := num("stage")
