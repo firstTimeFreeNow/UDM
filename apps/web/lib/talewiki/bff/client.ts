@@ -63,17 +63,16 @@ const ERROR_MESSAGES: Record<string, string> = {
   RATE_LIMITED: "短時間に質問が集中しています。少し待ってからもう一度お試しください。",
   DAILY_LIMIT_EXCEEDED: "今日の質問回数の上限に達しました。明日またお試しください。",
   GLOBAL_LIMIT_EXCEEDED: "現在、質問が集中しているため受け付けを止めています。時間をおいてお試しください。",
-  QUESTION_DISABLED: "質問機能は現在停止中です。検索と閲覧はそのまま使えます。",
+  QUESTION_DISABLED: "質問機能は現在停止中です。",
   NOT_FOUND: "指定されたページは見つかりませんでした。",
   INVALID_REQUEST: "入力内容を確認してください。",
-  DATABASE_ERROR: "サーバーのデータベース処理に失敗しました。時間をおいてもう一度お試しください。",
+  DATABASE_ERROR: "時間をおいてもう一度お試しください。",
   UPSTREAM_UNAVAILABLE:
     "サーバーに接続できませんでした。時間をおいてもう一度お試しください。検索と閲覧も使えない場合は、しばらく待ってから再読み込みしてください。",
-  CONFIG_REQUIRED:
-    "接続先が設定されていないため、この機能はまだ使えません。管理者に確認してください。",
+  CONFIG_REQUIRED: "時間をおいてもう一度お試しください。",
   NETWORK_ERROR:
     "サーバーに接続できませんでした。通信環境を確認して、もう一度お試しください。",
-  INVALID_RESPONSE: "サーバーから想定と違う応答が返りました。時間をおいてお試しください。",
+  INVALID_RESPONSE: "時間をおいてもう一度お試しください。",
 };
 
 export function errorMessageForCode(code: string): string {

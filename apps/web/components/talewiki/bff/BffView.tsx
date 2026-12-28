@@ -137,7 +137,7 @@ export function BffArticle({ type, slug }: { type: string | null; slug: string |
                 <Link href={item.href}>
                   {item.ruleName ? `${item.ruleName}を条件を変えて試す` : "条件を変えて試す"}
                 </Link>
-                {item.failureStatement ? <span>（{item.failureStatement}{item.failureBasis === "user_confirmed" ? "ユーザー確認済みの前提です。" : ""}）</span> : null}
+                {item.failureStatement ? <span>（{item.failureStatement}）</span> : null}
               </li>
             ))}
           </ul>
@@ -145,14 +145,9 @@ export function BffArticle({ type, slug }: { type: string | null; slug: string |
       ) : null}
 
       {hasPlannerGuidance(simulatorGuidance) ? (
-        <section className={styles.related} aria-label="装備条件・強化計画">
-          <h2 className={styles.relatedTitle}>装備条件・強化計画</h2>
-          <p>
-            装備一式・予算・期間・在庫を含めた計画は
-            <Link href={PLANNER_HREF}>TalesNote 装備条件・強化計画</Link>
-            で確認できます。
-          </p>
-        </section>
+        <p className={styles.related}>
+          <Link href={PLANNER_HREF}>装備条件・強化計画</Link>
+        </p>
       ) : null}
 
       <DocumentRenderer sections={sections} />

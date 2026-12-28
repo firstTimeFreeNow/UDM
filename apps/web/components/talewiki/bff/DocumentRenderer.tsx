@@ -13,20 +13,12 @@ import type {
   BffSection,
   BffSource,
 } from "../../../lib/talewiki/bff/types";
-import { freshnessLabel, reachLabel, typeLabel, viewHref } from "../../../lib/talewiki/bff/types";
+import { typeLabel, viewHref } from "../../../lib/talewiki/bff/types";
 
 export function EntityBadges({ entity }: { entity: BffEntityRef }) {
   const type = typeLabel(entity.type);
-  const freshness = freshnessLabel(entity.freshness);
-  const reach = reachLabel(entity.reach);
-  if (!type && !freshness && !reach) return null;
-  return (
-    <>
-      {type ? <span className={styles.badgeMeta}>{type}</span> : null}
-      {freshness ? <span className={styles.badgeFresh}>{freshness}</span> : null}
-      {reach ? <span className={styles.badgeReach}>{reach}</span> : null}
-    </>
-  );
+  if (!type) return null;
+  return <span className={styles.badgeMeta}>{type}</span>;
 }
 
 export function EntityLink({
@@ -173,7 +165,7 @@ export default function DocumentRenderer({
   sections: BffSection[];
 }) {
   if (sections.length === 0) {
-    return <p className={styles.empty}>このページの本文はまだ用意されていません。</p>;
+    return null;
   }
   return (
     <div className={styles.doc}>

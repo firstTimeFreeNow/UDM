@@ -145,7 +145,6 @@ export default function BffWorkspace() {
         </nav>
         <nav className={styles.threadHistory} aria-label="保存したチャット">
           <h2>チャット履歴</h2>
-          {threads.length === 0 ? <p className={styles.sidebarHint}>質問すると、ここに会話が保存されます。</p> : null}
           <ul>{threads.map((thread) => <li key={thread.id} className={activeId === thread.id && panel.kind === "chat" ? styles.threadActive : styles.threadItem}>
             <button type="button" className={styles.threadSelect} onClick={() => selectThread(thread.id)} title={thread.title}
               aria-current={activeId === thread.id && panel.kind === "chat" ? "true" : undefined}>

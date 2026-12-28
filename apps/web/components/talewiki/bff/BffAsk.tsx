@@ -392,7 +392,7 @@ export default function BffAsk({ initialTurns = [], onTurnsChange, visible = tru
               <div className={styles.chatAssistant}><span className={styles.chatRole}>TaleWiki</span>
                 {turn.degraded && turn.sources.length > 0 ? (
                   <p className={styles.notice}>
-                    回答文を作れなかったため、関連する知識ビューだけを表示しています。下のリンクから確認してください。
+                    回答を作れませんでした。関連ページを確認してください。
                   </p>
                 ) : null}
                 {turn.answerText ? <div>{renderAnswer(turn.answerText)}</div> : null}
@@ -669,7 +669,7 @@ export default function BffAsk({ initialTurns = [], onTurnsChange, visible = tru
             ) : null}
           </div>
           <p className={styles.ragNote}>
-            Enterで送信 · Shift + Enterで改行。関連する記事をもとに回答します。
+            Enterで送信 · Shift + Enterで改行。
           </p>
         </form>
 
@@ -700,7 +700,7 @@ export default function BffAsk({ initialTurns = [], onTurnsChange, visible = tru
             </>
           ) : (
             <>
-              <span>質問にはGoogleログインが必要です。検索と閲覧はログインなしで使えます。</span>
+              <span>質問にはGoogleログインが必要です。</span>
               <button
                 type="button"
                 className={styles.categoryToggle}
