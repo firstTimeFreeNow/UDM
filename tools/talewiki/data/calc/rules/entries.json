@@ -181,7 +181,8 @@
     "limit_ref": null,
     "status": "not_applicable"
    },
-   "guidance": "simulator"
+   "guidance": "simulator",
+   "description": "装備の進化・製作に必要な材料と、所持材料に対する不足材料を出します。"
   },
   {
    "id": "calculator:inherit",
@@ -378,7 +379,8 @@
     "limit_ref": null,
     "status": "not_applicable"
    },
-   "guidance": "simulator"
+   "guidance": "simulator",
+   "description": "継承書の必要枚数と継承後の値を出します。"
   },
   {
    "id": "calculator:encrypt",
@@ -1118,7 +1120,7 @@
     "status": "not_applicable"
    },
    "guidance": "simulator",
-   "description": "1部位で1つまたは2つの能力値を上げるために必要なエンチャント回数とインクリ成功回数、ビアヌ／エタの期待試行回数・期待費用、推奨方式を出します。目標が装備の強化上限値を超える場合は到達不可とし、上限到達までの回数を出します。"
+   "description": "1部位で1つまたは2つの能力値を上げるのに必要なエンチャント・インクリ回数と、ビアヌ／エタの期待試行回数・期待費用、推奨方式を出します。目標が強化上限値を超える場合は到達不可として、上限到達までの回数を出します。"
   },
   {
    "id": "simulator:encrypt",
@@ -1324,7 +1326,8 @@
     "limit_ref": "chat_random_trial_limit",
     "status": "available"
    },
-   "guidance": "simulator"
+   "guidance": "simulator",
+   "description": "インクリの成功確率・累積成功確率・期待試行回数と、通常方式の破壊確率を出します。"
   },
   {
    "id": "calculator:weapon",
@@ -1828,7 +1831,7 @@
     "status": "not_applicable"
    },
    "guidance": "simulator",
-   "description": "武器の系統と能力値、強化段階から、追加ダメージの期待値と等級ごとの範囲を出します。自分の追加ダメージを入力すると等級も判定します。"
+   "description": "武器の系統と能力値、強化段階から追加ダメージの期待値と等級ごとの範囲を出します。自分の追加ダメージを入力すると等級も判定します。韓国版で確認した仕様に基づきます。"
   },
   {
    "id": "calculator:eta",
@@ -2004,7 +2007,8 @@
     "limit_ref": null,
     "status": "not_applicable"
    },
-   "guidance": "simulator"
+   "guidance": "simulator",
+   "description": "現在レベルから目標レベルまでの必要経験値・SEED・材料と、所持分に対する不足分を出します。"
   },
   {
    "id": "calculator:damage",
@@ -2435,7 +2439,8 @@
     "limit_ref": null,
     "status": "not_applicable"
    },
-   "guidance": "simulator"
+   "guidance": "simulator",
+   "description": "スキル係数と与ダメージを出します。与ダメージは概算です。"
   },
   {
    "id": "calculator:hit",
@@ -2701,7 +2706,8 @@
     "limit_ref": null,
     "status": "not_applicable"
    },
-   "guidance": "simulator"
+   "guidance": "simulator",
+   "description": "命中P・敵の回避P・命中率と、必中に不足する分を出します。"
   },
   {
    "id": "calculator:onekill",
@@ -2961,7 +2967,8 @@
     "limit_ref": null,
     "status": "not_applicable"
    },
-   "guidance": "simulator"
+   "guidance": "simulator",
+   "description": "敵HPに対して1キルできるかと、不足ダメージ・必要1段ダメージの目安を出します。韓国版で確認した仕様に基づきます。"
   },
   {
    "id": "calculator:exp",
@@ -3100,7 +3107,8 @@
     "limit_ref": null,
     "status": "not_applicable"
    },
-   "guidance": "simulator"
+   "guidance": "simulator",
+   "description": "経験値バフの分類ごとの合成倍率を出します。"
   },
   {
    "id": "calculator:rare",
@@ -3239,7 +3247,8 @@
     "limit_ref": null,
     "status": "not_applicable"
    },
-   "guidance": "simulator"
+   "guidance": "simulator",
+   "description": "レアバフの分類ごとの合成倍率を出します。"
   },
   {
    "id": "simulator:redistribution",
@@ -3481,7 +3490,8 @@
     "limit_ref": null,
     "status": "not_applicable"
    },
-   "guidance": "simulator"
+   "guidance": "simulator",
+   "description": "再配分できるポイントの合計・残りと、再配分に必要なネニャフルポイントを出します。"
   },
   {
    "id": "simulator:core",
@@ -3741,7 +3751,8 @@
     "limit_ref": "chat_random_trial_limit",
     "status": "available"
    },
-   "guidance": "simulator"
+   "guidance": "simulator",
+   "description": "テシスコア強化の期待試行回数と期待費用を出します。失敗時は段階を維持します。"
   },
   {
    "id": "simulator:relic",
@@ -4063,7 +4074,8 @@
     "limit_ref": null,
     "status": "not_applicable"
    },
-   "guidance": "simulator"
+   "guidance": "simulator",
+   "description": "神鳥・ルナリアレリックの強化成功率と、能力値が上がるまでの期待試行回数を出します。韓国版で確認した仕様に基づきます。"
   },
   {
    "id": "simulator:enhance",
@@ -4284,7 +4296,8 @@
     "limit_ref": "chat_random_trial_limit",
     "status": "available"
    },
-   "guidance": "simulator"
+   "guidance": "simulator",
+   "description": "装備強化の期待試行回数と期待費用を出します。韓国版で確認した仕様に基づきます。"
   },
   {
    "id": "simulator:siena",
@@ -4490,7 +4503,8 @@
     "limit_ref": "chat_random_trial_limit",
     "status": "available"
    },
-   "guidance": "simulator"
+   "guidance": "simulator",
+   "description": "シエナのオーラ増幅の期待試行回数と期待費用を出します。失敗時は段階を維持します。"
   },
   {
    "id": "simulator:sienaaura",
@@ -4713,7 +4727,8 @@
     "limit_ref": "chat_random_trial_limit",
     "status": "available"
    },
-   "guidance": "simulator"
+   "guidance": "simulator",
+   "description": "シエナのオーラ追加オプションの出現確率・累積成功確率・期待試行回数を出します。韓国版で確認した仕様に基づきます。"
   },
   {
    "id": "simulator:hammer",
@@ -5265,7 +5280,8 @@
     "limit_ref": null,
     "status": "not_applicable"
    },
-   "guidance": "simulator"
+   "guidance": "simulator",
+   "description": "狙う能力値と値が出る確率、期待試行回数と費用を出します。ロックしていないスロットはすべて選び直されます。"
   },
   {
    "id": "simulator:kit",
@@ -5351,7 +5367,8 @@
     "limit_ref": null,
     "status": "pending_engine"
    },
-   "guidance": "korean_reference_notice"
+   "guidance": "korean_reference_notice",
+   "description": "トゥートゥー箱から狙うものが出る確率を出します。"
   },
   {
    "id": "term:cumulative-probability",
@@ -5555,7 +5572,8 @@
     "limit_ref": "chat_random_trial_limit",
     "status": "available"
    },
-   "guidance": "simulator"
+   "guidance": "simulator",
+   "description": "一定の成功確率から累積成功確率と期待試行回数を出します。成功後に確率が変わる場合には使えません。"
   }
  ]
 }

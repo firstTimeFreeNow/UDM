@@ -17,6 +17,7 @@ RULE_FIELDS = {
     'status': str, 'blocked_reasons': list, 'confidence': (str, type(None)),
     'assumption': bool, 'scope': str, 'source': list, 'chat': str,
     'simulator_id': (str, type(None)), 'random_trials': dict, 'guidance': str,
+    'description': str,
 }
 INPUT_FIELDS = {'name': str, 'label': str, 'type': str, 'unit': str, 'range': dict,
                 'required': bool, 'default': type(None), 'repeated': bool}

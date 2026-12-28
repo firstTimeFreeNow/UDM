@@ -142,7 +142,7 @@ export default function SimulatorWorkspace() {
     }
     const seed = trialSeed.trim();
     if (!/^\d+$/.test(seed) || BigInt(seed) > BigInt("18446744073709551615")) {
-      setTrialError("種は0〜18446744073709551615の整数で入力してください。同じ種では同じ結果を再現できます。");
+      setTrialError("種は0〜18446744073709551615の整数で入力してください。");
       setTrialResult(null);
       return;
     }
@@ -222,12 +222,12 @@ export default function SimulatorWorkspace() {
     }
   }
 
-  if (state.kind === "loading") return <main className={styles.container}><p>計算定義を読み込んでいます。</p></main>;
+  if (state.kind === "loading") return <main className={styles.container}><p>読み込んでいます。</p></main>;
   if (state.kind === "unavailable") {
     return (
       <main className={styles.container}>
         <h1>シミュレータ</h1>
-        <p>このリリースには計算定義が含まれていないため、シミュレータは使えません。</p>
+        <p>シミュレータは現在使えません。</p>
         <p><Link href="/talewiki/">TaleWikiへ戻る</Link></p>
       </main>
     );
@@ -236,7 +236,7 @@ export default function SimulatorWorkspace() {
     return (
       <main className={styles.container}>
         <h1>シミュレータ</h1>
-        <p>計算定義を読み込めませんでした。版や整合性を確認できない定義では計算しません。</p>
+        <p>シミュレータを読み込めませんでした。</p>
         <p><Link href="/talewiki/">TaleWikiへ戻る</Link></p>
       </main>
     );
@@ -244,7 +244,6 @@ export default function SimulatorWorkspace() {
 
   const { catalog } = state;
   const unsupported = rule ? unsupportedInputs(rule) : [];
-  const blocked = rule?.status !== "ready";
 
   return (
     <main className={styles.container}>
@@ -252,12 +251,7 @@ export default function SimulatorWorkspace() {
         <div>
           <h1>シミュレータ</h1>
           <p>
-            装備一式・予算・期間・在庫を含めた計画は
             <a href="../planner/">TalesNote 装備条件・強化計画</a>
-            で確認できます。
-          </p>
-          <p className={styles.meta}>
-            ログイン不要。計算定義の版 {catalog.version}（SHA-256 {catalog.sha256.slice(0, 12)}…）
           </p>
         </div>
         <div className={styles.headerActions}>
@@ -286,7 +280,6 @@ export default function SimulatorWorkspace() {
                         onClick={() => select(candidate)}
                       >
                         {candidate.displayName}
-                        {candidate.status !== "ready" ? <span className={styles.badge}>未対応</span> : null}
                       </button>
                     </li>
                   ))}
@@ -298,24 +291,16 @@ export default function SimulatorWorkspace() {
 
         <section className={styles.panel} aria-live="polite">
           {!rule ? (
-            <p>利用できる計算定義がありません。</p>
+            <p>使える計算がありません。</p>
           ) : (
             <>
               <h2>{rule.displayName}</h2>
-              {rule.nameUnconfirmed ? <p className={styles.meta}>日本版正式名称は未確定のため、作業用名称で表示しています。</p> : null}
-              {rule.scope ? <p>{rule.scope}</p> : null}
+              {rule.description ? <p>{rule.description}</p> : null}
               {rule.assumption ? <p className={styles.notice}>この方式は公式式ではなく、仮定に基づくものです。</p> : null}
 
-              {blocked ? (
+              {unsupported.length ? (
                 <div className={styles.notice} role="status">
-                  <p>この計算はまだ利用できません。</p>
-                  <ul>
-                    {rule.blockedReasons.map((reason) => <li key={reason}>{reason}</li>)}
-                  </ul>
-                </div>
-              ) : unsupported.length ? (
-                <div className={styles.notice} role="status">
-                  <p>次の入力形式は現在の計算エンジン契約では扱えないため、画面から計算できません。</p>
+                  <p>この計算は画面からは使えません。</p>
                   <ul>
                     {unsupported.map((port) => <li key={port.name}>{portLabel(port)}</li>)}
                   </ul>
@@ -525,7 +510,6 @@ export default function SimulatorWorkspace() {
                         </div>
                       ))}
                     </dl>
-                    <p className={styles.meta}>計算定義の版 {result.version}</p>
                   </div>
                 ) : (
                   <div className={styles.notice} role="status">
@@ -536,20 +520,11 @@ export default function SimulatorWorkspace() {
                 )
               ) : null}
 
-              {!blocked && !unsupported.length && rule.randomTrialsSupported ? (
+              {!unsupported.length && rule.randomTrialsSupported ? (
                 <section className={styles.result} aria-label="乱数試行">
                   <h3>乱数試行</h3>
-                  <p>
-                    確認済みの値のみで試行します。
-                  </p>
                   <p className={styles.meta}>
-                    試行結果は確率そのものではありません。成功回数は試行ごとにばらつくため、理論値と並べて確認してください。
-                    同じ入力・同じ種では同じ結果を再現できます。段階遷移の規則では失敗時に段階を維持し、
-                    目標到達で終了するため、実行回数が指定より少なくなる場合があります。
-                    1回あたりの上限は{SIMULATOR_RANDOM_TRIAL_LIMIT.toLocaleString()}回です（調整可能な初期値）。
-                    {rule.inputs.some((port) => port.name === "trial_count")
-                      ? "上の「試行回数」が空欄の場合は、乱数試行の回数を理論値の試行回数にも使います。"
-                      : ""}
+                    試行結果はばらつきます。理論値と並べて確認してください。
                   </p>
                   <form
                     onSubmit={(event) => {
@@ -570,7 +545,7 @@ export default function SimulatorWorkspace() {
                       />
                     </label>
                     <label className={styles.field}>
-                      <span>種（0以上の整数。同じ種で再現可能） ※必須</span>
+                      <span>種</span>
                       <input
                         inputMode="numeric"
                         required
@@ -629,10 +604,6 @@ export default function SimulatorWorkspace() {
                             </div>
                           ) : null}
                         </dl>
-                        <p className={styles.meta}>
-                          上の成功回数はこの種での試行結果であり、確率そのものではありません。
-                          確認済みの値のみ。計算定義の版 {trialResult.version}
-                        </p>
                       </div>
                     ) : (
                       <div className={styles.notice} role="status">
@@ -656,7 +627,6 @@ export default function SimulatorWorkspace() {
                         ) : (
                           source.ref
                         )}
-                        {source.type === "external" ? "（外部参考。日本版の既定値には使いません）" : ""}
                       </li>
                     ))}
                   </ul>

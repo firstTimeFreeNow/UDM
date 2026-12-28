@@ -50,7 +50,8 @@ export type SimulatorRule = {
   kind: "calculator" | "simulator" | "term" | "other";
   status: string;
   blockedReasons: string[];
-  scope: string;
+  /** User-facing one-line description; scope stays an internal record. */
+  description: string;
   sources: SimulatorSource[];
   inputs: SimulatorPort[];
   outputs: SimulatorPort[];
@@ -375,7 +376,9 @@ export function parseSimulatorCatalog(document: CalculationDocument): SimulatorC
     const registryStatus = entry ? text(entry.status) : "";
     // Avatar fitting and the all-user aggregate are out of scope by decision;
     // deferred/excluded registry entries never become usable screens.
-    if ((simulatorId && EXCLUDED_SIMULATOR_IDS.has(simulatorId)) || registryStatus === "deferred" || registryStatus === "excluded") {
+    // Rules that are not ready are not listed either, so a direct link to
+    // one falls back to the first listed rule instead of a blocked screen.
+    if ((simulatorId && EXCLUDED_SIMULATOR_IDS.has(simulatorId)) || registryStatus === "deferred" || registryStatus === "excluded" || text(raw.status) !== "ready") {
       continue;
     }
     const jpName = entry && typeof entry.jp_name === "string" && entry.jp_name ? entry.jp_name : null;
@@ -390,7 +393,7 @@ export function parseSimulatorCatalog(document: CalculationDocument): SimulatorC
       kind: prefix === "calculator" || prefix === "simulator" || prefix === "term" ? prefix : "other",
       status: text(raw.status),
       blockedReasons: Array.isArray(raw.blocked_reasons) ? raw.blocked_reasons.filter((v): v is string => typeof v === "string") : [],
-      scope: text(raw.scope),
+      description: text(raw.description),
       sources: Array.isArray(raw.source)
         ? raw.source.filter(isRecord).map((s) => ({ type: text(s.type), ref: text(s.ref) })).filter((s) => s.ref)
         : [],
@@ -420,7 +423,7 @@ export function parseSimulatorCatalog(document: CalculationDocument): SimulatorC
   };
 }
 
-/** Inputs the current engine contract can accept from a plain form. */
+/** Inputs a plain form can accept. */
 export function unsupportedInputs(rule: SimulatorRule): SimulatorPort[] {
   return rule.inputs.filter((port) => !["integer", "decimal", "string"].includes(port.type));
 }
@@ -498,17 +501,16 @@ export function formatOutputValue(value: unknown): string {
 }
 
 /** Human-readable reason lines; never fabricate a numeric result. */
-export function resultReasonLines(rule: SimulatorRule, result: CalculationResult): string[] {
+export function resultReasonLines(_rule: SimulatorRule, result: CalculationResult): string[] {
   if (result.status === "ok") return [];
-  if (rule.blockedReasons.length) return rule.blockedReasons;
   const labels: Record<string, string> = {
     equipment_required: "対象装備の部位とレベルが必要です。",
-    equipment_not_supported: "この部位は現在の計算定義では対象外です。",
-    equipment_level_unavailable: "その装備レベルの日本版定義がありません。",
-    invalid_input: "入力値が計算定義の範囲外です。",
-    unknown_rule: "この計算は現在の定義に含まれていません。",
-    unsupported_or_unverified_definition: "この計算はまだ利用できません。",
-    random_trials_not_supported: "この計算は確率を導出できないため、乱数試行の対象外です。",
+    equipment_not_supported: "この部位は対象外です。",
+    equipment_level_unavailable: "その装備レベルでは計算できません。",
+    invalid_input: "入力値が範囲外です。",
+    unknown_rule: "この計算は使えません。",
+    unsupported_or_unverified_definition: "この計算は使えません。",
+    random_trials_not_supported: "この計算では乱数試行は使えません。",
   };
   return result.reasons.map((reason) => labels[reason] ?? reason);
 }
