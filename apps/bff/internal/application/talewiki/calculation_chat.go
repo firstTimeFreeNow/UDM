@@ -13,7 +13,6 @@ import (
 	"strconv"
 	"strings"
 	"time"
-	"unicode"
 
 	knowledge "github.com/firstTimeFreeNow/UDM/apps/bff/internal/domain/talewiki"
 	"golang.org/x/text/unicode/norm"
@@ -145,7 +144,6 @@ type calculationCatalog struct {
 }
 type chatCalculation struct {
 	datasetVersion string
-	context        string
 	sources        []knowledge.EntityRef
 	result         knowledge.CalculationResult
 	missing        []knowledge.MissingInput
@@ -165,7 +163,6 @@ var koreanReferenceIntent = regexp.MustCompile(`韓国(?:参考値|版の(?:参�
 var aggregateCalculationIntent = regexp.MustCompile(`全利用者|全ユーザー|利用者全体|集合実測`)
 var randomCalculationIntent = regexp.MustCompile(`乱数|ランダム|試行して|試行実行|シミュレート`)
 var inputLiteral = regexp.MustCompile(`[-+]?[0-9][0-9,]*(?:\.[0-9]+)?(?:[eE][-+]?[0-9]+)?(?:%|万|億)?`)
-var explanationNumber = regexp.MustCompile(`[\p{N}〇零一二三四五六七八九十百千万億兆]`)
 
 // Encrypt (インクリ) consultation wording that is not a plain calculation
 // request. It only opens the calculation path together with インクリ, so a
@@ -287,14 +284,7 @@ func (s *Service) loadCalculationCatalog(ctx context.Context) (*knowledge.Calcul
 					}
 					for _, source := range parameter.Source {
 						if source.URL != "" && !seen[source.URL] {
-							kind := "日本版側の資料"
-							if source.OriginalRegion == "kr" {
-								kind = "韓国公式由来・日本版同等性確認済みの資料"
-							}
-							if parameter.Confidence == "observed" {
-								kind += "（観測）"
-							}
-							catalog.Rules[i].SourceNotes += "\n出典: " + source.URL + " — " + kind
+							catalog.Rules[i].SourceNotes += "\n出典: " + source.URL
 							seen[source.URL] = true
 						}
 					}
@@ -772,7 +762,7 @@ func koreanReferenceRule(rule CalculationCandidate) bool {
 // splits on. The link is plain answer text: no new response field.
 func simulatorGuidanceLine(rule CalculationCandidate, inputs map[string]any) string {
 	if rule.ID == "" {
-		return "シミュレータ画面で条件を変えて確認できます: /talewiki/simulator/"
+		return "シミュレータを開く: /talewiki/simulator/"
 	}
 	query := url.Values{}
 	query.Set("rule", rule.ID)
@@ -785,7 +775,7 @@ func simulatorGuidanceLine(rule CalculationCandidate, inputs map[string]any) str
 			query.Set(port.Name, text)
 		}
 	}
-	return "シミュレータ画面で条件を変えて確認できます: /talewiki/simulator/?" + query.Encode()
+	return "シミュレータを開く: /talewiki/simulator/?" + query.Encode()
 }
 func guidanceInputText(value any) (string, bool) {
 	switch v := value.(type) {
@@ -871,9 +861,13 @@ func plannerGuidanceCalculation(reason, message string, rule CalculationCandidat
 	if encoded := query.Encode(); encoded != "" {
 		link += "?" + encoded
 	}
+	answer := "装備条件・強化計画を開く: " + link
+	if message != "" {
+		answer = message + "\n" + answer
+	}
 	return &chatCalculation{
 		result: knowledge.CalculationResult{Status: "unavailable", RuleID: rule.ID, Outputs: map[string]any{}, Reasons: []string{reason}},
-		answer: message + "\n装備一式・予算・期間・在庫を含めた計画はTalesNoteの装備条件・強化計画で確認できます: " + link,
+		answer: answer,
 	}
 }
 
@@ -1142,7 +1136,6 @@ var purchaseOptionPatterns = []*regexp.Regexp{
 
 type encryptConsultation struct {
 	result         *chatCalculation
-	note           string
 	restrictRuleID string
 }
 
@@ -1176,9 +1169,7 @@ func encryptConsultationGuardrail(question string, catalog calculationCatalog, c
 	inputs := map[string]any{}
 	applyDeterministicCalculationInputs(q, *ready, inputs)
 	if plannerPlanIntent.MatchString(q) {
-		return encryptConsultation{result: plannerGuidanceCalculation("planner_plan_guidance",
-			"装備一式・予算・期間・在庫が絡む相談は、1部位の単体計算ではなく計画として扱います。",
-			*ready, inputs)}
+		return encryptConsultation{result: plannerGuidanceCalculation("planner_plan_guidance", "", *ready, inputs)}
 	}
 	if trials, ok := capturedInt(trialCountPattern, q); ok {
 		inputs["trial_count"] = float64(trials)
@@ -1187,12 +1178,12 @@ func encryptConsultationGuardrail(question string, catalog calculationCatalog, c
 	legacyNegated := legacy && legacyEncryptNegation.MatchString(q)
 	if legacy && !legacyNegated {
 		return encryptConsultation{result: guidanceCalculation("legacy_method_not_standard",
-			"王室等の旧方式は現在の標準案内としては扱いません。現在の方式ではビアヌのインクリを優先し、エタインクリはエタレベルが必要な装備向けとして分けて確認してください。どちらの方式で計算するか明示してください。",
+			"ビアヌのインクリとエタインクリのどちらで計算しますか。",
 			*ready, inputs)}
 	}
 	if multiSuccessIntent.MatchString(q) {
 		return encryptConsultation{result: guidanceCalculation("multi_success_confirmation",
-			"あと複数回成功させる話を、試行回数の累積確率には置き換えません。現在の規則で返せるのは次回成功の確率・累積確率・期待試行回数です。少なくとも1回成功する確率を知りたい場合は、その旨を明示してください。",
+			"次回成功の確率、累積確率、期待試行回数のどれを計算しますか。",
 			*ready, inputs)}
 	}
 	optionKinds := 0
@@ -1205,22 +1196,16 @@ func encryptConsultationGuardrail(question string, catalog calculationCatalog, c
 	explicitProbability := encryptExplicitProbability.MatchString(q)
 	if encryptCostIntent.MatchString(q) && !explicitProbability {
 		return encryptConsultation{result: guidanceCalculation("encrypt_cost_confirmation",
-			"購入方法ごとの費用は合算しません。SEEDで買う場合と課金・NP等で買う場合は分けて確認してください。現在の規則ではインクリの費用そのものは返せないため、確率と期待試行回数はシミュレータで確認し、費用は購入方法と単価を一つに絞って相談してください。",
+			"購入方法ごとに分けて確認してください。",
 			*ready, inputs)}
 	}
 	if trials, ok := capturedInt(ambiguousTrialPattern, q); ok && !explicitAtLeastOneSuccess.MatchString(q) {
 		return encryptConsultation{result: guidanceCalculation("ambiguous_trial_purpose",
-			fmt.Sprintf("%d回試す目的を確認させてください。%d回試行して少なくとも1回成功する確率ですか、それともあと%d回成功させる話ですか。後者の複数回成功する確率は、現在の規則では計算できません。前者であれば「少なくとも1回成功する確率」と明示してください。", trials, trials, trials),
+			fmt.Sprintf("%d回試して少なくとも1回成功する確率ですか、それともあと%d回成功させる話ですか。", trials, trials),
 			*ready, inputs)}
 	}
 	consultation := encryptConsultation{}
-	if legacyNegated {
-		consultation.note = "王室等の旧方式は標準案内として使わず、現在の方式で計算しています。"
-	}
-	if multipleOptions && explicitProbability {
-		consultation.note = "購入方法ごとの費用は合算していません。ここでは確率だけを計算し、費用は購入方法ごとに分けて確認してください。"
-	}
-	if consultation.note != "" || explicitProbability && !strings.Contains(q, "最適化") {
+	if legacyNegated || explicitProbability && (multipleOptions || !strings.Contains(q, "最適化")) {
 		consultation.restrictRuleID = ready.ID
 	}
 	return consultation
@@ -1305,19 +1290,19 @@ func (s *Service) prepareCalculation(ctx context.Context, uid string, req AskReq
 		return nil, nil
 	}
 	if aggregateCalculationIntent.MatchString(req.Question) {
-		return unavailableCalculation("aggregate_excluded", "全利用者の集計は計算の対象外です。独立・一定確率の一般式だけを扱います。"), nil
+		return unavailableCalculation("aggregate_excluded", "全利用者の集計は出せません。"), nil
 	}
 	koreanReference := koreanReferenceIntent.MatchString(req.Question)
 	randomMode := randomCalculationIntent.MatchString(req.Question)
 	engine, catalog, err := s.loadCalculationCatalog(ctx)
 	if err != nil {
 		if koreanReference {
-			return unavailableCalculation("korean_reference_not_allowed", "この計算はチャットでは返せません。シミュレータ画面で確認してください。\n"+simulatorGuidanceLine(CalculationCandidate{}, nil)), nil
+			return unavailableCalculation("korean_reference_not_allowed", "韓国版で確認した仕様に基づきます。\n"+simulatorGuidanceLine(CalculationCandidate{}, nil)), nil
 		}
 		return nil, err
 	}
 	if engine == nil {
-		return unavailableCalculation("definitions_unavailable", "計算定義が配信されていないため、計算できません。"), nil
+		return unavailableCalculation("definitions_unavailable", "計算できません。時間をおいてもう一度お試しください。"), nil
 	}
 	ranked, datasetVersion, err := s.store.Candidates(ctx, req.Question, nil, s.cfg.EmbeddingModel, false, 12)
 	if err != nil {
@@ -1352,7 +1337,7 @@ func (s *Service) prepareCalculation(ctx context.Context, uid string, req AskReq
 		}
 		return &chatCalculation{
 			result: knowledge.CalculationResult{Status: "unavailable", RuleID: rule.ID, Outputs: map[string]any{}, Reasons: []string{"korean_reference_not_allowed"}},
-			answer: "この計算はチャットでは返せません。韓国版で確認した仕様に基づく対象は、シミュレータ画面で確認してください。\n" + guidanceLinesOrGeneric(candidates),
+			answer: "韓国版で確認した仕様に基づきます。\n" + guidanceLinesOrGeneric(candidates),
 		}, nil
 	}
 	consultation := encryptConsultationGuardrail(req.Question, catalog, candidates)
@@ -1409,10 +1394,7 @@ func (s *Service) prepareCalculation(ctx context.Context, uid string, req AskReq
 			result.answer += "\n" + s.randomTrialSummary(engine, rule, state.Inputs, req.Question, equipment...)
 		}
 	}
-	if result != nil && consultation.note != "" && !strings.Contains(result.answer, consultation.note) {
-		result.answer += "\n" + consultation.note
-	}
-	addCalculationContext(result, req.Question, state.Inputs, ranked, datasetVersion)
+	addCalculationSources(result, ranked, datasetVersion)
 	return result, err
 }
 
@@ -1434,13 +1416,13 @@ func (s *Service) randomTrialSummary(engine *knowledge.CalculationEngine, rule C
 		seed = match[1]
 	}
 	if !engine.SupportsRandomTrials(rule.ID) {
-		return "この規則は乱数試行の対象外です。理論値を参照するか、シミュレータ画面で条件を確認してください。"
+		return "この計算では乱数試行は使えません。"
 	}
 	trial := engine.RunRandomTrialsWithLimit(rule.ID, inputs, "chat", trials, seed, limit, equipment...)
 	if trial.Status != "ok" {
-		return "乱数試行は実行できませんでした（" + strings.Join(trial.Reasons, ", ") + "）。上限は1回の質問で" + strconv.Itoa(limit) + "回までで、それ以上はシミュレータ画面で試してください。"
+		return "乱数試行は実行できませんでした。入力と試行回数（" + strconv.Itoa(limit) + "回まで）を確認してください。"
 	}
-	line := fmt.Sprintf("乱数試行（要約のみ、種%s、日本版のみ）: %d回実行して成功%d回。試行結果は確率そのものではありません。", trial.Seed, trial.Trials, trial.Successes)
+	line := fmt.Sprintf("%d回試して%d回成功しました。", trial.Trials, trial.Successes)
 	if trial.Theoretical.Probability != "" {
 		line += "理論上の1回あたり確率は" + trial.Theoretical.Probability + "、累積確率は" + trial.Theoretical.CumulativeProbability + "です。"
 	}
@@ -1487,7 +1469,7 @@ func (s *Service) continueCalculation(ctx context.Context, uid string, req AskRe
 	}
 	if engine == nil || engine.Identity() != state.Identity {
 		_ = s.calculationSessions.DeleteCalculationSession(ctx, uid, state.ID)
-		return unavailableCalculation("definition_version_mismatch", "計算定義が更新されたため、新しい質問から計算し直してください。"), usage, nil
+		return unavailableCalculation("definition_version_mismatch", "計算できません。新しい質問でお試しください。"), usage, nil
 	}
 	var rule CalculationCandidate
 	for _, candidate := range catalog.Rules {
@@ -1630,7 +1612,7 @@ func (s *Service) continueCalculation(ctx context.Context, uid string, req AskRe
 		if lookupErr != nil {
 			return nil, nil, lookupErr
 		}
-		addCalculationContext(result, state.Question, state.Inputs, ranked, version)
+		addCalculationSources(result, ranked, version)
 	}
 	if !validInputs && result != nil {
 		result.answer = "入力値が計算条件に合いません。入力値・範囲を確認してください。\n" + result.answer
@@ -1728,7 +1710,7 @@ func (s *Service) evaluateCalculation(ctx context.Context, uid string, engine *k
 	}
 	if len(result.missing) > 0 {
 		if s.calculationSessions == nil {
-			return guidanceCalculation("sessions_unavailable", "計算の継続機能を利用できません。必要な入力をそろえて新しい質問を送信してください。", rule, state.Inputs), nil
+			return guidanceCalculation("sessions_unavailable", "計算できません。必要な入力をそろえて新しい質問を送信してください。", rule, state.Inputs), nil
 		}
 		token, err := encodeContinuation(state)
 		if err != nil {
@@ -1746,21 +1728,10 @@ func (s *Service) evaluateCalculation(ctx context.Context, uid string, engine *k
 			return nil, err
 		}
 		result.token = token
-		result.answer = "不足している入力をまとめて入力してください。この計算の継続入力では質問枠を消費しません。"
+		result.answer = "不足している入力をまとめて入力してください。"
 		if correction {
-			result.answer = "入力値の範囲と現在・目標の順序を確認し、修正してください。継続入力では質問枠を消費しません。"
+			result.answer = "入力値の範囲と現在・目標の順序を確認し、修正してください。"
 		}
-		if isEncryptRule(rule) {
-			for _, missing := range result.missing {
-				if missing.ID == "mode" {
-					result.answer += "\nインクリの種類は、まずビアヌのインクリを優先して確認してください。エタインクリはエタレベルが必要な装備向けです。"
-				}
-				if missing.ID == "current_successes" {
-					result.answer += "\n現在成功済み回数は、これまでに通っている回数です。"
-				}
-			}
-		}
-		result.answer += "\n入力条件: " + strings.ReplaceAll(rule.Scope, "後段", "対象外")
 		result.answer = appendSimulatorGuidance(result.answer, rule, state.Inputs)
 		return result, nil
 	}
@@ -1769,31 +1740,60 @@ func (s *Service) evaluateCalculation(ctx context.Context, uid string, engine *k
 	}
 	result.complete = result.result.Status == "ok"
 	result.answer = calculationAnswer(result.result)
-	if koreanReferenceRule(rule) && result.result.Status == "blocked" {
-		result.answer += "\n韓国版で確認した仕様に基づく対象です。シミュレータ画面で確認してください。"
-	}
-	if (rule.Assumption || rule.Guidance == "assumption_notice") && result.result.Status == "blocked" {
-		result.answer += "\n公式式ではなく仮定に基づくため、公式の期待値として返せません。"
+	if result.complete || result.result.Status == "blocked" {
+		for _, note := range calculationResultNotes(rule, result.complete) {
+			result.answer += "\n" + note
+		}
 	}
 	if result.result.Status == "blocked" {
 		if existing, ok := state.Inputs["existing_options"].([]any); ok && len(existing) > 0 {
-			result.answer += "\n既存オプションがある場合の除外後の再配分は計算対象に含まれません。既存オプションなしの場合だけ計算できます。"
+			result.answer += "\n既存オプションがある場合は計算できません。既存オプションなしの場合だけ計算できます。"
 		} else if _, ok := state.Inputs["buffs"]; ok {
-			result.answer += "\nバフ名が定義と一致しないか、同じ分類ブロック内で重複している可能性があります。バフ名と組み合わせを確認してください。"
+			result.answer += "\nバフ名が一致しないか、同じ分類内で重複している可能性があります。バフ名と組み合わせを確認してください。"
 		}
 	}
 	if result.complete {
-		result.answer += "\n適用範囲: " + strings.ReplaceAll(rule.Scope, "後段", "対象外") + rule.SourceNotes
 		if isEncryptRule(rule) {
 			if mode, ok := state.Inputs["mode"].(float64); ok && mode == 1 {
-				result.answer += "\nエタインクリとして計算しています。ビアヌのインクリが使える場合はそちらを優先し、エタインクリはエタレベルが必要な装備向けとして分けてください。"
+				result.answer += "\nエタインクリとして計算しています。"
 			} else {
-				result.answer += "\nビアヌのインクリとして計算しています。エタインクリはエタレベルが必要な装備向けです。"
+				result.answer += "\nビアヌのインクリとして計算しています。"
 			}
 		}
+		result.answer += rule.SourceNotes
 	}
 	result.answer = appendSimulatorGuidance(result.answer, rule, state.Inputs)
 	return result, nil
+}
+
+// calculationResultNotes returns only the short notes a reader needs to
+// interpret the result: a Korean-spec basis, a non-official assumption,
+// an approximation, failure behaviour, and the general formula's limit.
+// The rule scope itself is internal record and is not shown.
+func calculationResultNotes(rule CalculationCandidate, complete bool) []string {
+	var notes []string
+	if koreanReferenceRule(rule) || strings.Contains(rule.Scope, "韓国版で確認した仕様に基づ") {
+		notes = append(notes, "韓国版で確認した仕様に基づきます。")
+	}
+	if rule.Assumption || rule.Guidance == "assumption_notice" {
+		notes = append(notes, "公式式ではなく仮定に基づきます。")
+	}
+	if !complete {
+		return notes
+	}
+	if strings.Contains(rule.Scope, "概算") {
+		notes = append(notes, "概算です。")
+	}
+	if strings.Contains(rule.Scope, "失敗時は段階維持") {
+		notes = append(notes, "失敗時は段階維持です。")
+	}
+	if strings.Contains(rule.Scope, "全スロットが選び直される") {
+		notes = append(notes, "ロックしていない全スロットが選び直されるため、種類も変わり得ます。")
+	}
+	if strings.Contains(rule.Scope, "成功後に確率が変わる場合には使えない") {
+		notes = append(notes, "成功後に確率が変わる場合には使えません。")
+	}
+	return notes
 }
 
 func calculationAnswer(result knowledge.CalculationResult) string {
@@ -1807,15 +1807,15 @@ func calculationAnswer(result knowledge.CalculationResult) string {
 			case "equipment_required":
 				reasons = append(reasons, "対象装備の部位とレベルが必要です。")
 			case "equipment_not_supported":
-				reasons = append(reasons, "この部位は現在の計算定義では対象外です。")
+				reasons = append(reasons, "この部位は対象外です。")
 			case "equipment_level_unavailable":
-				reasons = append(reasons, "その装備レベルの日本版定義がありません。")
+				reasons = append(reasons, "その装備レベルでは計算できません。")
 			case "unsupported_or_unverified_definition":
 				reasons = append(reasons, "この計算はまだ利用できません。")
 			case "unknown_rule":
-				reasons = append(reasons, "この計算は現在の定義に含まれていません。")
+				reasons = append(reasons, "この計算は使えません。")
 			default:
-				reasons = append(reasons, reason)
+				// Blocked reasons are internal record; they are not shown.
 			}
 		}
 		return "計算できません。" + strings.Join(reasons, " ")
@@ -1864,7 +1864,6 @@ func calculationAnswer(result knowledge.CalculationResult) string {
 		}
 		appendValue(label, result.Outputs[name])
 	}
-	lines = append(lines, "登録された適用範囲と前提に基づく計算です。確率計算は独立・一定確率の場合の理論値です。")
 	return strings.Join(lines, "\n")
 }
 func sortedKeys[V any](values map[string]V) []string {
@@ -1876,7 +1875,7 @@ func sortedKeys[V any](values map[string]V) []string {
 	return keys
 }
 
-func addCalculationContext(result *chatCalculation, question string, inputs map[string]any, ranked []knowledge.Candidate, version string) {
+func addCalculationSources(result *chatCalculation, ranked []knowledge.Candidate, version string) {
 	if result == nil {
 		return
 	}
@@ -1885,10 +1884,9 @@ func addCalculationContext(result *chatCalculation, question string, inputs map[
 	for _, candidate := range candidates {
 		result.sources = append(result.sources, candidate.EntityRef)
 	}
-	result.context = BuildPrompt(question, inputs, candidates, false)
 }
 
-func (a *AskSession) streamCalculation(ctx context.Context, send func(Event) error) {
+func (a *AskSession) streamCalculation(_ context.Context, send func(Event) error) {
 	result := a.calculation
 	if err := send(Event{Type: "status", Status: "generating"}); err != nil {
 		return
@@ -1899,26 +1897,6 @@ func (a *AskSession) streamCalculation(ctx context.Context, send func(Event) err
 		}
 	}
 	answer := result.answer
-	if result.complete && a.service.gen != nil {
-		generationCtx, cancel := context.WithTimeout(ctx, 15*time.Second)
-		defer cancel()
-		// Only prose is generated. Numbers are rendered directly from the engine
-		// after buffering and rejecting every numeric (including CJK) addition.
-		var explanation strings.Builder
-		prompt := fmt.Sprintf("質問: %s\n確定した計算結果: %s\n説明用の検索候補:\n%s", a.request.Question, answer, result.context)
-		in, out, err := a.service.gen.Generate(generationCtx, "計算結果を変更せず、適用前提だけを短い日本語一文で説明してください。数字・漢数字・数量・別の計算・新しい確率や費用・出典番号は書かないでください。", nil, prompt, func(text string) error {
-			if explanation.Len()+len(text) > 8192 {
-				return knowledge.Fail("UPSTREAM_UNAVAILABLE")
-			}
-			explanation.WriteString(text)
-			return nil
-		})
-		_ = a.service.store.RecordTokens(ctx, a.uid, in, out)
-		text := strings.TrimSpace(explanation.String())
-		if err == nil && text != "" && !explanationNumber.MatchString(text) && !strings.ContainsFunc(text, unicode.IsDigit) {
-			answer += "\n" + text
-		}
-	}
 	if err := send(Event{Type: "answer_delta", Text: answer}); err != nil {
 		return
 	}

@@ -332,14 +332,14 @@ func TestChatVersionChangeAndRejectedExtractionNeverProduceNumbers(t *testing.T)
 		t.Fatal("invented value calculated", done)
 	}
 }
-func TestChatNumericExplanationIsDiscardedBeforeStreaming(t *testing.T) {
+func TestChatAnswerDoesNotGenerateExplanation(t *testing.T) {
 	s, _, _, extractor := chatFixture(t)
 	extractor.result.Inputs["trial_count"] = 2
 	extractor.result.Evidence["trial_count"] = "2"
 	gen := &explanationStub{text: "成功率は9999です"}
 	s.gen = gen
 	done, answer := runChat(t, s, "u", AskRequest{Question: "10%で2回の累積確率を計算"})
-	if done.Calculation.Status != "ok" || strings.Contains(answer, "9999") || !strings.Contains(answer, "0.190000") || gen.calls != 1 {
+	if done.Calculation.Status != "ok" || strings.Contains(answer, "9999") || !strings.Contains(answer, "0.190000") || gen.calls != 0 {
 		t.Fatal(answer)
 	}
 }
@@ -353,7 +353,7 @@ func TestChatZeroProbabilityAndDeclaredScopeRemainVisible(t *testing.T) {
 	}
 	extractor.result = CalculationExtraction{RuleID: "simulator:enhance", Inputs: map[string]float64{"current_stage": 12, "target_stage": 13}, Evidence: map[string]string{"current_stage": "＋12", "target_stage": "＋13"}}
 	_, answer = runChat(t, s, "u", AskRequest{Question: "アビスアーマーを＋12から＋13にする期待費用を計算"})
-	if !strings.Contains(answer, "Lv310") || !strings.Contains(answer, "出典:") {
+	if !strings.Contains(answer, "韓国版で確認した仕様") || !strings.Contains(answer, "出典:") {
 		t.Fatal(answer)
 	}
 }

@@ -71,7 +71,7 @@ func (s *Service) calculationEquipment(ctx context.Context, question string, eng
 	}
 	record := records[0]
 	if record.Entity.Type != "item" || record.Entity.ID == "" {
-		return nil, unavailableCalculation("equipment_required", "対象装備の実体を確認できないため計算できません。"), nil
+		return nil, unavailableCalculation("equipment_required", "対象装備を確認できないため計算できません。"), nil
 	}
 	target := equipmentContext(record.Attributes)
 	if target.Slot != "" && target.Slot != "武器" && target.Slot != "鎧" {
