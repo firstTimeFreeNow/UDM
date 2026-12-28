@@ -56,7 +56,7 @@ function renderAnswer(text: string): ReactNode {
     if (!trimmed) return null;
     const isBullet = /^[-・*]\s+/.test(trimmed);
     const content = isBullet ? trimmed.replace(/^[-・*]\s+/, "") : trimmed;
-    const parts = content.split(/(\[S?\d+\]|\*\*[^*]+\*\*|\/talewiki\/simulator\/(?:\?[^\s]*)?)/g).filter(Boolean);
+    const parts = content.split(/(\[S?\d+\]|\*\*[^*]+\*\*|\/talewiki\/(?:simulator|planner)\/(?:\?[^\s]*)?)/g).filter(Boolean);
     const nodes = parts.map((part, partIndex) => {
       if (/^\[S?\d+\]$/.test(part)) {
         return null;
@@ -64,10 +64,10 @@ function renderAnswer(text: string): ReactNode {
       if (part.startsWith("**") && part.endsWith("**")) {
         return <strong key={partIndex}>{part.slice(2, -2)}</strong>;
       }
-      if (part.startsWith("/talewiki/simulator/")) {
+      if (part.startsWith("/talewiki/simulator/") || part.startsWith("/talewiki/planner/")) {
         return (
           <Link key={partIndex} href={part} className={styles.ragSourceLink}>
-            シミュレータ画面を開く
+            {part.startsWith("/talewiki/planner/") ? "装備条件・強化計画を開く" : "シミュレータ画面を開く"}
           </Link>
         );
       }

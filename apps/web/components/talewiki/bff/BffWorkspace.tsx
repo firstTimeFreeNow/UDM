@@ -141,6 +141,7 @@ export default function BffWorkspace() {
         <div ref={setSearchTarget} />
         <nav aria-label="計算機・シミュレータ">
           <Link href="/talewiki/simulator/" className={styles.newChatButton}>計算機・シミュレータ一覧</Link>
+          <Link href="/talewiki/planner/" className={styles.newChatButton}>TalesNote 装備条件・強化計画</Link>
         </nav>
         <nav className={styles.threadHistory} aria-label="保存したチャット">
           <h2>チャット履歴</h2>

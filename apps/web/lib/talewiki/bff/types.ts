@@ -96,6 +96,29 @@ export function simulatorHref(
   return `/talewiki/simulator/?${params.toString()}`;
 }
 
+/** TalesNoteの装備条件・強化計画（equipment-planner）へのリンク。 */
+export const PLANNER_HREF = "/talewiki/planner/";
+
+/**
+ * 装備一式・予算・期間・在庫の計画へつながる規則。
+ * 知識ビュー・検索では、サーバーが付けたシミュレータ案内の規則IDから
+ * planner案内の要否を決める。実体の題名などからクライアントで推測しない。
+ * planner画面はクエリ入力を読まないため、入力引き継ぎは付けない。
+ */
+const PLANNER_GUIDANCE_RULE_IDS = new Set([
+  "calculator:equipment",
+  "calculator:encrypt",
+  "simulator:encrypt",
+  "simulator:enhance",
+  "simulator:core",
+]);
+
+export function hasPlannerGuidance(
+  guidance?: readonly { ruleId: string }[] | null,
+): boolean {
+  return Boolean(guidance?.some((item) => PLANNER_GUIDANCE_RULE_IDS.has(item.ruleId)));
+}
+
 export type BffViewResponse = {
   datasetVersion?: string;
   entity: BffEntityRef;

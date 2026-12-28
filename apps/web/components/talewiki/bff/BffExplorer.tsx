@@ -6,8 +6,8 @@ import styles from "../talewiki.module.css";
 import { BffError, searchTalewiki } from "../../../lib/talewiki/bff/client";
 import { createPortal } from "react-dom";
 import { EntityBadges } from "./DocumentRenderer";
-import type { BffCategoryCount, BffSearchResult } from "../../../lib/talewiki/bff/types";
-import { categoryLabel, categoryType, typeLabel, viewHref } from "../../../lib/talewiki/bff/types";
+import type { BffCategoryCount, BffSearchResult, BffSimulatorGuidance } from "../../../lib/talewiki/bff/types";
+import { categoryLabel, categoryType, hasPlannerGuidance, PLANNER_HREF, typeLabel, viewHref } from "../../../lib/talewiki/bff/types";
 
 export default function BffExplorer({ sidebarTarget, onSearchStart }: { sidebarTarget: HTMLDivElement | null; onSearchStart: () => void }) {
   const [query, setQuery] = useState("");
@@ -15,6 +15,7 @@ export default function BffExplorer({ sidebarTarget, onSearchStart }: { sidebarT
   const [typeFilter, setTypeFilter] = useState<string | null>(null);
   const [categoryFilter, setCategoryFilter] = useState<string | null>(null);
   const [results, setResults] = useState<BffSearchResult[] | null>(null);
+  const [searchGuidance, setSearchGuidance] = useState<BffSimulatorGuidance[]>([]);
   const [categories, setCategories] = useState<BffCategoryCount[]>([]);
   const [knownTypes, setKnownTypes] = useState<string[]>([]);
   const [loading, setLoading] = useState(false);
@@ -40,6 +41,7 @@ export default function BffExplorer({ sidebarTarget, onSearchStart }: { sidebarT
       });
       if (abortRef.current !== controller) return;
       setResults(response.results);
+      setSearchGuidance(response.simulatorGuidance ?? []);
       // 絞り込みで消えないよう、返ってきたカテゴリ・種別は蓄積する
       setCategories((prev) => {
         const merged = new Map(prev.map((category) => [category.path, category]));
@@ -66,6 +68,7 @@ export default function BffExplorer({ sidebarTarget, onSearchStart }: { sidebarT
         return;
       }
       setResults(null);
+      setSearchGuidance([]);
       setError(
         searchError instanceof BffError
           ? searchError.message
@@ -110,6 +113,7 @@ export default function BffExplorer({ sidebarTarget, onSearchStart }: { sidebarT
     setTypeFilter(null);
     setCategoryFilter(null);
     setResults(null);
+    setSearchGuidance([]);
     setError(null);
   };
 
@@ -159,6 +163,13 @@ export default function BffExplorer({ sidebarTarget, onSearchStart }: { sidebarT
           onClick={() => void runSearch(submittedQuery, typeFilter)}>もう一度検索する</button></div> :
           loading ? <p className={styles.empty} role="status">検索しています…</p> : visibleResults !== null ? <>
             <p className={styles.resultCount}>「{submittedQuery}」の検索結果 {visibleResults.length}件</p>
+            {hasPlannerGuidance(searchGuidance) ? (
+              <p className={styles.empty}>
+                装備一式・予算・期間・在庫を含めた計画は
+                <Link href={PLANNER_HREF} className={styles.ragSourceLink}>TalesNote 装備条件・強化計画</Link>
+                で確認できます。
+              </p>
+            ) : null}
             {visibleResults.length === 0 ? <p className={styles.empty}>一致する記事がありません。言葉や分類を変えて探してください。</p> :
               <ul className={styles.cardList}>{visibleResults.map((result) => <li key={result.id} className={styles.card}>
                 <Link href={viewHref(result.type, result.slug)} className={styles.cardLink}>
@@ -174,6 +185,11 @@ export default function BffExplorer({ sidebarTarget, onSearchStart }: { sidebarT
                         {guidance.ruleName ? `${guidance.ruleName}をシミュレータで確認する` : "シミュレータで確認する"}
                       </Link>
                     ))}
+                    {hasPlannerGuidance(result.simulatorGuidance) ? (
+                      <Link href={PLANNER_HREF} className={styles.ragSourceLink}>
+                        装備一式の計画を確認する
+                      </Link>
+                    ) : null}
                   </span>
                 ) : null}
               </li>)}</ul>}

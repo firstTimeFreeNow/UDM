@@ -10,7 +10,7 @@ import styles from "../talewiki.module.css";
 import { BffError, fetchTalewikiView } from "../../../lib/talewiki/bff/client";
 import DocumentRenderer, { EntityBadges, EntityLink } from "./DocumentRenderer";
 import type { BffViewResponse } from "../../../lib/talewiki/bff/types";
-import { categoryLabel, typeLabel } from "../../../lib/talewiki/bff/types";
+import { categoryLabel, hasPlannerGuidance, PLANNER_HREF, typeLabel } from "../../../lib/talewiki/bff/types";
 
 type State =
   | { status: "loading" }
@@ -141,6 +141,17 @@ export function BffArticle({ type, slug }: { type: string | null; slug: string |
               </li>
             ))}
           </ul>
+        </section>
+      ) : null}
+
+      {hasPlannerGuidance(simulatorGuidance) ? (
+        <section className={styles.related} aria-label="装備条件・強化計画">
+          <h2 className={styles.relatedTitle}>装備条件・強化計画</h2>
+          <p>
+            装備一式・予算・期間・在庫を含めた計画は
+            <Link href={PLANNER_HREF}>TalesNote 装備条件・強化計画</Link>
+            で確認できます。
+          </p>
         </section>
       ) : null}
 
