@@ -1741,7 +1741,7 @@ func (s *Service) evaluateCalculation(ctx context.Context, uid string, engine *k
 	result.complete = result.result.Status == "ok"
 	result.answer = calculationAnswer(result.result)
 	if result.complete || result.result.Status == "blocked" {
-		for _, note := range calculationResultNotes(rule, result.complete) {
+		for _, note := range calculationResultNotes(rule, state.Inputs, result.complete) {
 			result.answer += "\n" + note
 		}
 	}
@@ -1754,9 +1754,18 @@ func (s *Service) evaluateCalculation(ctx context.Context, uid string, engine *k
 	}
 	if result.complete {
 		if isEncryptRule(rule) {
-			if mode, ok := state.Inputs["mode"].(float64); ok && mode == 1 {
+			switch mode, _ := state.Inputs["mode"].(float64); mode {
+			case 1:
 				result.answer += "\nエタインクリとして計算しています。"
-			} else {
+			case 2:
+				result.answer += "\nロードのインクリとして計算しています。"
+			case 3:
+				result.answer += "\n加護のインクリとして計算しています。"
+			case 4:
+				result.answer += "\n祝福のインクリとして計算しています。"
+			case 5:
+				result.answer += "\n王室のインクリとして計算しています。"
+			default:
 				result.answer += "\nビアヌのインクリとして計算しています。"
 			}
 		}
@@ -1770,7 +1779,7 @@ func (s *Service) evaluateCalculation(ctx context.Context, uid string, engine *k
 // interpret the result: a Korean-spec basis, a non-official assumption,
 // an approximation, failure behaviour, and the general formula's limit.
 // The rule scope itself is internal record and is not shown.
-func calculationResultNotes(rule CalculationCandidate, complete bool) []string {
+func calculationResultNotes(rule CalculationCandidate, inputs map[string]any, complete bool) []string {
 	var notes []string
 	if koreanReferenceRule(rule) || strings.Contains(rule.Scope, "韓国版で確認した仕様に基づ") {
 		notes = append(notes, "韓国版で確認した仕様に基づきます。")
@@ -1784,8 +1793,19 @@ func calculationResultNotes(rule CalculationCandidate, complete bool) []string {
 	if strings.Contains(rule.Scope, "概算") {
 		notes = append(notes, "概算です。")
 	}
-	if strings.Contains(rule.Scope, "失敗時は段階維持") {
+	// Failure behaviour is keyed by rule ID, not by scope wording, so a
+	// scope rewording cannot silently drop the note.
+	switch rule.ID {
+	case "simulator:core", "simulator:siena":
 		notes = append(notes, "失敗時は段階維持です。")
+	case "simulator:enhance":
+		notes = append(notes, "+12〜+15は失敗しても段階を維持し、+7〜+11は失敗で段階が下がる場合があります。")
+	case "simulator:encrypt":
+		// Modes 2-5 are the legacy methods; Bianu (0) and Eta (1) do not
+		// destroy the equipment on failure.
+		if mode, ok := inputs["mode"].(float64); ok && mode >= 2 {
+			notes = append(notes, "通常方式は失敗で装備が破壊される場合があります（保護呪文書で軽減できます）。")
+		}
 	}
 	if strings.Contains(rule.Scope, "全スロットが選び直される") {
 		notes = append(notes, "ロックしていない全スロットが選び直されるため、種類も変わり得ます。")

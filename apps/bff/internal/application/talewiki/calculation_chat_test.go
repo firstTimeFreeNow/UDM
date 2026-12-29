@@ -416,3 +416,34 @@ func TestExtractionRequiresWholeLiteralCorrectUnitsAndSupportedInput(t *testing.
 		}
 	}
 }
+
+func TestCalculationResultNotesFailureBehaviour(t *testing.T) {
+	enhanceNote := "+12〜+15は失敗しても段階を維持し、+7〜+11は失敗で段階が下がる場合があります。"
+	encryptNote := "通常方式は失敗で装備が破壊される場合があります（保護呪文書で軽減できます）。"
+	for _, example := range []struct {
+		ruleID string
+		inputs map[string]any
+		want   string
+		absent string
+	}{
+		{"simulator:enhance", nil, enhanceNote, ""},
+		{"simulator:encrypt", map[string]any{"mode": float64(2)}, encryptNote, ""},
+		{"simulator:encrypt", map[string]any{"mode": float64(5)}, encryptNote, ""},
+		{"simulator:encrypt", map[string]any{"mode": float64(0)}, "", encryptNote},
+		{"simulator:encrypt", map[string]any{"mode": float64(1)}, "", encryptNote},
+		{"simulator:core", nil, "失敗時は段階維持です。", ""},
+		{"simulator:siena", nil, "失敗時は段階維持です。", ""},
+	} {
+		notes := strings.Join(calculationResultNotes(CalculationCandidate{ID: example.ruleID}, example.inputs, true), "\n")
+		if example.want != "" && !strings.Contains(notes, example.want) {
+			t.Fatal(example.ruleID, example.inputs, notes)
+		}
+		if example.absent != "" && strings.Contains(notes, example.absent) {
+			t.Fatal(example.ruleID, example.inputs, notes)
+		}
+	}
+	// Incomplete results keep only the basis and assumption notes.
+	if notes := calculationResultNotes(CalculationCandidate{ID: "simulator:enhance"}, nil, false); len(notes) != 0 {
+		t.Fatal(notes)
+	}
+}
