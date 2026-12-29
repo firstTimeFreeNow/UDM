@@ -1,5 +1,5 @@
 {
- "coverage": "キャラクター別スキルページ19件の「スキル性能一覧」表（2026-11-04取得のクロール原文、表対応バージョン2026/1/28、一部2025-10-29）から抽出した攻撃スキル398件（表内401行中99.3%）。値は表のSLv時点（SLv10が309件、通常攻撃SLv1が82件、その他7件）で、レベル別値ではない。スキル詳細側のレベル別表は旧値のため混ぜない。総攻撃力＝威力×段数×クリティカル倍率の検算で不一致の8件は正データに残すがプリセット・チャット引き当てには使わない。持続型・分散型等の注記付き55件は段数の意味が通常と違う可能性がある。",
+ "coverage": "キャラクター別スキルページ19件の「スキル性能一覧」表（2026-11-04取得のクロール原文、表対応バージョン2026/1/28、一部2025-10-29）から抽出した攻撃スキル398件（表内401行中99.3%）。値は表のSLv時点（SLv10が309件、通常攻撃SLv1が82件、その他7件）で、レベル別値ではない。スキル詳細側のレベル別表は旧値のため混ぜない。総攻撃力＝威力×段数×クリティカル倍率の検算で不一致の6件は正データに残すがプリセット・チャット引き当てには使わない。持続型・分散型等の注記付き55件は段数の意味が通常と違う可能性がある。",
  "unresolved": [
   {
    "item": "未抽出3件（リーチェのスタック依存スキル、イェフネン†極・横斬り／縦斬り）",
@@ -7,8 +7,8 @@
    "confirmation": "公式告知・実機表示で確認する"
   },
   {
-   "item": "総攻撃力検算不一致8件",
-   "reason": "表の転記ミスの可能性がある",
+   "item": "総攻撃力検算不一致6件",
+   "reason": "表の転記ミスの可能性がある。マキシミン極・連2件は日本版公式2026-01-28告知で威力530と確定し解消した（2026-12-29）。ルシアン極・飛連破とナヤトレイ極・手裏剣打ちは威力が公式2024-08-28告知と一致し総攻撃力欄の誤りが濃厚だが、現行値の裏付けにはならないため不一致のまま残す。",
    "confirmation": "日本版Wikiの該当表と公式告知で確認する"
   },
   {
@@ -293,7 +293,7 @@
    "critical_multiplier": "2.93",
    "parse_status": "variant",
    "total_check": "mismatch",
-   "notes": "総攻撃力と不一致: 584%x5x2.93=8555.6% に対し表は6844.48%",
+   "notes": "総攻撃力と不一致: 584%x5x2.93=8555.6% に対し表は6844.48%。威力584%は日本版公式2024-08-28バランシング告知（no=153523）と一致し、総攻撃力欄に0.8倍の旧計算が残った疑いがある（2026-12-29確認）。",
    "source": {
     "url": "https://talewiki.com/?Skill/%A5%EB%A5%B7%A5%A2%A5%F3",
     "archive_file": "1f0f55abd0359a148e9e6603.utf8.html",
@@ -2001,18 +2001,19 @@
    "name": "(瞬撃)",
    "dependency": "HACK",
    "skill_level": 10,
-   "power_percent": "520",
+   "power_percent": "530",
    "hit_count": 10,
    "critical_multiplier": "2.5",
    "parse_status": "variant",
-   "total_check": "mismatch",
+   "total_check": "ok",
    "display_name": "極・連(瞬撃)",
-   "notes": "総攻撃力と不一致: 520%x10x2.5=13000% に対し表は13250%",
+   "notes": "威力は日本版公式2026-01-28アップデート告知（no=154924）のコンボスキル仕様表で530・Cri250%と明記され、総攻撃力とも一致する。Wiki表の520%は転記ミスとして公式値に置き換えた（2026-12-29確認）。",
    "source": {
     "url": "https://talewiki.com/?Skill/%A5%DE%A5%AD%A5%B7%A5%DF%A5%F3",
     "archive_file": "97ecb2008f9d4ac8bba8471f.utf8.html",
     "sha256": "f162a02cd62d79dc62c90b200b12a693caef10352b67d6b86e062b90d6b89232",
-    "table_version": "2026/1/28"
+    "table_version": "2026/1/28",
+    "official_url": "https://talesweaver.nexon.co.jp/notice/newest.aspx?no=154924"
    }
   },
   {
@@ -2021,18 +2022,19 @@
    "name": "(連撃)",
    "dependency": "HACK",
    "skill_level": 10,
-   "power_percent": "520",
+   "power_percent": "530",
    "hit_count": 12,
    "critical_multiplier": "2.5",
    "parse_status": "variant",
-   "total_check": "mismatch",
+   "total_check": "ok",
    "display_name": "極・連(連撃)",
-   "notes": "総攻撃力と不一致: 520%x12x2.5=15600% に対し表は15900%",
+   "notes": "威力は日本版公式2026-01-28アップデート告知（no=154924）のコンボスキル仕様表で530・Cri250%と明記され、総攻撃力とも一致する。Wiki表の520%は転記ミスとして公式値に置き換えた（2026-12-29確認）。",
    "source": {
     "url": "https://talewiki.com/?Skill/%A5%DE%A5%AD%A5%B7%A5%DF%A5%F3",
     "archive_file": "97ecb2008f9d4ac8bba8471f.utf8.html",
     "sha256": "f162a02cd62d79dc62c90b200b12a693caef10352b67d6b86e062b90d6b89232",
-    "table_version": "2026/1/28"
+    "table_version": "2026/1/28",
+    "official_url": "https://talesweaver.nexon.co.jp/notice/newest.aspx?no=154924"
    }
   },
   {
@@ -2483,7 +2485,7 @@
    "critical_multiplier": "2.8",
    "parse_status": "variant",
    "total_check": "mismatch",
-   "notes": "総攻撃力と不一致: 526%x4x2.8=5891.2% に対し表は6608%",
+   "notes": "総攻撃力と不一致: 526%x4x2.8=5891.2% に対し表は6608%。威力526%は日本版公式2024-08-28バランシング告知（no=153523）と一致し、総攻撃力欄の誤りの疑いがある（2026-12-29確認）。",
    "source": {
     "url": "https://talewiki.com/?Skill/%A5%CA%A5%E4%A5%C8%A5%EC%A5%A4",
     "archive_file": "073619bcdd6d89f123906d80.utf8.html",
