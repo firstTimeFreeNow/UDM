@@ -1356,3 +1356,56 @@ test("実施順変更後も所持呪文書を一度だけ使い費用内訳を�
   assert.equal(s.schedule[1].expectedSeed, 30e8);
   assert.equal(s.seed, 30e8);
 });
+
+test("planner handoff parses slot, stat, values, and mix from the query", async () => {
+  const { parsePlannerHandoff, applyPlannerHandoff, describePlannerHandoff } =
+    await import("../apps/web/lib/talewiki/planner/handoff.ts");
+  const handoff = parsePlannerHandoff(
+    new URLSearchParams(
+      "slot=weapon&stat=STAB&mode=0&current_successes=5&mix_count=3&current_value=358&target_value=400&cap_value=440",
+    ),
+  );
+  assert.equal(handoff.slot, "weapon");
+  assert.equal(handoff.method, "bianu");
+  assert.equal(handoff.increments, 5);
+  const applied = applyPlannerHandoff(defaultInput(), handoff, handoff.slot);
+  const gear = applied.gear[0];
+  assert.equal(gear.included, true);
+  assert.equal(gear.increments, 5);
+  assert.equal(gear.mix, 3);
+  assert.equal(gear.actual.S, 358);
+  assert.equal(gear.caps.S, 440);
+  assert.equal(gear.target.S, 400);
+  assert.match(describePlannerHandoff(handoff).join("\n"), /成功済みインクリ回数：5回/);
+});
+
+test("planner handoff without a slot still parses and applies to the chosen slot", async () => {
+  const { parsePlannerHandoff, applyPlannerHandoff } = await import(
+    "../apps/web/lib/talewiki/planner/handoff.ts"
+  );
+  const handoff = parsePlannerHandoff(
+    new URLSearchParams("mode=1&current_successes=2&scroll_stat=4&current_value=160"),
+  );
+  assert.equal(handoff.slot, undefined);
+  assert.equal(handoff.stat, "M");
+  assert.equal(handoff.method, "eta");
+  const applied = applyPlannerHandoff(defaultInput(), handoff, "armor");
+  assert.equal(applied.gear[1].method, "eta");
+  assert.equal(applied.gear[1].eta, true);
+  assert.equal(applied.gear[1].actual.M, 160);
+  assert.equal(parsePlannerHandoff(new URLSearchParams("trial_count=10")), null);
+  assert.equal(
+    parsePlannerHandoff(new URLSearchParams("mode=3")).unappliedMethod,
+    "加護",
+  );
+});
+
+test("planner handoff target limits the planning limit and survives saving", async () => {
+  const { planningLimit } = await import(
+    "../apps/web/lib/talewiki/planner/planning-limit.ts"
+  );
+  const input = sample();
+  input.gear[0].target = { S: 380, H: 0, I: 0, M: 0 };
+  assert.equal(planningLimit(input.gear[0], "S"), 380);
+  assert.equal(parseSaved(JSON.stringify(input)).gear[0].target.S, 380);
+});

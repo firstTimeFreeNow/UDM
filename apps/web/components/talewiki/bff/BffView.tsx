@@ -10,7 +10,7 @@ import styles from "../talewiki.module.css";
 import { BffError, fetchTalewikiView } from "../../../lib/talewiki/bff/client";
 import DocumentRenderer, { EntityBadges, EntityLink } from "./DocumentRenderer";
 import type { BffViewResponse } from "../../../lib/talewiki/bff/types";
-import { categoryLabel, hasPlannerGuidance, PLANNER_HREF, typeLabel } from "../../../lib/talewiki/bff/types";
+import { categoryLabel, hasPlannerGuidance, plannerHref, typeLabel } from "../../../lib/talewiki/bff/types";
 
 type State =
   | { status: "loading" }
@@ -146,7 +146,7 @@ export function BffArticle({ type, slug }: { type: string | null; slug: string |
 
       {hasPlannerGuidance(simulatorGuidance) ? (
         <p className={styles.related}>
-          <Link href={PLANNER_HREF}>装備条件・強化計画</Link>
+          <Link href={plannerHref(simulatorGuidance)}>装備条件・強化計画</Link>
         </p>
       ) : null}
 

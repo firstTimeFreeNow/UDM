@@ -68,6 +68,7 @@ export function parseSaved(text: string): PlannerInput | null {
                 (e) =>
                   e && ["S", "H", "I", "M"].includes(e.stat) && number(e.gain),
               ))) &&
+          (g.target === undefined || values(g.target)) &&
           (g.base === undefined || values(g.base)) &&
           (g.extra === undefined || values(g.extra)) &&
           (g.unlistedEnchant === undefined || values(g.unlistedEnchant)) &&

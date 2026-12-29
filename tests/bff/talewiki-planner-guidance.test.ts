@@ -4,6 +4,7 @@ import { readFileSync } from "node:fs";
 import {
   hasPlannerGuidance,
   PLANNER_HREF,
+  plannerHref,
 } from "../../apps/web/lib/talewiki/bff/types.ts";
 
 test("planner guidance follows encrypt, enhance, equipment, and core rules", () => {
@@ -46,5 +47,30 @@ test("knowledge view, search, workspace, and chat link to the planner", () => {
   assert.match(
     read("apps/web/components/talewiki/bff/BffAsk.tsx"),
     /simulator\|planner/,
+  );
+});
+
+test("planner href carries only handoff inputs from guidance", () => {
+  assert.equal(
+    plannerHref([
+      {
+        ruleId: "calculator:encrypt",
+        inputs: {
+          slot: "weapon",
+          stat: "STAB",
+          current_successes: 5,
+          mix_count: 3,
+          current_value: 358,
+          target_value: 400,
+          scroll_price: 100,
+        },
+      },
+    ]),
+    "/talewiki/planner/?slot=weapon&stat=STAB&current_successes=5&mix_count=3&current_value=358&target_value=400",
+  );
+  assert.equal(plannerHref([{ ruleId: "calculator:encrypt" }]), PLANNER_HREF);
+  assert.equal(
+    plannerHref([{ ruleId: "calculator:damage", inputs: { slot: "weapon" } }]),
+    PLANNER_HREF,
   );
 });

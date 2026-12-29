@@ -447,3 +447,25 @@ func TestCalculationResultNotesFailureBehaviour(t *testing.T) {
 		t.Fatal(notes)
 	}
 }
+
+func TestPlannerGuidanceCarriesHandoffInputsOnly(t *testing.T) {
+	inputs := map[string]any{
+		"mode": float64(0), "current_successes": float64(5),
+		"scroll_price": float64(100), "trial_count": float64(10),
+	}
+	applyPlannerHandoffInputs("武器のSTAB現在値358目標400合成回数3/4で装備一式の予算を計画したい", inputs)
+	result := plannerGuidanceCalculation("planner_plan_guidance", "", CalculationCandidate{ID: "simulator:encrypt"}, inputs)
+	for _, want := range []string{
+		"slot=weapon", "stat=STAB", "current_value=358",
+		"target_value=400", "mix_count=3", "current_successes=5", "mode=0",
+	} {
+		if !strings.Contains(result.answer, want) {
+			t.Fatal(want, result.answer)
+		}
+	}
+	for _, absent := range []string{"scroll_price", "trial_count"} {
+		if strings.Contains(result.answer, absent) {
+			t.Fatal(absent, result.answer)
+		}
+	}
+}

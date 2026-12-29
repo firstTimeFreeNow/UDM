@@ -846,15 +846,27 @@ func guidanceCalculation(reason, message string, rule CalculationCandidate, inpu
 // screen, carrying the inputs collected so far. Single-part, one-or-two
 // stat calculations stay in chat; the boundary is whether the question
 // is a plan for a whole set rather than a single calculation.
+// plannerHandoffKeys are the inputs the planner screen reads from the
+// query: slot and stat plus the encrypt values it can apply to a gear
+// row. Other collected inputs (scroll prices, trial counts) have no
+// receptacle there and are not carried over.
+var plannerHandoffKeys = []string{
+	"slot", "stat", "second_stat", "mode", "current_successes",
+	"mix_count", "current_value", "target_value", "cap_value",
+	"second_current_value", "second_target_value", "second_cap_value",
+	"scroll_stat", "second_scroll_stat", "eta_eligible",
+	"bianu_fee", "eta_fee", "discount",
+}
+
 func plannerGuidanceCalculation(reason, message string, rule CalculationCandidate, inputs map[string]any) *chatCalculation {
 	query := url.Values{}
-	for _, port := range rule.Inputs {
-		value, ok := inputs[port.Name]
+	for _, name := range plannerHandoffKeys {
+		value, ok := inputs[name]
 		if !ok {
 			continue
 		}
-		if text, ok := guidanceInputText(value); ok {
-			query.Set(port.Name, text)
+		if text, ok := guidanceInputText(value); ok && text != "" {
+			query.Set(name, text)
 		}
 	}
 	link := "/talewiki/planner/"
@@ -872,6 +884,60 @@ func plannerGuidanceCalculation(reason, message string, rule CalculationCandidat
 }
 
 var plannerPlanIntent = regexp.MustCompile(`装備一式|予算|期間|在庫|いつまで|週間収入|到達週|資金計画`)
+var (
+	plannerSlotPattern    = regexp.MustCompile(`(武器|鎧|兜|エフェクト|AF)(?:部位|の|で|を|は)|(?:^|[^一-龯])(頭|体|腕|手|脚)部位`)
+	plannerStatPattern    = regexp.MustCompile(`\b(STAB|HACK|INT|MR)\b`)
+	plannerCurrentPattern = regexp.MustCompile(`(?:現在値|現在)\s*[:：]?\s*([0-9]+)`)
+	plannerTargetPattern  = regexp.MustCompile(`(?:目標値|目標)\s*[:：]?\s*([0-9]+)`)
+	plannerMixPattern     = regexp.MustCompile(`合成回数\s*[:：]?\s*([1-4])|([1-4])\s*/\s*4`)
+	plannerSlotIDs        = map[string]string{"武器": "weapon", "鎧": "armor", "兜": "head", "頭": "face", "体": "body", "腕": "sub", "手": "hand", "脚": "feet", "エフェクト": "effect", "AF": "artifact"}
+)
+
+// applyPlannerHandoffInputs fills the slot, stat, current/target values,
+// and mix count named in the question so the planner link can carry them.
+// Only unambiguous wording is read; anything else stays missing and the
+// planner screen asks for the slot instead of guessing.
+func applyPlannerHandoffInputs(question string, values map[string]any) {
+	q := norm.NFKC.String(question)
+	if _, ok := values["slot"]; !ok {
+		if match := plannerSlotPattern.FindStringSubmatch(q); match != nil {
+			name := match[1]
+			if name == "" {
+				name = match[2]
+			}
+			if id, ok := plannerSlotIDs[name]; ok {
+				values["slot"] = id
+			}
+		}
+	}
+	if _, ok := values["stat"]; !ok {
+		if match := plannerStatPattern.FindStringSubmatch(q); match != nil {
+			values["stat"] = match[1]
+		}
+	}
+	if _, ok := values["current_value"]; !ok {
+		if value, ok := capturedInt(plannerCurrentPattern, q); ok {
+			values["current_value"] = float64(value)
+		}
+	}
+	if _, ok := values["target_value"]; !ok {
+		if value, ok := capturedInt(plannerTargetPattern, q); ok {
+			values["target_value"] = float64(value)
+		}
+	}
+	if _, ok := values["mix_count"]; !ok {
+		if match := plannerMixPattern.FindStringSubmatch(q); match != nil {
+			text := match[1]
+			if text == "" {
+				text = match[2]
+			}
+			if value, err := strconv.Atoi(text); err == nil {
+				values["mix_count"] = float64(value)
+			}
+		}
+	}
+}
+
 
 func capturedInt(pattern *regexp.Regexp, question string) (int, bool) {
 	match := pattern.FindStringSubmatch(question)
@@ -1169,7 +1235,12 @@ func encryptConsultationGuardrail(question string, catalog calculationCatalog, c
 	inputs := map[string]any{}
 	applyDeterministicCalculationInputs(q, *ready, inputs)
 	if plannerPlanIntent.MatchString(q) {
-		return encryptConsultation{result: plannerGuidanceCalculation("planner_plan_guidance", "", *ready, inputs)}
+		handoff := map[string]any{}
+		for name, value := range inputs {
+			handoff[name] = value
+		}
+		applyPlannerHandoffInputs(q, handoff)
+		return encryptConsultation{result: plannerGuidanceCalculation("planner_plan_guidance", "", *ready, handoff)}
 	}
 	if trials, ok := capturedInt(trialCountPattern, q); ok {
 		inputs["trial_count"] = float64(trials)

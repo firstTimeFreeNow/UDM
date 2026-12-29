@@ -37,6 +37,8 @@ export type Gear = {
   extra?: Values;
   ability?: { id: string; rolls: { stat: Stat | "none"; value: number }[] };
   planningCap?: number | null;
+  /** 能力値ごとの目標値。0は未設定。強化案はこの値までを目安にする。 */
+  target?: Values;
   replacementPlanned?: boolean;
   unlistedEnchant?: Values;
   enchantEntryCount?: number;

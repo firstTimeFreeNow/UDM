@@ -64,8 +64,15 @@ import { AvatarFields } from "./avatars";
 import { avatarValues } from "@/lib/talewiki/planner/avatar";
 import { UpgradeRoadmap, FundingRoadmap, EquipmentCostCards } from "./roadmap";
 import { parseSaved, STORAGE_KEY } from "@/lib/talewiki/planner/storage";
+import {
+  applyPlannerHandoff,
+  describePlannerHandoff,
+  parsePlannerHandoff,
+  type PlannerHandoff,
+} from "@/lib/talewiki/planner/handoff";
 import type {
   Gear,
+  Slot,
   MoneyInput,
   PlanResult,
   PlannerInput,
@@ -303,7 +310,12 @@ export function Planner() {
     [computedInput, setComputedInput] = useState(""),
     [busy, setBusy] = useState(false),
     [error, setError] = useState(""),
-    [selectedPlan, setSelectedPlan] = useState(0);
+    [selectedPlan, setSelectedPlan] = useState(0),
+    [pendingHandoff, setPendingHandoff] = useState<PlannerHandoff | null>(
+      null,
+    ),
+    [handoffSlot, setHandoffSlot] = useState<Slot>("weapon"),
+    [handoffHasSaved, setHandoffHasSaved] = useState(false);
   const worker = useRef<Worker | null>(null),
     requestId = useRef(0),
     pendingInput = useRef("");
@@ -338,6 +350,8 @@ export function Planner() {
         : content.single;
   const stale = !!result && computedInput !== JSON.stringify(input);
   useEffect(() => {
+    let base = defaultInput();
+    let hasSaved = false;
     try {
       const text = localStorage.getItem(STORAGE_KEY);
       if (text) {
@@ -346,9 +360,10 @@ export function Planner() {
           saved &&
           CHARACTERS.some((c) => c.name === saved.character) &&
           CONTENTS.some((c) => c.id === saved.contentId)
-        )
-          setInput(saved);
-        else
+        ) {
+          base = saved;
+          hasSaved = true;
+        } else
           setSaveState(
             "保存データを読み込めませんでした。新しい入力を使用します。",
           );
@@ -356,6 +371,29 @@ export function Planner() {
     } catch {
       setSaveState("このブラウザーでは保存データを読み込めません。");
     }
+    // チャット等からの引き継ぎ。部位が分かり保存済み入力も無ければそのまま
+    // 適用し、そうでなければ適用先と上書きを確認してから適用する。
+    const handoff = parsePlannerHandoff(
+      new URLSearchParams(window.location.search),
+    );
+    if (handoff && handoff.slot && !hasSaved) {
+      base = applyPlannerHandoff(base, handoff, handoff.slot);
+      window.history.replaceState(
+        null,
+        "",
+        window.location.pathname + window.location.hash,
+      );
+      setActiveScreen("02");
+    } else if (handoff) {
+      setPendingHandoff(handoff);
+      setHandoffHasSaved(hasSaved);
+      setHandoffSlot(
+        handoff.slot ??
+          base.gear.find((g) => g.included)?.slot ??
+          "weapon",
+      );
+    }
+    setInput(base);
     setHydrated(true);
   }, []);
   useEffect(() => {
@@ -468,6 +506,26 @@ export function Planner() {
     setResult(null);
     setError("");
   }
+  function clearHandoffQuery() {
+    window.history.replaceState(
+      null,
+      "",
+      window.location.pathname + window.location.hash,
+    );
+  }
+  function applyPendingHandoff() {
+    if (!pendingHandoff) return;
+    setInput((v) => applyPlannerHandoff(v, pendingHandoff, handoffSlot));
+    setPendingHandoff(null);
+    setResult(null);
+    setError("");
+    clearHandoffQuery();
+    navigate("02");
+  }
+  function dismissPendingHandoff() {
+    setPendingHandoff(null);
+    clearHandoffQuery();
+  }
   function navigate(screen: string) {
     setActiveScreen(screen);
     requestAnimationFrame(() => {
@@ -545,6 +603,53 @@ export function Planner() {
         </div>
       </aside>
       <div className="min-w-0 space-y-5">
+        {pendingHandoff && (
+          <Card>
+            <CardHeader>
+              <h2 className="text-base font-semibold">引き継いだ入力</h2>
+            </CardHeader>
+            <CardContent className="space-y-3">
+              <ul className="list-disc space-y-1 pl-5 text-sm">
+                {describePlannerHandoff(pendingHandoff).map((line) => (
+                  <li key={line}>{line}</li>
+                ))}
+              </ul>
+              <Field label="適用する部位">
+                <Select
+                  label="引き継ぎ先の部位"
+                  value={handoffSlot}
+                  onChange={(v) => setHandoffSlot(v as Slot)}
+                >
+                  {SLOTS.map((slot) => (
+                    <option key={slot.id} value={slot.id}>
+                      {slot.label}
+                      {input.gear.find((g) => g.slot === slot.id)?.included
+                        ? `（${input.gear.find((g) => g.slot === slot.id)?.name}）`
+                        : "（未選択）"}
+                    </option>
+                  ))}
+                </Select>
+              </Field>
+              {handoffHasSaved && (
+                <p className="text-xs text-muted-foreground">
+                  保存済み入力の該当部位の項目を上書きします。
+                </p>
+              )}
+              <div className="flex flex-wrap gap-2">
+                <Button size="sm" onClick={applyPendingHandoff}>
+                  適用する
+                </Button>
+                <Button
+                  size="sm"
+                  variant="ghost"
+                  onClick={dismissPendingHandoff}
+                >
+                  適用しない
+                </Button>
+              </div>
+            </CardContent>
+          </Card>
+        )}
         <div className="planner-overview">
           <div>
             <p className="text-xs text-muted-foreground">{content.name}</p>
@@ -1132,6 +1237,28 @@ export function Planner() {
                                     </Field>
                                   ))}
                                 </div>
+                                <div className="grid grid-cols-4 gap-2">
+                                  {STATS.map((s) => (
+                                    <Field key={s} label={`${s} 目標`}>
+                                      <Num
+                                        label={`${g.slot} 目標${s}`}
+                                        value={g.target?.[s] ?? 0}
+                                        onChange={(n) =>
+                                          updateGear(index, {
+                                            ...g,
+                                            target: {
+                                              ...(g.target ?? ZERO()),
+                                              [s]: Math.round(n),
+                                            },
+                                          })
+                                        }
+                                      />
+                                    </Field>
+                                  ))}
+                                </div>
+                                <p className="text-xs text-muted-foreground">
+                                  目標値は強化案の目安です。0は未設定です。
+                                </p>
                                 {isManual && (
                                   <Tick
                                     label="エタインクリ対応装備"

@@ -7,7 +7,7 @@ import { BffError, searchTalewiki } from "../../../lib/talewiki/bff/client";
 import { createPortal } from "react-dom";
 import { EntityBadges } from "./DocumentRenderer";
 import type { BffSearchResult, BffSimulatorGuidance } from "../../../lib/talewiki/bff/types";
-import { categoryLabel, hasPlannerGuidance, PLANNER_HREF, viewHref } from "../../../lib/talewiki/bff/types";
+import { categoryLabel, hasPlannerGuidance, plannerHref, viewHref } from "../../../lib/talewiki/bff/types";
 
 export default function BffExplorer({ sidebarTarget, onSearchStart }: { sidebarTarget: HTMLDivElement | null; onSearchStart: () => void }) {
   const [query, setQuery] = useState("");
@@ -97,7 +97,7 @@ export default function BffExplorer({ sidebarTarget, onSearchStart }: { sidebarT
             <p className={styles.resultCount}>「{submittedQuery}」の検索結果 {results.length}件</p>
             {hasPlannerGuidance(searchGuidance) ? (
               <p className={styles.empty}>
-                <Link href={PLANNER_HREF} className={styles.ragSourceLink}>装備条件・強化計画</Link>
+                <Link href={plannerHref(searchGuidance)} className={styles.ragSourceLink}>装備条件・強化計画</Link>
               </p>
             ) : null}
             {results.length === 0 ? <p className={styles.empty}>一致する記事がありません。言葉を変えて探してください。</p> :
@@ -116,7 +116,7 @@ export default function BffExplorer({ sidebarTarget, onSearchStart }: { sidebarT
                       </Link>
                     ))}
                     {hasPlannerGuidance(result.simulatorGuidance) ? (
-                      <Link href={PLANNER_HREF} className={styles.ragSourceLink}>
+                      <Link href={plannerHref(result.simulatorGuidance)} className={styles.ragSourceLink}>
                         装備一式の計画を確認する
                       </Link>
                     ) : null}

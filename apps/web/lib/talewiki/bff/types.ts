@@ -103,7 +103,6 @@ export const PLANNER_HREF = "/talewiki/planner/";
  * 装備一式・予算・期間・在庫の計画へつながる規則。
  * 知識ビュー・検索では、サーバーが付けたシミュレータ案内の規則IDから
  * planner案内の要否を決める。実体の題名などからクライアントで推測しない。
- * planner画面はクエリ入力を読まないため、入力引き継ぎは付けない。
  */
 const PLANNER_GUIDANCE_RULE_IDS = new Set([
   "calculator:equipment",
@@ -117,6 +116,50 @@ export function hasPlannerGuidance(
   guidance?: readonly { ruleId: string }[] | null,
 ): boolean {
   return Boolean(guidance?.some((item) => PLANNER_GUIDANCE_RULE_IDS.has(item.ruleId)));
+}
+
+/** plannerへ引き継げる入力名。planner画面が読むクエリに合わせる。 */
+const PLANNER_HANDOFF_KEYS = new Set([
+  "slot",
+  "stat",
+  "second_stat",
+  "mode",
+  "current_successes",
+  "mix_count",
+  "current_value",
+  "target_value",
+  "cap_value",
+  "second_current_value",
+  "second_target_value",
+  "second_cap_value",
+  "scroll_stat",
+  "second_scroll_stat",
+  "eta_eligible",
+  "bianu_fee",
+  "eta_fee",
+  "discount",
+]);
+
+/**
+ * plannerへのリンク。案内に入力があれば、引き継げる項目だけをクエリで
+ * 渡す。入力が無ければ素のリンクを返す。
+ */
+export function plannerHref(
+  guidance?: readonly {
+    ruleId: string;
+    inputs?: Record<string, string | number | string[]>;
+  }[] | null,
+): string {
+  const item = guidance?.find((g) => PLANNER_GUIDANCE_RULE_IDS.has(g.ruleId));
+  if (!item?.inputs) return PLANNER_HREF;
+  const params = new URLSearchParams();
+  for (const [name, value] of Object.entries(item.inputs)) {
+    if (PLANNER_HANDOFF_KEYS.has(name) && !Array.isArray(value)) {
+      params.set(name, String(value));
+    }
+  }
+  const query = params.toString();
+  return query ? `${PLANNER_HREF}?${query}` : PLANNER_HREF;
 }
 
 export type BffViewResponse = {

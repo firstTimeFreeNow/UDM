@@ -5,7 +5,11 @@ export function configuredPlanningCap(gear: Gear): number | null {
 }
 export function planningLimit(gear: Gear, stat: Stat): number {
   const configured = configuredPlanningCap(gear);
-  return configured === null
-    ? gear.caps[stat]
-    : Math.min(gear.caps[stat], configured);
+  let limit =
+    configured === null
+      ? gear.caps[stat]
+      : Math.min(gear.caps[stat], configured);
+  const target = gear.target?.[stat] ?? 0;
+  if (target > 0) limit = Math.min(limit, target);
+  return limit;
 }
