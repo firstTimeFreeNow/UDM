@@ -7,6 +7,7 @@ import (
 	"github.com/firstTimeFreeNow/UDM/apps/bff/internal/observability"
 	"github.com/jackc/pgx/v5/pgconn"
 	"math"
+	"net"
 	"sort"
 	"strconv"
 	"strings"
@@ -61,9 +62,16 @@ func (s *PGStore) Close() { s.pool.Close() }
 // before the next ingest. A real database failure still surfaces from
 // the ranking query itself.
 func (s *PGStore) loadVocabulary(ctx context.Context) []knowledge.VocabularyEntry {
+	// This lookup shares the caller's budget (Candidates' 10s), so a
+	// slow or hanging vocabulary query can consume it before ranked
+	// starts. Record the stage into any diagnostics collector (never
+	// the log: a missing table is an expected degradation) so that
+	// time is attributable instead of surfacing as a ranked timeout.
+	started := time.Now()
 	rows, err := s.reads.Query(ctx,
 		`SELECT normalized_term, expansion FROM talewiki_active.search_vocabulary`)
 	if err != nil {
+		recordDegraded(ctx, "loadVocabulary", err, started, 0, "")
 		return nil
 	}
 	defer rows.Close()
@@ -71,13 +79,16 @@ func (s *PGStore) loadVocabulary(ctx context.Context) []knowledge.VocabularyEntr
 	for rows.Next() {
 		var entry knowledge.VocabularyEntry
 		if err := rows.Scan(&entry.Term, &entry.Expansion); err != nil {
+			recordDegraded(ctx, "loadVocabulary", err, started, 0, "")
 			return nil
 		}
 		out = append(out, entry)
 	}
 	if err := rows.Err(); err != nil {
+		recordDegraded(ctx, "loadVocabulary", err, started, 0, "")
 		return nil
 	}
+	recordStageOK(ctx, "loadVocabulary", started, 0, "")
 	return out
 }
 
@@ -259,27 +270,45 @@ func (s *PGStore) ranked(ctx context.Context, raw, typeFilter string, limit int,
 	// without those branches still serves keyword/relation results.
 	attempts := [][2]bool{{true, embArg != nil}, {false, false}}
 	var lastErr error
-	for _, a := range attempts {
+	var lastAttempt int
+	var lastVariant string
+	var lastStarted time.Time
+	var acquireBefore *pgxpool.Stat
+	if observability.HasDiagnostics(ctx) && s.pool != nil {
+		acquireBefore = s.pool.Stat()
+	}
+	for i, a := range attempts {
+		variant := observability.VariantFull
+		if i > 0 {
+			variant = observability.VariantKeywordFallback
+		}
 		queryArgs := args[:7]
 		if a[1] {
 			queryArgs = args
 		}
+		started := time.Now()
 		rows, err := s.reads.Query(ctx, rankingSQL(a[0], a[1]), queryArgs...)
 		if err == nil {
 			out, version, cats, scanErr := scanRanked(rows)
 			if scanErr == nil {
+				recordStageOK(ctx, "ranked", started, i+1, variant)
 				return out, version, cats, terms, nil
 			}
-			lastErr = scanErr
-		} else {
-			lastErr = err
+			err = scanErr
 		}
+		lastErr, lastAttempt, lastVariant, lastStarted = err, i+1, variant, started
 		if ctx.Err() != nil {
 			break
 		}
+		if i+1 < len(attempts) {
+			// The fallback may still succeed; keep the first
+			// attempt's failure and elapsed time as a degraded
+			// collector entry so a recovered (or budget-eating)
+			// first attempt is not invisible. Not logged.
+			recordDegraded(ctx, "ranked", err, started, i+1, variant)
+		}
 	}
-	// Record only the final failure; extension fallbacks may succeed.
-	return nil, "", nil, terms, databaseError(ctx, "ranked", lastErr)
+	return nil, "", nil, terms, databaseErrorDetail(ctx, "ranked", lastErr, lastStarted, lastAttempt, lastVariant, s.poolAcquireDeltaMS(acquireBefore))
 }
 
 func scanRanked(rows pgx.Rows) ([]rankedRow, string, []knowledge.CategoryCount, error) {
@@ -349,6 +378,7 @@ func (s *PGStore) Search(ctx context.Context, rawQuery, typeFilter string, limit
 func (s *PGStore) View(ctx context.Context, entityType, slug string) (*knowledge.ViewData, error) {
 	ctx, cancel := context.WithTimeout(ctx, 8*time.Second)
 	defer cancel()
+	started := time.Now()
 	const q = `
 SELECT coalesce((SELECT version FROM talewiki_active.dataset_meta LIMIT 1), ''),
        e.stable_key, e.type, e.slug, e.name, coalesce(e.summary,''), e.freshness, e.reach,
@@ -400,7 +430,7 @@ WHERE e.type = $1 AND e.slug = $2 AND e.visibility IN ('public','search_only')`
 		return nil, nil
 	}
 	if err != nil {
-		return nil, databaseError(ctx, "View", err)
+		return nil, databaseErrorDetail(ctx, "View", err, started, 0, "", nil)
 	}
 	if v.Entity.Categories == nil {
 		v.Entity.Categories = []string{}
@@ -464,6 +494,7 @@ func (s *PGStore) Candidates(ctx context.Context, rawQuestion string, embedding 
 }
 
 func (s *PGStore) loadChunks(ctx context.Context, ids []int64, includeOld bool, patterns []string, byID map[int64]*knowledge.Candidate) error {
+	started := time.Now()
 	const q = `
 SELECT entity_id, coalesce(section_path,''), kind, coalesce(title,''), body, freshness, reach
 FROM (
@@ -478,26 +509,28 @@ FROM (
 ) ranked WHERE rn <= 8 ORDER BY entity_id, rn`
 	rows, err := s.reads.Query(ctx, q, ids, includeOld, patterns)
 	if err != nil {
-		return databaseError(ctx, "loadChunks", err)
+		return databaseErrorDetail(ctx, "loadChunks", err, started, 0, "", nil)
 	}
 	defer rows.Close()
 	for rows.Next() {
 		var id int64
 		var c knowledge.Chunk
 		if err := rows.Scan(&id, &c.SectionPath, &c.Kind, &c.Title, &c.Body, &c.Freshness, &c.Reach); err != nil {
-			return databaseError(ctx, "loadChunks", err)
+			return databaseErrorDetail(ctx, "loadChunks", err, started, 0, "", nil)
 		}
 		if cand := byID[id]; cand != nil {
 			cand.Chunks = append(cand.Chunks, c)
 		}
 	}
 	if err := rows.Err(); err != nil {
-		return databaseError(ctx, "loadChunks", err)
+		return databaseErrorDetail(ctx, "loadChunks", err, started, 0, "", nil)
 	}
+	recordStageOK(ctx, "loadChunks", started, 0, "")
 	return nil
 }
 
 func (s *PGStore) loadRelations(ctx context.Context, ids []int64, includeOld bool, byID map[int64]*knowledge.Candidate) error {
+	started := time.Now()
 	const q = `
 SELECT entity_id, kind, direction, other_key, other_type, other_slug, other_name,
        coalesce(quantity_text,''), conditions, freshness
@@ -526,7 +559,7 @@ FROM (
 ) ranked WHERE rn <= 20 ORDER BY entity_id, rn`
 	rows, err := s.reads.Query(ctx, q, ids, includeOld)
 	if err != nil {
-		return databaseError(ctx, "loadRelations", err)
+		return databaseErrorDetail(ctx, "loadRelations", err, started, 0, "", nil)
 	}
 	defer rows.Close()
 	for rows.Next() {
@@ -535,7 +568,7 @@ FROM (
 		var conditions []byte
 		if err := rows.Scan(&id, &rel.Kind, &rel.Direction, &rel.OtherID, &rel.OtherType,
 			&rel.OtherSlug, &rel.OtherTitle, &rel.QuantityText, &conditions, &rel.Freshness); err != nil {
-			return databaseError(ctx, "loadRelations", err)
+			return databaseErrorDetail(ctx, "loadRelations", err, started, 0, "", nil)
 		}
 		if len(conditions) > 0 && string(conditions) != "null" && string(conditions) != "{}" {
 			rel.Conditions = conditions
@@ -545,12 +578,14 @@ FROM (
 		}
 	}
 	if err := rows.Err(); err != nil {
-		return databaseError(ctx, "loadRelations", err)
+		return databaseErrorDetail(ctx, "loadRelations", err, started, 0, "", nil)
 	}
+	recordStageOK(ctx, "loadRelations", started, 0, "")
 	return nil
 }
 
 func (s *PGStore) loadSources(ctx context.Context, ids []int64, byID map[int64]*knowledge.Candidate) error {
+	started := time.Now()
 	const q = `
 SELECT entity_id, source_key, source_type, title, url FROM (
 	SELECT e.id AS entity_id, s.source_key, s.source_type, s.title, s.url
@@ -575,22 +610,23 @@ SELECT entity_id, source_key, source_type, title, url FROM (
 ) all_sources ORDER BY entity_id, title`
 	rows, err := s.reads.Query(ctx, q, ids)
 	if err != nil {
-		return databaseError(ctx, "loadSources", err)
+		return databaseErrorDetail(ctx, "loadSources", err, started, 0, "", nil)
 	}
 	defer rows.Close()
 	for rows.Next() {
 		var id int64
 		var src knowledge.Source
 		if err := rows.Scan(&id, &src.ID, &src.SourceType, &src.Title, &src.URL); err != nil {
-			return databaseError(ctx, "loadSources", err)
+			return databaseErrorDetail(ctx, "loadSources", err, started, 0, "", nil)
 		}
 		if cand := byID[id]; cand != nil && len(cand.Sources) < 10 {
 			cand.Sources = append(cand.Sources, src)
 		}
 	}
 	if err := rows.Err(); err != nil {
-		return databaseError(ctx, "loadSources", err)
+		return databaseErrorDetail(ctx, "loadSources", err, started, 0, "", nil)
 	}
+	recordStageOK(ctx, "loadSources", started, 0, "")
 	return nil
 }
 
@@ -837,6 +873,45 @@ var _ usecase.Store = (*PGStore)(nil)
 // databaseError deliberately discards driver messages: they may contain SQL,
 // credentials or user input. SQLSTATE and the captured stack remain searchable.
 func databaseError(ctx context.Context, operation string, err error) error {
+	return databaseErrorDetail(ctx, operation, err, time.Time{}, 0, "", nil)
+}
+
+// databaseErrorDetail is databaseError with the stage measurements the
+// Candidates path records: how long the attempt ran, which attempt and
+// variant it was, and (collector only) the pool acquire-wait delta.
+// A zero started means elapsed was not measured.
+func databaseErrorDetail(ctx context.Context, operation string, err error, started time.Time, attempt int, variant string, poolAcquireMS *int64) error {
+	entry := databaseDiagnostic(ctx, operation, "DATABASE_ERROR", err, started, attempt, variant)
+	entry.PoolAcquireMS = poolAcquireMS
+	observability.FailureDetailed(ctx, entry)
+	return knowledge.Fail("DATABASE_ERROR")
+}
+
+// recordDegraded keeps a recovered failure (fallback attempt, skipped
+// vocabulary lookup) in the diagnostics collector without logging it:
+// in production these are expected degradations, in evaluation they
+// are the evidence that separates a slow first stage from a slow
+// ranking query.
+func recordDegraded(ctx context.Context, operation string, err error, started time.Time, attempt int, variant string) {
+	observability.RecordDiagnostic(ctx,
+		databaseDiagnostic(ctx, operation, observability.CodeDegraded, err, started, attempt, variant))
+}
+
+// recordStageOK keeps a successful stage's elapsed time in the
+// collector only, so the shared Candidates budget can be accounted
+// stage by stage when a later stage hits the deadline.
+func recordStageOK(ctx context.Context, operation string, started time.Time, attempt int, variant string) {
+	observability.RecordDiagnostic(ctx, observability.Diagnostic{
+		Component: "database",
+		Operation: operation,
+		Code:      observability.CodeOK,
+		ElapsedMS: time.Since(started).Milliseconds(),
+		Attempt:   attempt,
+		Variant:   variant,
+	})
+}
+
+func databaseDiagnostic(ctx context.Context, operation, code string, err error, started time.Time, attempt int, variant string) observability.Diagnostic {
 	state := ""
 	var pgErr *pgconn.PgError
 	if errors.As(err, &pgErr) {
@@ -851,6 +926,68 @@ func databaseError(ctx context.Context, operation string, err error) error {
 	case errors.Is(err, context.Canceled):
 		contextState = observability.ContextCanceled
 	}
-	observability.FailureClassified(ctx, "database", operation, "DATABASE_ERROR", state, contextState)
-	return knowledge.Fail("DATABASE_ERROR")
+	entry := observability.Diagnostic{
+		Component:    "database",
+		Operation:    operation,
+		Code:         code,
+		SQLState:     state,
+		ContextState: contextState,
+		ErrorClass:   classifyDatabaseError(err),
+		Attempt:      attempt,
+		Variant:      variant,
+	}
+	if !started.IsZero() {
+		entry.ElapsedMS = time.Since(started).Milliseconds()
+	}
+	return entry
+}
+
+// classifyDatabaseError separates failures that carry no SQLSTATE by
+// error type only. Order matters: a connection failure that also
+// wrapped the context deadline stays a connect_error (with
+// context_state=deadline_exceeded), because that is the actionable
+// distinction; likewise DNS and network timeouts inside a connect
+// attempt report as connect_error.
+func classifyDatabaseError(err error) string {
+	var pgErr *pgconn.PgError
+	if errors.As(err, &pgErr) {
+		return observability.ErrorClassSQLError
+	}
+	var connectErr *pgconn.ConnectError
+	if errors.As(err, &connectErr) {
+		return observability.ErrorClassConnectError
+	}
+	var dnsErr *net.DNSError
+	if errors.As(err, &dnsErr) {
+		return observability.ErrorClassDNSError
+	}
+	var netErr net.Error
+	if errors.As(err, &netErr) && netErr.Timeout() {
+		return observability.ErrorClassNetworkTimeout
+	}
+	switch {
+	case errors.Is(err, context.DeadlineExceeded):
+		return observability.ErrorClassContextDeadline
+	case errors.Is(err, context.Canceled):
+		return observability.ErrorClassContextCanceled
+	case errors.Is(err, pgx.ErrNoRows):
+		return observability.ErrorClassNoRows
+	default:
+		return observability.ErrorClassOther
+	}
+}
+
+// poolAcquireDeltaMS returns the pool's acquire-wait growth since the
+// snapshot, or nil when no snapshot was taken (no collector, or no
+// pool). It separates connection acquisition/establishment time from
+// query execution time inside one ranked attempt.
+func (s *PGStore) poolAcquireDeltaMS(before *pgxpool.Stat) *int64 {
+	if before == nil || s.pool == nil {
+		return nil
+	}
+	delta := (s.pool.Stat().AcquireDuration() - before.AcquireDuration()).Milliseconds()
+	if delta < 0 {
+		delta = 0
+	}
+	return &delta
 }

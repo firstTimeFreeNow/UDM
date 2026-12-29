@@ -7,8 +7,10 @@ import (
 	"fmt"
 	knowledge "github.com/firstTimeFreeNow/UDM/apps/bff/internal/domain/talewiki"
 	"github.com/firstTimeFreeNow/UDM/apps/bff/internal/observability"
+	"github.com/jackc/pgx/v5"
 	"github.com/jackc/pgx/v5/pgconn"
 	"log/slog"
+	"net"
 	"strings"
 	"testing"
 	"time"
@@ -142,5 +144,60 @@ func TestDatabaseErrorDiagnosticsDistinguishTimeoutAndCancellation(t *testing.T)
 				t.Fatalf("diagnostics = %+v, want context state %q", got, tc.want)
 			}
 		})
+	}
+}
+
+// Failures without a SQLSTATE used to collapse into one bucket
+// (sql_state="" + context_state="active"). The error class separates
+// connection, DNS and network-timeout failures from other errors by
+// type only; messages are never recorded.
+func TestClassifyDatabaseError(t *testing.T) {
+	for _, tc := range []struct {
+		name string
+		err  error
+		want string
+	}{
+		{"sql error", &pgconn.PgError{Code: "57014"}, observability.ErrorClassSQLError},
+		{"connect error", fmt.Errorf("dial: %w", &pgconn.ConnectError{}), observability.ErrorClassConnectError},
+		{"dns error", &net.DNSError{IsTimeout: true}, observability.ErrorClassDNSError},
+		{"network timeout", timeoutError{}, observability.ErrorClassNetworkTimeout},
+		{"deadline", fmt.Errorf("query: %w", context.DeadlineExceeded), observability.ErrorClassContextDeadline},
+		{"canceled", fmt.Errorf("query: %w", context.Canceled), observability.ErrorClassContextCanceled},
+		{"no rows", pgx.ErrNoRows, observability.ErrorClassNoRows},
+		{"other", fmt.Errorf("scan: unsupported type"), observability.ErrorClassOther},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			if got := classifyDatabaseError(tc.err); got != tc.want {
+				t.Fatalf("classifyDatabaseError = %q, want %q", got, tc.want)
+			}
+		})
+	}
+}
+
+type timeoutError struct{}
+
+func (timeoutError) Error() string   { return "i/o timeout" }
+func (timeoutError) Timeout() bool   { return true }
+func (timeoutError) Temporary() bool { return true }
+
+// A degraded entry (recovered first attempt, skipped vocabulary) is
+// collector-only evidence: present in diagnostics with its stage
+// elapsed time, absent from the log.
+func TestRecordDegradedIsCollectorOnly(t *testing.T) {
+	var logs bytes.Buffer
+	previous := slog.Default()
+	slog.SetDefault(slog.New(slog.NewJSONHandler(&logs, nil)))
+	defer slog.SetDefault(previous)
+	ctx, diagnostics := observability.WithDiagnostics(context.Background())
+	recordDegraded(ctx, "loadVocabulary", &pgconn.PgError{Code: "42P01"},
+		time.Now().Add(-250*time.Millisecond), 0, "")
+	got := diagnostics.Snapshot()
+	if len(got) != 1 || got[0].Code != observability.CodeDegraded ||
+		got[0].Operation != "loadVocabulary" || got[0].SQLState != "42P01" ||
+		got[0].ErrorClass != observability.ErrorClassSQLError || got[0].ElapsedMS < 250 {
+		t.Fatalf("diagnostics = %+v", got)
+	}
+	if logs.Len() != 0 {
+		t.Fatalf("degraded entry logged: %s", logs.String())
 	}
 }

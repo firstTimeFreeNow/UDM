@@ -50,9 +50,19 @@ type result struct {
 	AskCount        int                   `json:"local_ask_count"`
 	Error           string                `json:"error,omitempty"`
 	// Diagnostics holds allowlisted failure metadata for this question
-	// (component, operation, code, SQLSTATE, context state). It never
-	// contains error messages, SQL, connection details or credentials.
+	// (component, operation, code, SQLSTATE, context state, error
+	// class, stage elapsed time, deadline remainder, attempt). It
+	// never contains error messages, SQL, connection details or
+	// credentials. Entries with code OK or DEGRADED are stage timings
+	// and recovered failures, recorded so a shared budget's
+	// consumption can be accounted stage by stage.
 	Diagnostics []observability.Diagnostic `json:"diagnostics,omitempty"`
+	// ReferenceDiagnostics is the same metadata for the reference
+	// article fetch after generation. It is separate because that
+	// fetch reuses the same operation names (ranked, View) as the
+	// question path; merged, a reference failure would be
+	// indistinguishable from the failure that failed the question.
+	ReferenceDiagnostics []observability.Diagnostic `json:"reference_diagnostics,omitempty"`
 }
 type usage struct {
 	QuestionID      string `json:"question_id"`
@@ -216,6 +226,11 @@ func evaluate(ctx context.Context, p plan, cfg config.TaleWiki, db *postgres.Rea
 		r.Retrievals = store.retrievals
 		r.ElapsedSeconds = time.Since(start).Seconds()
 		r.AskCount = store.asks
+		// Snapshot before the reference fetch, under a fresh
+		// collector, so question-path and reference-path entries
+		// stay attributable (see ReferenceDiagnostics).
+		r.Diagnostics = diagnostics.Snapshot()
+		ctx, referenceDiagnostics := observability.WithDiagnostics(ctx)
 		// Reference material is fetched AFTER generation and never added to the
 		// prompt. Missing references remain visible; expected facts aren't truth.
 		for _, title := range q.ReferenceTitles {
@@ -238,7 +253,7 @@ func evaluate(ctx context.Context, p plan, cfg config.TaleWiki, db *postgres.Rea
 				r.ReferenceErrors = append(r.ReferenceErrors, title)
 			}
 		}
-		r.Diagnostics = diagnostics.Snapshot()
+		r.ReferenceDiagnostics = referenceDiagnostics.Snapshot()
 		out.Results = append(out.Results, r)
 	}
 	return out

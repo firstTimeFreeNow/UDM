@@ -7,6 +7,7 @@ import (
 	"log/slog"
 	"strings"
 	"testing"
+	"time"
 )
 
 func discardLogs(t *testing.T) *bytes.Buffer {
@@ -73,5 +74,57 @@ func TestFailureWithoutCollectorStillLogs(t *testing.T) {
 	Failure(context.Background(), "bff", "gemini", "UPSTREAM_UNAVAILABLE", "")
 	if !strings.Contains(logs.String(), `"contextState":"active"`) {
 		t.Fatalf("log missing context state: %s", logs.String())
+	}
+}
+
+func TestRecordDiagnosticSanitizesAndDoesNotLog(t *testing.T) {
+	logs := discardLogs(t)
+	ctx, diagnostics := WithDiagnostics(context.Background())
+	RecordDiagnostic(ctx, Diagnostic{
+		Component: "database", Operation: "ranked", Code: CodeDegraded,
+		SQLState: "57014", ErrorClass: "connect_error; SELECT secret",
+		Variant: "full; DROP", ElapsedMS: -5, Attempt: 99,
+	})
+	RecordDiagnostic(ctx, Diagnostic{
+		Component: "database", Operation: "ranked", Code: CodeOK,
+		ElapsedMS: 1234, Attempt: 1, Variant: VariantFull,
+	})
+	got := diagnostics.Snapshot()
+	if len(got) != 2 {
+		t.Fatalf("diagnostics = %+v", got)
+	}
+	// Unknown allowlist values are dropped, out-of-range numbers zeroed.
+	if got[0].ErrorClass != "" || got[0].Variant != "" || got[0].ElapsedMS != 0 || got[0].Attempt != 0 {
+		t.Fatalf("unsanitized entry: %+v", got[0])
+	}
+	if got[0].SQLState != "57014" || got[0].ContextState != ContextActive {
+		t.Fatalf("kept fields lost: %+v", got[0])
+	}
+	if got[1].ElapsedMS != 1234 || got[1].Attempt != 1 || got[1].Variant != VariantFull {
+		t.Fatalf("stage timing entry: %+v", got[1])
+	}
+	if logs.Len() != 0 {
+		t.Fatalf("degraded/OK entries must not log: %s", logs.String())
+	}
+}
+
+func TestDiagnosticDeadlineRemaining(t *testing.T) {
+	discardLogs(t)
+	ctx, cancel := context.WithTimeout(context.Background(), 10*time.Second)
+	defer cancel()
+	ctx, diagnostics := WithDiagnostics(ctx)
+	Failure(ctx, "database", "ranked", "DATABASE_ERROR", "")
+	got := diagnostics.Snapshot()
+	if len(got) != 1 || got[0].DeadlineRemainingMS == nil {
+		t.Fatalf("diagnostics = %+v", got)
+	}
+	if *got[0].DeadlineRemainingMS <= 9000 || *got[0].DeadlineRemainingMS > 10000 {
+		t.Fatalf("deadline remaining = %d", *got[0].DeadlineRemainingMS)
+	}
+	// No deadline: the field stays absent rather than reporting zero.
+	ctx, diagnostics = WithDiagnostics(context.Background())
+	Failure(ctx, "database", "ranked", "DATABASE_ERROR", "")
+	if got := diagnostics.Snapshot(); len(got) != 1 || got[0].DeadlineRemainingMS != nil {
+		t.Fatalf("diagnostics without deadline = %+v", got)
 	}
 }
