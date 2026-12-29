@@ -48,29 +48,35 @@ class CalcRulesTest(unittest.TestCase):
     def test_catalog_coverage_and_explicit_unavailable_modes(self):
         result = rules.verify_rules(self.data, self.root)
         self.assertEqual(result['by_kind'], {'calculator': 10, 'simulator': 9, 'term': 1})
-        self.assertEqual(result['ready_definitions'], ['calculator:inherit', 'simulator:encrypt', 'calculator:eta', 'calculator:hit', 'calculator:exp', 'calculator:rare', 'simulator:core', 'simulator:enhance', 'simulator:siena', 'simulator:sienaaura', 'term:cumulative-probability'])
-        self.assertEqual(len(result['blocked']), 1)
-        self.assertEqual(set(result['blocked']), {
+        self.assertEqual(result['ready_definitions'], [
             'calculator:equipment', 'calculator:inherit', 'calculator:encrypt',
-            'calculator:weapon', 'calculator:damage', 'calculator:onekill',
-            'simulator:redistribution', 'simulator:relic', 'simulator:hammer',
-            'simulator:kit'})
-        # Blocked reasons name the concrete confirmation still missing,
-        # not a generic placeholder.
+            'simulator:encrypt', 'calculator:weapon', 'calculator:eta',
+            'calculator:damage', 'calculator:hit', 'calculator:onekill',
+            'calculator:exp', 'calculator:rare', 'simulator:redistribution',
+            'simulator:core', 'simulator:relic', 'simulator:enhance',
+            'simulator:siena', 'simulator:sienaaura', 'simulator:hammer',
+            'term:cumulative-probability'])
+        # Only the deferred kit simulator remains blocked.
+        self.assertEqual(set(result['blocked']), {'simulator:kit'})
         for rule_id, reasons in result['blocked'].items():
-            self.assertTrue(any('確認' in reason for reason in reasons), rule_id)
+            self.assertTrue(all(reason.strip() for reason in reasons), rule_id)
         self.assertTrue(result['engines_implemented'])
         by_key = {r['id']: r for r in self.check()}
         self.assertNotIn('simulator:avatar', by_key)
         self.assertNotIn('simulator:simstats', by_key)
-        self.assertTrue(by_key['simulator:relic']['assumption'])
-        self.assertEqual(by_key['simulator:relic']['guidance'], 'assumption_notice')
+        # Relic now uses the Korean official table, not an assumption.
+        self.assertFalse(by_key['simulator:relic']['assumption'])
+        self.assertEqual(by_key['simulator:relic']['guidance'], 'simulator')
         self.assertEqual(by_key['simulator:kit']['guidance'], 'korean_reference_notice')
         for rule in by_key.values():
             self.assertNotEqual(rule['chat'], 'available')
             for port in rule['inputs']:
                 self.assertIsNone(port['default'])
-            if rule['random_trials']['supported']:
+            if rule['random_trials']['supported'] and rule['status'] == 'ready':
+                self.assertEqual(rule['random_trials']['status'], 'available')
+                self.assertEqual(rule['random_trials']['limit_ref'],
+                                 'chat_random_trial_limit')
+            elif rule['random_trials']['supported']:
                 self.assertEqual(rule['random_trials']['status'], 'pending_engine')
                 self.assertIsNone(rule['random_trials']['limit_ref'])
 
@@ -134,7 +140,7 @@ class CalcRulesTest(unittest.TestCase):
                 self.check()
 
     def test_transition_scope_consumption_and_cost_binding_checks(self):
-        mutations = [lambda r: r['inputs'][0]['range'].update(min=0),
+        mutations = [lambda r: r['inputs'][0]['range'].update(min=-1),
                      lambda r: r['methods'][0]['bindings'].update(consume_on_failure=False),
                      lambda r: r['methods'][0]['bindings'].update(discount='korean_preset'),
                      lambda r: r['methods'][0]['bindings']['cost_fields'].update(expected_seed_cost='missing'),
@@ -186,10 +192,14 @@ class CalcRulesTest(unittest.TestCase):
             ('calculator:rare', lambda r: r['outputs'][0].update(unit='probability')),
             ('simulator:encrypt', lambda r: r['methods'][0]['bindings'].update(
                 outputs=['success_probability', 'cumulative_probability'])),
-            ('simulator:sienaaura', lambda r: r.update(prerequisites=[
-                p for p in r['prerequisites'] if p['condition']['type'] != 'empty_repeated'])),
-            ('calculator:hit', lambda r: r['methods'][0]['bindings']['terms'][0].update(coefficient=0)),
-            ('calculator:hit', lambda r: r['methods'][0]['bindings']['terms'][0].update(coefficient=True)),
+            ('simulator:sienaaura', lambda r: next(
+                p for p in r['inputs'] if p['name'] == 'target_band')['range'].update(max=3)),
+            ('simulator:sienaaura', lambda r: next(
+                p for p in r['inputs'] if p['name'] == 'existing_options').update(repeated=False)),
+            # Hit is a declared calculation now, not a linear expression.
+            ('calculator:hit', lambda r: r['methods'][0]['bindings'].update(formula='invented')),
+            ('calculator:hit', lambda r: r['methods'][0]['bindings']['inputs'].update(
+                final_dex='input:missing')),
         ]
         for key, mutate in cases:
             self.mutate_rule(key, mutate)

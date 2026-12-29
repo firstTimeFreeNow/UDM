@@ -103,12 +103,19 @@ def validate_ports(rule):
                         raise ValueError('calc rules: invalid required_when')
                     selectors = {q['name']: q for q in rule['inputs']}
                     selector = selectors.get(condition['input'], {})
-                    if selector.get('type') != 'integer' or selector.get('required') is not True \
+                    # The selector may itself be optional: an absent selector
+                    # never equals the condition value, so the conditional
+                    # inputs stay inapplicable (opt-in flag, e.g. encrypt's
+                    # second_enabled, which both engines treat as 0 when
+                    # omitted). It must still be a bounded integer and must
+                    # not itself be conditional, so applicability is always
+                    # decidable from the submitted inputs alone.
+                    if selector.get('type') != 'integer' \
                             or 'required_when' in selector \
                             or selector.get('range', {}).get('min') is None \
                             or selector.get('range', {}).get('max') is None \
                             or not selector['range']['min'] <= condition['equals'] <= selector['range']['max']:
-                        raise ValueError('calc rules: required_when selector must be a bounded required integer input')
+                        raise ValueError('calc rules: required_when selector must be a bounded integer input')
             else:
                 rounding = port['rounding']
                 fields(rounding, {'mode': str, 'digits': (int, type(None))}, 'rounding')
@@ -183,8 +190,13 @@ def validate_ready_method(method, rule, parameters):
         for operand in ('from', 'to'):
             name = bindings.get(operand, '').removeprefix('input:')
             port = inputs.get(name, {})
+            # Equipment enhancement inputs span +0..+15 while the JP
+            # parameter table covers +12..+15; both engines cover
+            # +0..+11 with the Korean-confirmed low-stage model. No
+            # other transition may extend below its table.
+            covered_min = 0 if values['type'] == 'equipment_enhancement' else rows[0]['from']
             if port.get('type') != 'integer' or port.get('unit') != ('level' if kind == 'table_lookup' else 'stage') \
-                    or port.get('range') != {'min': rows[0]['from'], 'max': rows[-1]['to']}:
+                    or port.get('range') != {'min': covered_min, 'max': rows[-1]['to']}:
                 raise ValueError('calc rules: transition input exceeds parameter coverage')
         if kind == 'table_lookup':
             expected = {'rows', 'from', 'to', 'interval', 'aggregate', 'outputs', 'extra_outputs', 'owned_seed', 'owned_materials'}
@@ -342,16 +354,34 @@ def validate_ready_method(method, rule, parameters):
                     raise ValueError('calc rules: invalid buff multiplier output')
             if kind in ('encrypt_probability', 'exclusive_draw'):
                 strings(bindings['outputs'], 'probability outputs')
-                if len(bindings['outputs']) not in (3, 6):
-                    raise ValueError('calc rules: probability method needs three or six outputs')
+                # Base three, plus 50/90/99% quantiles, plus the
+                # kind-specific tail: destruction probability and
+                # protection cap (encrypt), or reroll book counts/cost
+                # (exclusive draw).
+                tails = {'encrypt_probability': ['probability', 'count'],
+                         'exclusive_draw': ['items', 'points', 'SEED']}[kind]
+                base = ['probability', 'probability', 'trials']
+                quantiles = base + ['trials'] * 3
+                if len(bindings['outputs']) not in (3, 6, 6 + len(tails)):
+                    raise ValueError('calc rules: probability method needs three, six, or full outputs')
                 units = [outputs_by_name.get(name, {}).get('unit') for name in bindings['outputs']]
-                if units != ['probability', 'probability', 'trials'] + ['trials'] * (len(bindings['outputs']) - 3):
+                if units != (base, quantiles, quantiles + tails)[(3, 6, 6 + len(tails)).index(len(units))]:
                     raise ValueError('calc rules: invalid probability output units')
+            if kind == 'encrypt_probability':
+                mode = inputs.get(bindings['mode'].removeprefix('input:'), {})
+                if mode.get('type') != 'integer' or not mode.get('required') \
+                        or mode.get('range') != {'min': 0, 'max': len(values['modes']) - 1}:
+                    raise ValueError('calc rules: encrypt mode must cover every declared mode')
             if kind == 'exclusive_draw':
                 # Existing options are renormalised by the confirmed
                 # reset-probability formula; same-type duplication stays off.
                 if values.get('duplicate_same_type') is not False or values.get('max_slots') != 3:
                     raise ValueError('calc rules: exclusive draw slot contract mismatch')
+                band = inputs.get(bindings['target_band'].removeprefix('input:'), {})
+                existing = inputs.get(bindings['existing'].removeprefix('input:'), {})
+                if band.get('type') != 'integer' or band.get('range') != {'min': 0, 'max': 2} \
+                        or existing.get('type') != 'string' or existing.get('repeated') is not True:
+                    raise ValueError('calc rules: invalid exclusive draw band/existing contract')
     outputs = set(outputs_by_name)
     bound = set(bindings.get('outputs', [])) | set(bindings.get('extra_outputs', [])) | set(bindings.get('cost_fields', {}))
     bound.update(bindings[k] for k in ('output', 'attempts_output') if k in bindings)
@@ -422,9 +452,27 @@ def read_rules(data_dir, root_dir):
                     raise ValueError('calc rules: unresolved prerequisite operand')
             elif condition.get('type') not in ('independent_constant_probability', 'mode_applicability', 'same_block_exclusive', 'definition') and not (condition.get('type') == 'empty_repeated' and set(condition) == {'type', 'input'}):
                 raise ValueError('calc rules: unsupported prerequisite condition')
-        if rule['source'] != entry['source']:
+        # The rule source is the displayed evidence list and may carry
+        # Japanese official/Wiki evidence beyond the registry's
+        # registration origin (e.g. calculator:encrypt cites JP official
+        # notices while the registry records the TalesDB page). It must
+        # still be well-formed evidence: registry refs, JP official/Wiki
+        # URLs, or a pinned Tale Wiki page; arbitrary sources are rejected.
+        registry_refs = {s['ref'] for s in entry['source']}
+        if not rule['source']:
             raise ValueError('calc rules: source must reference registry evidence')
         for source in rule['source']:
+            if not isinstance(source, dict) or not {'type', 'ref'} <= set(source) \
+                    or set(source) - {'type', 'ref', 'path', 'snapshot'} \
+                    or source['type'] not in ('external', 'talewiki', 'existing') \
+                    or not isinstance(source['ref'], str) or not source['ref'].strip():
+                raise ValueError('calc rules: invalid source evidence')
+            if source['ref'] not in registry_refs and source['type'] != 'talewiki' \
+                    and not source['ref'].startswith((
+                        'https://talesweaver.nexon.co.jp/',
+                        'http://talesweaver.nexon.co.jp/',
+                        'https://talewiki.com/', 'https://wikiwiki.jp/')):
+                raise ValueError('calc rules: source must reference registry evidence')
             if source['type'] == 'existing' and not safe_path(data_dir, source['ref']).is_file():
                 raise ValueError('calc rules: missing local source')
         validate_ports(rule)
@@ -470,6 +518,23 @@ def read_rules(data_dir, root_dir):
             referenced = {binding[6:] for method in rule['methods']
                           for binding in walk_bindings(method['bindings'])
                           if binding.startswith('input:')}
+            # Both engines also read these optional inputs by fixed name
+            # for their method type (absent means 0). They count as
+            # consumed only with the exact optional bounded shape.
+            optional_engine_inputs = {
+                'encrypt_probability': {'protection_scrolls': 60},
+                'level_transition': {'luck_stones': 5, 'protection_tags': 5},
+                'exclusive_draw': {'reset_kind': 1},
+            }
+            ports = {p['name']: p for p in rule['inputs']}
+            for method in rule['methods']:
+                for name, maximum in optional_engine_inputs.get(method['type'], {}).items():
+                    port = ports.get(name)
+                    if port is not None:
+                        if port['required'] or port['type'] != 'integer' \
+                                or port['range'] != {'min': 0, 'max': maximum}:
+                            raise ValueError('calc rules: invalid optional engine input')
+                        referenced.add(name)
             for prerequisite in rule['prerequisites']:
                 condition = prerequisite['condition']
                 for operand in (condition.get('left'), condition.get('right'), condition.get('input')):
@@ -477,11 +542,15 @@ def read_rules(data_dir, root_dir):
                         referenced.add(operand[6:])
             if referenced != {p['name'] for p in rule['inputs']}:
                 raise ValueError('calc rules: ready input is not consumed by any binding')
-            inherited = rule['confidence'] or 'confirmed'
-            # CONFIDENCE is strongest first: retain the weakest source confidence.
-            if used_parameters:
-                inherited = max((p['confidence'] for p in used_parameters), key=CONFIDENCE.index)
-            if rule['confidence'] != inherited:
+            # CONFIDENCE is strongest first. A ready rule must declare a
+            # confidence and may be weaker than its parameter data (e.g.
+            # an inferred formula over observed values), but never
+            # stronger than the weakest parameter it consumes. Declared
+            # calculations without parameter sets carry their own
+            # observed/inferred confidence for their embedded tables.
+            if rule['confidence'] is None or used_parameters and \
+                    CONFIDENCE.index(rule['confidence']) < max(
+                        CONFIDENCE.index(p['confidence']) for p in used_parameters):
                 raise ValueError('calc rules: confidence must inherit parameter data')
     required = {k for k, e in entries.items() if e['kind'] in ('calculator', 'simulator') and e['status'] == 'pending'}
     required.add('term:cumulative-probability')

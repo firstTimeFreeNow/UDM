@@ -29,8 +29,10 @@ test("planner guidance is not guessed for unrelated or missing guidance", () => 
 });
 
 test("knowledge view, search, workspace, and chat link to the planner", () => {
+  // コンパイル後は .build/tests/bff/ から実行されるため、リポジトリ
+  // ルート（.tsx は .build へコピーされない）は3階層上になる。
   const read = (path: string) =>
-    readFileSync(new URL(`../../${path}`, import.meta.url), "utf8");
+    readFileSync(new URL(`../../../${path}`, import.meta.url), "utf8");
   assert.match(
     read("apps/web/components/talewiki/bff/BffView.tsx"),
     /hasPlannerGuidance\(simulatorGuidance\)/,

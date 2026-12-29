@@ -29,7 +29,7 @@
 | `jp_name` | 対応が確認された日本版正式名称。未確定は `null`。labelや韓国語を代わりの主表示にしない |
 | `confidence` | 確定した名称対応の出典の確度。既存検索語彙の `single` / `multi` を使う。対応未確定は `null`（新しい確度区分は設けない） |
 | `forbidden_names` | 生成物・製品文言に使えない表記。aliasや検索語彙には登録しない |
-| `vocabulary_refs` | `vocabulary/search-vocabulary.json` の `term` への参照。別名・展開先・確度を複製しない。曖昧語は既存の文脈区別を維持する |
+| `vocabulary_refs` | チャット候補化の語。略語は `vocabulary/search-vocabulary.json` の `term` を参照し、別名・展開先・確度を複製しない。エタ・経験値のような一般語は略語語彙へ入れず、`note` に候補語彙として文脈を明記した場合だけ置く |
 | `source` | `{type, ref}` の配列。`external` は既収集記録の出典URL、`talewiki` は既存実体キー、`existing` はdata配下の既存資料の相対パス |
 | `simulator_id` | 登録済みシミュレータのID。該当なしは `null`。保留・除外の登録は利用可能な案内先を意味しない |
 | `calc_rule_ids` | `rules/entries.json` の規則ID参照。段階3で双方向照合する。保留・除外対象は空配列 |
@@ -61,7 +61,7 @@ python3 tools/talewiki/scripts/pipeline.py \
 
 スキル性能（`parameters/skill-stats.json`、`jp:skill-stats`）はキャラクター別スキルページ19件の「スキル性能一覧」表から抽出した攻撃スキル398件（表内401行中99.3%）で、値は表のSLv時点（SLv10が309件、通常攻撃SLv1が82件）である。レベル別値ではない。詳細側のレベル別表は旧値のため混ぜない。総攻撃力検算不一致の8件はプリセット・チャット引き当てに使わない。未抽出3件（範囲・二値表記）と非攻撃スキルは対象外として正データに記録する。
 
-装備マスタ（`parameters/equipment-master.json`、`jp:equipment-master`）はequipment-plannerのマスタ679件を2026-12-25に正データへ移したもので、装備名・部位・装備レベル・初期値（S/H/I/M）・強化上限値・初期合成回数・ビアヌ／エタ手数料・エタ対象を持つ。equipment-planner、インクリ最適化、シミュレータのプリセット、チャットの装備名引き当てが同じ値を見る。planner側 `apps/web/lib/talewiki/planner/equipment.json` は正データの `equipment` と同一内容でなければならず、テストで照合する。上限値が未確認の能力値はnull（45件）、ビアヌ手数料は325件・エタ手数料は100件のみ確認済みで、未確認分は推測で埋めず手入力に残す。同名装備は16名称あり部位・レベル・初期値・上限値・合成回数で区別する。マスタはplanner対象範囲であり全装備の網羅ではない。
+装備マスタ（`parameters/equipment-master.json`、`jp:equipment-master`）はequipment-plannerのマスタ679件を2026-12-25に正データへ移したもので、装備名・部位・装備レベル・初期値（S/H/I/M）・強化上限値・初期合成回数・ビアヌ／エタ手数料・エタ対象を持つ。equipment-planner、インクリ最適化、シミュレータのプリセット、チャットの装備名引き当てが同じ値を見る。武器337件には出典ページから武器種31種を `weapon_type` として持つ（planner側は未使用のため持たない）。planner側 `apps/web/lib/talewiki/planner/equipment.json` は正データの `equipment` から `weapon_type` を除いた内容と同一でなければならず、テストで照合する。上限値が未確認の能力値はnull（45件）、ビアヌ手数料は325件・エタ手数料は100件のみ確認済みで、未確認分は推測で埋めず手入力に残す。同名装備は16名称あり部位・レベル・初期値・上限値・合成回数で区別する。マスタはplanner対象範囲であり全装備の網羅ではない。
 
 ### パラメータスキーマ
 
@@ -117,7 +117,7 @@ snapshotの既存attributes・facts経路で保持するが、新しいテーブ
 | `status` / `blocked_reasons` | 定義が揃うready、未確定事項を持つblocked。blockedには具体的な理由を必須にし、結果を出さない |
 | `confidence` | 既存confirmed/observed/inferredまたはnull。readyは参照パラメータの最も弱い確度を引き継ぐ。一般式はconfirmed。未解決の規則はnullで保持する |
 | `assumption` / `scope` | 規則自体が仮定か、適用範囲・対象外の機能。神鳥レリックは仮定と明示し、公式結果として計算しない |
-| `source` | 登録簿の既存出典参照。数値の原文・観測日・確度はパラメータ側を参照し、再転記しない |
+| `source` | 規則の表示用出典。登録簿の登録元に加え、日本版公式・日本版Wikiの根拠を置ける。数値の原文・観測日・確度はパラメータ側を参照し、再転記しない |
 | `chat` | blockedまたはeligible_after_engine。後者もエンジン実装前は利用不可 |
 | `simulator_id` / `guidance` | 既存IDと案内の方針。神鳥レリックはassumption_notice、箱はkorean_reference_notice。ルート・案内UIはまだ作らない |
 | `random_trials` | 試行モードの対象かと上限参照。ready規則の対象はstatus=available、limit_ref=chat_random_trial_limit（チャット上限10,000回、調整可能な初期値）。blocked規則の対象はpending_engineのまま乱数試行できない |

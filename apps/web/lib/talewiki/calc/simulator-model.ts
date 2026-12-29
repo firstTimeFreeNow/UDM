@@ -49,7 +49,6 @@ export type SimulatorRule = {
   nameUnconfirmed: boolean;
   kind: "calculator" | "simulator" | "term" | "other";
   status: string;
-  blockedReasons: string[];
   /** User-facing one-line description; scope stays an internal record. */
   description: string;
   sources: SimulatorSource[];
@@ -116,7 +115,8 @@ function ports(value: unknown): SimulatorPort[] {
 }
 
 const SELECTOR_LABELS: Record<string, string[]> = {
-  mode: ["ビアヌのインクリ", "エタインクリ"],
+  // No "mode" entry: encrypt and onekill both declare their modes in the
+  // definition label, which enumChoices parses as the single source.
   dungeon_category: ["マーキュリアル／アビス", "その他"],
   core_class: ["火力", "補助"],
   inherit_kind: ["エンチャント継承", "装備強化値継承"],
@@ -371,7 +371,10 @@ export function parseSimulatorCatalog(document: CalculationDocument): SimulatorC
   const rules: SimulatorRule[] = [];
   for (const raw of payload.rules) {
     if (!isRecord(raw) || typeof raw.id !== "string") continue;
-    const entry = registry.get(text(raw.registry_key)) ?? registry.get(raw.id);
+    // Bind the narrowed id: property narrowing does not survive into the
+    // closures below (choicesFor is called from a map callback).
+    const ruleId = raw.id;
+    const entry = registry.get(text(raw.registry_key)) ?? registry.get(ruleId);
     const simulatorId = entry && typeof entry.simulator_id === "string" ? entry.simulator_id : null;
     const registryStatus = entry ? text(entry.status) : "";
     // Avatar fitting and the all-user aggregate are out of scope by decision;
@@ -385,20 +388,19 @@ export function parseSimulatorCatalog(document: CalculationDocument): SimulatorC
     const label = entry ? text(entry.label) : "";
     const ruleName = text(raw.name);
     const nameUnconfirmed = !jpName;
-    const prefix = raw.id.split(":")[0];
+    const prefix = ruleId.split(":")[0];
     rules.push({
-      id: raw.id,
-      displayName: jpName ?? RULE_LABELS[raw.id] ?? label ?? (ruleName && ruleName !== raw.id ? ruleName : "名称未確定の計算"),
+      id: ruleId,
+      displayName: jpName ?? RULE_LABELS[ruleId] ?? label ?? (ruleName && ruleName !== ruleId ? ruleName : "名称未確定の計算"),
       nameUnconfirmed,
       kind: prefix === "calculator" || prefix === "simulator" || prefix === "term" ? prefix : "other",
       status: text(raw.status),
-      blockedReasons: Array.isArray(raw.blocked_reasons) ? raw.blocked_reasons.filter((v): v is string => typeof v === "string") : [],
       description: text(raw.description),
       sources: Array.isArray(raw.source)
         ? raw.source.filter(isRecord).map((s) => ({ type: text(s.type), ref: text(s.ref) })).filter((s) => s.ref)
         : [],
-      inputs: ports(raw.inputs).map((port) => ({ ...port, ...choicesFor(raw.id, port, parameters) })),
-      presets: presetsFor(raw.id, parameters),
+      inputs: ports(raw.inputs).map((port) => ({ ...port, ...choicesFor(ruleId, port, parameters) })),
+      presets: presetsFor(ruleId, parameters),
       outputs: ports(raw.outputs),
       assumption: raw.assumption === true,
       requiresEquipment: Array.isArray(raw.methods) && raw.methods.some((m) => isRecord(m) && Array.isArray(m.parameter_refs) && m.parameter_refs.includes("jp:equipment-enhancement")),
@@ -460,7 +462,11 @@ export function coerceInputs(rule: SimulatorRule, raw: Record<string, string>): 
     const value = (raw[port.name] ?? "").trim();
     if (port.type === "string") {
       if (port.repeated) {
-        values[port.name] = value ? value.split(/[、,\n]/).map((v) => v.trim()).filter(Boolean) : [];
+        // An empty required list is an explicit empty value (e.g. no
+        // existing options); an empty optional list is omitted like every
+        // other optional input instead of sending a spurious [].
+        if (value) values[port.name] = value.split(/[、,\n]/).map((v) => v.trim()).filter(Boolean);
+        else if (required) values[port.name] = [];
       } else if (!value) {
         if (required) errors[port.name] = "必須項目です。";
       } else {

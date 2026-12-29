@@ -46,10 +46,12 @@ class CalcParametersTest(unittest.TestCase):
 
     def test_reviewed_catalog_boundaries_and_japanese_values(self):
         sets = self.original["parameter_sets"]
-        self.assertEqual(sum(s["region"] == "jp" for s in sets), 11)
+        self.assertEqual(sum(s["region"] == "jp" for s in sets), 18)
         self.assertEqual(sum(s["region"] == "kr_reference" for s in sets), 3)
         self.assertEqual({s["values"]["type"] for s in sets if s["region"] == "jp"},
-                         {*parameters.PRIORITY_TYPES, "equipment_stats", "skill_stats", "encrypt_probability", "buff_composition"})
+                         {*parameters.PRIORITY_TYPES, "equipment_stats", "skill_stats", "encrypt_probability",
+                          "buff_composition", "equipment_materials", "combat_buffs",
+                          "equipment_master", "skill_stats_table", "monster_agi"})
         options = self.by_id["jp:siena-options"]["values"]["rows"]
         self.assertEqual(len(options), 27)
         self.assertEqual(len({r["name"] for r in options}), 9)
@@ -163,7 +165,15 @@ class CalcParametersTest(unittest.TestCase):
         self.assertEqual(values["rows"], [{"from": 0, "to": 1, "ヒンデンの粉": 10,
                                           "職人の魂": 0, "seed_cost": 100000000,
                                           "probability": "1"}])
-        self.assertEqual(values["failure_behavior"], "unknown")
+        # The user-confirmed failure behaviour recorded on the source is
+        # carried through; without that confirmation it stays unknown and
+        # is never inferred from the source table.
+        self.assertEqual(values["failure_behavior"], "retain_level")
+        unconfirmed = copy.deepcopy(spec)
+        del unconfirmed["source"][0]["confirmations"]
+        with mock.patch.object(parameters, "source_text", return_value=text):
+            self.assertEqual(parameters.extract_values(
+                unconfirmed, self.data, self.root)["failure_behavior"], "unknown")
         with mock.patch.object(parameters, "source_text", return_value=text.replace("100%", "-")):
             with self.assertRaisesRegex(ValueError, "explicit percent"):
                 parameters.extract_values(spec, self.data, self.root)
@@ -249,7 +259,7 @@ class CalcParametersTest(unittest.TestCase):
             self.assertTrue(report["valid"])
             _, records = load_snapshot(snapshot)
             attrs = [r["attributes"]["calc_parameters"] for r in records["entities.jsonl"]]
-            self.assertEqual(sum(len(a) for a in attrs), 11)
+            self.assertEqual(sum(len(a) for a in attrs), 13)
             self.assertTrue(all(p["region"] == "jp" for a in attrs for p in a))
             path = self.knowledge / "views/system/装備強化.json"
             doc = json.loads(path.read_text())
@@ -313,7 +323,8 @@ class CalcParametersTest(unittest.TestCase):
     def test_ready_calculator_rules_guide_without_simulator_id(self):
         # Calculator rules (eta/hit/exp/rare) have no simulator_id; guidance
         # is keyed by ruleId. Blocked rules get no entity guidance.
-        specs = parameters.read_parameters(self.data, self.root)
+        with mock.patch.object(parameters, "extract_values", side_effect=self.extracted):
+            specs = parameters.read_parameters(self.data, self.root)
         guidance = parameters.simulator_guidance(self.data, specs)
         flat = [item for items in guidance.values() for item in items]
         rule_ids = {item["ruleId"] for item in flat}
@@ -326,8 +337,11 @@ class CalcParametersTest(unittest.TestCase):
         # search/view can tell several guidances on one entity apart.
         self.assertTrue(all(item.get("ruleName") and isinstance(item.get("inputs"), dict)
                             for item in flat))
-        self.assertNotIn("calculator:equipment", rule_ids)
-        self.assertNotIn("calculator:damage", rule_ids)
+        # Equipment/damage are ready now and guide like the others; the
+        # only blocked rule (kit) has no entity guidance.
+        self.assertIn("calculator:equipment", rule_ids)
+        self.assertIn("calculator:damage", rule_ids)
+        self.assertNotIn("simulator:kit", rule_ids)
 
     def test_stale_bindings_are_removed_and_missing_targets_fail_before_writes(self):
         with mock.patch.object(parameters, "extract_values", side_effect=self.extracted):

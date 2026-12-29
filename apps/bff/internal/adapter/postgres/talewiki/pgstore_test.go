@@ -94,10 +94,10 @@ func TestDatabaseErrorLogsSafeOriginAndStack(t *testing.T) {
 func TestUsageFrom(t *testing.T) {
 	date := time.Date(2026, 12, 22, 0, 0, 0, 0, time.UTC)
 	for _, tc := range []struct {
-		name                              string
-		role                              string
-		askCount, userLimit               int
-		globalCount, globalLimit          int
+		name                               string
+		role                               string
+		askCount, userLimit                int
+		globalCount, globalLimit           int
 		wantDailyLimit, wantRemainingToday int
 	}{
 		{"general user under both caps", "user", 3, 100, 10, 300, 100, 97},
@@ -162,6 +162,12 @@ func TestClassifyDatabaseError(t *testing.T) {
 		{"dns error", &net.DNSError{IsTimeout: true}, observability.ErrorClassDNSError},
 		{"network timeout", timeoutError{}, observability.ErrorClassNetworkTimeout},
 		{"deadline", fmt.Errorf("query: %w", context.DeadlineExceeded), observability.ErrorClassContextDeadline},
+		// context.DeadlineExceeded implements net.Error with
+		// Timeout() == true; a chain carrying it is a local deadline,
+		// not a network timeout, even beside a timeout error. A
+		// connect failure carrying it stays a connect_error.
+		{"deadline with network timeout", fmt.Errorf("query: %w: %w", timeoutError{}, context.DeadlineExceeded), observability.ErrorClassContextDeadline},
+		{"connect deadline", fmt.Errorf("dial: %w: %w", &pgconn.ConnectError{}, context.DeadlineExceeded), observability.ErrorClassConnectError},
 		{"canceled", fmt.Errorf("query: %w", context.Canceled), observability.ErrorClassContextCanceled},
 		{"no rows", pgx.ErrNoRows, observability.ErrorClassNoRows},
 		{"other", fmt.Errorf("scan: unsupported type"), observability.ErrorClassOther},

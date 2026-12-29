@@ -1728,6 +1728,16 @@ func applicableCalculationInput(port CalculationInput, inputs map[string]any) bo
 	return ok && selector == port.RequiredWhen.Equals
 }
 
+// requiredCalculationInput reports whether an absent port blocks the
+// calculation: unconditionally required ports, and conditionally required
+// ports (required=false with required_when) for their selector value.
+// Optional ports (owned amounts, budgets, discounts, ...) never block;
+// the engine treats them as absent. This matches the domain validator
+// and the simulator form's required check.
+func requiredCalculationInput(port CalculationInput, inputs map[string]any) bool {
+	return (port.Required || port.RequiredWhen != nil) && applicableCalculationInput(port, inputs)
+}
+
 // missingInputForPort uses the existing missing-input shape: selector
 // ports become a select of their fixed labels, string and repeated
 // string ports become text, and the rest stay numeric.
@@ -1766,15 +1776,19 @@ func (s *Service) evaluateCalculation(ctx context.Context, uid string, engine *k
 	result := &chatCalculation{result: engine.Calculate(rule.ID, state.Inputs, equipment...)}
 	if rule.Status == "ready" {
 		for _, port := range rule.Inputs {
-			if _, ok := state.Inputs[port.Name]; !ok && applicableCalculationInput(port, state.Inputs) {
+			if _, ok := state.Inputs[port.Name]; !ok && requiredCalculationInput(port, state.Inputs) {
 				result.missing = append(result.missing, missingInputForPort(rule, port))
 			}
 		}
 	}
 	correction := len(result.missing) == 0 && result.result.Status == "invalid_input" && rule.Status == "ready"
 	if correction {
+		// Ask again only for the inputs that can be wrong: required and
+		// conditionally required ports, plus optional ports the user
+		// actually supplied. Absent optional ports stay absent.
 		for _, port := range rule.Inputs {
-			if applicableCalculationInput(port, state.Inputs) {
+			_, supplied := state.Inputs[port.Name]
+			if applicableCalculationInput(port, state.Inputs) && (requiredCalculationInput(port, state.Inputs) || supplied) {
 				result.missing = append(result.missing, missingInputForPort(rule, port))
 			}
 		}

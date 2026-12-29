@@ -56,8 +56,20 @@ func TestCalculationSharedVectors(t *testing.T) {
 			if r.Status != "ok" && len(r.Reasons) == 0 {
 				t.Fatal("missing reason")
 			}
-			if r.Status == "blocked" && !reflect.DeepEqual(r.Reasons, engine.rules[c.RuleID].BlockedReasons) {
-				t.Fatal("blocked reason changed")
+			if r.Status == "blocked" {
+				// A blocked rule reports its declared reasons. A ready rule
+				// can still be blocked for one input combination outside
+				// the verified coverage (enhancement crossing +11, inherit
+				// above +11, a zero-percent relic difficulty, an unknown
+				// recipe); that reports the generic unsupported reason,
+				// not the rule's empty declared list.
+				want := engine.rules[c.RuleID].BlockedReasons
+				if engine.rules[c.RuleID].Status == "ready" {
+					want = []string{"unsupported_or_unverified_definition"}
+				}
+				if !reflect.DeepEqual(r.Reasons, want) {
+					t.Fatalf("blocked reasons %v != %v", r.Reasons, want)
+				}
 			}
 			a, _ := json.Marshal(r.Outputs)
 			b, _ := json.Marshal(c.Outputs)

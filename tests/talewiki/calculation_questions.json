@@ -32,7 +32,13 @@
       "expected_status": "ok",
       "expected_outputs": {
         "cumulative_probability": "0.633968",
-        "expected_trials": "100.00"
+        "expected_trials": "100.00",
+        "expected_successes": "1.00",
+        "trials_for_50": "69",
+        "trials_for_90": "230",
+        "trials_for_99": "459",
+        "affordable_trials": "0",
+        "budget_cumulative_probability": "0.000000"
       }
     },
     {
@@ -66,6 +72,10 @@
         "seed_cost": "300000000",
         "materials": {
           "経験の聖水": "100"
+        },
+        "shortage_seed": "300000000",
+        "shortage_materials": {
+          "経験の聖水": "100"
         }
       }
     },
@@ -87,7 +97,10 @@
       "expected_outputs": {
         "expected_trials": "10000.00",
         "expected_seed_cost": "93000000000.00",
-        "expected_stones": "10000.00"
+        "expected_stones": "10000.00",
+        "shortage_seed": "93000000000",
+        "stage_count": "1",
+        "next_stage_probability_percent": "0.0100"
       }
     },
     {
@@ -151,7 +164,13 @@
       "expected_status": "ok",
       "expected_outputs": {
         "cumulative_probability": "0.190000",
-        "expected_trials": "10.00"
+        "expected_trials": "10.00",
+        "expected_successes": "0.20",
+        "trials_for_50": "7",
+        "trials_for_90": "22",
+        "trials_for_99": "44",
+        "affordable_trials": "0",
+        "budget_cumulative_probability": "0.000000"
       }
     },
     {
@@ -171,7 +190,13 @@
       "expected_status": "ok",
       "expected_outputs": {
         "cumulative_probability": "0.190000",
-        "expected_trials": "10.00"
+        "expected_trials": "10.00",
+        "expected_successes": "0.20",
+        "trials_for_50": "7",
+        "trials_for_90": "22",
+        "trials_for_99": "44",
+        "affordable_trials": "0",
+        "budget_cumulative_probability": "0.000000"
       }
     },
     {

@@ -947,7 +947,10 @@ func databaseDiagnostic(ctx context.Context, operation, code string, err error, 
 // wrapped the context deadline stays a connect_error (with
 // context_state=deadline_exceeded), because that is the actionable
 // distinction; likewise DNS and network timeouts inside a connect
-// attempt report as connect_error.
+// attempt report as connect_error. The context checks must precede
+// the net.Error check: context.DeadlineExceeded itself implements
+// net.Error with Timeout() == true, so testing net.Error first would
+// misreport every local deadline as a network timeout.
 func classifyDatabaseError(err error) string {
 	var pgErr *pgconn.PgError
 	if errors.As(err, &pgErr) {
@@ -961,20 +964,20 @@ func classifyDatabaseError(err error) string {
 	if errors.As(err, &dnsErr) {
 		return observability.ErrorClassDNSError
 	}
-	var netErr net.Error
-	if errors.As(err, &netErr) && netErr.Timeout() {
-		return observability.ErrorClassNetworkTimeout
-	}
 	switch {
 	case errors.Is(err, context.DeadlineExceeded):
 		return observability.ErrorClassContextDeadline
 	case errors.Is(err, context.Canceled):
 		return observability.ErrorClassContextCanceled
-	case errors.Is(err, pgx.ErrNoRows):
-		return observability.ErrorClassNoRows
-	default:
-		return observability.ErrorClassOther
 	}
+	var netErr net.Error
+	if errors.As(err, &netErr) && netErr.Timeout() {
+		return observability.ErrorClassNetworkTimeout
+	}
+	if errors.Is(err, pgx.ErrNoRows) {
+		return observability.ErrorClassNoRows
+	}
+	return observability.ErrorClassOther
 }
 
 // poolAcquireDeltaMS returns the pool's acquire-wait growth since the

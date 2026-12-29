@@ -29,7 +29,7 @@ class CalculationDefinitionsTest(unittest.TestCase):
         self.assertEqual(fixture(), self.document)
         payload = validate_document(self.document)
         self.assertEqual(len(payload['rules']), 20)
-        self.assertEqual(len(payload['parameter_sets']), 14)
+        self.assertEqual(len(payload['parameter_sets']), 18)
         self.assertTrue(all(p['region'] == 'jp' for p in payload['parameter_sets']))
         self.assertNotIn('シエナ気運', canonical_json(self.document))
         self.assertNotIn('forbidden_names', self.document['payload'])
@@ -148,11 +148,17 @@ class EquipmentMasterSyncTest(unittest.TestCase):
         # chat name filling must all read the same equipment values.
         master=json.loads((ROOT/'tools/talewiki/data/calc/parameters/equipment-master.json').read_text())
         planner=json.loads((ROOT/'apps/web/lib/talewiki/planner/equipment.json').read_text())
-        self.assertEqual(master['equipment'],planner)
+        # weapon_type is canonical-master-only (the planner does not use
+        # it); every planner-relevant value must still match exactly.
+        stripped=[{k:v for k,v in row.items() if k!='weapon_type'}
+                  for row in master['equipment']]
+        self.assertEqual(stripped,planner)
+        self.assertTrue(all('weapon_type' in row for row in master['equipment']
+                            if row['slot']=='weapon'))
         self.assertGreater(len(planner),0)
         sets=json.loads((ROOT/'tools/talewiki/data/calc/parameters/sets.json').read_text())
         entry=next(s for s in sets['parameter_sets'] if s['id']=='jp:equipment-master')
-        self.assertEqual(entry['values']['equipment'],planner)
+        self.assertEqual(entry['values']['equipment'],master['equipment'])
 
 
 if __name__=='__main__':unittest.main()

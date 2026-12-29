@@ -165,9 +165,9 @@ test("view guidance preserves simulator and failure facts without adding documen
     document: { sections: [] }, related: [], sources: [],
   };
   assert.deepEqual(normalizeViewResponse(body).simulatorGuidance, []);
-  const guidance = { ruleId: "simulator:siena", simulatorId: "siena", failureBehavior: "retain_level", failureBasis: "user_confirmed", failureStatement: "失敗しても段階は維持されます。" };
+  const guidance = { ruleId: "simulator:siena", ruleName: "シエナのオーラ増幅", inputs: { current_level: 3 }, simulatorId: "siena", failureBehavior: "retain_level", failureBasis: "user_confirmed", failureStatement: "失敗しても段階は維持されます。" };
   const result = normalizeViewResponse({ ...body, simulatorGuidance: [null, {}, guidance] });
-  assert.deepEqual(result.simulatorGuidance, [{ ...guidance, href: "/talewiki/simulator/?rule=simulator%3Asiena" }]);
+  assert.deepEqual(result.simulatorGuidance, [{ ...guidance, href: "/talewiki/simulator/?rule=simulator%3Asiena&current_level=3" }]);
   assert.deepEqual(result.sections, []);
 });
 
@@ -206,10 +206,13 @@ test("missing inputs use inputType and keep unit/options", () => {
       label: "キャラクター",
       inputType: "select",
       options: ["ルシアン", "ボリス"],
+      required: false,
     },
   ]);
   assert.equal(inputs[0].type, "number");
-  assert.equal(inputs[0].required, false);
+  // 契約に required は無く、不足入力は明示的に false でない限り必須。
+  assert.equal(inputs[0].required, true);
+  assert.equal(inputs[1].required, false);
   assert.deepEqual(inputs[1].options, ["ルシアン", "ボリス"]);
 });
 

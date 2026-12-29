@@ -24,24 +24,63 @@ def rounded(value, digits):
     return text[:-digits] + '.' + text[-digits:] if digits else text
 
 
-def probability_outputs(probability, trials):
+def cumulative(probability, trials):
     p = Fraction(str(probability))
     if trials <= 1000:
-        cumulative = rounded(1 - (1-p) ** trials, 6)
-    else:
-        # Independent high-precision decimal power, at two precisions. Unlike
-        # the engines, this oracle does not use integer interval exponentiation.
-        results = []
-        for precision in (80, 160):
-            with localcontext() as context:
-                context.prec = precision
-                value = 1 - (1 - Decimal(str(probability))) ** trials
-                results.append(str(value.quantize(Decimal('0.000001'), rounding=ROUND_HALF_UP)))
-        if results[0] != results[1]:
-            raise ValueError('calc vectors: oracle precision is insufficient')
-        cumulative = results[0]
-    return {'cumulative_probability': cumulative,
-            'expected_trials': rounded(1/p, 2) if p else {'kind': 'infinity'}}
+        return rounded(1 - (1-p) ** trials, 6)
+    # Independent high-precision decimal power, at two precisions. Unlike
+    # the engines, this oracle does not use integer interval exponentiation.
+    results = []
+    for precision in (80, 160):
+        with localcontext() as context:
+            context.prec = precision
+            value = 1 - (1 - Decimal(str(probability))) ** trials
+            results.append(str(value.quantize(Decimal('0.000001'), rounding=ROUND_HALF_UP)))
+    if results[0] != results[1]:
+        raise ValueError('calc vectors: oracle precision is insufficient')
+    return results[0]
+
+
+def trials_for(probability, quantile):
+    """Ceil(log(1-q)/log(1-p)) under the shared cross-engine definition.
+
+    Both engines define the quantile by the rational form
+    ceil(C / (p * (1 + p/2 + ... + p^6/7))) with C = -log(1-q) truncated
+    to 18 decimal places, so tiny probabilities stay identical between
+    engines. The oracle recomputes C from Decimal ln and the series from
+    the definition, rather than copying either engine's constants.
+    """
+    p = Fraction(str(probability))
+    if not p:
+        return {'kind': 'infinity'}
+    if p >= 1:
+        return '1'
+    if p >= Fraction(1, 2):
+        with localcontext() as context:
+            context.prec = 60
+            ratio = (-(1 - Decimal(str(quantile))).ln()
+                     / -(1 - Decimal(str(probability))).ln())
+            return str(max(1, int(ratio.to_integral_value(rounding='ROUND_CEILING'))))
+    with localcontext() as context:
+        context.prec = 60
+        constant = (-(1 - Decimal(str(quantile))).ln()).quantize(
+            Decimal('0.000000000000000001'), rounding='ROUND_DOWN')
+    factor = sum(p ** k / (k + 1) for k in range(7))
+    ratio = Fraction(constant) / (p * factor)
+    return str(max(1, -(-ratio.numerator // ratio.denominator)))
+
+
+def probability_outputs(probability, trials, cost_per_trial=None, budget=None):
+    p = Fraction(str(probability))
+    affordable = budget // cost_per_trial if cost_per_trial and budget is not None else 0
+    return {'cumulative_probability': cumulative(probability, trials),
+            'expected_trials': rounded(1/p, 2) if p else {'kind': 'infinity'},
+            'expected_successes': rounded(p * trials, 2),
+            'trials_for_50': trials_for(probability, 0.5),
+            'trials_for_90': trials_for(probability, 0.9),
+            'trials_for_99': trials_for(probability, 0.99),
+            'affordable_trials': str(affordable),
+            'budget_cumulative_probability': cumulative(probability, affordable)}
 
 
 def boundary_cases():
@@ -139,7 +178,9 @@ def read_vectors(data_dir):
             p, n = c['inputs'].get('probability'), c['inputs'].get('trial_count')
             if type(p) not in (int, float) or not math.isfinite(p) or not 0 <= p <= 1 or type(n) is not int or not 0 <= n <= 9007199254740991:
                 raise ValueError('calc vectors: invalid successful probability input')
-            if c['outputs'] != probability_outputs(c['inputs']['probability'], c['inputs']['trial_count']):
+            if c['outputs'] != probability_outputs(
+                    c['inputs']['probability'], c['inputs']['trial_count'],
+                    c['inputs'].get('cost_per_trial'), c['inputs'].get('budget')):
                 raise ValueError(f"calc vectors: independent numeric mismatch {c['id']}")
     if coverage != set(rules):
         raise ValueError('calc vectors: missing ready/blocked rule coverage')

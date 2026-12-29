@@ -733,7 +733,10 @@ func trialsFor(p *big.Rat, q float64) *big.Rat {
 
 func (e *CalculationEngine) calculateRule(rule calculationRule, inputs map[string]any) (map[string]any, *trialSpec, error) {
 	fail := errors.New("unsupported or unverified definition")
-	if len(rule.Methods) == 0 || len(rule.Prerequisites) == 0 {
+	// A ready assumption-based rule is an unknown premise: the generated
+	// document validator rejects it, so neither engine computes it even if
+	// such a document is delivered.
+	if rule.Assumption || len(rule.Methods) == 0 || len(rule.Prerequisites) == 0 {
 		return nil, nil, fail
 	}
 	values := map[string]calculationValue{}
@@ -1250,17 +1253,20 @@ func (e *CalculationEngine) calculateRule(rule calculationRule, inputs map[strin
 				return new(big.Rat).SetInt(i)
 			}
 			set := func(i int, q *big.Rat) { values[b.Outputs[i]] = calculationValue{scalar: q} }
-			combatBuffs := func() (int64, int64, bool) {
+			// A conflicting, duplicated, or unknown buff name is the caller's
+			// input error (buff_conflict_or_unknown, as in engine.ts); a
+			// malformed category table is an unsupported definition.
+			combatBuffs := func() (int64, int64, error) {
 				rawSelected, _ := inputs["combat_buffs"].([]any)
 				if len(rawSelected) == 0 {
-					return 0, 0, true
+					return 0, 0, nil
 				}
 				if len(m.ParameterRefs) != 1 {
-					return 0, 0, false
+					return 0, 0, fail
 				}
 				categories, ok := e.parameters[m.ParameterRefs[0]].Values["categories"].([]any)
 				if !ok {
-					return 0, 0, false
+					return 0, 0, fail
 				}
 				sums := map[string]int64{}
 				usedGroups := map[string]bool{}
@@ -1268,14 +1274,14 @@ func (e *CalculationEngine) calculateRule(rule calculationRule, inputs map[strin
 				for _, rawName := range rawSelected {
 					name, ok := rawName.(string)
 					if !ok || seen[name] {
-						return 0, 0, false
+						return 0, 0, errors.New("buff_conflict_or_unknown")
 					}
 					seen[name] = true
 					found := 0
 					for _, rawCategory := range categories {
 						category, ok := rawCategory.(map[string]any)
 						if !ok {
-							return 0, 0, false
+							return 0, 0, fail
 						}
 						buffs, _ := category["buffs"].([]any)
 						for _, rawBuff := range buffs {
@@ -1289,20 +1295,20 @@ func (e *CalculationEngine) calculateRule(rule calculationRule, inputs map[strin
 								key, _ := category["category"].(string)
 								key += ":" + string(letter)
 								if usedGroups[key] {
-									return 0, 0, false
+									return 0, 0, errors.New("buff_conflict_or_unknown")
 								}
 								usedGroups[key] = true
 							}
 							add, err := number(buff["add_percent"])
 							if err != nil || add < 0 || add != float64(int64(add)) {
-								return 0, 0, false
+								return 0, 0, fail
 							}
 							categoryName, _ := category["category"].(string)
 							sums[categoryName] += int64(add)
 						}
 					}
 					if found != 1 {
-						return 0, 0, false
+						return 0, 0, errors.New("buff_conflict_or_unknown")
 					}
 				}
 				var attack, final int64
@@ -1318,10 +1324,10 @@ func (e *CalculationEngine) calculateRule(rule calculationRule, inputs map[strin
 					} else if name == "final_damage" {
 						final += capped
 					} else if _, present := sums[name]; present {
-						return 0, 0, false
+						return 0, 0, fail
 					}
 				}
-				return attack, final, true
+				return attack, final, nil
 			}
 			switch b.Formula {
 			case "damage_coefficient", "damage_estimate":
@@ -1368,9 +1374,9 @@ func (e *CalculationEngine) calculateRule(rule calculationRule, inputs map[strin
 						base = 0
 					}
 					per := big.NewRat(int64(base), 1)
-					buffAttack, buffFinal, buffOK := combatBuffs()
-					if !buffOK {
-						return nil, nil, fail
+					buffAttack, buffFinal, buffErr := combatBuffs()
+					if buffErr != nil {
+						return nil, nil, buffErr
 					}
 					if v, err := num("attack_damage_percent"); err == nil {
 						buffAttack += int64(v)
@@ -1611,9 +1617,9 @@ func (e *CalculationEngine) calculateRule(rule calculationRule, inputs map[strin
 					return nil, nil, fail
 				}
 				if useBuffs == 1 {
-					buffAttack, buffFinal, buffOK := combatBuffs()
-					if !buffOK {
-						return nil, nil, fail
+					buffAttack, buffFinal, buffErr := combatBuffs()
+					if buffErr != nil {
+						return nil, nil, buffErr
 					}
 					correctionPct = new(big.Rat).Add(correctionPct, big.NewRat((100+buffAttack)*(100+buffFinal)-10000, 100))
 				}
@@ -2367,7 +2373,7 @@ func (e *CalculationEngine) calculateRule(rule calculationRule, inputs map[strin
 								found++
 								blockName, _ := block["block"].(string)
 								if usedBlocks[blockName] {
-									return nil, nil, fail
+									return nil, nil, errors.New("buff_conflict_or_unknown")
 								}
 								usedBlocks[blockName] = true
 								// add_percent is a validated non-negative integer;
@@ -2382,7 +2388,7 @@ func (e *CalculationEngine) calculateRule(rule calculationRule, inputs map[strin
 						}
 					}
 					if found != 1 {
-						return nil, nil, fail
+						return nil, nil, errors.New("buff_conflict_or_unknown")
 					}
 				}
 				categoryA := new(big.Rat).SetFrac64(100+total, 100)

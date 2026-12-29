@@ -41,7 +41,14 @@ for (const c of vectors.cases) test("calculation vector: " + c.id, async () => {
   assert.equal(result.status,c.status);
   assert.deepEqual(result.outputs,c.outputs);
   if (c.status !== "ok") assert.ok(result.reasons.length > 0);
-  if (c.status === "blocked") assert.deepEqual(result.reasons,JSON.parse(document.payload).rules.find((r:any)=>r.id===c.rule_id).blocked_reasons);
+  if (c.status === "blocked") {
+    // A blocked rule reports its declared reasons; a ready rule blocked by
+    // an unsupported input combination (e.g. enhance +11->+13, an unknown
+    // recipe) has no declared reasons and reports the generic code, as in
+    // the Go engine.
+    const rule=JSON.parse(document.payload).rules.find((r:any)=>r.id===c.rule_id);
+    assert.deepEqual(result.reasons,rule.status==="blocked" ? rule.blocked_reasons : ["unsupported_or_unverified_definition"]);
+  }
   assert.equal(result.version,document.version);
   assert.equal(result.sha256,document.sha256);
   assert.equal(JSON.stringify(c.inputs),original);
@@ -79,15 +86,19 @@ test("exact binary fractions round correctly at every supported precision, inclu
 test("eta totals are additive across material boundaries without losing material keys", () => {
   const calculate=createCalculationEngine(document);
   const cuts=[1,20,21,40,41,60,61,80,81,90,91,100];
-  const totals={experience:BigInt(0),seed_cost:BigInt(0)}, materials:Record<string,bigint>={};
+  const totals={experience:BigInt(0),seed_cost:BigInt(0),shortage_seed:BigInt(0)}, materials:Record<string,bigint>={}, shortageMaterials:Record<string,bigint>={};
   for (let i=1;i<cuts.length;i++) {
     const result=calculate("calculator:eta",{current_level:cuts[i-1],target_level:cuts[i]});
     assert.equal(result.status,"ok");
-    for (const key of ["experience","seed_cost"] as const) totals[key]+=BigInt(String(result.outputs[key]));
+    for (const key of ["experience","seed_cost","shortage_seed"] as const) totals[key]+=BigInt(String(result.outputs[key]));
     for (const [key,value] of Object.entries(result.outputs.materials as Record<string,string>)) materials[key]=(materials[key]||BigInt(0))+BigInt(value);
+    for (const [key,value] of Object.entries(result.outputs.shortage_materials as Record<string,string>)) shortageMaterials[key]=(shortageMaterials[key]||BigInt(0))+BigInt(value);
   }
   const entire=calculate("calculator:eta",{current_level:1,target_level:100});
-  assert.deepEqual(entire.outputs,{experience:String(totals.experience),seed_cost:String(totals.seed_cost),materials:Object.fromEntries(Object.entries(materials).map(([k,v])=>[k,String(v)]))});
+  // shortage_* are declared outputs; with nothing owned they equal the totals.
+  assert.deepEqual(entire.outputs,{experience:String(totals.experience),seed_cost:String(totals.seed_cost),materials:Object.fromEntries(Object.entries(materials).map(([k,v])=>[k,String(v)])),shortage_seed:String(totals.shortage_seed),shortage_materials:Object.fromEntries(Object.entries(shortageMaterials).map(([k,v])=>[k,String(v)]))});
+  assert.equal(entire.outputs.shortage_seed,entire.outputs.seed_cost);
+  assert.deepEqual(entire.outputs.shortage_materials,entire.outputs.materials);
 });
 test("definition hash, region and version checks reject invalid data", async () => {
   await assert.rejects(verifyCalculationDocument({...document,payload:document.payload+" "}));

@@ -131,9 +131,9 @@ function trialsFor(probability: Rational, q: number): Rational | "infinity" {
   // Rational form so tiny probabilities stay exact in both engines:
   // n = ceil(C / (p * (1 + p/2 + p^2/3 + ... + p^6/7))), C = -log(1-q).
   const constants: Record<number, Rational> = {
-    0.5: [693147180559945309n, 1000000000000000000n],
-    0.9: [2302585092994045684n, 1000000000000000000n],
-    0.99: [4605170185988091368n, 1000000000000000000n],
+    0.5: [BigInt("693147180559945309"), BigInt("1000000000000000000")],
+    0.9: [BigInt("2302585092994045684"), BigInt("1000000000000000000")],
+    0.99: [BigInt("4605170185988091368"), BigInt("1000000000000000000")],
   };
   let factor: Rational = [ONE, ONE];
   let power: Rational = [ONE, ONE];
@@ -271,7 +271,10 @@ export function createCalculationEngine(document: CalculationDocument): Calculat
         else if (equipmentParameters.some(p => !Number.isSafeInteger(p!.values.equipment_level) || Number(p!.values.equipment_level) <= 0 || p!.values.equipment_level !== equipment.level)) reason = "equipment_level_unavailable";
         if (reason) { result.status = "blocked"; result.reasons = [reason]; return { result, spec }; }
       }
-      if (!rule.methods.length || !rule.prerequisites.length) throw Error("unknown_premise");
+      // A ready assumption-based rule is an unknown premise: the generated
+      // document validator (calc_definitions.py) rejects it, so neither
+      // engine computes it even if such a document is delivered.
+      if (rule.assumption || !rule.methods.length || !rule.prerequisites.length) throw Error("unknown_premise");
       const outputs = new Map<string, Rational | Cumulative | Map<string, Rational> | "infinity">();
       for (const method of rule.methods) {
         if (!supported.has(method.type) || method.formula_refs.length) throw Error("unsupported_method");
@@ -966,7 +969,7 @@ export function createCalculationEngine(document: CalculationDocument): Calculat
     } catch (error) {
       // A conflicting or unknown buff name is the caller's input error,
       // not an unsupported definition.
-      if (error instanceof Error && error.message === "buff_conflict_or_unknown" || error.message === "invalid_hammer_input") {
+      if (error instanceof Error && (error.message === "buff_conflict_or_unknown" || error.message === "invalid_hammer_input")) {
         result.status = "invalid_input"; result.reasons = ["invalid_input"];
       } else {
         result.status = "blocked"; result.reasons = ["unsupported_or_unverified_definition"];

@@ -43,10 +43,19 @@ test("string lists preserve an explicitly empty option list and separate buff na
   });
 });
 
-test("blocked rules keep their reasons and produce no result lines as numbers", () => {
-  const blocked = catalog.rules.filter((rule) => rule.status !== "ready");
-  assert.ok(blocked.length > 0);
-  for (const rule of blocked) assert.ok(rule.blockedReasons.length > 0, rule.id);
+test("blocked rules are not listed; their reasons stay in the definitions", () => {
+  // User-facing catalog lists ready rules only, so a blocked rule (the
+  // deferred kit) never becomes a screen. Its reasons are not lost: they
+  // remain declared in the document and the engine returns them (covered
+  // by the blocked-simulator:kit calculation vector).
+  assert.ok(catalog.rules.length > 0);
+  assert.ok(catalog.rules.every((rule) => rule.status === "ready"));
+  const declared = JSON.parse(document.payload).rules.filter((rule: any) => rule.status === "blocked");
+  assert.ok(declared.length > 0);
+  for (const rule of declared) {
+    assert.ok(rule.blocked_reasons.length > 0, rule.id);
+    assert.ok(!catalog.rules.some((listed) => listed.id === rule.id), rule.id);
+  }
 });
 
 test("input coercion follows declared type, range, and required flags", () => {
@@ -61,10 +70,14 @@ test("input coercion follows declared type, range, and required flags", () => {
   assert.equal(coerceInputs(eta, { target_level: "100" }).ok, false);
 });
 
-test("non-numeric and repeated inputs are reported as unsupported, not approximated", () => {
+test("string and repeated inputs are supported; other types are reported unsupported", () => {
   const equipment = catalog.rules.find((rule) => rule.id === "calculator:equipment");
   assert.ok(equipment);
-  assert.ok(unsupportedInputs(equipment).length > 0);
+  // recipe_name is a string with datalist choices and owned_materials a
+  // repeated string, both handled by coerceInputs; nothing is approximated.
+  assert.deepEqual(unsupportedInputs(equipment), []);
+  const withRecord = { ...equipment, inputs: [...equipment.inputs, { name: "extra", type: "record", unit: "items" }] };
+  assert.deepEqual(unsupportedInputs(withRecord).map((port) => port.name), ["extra"]);
 });
 
 test("output formatting covers records and infinity without hiding empties", () => {
@@ -99,6 +112,9 @@ test("inputs carry choices derived from the calculation definitions", () => {
   assert.ok(buffs?.choices?.every((choice) => choice.value && choice.label));
   const encrypt = catalog.rules.find((rule) => rule.id === "simulator:encrypt");
   const mode = encrypt?.inputs.find((port) => port.name === "mode");
-  assert.deepEqual(mode?.choices?.map((choice) => choice.label), ["ビアヌのインクリ", "エタインクリ"]);
+  // All six declared modes, including the four legacy methods, come from
+  // the definition label.
+  assert.deepEqual(mode?.choices?.map((choice) => choice.value), ["0", "1", "2", "3", "4", "5"]);
+  assert.deepEqual(mode?.choices?.map((choice) => choice.label), ["ビアヌ", "エタ", "ロード", "加護", "祝福", "王室"]);
   assert.deepEqual(catalog.equipmentSlots, ["武器", "鎧"]);
 });

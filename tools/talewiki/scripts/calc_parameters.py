@@ -111,7 +111,14 @@ def extract_values(spec, data_dir, root_dir):
         grids = tables(text)
         if grids[2][0] != ["インクリ回数", "確率"] or grids[2][-1][0] != "12+":
             raise ValueError("calc parameters: changed encrypt probability table")
-        return {"type": kind, "modes": {
+        # The mode table (grids[1]) lists every mode's probability in the
+        # same column as エタインクリ. The four legacy modes destroy the
+        # equipment on failure; their protection caps are from the Korean
+        # official probability page recorded as the corroborating source
+        # (JP Wiki lists the same probabilities), observed 2026-12-25.
+        legacy = {"ロードのインクリ": 60, "加護のインクリ": 50,
+                  "祝福のインクリ": 40, "王室のインクリ": 30}
+        modes = {
             "ビアヌのインクリ": {
                 "rows": [{"stage": int(r[0].rstrip("+")),
                           "probability": parse_probability(r[1])} for r in grids[2][1:]],
@@ -119,7 +126,16 @@ def extract_values(spec, data_dir, root_dir):
             "エタインクリ": {
                 "rows": [{"stage": 0, "probability": parse_probability(
                     next(r[2] for r in grids[1] if r[0] == "エタインクリ"))}],
-                "applicability": "eta_level_required"}}, "failure_behavior": "retain_level"}
+                "applicability": "eta_level_required"}}
+        for name, cap in legacy.items():
+            row = next((r for r in grids[1] if r[0] == name), None)
+            if row is None:
+                raise ValueError(f"calc parameters: missing encrypt mode {name}")
+            modes[name] = {
+                "rows": [{"stage": 0, "probability": parse_probability(row[2])}],
+                "applicability": "enchantable_equipment",
+                "destruction_on_failure": True, "protection_cap": cap}
+        return {"type": kind, "modes": modes, "failure_behavior": "retain_level"}
     if kind == "siena_options":
         rows = []
         for name, span, probability, *_ in grid[1:]:
@@ -452,9 +468,16 @@ def validate_values(spec):
             raise ValueError("calc parameters: invalid equipment master")
         ids = set()
         for row in equipment:
+            # weapon_type (from the Item/武器/<武器種> source pages) is
+            # present on weapon rows only; every weapon row carries it.
             if not isinstance(row, dict) or set(row) != {
                     "id", "name", "slot", "level", "characters", "base", "caps",
-                    "mix", "bianuFee", "etaFee", "eta", "upgradable", "source"} \
+                    "mix", "bianuFee", "etaFee", "eta", "upgradable", "source"} | (
+                    {"weapon_type"} if isinstance(row, dict)
+                    and row.get("slot") == "weapon" else set()) \
+                    or isinstance(row, dict) and row.get("slot") == "weapon" and (
+                        not isinstance(row.get("weapon_type"), str)
+                        or not row["weapon_type"].strip()) \
                     or not row["id"] or row["id"] in ids or not row["name"] \
                     or row["slot"] not in ("weapon", "armor", "head", "face", "body",
                                            "sub", "hand", "feet", "effect", "artifact") \
@@ -536,7 +559,10 @@ def read_parameters(data_dir, root_dir):
         if not isinstance(spec, dict) or set(spec) != set(PARAMETER_FIELDS):
             raise ValueError("calc parameters: unexpected/missing fields")
         for field, kind in PARAMETER_FIELDS.items():
-            if not isinstance(spec[field], kind) or not spec[field] and field != "blocked_reasons":
+            # entity_refs may be empty for sets with no attachment target
+            # (equipment master, skill stats, monster AGI, materials).
+            if not isinstance(spec[field], kind) or not spec[field] \
+                    and field not in ("blocked_reasons", "entity_refs"):
                 raise ValueError(f"calc parameters: invalid {field}")
         if spec["id"] in seen or spec["rule_id"] not in registry_keys:
             raise ValueError("calc parameters: duplicate ID/unregistered rule target")
@@ -555,11 +581,14 @@ def read_parameters(data_dir, root_dir):
             raise ValueError("calc parameters: invalid entity_refs")
         if spec["observed_at"] != spec["source"][0].get("snapshot"):
             raise ValueError("calc parameters: observed_at must preserve source snapshot date")
-        for source in spec["source"]:
+        for index, source in enumerate(spec["source"]):
             if not isinstance(source, dict) or source.get("original_region") not in ("jp", "kr") \
                     or source.get("type") not in ("talewiki", "existing", "external"):
                 raise ValueError("calc parameters: invalid source provenance")
-            if spec["region"] == "jp" and source["original_region"] == "kr":
+            # Only the primary source (source[0]) is extracted into values,
+            # so JP equivalence is required there. Later sources are
+            # corroborating references and must still declare provenance.
+            if index == 0 and spec["region"] == "jp" and source["original_region"] == "kr":
                 eq = source.get("jp_equivalence")
                 if not isinstance(eq, dict) or eq.get("basis") != "user_confirmed" \
                         or not eq.get("confirmed_at") or not eq.get("scope"):

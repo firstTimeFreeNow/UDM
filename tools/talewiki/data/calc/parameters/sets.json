@@ -2410,7 +2410,8 @@
      "type": "external",
      "ref": "https://static.tales.nexon.com/Probability/Game/3",
      "observed_at": "2026-12-25",
-     "note": "通常4方式の成功率と保護上限。韓国版で確認した仕様に基づく。日本版Wikiも同値を掲載。費用は未確認。"
+     "note": "通常4方式の成功率と保護上限。韓国版で確認した仕様に基づく。日本版Wikiも同値を掲載。費用は未確認。",
+     "original_region": "kr"
     }
    ],
    "observed_at": "2026-11-04",
@@ -2811,7 +2812,7 @@
      "original_region": "jp",
      "input": "data",
      "path": "calc/parameters/buffs.json",
-     "sha256": "47bac780216083441f128b138d0010beca2548a67501ab031763a73c5a435a6d",
+     "sha256": "a575147c1747312c8c32c91fd3e456a232fa375c248605639168989f81e56a0b",
      "url": "https://talewiki.com/?%B7%D7%BB%BB%BC%B0%A4%DE%A4%C8%A4%E1",
      "snapshot": "2026-12-25"
     }
@@ -3117,7 +3118,7 @@
      "original_region": "jp",
      "input": "data",
      "path": "calc/parameters/buffs.json",
-     "sha256": "47bac780216083441f128b138d0010beca2548a67501ab031763a73c5a435a6d",
+     "sha256": "a575147c1747312c8c32c91fd3e456a232fa375c248605639168989f81e56a0b",
      "url": "https://talewiki.com/?%B7%D7%BB%BB%BC%B0%A4%DE%A4%C8%A4%E1",
      "snapshot": "2026-12-25"
     }
@@ -5701,7 +5702,7 @@
      "original_region": "jp",
      "input": "data",
      "path": "calc/parameters/buffs.json",
-     "sha256": "47bac780216083441f128b138d0010beca2548a67501ab031763a73c5a435a6d",
+     "sha256": "a575147c1747312c8c32c91fd3e456a232fa375c248605639168989f81e56a0b",
      "url": "https://talesweaver.nexon.co.jp/notice/newest.aspx?no=154936",
      "snapshot": "2026-12-25"
     }
@@ -6125,7 +6126,7 @@
      "original_region": "jp",
      "input": "data",
      "path": "calc/parameters/buffs.json",
-     "sha256": "47bac780216083441f128b138d0010beca2548a67501ab031763a73c5a435a6d",
+     "sha256": "a575147c1747312c8c32c91fd3e456a232fa375c248605639168989f81e56a0b",
      "url": "https://talesweaver.nexon.co.jp/notice/newest.aspx?no=154936",
      "snapshot": "2026-12-25"
     }
@@ -6149,7 +6150,7 @@
      "original_region": "jp",
      "input": "data",
      "path": "calc/parameters/equipment-master.json",
-     "sha256": "335c728562b2ac9004779a57454fbbe69c114d059010c494c83193fa0546eb8f",
+     "sha256": "a406958f6870de22f0355a8803b9b0bdb14e999cc29eded2fa9d30ccc76a5120",
      "url": "https://talewiki.com/",
      "snapshot": "2026-12-25"
     }
@@ -6163,7 +6164,7 @@
    "blocked_reasons": [],
    "values": {
     "type": "equipment_master",
-    "coverage": "equipment-plannerの装備マスタ679件（武器337・腕86・鎧75・エフェクト66・AF53・手20・脚11・体11・兜10・頭10、Lv310は541件）。装備名・部位・装備レベル・装備可能キャラクター・初期値（S/H/I/M）・強化上限値・初期合成回数・ビアヌ／エタ手数料・エタ対象・進化可否を持つ。上限値が未確認の能力値はnull（45件に含まれる。インファーナル系など）で、推測で埋めない。ビアヌ手数料は325件、エタ手数料は100件のみ確認済み。同名装備は16名称あり、部位・レベル・上限値で区別する。",
+    "coverage": "equipment-plannerの装備マスタ679件（武器337・腕86・鎧75・エフェクト66・AF53・手20・脚11・体11・兜10・頭10、Lv310は541件）。装備名・部位・装備レベル・装備可能キャラクター・初期値（S/H/I/M）・強化上限値・初期合成回数・ビアヌ／エタ手数料・エタ対象・進化可否を持つ。上限値が未確認の能力値はnull（45件に含まれる。インファーナル系など）で、推測で埋めない。ビアヌ手数料は325件、エタ手数料は100件のみ確認済み。同名装備は16名称あり、部位・レベル・上限値で区別する。武器337件には出典ページ（Item/武器/<武器種>）から武器種31種をweapon_typeとして付与した（2026-12-29）。",
     "equipment": [
      {
       "id": "010274-9-15",
@@ -6704,6 +6705,7 @@
       "id": "076ae7-10-6",
       "name": "フェアリーピタセプター",
       "slot": "weapon",
+      "weapon_type": "セプター",
       "level": 310,
       "characters": [
        "アナイス"
@@ -6731,6 +6733,7 @@
       "id": "076ae7-10-9",
       "name": "アビスセプター",
       "slot": "weapon",
+      "weapon_type": "セプター",
       "level": 310,
       "characters": [
        "アナイス"
@@ -6758,6 +6761,7 @@
       "id": "076ae7-10-12",
       "name": "<赤眼の魔王の血玉>のセプター",
       "slot": "weapon",
+      "weapon_type": "セプター",
       "level": 310,
       "characters": [
        "アナイス"
@@ -6785,6 +6789,7 @@
       "id": "076ae7-10-15",
       "name": "エステルのロッド(セプター)",
       "slot": "weapon",
+      "weapon_type": "セプター",
       "level": 310,
       "characters": [
        "アナイス"
@@ -6812,6 +6817,7 @@
       "id": "076ae7-10-18",
       "name": "エンジェリック(セプター)",
       "slot": "weapon",
+      "weapon_type": "セプター",
       "level": 310,
       "characters": [
        "アナイス"
@@ -6839,6 +6845,7 @@
       "id": "076ae7-10-21",
       "name": "エクリプスセプター",
       "slot": "weapon",
+      "weapon_type": "セプター",
       "level": 310,
       "characters": [
        "アナイス"
@@ -6866,6 +6873,7 @@
       "id": "076ae7-10-24",
       "name": "セイクリッドセプター",
       "slot": "weapon",
+      "weapon_type": "セプター",
       "level": 310,
       "characters": [
        "アナイス"
@@ -6893,6 +6901,7 @@
       "id": "076ae7-10-27",
       "name": "改・セイクリッドセプター",
       "slot": "weapon",
+      "weapon_type": "セプター",
       "level": 310,
       "characters": [
        "アナイス"
@@ -6920,6 +6929,7 @@
       "id": "0af93c-8-6",
       "name": "フェアリーピタクリス",
       "slot": "weapon",
+      "weapon_type": "魔法双剣",
       "level": 310,
       "characters": [
        "イソレット"
@@ -6947,6 +6957,7 @@
       "id": "0af93c-8-9",
       "name": "アビスクリス",
       "slot": "weapon",
+      "weapon_type": "魔法双剣",
       "level": 310,
       "characters": [
        "イソレット"
@@ -6974,6 +6985,7 @@
       "id": "0af93c-8-12",
       "name": "<赤眼の魔王の血玉>の魔法双剣",
       "slot": "weapon",
+      "weapon_type": "魔法双剣",
       "level": 310,
       "characters": [
        "イソレット"
@@ -7001,6 +7013,7 @@
       "id": "0af93c-8-15",
       "name": "ホワイトナイトソード(魔法双剣)",
       "slot": "weapon",
+      "weapon_type": "魔法双剣",
       "level": 310,
       "characters": [
        "イソレット"
@@ -7028,6 +7041,7 @@
       "id": "0af93c-8-18",
       "name": "エンジェリック(魔法双剣)",
       "slot": "weapon",
+      "weapon_type": "魔法双剣",
       "level": 310,
       "characters": [
        "イソレット"
@@ -7055,6 +7069,7 @@
       "id": "0af93c-8-21",
       "name": "エクリプスクリス",
       "slot": "weapon",
+      "weapon_type": "魔法双剣",
       "level": 310,
       "characters": [
        "イソレット"
@@ -7082,6 +7097,7 @@
       "id": "0af93c-8-24",
       "name": "セイクリッドクリス",
       "slot": "weapon",
+      "weapon_type": "魔法双剣",
       "level": 310,
       "characters": [
        "イソレット"
@@ -7109,6 +7125,7 @@
       "id": "0af93c-8-27",
       "name": "改・セイクリッドクリス",
       "slot": "weapon",
+      "weapon_type": "魔法双剣",
       "level": 310,
       "characters": [
        "イソレット"
@@ -7136,6 +7153,7 @@
       "id": "0f511e-10-6",
       "name": "フェアリーピタピストル",
       "slot": "weapon",
+      "weapon_type": "物理銃",
       "level": 310,
       "characters": [
        "ランジエ"
@@ -7163,6 +7181,7 @@
       "id": "0f511e-10-9",
       "name": "アビスピストル",
       "slot": "weapon",
+      "weapon_type": "物理銃",
       "level": 310,
       "characters": [
        "ランジエ"
@@ -7190,6 +7209,7 @@
       "id": "0f511e-10-12",
       "name": "<赤眼の魔王の血玉>の物理銃",
       "slot": "weapon",
+      "weapon_type": "物理銃",
       "level": 310,
       "characters": [
        "ランジエ"
@@ -7217,6 +7237,7 @@
       "id": "0f511e-10-15",
       "name": "ワイバーン型使い魔(銃)",
       "slot": "weapon",
+      "weapon_type": "物理銃",
       "level": 310,
       "characters": [
        "ランジエ"
@@ -7244,6 +7265,7 @@
       "id": "0f511e-10-18",
       "name": "<凛々の明星>の物理銃",
       "slot": "weapon",
+      "weapon_type": "物理銃",
       "level": 310,
       "characters": [
        "ランジエ"
@@ -7271,6 +7293,7 @@
       "id": "0f511e-10-21",
       "name": "エンジェリック(物理銃)",
       "slot": "weapon",
+      "weapon_type": "物理銃",
       "level": 310,
       "characters": [
        "ランジエ"
@@ -7298,6 +7321,7 @@
       "id": "0f511e-10-24",
       "name": "エクリプスピストル",
       "slot": "weapon",
+      "weapon_type": "物理銃",
       "level": 310,
       "characters": [
        "ランジエ"
@@ -7325,6 +7349,7 @@
       "id": "0f511e-10-27",
       "name": "セイクリッドピストル",
       "slot": "weapon",
+      "weapon_type": "物理銃",
       "level": 310,
       "characters": [
        "ランジエ"
@@ -7352,6 +7377,7 @@
       "id": "0f511e-10-30",
       "name": "改・セイクリッドピストル",
       "slot": "weapon",
+      "weapon_type": "物理銃",
       "level": 310,
       "characters": [
        "ランジエ"
@@ -7379,6 +7405,7 @@
       "id": "0f6f28-8-6",
       "name": "フェアリーピタハンマー",
       "slot": "weapon",
+      "weapon_type": "ハンマー",
       "level": 310,
       "characters": [
        "ベンヤ"
@@ -7406,6 +7433,7 @@
       "id": "0f6f28-8-9",
       "name": "アビスハンマー",
       "slot": "weapon",
+      "weapon_type": "ハンマー",
       "level": 310,
       "characters": [
        "ベンヤ"
@@ -7433,6 +7461,7 @@
       "id": "0f6f28-8-12",
       "name": "<赤眼の魔王の血玉>のハンマー",
       "slot": "weapon",
+      "weapon_type": "ハンマー",
       "level": 310,
       "characters": [
        "ベンヤ"
@@ -7460,6 +7489,7 @@
       "id": "0f6f28-8-15",
       "name": "カロリアンハンマー",
       "slot": "weapon",
+      "weapon_type": "ハンマー",
       "level": 310,
       "characters": [
        "ベンヤ"
@@ -7487,6 +7517,7 @@
       "id": "0f6f28-8-18",
       "name": "カロリアンハンマー(ハンマー)",
       "slot": "weapon",
+      "weapon_type": "ハンマー",
       "level": 310,
       "characters": [
        "ベンヤ"
@@ -7514,6 +7545,7 @@
       "id": "0f6f28-8-21",
       "name": "エンジェリック(ハンマー)",
       "slot": "weapon",
+      "weapon_type": "ハンマー",
       "level": 310,
       "characters": [
        "ベンヤ"
@@ -7541,6 +7573,7 @@
       "id": "0f6f28-8-24",
       "name": "エクリプスハンマー",
       "slot": "weapon",
+      "weapon_type": "ハンマー",
       "level": 310,
       "characters": [
        "ベンヤ"
@@ -7568,6 +7601,7 @@
       "id": "0f6f28-8-27",
       "name": "セイクリッドハンマー",
       "slot": "weapon",
+      "weapon_type": "ハンマー",
       "level": 310,
       "characters": [
        "ベンヤ"
@@ -7595,6 +7629,7 @@
       "id": "0f6f28-8-30",
       "name": "改・セイクリッドハンマー",
       "slot": "weapon",
+      "weapon_type": "ハンマー",
       "level": 310,
       "characters": [
        "ベンヤ"
@@ -7622,6 +7657,7 @@
       "id": "138ed8-11-6",
       "name": "フェアリーピタダガー",
       "slot": "weapon",
+      "weapon_type": "短剣",
       "level": 310,
       "characters": [
        "ナヤトレイ"
@@ -7649,6 +7685,7 @@
       "id": "138ed8-11-9",
       "name": "アビスダガー",
       "slot": "weapon",
+      "weapon_type": "短剣",
       "level": 310,
       "characters": [
        "ナヤトレイ"
@@ -7676,6 +7713,7 @@
       "id": "138ed8-11-12",
       "name": "<赤眼の魔王の血玉>の短剣",
       "slot": "weapon",
+      "weapon_type": "短剣",
       "level": 310,
       "characters": [
        "ナヤトレイ"
@@ -7703,6 +7741,7 @@
       "id": "138ed8-11-15",
       "name": "コガラシ(短剣)",
       "slot": "weapon",
+      "weapon_type": "短剣",
       "level": 310,
       "characters": [
        "ナヤトレイ"
@@ -7730,6 +7769,7 @@
       "id": "138ed8-11-18",
       "name": "エンジェリック(短剣)",
       "slot": "weapon",
+      "weapon_type": "短剣",
       "level": 310,
       "characters": [
        "ナヤトレイ"
@@ -7757,6 +7797,7 @@
       "id": "138ed8-11-21",
       "name": "エクリプスダガー",
       "slot": "weapon",
+      "weapon_type": "短剣",
       "level": 310,
       "characters": [
        "ナヤトレイ"
@@ -7784,6 +7825,7 @@
       "id": "138ed8-11-24",
       "name": "セイクリッドダガー",
       "slot": "weapon",
+      "weapon_type": "短剣",
       "level": 310,
       "characters": [
        "ナヤトレイ"
@@ -7811,6 +7853,7 @@
       "id": "138ed8-11-27",
       "name": "改・セイクリッドダガー",
       "slot": "weapon",
+      "weapon_type": "短剣",
       "level": 310,
       "characters": [
        "ナヤトレイ"
@@ -7838,6 +7881,7 @@
       "id": "13bca8-10-6",
       "name": "フェアリーピタカーラ",
       "slot": "weapon",
+      "weapon_type": "カーラ",
       "level": 310,
       "characters": [
        "イサック"
@@ -7865,6 +7909,7 @@
       "id": "13bca8-10-9",
       "name": "アビスカーラ",
       "slot": "weapon",
+      "weapon_type": "カーラ",
       "level": 310,
       "characters": [
        "イサック"
@@ -7892,6 +7937,7 @@
       "id": "13bca8-10-12",
       "name": "霊王結魔弾(カーラ)",
       "slot": "weapon",
+      "weapon_type": "カーラ",
       "level": 310,
       "characters": [
        "イサック"
@@ -7919,6 +7965,7 @@
       "id": "13bca8-10-15",
       "name": "<凛々の明星>のカーラ",
       "slot": "weapon",
+      "weapon_type": "カーラ",
       "level": 310,
       "characters": [
        "イサック"
@@ -7946,6 +7993,7 @@
       "id": "13bca8-10-18",
       "name": "エンジェリック(カーラ)",
       "slot": "weapon",
+      "weapon_type": "カーラ",
       "level": 310,
       "characters": [
        "イサック"
@@ -7973,6 +8021,7 @@
       "id": "13bca8-10-21",
       "name": "エクリプスカーラ",
       "slot": "weapon",
+      "weapon_type": "カーラ",
       "level": 310,
       "characters": [
        "イサック"
@@ -8000,6 +8049,7 @@
       "id": "13bca8-10-24",
       "name": "セイクリッドカーラ",
       "slot": "weapon",
+      "weapon_type": "カーラ",
       "level": 310,
       "characters": [
        "イサック"
@@ -8027,6 +8077,7 @@
       "id": "13bca8-10-27",
       "name": "改・セイクリッドカーラ",
       "slot": "weapon",
+      "weapon_type": "カーラ",
       "level": 310,
       "characters": [
        "イサック"
@@ -8054,6 +8105,7 @@
       "id": "19873f-11-6",
       "name": "フェアリーピタスティック",
       "slot": "weapon",
+      "weapon_type": "棒",
       "level": 310,
       "characters": [
        "シベリン"
@@ -8081,6 +8133,7 @@
       "id": "19873f-11-9",
       "name": "アビススティック",
       "slot": "weapon",
+      "weapon_type": "棒",
       "level": 310,
       "characters": [
        "シベリン"
@@ -8108,6 +8161,7 @@
       "id": "19873f-11-12",
       "name": "<赤眼の魔王の血玉>の棒",
       "slot": "weapon",
+      "weapon_type": "棒",
       "level": 310,
       "characters": [
        "シベリン"
@@ -8135,6 +8189,7 @@
       "id": "19873f-11-15",
       "name": "ダーククリスタル(棒)",
       "slot": "weapon",
+      "weapon_type": "棒",
       "level": 310,
       "characters": [
        "シベリン"
@@ -8162,6 +8217,7 @@
       "id": "19873f-11-18",
       "name": "エンジェリック(棒)",
       "slot": "weapon",
+      "weapon_type": "棒",
       "level": 310,
       "characters": [
        "シベリン"
@@ -8189,6 +8245,7 @@
       "id": "19873f-11-21",
       "name": "エクリプススティック",
       "slot": "weapon",
+      "weapon_type": "棒",
       "level": 310,
       "characters": [
        "シベリン"
@@ -8216,6 +8273,7 @@
       "id": "19873f-11-24",
       "name": "セイクリッドスティック",
       "slot": "weapon",
+      "weapon_type": "棒",
       "level": 310,
       "characters": [
        "シベリン"
@@ -8243,6 +8301,7 @@
       "id": "19873f-11-27",
       "name": "改・セイクリッドスティック",
       "slot": "weapon",
+      "weapon_type": "棒",
       "level": 310,
       "characters": [
        "シベリン"
@@ -8270,6 +8329,7 @@
       "id": "199b5c-11-6",
       "name": "フェアリーピタスピア",
       "slot": "weapon",
+      "weapon_type": "槍",
       "level": 310,
       "characters": [
        "シベリン"
@@ -8297,6 +8357,7 @@
       "id": "199b5c-11-9",
       "name": "エルマの三叉槍",
       "slot": "weapon",
+      "weapon_type": "槍",
       "level": 310,
       "characters": [
        "シベリン"
@@ -8324,6 +8385,7 @@
       "id": "199b5c-11-12",
       "name": "アビススピア",
       "slot": "weapon",
+      "weapon_type": "槍",
       "level": 310,
       "characters": [
        "シベリン"
@@ -8351,6 +8413,7 @@
       "id": "199b5c-11-15",
       "name": "<赤眼の魔王の血玉>の槍",
       "slot": "weapon",
+      "weapon_type": "槍",
       "level": 310,
       "characters": [
        "シベリン"
@@ -8378,6 +8441,7 @@
       "id": "199b5c-11-18",
       "name": "ファリンのメイス(槍)",
       "slot": "weapon",
+      "weapon_type": "槍",
       "level": 310,
       "characters": [
        "シベリン"
@@ -8405,6 +8469,7 @@
       "id": "199b5c-11-21",
       "name": "ダーククリスタル(槍)",
       "slot": "weapon",
+      "weapon_type": "槍",
       "level": 310,
       "characters": [
        "シベリン"
@@ -8432,6 +8497,7 @@
       "id": "199b5c-11-24",
       "name": "エンジェリック(槍)",
       "slot": "weapon",
+      "weapon_type": "槍",
       "level": 310,
       "characters": [
        "シベリン"
@@ -8459,6 +8525,7 @@
       "id": "199b5c-11-27",
       "name": "エクリプススピア",
       "slot": "weapon",
+      "weapon_type": "槍",
       "level": 310,
       "characters": [
        "シベリン"
@@ -8486,6 +8553,7 @@
       "id": "199b5c-11-30",
       "name": "セイクリッドスピア",
       "slot": "weapon",
+      "weapon_type": "槍",
       "level": 310,
       "characters": [
        "シベリン"
@@ -8513,6 +8581,7 @@
       "id": "199b5c-11-33",
       "name": "改・セイクリッドスピア",
       "slot": "weapon",
+      "weapon_type": "槍",
       "level": 310,
       "characters": [
        "シベリン"
@@ -9020,6 +9089,7 @@
       "id": "22566b-11-6",
       "name": "フェアリーピタフェイクソード",
       "slot": "weapon",
+      "weapon_type": "太刀",
       "level": 310,
       "characters": [
        "ボリス",
@@ -9048,6 +9118,7 @@
       "id": "22566b-11-9",
       "name": "アビスフェイクソード",
       "slot": "weapon",
+      "weapon_type": "太刀",
       "level": 310,
       "characters": [
        "ボリス",
@@ -9076,6 +9147,7 @@
       "id": "22566b-11-12",
       "name": "<赤眼の魔王の血玉>の太刀",
       "slot": "weapon",
+      "weapon_type": "太刀",
       "level": 310,
       "characters": [
        "ボリス",
@@ -9104,6 +9176,7 @@
       "id": "22566b-11-15",
       "name": "ケン助(太刀)",
       "slot": "weapon",
+      "weapon_type": "太刀",
       "level": 310,
       "characters": [
        "ボリス",
@@ -9132,6 +9205,7 @@
       "id": "22566b-11-18",
       "name": "ニバンボシ(太刀)",
       "slot": "weapon",
+      "weapon_type": "太刀",
       "level": 310,
       "characters": [
        "ボリス",
@@ -9160,6 +9234,7 @@
       "id": "22566b-11-21",
       "name": "エンジェリック(太刀)",
       "slot": "weapon",
+      "weapon_type": "太刀",
       "level": 310,
       "characters": [
        "ボリス",
@@ -9188,6 +9263,7 @@
       "id": "22566b-11-24",
       "name": "エクリプスフェイクソード",
       "slot": "weapon",
+      "weapon_type": "太刀",
       "level": 310,
       "characters": [
        "ボリス",
@@ -9216,6 +9292,7 @@
       "id": "22566b-11-27",
       "name": "セイクリッドフェイクソード",
       "slot": "weapon",
+      "weapon_type": "太刀",
       "level": 310,
       "characters": [
        "ボリス",
@@ -9244,6 +9321,7 @@
       "id": "22566b-11-30",
       "name": "改・セイクリッドフェイクソード",
       "slot": "weapon",
+      "weapon_type": "太刀",
       "level": 310,
       "characters": [
        "ボリス",
@@ -9407,6 +9485,7 @@
       "id": "2bde10-11-6",
       "name": "フェアリーピタスタッフ",
       "slot": "weapon",
+      "weapon_type": "魔杖",
       "level": 310,
       "characters": [
        "ティチエル",
@@ -9435,6 +9514,7 @@
       "id": "2bde10-11-9",
       "name": "アビススタッフ",
       "slot": "weapon",
+      "weapon_type": "魔杖",
       "level": 310,
       "characters": [
        "ティチエル",
@@ -9463,6 +9543,7 @@
       "id": "2bde10-11-12",
       "name": "滅びたる翼の白杖",
       "slot": "weapon",
+      "weapon_type": "魔杖",
       "level": 310,
       "characters": [
        "ティチエル",
@@ -9491,6 +9572,7 @@
       "id": "2bde10-11-15",
       "name": "ゼロスの杖(魔杖)",
       "slot": "weapon",
+      "weapon_type": "魔杖",
       "level": 310,
       "characters": [
        "ティチエル",
@@ -9519,6 +9601,7 @@
       "id": "2bde10-11-18",
       "name": "アンブロシア(スタッフ)",
       "slot": "weapon",
+      "weapon_type": "魔杖",
       "level": 310,
       "characters": [
        "ティチエル",
@@ -9547,6 +9630,7 @@
       "id": "2bde10-11-21",
       "name": "エステルのロッド(魔杖)",
       "slot": "weapon",
+      "weapon_type": "魔杖",
       "level": 310,
       "characters": [
        "ティチエル",
@@ -9575,6 +9659,7 @@
       "id": "2bde10-11-24",
       "name": "エンジェリック(スタッフ)",
       "slot": "weapon",
+      "weapon_type": "魔杖",
       "level": 310,
       "characters": [
        "ティチエル",
@@ -9603,6 +9688,7 @@
       "id": "2bde10-11-27",
       "name": "エクリプススタッフ",
       "slot": "weapon",
+      "weapon_type": "魔杖",
       "level": 310,
       "characters": [
        "ティチエル",
@@ -9631,6 +9717,7 @@
       "id": "2bde10-11-30",
       "name": "セイクリッドスタッフ",
       "slot": "weapon",
+      "weapon_type": "魔杖",
       "level": 310,
       "characters": [
        "ティチエル",
@@ -9659,6 +9746,7 @@
       "id": "2bde10-11-33",
       "name": "改・セイクリッドスタッフ",
       "slot": "weapon",
+      "weapon_type": "魔杖",
       "level": 310,
       "characters": [
        "ティチエル",
@@ -9687,6 +9775,7 @@
       "id": "35bdc3-11-6",
       "name": "フェアリーピタメイス",
       "slot": "weapon",
+      "weapon_type": "戦杖",
       "level": 310,
       "characters": [
        "ティチエル"
@@ -9714,6 +9803,7 @@
       "id": "35bdc3-11-9",
       "name": "アビスメイス",
       "slot": "weapon",
+      "weapon_type": "戦杖",
       "level": 310,
       "characters": [
        "ティチエル"
@@ -9741,6 +9831,7 @@
       "id": "35bdc3-11-12",
       "name": "<赤眼の魔王の血玉>の戦杖",
       "slot": "weapon",
+      "weapon_type": "戦杖",
       "level": 310,
       "characters": [
        "ティチエル"
@@ -9768,6 +9859,7 @@
       "id": "35bdc3-11-15",
       "name": "カロリアンハンマー(戦杖)",
       "slot": "weapon",
+      "weapon_type": "戦杖",
       "level": 310,
       "characters": [
        "ティチエル"
@@ -9795,6 +9887,7 @@
       "id": "35bdc3-11-18",
       "name": "エンジェリック(メイス)",
       "slot": "weapon",
+      "weapon_type": "戦杖",
       "level": 310,
       "characters": [
        "ティチエル"
@@ -9822,6 +9915,7 @@
       "id": "35bdc3-11-21",
       "name": "エクリプスメイス",
       "slot": "weapon",
+      "weapon_type": "戦杖",
       "level": 310,
       "characters": [
        "ティチエル"
@@ -9849,6 +9943,7 @@
       "id": "35bdc3-11-24",
       "name": "セイクリッドメイス",
       "slot": "weapon",
+      "weapon_type": "戦杖",
       "level": 310,
       "characters": [
        "ティチエル"
@@ -9876,6 +9971,7 @@
       "id": "35bdc3-11-27",
       "name": "改・セイクリッドメイス",
       "slot": "weapon",
+      "weapon_type": "戦杖",
       "level": 310,
       "characters": [
        "ティチエル"
@@ -9903,6 +9999,7 @@
       "id": "36ef66-6-6",
       "name": "フェアリーピタハンドランチャー",
       "slot": "weapon",
+      "weapon_type": "ハンドランチャー",
       "level": 310,
       "characters": [
        "ノクターン"
@@ -9930,6 +10027,7 @@
       "id": "36ef66-6-9",
       "name": "アビスハンドランチャー",
       "slot": "weapon",
+      "weapon_type": "ハンドランチャー",
       "level": 310,
       "characters": [
        "ノクターン"
@@ -9957,6 +10055,7 @@
       "id": "36ef66-6-12",
       "name": "<赤眼の魔王の血玉>のハンドランチャー",
       "slot": "weapon",
+      "weapon_type": "ハンドランチャー",
       "level": 310,
       "characters": [
        "ノクターン"
@@ -9984,6 +10083,7 @@
       "id": "36ef66-6-15",
       "name": "ミミックの爪(ハンドランチャー)",
       "slot": "weapon",
+      "weapon_type": "ハンドランチャー",
       "level": 310,
       "characters": [
        "ノクターン"
@@ -10011,6 +10111,7 @@
       "id": "36ef66-6-18",
       "name": "<凛々の明星>のハンドランチャー",
       "slot": "weapon",
+      "weapon_type": "ハンドランチャー",
       "level": 310,
       "characters": [
        "ノクターン"
@@ -10038,6 +10139,7 @@
       "id": "36ef66-6-21",
       "name": "エンジェリック(ハンドランチャー)",
       "slot": "weapon",
+      "weapon_type": "ハンドランチャー",
       "level": 310,
       "characters": [
        "ノクターン"
@@ -10065,6 +10167,7 @@
       "id": "36ef66-6-24",
       "name": "エクリプスハンドランチャー",
       "slot": "weapon",
+      "weapon_type": "ハンドランチャー",
       "level": 310,
       "characters": [
        "ノクターン"
@@ -10092,6 +10195,7 @@
       "id": "36ef66-6-27",
       "name": "セイクリッドハンドランチャー",
       "slot": "weapon",
+      "weapon_type": "ハンドランチャー",
       "level": 310,
       "characters": [
        "ノクターン"
@@ -10119,6 +10223,7 @@
       "id": "36ef66-6-30",
       "name": "改・セイクリッドハンドランチャー",
       "slot": "weapon",
+      "weapon_type": "ハンドランチャー",
       "level": 310,
       "characters": [
        "ノクターン"
@@ -11019,6 +11124,7 @@
       "id": "50df1b-11-6",
       "name": "フェアリーピタソード",
       "slot": "weapon",
+      "weapon_type": "長剣",
       "level": 310,
       "characters": [
        "ルシアン",
@@ -11047,6 +11153,7 @@
       "id": "50df1b-11-9",
       "name": "聖剣",
       "slot": "weapon",
+      "weapon_type": "長剣",
       "level": 310,
       "characters": [
        "ルシアン",
@@ -11075,6 +11182,7 @@
       "id": "50df1b-11-12",
       "name": "アビスソード",
       "slot": "weapon",
+      "weapon_type": "長剣",
       "level": 310,
       "characters": [
        "ルシアン",
@@ -11103,6 +11211,7 @@
       "id": "50df1b-11-15",
       "name": "光の剣(長剣)",
       "slot": "weapon",
+      "weapon_type": "長剣",
       "level": 310,
       "characters": [
        "ルシアン",
@@ -11131,6 +11240,7 @@
       "id": "50df1b-11-18",
       "name": "明星弐号(長剣)",
       "slot": "weapon",
+      "weapon_type": "長剣",
       "level": 310,
       "characters": [
        "ルシアン",
@@ -11159,6 +11269,7 @@
       "id": "50df1b-11-21",
       "name": "エンジェリック(長剣)",
       "slot": "weapon",
+      "weapon_type": "長剣",
       "level": 310,
       "characters": [
        "ルシアン",
@@ -11187,6 +11298,7 @@
       "id": "50df1b-11-24",
       "name": "エクリプスソード",
       "slot": "weapon",
+      "weapon_type": "長剣",
       "level": 310,
       "characters": [
        "ルシアン",
@@ -11215,6 +11327,7 @@
       "id": "50df1b-11-27",
       "name": "セイクリッドソード",
       "slot": "weapon",
+      "weapon_type": "長剣",
       "level": 310,
       "characters": [
        "ルシアン",
@@ -11243,6 +11356,7 @@
       "id": "50df1b-11-30",
       "name": "改・セイクリッドソード",
       "slot": "weapon",
+      "weapon_type": "長剣",
       "level": 310,
       "characters": [
        "ルシアン",
@@ -12921,6 +13035,7 @@
       "id": "5d1664-8-6",
       "name": "フェアリーピタアーミングソード",
       "slot": "weapon",
+      "weapon_type": "アーミングソード",
       "level": 310,
       "characters": [
        "リーチェ"
@@ -12948,6 +13063,7 @@
       "id": "5d1664-8-9",
       "name": "アビスアーミングソード",
       "slot": "weapon",
+      "weapon_type": "アーミングソード",
       "level": 310,
       "characters": [
        "リーチェ"
@@ -12975,6 +13091,7 @@
       "id": "5d1664-8-12",
       "name": "光の剣(アーミングソード)",
       "slot": "weapon",
+      "weapon_type": "アーミングソード",
       "level": 310,
       "characters": [
        "リーチェ"
@@ -13002,6 +13119,7 @@
       "id": "5d1664-8-15",
       "name": "ケン助(アーミングソード)",
       "slot": "weapon",
+      "weapon_type": "アーミングソード",
       "level": 310,
       "characters": [
        "リーチェ"
@@ -13029,6 +13147,7 @@
       "id": "5d1664-8-18",
       "name": "明星弐号(アーミングソード)",
       "slot": "weapon",
+      "weapon_type": "アーミングソード",
       "level": 310,
       "characters": [
        "リーチェ"
@@ -13056,6 +13175,7 @@
       "id": "5d1664-8-21",
       "name": "エンジェリック(アーミングソード)",
       "slot": "weapon",
+      "weapon_type": "アーミングソード",
       "level": 310,
       "characters": [
        "リーチェ"
@@ -13083,6 +13203,7 @@
       "id": "5d1664-8-24",
       "name": "エクリプスアーミングソード",
       "slot": "weapon",
+      "weapon_type": "アーミングソード",
       "level": 310,
       "characters": [
        "リーチェ"
@@ -13110,6 +13231,7 @@
       "id": "5d1664-8-27",
       "name": "セイクリッドアーミングソード",
       "slot": "weapon",
+      "weapon_type": "アーミングソード",
       "level": 310,
       "characters": [
        "リーチェ"
@@ -13137,6 +13259,7 @@
       "id": "5d1664-8-30",
       "name": "改・セイクリッドアーミングソード",
       "slot": "weapon",
+      "weapon_type": "アーミングソード",
       "level": 310,
       "characters": [
        "リーチェ"
@@ -13164,6 +13287,7 @@
       "id": "634511-8-6",
       "name": "フェアリーピタサイズ",
       "slot": "weapon",
+      "weapon_type": "サイズ",
       "level": 310,
       "characters": [
        "ベンヤ"
@@ -13191,6 +13315,7 @@
       "id": "634511-8-9",
       "name": "アビスサイズ",
       "slot": "weapon",
+      "weapon_type": "サイズ",
       "level": 310,
       "characters": [
        "ベンヤ"
@@ -13218,6 +13343,7 @@
       "id": "634511-8-12",
       "name": "カラミティ・ハーツ",
       "slot": "weapon",
+      "weapon_type": "サイズ",
       "level": 310,
       "characters": [
        "ベンヤ"
@@ -13245,6 +13371,7 @@
       "id": "634511-8-15",
       "name": "<赤眼の魔王の血玉>のサイズ",
       "slot": "weapon",
+      "weapon_type": "サイズ",
       "level": 310,
       "characters": [
        "ベンヤ"
@@ -13272,6 +13399,7 @@
       "id": "634511-8-18",
       "name": "ナマリの斧(サイズ)",
       "slot": "weapon",
+      "weapon_type": "サイズ",
       "level": 310,
       "characters": [
        "ベンヤ"
@@ -13299,6 +13427,7 @@
       "id": "634511-8-21",
       "name": "<凛々の明星>のサイズ",
       "slot": "weapon",
+      "weapon_type": "サイズ",
       "level": 310,
       "characters": [
        "ベンヤ"
@@ -13326,6 +13455,7 @@
       "id": "634511-8-24",
       "name": "エンジェリック(サイズ)",
       "slot": "weapon",
+      "weapon_type": "サイズ",
       "level": 310,
       "characters": [
        "ベンヤ"
@@ -13353,6 +13483,7 @@
       "id": "634511-8-27",
       "name": "エクリプスサイズ",
       "slot": "weapon",
+      "weapon_type": "サイズ",
       "level": 310,
       "characters": [
        "ベンヤ"
@@ -13380,6 +13511,7 @@
       "id": "634511-8-30",
       "name": "セイクリッドサイズ",
       "slot": "weapon",
+      "weapon_type": "サイズ",
       "level": 310,
       "characters": [
        "ベンヤ"
@@ -13407,6 +13539,7 @@
       "id": "634511-8-33",
       "name": "改・セイクリッドサイズ",
       "slot": "weapon",
+      "weapon_type": "サイズ",
       "level": 310,
       "characters": [
        "ベンヤ"
@@ -13434,6 +13567,7 @@
       "id": "66663a-11-6",
       "name": "フェアリーピタシミター",
       "slot": "weapon",
+      "weapon_type": "刀",
       "level": 310,
       "characters": [
        "ルシアン",
@@ -13464,6 +13598,7 @@
       "id": "66663a-11-9",
       "name": "アビスシミター",
       "slot": "weapon",
+      "weapon_type": "刀",
       "level": 310,
       "characters": [
        "ルシアン",
@@ -13494,6 +13629,7 @@
       "id": "66663a-11-12",
       "name": "神刀・孤鴉丸",
       "slot": "weapon",
+      "weapon_type": "刀",
       "level": 310,
       "characters": [
        "ルシアン",
@@ -13524,6 +13660,7 @@
       "id": "66663a-11-15",
       "name": "光の剣(刀)",
       "slot": "weapon",
+      "weapon_type": "刀",
       "level": 310,
       "characters": [
        "ルシアン",
@@ -13554,6 +13691,7 @@
       "id": "66663a-11-18",
       "name": "ニバンボシ(刀)",
       "slot": "weapon",
+      "weapon_type": "刀",
       "level": 310,
       "characters": [
        "ルシアン",
@@ -13584,6 +13722,7 @@
       "id": "66663a-11-21",
       "name": "エンジェリック(刀)",
       "slot": "weapon",
+      "weapon_type": "刀",
       "level": 310,
       "characters": [
        "ルシアン",
@@ -13614,6 +13753,7 @@
       "id": "66663a-11-24",
       "name": "エクリプスシミター",
       "slot": "weapon",
+      "weapon_type": "刀",
       "level": 310,
       "characters": [
        "ルシアン",
@@ -13644,6 +13784,7 @@
       "id": "66663a-11-27",
       "name": "セイクリッドシミター",
       "slot": "weapon",
+      "weapon_type": "刀",
       "level": 310,
       "characters": [
        "ルシアン",
@@ -13674,6 +13815,7 @@
       "id": "66663a-11-30",
       "name": "改・セイクリッドシミター",
       "slot": "weapon",
+      "weapon_type": "刀",
       "level": 310,
       "characters": [
        "ルシアン",
@@ -13704,6 +13846,7 @@
       "id": "6a818e-11-6",
       "name": "フェアリーピタウィップ",
       "slot": "weapon",
+      "weapon_type": "鞭",
       "level": 310,
       "characters": [
        "ミラ"
@@ -13731,6 +13874,7 @@
       "id": "6a818e-11-9",
       "name": "アビスウィップ",
       "slot": "weapon",
+      "weapon_type": "鞭",
       "level": 310,
       "characters": [
        "ミラ"
@@ -13758,6 +13902,7 @@
       "id": "6a818e-11-12",
       "name": "<赤眼の魔王の血玉>の鞭",
       "slot": "weapon",
+      "weapon_type": "鞭",
       "level": 310,
       "characters": [
        "ミラ"
@@ -13785,6 +13930,7 @@
       "id": "6a818e-11-15",
       "name": "無国籍風聖水(鞭)",
       "slot": "weapon",
+      "weapon_type": "鞭",
       "level": 310,
       "characters": [
        "ミラ"
@@ -13812,6 +13958,7 @@
       "id": "6a818e-11-18",
       "name": "アスピオン(鞭)",
       "slot": "weapon",
+      "weapon_type": "鞭",
       "level": 310,
       "characters": [
        "ミラ"
@@ -13839,6 +13986,7 @@
       "id": "6a818e-11-21",
       "name": "エンジェリック(鞭)",
       "slot": "weapon",
+      "weapon_type": "鞭",
       "level": 310,
       "characters": [
        "ミラ"
@@ -13866,6 +14014,7 @@
       "id": "6a818e-11-24",
       "name": "エクリプスウィップ",
       "slot": "weapon",
+      "weapon_type": "鞭",
       "level": 310,
       "characters": [
        "ミラ"
@@ -13893,6 +14042,7 @@
       "id": "6a818e-11-27",
       "name": "セイクリッドウィップ",
       "slot": "weapon",
+      "weapon_type": "鞭",
       "level": 310,
       "characters": [
        "ミラ"
@@ -13920,6 +14070,7 @@
       "id": "6a818e-11-30",
       "name": "改・セイクリッドウィップ",
       "slot": "weapon",
+      "weapon_type": "鞭",
       "level": 310,
       "characters": [
        "ミラ"
@@ -13947,6 +14098,7 @@
       "id": "6fd944-10-6",
       "name": "フェアリーピタハンドベル",
       "slot": "weapon",
+      "weapon_type": "ハンドベル",
       "level": 310,
       "characters": [
        "アナイス"
@@ -13974,6 +14126,7 @@
       "id": "6fd944-10-9",
       "name": "アビスハンドベル",
       "slot": "weapon",
+      "weapon_type": "ハンドベル",
       "level": 310,
       "characters": [
        "アナイス"
@@ -14001,6 +14154,7 @@
       "id": "6fd944-10-12",
       "name": "残響の宝石杖",
       "slot": "weapon",
+      "weapon_type": "ハンドベル",
       "level": 310,
       "characters": [
        "アナイス"
@@ -14028,6 +14182,7 @@
       "id": "6fd944-10-15",
       "name": "<赤眼の魔王の血玉>のハンドベル",
       "slot": "weapon",
+      "weapon_type": "ハンドベル",
       "level": 310,
       "characters": [
        "アナイス"
@@ -14055,6 +14210,7 @@
       "id": "6fd944-10-18",
       "name": "マンドレイクの甘露煮(ハンドベル)",
       "slot": "weapon",
+      "weapon_type": "ハンドベル",
       "level": 310,
       "characters": [
        "アナイス"
@@ -14082,6 +14238,7 @@
       "id": "6fd944-10-21",
       "name": "エステルのロッド(ハンドベル)",
       "slot": "weapon",
+      "weapon_type": "ハンドベル",
       "level": 310,
       "characters": [
        "アナイス"
@@ -14109,6 +14266,7 @@
       "id": "6fd944-10-24",
       "name": "エンジェリック(ハンドベル)",
       "slot": "weapon",
+      "weapon_type": "ハンドベル",
       "level": 310,
       "characters": [
        "アナイス"
@@ -14136,6 +14294,7 @@
       "id": "6fd944-10-27",
       "name": "エクリプスハンドベル",
       "slot": "weapon",
+      "weapon_type": "ハンドベル",
       "level": 310,
       "characters": [
        "アナイス"
@@ -14163,6 +14322,7 @@
       "id": "6fd944-10-30",
       "name": "セイクリッドハンドベル",
       "slot": "weapon",
+      "weapon_type": "ハンドベル",
       "level": 310,
       "characters": [
        "アナイス"
@@ -14190,6 +14350,7 @@
       "id": "6fd944-10-33",
       "name": "改・セイクリッドハンドベル",
       "slot": "weapon",
+      "weapon_type": "ハンドベル",
       "level": 310,
       "characters": [
        "アナイス"
@@ -14507,6 +14668,7 @@
       "id": "821926-6-6",
       "name": "フェアリーピタトーテム",
       "slot": "weapon",
+      "weapon_type": "トーテム",
       "level": 310,
       "characters": [
        "ロアミニ"
@@ -14534,6 +14696,7 @@
       "id": "821926-6-9",
       "name": "アビストーテム",
       "slot": "weapon",
+      "weapon_type": "トーテム",
       "level": 310,
       "characters": [
        "ロアミニ"
@@ -14561,6 +14724,7 @@
       "id": "821926-6-12",
       "name": "<赤眼の魔王の血玉>のトーテム",
       "slot": "weapon",
+      "weapon_type": "トーテム",
       "level": 310,
       "characters": [
        "ロアミニ"
@@ -14588,6 +14752,7 @@
       "id": "821926-6-15",
       "name": "マリリエ(トーテム)",
       "slot": "weapon",
+      "weapon_type": "トーテム",
       "level": 310,
       "characters": [
        "ロアミニ"
@@ -14615,6 +14780,7 @@
       "id": "821926-6-18",
       "name": "<凛々の明星>のトーテム",
       "slot": "weapon",
+      "weapon_type": "トーテム",
       "level": 310,
       "characters": [
        "ロアミニ"
@@ -14642,6 +14808,7 @@
       "id": "821926-6-21",
       "name": "エンジェリック(トーテム)",
       "slot": "weapon",
+      "weapon_type": "トーテム",
       "level": 310,
       "characters": [
        "ロアミニ"
@@ -14669,6 +14836,7 @@
       "id": "821926-6-24",
       "name": "エクリプストーテム",
       "slot": "weapon",
+      "weapon_type": "トーテム",
       "level": 310,
       "characters": [
        "ロアミニ"
@@ -14696,6 +14864,7 @@
       "id": "821926-6-27",
       "name": "セイクリッドトーテム",
       "slot": "weapon",
+      "weapon_type": "トーテム",
       "level": 310,
       "characters": [
        "ロアミニ"
@@ -14723,6 +14892,7 @@
       "id": "821926-6-30",
       "name": "改・セイクリッドトーテム",
       "slot": "weapon",
+      "weapon_type": "トーテム",
       "level": 310,
       "characters": [
        "ロアミニ"
@@ -14966,6 +15136,7 @@
       "id": "9649fd-10-6",
       "name": "フェアリーピタスモールソード",
       "slot": "weapon",
+      "weapon_type": "スモールソード",
       "level": 310,
       "characters": [
        "ジョシュア"
@@ -14993,6 +15164,7 @@
       "id": "9649fd-10-9",
       "name": "アビススモールソード",
       "slot": "weapon",
+      "weapon_type": "スモールソード",
       "level": 310,
       "characters": [
        "ジョシュア"
@@ -15020,6 +15192,7 @@
       "id": "9649fd-10-12",
       "name": "<赤眼の魔王の血玉>のスモールソード",
       "slot": "weapon",
+      "weapon_type": "スモールソード",
       "level": 310,
       "characters": [
        "ジョシュア"
@@ -15047,6 +15220,7 @@
       "id": "9649fd-10-15",
       "name": "ケン助(スモールソード)",
       "slot": "weapon",
+      "weapon_type": "スモールソード",
       "level": 310,
       "characters": [
        "ジョシュア"
@@ -15074,6 +15248,7 @@
       "id": "9649fd-10-18",
       "name": "コガラシ(スモールソード)",
       "slot": "weapon",
+      "weapon_type": "スモールソード",
       "level": 310,
       "characters": [
        "ジョシュア"
@@ -15101,6 +15276,7 @@
       "id": "9649fd-10-21",
       "name": "エンジェリック(スモールソード)",
       "slot": "weapon",
+      "weapon_type": "スモールソード",
       "level": 310,
       "characters": [
        "ジョシュア"
@@ -15128,6 +15304,7 @@
       "id": "9649fd-10-24",
       "name": "エクリプススモールソード",
       "slot": "weapon",
+      "weapon_type": "スモールソード",
       "level": 310,
       "characters": [
        "ジョシュア"
@@ -15155,6 +15332,7 @@
       "id": "9649fd-10-27",
       "name": "セイクリッドスモールソード",
       "slot": "weapon",
+      "weapon_type": "スモールソード",
       "level": 310,
       "characters": [
        "ジョシュア"
@@ -15182,6 +15360,7 @@
       "id": "9649fd-10-30",
       "name": "改・セイクリッドスモールソード",
       "slot": "weapon",
+      "weapon_type": "スモールソード",
       "level": 310,
       "characters": [
        "ジョシュア"
@@ -15459,6 +15638,7 @@
       "id": "a1c6b7-11-6",
       "name": "フェアリーピタナイフ",
       "slot": "weapon",
+      "weapon_type": "短刀",
       "level": 310,
       "characters": [
        "ナヤトレイ"
@@ -15486,6 +15666,7 @@
       "id": "a1c6b7-11-9",
       "name": "アビスナイフ",
       "slot": "weapon",
+      "weapon_type": "短刀",
       "level": 310,
       "characters": [
        "ナヤトレイ"
@@ -15513,6 +15694,7 @@
       "id": "a1c6b7-11-12",
       "name": "窯変天目刀",
       "slot": "weapon",
+      "weapon_type": "短刀",
       "level": 310,
       "characters": [
        "ナヤトレイ"
@@ -15540,6 +15722,7 @@
       "id": "a1c6b7-11-15",
       "name": "<赤眼の魔王の血玉>の短刀",
       "slot": "weapon",
+      "weapon_type": "短刀",
       "level": 310,
       "characters": [
        "ナヤトレイ"
@@ -15567,6 +15750,7 @@
       "id": "a1c6b7-11-18",
       "name": "イヌタデの金棒(短刀)",
       "slot": "weapon",
+      "weapon_type": "短刀",
       "level": 310,
       "characters": [
        "ナヤトレイ"
@@ -15594,6 +15778,7 @@
       "id": "a1c6b7-11-21",
       "name": "コガラシ(短刀)",
       "slot": "weapon",
+      "weapon_type": "短刀",
       "level": 310,
       "characters": [
        "ナヤトレイ"
@@ -15621,6 +15806,7 @@
       "id": "a1c6b7-11-24",
       "name": "エンジェリック(短刀)",
       "slot": "weapon",
+      "weapon_type": "短刀",
       "level": 310,
       "characters": [
        "ナヤトレイ"
@@ -15648,6 +15834,7 @@
       "id": "a1c6b7-11-27",
       "name": "エクリプスナイフ",
       "slot": "weapon",
+      "weapon_type": "短刀",
       "level": 310,
       "characters": [
        "ナヤトレイ"
@@ -15675,6 +15862,7 @@
       "id": "a1c6b7-11-30",
       "name": "セイクリッドナイフ",
       "slot": "weapon",
+      "weapon_type": "短刀",
       "level": 310,
       "characters": [
        "ナヤトレイ"
@@ -15702,6 +15890,7 @@
       "id": "a1c6b7-11-33",
       "name": "改・セイクリッドナイフ",
       "slot": "weapon",
+      "weapon_type": "短刀",
       "level": 310,
       "characters": [
        "ナヤトレイ"
@@ -15729,6 +15918,7 @@
       "id": "adae6b-10-6",
       "name": "フェアリーピタクロー",
       "slot": "weapon",
+      "weapon_type": "クロー",
       "level": 310,
       "characters": [
        "イサック"
@@ -15756,6 +15946,7 @@
       "id": "adae6b-10-9",
       "name": "アビスクロー",
       "slot": "weapon",
+      "weapon_type": "クロー",
       "level": 310,
       "characters": [
        "イサック"
@@ -15783,6 +15974,7 @@
       "id": "adae6b-10-12",
       "name": "霊王結魔弾(クロー)",
       "slot": "weapon",
+      "weapon_type": "クロー",
       "level": 310,
       "characters": [
        "イサック"
@@ -15810,6 +16002,7 @@
       "id": "adae6b-10-15",
       "name": "大ガエルの皮(クロー)",
       "slot": "weapon",
+      "weapon_type": "クロー",
       "level": 310,
       "characters": [
        "イサック"
@@ -15837,6 +16030,7 @@
       "id": "adae6b-10-18",
       "name": "<凛々の明星>のクロー",
       "slot": "weapon",
+      "weapon_type": "クロー",
       "level": 310,
       "characters": [
        "イサック"
@@ -15864,6 +16058,7 @@
       "id": "adae6b-10-21",
       "name": "エンジェリック(クロー)",
       "slot": "weapon",
+      "weapon_type": "クロー",
       "level": 310,
       "characters": [
        "イサック"
@@ -15891,6 +16086,7 @@
       "id": "adae6b-10-24",
       "name": "エクリプスクロー",
       "slot": "weapon",
+      "weapon_type": "クロー",
       "level": 310,
       "characters": [
        "イサック"
@@ -15918,6 +16114,7 @@
       "id": "adae6b-10-27",
       "name": "セイクリッドクロー",
       "slot": "weapon",
+      "weapon_type": "クロー",
       "level": 310,
       "characters": [
        "イサック"
@@ -15945,6 +16142,7 @@
       "id": "adae6b-10-30",
       "name": "改・セイクリッドクロー",
       "slot": "weapon",
+      "weapon_type": "クロー",
       "level": 310,
       "characters": [
        "イサック"
@@ -15972,6 +16170,7 @@
       "id": "b24eaf-11-6",
       "name": "フェアリーピタレイピア",
       "slot": "weapon",
+      "weapon_type": "細剣",
       "level": 310,
       "characters": [
        "ルシアン",
@@ -16000,6 +16199,7 @@
       "id": "b24eaf-11-9",
       "name": "アビスレイピア",
       "slot": "weapon",
+      "weapon_type": "細剣",
       "level": 310,
       "characters": [
        "ルシアン",
@@ -16028,6 +16228,7 @@
       "id": "b24eaf-11-12",
       "name": "大瑠璃蜻蛉の翅剣",
       "slot": "weapon",
+      "weapon_type": "細剣",
       "level": 310,
       "characters": [
        "ルシアン",
@@ -16056,6 +16257,7 @@
       "id": "b24eaf-11-15",
       "name": "光の剣(細剣)",
       "slot": "weapon",
+      "weapon_type": "細剣",
       "level": 310,
       "characters": [
        "ルシアン",
@@ -16084,6 +16286,7 @@
       "id": "b24eaf-11-18",
       "name": "ケン助(剣)",
       "slot": "weapon",
+      "weapon_type": "細剣",
       "level": 310,
       "characters": [
        "ルシアン",
@@ -16112,6 +16315,7 @@
       "id": "b24eaf-11-21",
       "name": "明星弐号(細剣)",
       "slot": "weapon",
+      "weapon_type": "細剣",
       "level": 310,
       "characters": [
        "ルシアン",
@@ -16140,6 +16344,7 @@
       "id": "b24eaf-11-24",
       "name": "エンジェリック(細剣)",
       "slot": "weapon",
+      "weapon_type": "細剣",
       "level": 310,
       "characters": [
        "ルシアン",
@@ -16168,6 +16373,7 @@
       "id": "b24eaf-11-27",
       "name": "エクリプスレイピア",
       "slot": "weapon",
+      "weapon_type": "細剣",
       "level": 310,
       "characters": [
        "ルシアン",
@@ -16196,6 +16402,7 @@
       "id": "b24eaf-11-30",
       "name": "セイクリッドレイピア",
       "slot": "weapon",
+      "weapon_type": "細剣",
       "level": 310,
       "characters": [
        "ルシアン",
@@ -16224,6 +16431,7 @@
       "id": "b24eaf-11-33",
       "name": "改・セイクリッドレイピア",
       "slot": "weapon",
+      "weapon_type": "細剣",
       "level": 310,
       "characters": [
        "ルシアン",
@@ -16974,6 +17182,7 @@
       "id": "c39c77-4-6",
       "name": "フェアリーピタソードシェイプ",
       "slot": "weapon",
+      "weapon_type": "ソードシェイプ",
       "level": 310,
       "characters": [
        "イェフネン"
@@ -17001,6 +17210,7 @@
       "id": "c39c77-4-9",
       "name": "アビスソードシェイプ",
       "slot": "weapon",
+      "weapon_type": "ソードシェイプ",
       "level": 310,
       "characters": [
        "イェフネン"
@@ -17028,6 +17238,7 @@
       "id": "c39c77-4-12",
       "name": "光の剣(ソードシェイプ)",
       "slot": "weapon",
+      "weapon_type": "ソードシェイプ",
       "level": 310,
       "characters": [
        "イェフネン"
@@ -17055,6 +17266,7 @@
       "id": "c39c77-4-15",
       "name": "ケン助(ソードシェイプ)",
       "slot": "weapon",
+      "weapon_type": "ソードシェイプ",
       "level": 310,
       "characters": [
        "イェフネン"
@@ -17082,6 +17294,7 @@
       "id": "c39c77-4-18",
       "name": "明星弐号(ソードシェイプ)",
       "slot": "weapon",
+      "weapon_type": "ソードシェイプ",
       "level": 310,
       "characters": [
        "イェフネン"
@@ -17109,6 +17322,7 @@
       "id": "c39c77-4-21",
       "name": "エンジェリック(ソードシェイプ)",
       "slot": "weapon",
+      "weapon_type": "ソードシェイプ",
       "level": 310,
       "characters": [
        "イェフネン"
@@ -17136,6 +17350,7 @@
       "id": "c39c77-4-24",
       "name": "エクリプスソードシェイプ",
       "slot": "weapon",
+      "weapon_type": "ソードシェイプ",
       "level": 310,
       "characters": [
        "イェフネン"
@@ -17163,6 +17378,7 @@
       "id": "c39c77-4-27",
       "name": "セイクリッドソードシェイプ",
       "slot": "weapon",
+      "weapon_type": "ソードシェイプ",
       "level": 310,
       "characters": [
        "イェフネン"
@@ -17190,6 +17406,7 @@
       "id": "c39c77-4-30",
       "name": "改・セイクリッドソードシェイプ",
       "slot": "weapon",
+      "weapon_type": "ソードシェイプ",
       "level": 310,
       "characters": [
        "イェフネン"
@@ -17217,6 +17434,7 @@
       "id": "c8ad25-11-6",
       "name": "フェアリーピタロッド",
       "slot": "weapon",
+      "weapon_type": "聖杖",
       "level": 310,
       "characters": [
        "ティチエル"
@@ -17244,6 +17462,7 @@
       "id": "c8ad25-11-9",
       "name": "アビスロッド",
       "slot": "weapon",
+      "weapon_type": "聖杖",
       "level": 310,
       "characters": [
        "ティチエル"
@@ -17271,6 +17490,7 @@
       "id": "c8ad25-11-12",
       "name": "女王の誇り",
       "slot": "weapon",
+      "weapon_type": "聖杖",
       "level": 310,
       "characters": [
        "ティチエル"
@@ -17298,6 +17518,7 @@
       "id": "c8ad25-11-15",
       "name": "ゼロスの杖(聖杖)",
       "slot": "weapon",
+      "weapon_type": "聖杖",
       "level": 310,
       "characters": [
        "ティチエル"
@@ -17325,6 +17546,7 @@
       "id": "c8ad25-11-18",
       "name": "エステルのロッド(聖杖)",
       "slot": "weapon",
+      "weapon_type": "聖杖",
       "level": 310,
       "characters": [
        "ティチエル"
@@ -17352,6 +17574,7 @@
       "id": "c8ad25-11-21",
       "name": "エンジェリック(ロッド)",
       "slot": "weapon",
+      "weapon_type": "聖杖",
       "level": 310,
       "characters": [
        "ティチエル"
@@ -17379,6 +17602,7 @@
       "id": "c8ad25-11-24",
       "name": "エクリプスロッド",
       "slot": "weapon",
+      "weapon_type": "聖杖",
       "level": 310,
       "characters": [
        "ティチエル"
@@ -17406,6 +17630,7 @@
       "id": "c8ad25-11-27",
       "name": "セイクリッドロッド",
       "slot": "weapon",
+      "weapon_type": "聖杖",
       "level": 310,
       "characters": [
        "ティチエル"
@@ -17433,6 +17658,7 @@
       "id": "c8ad25-11-30",
       "name": "改・セイクリッドロッド",
       "slot": "weapon",
+      "weapon_type": "聖杖",
       "level": 310,
       "characters": [
        "ティチエル"
@@ -17460,6 +17686,7 @@
       "id": "ca2824-11-6",
       "name": "フェアリーピタフレイル",
       "slot": "weapon",
+      "weapon_type": "連接棍",
       "level": 310,
       "characters": [
        "ミラ"
@@ -17487,6 +17714,7 @@
       "id": "ca2824-11-9",
       "name": "アビスフレイル",
       "slot": "weapon",
+      "weapon_type": "連接棍",
       "level": 310,
       "characters": [
        "ミラ"
@@ -17514,6 +17742,7 @@
       "id": "ca2824-11-12",
       "name": "<赤眼の魔王の血玉>の連接棍",
       "slot": "weapon",
+      "weapon_type": "連接棍",
       "level": 310,
       "characters": [
        "ミラ"
@@ -17541,6 +17770,7 @@
       "id": "ca2824-11-15",
       "name": "アスピオン(連接棍)",
       "slot": "weapon",
+      "weapon_type": "連接棍",
       "level": 310,
       "characters": [
        "ミラ"
@@ -17568,6 +17798,7 @@
       "id": "ca2824-11-18",
       "name": "エンジェリック(フレイル)",
       "slot": "weapon",
+      "weapon_type": "連接棍",
       "level": 310,
       "characters": [
        "ミラ"
@@ -17595,6 +17826,7 @@
       "id": "ca2824-11-21",
       "name": "エクリプスフレイル",
       "slot": "weapon",
+      "weapon_type": "連接棍",
       "level": 310,
       "characters": [
        "ミラ"
@@ -17622,6 +17854,7 @@
       "id": "ca2824-11-24",
       "name": "セイクリッドフレイル",
       "slot": "weapon",
+      "weapon_type": "連接棍",
       "level": 310,
       "characters": [
        "ミラ"
@@ -17649,6 +17882,7 @@
       "id": "ca2824-11-27",
       "name": "改・セイクリッドフレイル",
       "slot": "weapon",
+      "weapon_type": "連接棍",
       "level": 310,
       "characters": [
        "ミラ"
@@ -17676,6 +17910,7 @@
       "id": "cc935a-8-6",
       "name": "フェアリーピタグラディウス",
       "slot": "weapon",
+      "weapon_type": "物理双剣",
       "level": 310,
       "characters": [
        "イソレット"
@@ -17703,6 +17938,7 @@
       "id": "cc935a-8-9",
       "name": "アビスグラディウス",
       "slot": "weapon",
+      "weapon_type": "物理双剣",
       "level": 310,
       "characters": [
        "イソレット"
@@ -17730,6 +17966,7 @@
       "id": "cc935a-8-12",
       "name": "<赤眼の魔王の血玉>の物理双剣",
       "slot": "weapon",
+      "weapon_type": "物理双剣",
       "level": 310,
       "characters": [
        "イソレット"
@@ -17757,6 +17994,7 @@
       "id": "cc935a-8-15",
       "name": "イヅツミのクナイ(双剣)",
       "slot": "weapon",
+      "weapon_type": "物理双剣",
       "level": 310,
       "characters": [
        "イソレット"
@@ -17784,6 +18022,7 @@
       "id": "cc935a-8-18",
       "name": "ホワイトナイトソード(物理双剣)",
       "slot": "weapon",
+      "weapon_type": "物理双剣",
       "level": 310,
       "characters": [
        "イソレット"
@@ -17811,6 +18050,7 @@
       "id": "cc935a-8-21",
       "name": "エンジェリック(物理双剣)",
       "slot": "weapon",
+      "weapon_type": "物理双剣",
       "level": 310,
       "characters": [
        "イソレット"
@@ -17838,6 +18078,7 @@
       "id": "cc935a-8-24",
       "name": "エクリプスグラディウス",
       "slot": "weapon",
+      "weapon_type": "物理双剣",
       "level": 310,
       "characters": [
        "イソレット"
@@ -17865,6 +18106,7 @@
       "id": "cc935a-8-27",
       "name": "セイクリッドグラディウス",
       "slot": "weapon",
+      "weapon_type": "物理双剣",
       "level": 310,
       "characters": [
        "イソレット"
@@ -17892,6 +18134,7 @@
       "id": "cc935a-8-30",
       "name": "改・セイクリッドグラディウス",
       "slot": "weapon",
+      "weapon_type": "物理双剣",
       "level": 310,
       "characters": [
        "イソレット"
@@ -17919,6 +18162,7 @@
       "id": "cd2d45-11-6",
       "name": "フェアリーピタアックス",
       "slot": "weapon",
+      "weapon_type": "斧",
       "level": 310,
       "characters": [
        "ナヤトレイ"
@@ -17946,6 +18190,7 @@
       "id": "cd2d45-11-9",
       "name": "アビスアックス",
       "slot": "weapon",
+      "weapon_type": "斧",
       "level": 310,
       "characters": [
        "ナヤトレイ"
@@ -17973,6 +18218,7 @@
       "id": "cd2d45-11-15",
       "name": "<赤眼の魔王の血玉>の斧",
       "slot": "weapon",
+      "weapon_type": "斧",
       "level": 310,
       "characters": [
        "ナヤトレイ"
@@ -18000,6 +18246,7 @@
       "id": "cd2d45-11-18",
       "name": "<凛々の明星>の斧",
       "slot": "weapon",
+      "weapon_type": "斧",
       "level": 310,
       "characters": [
        "ナヤトレイ"
@@ -18027,6 +18274,7 @@
       "id": "cd2d45-11-21",
       "name": "エンジェリック(斧)",
       "slot": "weapon",
+      "weapon_type": "斧",
       "level": 310,
       "characters": [
        "ナヤトレイ"
@@ -18054,6 +18302,7 @@
       "id": "cd2d45-11-24",
       "name": "エクリプスアックス",
       "slot": "weapon",
+      "weapon_type": "斧",
       "level": 310,
       "characters": [
        "ナヤトレイ"
@@ -18081,6 +18330,7 @@
       "id": "cd2d45-11-27",
       "name": "セイクリッドアックス",
       "slot": "weapon",
+      "weapon_type": "斧",
       "level": 310,
       "characters": [
        "ナヤトレイ"
@@ -18108,6 +18358,7 @@
       "id": "cd2d45-11-30",
       "name": "改・セイクリッドアックス",
       "slot": "weapon",
+      "weapon_type": "斧",
       "level": 310,
       "characters": [
        "ナヤトレイ"
@@ -19215,6 +19466,7 @@
       "id": "de693c-10-6",
       "name": "フェアリーピタマナピストル",
       "slot": "weapon",
+      "weapon_type": "魔法銃",
       "level": 310,
       "characters": [
        "ランジエ"
@@ -19242,6 +19494,7 @@
       "id": "de693c-10-9",
       "name": "アビスマナピストル",
       "slot": "weapon",
+      "weapon_type": "魔法銃",
       "level": 310,
       "characters": [
        "ランジエ"
@@ -19269,6 +19522,7 @@
       "id": "de693c-10-12",
       "name": "<赤眼の魔王の血玉>の魔法銃",
       "slot": "weapon",
+      "weapon_type": "魔法銃",
       "level": 310,
       "characters": [
        "ランジエ"
@@ -19296,6 +19550,7 @@
       "id": "de693c-10-15",
       "name": "<凛々の明星>の魔法銃",
       "slot": "weapon",
+      "weapon_type": "魔法銃",
       "level": 310,
       "characters": [
        "ランジエ"
@@ -19323,6 +19578,7 @@
       "id": "de693c-10-18",
       "name": "エンジェリック(魔法銃)",
       "slot": "weapon",
+      "weapon_type": "魔法銃",
       "level": 310,
       "characters": [
        "ランジエ"
@@ -19350,6 +19606,7 @@
       "id": "de693c-10-21",
       "name": "エクリプスマナピストル",
       "slot": "weapon",
+      "weapon_type": "魔法銃",
       "level": 310,
       "characters": [
        "ランジエ"
@@ -19377,6 +19634,7 @@
       "id": "de693c-10-24",
       "name": "セイクリッドマナピストル",
       "slot": "weapon",
+      "weapon_type": "魔法銃",
       "level": 310,
       "characters": [
        "ランジエ"
@@ -19404,6 +19662,7 @@
       "id": "de693c-10-27",
       "name": "改・セイクリッドマナピストル",
       "slot": "weapon",
+      "weapon_type": "魔法銃",
       "level": 310,
       "characters": [
        "ランジエ"
@@ -21120,6 +21379,7 @@
       "id": "f060e1-11-6",
       "name": "フェアリーピタブレード",
       "slot": "weapon",
+      "weapon_type": "大剣",
       "level": 310,
       "characters": [
        "ボリス",
@@ -21148,6 +21408,7 @@
       "id": "f060e1-11-9",
       "name": "アビスブレード",
       "slot": "weapon",
+      "weapon_type": "大剣",
       "level": 310,
       "characters": [
        "ボリス",
@@ -21176,6 +21437,7 @@
       "id": "f060e1-11-12",
       "name": "苦鳴を紡ぐもの",
       "slot": "weapon",
+      "weapon_type": "大剣",
       "level": 310,
       "characters": [
        "ボリス",
@@ -21204,6 +21466,7 @@
       "id": "f060e1-11-15",
       "name": "<赤眼の魔王の血玉>の大剣",
       "slot": "weapon",
+      "weapon_type": "大剣",
       "level": 310,
       "characters": [
        "ボリス",
@@ -21232,6 +21495,7 @@
       "id": "f060e1-11-18",
       "name": "明星弐号(大剣)",
       "slot": "weapon",
+      "weapon_type": "大剣",
       "level": 310,
       "characters": [
        "ボリス",
@@ -21260,6 +21524,7 @@
       "id": "f060e1-11-21",
       "name": "エンジェリック(大剣)",
       "slot": "weapon",
+      "weapon_type": "大剣",
       "level": 310,
       "characters": [
        "ボリス",
@@ -21288,6 +21553,7 @@
       "id": "f060e1-11-24",
       "name": "エクリプスブレード",
       "slot": "weapon",
+      "weapon_type": "大剣",
       "level": 310,
       "characters": [
        "ボリス",
@@ -21316,6 +21582,7 @@
       "id": "f060e1-11-27",
       "name": "セイクリッドブレード",
       "slot": "weapon",
+      "weapon_type": "大剣",
       "level": 310,
       "characters": [
        "ボリス",
@@ -21344,6 +21611,7 @@
       "id": "f060e1-11-30",
       "name": "改・セイクリッドブレード",
       "slot": "weapon",
+      "weapon_type": "大剣",
       "level": 310,
       "characters": [
        "ボリス",
@@ -21372,6 +21640,7 @@
       "id": "f72e3d-10-6",
       "name": "フェアリーピタワンド",
       "slot": "weapon",
+      "weapon_type": "ワンド",
       "level": 310,
       "characters": [
        "ジョシュア"
@@ -21399,6 +21668,7 @@
       "id": "f72e3d-10-9",
       "name": "アビスワンド",
       "slot": "weapon",
+      "weapon_type": "ワンド",
       "level": 310,
       "characters": [
        "ジョシュア"
@@ -21426,6 +21696,7 @@
       "id": "f72e3d-10-12",
       "name": "<赤眼の魔王の血玉>のワンド",
       "slot": "weapon",
+      "weapon_type": "ワンド",
       "level": 310,
       "characters": [
        "ジョシュア"
@@ -21453,6 +21724,7 @@
       "id": "f72e3d-10-15",
       "name": "エステルのロッド(ワンド)",
       "slot": "weapon",
+      "weapon_type": "ワンド",
       "level": 310,
       "characters": [
        "ジョシュア"
@@ -21480,6 +21752,7 @@
       "id": "f72e3d-10-18",
       "name": "エンジェリック(ワンド)",
       "slot": "weapon",
+      "weapon_type": "ワンド",
       "level": 310,
       "characters": [
        "ジョシュア"
@@ -21507,6 +21780,7 @@
       "id": "f72e3d-10-21",
       "name": "エクリプスワンド",
       "slot": "weapon",
+      "weapon_type": "ワンド",
       "level": 310,
       "characters": [
        "ジョシュア"
@@ -21534,6 +21808,7 @@
       "id": "f72e3d-10-24",
       "name": "セイクリッドワンド",
       "slot": "weapon",
+      "weapon_type": "ワンド",
       "level": 310,
       "characters": [
        "ジョシュア"
@@ -21561,6 +21836,7 @@
       "id": "f72e3d-10-27",
       "name": "改・セイクリッドワンド",
       "slot": "weapon",
+      "weapon_type": "ワンド",
       "level": 310,
       "characters": [
        "ジョシュア"
@@ -21692,6 +21968,7 @@
       "id": "076ae7-9-4",
       "name": "インファーナルセプター",
       "slot": "weapon",
+      "weapon_type": "セプター",
       "level": 300,
       "characters": [
        "アナイス"
@@ -21719,6 +21996,7 @@
       "id": "076ae7-9-10",
       "name": "アクィルスセプター",
       "slot": "weapon",
+      "weapon_type": "セプター",
       "level": 300,
       "characters": [
        "アナイス"
@@ -21746,6 +22024,7 @@
       "id": "0af93c-7-4",
       "name": "インファーナルクリス",
       "slot": "weapon",
+      "weapon_type": "魔法双剣",
       "level": 300,
       "characters": [
        "イソレット"
@@ -21773,6 +22052,7 @@
       "id": "0af93c-7-10",
       "name": "アクィルスクリス",
       "slot": "weapon",
+      "weapon_type": "魔法双剣",
       "level": 300,
       "characters": [
        "イソレット"
@@ -21800,6 +22080,7 @@
       "id": "0f511e-9-4",
       "name": "インファーナルピストル",
       "slot": "weapon",
+      "weapon_type": "物理銃",
       "level": 300,
       "characters": [
        "ランジエ"
@@ -21827,6 +22108,7 @@
       "id": "0f511e-9-10",
       "name": "アクィルスピストル",
       "slot": "weapon",
+      "weapon_type": "物理銃",
       "level": 300,
       "characters": [
        "ランジエ"
@@ -21854,6 +22136,7 @@
       "id": "0f6f28-7-7",
       "name": "インファーナルハンマー",
       "slot": "weapon",
+      "weapon_type": "ハンマー",
       "level": 300,
       "characters": [
        "ベンヤ"
@@ -21881,6 +22164,7 @@
       "id": "0f6f28-7-16",
       "name": "アクィルスハンマー",
       "slot": "weapon",
+      "weapon_type": "ハンマー",
       "level": 300,
       "characters": [
        "ベンヤ"
@@ -21908,6 +22192,7 @@
       "id": "138ed8-10-4",
       "name": "インファーナルダガー",
       "slot": "weapon",
+      "weapon_type": "短剣",
       "level": 300,
       "characters": [
        "ナヤトレイ"
@@ -21935,6 +22220,7 @@
       "id": "138ed8-10-10",
       "name": "アクィルスダガー",
       "slot": "weapon",
+      "weapon_type": "短剣",
       "level": 300,
       "characters": [
        "ナヤトレイ"
@@ -21962,6 +22248,7 @@
       "id": "13bca8-9-4",
       "name": "インファーナルカーラ",
       "slot": "weapon",
+      "weapon_type": "カーラ",
       "level": 300,
       "characters": [
        "イサック"
@@ -21989,6 +22276,7 @@
       "id": "13bca8-9-10",
       "name": "アクィルスカーラ",
       "slot": "weapon",
+      "weapon_type": "カーラ",
       "level": 300,
       "characters": [
        "イサック"
@@ -22016,6 +22304,7 @@
       "id": "19873f-10-4",
       "name": "インファーナルスティック",
       "slot": "weapon",
+      "weapon_type": "棒",
       "level": 300,
       "characters": [
        "シベリン"
@@ -22043,6 +22332,7 @@
       "id": "19873f-10-10",
       "name": "アクィルススティック",
       "slot": "weapon",
+      "weapon_type": "棒",
       "level": 300,
       "characters": [
        "シベリン"
@@ -22070,6 +22360,7 @@
       "id": "199b5c-10-4",
       "name": "インファーナルスピア",
       "slot": "weapon",
+      "weapon_type": "槍",
       "level": 300,
       "characters": [
        "シベリン"
@@ -22097,6 +22388,7 @@
       "id": "199b5c-10-10",
       "name": "アクィルススピア",
       "slot": "weapon",
+      "weapon_type": "槍",
       "level": 300,
       "characters": [
        "シベリン"
@@ -22184,6 +22476,7 @@
       "id": "22566b-10-4",
       "name": "インファーナルフェイクソード",
       "slot": "weapon",
+      "weapon_type": "太刀",
       "level": 300,
       "characters": [
        "ボリス",
@@ -22212,6 +22505,7 @@
       "id": "22566b-10-13",
       "name": "アクィルスフェイクソード",
       "slot": "weapon",
+      "weapon_type": "太刀",
       "level": 300,
       "characters": [
        "ボリス",
@@ -22294,6 +22588,7 @@
       "id": "2bde10-10-4",
       "name": "インファーナルスタッフ",
       "slot": "weapon",
+      "weapon_type": "魔杖",
       "level": 300,
       "characters": [
        "ティチエル",
@@ -22322,6 +22617,7 @@
       "id": "2bde10-10-13",
       "name": "アクィルススタッフ",
       "slot": "weapon",
+      "weapon_type": "魔杖",
       "level": 300,
       "characters": [
        "ティチエル",
@@ -22350,6 +22646,7 @@
       "id": "35bdc3-10-4",
       "name": "インファーナルメイス",
       "slot": "weapon",
+      "weapon_type": "戦杖",
       "level": 300,
       "characters": [
        "ティチエル"
@@ -22377,6 +22674,7 @@
       "id": "35bdc3-10-10",
       "name": "アクィルスメイス",
       "slot": "weapon",
+      "weapon_type": "戦杖",
       "level": 300,
       "characters": [
        "ティチエル"
@@ -22404,6 +22702,7 @@
       "id": "36ef66-5-4",
       "name": "インファーナルハンドランチャー",
       "slot": "weapon",
+      "weapon_type": "ハンドランチャー",
       "level": 300,
       "characters": [
        "ノクターン"
@@ -22431,6 +22730,7 @@
       "id": "36ef66-5-10",
       "name": "アクィルスハンドランチャー",
       "slot": "weapon",
+      "weapon_type": "ハンドランチャー",
       "level": 300,
       "characters": [
        "ノクターン"
@@ -22732,6 +23032,7 @@
       "id": "50df1b-10-4",
       "name": "インファーナルソード",
       "slot": "weapon",
+      "weapon_type": "長剣",
       "level": 300,
       "characters": [
        "ルシアン",
@@ -22760,6 +23061,7 @@
       "id": "50df1b-10-13",
       "name": "アクィルスソード",
       "slot": "weapon",
+      "weapon_type": "長剣",
       "level": 300,
       "characters": [
        "ルシアン",
@@ -22788,6 +23090,7 @@
       "id": "5d1664-7-4",
       "name": "インファーナルアーミングソード",
       "slot": "weapon",
+      "weapon_type": "アーミングソード",
       "level": 300,
       "characters": [
        "リーチェ"
@@ -22815,6 +23118,7 @@
       "id": "5d1664-7-10",
       "name": "アクィルスアーミングソード",
       "slot": "weapon",
+      "weapon_type": "アーミングソード",
       "level": 300,
       "characters": [
        "リーチェ"
@@ -22842,6 +23146,7 @@
       "id": "634511-7-4",
       "name": "インファーナルサイズ",
       "slot": "weapon",
+      "weapon_type": "サイズ",
       "level": 300,
       "characters": [
        "ベンヤ"
@@ -22869,6 +23174,7 @@
       "id": "634511-7-10",
       "name": "アクィルスサイズ",
       "slot": "weapon",
+      "weapon_type": "サイズ",
       "level": 300,
       "characters": [
        "ベンヤ"
@@ -22896,6 +23202,7 @@
       "id": "66663a-10-4",
       "name": "インファーナルシミター",
       "slot": "weapon",
+      "weapon_type": "刀",
       "level": 300,
       "characters": [
        "ルシアン",
@@ -22926,6 +23233,7 @@
       "id": "66663a-10-13",
       "name": "アクィルスシミター",
       "slot": "weapon",
+      "weapon_type": "刀",
       "level": 300,
       "characters": [
        "ルシアン",
@@ -22956,6 +23264,7 @@
       "id": "6a818e-10-4",
       "name": "インファーナルウィップ",
       "slot": "weapon",
+      "weapon_type": "鞭",
       "level": 300,
       "characters": [
        "ミラ"
@@ -22983,6 +23292,7 @@
       "id": "6a818e-10-10",
       "name": "アクィルスウィップ",
       "slot": "weapon",
+      "weapon_type": "鞭",
       "level": 300,
       "characters": [
        "ミラ"
@@ -23010,6 +23320,7 @@
       "id": "6fd944-9-4",
       "name": "インファーナルハンドベル",
       "slot": "weapon",
+      "weapon_type": "ハンドベル",
       "level": 300,
       "characters": [
        "アナイス"
@@ -23037,6 +23348,7 @@
       "id": "6fd944-9-10",
       "name": "アクィルスハンドベル",
       "slot": "weapon",
+      "weapon_type": "ハンドベル",
       "level": 300,
       "characters": [
        "アナイス"
@@ -23180,6 +23492,7 @@
       "id": "821926-5-4",
       "name": "インファーナルトーテム",
       "slot": "weapon",
+      "weapon_type": "トーテム",
       "level": 300,
       "characters": [
        "ロアミニ"
@@ -23207,6 +23520,7 @@
       "id": "821926-5-10",
       "name": "アクィルストーテム",
       "slot": "weapon",
+      "weapon_type": "トーテム",
       "level": 300,
       "characters": [
        "ロアミニ"
@@ -23288,6 +23602,7 @@
       "id": "9649fd-9-4",
       "name": "インファーナルスモールソード",
       "slot": "weapon",
+      "weapon_type": "スモールソード",
       "level": 300,
       "characters": [
        "ジョシュア"
@@ -23315,6 +23630,7 @@
       "id": "9649fd-9-10",
       "name": "アクィルススモールソード",
       "slot": "weapon",
+      "weapon_type": "スモールソード",
       "level": 300,
       "characters": [
        "ジョシュア"
@@ -23474,6 +23790,7 @@
       "id": "a1c6b7-10-4",
       "name": "インファーナルナイフ",
       "slot": "weapon",
+      "weapon_type": "短刀",
       "level": 300,
       "characters": [
        "ナヤトレイ"
@@ -23501,6 +23818,7 @@
       "id": "a1c6b7-10-13",
       "name": "アクィルスナイフ",
       "slot": "weapon",
+      "weapon_type": "短刀",
       "level": 300,
       "characters": [
        "ナヤトレイ"
@@ -23528,6 +23846,7 @@
       "id": "adae6b-9-4",
       "name": "インファーナルクロー",
       "slot": "weapon",
+      "weapon_type": "クロー",
       "level": 300,
       "characters": [
        "イサック"
@@ -23555,6 +23874,7 @@
       "id": "adae6b-9-10",
       "name": "アクィルスクロー",
       "slot": "weapon",
+      "weapon_type": "クロー",
       "level": 300,
       "characters": [
        "イサック"
@@ -23582,6 +23902,7 @@
       "id": "b24eaf-10-4",
       "name": "インファーナルレイピア",
       "slot": "weapon",
+      "weapon_type": "細剣",
       "level": 300,
       "characters": [
        "ルシアン",
@@ -23610,6 +23931,7 @@
       "id": "b24eaf-10-10",
       "name": "アクィルスレイピア",
       "slot": "weapon",
+      "weapon_type": "細剣",
       "level": 300,
       "characters": [
        "ルシアン",
@@ -23756,6 +24078,7 @@
       "id": "c39c77-3-4",
       "name": "インファーナルソードシェイプ",
       "slot": "weapon",
+      "weapon_type": "ソードシェイプ",
       "level": 300,
       "characters": [
        "イェフネン"
@@ -23783,6 +24106,7 @@
       "id": "c39c77-3-10",
       "name": "アクィルスソードシェイプ",
       "slot": "weapon",
+      "weapon_type": "ソードシェイプ",
       "level": 300,
       "characters": [
        "イェフネン"
@@ -23810,6 +24134,7 @@
       "id": "c8ad25-10-4",
       "name": "インファーナルロッド",
       "slot": "weapon",
+      "weapon_type": "聖杖",
       "level": 300,
       "characters": [
        "ティチエル"
@@ -23837,6 +24162,7 @@
       "id": "c8ad25-10-13",
       "name": "アクィルスロッド",
       "slot": "weapon",
+      "weapon_type": "聖杖",
       "level": 300,
       "characters": [
        "ティチエル"
@@ -23864,6 +24190,7 @@
       "id": "ca2824-10-4",
       "name": "インファーナルフレイル",
       "slot": "weapon",
+      "weapon_type": "連接棍",
       "level": 300,
       "characters": [
        "ミラ"
@@ -23891,6 +24218,7 @@
       "id": "ca2824-10-10",
       "name": "アクィルスフレイル",
       "slot": "weapon",
+      "weapon_type": "連接棍",
       "level": 300,
       "characters": [
        "ミラ"
@@ -23918,6 +24246,7 @@
       "id": "cc935a-7-4",
       "name": "インファーナルグラディウス",
       "slot": "weapon",
+      "weapon_type": "物理双剣",
       "level": 300,
       "characters": [
        "イソレット"
@@ -23945,6 +24274,7 @@
       "id": "cc935a-7-13",
       "name": "アクィルスグラディウス",
       "slot": "weapon",
+      "weapon_type": "物理双剣",
       "level": 300,
       "characters": [
        "イソレット"
@@ -23972,6 +24302,7 @@
       "id": "cd2d45-10-4",
       "name": "インファーナルアックス",
       "slot": "weapon",
+      "weapon_type": "斧",
       "level": 300,
       "characters": [
        "ナヤトレイ"
@@ -23999,6 +24330,7 @@
       "id": "cd2d45-10-10",
       "name": "アクィルスアックス",
       "slot": "weapon",
+      "weapon_type": "斧",
       "level": 300,
       "characters": [
        "ナヤトレイ"
@@ -24202,6 +24534,7 @@
       "id": "de693c-9-4",
       "name": "インファーナルマナピストル",
       "slot": "weapon",
+      "weapon_type": "魔法銃",
       "level": 300,
       "characters": [
        "ランジエ"
@@ -24229,6 +24562,7 @@
       "id": "de693c-9-10",
       "name": "アクィルスマナピストル",
       "slot": "weapon",
+      "weapon_type": "魔法銃",
       "level": 300,
       "characters": [
        "ランジエ"
@@ -24368,6 +24702,7 @@
       "id": "f060e1-10-4",
       "name": "インファーナルブレイド",
       "slot": "weapon",
+      "weapon_type": "大剣",
       "level": 300,
       "characters": [
        "ボリス",
@@ -24396,6 +24731,7 @@
       "id": "f060e1-10-13",
       "name": "アクィルスブレイド",
       "slot": "weapon",
+      "weapon_type": "大剣",
       "level": 300,
       "characters": [
        "ボリス",
@@ -24424,6 +24760,7 @@
       "id": "f72e3d-9-4",
       "name": "インファーナルワンド",
       "slot": "weapon",
+      "weapon_type": "ワンド",
       "level": 300,
       "characters": [
        "ジョシュア"
@@ -24451,6 +24788,7 @@
       "id": "f72e3d-9-10",
       "name": "アクィルスワンド",
       "slot": "weapon",
+      "weapon_type": "ワンド",
       "level": 300,
       "characters": [
        "ジョシュア"
@@ -24564,7 +24902,7 @@
      "original_region": "jp",
      "input": "data",
      "path": "calc/parameters/skill-stats.json",
-     "sha256": "0efaf85d9790527dcdca192cfe68c2e7f03e0962f168b4c7ccd7a8bb68aaba43",
+     "sha256": "646e7c0a6ca5f9720dff4ad98a15caa2309517a0329e4595bb5347b92cf059f3",
      "url": "https://talewiki.com/",
      "snapshot": "2026-12-25"
     }
@@ -24578,7 +24916,7 @@
    "blocked_reasons": [],
    "values": {
     "type": "skill_stats_table",
-    "coverage": "キャラクター別スキルページ19件の「スキル性能一覧」表（2026-11-04取得のクロール原文、表対応バージョン2026/1/28、一部2025-10-29）から抽出した攻撃スキル398件（表内401行中99.3%）。値は表のSLv時点（SLv10が309件、通常攻撃SLv1が82件、その他7件）で、レベル別値ではない。スキル詳細側のレベル別表は旧値のため混ぜない。総攻撃力＝威力×段数×クリティカル倍率の検算で不一致の8件は正データに残すがプリセット・チャット引き当てには使わない。持続型・分散型等の注記付き55件は段数の意味が通常と違う可能性がある。",
+    "coverage": "キャラクター別スキルページ19件の「スキル性能一覧」表（2026-11-04取得のクロール原文、表対応バージョン2026/1/28、一部2025-10-29）から抽出した攻撃スキル398件（表内401行中99.3%）。値は表のSLv時点（SLv10が309件、通常攻撃SLv1が82件、その他7件）で、レベル別値ではない。スキル詳細側のレベル別表は旧値のため混ぜない。総攻撃力＝威力×段数×クリティカル倍率の検算で不一致の4件は正データに残すがプリセット・チャット引き当てには使わない。持続型・分散型等の注記付き55件は段数の意味が通常と違う可能性がある。",
     "skills": [
      {
       "character": "ルシアン",
@@ -24850,7 +25188,7 @@
       "critical_multiplier": "2.93",
       "parse_status": "variant",
       "total_check": "mismatch",
-      "notes": "総攻撃力と不一致: 584%x5x2.93=8555.6% に対し表は6844.48%",
+      "notes": "総攻撃力と不一致: 584%x5x2.93=8555.6% に対し表は6844.48%。威力584%は日本版公式2024-08-28バランシング告知（no=153523）と一致し、総攻撃力欄に0.8倍の旧計算が残った疑いがある（2026-12-29確認）。",
       "source": {
        "url": "https://talewiki.com/?Skill/%A5%EB%A5%B7%A5%A2%A5%F3",
        "archive_file": "1f0f55abd0359a148e9e6603.utf8.html",
@@ -26558,18 +26896,19 @@
       "name": "(瞬撃)",
       "dependency": "HACK",
       "skill_level": 10,
-      "power_percent": "520",
+      "power_percent": "530",
       "hit_count": 10,
       "critical_multiplier": "2.5",
       "parse_status": "variant",
-      "total_check": "mismatch",
+      "total_check": "ok",
       "display_name": "極・連(瞬撃)",
-      "notes": "総攻撃力と不一致: 520%x10x2.5=13000% に対し表は13250%",
+      "notes": "威力は日本版公式2026-01-28アップデート告知（no=154924）のコンボスキル仕様表で530・Cri250%と明記され、総攻撃力とも一致する。Wiki表の520%は転記ミスとして公式値に置き換えた（2026-12-29確認）。",
       "source": {
        "url": "https://talewiki.com/?Skill/%A5%DE%A5%AD%A5%B7%A5%DF%A5%F3",
        "archive_file": "97ecb2008f9d4ac8bba8471f.utf8.html",
        "sha256": "f162a02cd62d79dc62c90b200b12a693caef10352b67d6b86e062b90d6b89232",
-       "table_version": "2026/1/28"
+       "table_version": "2026/1/28",
+       "official_url": "https://talesweaver.nexon.co.jp/notice/newest.aspx?no=154924"
       }
      },
      {
@@ -26578,18 +26917,19 @@
       "name": "(連撃)",
       "dependency": "HACK",
       "skill_level": 10,
-      "power_percent": "520",
+      "power_percent": "530",
       "hit_count": 12,
       "critical_multiplier": "2.5",
       "parse_status": "variant",
-      "total_check": "mismatch",
+      "total_check": "ok",
       "display_name": "極・連(連撃)",
-      "notes": "総攻撃力と不一致: 520%x12x2.5=15600% に対し表は15900%",
+      "notes": "威力は日本版公式2026-01-28アップデート告知（no=154924）のコンボスキル仕様表で530・Cri250%と明記され、総攻撃力とも一致する。Wiki表の520%は転記ミスとして公式値に置き換えた（2026-12-29確認）。",
       "source": {
        "url": "https://talewiki.com/?Skill/%A5%DE%A5%AD%A5%B7%A5%DF%A5%F3",
        "archive_file": "97ecb2008f9d4ac8bba8471f.utf8.html",
        "sha256": "f162a02cd62d79dc62c90b200b12a693caef10352b67d6b86e062b90d6b89232",
-       "table_version": "2026/1/28"
+       "table_version": "2026/1/28",
+       "official_url": "https://talesweaver.nexon.co.jp/notice/newest.aspx?no=154924"
       }
      },
      {
@@ -26855,13 +27195,14 @@
       "hit_count": 10,
       "critical_multiplier": "2.5",
       "parse_status": "variant",
-      "total_check": "mismatch",
-      "notes": "総攻撃力と不一致: 560%x10x2.5=14000% に対し表は13750%",
+      "total_check": "ok",
+      "notes": "威力560・Cri250%・10打は日本版公式2025-10-29アップデート告知（no=154871）のスキル構造変更表と一致する。Wiki表の総攻撃力13750%は旧威力550%時点の計算残りで、正しい総攻撃力は14000%（2026-12-29確認）。",
       "source": {
        "url": "https://talewiki.com/?Skill/%A5%CA%A5%E4%A5%C8%A5%EC%A5%A4",
        "archive_file": "073619bcdd6d89f123906d80.utf8.html",
        "sha256": "7a27ae9f5d673450acf2c44566838da3b4dde30fc89f5f15fd80e3f10774a918",
-       "table_version": "2026/1/28"
+       "table_version": "2026/1/28",
+       "official_url": "https://talesweaver.nexon.co.jp/notice/update.aspx?no=154871"
       }
      },
      {
@@ -27035,17 +27376,18 @@
       "name": "極・手裏剣打ち",
       "dependency": "STAB+HACK",
       "skill_level": 10,
-      "power_percent": "526",
+      "power_percent": "590",
       "hit_count": 4,
       "critical_multiplier": "2.8",
       "parse_status": "variant",
-      "total_check": "mismatch",
-      "notes": "総攻撃力と不一致: 526%x4x2.8=5891.2% に対し表は6608%",
+      "total_check": "ok",
+      "notes": "威力は日本版公式2025-10-29アップデート告知（no=154871）のスキル構造変更表で590・Cri280%・4打と明記され、総攻撃力6608%（590x4x2.8）とも一致する。Wiki表の526%は旧値の転記残りとして公式値に置き換えた（2026-12-29確認）。",
       "source": {
        "url": "https://talewiki.com/?Skill/%A5%CA%A5%E4%A5%C8%A5%EC%A5%A4",
        "archive_file": "073619bcdd6d89f123906d80.utf8.html",
        "sha256": "7a27ae9f5d673450acf2c44566838da3b4dde30fc89f5f15fd80e3f10774a918",
-       "table_version": "2026/1/28"
+       "table_version": "2026/1/28",
+       "official_url": "https://talesweaver.nexon.co.jp/notice/update.aspx?no=154871"
       }
      },
      {
@@ -31844,7 +32186,7 @@
      "original_region": "jp",
      "input": "data",
      "path": "calc/parameters/monster-agi.json",
-     "sha256": "11883a953ddc494abc55ac904b1b90666acfb9f8a2ec022614ad01bff5082807",
+     "sha256": "524ec27581b1ab22e03ceb2f1f150de72eba05f9c4df5262d76b11ada141c070",
      "url": "https://talewiki.com/",
      "snapshot": "2026-12-25"
     }
@@ -31858,12 +32200,12 @@
    "blocked_reasons": [],
    "values": {
     "type": "monster_agi",
-    "coverage": "日本版Wiki「狩り場情報一覧」とMonster個別ページ（2026-11-04取得のクロール原文）から抽出した235件。AGI合計（素AGI＋固定値）が確定しているのは34件で、残りは素AGIのみ・固定値不明のため合計を推測しない。モンスター個別ページ1172件中、Status欄があるのは151件、素AGIが取れるのは113件。狩り場情報一覧の行は個体名ではなくコンテンツ・敵種別単位のものを含む。同名はcontext（難易度・出現場所）で区別する。約・推定値はagi_approxで区別する。",
+    "coverage": "日本版Wiki「狩り場情報一覧」とMonster個別ページ（2026-11-04取得のクロール原文）から抽出した235件。AGI合計（素AGI＋固定値）が確定しているのは34件で、残りは素AGIのみ・固定値不明のため合計を推測しない。収録のうち狩り場情報一覧由来は29件で全て合計あり、個別ページ由来は206件（合計確定5件、素AGIのみ201件）。狩り場情報一覧にはAGI合計が?の未収録行が108行ある。狩り場情報一覧の行は個体名ではなくコンテンツ・敵種別単位のものを含む。同名はcontext（難易度・出現場所）で区別する。約・推定値はagi_approxで区別する。",
     "formula": {
      "monster_evasion_p": "floor(15 + AGI合計 × 1.2)",
      "required_hit_p": "回避P + 100",
      "source": "日本版Wiki「狩り場情報一覧」「計算式まとめ」（2026-11-04取得）",
-     "note": "命中値（最終DEX＋命中補正合計）は命中Pそのものではないため、必中命中Pとの不足判定は含めない。最小命中率・最小回避率の影響は原文でも未解明。"
+     "note": "命中値（最終DEX＋命中補正合計）だけでは命中Pに換算できず、スキル命中・依存タイプと依存ステータス・命中P比率・ランダムオプションが別途必要。命中規則側で必中命中Pとの不足分を出す。最小命中率・最小回避率の影響は原文でも未解明。"
     },
     "monsters": [
      {
@@ -34936,7 +35278,7 @@
      "original_region": "jp",
      "input": "data",
      "path": "calc/parameters/monster-agi.json",
-     "sha256": "11883a953ddc494abc55ac904b1b90666acfb9f8a2ec022614ad01bff5082807",
+     "sha256": "524ec27581b1ab22e03ceb2f1f150de72eba05f9c4df5262d76b11ada141c070",
      "url": "https://talewiki.com/",
      "snapshot": "2026-12-25"
     }
@@ -34950,12 +35292,12 @@
    "blocked_reasons": [],
    "values": {
     "type": "monster_agi",
-    "coverage": "日本版Wiki「狩り場情報一覧」とMonster個別ページ（2026-11-04取得のクロール原文）から抽出した235件。AGI合計（素AGI＋固定値）が確定しているのは34件で、残りは素AGIのみ・固定値不明のため合計を推測しない。モンスター個別ページ1172件中、Status欄があるのは151件、素AGIが取れるのは113件。狩り場情報一覧の行は個体名ではなくコンテンツ・敵種別単位のものを含む。同名はcontext（難易度・出現場所）で区別する。約・推定値はagi_approxで区別する。",
+    "coverage": "日本版Wiki「狩り場情報一覧」とMonster個別ページ（2026-11-04取得のクロール原文）から抽出した235件。AGI合計（素AGI＋固定値）が確定しているのは34件で、残りは素AGIのみ・固定値不明のため合計を推測しない。収録のうち狩り場情報一覧由来は29件で全て合計あり、個別ページ由来は206件（合計確定5件、素AGIのみ201件）。狩り場情報一覧にはAGI合計が?の未収録行が108行ある。狩り場情報一覧の行は個体名ではなくコンテンツ・敵種別単位のものを含む。同名はcontext（難易度・出現場所）で区別する。約・推定値はagi_approxで区別する。",
     "formula": {
      "monster_evasion_p": "floor(15 + AGI合計 × 1.2)",
      "required_hit_p": "回避P + 100",
      "source": "日本版Wiki「狩り場情報一覧」「計算式まとめ」（2026-11-04取得）",
-     "note": "命中値（最終DEX＋命中補正合計）は命中Pそのものではないため、必中命中Pとの不足判定は含めない。最小命中率・最小回避率の影響は原文でも未解明。"
+     "note": "命中値（最終DEX＋命中補正合計）だけでは命中Pに換算できず、スキル命中・依存タイプと依存ステータス・命中P比率・ランダムオプションが別途必要。命中規則側で必中命中Pとの不足分を出す。最小命中率・最小回避率の影響は原文でも未解明。"
     },
     "monsters": [
      {

@@ -26,7 +26,10 @@ class EncryptProbabilityTest(unittest.TestCase):
         self.assertIn(['エタインクリ','0以降','1%'], rows)
         self.assertTrue(any('20回成功' in i.get('text','') for i in items))
         self.assertTrue(any('エタレベル' in i.get('text','') for i in items))
-        self.assertEqual(len(rows),15)
+        # Header + bianu 13 + eta 1 + the four legacy modes.
+        self.assertIn(['ロードのインクリ','0以降','21%'], rows)
+        self.assertIn(['王室のインクリ','0以降','36%'], rows)
+        self.assertEqual(len(rows),19)
 
     def test_stage_updates_both_consumers_and_is_idempotent(self):
         with tempfile.TemporaryDirectory() as tmp:

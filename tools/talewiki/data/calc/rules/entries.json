@@ -1317,6 +1317,10 @@
     {
      "type": "external",
      "ref": "https://talesdb.xyz/simulator/encrypt/"
+    },
+    {
+     "type": "external",
+     "ref": "http://talesweaver.nexon.co.jp/notice/update.aspx?no=154901&p=3"
     }
    ],
    "chat": "eligible_after_engine",
@@ -1998,6 +2002,10 @@
     {
      "type": "external",
      "ref": "https://talesdb.xyz/calculator/eta/"
+    },
+    {
+     "type": "external",
+     "ref": "https://talesweaver.nexon.co.jp/notice/notice.aspx?no=151785"
     }
    ],
    "chat": "eligible_after_engine",
@@ -3742,6 +3750,10 @@
     {
      "type": "external",
      "ref": "https://talesdb.xyz/simulator/core/"
+    },
+    {
+     "type": "external",
+     "ref": "https://talesweaver.nexon.co.jp/notice/update.aspx?no=155031"
     }
    ],
    "chat": "eligible_after_engine",
@@ -4287,6 +4299,10 @@
     {
      "type": "external",
      "ref": "https://talesdb.xyz/simulator/enhance/"
+    },
+    {
+     "type": "external",
+     "ref": "https://talesweaver.nexon.co.jp/notice/notice.aspx?no=148884"
     }
    ],
    "chat": "eligible_after_engine",
@@ -4494,6 +4510,10 @@
     {
      "type": "external",
      "ref": "https://talesdb.xyz/simulator/siena/"
+    },
+    {
+     "type": "external",
+     "ref": "http://talesweaver.nexon.co.jp/notice/notice.aspx?no=154810&p=5"
     }
    ],
    "chat": "eligible_after_engine",
@@ -5262,7 +5282,7 @@
    ],
    "status": "ready",
    "blocked_reasons": [],
-   "confidence": "multi",
+   "confidence": "inferred",
    "assumption": false,
    "scope": "狙う能力値（武器/盾6種・その他部位12種）と値を指定すると、1スロットあたりの出現確率、対象スロットのいずれかに出る確率、期待試行回数と費用を出す。ロックしていない全スロットが選び直されるため、種類も変わり得る。帯内の値は等確率とする。",
    "source": [
