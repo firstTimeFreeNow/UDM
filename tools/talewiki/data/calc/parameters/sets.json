@@ -794,7 +794,7 @@
      "original_region": "jp",
      "input": "data",
      "path": "context/causal-events-data.json",
-     "sha256": "317d72908f42d6d42c9be68d522b4d0ecee14aa2417351e43226d7491443cc2a",
+     "sha256": "a451efc2910e13f9e349593c7e4246d6b9220f65277038d1d31344bcc0a00709",
      "url": null,
      "snapshot": "2026-12-22"
     }
@@ -6150,7 +6150,7 @@
      "original_region": "jp",
      "input": "data",
      "path": "calc/parameters/equipment-master.json",
-     "sha256": "a406958f6870de22f0355a8803b9b0bdb14e999cc29eded2fa9d30ccc76a5120",
+     "sha256": "b609647cfe084990407b7f02ae1af91234a682f05894429f2df006cdd8e0bf78",
      "url": "https://talewiki.com/",
      "snapshot": "2026-12-25"
     }
@@ -25364,7 +25364,7 @@
      "original_region": "jp",
      "input": "data",
      "path": "calc/parameters/skill-stats.json",
-     "sha256": "646e7c0a6ca5f9720dff4ad98a15caa2309517a0329e4595bb5347b92cf059f3",
+     "sha256": "1b5d12e4846771b5efbeaef3a3d851b6546b759552933ed588e4f19b309c51dc",
      "url": "https://talewiki.com/",
      "snapshot": "2026-12-25"
     }
@@ -33046,7 +33046,7 @@
      "original_region": "jp",
      "input": "data",
      "path": "calc/parameters/monster-agi.json",
-     "sha256": "524ec27581b1ab22e03ceb2f1f150de72eba05f9c4df5262d76b11ada141c070",
+     "sha256": "6709a87afa7830e2f2f27e7eb214fb50907e71879d5d9cdba69f539ba44fcab5",
      "url": "https://talewiki.com/",
      "snapshot": "2026-12-25"
     }
@@ -36329,7 +36329,7 @@
      "original_region": "jp",
      "input": "data",
      "path": "calc/parameters/monster-agi.json",
-     "sha256": "524ec27581b1ab22e03ceb2f1f150de72eba05f9c4df5262d76b11ada141c070",
+     "sha256": "6709a87afa7830e2f2f27e7eb214fb50907e71879d5d9cdba69f539ba44fcab5",
      "url": "https://talewiki.com/",
      "snapshot": "2026-12-25"
     }

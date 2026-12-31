@@ -229,6 +229,23 @@ class CalcParametersTest(unittest.TestCase):
         self.assertEqual(groups[1]["transitions"][0]["from"], {"evolution": 3, "enhancement": 0})
         self.assertNotIn("stage", groups[1])
 
+    def test_committed_data_sources_match_pins_and_values(self):
+        checked = 0
+        for spec in self.original["parameter_sets"]:
+            for source in spec["source"]:
+                if source.get("input") != "data":
+                    continue
+                with self.subTest(id=spec["id"], path=source["path"]):
+                    # Read actual Git inputs, not the mocked extractor used by
+                    # catalog-shape tests. Metadata-only edits also change pins.
+                    parameters.source_text(source, DATA, self.root)
+                    checked += 1
+            if spec["source"][0].get("input") == "data":
+                with self.subTest(id=spec["id"], values=True):
+                    self.assertEqual(parameters.extract_values(spec, DATA, self.root),
+                                     spec["values"])
+        self.assertGreater(checked, 0)
+
     def test_source_hash_mismatch_and_path_escape_fail(self):
         file = self.data / "source.json"
         file.write_text("{}")
