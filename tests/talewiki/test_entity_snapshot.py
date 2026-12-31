@@ -74,6 +74,68 @@ class EntitySnapshotTest(unittest.TestCase):
                             for r in records["relations.jsonl"]))
         self.assertFalse(any(f["predicate"] == "removedOldNotes" for f in records["facts.jsonl"]))
 
+    def test_materialized_aggregates_keep_images_and_content_once(self):
+        from entity_input_adapters import aggregate_document
+        for kind, field in (("quest", "quests"), ("recipe", "recipes")):
+            item = {"id": kind + ":one", "name": kind, "file": "one.html",
+                    "steps": ["NPCへ話しかける"], "effect": "HP回復",
+                    "materials": [{"name": "素材", "quantity": 3}]}
+            self.write(f"{kind}/{field}.json", {field: [item]})
+            document = aggregate_document(item, kind)
+            document["entity"]["attributes"] = {"image": f"images/{kind}.png"}
+            self.write(f"{kind}/one.json", document)
+            self.view(f"{kind}/one.html", kind)
+        first, records = self.build("first")
+        self.assertEqual(len(records["entities.jsonl"]), 2)
+        for entity in records["entities.jsonl"]:
+            kind = entity["type"]
+            self.assertEqual(entity["attributes"]["image"], f"images/{kind}.png")
+            self.assertEqual(entity["stable_key"], f"{kind}:{kind}")
+        body = json.dumps(records["views.jsonl"], ensure_ascii=False)
+        for value in ("NPCへ話しかける", "HP回復", "素材"):
+            self.assertIn(value, body)
+        second, _ = self.build("second")
+        self.assertEqual(snapshot_fingerprint(first), snapshot_fingerprint(second))
+
+    def test_materialized_aggregate_identity_mismatch_is_rejected(self):
+        for kind, field in (("quest", "quests"), ("recipe", "recipes")):
+            with self.subTest(kind=kind):
+                self.write(f"{kind}/{field}.json", {field: [
+                    {"id": kind + ":one", "name": kind, "file": "one.html"}]})
+                self.write(f"{kind}/one.json", {"entity": {
+                    "id": kind + ":other", "name": kind, "type": kind}})
+                with self.assertRaisesRegex(ValueError, "materialized.*identity"):
+                    direct.load_input(self.views)
+                (self.views / kind / f"{field}.json").unlink()
+                (self.views / kind / "one.json").unlink()
+
+    def test_duplicate_aggregate_records_are_rejected(self):
+        item = {"id": "quest:one", "name": "quest", "file": "one.html"}
+        self.write("quest/quests.json", {"quests": [item, item]})
+        self.write("quest/one.json", {"entity": {
+            "id": "quest:one", "name": "quest", "type": "quest"}})
+        with self.assertRaisesRegex(ValueError, "duplicate"):
+            self.build()
+
+    def test_relation_conditions_keep_text_and_structured_values(self):
+        for index, (conditions, expected) in enumerate((
+                ("累積2回まで、テイルズID帰属",
+                 {"note": "累積2回まで、テイルズID帰属", "role": "exchange"}),
+                ({"limit": 2, "note": "条件の注記"},
+                 {"limit": 2, "note": "条件の注記", "role": "exchange"}))):
+            with self.subTest(conditions=conditions):
+                self.write("item/target.json", {"entity": {
+                    "id": "item:target", "type": "item", "name": "交換先"}})
+                relation = {"to": "item:target", "kind": "exchanges", "quantity": 204,
+                            "conditions": conditions, "role": "exchange", "note": "補足"}
+                self.write("item/source.json", {"entity": {
+                    "id": "item:source", "type": "item", "name": "交換元"},
+                    "relations": [relation]})
+                _, records = self.build(f"conditions-{index}")
+                actual = next(r for r in records["relations.jsonl"] if r["kind"] == "exchanges")
+                self.assertEqual(actual["conditions"], expected)
+                self.assertEqual(actual["quantity"], 204)
+
     def test_parent_license_json_keeps_learning_steps_and_tables(self):
         self.write("../chogo-skill.json", {"entity": {"id": "skill:chogo", "type": "skill",
                    "name": "調合スキル", "summary": "最大Lv6", "sources": [{"name": "調合の出典"}]},

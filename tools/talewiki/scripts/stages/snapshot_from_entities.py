@@ -499,6 +499,7 @@ def load_input(entities_dir):
         [], [], [], [], []
     from entity_input_adapters import (LICENSE_STEMS, aggregate_document,
                                        license_document, view_routes)
+    aggregate_paths = set()
     paths = sorted(entities_dir.rglob("*.json"))
     if entities_dir.name == "views":
         paths += [entities_dir.parent / f"{stem}-skill.json"
@@ -525,6 +526,20 @@ def load_input(entities_dir):
                         or not filename.endswith(".html"):
                     raise ValueError(f"{relpath}: invalid view filename {filename!r}")
                 entity_path = path.parent / Path(filename).with_suffix(".json")
+                if entity_path in aggregate_paths:
+                    raise ValueError(f"{relpath}: duplicate aggregate path {filename!r}")
+                aggregate_paths.add(entity_path)
+                if entity_path.is_file():
+                    # Parameter/image projection materializes this adapter's
+                    # document at the same path. Read it through the normal
+                    # branch once, retaining its sections and attributes.
+                    materialized = json.loads(entity_path.read_text(encoding="utf-8"))
+                    if not _is_entity_doc(materialized) \
+                            or materialized["entity"].get("id") != item["id"] \
+                            or materialized["entity"].get("type") != kind:
+                        raise ValueError(
+                            f"{relpath}: materialized document identity mismatch: {filename!r}")
+                    continue
                 docs.append(EntityDoc(aggregate_document(item, kind), entity_path,
                                       entity_path.relative_to(entities_dir).as_posix()))
             continue
@@ -1136,7 +1151,9 @@ def relations_for(items, default_doc, resolver, registry, report):
             kind = "related"
         else:
             kind = kind.replace("-", "_")
-        conditions = dict(item.get("conditions") or {})
+        raw_conditions = item.get("conditions") or {}
+        conditions = ({"note": raw_conditions} if isinstance(raw_conditions, str)
+                      else dict(raw_conditions))
         for key in ("role", "note", "basis", "file", "evidence"):
             if item.get(key) and key not in conditions:
                 conditions[key] = item[key]
