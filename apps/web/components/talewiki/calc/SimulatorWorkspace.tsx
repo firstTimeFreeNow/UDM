@@ -43,6 +43,127 @@ const KIND_LABELS: Record<SimulatorRule["kind"], string> = {
   other: "その他",
 };
 
+function formatBinValue(value: number): string {
+  return Number.isInteger(value) ? value.toLocaleString() : value.toFixed(2);
+}
+
+/** Repeated-sample summary: sample statistics beside the analytic values,
+ * plus the sample histogram as a table with CSS bars. */
+function RepetitionsResult({ result, expectedDamage }: { result: RandomTrialResult; expectedDamage?: unknown }) {
+  const weapon = result.kind === "weapon";
+  const unit = weapon ? "ダメージ" : "回";
+  const theoretical = result.theoretical;
+  const rows: { label: string; sample: string; analytic: string }[] = [
+    {
+      label: weapon ? "平均ダメージ" : "平均試行回数",
+      sample: result.sample_mean != null ? `${result.sample_mean}${unit}` : "—",
+      analytic: weapon
+        ? expectedDamage != null ? `${formatOutputValue(expectedDamage)}${unit}` : "—"
+        : theoretical.expected_trials ? `${formatOutputValue(theoretical.expected_trials)}${unit}` : "—",
+    },
+    {
+      label: "標準偏差",
+      sample: result.sample_stddev != null ? `${result.sample_stddev}${unit}` : "—",
+      analytic: (weapon ? theoretical.damage_stddev : theoretical.trials_stddev)
+        ? `${formatOutputValue(weapon ? theoretical.damage_stddev : theoretical.trials_stddev)}${unit}`
+        : "—",
+    },
+    ...([50, 90, 99] as const).map((percent) => {
+      const sample = result[`sample_for_${percent}` as const];
+      const analytic = weapon
+        ? theoretical[`damage_for_${percent}` as const]
+        : theoretical[`trials_for_${percent}` as const];
+      return {
+        label: `${percent}%点`,
+        sample: sample != null ? `${sample.toLocaleString()}${unit}` : "—",
+        analytic: analytic ? `${formatOutputValue(analytic)}${unit}` : "—",
+      };
+    }),
+  ];
+  const histogram = result.histogram ?? [];
+  const maxCount = Math.max(1, ...histogram.map((bin) => bin.count));
+  return (
+    <div>
+      <h4>繰り返し実行の結果</h4>
+      <dl>
+        <div>
+          <dt>標本数</dt>
+          <dd>{(result.sample_count ?? 0).toLocaleString()}件</dd>
+        </div>
+        <div>
+          <dt>総抽選回数（指定）</dt>
+          <dd>{result.requested_trials.toLocaleString()}回</dd>
+        </div>
+        <div>
+          <dt>種</dt>
+          <dd>{result.seed}</dd>
+        </div>
+      </dl>
+      {result.low_sample ? (
+        <p className={styles.notice} role="status">
+          標本数が100件未満のため、標本の平均・標準偏差・分位点は目安です。総抽選回数を増やすと安定します。
+        </p>
+      ) : null}
+      <table className={styles.statsTable}>
+        <thead>
+          <tr>
+            <th scope="col">指標</th>
+            <th scope="col">標本</th>
+            <th scope="col">解析値</th>
+          </tr>
+        </thead>
+        <tbody>
+          {rows.map((row) => (
+            <tr key={row.label}>
+              <th scope="row">{row.label}</th>
+              <td>{row.sample}</td>
+              <td>{row.analytic}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+      {theoretical.probability ? (
+        <p className={styles.meta}>1回あたりの成功確率（解析値）：{theoretical.probability}</p>
+      ) : null}
+      {theoretical.stage_probabilities?.length ? (
+        <p className={styles.meta}>各段階の成功確率（解析値）：{theoretical.stage_probabilities.join("、")}</p>
+      ) : null}
+      {histogram.length ? (
+        <>
+          <h4>標本の分布</h4>
+          <table className={styles.statsTable}>
+            <thead>
+              <tr>
+                <th scope="col">範囲（{unit}）</th>
+                <th scope="col">件数</th>
+                <th scope="col" aria-label="割合" />
+              </tr>
+            </thead>
+            <tbody>
+              {histogram.map((bin, index) => (
+                <tr key={index}>
+                  <th scope="row">
+                    {formatBinValue(bin.from)}〜{formatBinValue(bin.to)}
+                  </th>
+                  <td>{bin.count.toLocaleString()}</td>
+                  <td className={styles.histogramCell}>
+                    <span
+                      className={styles.histogramBar}
+                      style={{ width: `${(bin.count / maxCount) * 100}%` }}
+                    />
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </>
+      ) : (
+        <p className={styles.meta}>総抽選回数の範囲では標本が完了しませんでした。</p>
+      )}
+    </div>
+  );
+}
+
 export default function SimulatorWorkspace() {
   const [state, setState] = useState<LoadState>({ kind: "loading" });
   const [selectedId, setSelectedId] = useState<string | null>(null);
@@ -53,6 +174,7 @@ export default function SimulatorWorkspace() {
   const [equipmentSlot, setEquipmentSlot] = useState("");
   const [equipmentLevel, setEquipmentLevel] = useState("");
   const [trialCount, setTrialCount] = useState("1000");
+  const [trialMode, setTrialMode] = useState<"single" | "repetitions">("single");
   const [trialSeed, setTrialSeed] = useState("1");
   const [trialResult, setTrialResult] = useState<RandomTrialResult | null>(null);
   const [trialError, setTrialError] = useState("");
@@ -165,13 +287,11 @@ export default function SimulatorWorkspace() {
       equipmentSlot && equipmentLevel
         ? { slot: equipmentSlot, level: Number(equipmentLevel) }
         : undefined;
+    const options = { surface: "simulator" as const, trials, seed, equipment };
     setTrialResult(
-      state.calculate.runRandomTrials(rule.id, coerced.values, {
-        surface: "simulator",
-        trials,
-        seed,
-        equipment,
-      }),
+      trialMode === "repetitions"
+        ? state.calculate.runRandomTrialsRepeated(rule.id, coerced.values, options)
+        : state.calculate.runRandomTrials(rule.id, coerced.values, options),
     );
   }
 
@@ -537,7 +657,22 @@ export default function SimulatorWorkspace() {
                     }}
                   >
                     <label className={styles.field}>
-                      <span>試行回数（1〜{SIMULATOR_RANDOM_TRIAL_LIMIT.toLocaleString()}回） ※必須</span>
+                      <span>実行方式</span>
+                      <select
+                        value={trialMode}
+                        onChange={(event) => { setTrialResult(null); setTrialMode(event.target.value as "single" | "repetitions"); }}
+                      >
+                        <option value="single">1回実行</option>
+                        <option value="repetitions">繰り返し実行（標本統計）</option>
+                      </select>
+                    </label>
+                    {trialMode === "repetitions" ? (
+                      <p className={styles.meta}>
+                        総抽選回数の範囲で、成功・目標到達までの試行を繰り返し、標本の平均・標準偏差・分位点と分布を解析値と並べて表示します。
+                      </p>
+                    ) : null}
+                    <label className={styles.field}>
+                      <span>{trialMode === "repetitions" ? "総抽選回数" : "試行回数"}（1〜{SIMULATOR_RANDOM_TRIAL_LIMIT.toLocaleString()}回） ※必須</span>
                       <input
                         inputMode="numeric"
                         step={1}
@@ -562,18 +697,21 @@ export default function SimulatorWorkspace() {
                   </form>
                   {trialResult ? (
                     trialResult.status === "ok" ? (
+                      trialResult.sample_count !== undefined ? (
+                        <RepetitionsResult result={trialResult} expectedDamage={result?.outputs.expected_damage} />
+                      ) : (
                       <div>
                         <h4>試行結果（要約）</h4>
                         <dl>
                           <div>
-                            <dt>{trialResult.kind === "level_transition" ? "進んだ段階数" : "成功回数"}</dt>
+                            <dt>{trialResult.kind === "level_transition" || trialResult.kind === "markov" ? "進んだ段階数" : trialResult.kind === "weapon" ? "抽選回数" : "成功回数"}</dt>
                             <dd>{trialResult.successes.toLocaleString()}回</dd>
                           </div>
                           <div>
                             <dt>試行回数（実行／指定）</dt>
                             <dd>{trialResult.trials.toLocaleString()}回／{trialResult.requested_trials.toLocaleString()}回</dd>
                           </div>
-                          {trialResult.kind === "level_transition" ? (
+                          {trialResult.kind === "level_transition" || trialResult.kind === "markov" ? (
                             <div>
                               <dt>目標到達</dt>
                               <dd>{trialResult.completed ? "到達" : "未到達"}</dd>
@@ -603,12 +741,13 @@ export default function SimulatorWorkspace() {
                           ) : null}
                           {trialResult.theoretical.expected_trials ? (
                             <div>
-                              <dt>{trialResult.kind === "level_transition" ? "目標までの期待試行回数" : "初成功までの期待試行回数"}</dt>
+                              <dt>{trialResult.kind === "level_transition" || trialResult.kind === "markov" ? "目標までの期待試行回数" : "初成功までの期待試行回数"}</dt>
                               <dd>{formatOutputValue(trialResult.theoretical.expected_trials)}回</dd>
                             </div>
                           ) : null}
                         </dl>
                       </div>
+                      )
                     ) : (
                       <div className={styles.notice} role="status">
                         <ul>

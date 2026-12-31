@@ -238,3 +238,40 @@
   padding: 4px 10px;
   cursor: pointer;
 }
+
+.statsTable {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 12px;
+  font-size: 0.92rem;
+}
+
+.statsTable th,
+.statsTable td {
+  border-bottom: 1px solid var(--tw-border, #e1e5eb);
+  padding: 6px 8px;
+  text-align: right;
+}
+
+.statsTable th:first-child {
+  text-align: left;
+  color: var(--tw-muted, #606b7b);
+  font-weight: 550;
+}
+
+.statsTable thead th {
+  color: var(--tw-muted, #606b7b);
+  font-weight: 550;
+}
+
+.histogramCell {
+  width: 45%;
+}
+
+.histogramBar {
+  display: block;
+  height: 12px;
+  min-width: 0;
+  border-radius: 3px;
+  background: var(--tw-blue, #2856ae);
+}

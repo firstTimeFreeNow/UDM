@@ -77,6 +77,9 @@ const EXCLUDED_SIMULATOR_IDS = new Set(["avatar", "simstats"]);
 /** Method types whose probability the engine can derive for random trials.
  * Mirrors randomTrialMethods in engine.ts; keep the two in sync. */
 const RANDOM_TRIAL_METHODS = new Set(["cumulative_probability", "expectation", "encrypt_probability", "exclusive_draw", "level_transition"]);
+/** Declared-calculation rules with a derivable probability; mirrors
+ * declaredRandomTrialRules in engine.ts. */
+const RANDOM_TRIAL_RULE_IDS = new Set(["calculator:encrypt", "calculator:weapon", "simulator:relic", "simulator:hammer"]);
 const RULE_LABELS: Record<string, string> = {
   "calculator:equipment": "装備材料", "calculator:inherit": "継承書", "calculator:encrypt": "インクリ最適化",
   "calculator:weapon": "武器強化ダメージ", "calculator:eta": "エタの意志", "calculator:damage": "係数・ダメージ",
@@ -414,7 +417,8 @@ export function parseSimulatorCatalog(document: CalculationDocument): SimulatorC
         text(raw.status) === "ready" &&
         Array.isArray(raw.methods) &&
         raw.methods.length > 0 &&
-        raw.methods.every((m) => isRecord(m) && typeof m.type === "string" && RANDOM_TRIAL_METHODS.has(m.type)),
+        (raw.methods.every((m) => isRecord(m) && typeof m.type === "string" && RANDOM_TRIAL_METHODS.has(m.type)) ||
+          RANDOM_TRIAL_RULE_IDS.has(ruleId)),
     });
   }
   const equipmentLevels = [...new Set(parameters

@@ -142,3 +142,20 @@ test("enhancement requires a resolved weapon or armor and the table's equipment 
     assert.equal(result.status,"ok"); assert.equal(result.outputs.expected_seed_cost,"93000000000.00");
   }
 });
+
+test("distribution outputs and repeated random trials", () => {
+  const calculate=createCalculationEngine(document);
+  const result=calculate("term:cumulative-probability",{probability:0.5,trial_count:100,cost_per_trial:100});
+  assert.equal(result.outputs.trials_variance,"2.00");
+  assert.equal(result.outputs.cost_for_50,"100");
+  assert.equal(result.outputs.cost_for_90,"400");
+  assert.equal(result.outputs.cost_for_99,"700");
+  const repeated=calculate.runRandomTrialsRepeated("term:cumulative-probability",{probability:0.5,trial_count:100},{surface:"simulator",trials:10000,seed:"1"});
+  assert.equal(repeated.status,"ok");
+  assert.equal(repeated.sample_count,5164);
+  assert.equal(repeated.histogram.reduce((sum,b)=>sum+b.count,0),5164);
+  assert.equal(repeated.low_sample,false);
+  assert.equal(repeated.theoretical.trials_variance,"2.00");
+  const overLimit=calculate.runRandomTrialsRepeated("term:cumulative-probability",{probability:0.5,trial_count:100},{surface:"chat",trials:10001,seed:"1"});
+  assert.equal(overLimit.status,"invalid_input");
+});
