@@ -117,6 +117,25 @@ class EntitySnapshotTest(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "duplicate"):
             self.build()
 
+    def test_relation_conditions_keep_text_and_structured_values(self):
+        for index, (conditions, expected) in enumerate((
+                ("累積2回まで、テイルズID帰属",
+                 {"note": "累積2回まで、テイルズID帰属", "role": "exchange"}),
+                ({"limit": 2, "note": "条件の注記"},
+                 {"limit": 2, "note": "条件の注記", "role": "exchange"}))):
+            with self.subTest(conditions=conditions):
+                self.write("item/target.json", {"entity": {
+                    "id": "item:target", "type": "item", "name": "交換先"}})
+                relation = {"to": "item:target", "kind": "exchanges", "quantity": 204,
+                            "conditions": conditions, "role": "exchange", "note": "補足"}
+                self.write("item/source.json", {"entity": {
+                    "id": "item:source", "type": "item", "name": "交換元"},
+                    "relations": [relation]})
+                _, records = self.build(f"conditions-{index}")
+                actual = next(r for r in records["relations.jsonl"] if r["kind"] == "exchanges")
+                self.assertEqual(actual["conditions"], expected)
+                self.assertEqual(actual["quantity"], 204)
+
     def test_parent_license_json_keeps_learning_steps_and_tables(self):
         self.write("../chogo-skill.json", {"entity": {"id": "skill:chogo", "type": "skill",
                    "name": "調合スキル", "summary": "最大Lv6", "sources": [{"name": "調合の出典"}]},

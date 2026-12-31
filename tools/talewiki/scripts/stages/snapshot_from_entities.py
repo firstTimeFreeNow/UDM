@@ -1151,7 +1151,9 @@ def relations_for(items, default_doc, resolver, registry, report):
             kind = "related"
         else:
             kind = kind.replace("-", "_")
-        conditions = dict(item.get("conditions") or {})
+        raw_conditions = item.get("conditions") or {}
+        conditions = ({"note": raw_conditions} if isinstance(raw_conditions, str)
+                      else dict(raw_conditions))
         for key in ("role", "note", "basis", "file", "evidence"):
             if item.get(key) and key not in conditions:
                 conditions[key] = item[key]
