@@ -76,7 +76,8 @@
    "etaFee": null,
    "eta": false,
    "upgradable": true,
-   "source": "https://talewiki.com/?Item/%CB%C9%B6%F1/%CF%D3/%CB%E2%CE%CF%C3%C6%C1%D2"
+   "source": "https://talewiki.com/?Item/%CB%C9%B6%F1/%CF%D3/%CB%E2%CE%CF%C3%C6%C1%D2",
+   "image": "images/item/e39733d750a858d2.png"
   },
   {
    "id": "010274-9-21",
@@ -103,7 +104,8 @@
    "etaFee": null,
    "eta": false,
    "upgradable": true,
-   "source": "https://talewiki.com/?Item/%CB%C9%B6%F1/%CF%D3/%CB%E2%CE%CF%C3%C6%C1%D2"
+   "source": "https://talewiki.com/?Item/%CB%C9%B6%F1/%CF%D3/%CB%E2%CE%CF%C3%C6%C1%D2",
+   "image": "images/item/2eeae039f8e7f201.png"
   },
   {
    "id": "010274-9-24",
@@ -207,7 +209,8 @@
    "etaFee": null,
    "eta": false,
    "upgradable": true,
-   "source": "https://talewiki.com/?Item/%CB%C9%B6%F1/%B3%BB/%B7%DA%B3%BB"
+   "source": "https://talewiki.com/?Item/%CB%C9%B6%F1/%B3%BB/%B7%DA%B3%BB",
+   "image": "images/item/2578ca32c1bae8f4.png"
   },
   {
    "id": "03c814-11-12",
@@ -382,7 +385,8 @@
    "etaFee": null,
    "eta": false,
    "upgradable": true,
-   "source": "https://talewiki.com/?Item/%CB%C9%B6%F1/%B3%BB/%B7%DA%B3%BB"
+   "source": "https://talewiki.com/?Item/%CB%C9%B6%F1/%B3%BB/%B7%DA%B3%BB",
+   "image": "images/item/daa754627be5c02c.png"
   },
   {
    "id": "03c814-11-25",
@@ -407,7 +411,8 @@
    "etaFee": null,
    "eta": false,
    "upgradable": true,
-   "source": "https://talewiki.com/?Item/%CB%C9%B6%F1/%B3%BB/%B7%DA%B3%BB"
+   "source": "https://talewiki.com/?Item/%CB%C9%B6%F1/%B3%BB/%B7%DA%B3%BB",
+   "image": "images/item/0cc53ef2648c7d92.png"
   },
   {
    "id": "03c814-11-28",
@@ -432,7 +437,8 @@
    "etaFee": null,
    "eta": false,
    "upgradable": true,
-   "source": "https://talewiki.com/?Item/%CB%C9%B6%F1/%B3%BB/%B7%DA%B3%BB"
+   "source": "https://talewiki.com/?Item/%CB%C9%B6%F1/%B3%BB/%B7%DA%B3%BB",
+   "image": "images/item/b76ca27a43ce094f.png"
   },
   {
    "id": "03c814-11-31",
@@ -507,7 +513,8 @@
    "etaFee": null,
    "eta": false,
    "upgradable": true,
-   "source": "https://talewiki.com/?Item/%CB%C9%B6%F1/%B3%BB/%B7%DA%B3%BB"
+   "source": "https://talewiki.com/?Item/%CB%C9%B6%F1/%B3%BB/%B7%DA%B3%BB",
+   "image": "images/item/cb26d9c1a7457412.png"
   },
   {
    "id": "03c814-11-40",
@@ -532,7 +539,8 @@
    "etaFee": 296680000,
    "eta": true,
    "upgradable": true,
-   "source": "https://talewiki.com/?Item/%CB%C9%B6%F1/%B3%BB/%B7%DA%B3%BB"
+   "source": "https://talewiki.com/?Item/%CB%C9%B6%F1/%B3%BB/%B7%DA%B3%BB",
+   "image": "images/item/420c634313bff666.png"
   },
   {
    "id": "03c814-11-43",
@@ -557,7 +565,8 @@
    "etaFee": 313680000,
    "eta": true,
    "upgradable": true,
-   "source": "https://talewiki.com/?Item/%CB%C9%B6%F1/%B3%BB/%B7%DA%B3%BB"
+   "source": "https://talewiki.com/?Item/%CB%C9%B6%F1/%B3%BB/%B7%DA%B3%BB",
+   "image": "images/item/420c634313bff666.png"
   },
   {
    "id": "076ae7-10-6",
@@ -613,7 +622,8 @@
    "etaFee": null,
    "eta": false,
    "upgradable": true,
-   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%A5%BB%A5%D7%A5%BF%A1%BC"
+   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%A5%BB%A5%D7%A5%BF%A1%BC",
+   "image": "images/item/b5a4bf1f2617a90b.png"
   },
   {
    "id": "076ae7-10-12",
@@ -641,7 +651,8 @@
    "etaFee": null,
    "eta": false,
    "upgradable": true,
-   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%A5%BB%A5%D7%A5%BF%A1%BC"
+   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%A5%BB%A5%D7%A5%BF%A1%BC",
+   "image": "images/item/5cc01934f96c9024.png"
   },
   {
    "id": "076ae7-10-15",
@@ -669,7 +680,8 @@
    "etaFee": null,
    "eta": false,
    "upgradable": true,
-   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%A5%BB%A5%D7%A5%BF%A1%BC"
+   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%A5%BB%A5%D7%A5%BF%A1%BC",
+   "image": "images/item/907fea957f3b1fa9.png"
   },
   {
    "id": "076ae7-10-18",
@@ -697,7 +709,8 @@
    "etaFee": null,
    "eta": false,
    "upgradable": true,
-   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%A5%BB%A5%D7%A5%BF%A1%BC"
+   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%A5%BB%A5%D7%A5%BF%A1%BC",
+   "image": "images/item/d6945c59d18183bf.png"
   },
   {
    "id": "076ae7-10-21",
@@ -725,7 +738,8 @@
    "etaFee": null,
    "eta": false,
    "upgradable": true,
-   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%A5%BB%A5%D7%A5%BF%A1%BC"
+   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%A5%BB%A5%D7%A5%BF%A1%BC",
+   "image": "images/item/274ebd59617d73a9.png"
   },
   {
    "id": "076ae7-10-24",
@@ -837,7 +851,8 @@
    "etaFee": null,
    "eta": false,
    "upgradable": true,
-   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%CB%E2%CB%A1%C1%D0%B7%F5"
+   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%CB%E2%CB%A1%C1%D0%B7%F5",
+   "image": "images/item/e1ce6b74c84fc97e.png"
   },
   {
    "id": "0af93c-8-12",
@@ -865,7 +880,8 @@
    "etaFee": null,
    "eta": false,
    "upgradable": true,
-   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%CB%E2%CB%A1%C1%D0%B7%F5"
+   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%CB%E2%CB%A1%C1%D0%B7%F5",
+   "image": "images/item/13d74357c7a53550.png"
   },
   {
    "id": "0af93c-8-15",
@@ -921,7 +937,8 @@
    "etaFee": null,
    "eta": false,
    "upgradable": true,
-   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%CB%E2%CB%A1%C1%D0%B7%F5"
+   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%CB%E2%CB%A1%C1%D0%B7%F5",
+   "image": "images/item/d6945c59d18183bf.png"
   },
   {
    "id": "0af93c-8-21",
@@ -949,7 +966,8 @@
    "etaFee": null,
    "eta": false,
    "upgradable": true,
-   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%CB%E2%CB%A1%C1%D0%B7%F5"
+   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%CB%E2%CB%A1%C1%D0%B7%F5",
+   "image": "images/item/58996cb1bed005bc.png"
   },
   {
    "id": "0af93c-8-24",
@@ -977,7 +995,8 @@
    "etaFee": 296680000,
    "eta": true,
    "upgradable": true,
-   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%CB%E2%CB%A1%C1%D0%B7%F5"
+   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%CB%E2%CB%A1%C1%D0%B7%F5",
+   "image": "images/item/0b695de9f3eec337.png"
   },
   {
    "id": "0af93c-8-27",
@@ -1005,7 +1024,8 @@
    "etaFee": 313680000,
    "eta": true,
    "upgradable": true,
-   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%CB%E2%CB%A1%C1%D0%B7%F5"
+   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%CB%E2%CB%A1%C1%D0%B7%F5",
+   "image": "images/item/0b695de9f3eec337.png"
   },
   {
    "id": "0f511e-10-6",
@@ -1061,7 +1081,8 @@
    "etaFee": null,
    "eta": false,
    "upgradable": true,
-   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%CA%AA%CD%FD%BD%C6"
+   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%CA%AA%CD%FD%BD%C6",
+   "image": "images/item/41439196b2a50b8c.png"
   },
   {
    "id": "0f511e-10-12",
@@ -1089,7 +1110,8 @@
    "etaFee": null,
    "eta": false,
    "upgradable": true,
-   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%CA%AA%CD%FD%BD%C6"
+   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%CA%AA%CD%FD%BD%C6",
+   "image": "images/item/26814e5c70c14930.png"
   },
   {
    "id": "0f511e-10-15",
@@ -1173,7 +1195,8 @@
    "etaFee": null,
    "eta": false,
    "upgradable": true,
-   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%CA%AA%CD%FD%BD%C6"
+   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%CA%AA%CD%FD%BD%C6",
+   "image": "images/item/d6945c59d18183bf.png"
   },
   {
    "id": "0f511e-10-24",
@@ -1201,7 +1224,8 @@
    "etaFee": null,
    "eta": false,
    "upgradable": true,
-   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%CA%AA%CD%FD%BD%C6"
+   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%CA%AA%CD%FD%BD%C6",
+   "image": "images/item/5ecb553bbce057a0.png"
   },
   {
    "id": "0f511e-10-27",
@@ -1313,7 +1337,8 @@
    "etaFee": null,
    "eta": false,
    "upgradable": true,
-   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%A5%CF%A5%F3%A5%DE%A1%BC"
+   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%A5%CF%A5%F3%A5%DE%A1%BC",
+   "image": "images/item/534bf57595def209.png"
   },
   {
    "id": "0f6f28-8-12",
@@ -1341,7 +1366,8 @@
    "etaFee": null,
    "eta": false,
    "upgradable": true,
-   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%A5%CF%A5%F3%A5%DE%A1%BC"
+   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%A5%CF%A5%F3%A5%DE%A1%BC",
+   "image": "images/item/779d4ac7b5778558.png"
   },
   {
    "id": "0f6f28-8-15",
@@ -1425,7 +1451,8 @@
    "etaFee": null,
    "eta": false,
    "upgradable": true,
-   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%A5%CF%A5%F3%A5%DE%A1%BC"
+   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%A5%CF%A5%F3%A5%DE%A1%BC",
+   "image": "images/item/d6945c59d18183bf.png"
   },
   {
    "id": "0f6f28-8-24",
@@ -1453,7 +1480,8 @@
    "etaFee": null,
    "eta": false,
    "upgradable": true,
-   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%A5%CF%A5%F3%A5%DE%A1%BC"
+   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%A5%CF%A5%F3%A5%DE%A1%BC",
+   "image": "images/item/64d7612beb356cd9.png"
   },
   {
    "id": "0f6f28-8-27",
@@ -1565,7 +1593,8 @@
    "etaFee": null,
    "eta": false,
    "upgradable": true,
-   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%C3%BB%B7%F5"
+   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%C3%BB%B7%F5",
+   "image": "images/item/d3c3e2bb1b1be2c0.png"
   },
   {
    "id": "138ed8-11-12",
@@ -1593,7 +1622,8 @@
    "etaFee": null,
    "eta": false,
    "upgradable": true,
-   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%C3%BB%B7%F5"
+   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%C3%BB%B7%F5",
+   "image": "images/item/a1ae14ad84e514c3.png"
   },
   {
    "id": "138ed8-11-15",
@@ -1649,7 +1679,8 @@
    "etaFee": null,
    "eta": false,
    "upgradable": true,
-   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%C3%BB%B7%F5"
+   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%C3%BB%B7%F5",
+   "image": "images/item/d6945c59d18183bf.png"
   },
   {
    "id": "138ed8-11-21",
@@ -1677,7 +1708,8 @@
    "etaFee": null,
    "eta": false,
    "upgradable": true,
-   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%C3%BB%B7%F5"
+   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%C3%BB%B7%F5",
+   "image": "images/item/093bceeb010b7b75.png"
   },
   {
    "id": "138ed8-11-24",
@@ -1705,7 +1737,8 @@
    "etaFee": 296680000,
    "eta": true,
    "upgradable": true,
-   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%C3%BB%B7%F5"
+   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%C3%BB%B7%F5",
+   "image": "images/item/1aea558c68a16a2c.png"
   },
   {
    "id": "138ed8-11-27",
@@ -1733,7 +1766,8 @@
    "etaFee": 313680000,
    "eta": true,
    "upgradable": true,
-   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%C3%BB%B7%F5"
+   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%C3%BB%B7%F5",
+   "image": "images/item/1aea558c68a16a2c.png"
   },
   {
    "id": "13bca8-10-6",
@@ -1789,7 +1823,8 @@
    "etaFee": null,
    "eta": false,
    "upgradable": true,
-   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%A5%AB%A1%BC%A5%E9"
+   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%A5%AB%A1%BC%A5%E9",
+   "image": "images/item/b63382f242187775.png"
   },
   {
    "id": "13bca8-10-12",
@@ -1817,7 +1852,8 @@
    "etaFee": null,
    "eta": false,
    "upgradable": true,
-   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%A5%AB%A1%BC%A5%E9"
+   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%A5%AB%A1%BC%A5%E9",
+   "image": "images/item/0198e33ee1ba9eff.png"
   },
   {
    "id": "13bca8-10-15",
@@ -1873,7 +1909,8 @@
    "etaFee": null,
    "eta": false,
    "upgradable": true,
-   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%A5%AB%A1%BC%A5%E9"
+   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%A5%AB%A1%BC%A5%E9",
+   "image": "images/item/d6945c59d18183bf.png"
   },
   {
    "id": "13bca8-10-21",
@@ -1901,7 +1938,8 @@
    "etaFee": null,
    "eta": false,
    "upgradable": true,
-   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%A5%AB%A1%BC%A5%E9"
+   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%A5%AB%A1%BC%A5%E9",
+   "image": "images/item/dca4d79ce9ee1158.png"
   },
   {
    "id": "13bca8-10-24",
@@ -1929,7 +1967,8 @@
    "etaFee": 296680000,
    "eta": true,
    "upgradable": true,
-   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%A5%AB%A1%BC%A5%E9"
+   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%A5%AB%A1%BC%A5%E9",
+   "image": "images/npc/089c0f2713e46186.png"
   },
   {
    "id": "13bca8-10-27",
@@ -1957,7 +1996,8 @@
    "etaFee": 313680000,
    "eta": true,
    "upgradable": true,
-   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%A5%AB%A1%BC%A5%E9"
+   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%A5%AB%A1%BC%A5%E9",
+   "image": "images/npc/089c0f2713e46186.png"
   },
   {
    "id": "19873f-11-6",
@@ -2013,7 +2053,8 @@
    "etaFee": null,
    "eta": false,
    "upgradable": true,
-   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%CB%C0"
+   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%CB%C0",
+   "image": "images/item/f40df5f6bc491b90.png"
   },
   {
    "id": "19873f-11-12",
@@ -2041,7 +2082,8 @@
    "etaFee": null,
    "eta": false,
    "upgradable": true,
-   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%CB%C0"
+   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%CB%C0",
+   "image": "images/item/7d703b6841103f29.png"
   },
   {
    "id": "19873f-11-15",
@@ -2097,7 +2139,8 @@
    "etaFee": null,
    "eta": false,
    "upgradable": true,
-   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%CB%C0"
+   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%CB%C0",
+   "image": "images/item/d6945c59d18183bf.png"
   },
   {
    "id": "19873f-11-21",
@@ -2125,7 +2168,8 @@
    "etaFee": null,
    "eta": false,
    "upgradable": true,
-   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%CB%C0"
+   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%CB%C0",
+   "image": "images/item/d947cd5fbb8d6c79.png"
   },
   {
    "id": "19873f-11-24",
@@ -2237,7 +2281,8 @@
    "etaFee": null,
    "eta": false,
    "upgradable": true,
-   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%C1%E4"
+   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%C1%E4",
+   "image": "images/item/437addd8cd155339.png"
   },
   {
    "id": "199b5c-11-12",
@@ -2265,7 +2310,8 @@
    "etaFee": null,
    "eta": false,
    "upgradable": true,
-   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%C1%E4"
+   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%C1%E4",
+   "image": "images/item/a5071227e5de4d12.png"
   },
   {
    "id": "199b5c-11-15",
@@ -2293,7 +2339,8 @@
    "etaFee": null,
    "eta": false,
    "upgradable": true,
-   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%C1%E4"
+   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%C1%E4",
+   "image": "images/item/cd2012ef5ef49dbc.png"
   },
   {
    "id": "199b5c-11-18",
@@ -2377,7 +2424,8 @@
    "etaFee": null,
    "eta": false,
    "upgradable": true,
-   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%C1%E4"
+   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%C1%E4",
+   "image": "images/item/d6945c59d18183bf.png"
   },
   {
    "id": "199b5c-11-27",
@@ -2405,7 +2453,8 @@
    "etaFee": null,
    "eta": false,
    "upgradable": true,
-   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%C1%E4"
+   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%C1%E4",
+   "image": "images/item/d6e2d60adce0d850.png"
   },
   {
    "id": "199b5c-11-30",
@@ -2521,7 +2570,8 @@
    "etaFee": null,
    "eta": false,
    "upgradable": true,
-   "source": "https://talewiki.com/?Item/%CB%C9%B6%F1/%B3%BB/%A5%ED%A1%BC%A5%D6"
+   "source": "https://talewiki.com/?Item/%CB%C9%B6%F1/%B3%BB/%A5%ED%A1%BC%A5%D6",
+   "image": "images/item/16d91c6cd2a5dd0b.png"
   },
   {
    "id": "19cf31-11-12",
@@ -2731,7 +2781,8 @@
    "etaFee": null,
    "eta": false,
    "upgradable": true,
-   "source": "https://talewiki.com/?Item/%CB%C9%B6%F1/%B3%BB/%A5%ED%A1%BC%A5%D6"
+   "source": "https://talewiki.com/?Item/%CB%C9%B6%F1/%B3%BB/%A5%ED%A1%BC%A5%D6",
+   "image": "images/item/0d78e97ee4411ee3.png"
   },
   {
    "id": "19cf31-11-25",
@@ -2761,7 +2812,8 @@
    "etaFee": null,
    "eta": false,
    "upgradable": true,
-   "source": "https://talewiki.com/?Item/%CB%C9%B6%F1/%B3%BB/%A5%ED%A1%BC%A5%D6"
+   "source": "https://talewiki.com/?Item/%CB%C9%B6%F1/%B3%BB/%A5%ED%A1%BC%A5%D6",
+   "image": "images/item/836ecffe68ca8764.png"
   },
   {
    "id": "19cf31-11-28",
@@ -2791,7 +2843,8 @@
    "etaFee": null,
    "eta": false,
    "upgradable": true,
-   "source": "https://talewiki.com/?Item/%CB%C9%B6%F1/%B3%BB/%A5%ED%A1%BC%A5%D6"
+   "source": "https://talewiki.com/?Item/%CB%C9%B6%F1/%B3%BB/%A5%ED%A1%BC%A5%D6",
+   "image": "images/item/9ec40b5f0540df96.png"
   },
   {
    "id": "19cf31-11-31",
@@ -2881,7 +2934,8 @@
    "etaFee": null,
    "eta": false,
    "upgradable": true,
-   "source": "https://talewiki.com/?Item/%CB%C9%B6%F1/%B3%BB/%A5%ED%A1%BC%A5%D6"
+   "source": "https://talewiki.com/?Item/%CB%C9%B6%F1/%B3%BB/%A5%ED%A1%BC%A5%D6",
+   "image": "images/item/e4ac851984bd02c7.png"
   },
   {
    "id": "19cf31-11-40",
@@ -2911,7 +2965,8 @@
    "etaFee": 296680000,
    "eta": true,
    "upgradable": true,
-   "source": "https://talewiki.com/?Item/%CB%C9%B6%F1/%B3%BB/%A5%ED%A1%BC%A5%D6"
+   "source": "https://talewiki.com/?Item/%CB%C9%B6%F1/%B3%BB/%A5%ED%A1%BC%A5%D6",
+   "image": "images/item/d67f8dc282681d0c.png"
   },
   {
    "id": "19cf31-11-43",
@@ -2941,7 +2996,8 @@
    "etaFee": 313680000,
    "eta": true,
    "upgradable": true,
-   "source": "https://talewiki.com/?Item/%CB%C9%B6%F1/%B3%BB/%A5%ED%A1%BC%A5%D6"
+   "source": "https://talewiki.com/?Item/%CB%C9%B6%F1/%B3%BB/%A5%ED%A1%BC%A5%D6",
+   "image": "images/item/d67f8dc282681d0c.png"
   },
   {
    "id": "22566b-11-6",
@@ -2999,7 +3055,8 @@
    "etaFee": null,
    "eta": false,
    "upgradable": true,
-   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%C2%C0%C5%E1"
+   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%C2%C0%C5%E1",
+   "image": "images/item/81f1fc3901848492.png"
   },
   {
    "id": "22566b-11-12",
@@ -3028,7 +3085,8 @@
    "etaFee": null,
    "eta": false,
    "upgradable": true,
-   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%C2%C0%C5%E1"
+   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%C2%C0%C5%E1",
+   "image": "images/item/37e448ec4ac11d6a.png"
   },
   {
    "id": "22566b-11-15",
@@ -3086,7 +3144,8 @@
    "etaFee": null,
    "eta": false,
    "upgradable": true,
-   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%C2%C0%C5%E1"
+   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%C2%C0%C5%E1",
+   "image": "images/item/c87fd4511217e735.png"
   },
   {
    "id": "22566b-11-21",
@@ -3115,7 +3174,8 @@
    "etaFee": null,
    "eta": false,
    "upgradable": true,
-   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%C2%C0%C5%E1"
+   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%C2%C0%C5%E1",
+   "image": "images/item/d6945c59d18183bf.png"
   },
   {
    "id": "22566b-11-24",
@@ -3144,7 +3204,8 @@
    "etaFee": null,
    "eta": false,
    "upgradable": true,
-   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%C2%C0%C5%E1"
+   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%C2%C0%C5%E1",
+   "image": "images/item/82005d200125bb69.png"
   },
   {
    "id": "22566b-11-27",
@@ -3256,7 +3317,8 @@
    "etaFee": null,
    "eta": false,
    "upgradable": true,
-   "source": "https://talewiki.com/?Item/%CB%C9%B6%F1/%CF%D3/%A5%DA%A5%F3%A5%C7%A5%E5%A5%E9%A5%E0"
+   "source": "https://talewiki.com/?Item/%CB%C9%B6%F1/%CF%D3/%A5%DA%A5%F3%A5%C7%A5%E5%A5%E9%A5%E0",
+   "image": "images/item/a50a5d723bd25b0c.png"
   },
   {
    "id": "2606a3-8-21",
@@ -3283,7 +3345,8 @@
    "etaFee": null,
    "eta": false,
    "upgradable": true,
-   "source": "https://talewiki.com/?Item/%CB%C9%B6%F1/%CF%D3/%A5%DA%A5%F3%A5%C7%A5%E5%A5%E9%A5%E0"
+   "source": "https://talewiki.com/?Item/%CB%C9%B6%F1/%CF%D3/%A5%DA%A5%F3%A5%C7%A5%E5%A5%E9%A5%E0",
+   "image": "images/item/a50a5d723bd25b0c.png"
   },
   {
    "id": "2606a3-8-24",
@@ -3366,7 +3429,8 @@
    "etaFee": null,
    "eta": false,
    "upgradable": false,
-   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%CB%E2%BE%F3"
+   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%CB%E2%BE%F3",
+   "image": "images/item/b14a9c2fbf3f5c4c.png"
   },
   {
    "id": "2bde10-11-9",
@@ -3395,7 +3459,8 @@
    "etaFee": null,
    "eta": false,
    "upgradable": true,
-   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%CB%E2%BE%F3"
+   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%CB%E2%BE%F3",
+   "image": "images/item/0dd6d69e1c80cf60.png"
   },
   {
    "id": "2bde10-11-12",
@@ -3424,7 +3489,8 @@
    "etaFee": null,
    "eta": false,
    "upgradable": true,
-   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%CB%E2%BE%F3"
+   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%CB%E2%BE%F3",
+   "image": "images/item/0877c8a8440e172d.png"
   },
   {
    "id": "2bde10-11-15",
@@ -3453,7 +3519,8 @@
    "etaFee": null,
    "eta": false,
    "upgradable": true,
-   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%CB%E2%BE%F3"
+   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%CB%E2%BE%F3",
+   "image": "images/item/ec64756fba24c9c9.png"
   },
   {
    "id": "2bde10-11-18",
@@ -3482,7 +3549,8 @@
    "etaFee": null,
    "eta": false,
    "upgradable": true,
-   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%CB%E2%BE%F3"
+   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%CB%E2%BE%F3",
+   "image": "images/item/d136544fa8eaa4e6.png"
   },
   {
    "id": "2bde10-11-21",
@@ -3511,7 +3579,8 @@
    "etaFee": null,
    "eta": false,
    "upgradable": true,
-   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%CB%E2%BE%F3"
+   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%CB%E2%BE%F3",
+   "image": "images/item/907fea957f3b1fa9.png"
   },
   {
    "id": "2bde10-11-24",
@@ -3540,7 +3609,8 @@
    "etaFee": null,
    "eta": false,
    "upgradable": true,
-   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%CB%E2%BE%F3"
+   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%CB%E2%BE%F3",
+   "image": "images/item/d6945c59d18183bf.png"
   },
   {
    "id": "2bde10-11-27",
@@ -3569,7 +3639,8 @@
    "etaFee": null,
    "eta": false,
    "upgradable": true,
-   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%CB%E2%BE%F3"
+   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%CB%E2%BE%F3",
+   "image": "images/item/83e7b34c3d543ac4.png"
   },
   {
    "id": "2bde10-11-30",
@@ -3598,7 +3669,8 @@
    "etaFee": 296680000,
    "eta": true,
    "upgradable": true,
-   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%CB%E2%BE%F3"
+   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%CB%E2%BE%F3",
+   "image": "images/item/2349113ea001ec07.png"
   },
   {
    "id": "2bde10-11-33",
@@ -3627,7 +3699,8 @@
    "etaFee": 313680000,
    "eta": true,
    "upgradable": true,
-   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%CB%E2%BE%F3"
+   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%CB%E2%BE%F3",
+   "image": "images/item/2349113ea001ec07.png"
   },
   {
    "id": "35bdc3-11-6",
@@ -3683,7 +3756,8 @@
    "etaFee": null,
    "eta": false,
    "upgradable": true,
-   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%C0%EF%BE%F3"
+   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%C0%EF%BE%F3",
+   "image": "images/item/b8c81abdf990c980.png"
   },
   {
    "id": "35bdc3-11-12",
@@ -3711,7 +3785,8 @@
    "etaFee": null,
    "eta": false,
    "upgradable": true,
-   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%C0%EF%BE%F3"
+   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%C0%EF%BE%F3",
+   "image": "images/item/033825869be6ea27.png"
   },
   {
    "id": "35bdc3-11-15",
@@ -3767,7 +3842,8 @@
    "etaFee": null,
    "eta": false,
    "upgradable": true,
-   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%C0%EF%BE%F3"
+   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%C0%EF%BE%F3",
+   "image": "images/item/d6945c59d18183bf.png"
   },
   {
    "id": "35bdc3-11-21",
@@ -3795,7 +3871,8 @@
    "etaFee": null,
    "eta": false,
    "upgradable": true,
-   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%C0%EF%BE%F3"
+   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%C0%EF%BE%F3",
+   "image": "images/item/dafbb55b1783e3ee.png"
   },
   {
    "id": "35bdc3-11-24",
@@ -3823,7 +3900,8 @@
    "etaFee": 296680000,
    "eta": true,
    "upgradable": true,
-   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%C0%EF%BE%F3"
+   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%C0%EF%BE%F3",
+   "image": "images/item/2192b7cecc6b2264.png"
   },
   {
    "id": "35bdc3-11-27",
@@ -3851,7 +3929,8 @@
    "etaFee": 313680000,
    "eta": true,
    "upgradable": true,
-   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%C0%EF%BE%F3"
+   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%C0%EF%BE%F3",
+   "image": "images/item/2192b7cecc6b2264.png"
   },
   {
    "id": "36ef66-6-6",
@@ -3907,7 +3986,8 @@
    "etaFee": null,
    "eta": false,
    "upgradable": true,
-   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%A5%CF%A5%F3%A5%C9%A5%E9%A5%F3%A5%C1%A5%E3%A1%BC"
+   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%A5%CF%A5%F3%A5%C9%A5%E9%A5%F3%A5%C1%A5%E3%A1%BC",
+   "image": "images/item/018239122ae3c71b.png"
   },
   {
    "id": "36ef66-6-12",
@@ -3935,7 +4015,8 @@
    "etaFee": null,
    "eta": false,
    "upgradable": true,
-   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%A5%CF%A5%F3%A5%C9%A5%E9%A5%F3%A5%C1%A5%E3%A1%BC"
+   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%A5%CF%A5%F3%A5%C9%A5%E9%A5%F3%A5%C1%A5%E3%A1%BC",
+   "image": "images/item/0eddfc69af88fab0.png"
   },
   {
    "id": "36ef66-6-15",
@@ -4019,7 +4100,8 @@
    "etaFee": null,
    "eta": false,
    "upgradable": true,
-   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%A5%CF%A5%F3%A5%C9%A5%E9%A5%F3%A5%C1%A5%E3%A1%BC"
+   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%A5%CF%A5%F3%A5%C9%A5%E9%A5%F3%A5%C1%A5%E3%A1%BC",
+   "image": "images/item/d6945c59d18183bf.png"
   },
   {
    "id": "36ef66-6-24",
@@ -4047,7 +4129,8 @@
    "etaFee": null,
    "eta": false,
    "upgradable": true,
-   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%A5%CF%A5%F3%A5%C9%A5%E9%A5%F3%A5%C1%A5%E3%A1%BC"
+   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%A5%CF%A5%F3%A5%C9%A5%E9%A5%F3%A5%C1%A5%E3%A1%BC",
+   "image": "images/item/d21200394d7d6d80.png"
   },
   {
    "id": "36ef66-6-27",
@@ -4476,7 +4559,8 @@
    "etaFee": null,
    "eta": false,
    "upgradable": true,
-   "source": "https://talewiki.com/?Item/%CB%C9%B6%F1/%B3%F5"
+   "source": "https://talewiki.com/?Item/%CB%C9%B6%F1/%B3%F5",
+   "image": "images/item/36ce266161eafad1.png"
   },
   {
    "id": "438206-21-4",
@@ -4501,7 +4585,8 @@
    "etaFee": null,
    "eta": false,
    "upgradable": true,
-   "source": "https://talewiki.com/?Item/%CB%C9%B6%F1/%B3%F5"
+   "source": "https://talewiki.com/?Item/%CB%C9%B6%F1/%B3%F5",
+   "image": "images/item/3e6ccae84541006b.png"
   },
   {
    "id": "438206-22-4",
@@ -4526,7 +4611,8 @@
    "etaFee": 296680000,
    "eta": true,
    "upgradable": true,
-   "source": "https://talewiki.com/?Item/%CB%C9%B6%F1/%B3%F5"
+   "source": "https://talewiki.com/?Item/%CB%C9%B6%F1/%B3%F5",
+   "image": "images/item/c7d8521e4e6fe2c7.png"
   },
   {
    "id": "438206-22-7",
@@ -4551,7 +4637,8 @@
    "etaFee": 313680000,
    "eta": true,
    "upgradable": true,
-   "source": "https://talewiki.com/?Item/%CB%C9%B6%F1/%B3%F5"
+   "source": "https://talewiki.com/?Item/%CB%C9%B6%F1/%B3%F5",
+   "image": "images/item/c7d8521e4e6fe2c7.png"
   },
   {
    "id": "43c67c-20-12",
@@ -4676,7 +4763,8 @@
    "etaFee": null,
    "eta": false,
    "upgradable": true,
-   "source": "https://talewiki.com/?Item/%A5%A2%A5%AF%A5%BB%A5%B5%A5%EA/%B4%E9"
+   "source": "https://talewiki.com/?Item/%A5%A2%A5%AF%A5%BB%A5%B5%A5%EA/%B4%E9",
+   "image": "images/item/8fb64a837dfe0824.png"
   },
   {
    "id": "43c67c-22-4",
@@ -4701,7 +4789,8 @@
    "etaFee": null,
    "eta": false,
    "upgradable": true,
-   "source": "https://talewiki.com/?Item/%A5%A2%A5%AF%A5%BB%A5%B5%A5%EA/%B4%E9"
+   "source": "https://talewiki.com/?Item/%A5%A2%A5%AF%A5%BB%A5%B5%A5%EA/%B4%E9",
+   "image": "images/item/b10cfc85128d0270.png"
   },
   {
    "id": "43c67c-23-4",
@@ -4726,7 +4815,8 @@
    "etaFee": 296680000,
    "eta": true,
    "upgradable": true,
-   "source": "https://talewiki.com/?Item/%A5%A2%A5%AF%A5%BB%A5%B5%A5%EA/%B4%E9"
+   "source": "https://talewiki.com/?Item/%A5%A2%A5%AF%A5%BB%A5%B5%A5%EA/%B4%E9",
+   "image": "images/item/3089e380b5569c9f.png"
   },
   {
    "id": "43c67c-23-7",
@@ -4751,7 +4841,8 @@
    "etaFee": 313680000,
    "eta": true,
    "upgradable": true,
-   "source": "https://talewiki.com/?Item/%A5%A2%A5%AF%A5%BB%A5%B5%A5%EA/%B4%E9"
+   "source": "https://talewiki.com/?Item/%A5%A2%A5%AF%A5%BB%A5%B5%A5%EA/%B4%E9",
+   "image": "images/item/3089e380b5569c9f.png"
   },
   {
    "id": "4df6ec-16-12",
@@ -4876,7 +4967,8 @@
    "etaFee": null,
    "eta": false,
    "upgradable": true,
-   "source": "https://talewiki.com/?Item/%A5%A2%A5%AF%A5%BB%A5%B5%A5%EA/%C2%AD"
+   "source": "https://talewiki.com/?Item/%A5%A2%A5%AF%A5%BB%A5%B5%A5%EA/%C2%AD",
+   "image": "images/item/1923c645136a3675.png"
   },
   {
    "id": "4df6ec-18-4",
@@ -4901,7 +4993,8 @@
    "etaFee": null,
    "eta": false,
    "upgradable": true,
-   "source": "https://talewiki.com/?Item/%A5%A2%A5%AF%A5%BB%A5%B5%A5%EA/%C2%AD"
+   "source": "https://talewiki.com/?Item/%A5%A2%A5%AF%A5%BB%A5%B5%A5%EA/%C2%AD",
+   "image": "images/item/294f92f9da47a8dc.png"
   },
   {
    "id": "4df6ec-19-4",
@@ -4926,7 +5019,8 @@
    "etaFee": 296680000,
    "eta": true,
    "upgradable": true,
-   "source": "https://talewiki.com/?Item/%A5%A2%A5%AF%A5%BB%A5%B5%A5%EA/%C2%AD"
+   "source": "https://talewiki.com/?Item/%A5%A2%A5%AF%A5%BB%A5%B5%A5%EA/%C2%AD",
+   "image": "images/item/7500bc34e55876fa.png"
   },
   {
    "id": "4df6ec-19-7",
@@ -4951,7 +5045,8 @@
    "etaFee": 313680000,
    "eta": true,
    "upgradable": true,
-   "source": "https://talewiki.com/?Item/%A5%A2%A5%AF%A5%BB%A5%B5%A5%EA/%C2%AD"
+   "source": "https://talewiki.com/?Item/%A5%A2%A5%AF%A5%BB%A5%B5%A5%EA/%C2%AD",
+   "image": "images/item/7500bc34e55876fa.png"
   },
   {
    "id": "4df6ec-19-10",
@@ -5034,7 +5129,8 @@
    "etaFee": null,
    "eta": false,
    "upgradable": true,
-   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%C4%B9%B7%F5"
+   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%C4%B9%B7%F5",
+   "image": "images/item/c67fbaaa14b3a56b.png"
   },
   {
    "id": "50df1b-11-12",
@@ -5063,7 +5159,8 @@
    "etaFee": null,
    "eta": false,
    "upgradable": true,
-   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%C4%B9%B7%F5"
+   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%C4%B9%B7%F5",
+   "image": "images/item/05d40a4dcef96760.png"
   },
   {
    "id": "50df1b-11-15",
@@ -5092,7 +5189,8 @@
    "etaFee": null,
    "eta": false,
    "upgradable": true,
-   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%C4%B9%B7%F5"
+   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%C4%B9%B7%F5",
+   "image": "images/item/f4680428caf86262.png"
   },
   {
    "id": "50df1b-11-18",
@@ -5150,7 +5248,8 @@
    "etaFee": null,
    "eta": false,
    "upgradable": true,
-   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%C4%B9%B7%F5"
+   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%C4%B9%B7%F5",
+   "image": "images/item/d6945c59d18183bf.png"
   },
   {
    "id": "50df1b-11-24",
@@ -5179,7 +5278,8 @@
    "etaFee": null,
    "eta": false,
    "upgradable": true,
-   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%C4%B9%B7%F5"
+   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%C4%B9%B7%F5",
+   "image": "images/item/e17f0cd10eb01da2.png"
   },
   {
    "id": "50df1b-11-27",
@@ -5262,7 +5362,8 @@
    "etaFee": null,
    "eta": false,
    "upgradable": true,
-   "source": "https://talewiki.com/?Item/%A5%A2%A5%AF%A5%BB%A5%B5%A5%EA/%A5%A8%A5%D5%A5%A7%A5%AF%A5%C8"
+   "source": "https://talewiki.com/?Item/%A5%A2%A5%AF%A5%BB%A5%B5%A5%EA/%A5%A8%A5%D5%A5%A7%A5%AF%A5%C8",
+   "image": "images/item/fadf792c3f58ad70.png"
   },
   {
    "id": "50f572-18-7",
@@ -5312,7 +5413,8 @@
    "etaFee": null,
    "eta": false,
    "upgradable": true,
-   "source": "https://talewiki.com/?Item/%A5%A2%A5%AF%A5%BB%A5%B5%A5%EA/%A5%A8%A5%D5%A5%A7%A5%AF%A5%C8"
+   "source": "https://talewiki.com/?Item/%A5%A2%A5%AF%A5%BB%A5%B5%A5%EA/%A5%A8%A5%D5%A5%A7%A5%AF%A5%C8",
+   "image": "images/item/53000bbbc1a3e8a4.png"
   },
   {
    "id": "50f572-18-13",
@@ -5337,7 +5439,8 @@
    "etaFee": null,
    "eta": false,
    "upgradable": true,
-   "source": "https://talewiki.com/?Item/%A5%A2%A5%AF%A5%BB%A5%B5%A5%EA/%A5%A8%A5%D5%A5%A7%A5%AF%A5%C8"
+   "source": "https://talewiki.com/?Item/%A5%A2%A5%AF%A5%BB%A5%B5%A5%EA/%A5%A8%A5%D5%A5%A7%A5%AF%A5%C8",
+   "image": "images/item/3b67c847c3e5ec52.png"
   },
   {
    "id": "50f572-19-48",
@@ -5362,7 +5465,8 @@
    "etaFee": null,
    "eta": false,
    "upgradable": true,
-   "source": "https://talewiki.com/?Item/%A5%A2%A5%AF%A5%BB%A5%B5%A5%EA/%A5%A8%A5%D5%A5%A7%A5%AF%A5%C8"
+   "source": "https://talewiki.com/?Item/%A5%A2%A5%AF%A5%BB%A5%B5%A5%EA/%A5%A8%A5%D5%A5%A7%A5%AF%A5%C8",
+   "image": "images/item/6a68e44b9c5aca04.png"
   },
   {
    "id": "50f572-19-51",
@@ -5387,7 +5491,8 @@
    "etaFee": null,
    "eta": false,
    "upgradable": true,
-   "source": "https://talewiki.com/?Item/%A5%A2%A5%AF%A5%BB%A5%B5%A5%EA/%A5%A8%A5%D5%A5%A7%A5%AF%A5%C8"
+   "source": "https://talewiki.com/?Item/%A5%A2%A5%AF%A5%BB%A5%B5%A5%EA/%A5%A8%A5%D5%A5%A7%A5%AF%A5%C8",
+   "image": "images/item/90d9995d877f6540.png"
   },
   {
    "id": "50f572-19-54",
@@ -5412,7 +5517,8 @@
    "etaFee": null,
    "eta": false,
    "upgradable": true,
-   "source": "https://talewiki.com/?Item/%A5%A2%A5%AF%A5%BB%A5%B5%A5%EA/%A5%A8%A5%D5%A5%A7%A5%AF%A5%C8"
+   "source": "https://talewiki.com/?Item/%A5%A2%A5%AF%A5%BB%A5%B5%A5%EA/%A5%A8%A5%D5%A5%A7%A5%AF%A5%C8",
+   "image": "images/item/10ead9941bef6451.png"
   },
   {
    "id": "50f572-19-57",
@@ -5437,7 +5543,8 @@
    "etaFee": null,
    "eta": false,
    "upgradable": true,
-   "source": "https://talewiki.com/?Item/%A5%A2%A5%AF%A5%BB%A5%B5%A5%EA/%A5%A8%A5%D5%A5%A7%A5%AF%A5%C8"
+   "source": "https://talewiki.com/?Item/%A5%A2%A5%AF%A5%BB%A5%B5%A5%EA/%A5%A8%A5%D5%A5%A7%A5%AF%A5%C8",
+   "image": "images/item/b713a94ebd634553.png"
   },
   {
    "id": "50f572-19-60",
@@ -5462,7 +5569,8 @@
    "etaFee": null,
    "eta": false,
    "upgradable": true,
-   "source": "https://talewiki.com/?Item/%A5%A2%A5%AF%A5%BB%A5%B5%A5%EA/%A5%A8%A5%D5%A5%A7%A5%AF%A5%C8"
+   "source": "https://talewiki.com/?Item/%A5%A2%A5%AF%A5%BB%A5%B5%A5%EA/%A5%A8%A5%D5%A5%A7%A5%AF%A5%C8",
+   "image": "images/item/ee84aae3df2c7f03.png"
   },
   {
    "id": "50f572-19-63",
@@ -5487,7 +5595,8 @@
    "etaFee": null,
    "eta": false,
    "upgradable": true,
-   "source": "https://talewiki.com/?Item/%A5%A2%A5%AF%A5%BB%A5%B5%A5%EA/%A5%A8%A5%D5%A5%A7%A5%AF%A5%C8"
+   "source": "https://talewiki.com/?Item/%A5%A2%A5%AF%A5%BB%A5%B5%A5%EA/%A5%A8%A5%D5%A5%A7%A5%AF%A5%C8",
+   "image": "images/item/b467375f06f532c6.png"
   },
   {
    "id": "50f572-19-66",
@@ -5512,7 +5621,8 @@
    "etaFee": null,
    "eta": false,
    "upgradable": true,
-   "source": "https://talewiki.com/?Item/%A5%A2%A5%AF%A5%BB%A5%B5%A5%EA/%A5%A8%A5%D5%A5%A7%A5%AF%A5%C8"
+   "source": "https://talewiki.com/?Item/%A5%A2%A5%AF%A5%BB%A5%B5%A5%EA/%A5%A8%A5%D5%A5%A7%A5%AF%A5%C8",
+   "image": "images/item/37b7cffbd6e77ece.png"
   },
   {
    "id": "50f572-19-69",
@@ -5537,7 +5647,8 @@
    "etaFee": null,
    "eta": false,
    "upgradable": true,
-   "source": "https://talewiki.com/?Item/%A5%A2%A5%AF%A5%BB%A5%B5%A5%EA/%A5%A8%A5%D5%A5%A7%A5%AF%A5%C8"
+   "source": "https://talewiki.com/?Item/%A5%A2%A5%AF%A5%BB%A5%B5%A5%EA/%A5%A8%A5%D5%A5%A7%A5%AF%A5%C8",
+   "image": "images/item/fe93092023d04010.png"
   },
   {
    "id": "50f572-19-72",
@@ -5562,7 +5673,8 @@
    "etaFee": null,
    "eta": false,
    "upgradable": true,
-   "source": "https://talewiki.com/?Item/%A5%A2%A5%AF%A5%BB%A5%B5%A5%EA/%A5%A8%A5%D5%A5%A7%A5%AF%A5%C8"
+   "source": "https://talewiki.com/?Item/%A5%A2%A5%AF%A5%BB%A5%B5%A5%EA/%A5%A8%A5%D5%A5%A7%A5%AF%A5%C8",
+   "image": "images/item/983ba466b8b38557.png"
   },
   {
    "id": "50f572-20-59",
@@ -5587,7 +5699,8 @@
    "etaFee": null,
    "eta": false,
    "upgradable": true,
-   "source": "https://talewiki.com/?Item/%A5%A2%A5%AF%A5%BB%A5%B5%A5%EA/%A5%A8%A5%D5%A5%A7%A5%AF%A5%C8"
+   "source": "https://talewiki.com/?Item/%A5%A2%A5%AF%A5%BB%A5%B5%A5%EA/%A5%A8%A5%D5%A5%A7%A5%AF%A5%C8",
+   "image": "images/item/025ba4338bcfc4ff.png"
   },
   {
    "id": "50f572-20-62",
@@ -5612,7 +5725,8 @@
    "etaFee": null,
    "eta": false,
    "upgradable": true,
-   "source": "https://talewiki.com/?Item/%A5%A2%A5%AF%A5%BB%A5%B5%A5%EA/%A5%A8%A5%D5%A5%A7%A5%AF%A5%C8"
+   "source": "https://talewiki.com/?Item/%A5%A2%A5%AF%A5%BB%A5%B5%A5%EA/%A5%A8%A5%D5%A5%A7%A5%AF%A5%C8",
+   "image": "images/item/4de1aea58a8a30af.png"
   },
   {
    "id": "50f572-20-65",
@@ -5637,7 +5751,8 @@
    "etaFee": null,
    "eta": false,
    "upgradable": true,
-   "source": "https://talewiki.com/?Item/%A5%A2%A5%AF%A5%BB%A5%B5%A5%EA/%A5%A8%A5%D5%A5%A7%A5%AF%A5%C8"
+   "source": "https://talewiki.com/?Item/%A5%A2%A5%AF%A5%BB%A5%B5%A5%EA/%A5%A8%A5%D5%A5%A7%A5%AF%A5%C8",
+   "image": "images/item/e7ca10c9ed287d7d.png"
   },
   {
    "id": "50f572-20-68",
@@ -5662,7 +5777,8 @@
    "etaFee": null,
    "eta": false,
    "upgradable": true,
-   "source": "https://talewiki.com/?Item/%A5%A2%A5%AF%A5%BB%A5%B5%A5%EA/%A5%A8%A5%D5%A5%A7%A5%AF%A5%C8"
+   "source": "https://talewiki.com/?Item/%A5%A2%A5%AF%A5%BB%A5%B5%A5%EA/%A5%A8%A5%D5%A5%A7%A5%AF%A5%C8",
+   "image": "images/item/b92684c90530c1d2.png"
   },
   {
    "id": "50f572-20-71",
@@ -5687,7 +5803,8 @@
    "etaFee": null,
    "eta": false,
    "upgradable": true,
-   "source": "https://talewiki.com/?Item/%A5%A2%A5%AF%A5%BB%A5%B5%A5%EA/%A5%A8%A5%D5%A5%A7%A5%AF%A5%C8"
+   "source": "https://talewiki.com/?Item/%A5%A2%A5%AF%A5%BB%A5%B5%A5%EA/%A5%A8%A5%D5%A5%A7%A5%AF%A5%C8",
+   "image": "images/item/0bb9193878f13a87.png"
   },
   {
    "id": "50f572-22-25",
@@ -5712,7 +5829,8 @@
    "etaFee": null,
    "eta": false,
    "upgradable": true,
-   "source": "https://talewiki.com/?Item/%A5%A2%A5%AF%A5%BB%A5%B5%A5%EA/%A5%A8%A5%D5%A5%A7%A5%AF%A5%C8"
+   "source": "https://talewiki.com/?Item/%A5%A2%A5%AF%A5%BB%A5%B5%A5%EA/%A5%A8%A5%D5%A5%A7%A5%AF%A5%C8",
+   "image": "images/item/f9a63b56559ff34d.png"
   },
   {
    "id": "50f572-22-30",
@@ -5737,7 +5855,8 @@
    "etaFee": null,
    "eta": false,
    "upgradable": true,
-   "source": "https://talewiki.com/?Item/%A5%A2%A5%AF%A5%BB%A5%B5%A5%EA/%A5%A8%A5%D5%A5%A7%A5%AF%A5%C8"
+   "source": "https://talewiki.com/?Item/%A5%A2%A5%AF%A5%BB%A5%B5%A5%EA/%A5%A8%A5%D5%A5%A7%A5%AF%A5%C8",
+   "image": "images/item/0b425acae810a494.png"
   },
   {
    "id": "50f572-22-56",
@@ -5812,7 +5931,8 @@
    "etaFee": null,
    "eta": false,
    "upgradable": true,
-   "source": "https://talewiki.com/?Item/%A5%A2%A5%AF%A5%BB%A5%B5%A5%EA/%A5%A8%A5%D5%A5%A7%A5%AF%A5%C8"
+   "source": "https://talewiki.com/?Item/%A5%A2%A5%AF%A5%BB%A5%B5%A5%EA/%A5%A8%A5%D5%A5%A7%A5%AF%A5%C8",
+   "image": "images/item/e8c954a49a7fcf63.png"
   },
   {
    "id": "50f572-22-65",
@@ -5837,7 +5957,8 @@
    "etaFee": null,
    "eta": false,
    "upgradable": true,
-   "source": "https://talewiki.com/?Item/%A5%A2%A5%AF%A5%BB%A5%B5%A5%EA/%A5%A8%A5%D5%A5%A7%A5%AF%A5%C8"
+   "source": "https://talewiki.com/?Item/%A5%A2%A5%AF%A5%BB%A5%B5%A5%EA/%A5%A8%A5%D5%A5%A7%A5%AF%A5%C8",
+   "image": "images/item/8ec900285e5e6318.png"
   },
   {
    "id": "50f572-22-68",
@@ -5862,7 +5983,8 @@
    "etaFee": null,
    "eta": false,
    "upgradable": true,
-   "source": "https://talewiki.com/?Item/%A5%A2%A5%AF%A5%BB%A5%B5%A5%EA/%A5%A8%A5%D5%A5%A7%A5%AF%A5%C8"
+   "source": "https://talewiki.com/?Item/%A5%A2%A5%AF%A5%BB%A5%B5%A5%EA/%A5%A8%A5%D5%A5%A7%A5%AF%A5%C8",
+   "image": "images/item/54f816e58121fe0c.png"
   },
   {
    "id": "50f572-22-71",
@@ -5887,7 +6009,8 @@
    "etaFee": null,
    "eta": false,
    "upgradable": true,
-   "source": "https://talewiki.com/?Item/%A5%A2%A5%AF%A5%BB%A5%B5%A5%EA/%A5%A8%A5%D5%A5%A7%A5%AF%A5%C8"
+   "source": "https://talewiki.com/?Item/%A5%A2%A5%AF%A5%BB%A5%B5%A5%EA/%A5%A8%A5%D5%A5%A7%A5%AF%A5%C8",
+   "image": "images/item/54f816e58121fe0c.png"
   },
   {
    "id": "50f572-22-74",
@@ -5912,7 +6035,8 @@
    "etaFee": null,
    "eta": false,
    "upgradable": true,
-   "source": "https://talewiki.com/?Item/%A5%A2%A5%AF%A5%BB%A5%B5%A5%EA/%A5%A8%A5%D5%A5%A7%A5%AF%A5%C8"
+   "source": "https://talewiki.com/?Item/%A5%A2%A5%AF%A5%BB%A5%B5%A5%EA/%A5%A8%A5%D5%A5%A7%A5%AF%A5%C8",
+   "image": "images/item/54f816e58121fe0c.png"
   },
   {
    "id": "50f572-22-77",
@@ -5937,7 +6061,8 @@
    "etaFee": null,
    "eta": false,
    "upgradable": true,
-   "source": "https://talewiki.com/?Item/%A5%A2%A5%AF%A5%BB%A5%B5%A5%EA/%A5%A8%A5%D5%A5%A7%A5%AF%A5%C8"
+   "source": "https://talewiki.com/?Item/%A5%A2%A5%AF%A5%BB%A5%B5%A5%EA/%A5%A8%A5%D5%A5%A7%A5%AF%A5%C8",
+   "image": "images/item/54f816e58121fe0c.png"
   },
   {
    "id": "50f572-22-80",
@@ -5962,7 +6087,8 @@
    "etaFee": null,
    "eta": false,
    "upgradable": true,
-   "source": "https://talewiki.com/?Item/%A5%A2%A5%AF%A5%BB%A5%B5%A5%EA/%A5%A8%A5%D5%A5%A7%A5%AF%A5%C8"
+   "source": "https://talewiki.com/?Item/%A5%A2%A5%AF%A5%BB%A5%B5%A5%EA/%A5%A8%A5%D5%A5%A7%A5%AF%A5%C8",
+   "image": "images/item/54f816e58121fe0c.png"
   },
   {
    "id": "50f572-23-8",
@@ -5987,7 +6113,8 @@
    "etaFee": null,
    "eta": false,
    "upgradable": true,
-   "source": "https://talewiki.com/?Item/%A5%A2%A5%AF%A5%BB%A5%B5%A5%EA/%A5%A8%A5%D5%A5%A7%A5%AF%A5%C8"
+   "source": "https://talewiki.com/?Item/%A5%A2%A5%AF%A5%BB%A5%B5%A5%EA/%A5%A8%A5%D5%A5%A7%A5%AF%A5%C8",
+   "image": "images/item/25418fa667569881.png"
   },
   {
    "id": "50f572-23-11",
@@ -6012,7 +6139,8 @@
    "etaFee": null,
    "eta": false,
    "upgradable": true,
-   "source": "https://talewiki.com/?Item/%A5%A2%A5%AF%A5%BB%A5%B5%A5%EA/%A5%A8%A5%D5%A5%A7%A5%AF%A5%C8"
+   "source": "https://talewiki.com/?Item/%A5%A2%A5%AF%A5%BB%A5%B5%A5%EA/%A5%A8%A5%D5%A5%A7%A5%AF%A5%C8",
+   "image": "images/item/08144d27fa87cc16.png"
   },
   {
    "id": "50f572-23-31",
@@ -6037,7 +6165,8 @@
    "etaFee": null,
    "eta": false,
    "upgradable": true,
-   "source": "https://talewiki.com/?Item/%A5%A2%A5%AF%A5%BB%A5%B5%A5%EA/%A5%A8%A5%D5%A5%A7%A5%AF%A5%C8"
+   "source": "https://talewiki.com/?Item/%A5%A2%A5%AF%A5%BB%A5%B5%A5%EA/%A5%A8%A5%D5%A5%A7%A5%AF%A5%C8",
+   "image": "images/item/3b83d5aa9c6e5f93.png"
   },
   {
    "id": "50f572-23-40",
@@ -6062,7 +6191,8 @@
    "etaFee": null,
    "eta": false,
    "upgradable": true,
-   "source": "https://talewiki.com/?Item/%A5%A2%A5%AF%A5%BB%A5%B5%A5%EA/%A5%A8%A5%D5%A5%A7%A5%AF%A5%C8"
+   "source": "https://talewiki.com/?Item/%A5%A2%A5%AF%A5%BB%A5%B5%A5%EA/%A5%A8%A5%D5%A5%A7%A5%AF%A5%C8",
+   "image": "images/item/e3530c7d059de9fa.png"
   },
   {
    "id": "50f572-23-44",
@@ -6087,7 +6217,8 @@
    "etaFee": null,
    "eta": false,
    "upgradable": true,
-   "source": "https://talewiki.com/?Item/%A5%A2%A5%AF%A5%BB%A5%B5%A5%EA/%A5%A8%A5%D5%A5%A7%A5%AF%A5%C8"
+   "source": "https://talewiki.com/?Item/%A5%A2%A5%AF%A5%BB%A5%B5%A5%EA/%A5%A8%A5%D5%A5%A7%A5%AF%A5%C8",
+   "image": "images/item/298f962171e5bd93.png"
   },
   {
    "id": "50f572-23-47",
@@ -6112,7 +6243,8 @@
    "etaFee": null,
    "eta": false,
    "upgradable": true,
-   "source": "https://talewiki.com/?Item/%A5%A2%A5%AF%A5%BB%A5%B5%A5%EA/%A5%A8%A5%D5%A5%A7%A5%AF%A5%C8"
+   "source": "https://talewiki.com/?Item/%A5%A2%A5%AF%A5%BB%A5%B5%A5%EA/%A5%A8%A5%D5%A5%A7%A5%AF%A5%C8",
+   "image": "images/item/a8cad2e0dd892d72.png"
   },
   {
    "id": "50f572-23-50",
@@ -6137,7 +6269,8 @@
    "etaFee": null,
    "eta": false,
    "upgradable": true,
-   "source": "https://talewiki.com/?Item/%A5%A2%A5%AF%A5%BB%A5%B5%A5%EA/%A5%A8%A5%D5%A5%A7%A5%AF%A5%C8"
+   "source": "https://talewiki.com/?Item/%A5%A2%A5%AF%A5%BB%A5%B5%A5%EA/%A5%A8%A5%D5%A5%A7%A5%AF%A5%C8",
+   "image": "images/item/8fbbc617a6b912d8.png"
   },
   {
    "id": "50f572-23-53",
@@ -6162,7 +6295,8 @@
    "etaFee": null,
    "eta": false,
    "upgradable": true,
-   "source": "https://talewiki.com/?Item/%A5%A2%A5%AF%A5%BB%A5%B5%A5%EA/%A5%A8%A5%D5%A5%A7%A5%AF%A5%C8"
+   "source": "https://talewiki.com/?Item/%A5%A2%A5%AF%A5%BB%A5%B5%A5%EA/%A5%A8%A5%D5%A5%A7%A5%AF%A5%C8",
+   "image": "images/item/3b7a148883067044.png"
   },
   {
    "id": "50f572-23-57",
@@ -6187,7 +6321,8 @@
    "etaFee": null,
    "eta": false,
    "upgradable": true,
-   "source": "https://talewiki.com/?Item/%A5%A2%A5%AF%A5%BB%A5%B5%A5%EA/%A5%A8%A5%D5%A5%A7%A5%AF%A5%C8"
+   "source": "https://talewiki.com/?Item/%A5%A2%A5%AF%A5%BB%A5%B5%A5%EA/%A5%A8%A5%D5%A5%A7%A5%AF%A5%C8",
+   "image": "images/item/3b7a148883067044.png"
   },
   {
    "id": "50f572-23-60",
@@ -6212,7 +6347,8 @@
    "etaFee": null,
    "eta": false,
    "upgradable": true,
-   "source": "https://talewiki.com/?Item/%A5%A2%A5%AF%A5%BB%A5%B5%A5%EA/%A5%A8%A5%D5%A5%A7%A5%AF%A5%C8"
+   "source": "https://talewiki.com/?Item/%A5%A2%A5%AF%A5%BB%A5%B5%A5%EA/%A5%A8%A5%D5%A5%A7%A5%AF%A5%C8",
+   "image": "images/item/3b7a148883067044.png"
   },
   {
    "id": "50f572-23-63",
@@ -6237,7 +6373,8 @@
    "etaFee": null,
    "eta": false,
    "upgradable": true,
-   "source": "https://talewiki.com/?Item/%A5%A2%A5%AF%A5%BB%A5%B5%A5%EA/%A5%A8%A5%D5%A5%A7%A5%AF%A5%C8"
+   "source": "https://talewiki.com/?Item/%A5%A2%A5%AF%A5%BB%A5%B5%A5%EA/%A5%A8%A5%D5%A5%A7%A5%AF%A5%C8",
+   "image": "images/item/3b7a148883067044.png"
   },
   {
    "id": "50f572-23-66",
@@ -6262,7 +6399,8 @@
    "etaFee": null,
    "eta": false,
    "upgradable": true,
-   "source": "https://talewiki.com/?Item/%A5%A2%A5%AF%A5%BB%A5%B5%A5%EA/%A5%A8%A5%D5%A5%A7%A5%AF%A5%C8"
+   "source": "https://talewiki.com/?Item/%A5%A2%A5%AF%A5%BB%A5%B5%A5%EA/%A5%A8%A5%D5%A5%A7%A5%AF%A5%C8",
+   "image": "images/item/3b7a148883067044.png"
   },
   {
    "id": "50f572-23-70",
@@ -6287,7 +6425,8 @@
    "etaFee": null,
    "eta": false,
    "upgradable": true,
-   "source": "https://talewiki.com/?Item/%A5%A2%A5%AF%A5%BB%A5%B5%A5%EA/%A5%A8%A5%D5%A5%A7%A5%AF%A5%C8"
+   "source": "https://talewiki.com/?Item/%A5%A2%A5%AF%A5%BB%A5%B5%A5%EA/%A5%A8%A5%D5%A5%A7%A5%AF%A5%C8",
+   "image": "images/item/3b7a148883067044.png"
   },
   {
    "id": "50f572-23-73",
@@ -6312,7 +6451,8 @@
    "etaFee": null,
    "eta": false,
    "upgradable": true,
-   "source": "https://talewiki.com/?Item/%A5%A2%A5%AF%A5%BB%A5%B5%A5%EA/%A5%A8%A5%D5%A5%A7%A5%AF%A5%C8"
+   "source": "https://talewiki.com/?Item/%A5%A2%A5%AF%A5%BB%A5%B5%A5%EA/%A5%A8%A5%D5%A5%A7%A5%AF%A5%C8",
+   "image": "images/item/3b7a148883067044.png"
   },
   {
    "id": "50f572-23-76",
@@ -6337,7 +6477,8 @@
    "etaFee": null,
    "eta": false,
    "upgradable": true,
-   "source": "https://talewiki.com/?Item/%A5%A2%A5%AF%A5%BB%A5%B5%A5%EA/%A5%A8%A5%D5%A5%A7%A5%AF%A5%C8"
+   "source": "https://talewiki.com/?Item/%A5%A2%A5%AF%A5%BB%A5%B5%A5%EA/%A5%A8%A5%D5%A5%A7%A5%AF%A5%C8",
+   "image": "images/item/3b7a148883067044.png"
   },
   {
    "id": "50f572-23-79",
@@ -6362,7 +6503,8 @@
    "etaFee": null,
    "eta": false,
    "upgradable": true,
-   "source": "https://talewiki.com/?Item/%A5%A2%A5%AF%A5%BB%A5%B5%A5%EA/%A5%A8%A5%D5%A5%A7%A5%AF%A5%C8"
+   "source": "https://talewiki.com/?Item/%A5%A2%A5%AF%A5%BB%A5%B5%A5%EA/%A5%A8%A5%D5%A5%A7%A5%AF%A5%C8",
+   "image": "images/item/3b7a148883067044.png"
   },
   {
    "id": "50f572-24-22",
@@ -6387,7 +6529,8 @@
    "etaFee": null,
    "eta": false,
    "upgradable": true,
-   "source": "https://talewiki.com/?Item/%A5%A2%A5%AF%A5%BB%A5%B5%A5%EA/%A5%A8%A5%D5%A5%A7%A5%AF%A5%C8"
+   "source": "https://talewiki.com/?Item/%A5%A2%A5%AF%A5%BB%A5%B5%A5%EA/%A5%A8%A5%D5%A5%A7%A5%AF%A5%C8",
+   "image": "images/item/60b8fbc80e344dd8.png"
   },
   {
    "id": "50f572-24-25",
@@ -6437,7 +6580,8 @@
    "etaFee": null,
    "eta": false,
    "upgradable": true,
-   "source": "https://talewiki.com/?Item/%A5%A2%A5%AF%A5%BB%A5%B5%A5%EA/%A5%A8%A5%D5%A5%A7%A5%AF%A5%C8"
+   "source": "https://talewiki.com/?Item/%A5%A2%A5%AF%A5%BB%A5%B5%A5%EA/%A5%A8%A5%D5%A5%A7%A5%AF%A5%C8",
+   "image": "images/item/97da9053472cd42e.png"
   },
   {
    "id": "50f572-24-31",
@@ -6943,7 +7087,8 @@
    "etaFee": null,
    "eta": false,
    "upgradable": true,
-   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%A5%A2%A1%BC%A5%DF%A5%F3%A5%B0%A5%BD%A1%BC%A5%C9"
+   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%A5%A2%A1%BC%A5%DF%A5%F3%A5%B0%A5%BD%A1%BC%A5%C9",
+   "image": "images/item/4f02b4f4823e1ce8.png"
   },
   {
    "id": "5d1664-8-12",
@@ -6971,7 +7116,8 @@
    "etaFee": null,
    "eta": false,
    "upgradable": true,
-   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%A5%A2%A1%BC%A5%DF%A5%F3%A5%B0%A5%BD%A1%BC%A5%C9"
+   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%A5%A2%A1%BC%A5%DF%A5%F3%A5%B0%A5%BD%A1%BC%A5%C9",
+   "image": "images/item/d7f881bb2bf3ba4e.png"
   },
   {
    "id": "5d1664-8-15",
@@ -7055,7 +7201,8 @@
    "etaFee": null,
    "eta": false,
    "upgradable": true,
-   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%A5%A2%A1%BC%A5%DF%A5%F3%A5%B0%A5%BD%A1%BC%A5%C9"
+   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%A5%A2%A1%BC%A5%DF%A5%F3%A5%B0%A5%BD%A1%BC%A5%C9",
+   "image": "images/item/d6945c59d18183bf.png"
   },
   {
    "id": "5d1664-8-24",
@@ -7083,7 +7230,8 @@
    "etaFee": null,
    "eta": false,
    "upgradable": true,
-   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%A5%A2%A1%BC%A5%DF%A5%F3%A5%B0%A5%BD%A1%BC%A5%C9"
+   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%A5%A2%A1%BC%A5%DF%A5%F3%A5%B0%A5%BD%A1%BC%A5%C9",
+   "image": "images/item/2c393957a8121d35.png"
   },
   {
    "id": "5d1664-8-27",
@@ -7195,7 +7343,8 @@
    "etaFee": null,
    "eta": false,
    "upgradable": true,
-   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%A5%B5%A5%A4%A5%BA"
+   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%A5%B5%A5%A4%A5%BA",
+   "image": "images/item/575d79cd8ec06df1.png"
   },
   {
    "id": "634511-8-12",
@@ -7223,7 +7372,8 @@
    "etaFee": null,
    "eta": false,
    "upgradable": true,
-   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%A5%B5%A5%A4%A5%BA"
+   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%A5%B5%A5%A4%A5%BA",
+   "image": "images/item/6f1739a400a56e8c.png"
   },
   {
    "id": "634511-8-15",
@@ -7251,7 +7401,8 @@
    "etaFee": null,
    "eta": false,
    "upgradable": true,
-   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%A5%B5%A5%A4%A5%BA"
+   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%A5%B5%A5%A4%A5%BA",
+   "image": "images/item/a8dfb5b3581bb578.png"
   },
   {
    "id": "634511-8-18",
@@ -7335,7 +7486,8 @@
    "etaFee": null,
    "eta": false,
    "upgradable": true,
-   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%A5%B5%A5%A4%A5%BA"
+   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%A5%B5%A5%A4%A5%BA",
+   "image": "images/item/d6945c59d18183bf.png"
   },
   {
    "id": "634511-8-27",
@@ -7363,7 +7515,8 @@
    "etaFee": null,
    "eta": false,
    "upgradable": true,
-   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%A5%B5%A5%A4%A5%BA"
+   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%A5%B5%A5%A4%A5%BA",
+   "image": "images/item/42e05c7a8f449388.png"
   },
   {
    "id": "634511-8-30",
@@ -7391,7 +7544,8 @@
    "etaFee": 296680000,
    "eta": true,
    "upgradable": true,
-   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%A5%B5%A5%A4%A5%BA"
+   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%A5%B5%A5%A4%A5%BA",
+   "image": "images/monster/b89cdb1617f1965b.gif"
   },
   {
    "id": "634511-8-33",
@@ -7419,7 +7573,8 @@
    "etaFee": 313680000,
    "eta": true,
    "upgradable": true,
-   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%A5%B5%A5%A4%A5%BA"
+   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%A5%B5%A5%A4%A5%BA",
+   "image": "images/monster/b89cdb1617f1965b.gif"
   },
   {
    "id": "66663a-11-6",
@@ -7481,7 +7636,8 @@
    "etaFee": null,
    "eta": false,
    "upgradable": true,
-   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%C5%E1"
+   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%C5%E1",
+   "image": "images/item/dc1dd3e754d62bee.png"
   },
   {
    "id": "66663a-11-12",
@@ -7512,7 +7668,8 @@
    "etaFee": null,
    "eta": false,
    "upgradable": true,
-   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%C5%E1"
+   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%C5%E1",
+   "image": "images/item/5355c8135abc3478.png"
   },
   {
    "id": "66663a-11-15",
@@ -7543,7 +7700,8 @@
    "etaFee": null,
    "eta": false,
    "upgradable": true,
-   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%C5%E1"
+   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%C5%E1",
+   "image": "images/item/c87fd4511217e735.png"
   },
   {
    "id": "66663a-11-18",
@@ -7574,7 +7732,8 @@
    "etaFee": null,
    "eta": false,
    "upgradable": true,
-   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%C5%E1"
+   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%C5%E1",
+   "image": "images/item/c87fd4511217e735.png"
   },
   {
    "id": "66663a-11-21",
@@ -7605,7 +7764,8 @@
    "etaFee": null,
    "eta": false,
    "upgradable": true,
-   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%C5%E1"
+   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%C5%E1",
+   "image": "images/item/d6945c59d18183bf.png"
   },
   {
    "id": "66663a-11-24",
@@ -7636,7 +7796,8 @@
    "etaFee": null,
    "eta": false,
    "upgradable": true,
-   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%C5%E1"
+   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%C5%E1",
+   "image": "images/item/e5446403c8b5014a.png"
   },
   {
    "id": "66663a-11-27",
@@ -7667,7 +7828,8 @@
    "etaFee": 296680000,
    "eta": true,
    "upgradable": true,
-   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%C5%E1"
+   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%C5%E1",
+   "image": "images/item/f1798536a3591bd3.png"
   },
   {
    "id": "66663a-11-30",
@@ -7698,7 +7860,8 @@
    "etaFee": 313680000,
    "eta": true,
    "upgradable": true,
-   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%C5%E1"
+   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%C5%E1",
+   "image": "images/item/f1798536a3591bd3.png"
   },
   {
    "id": "6a818e-11-6",
@@ -7754,7 +7917,8 @@
    "etaFee": null,
    "eta": false,
    "upgradable": true,
-   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%CA%DC"
+   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%CA%DC",
+   "image": "images/item/9c69f07a37142ff5.png"
   },
   {
    "id": "6a818e-11-12",
@@ -7782,7 +7946,8 @@
    "etaFee": null,
    "eta": false,
    "upgradable": true,
-   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%CA%DC"
+   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%CA%DC",
+   "image": "images/item/13858b14fd92998a.png"
   },
   {
    "id": "6a818e-11-15",
@@ -7866,7 +8031,8 @@
    "etaFee": null,
    "eta": false,
    "upgradable": true,
-   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%CA%DC"
+   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%CA%DC",
+   "image": "images/item/d6945c59d18183bf.png"
   },
   {
    "id": "6a818e-11-24",
@@ -7894,7 +8060,8 @@
    "etaFee": null,
    "eta": false,
    "upgradable": true,
-   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%CA%DC"
+   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%CA%DC",
+   "image": "images/item/be96f17949495f17.png"
   },
   {
    "id": "6a818e-11-27",
@@ -7922,7 +8089,8 @@
    "etaFee": 296680000,
    "eta": true,
    "upgradable": true,
-   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%CA%DC"
+   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%CA%DC",
+   "image": "images/skill/e0a1386204143277.png"
   },
   {
    "id": "6a818e-11-30",
@@ -7950,7 +8118,8 @@
    "etaFee": 313680000,
    "eta": true,
    "upgradable": true,
-   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%CA%DC"
+   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%CA%DC",
+   "image": "images/skill/e0a1386204143277.png"
   },
   {
    "id": "6fd944-10-6",
@@ -8006,7 +8175,8 @@
    "etaFee": null,
    "eta": false,
    "upgradable": true,
-   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%A5%CF%A5%F3%A5%C9%A5%D9%A5%EB"
+   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%A5%CF%A5%F3%A5%C9%A5%D9%A5%EB",
+   "image": "images/item/cbacfa9b17e791a3.png"
   },
   {
    "id": "6fd944-10-12",
@@ -8034,7 +8204,8 @@
    "etaFee": null,
    "eta": false,
    "upgradable": true,
-   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%A5%CF%A5%F3%A5%C9%A5%D9%A5%EB"
+   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%A5%CF%A5%F3%A5%C9%A5%D9%A5%EB",
+   "image": "images/item/df0c8f6bbcf419f6.png"
   },
   {
    "id": "6fd944-10-15",
@@ -8062,7 +8233,8 @@
    "etaFee": null,
    "eta": false,
    "upgradable": true,
-   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%A5%CF%A5%F3%A5%C9%A5%D9%A5%EB"
+   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%A5%CF%A5%F3%A5%C9%A5%D9%A5%EB",
+   "image": "images/item/53bcca9bc295c3e2.png"
   },
   {
    "id": "6fd944-10-18",
@@ -8118,7 +8290,8 @@
    "etaFee": null,
    "eta": false,
    "upgradable": true,
-   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%A5%CF%A5%F3%A5%C9%A5%D9%A5%EB"
+   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%A5%CF%A5%F3%A5%C9%A5%D9%A5%EB",
+   "image": "images/item/907fea957f3b1fa9.png"
   },
   {
    "id": "6fd944-10-24",
@@ -8146,7 +8319,8 @@
    "etaFee": null,
    "eta": false,
    "upgradable": true,
-   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%A5%CF%A5%F3%A5%C9%A5%D9%A5%EB"
+   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%A5%CF%A5%F3%A5%C9%A5%D9%A5%EB",
+   "image": "images/item/d6945c59d18183bf.png"
   },
   {
    "id": "6fd944-10-27",
@@ -8174,7 +8348,8 @@
    "etaFee": null,
    "eta": false,
    "upgradable": true,
-   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%A5%CF%A5%F3%A5%C9%A5%D9%A5%EB"
+   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%A5%CF%A5%F3%A5%C9%A5%D9%A5%EB",
+   "image": "images/item/dc83bdaaaf33b6ce.png"
   },
   {
    "id": "6fd944-10-30",
@@ -8260,7 +8435,8 @@
    "etaFee": null,
    "eta": false,
    "upgradable": false,
-   "source": "https://talewiki.com/?Item/%CB%C9%B6%F1/%CF%D3/%A5%D6%A5%EC%A5%B9%A5%EC%A5%C3%A5%C8%A1%CA%B8%EE%C9%E4%A1%CB"
+   "source": "https://talewiki.com/?Item/%CB%C9%B6%F1/%CF%D3/%A5%D6%A5%EC%A5%B9%A5%EC%A5%C3%A5%C8%A1%CA%B8%EE%C9%E4%A1%CB",
+   "image": "images/item/dca80a658389c2ee.png"
   },
   {
    "id": "6ffb02-9-18",
@@ -8290,7 +8466,8 @@
    "etaFee": null,
    "eta": false,
    "upgradable": true,
-   "source": "https://talewiki.com/?Item/%CB%C9%B6%F1/%CF%D3/%A5%D6%A5%EC%A5%B9%A5%EC%A5%C3%A5%C8%A1%CA%B8%EE%C9%E4%A1%CB"
+   "source": "https://talewiki.com/?Item/%CB%C9%B6%F1/%CF%D3/%A5%D6%A5%EC%A5%B9%A5%EC%A5%C3%A5%C8%A1%CA%B8%EE%C9%E4%A1%CB",
+   "image": "images/item/0efa27db28c04df5.png"
   },
   {
    "id": "6ffb02-9-21",
@@ -8320,7 +8497,8 @@
    "etaFee": null,
    "eta": false,
    "upgradable": true,
-   "source": "https://talewiki.com/?Item/%CB%C9%B6%F1/%CF%D3/%A5%D6%A5%EC%A5%B9%A5%EC%A5%C3%A5%C8%A1%CA%B8%EE%C9%E4%A1%CB"
+   "source": "https://talewiki.com/?Item/%CB%C9%B6%F1/%CF%D3/%A5%D6%A5%EC%A5%B9%A5%EC%A5%C3%A5%C8%A1%CA%B8%EE%C9%E4%A1%CB",
+   "image": "images/item/a45b0e1027955eab.png"
   },
   {
    "id": "6ffb02-9-24",
@@ -8350,7 +8528,8 @@
    "etaFee": 296680000,
    "eta": true,
    "upgradable": true,
-   "source": "https://talewiki.com/?Item/%CB%C9%B6%F1/%CF%D3/%A5%D6%A5%EC%A5%B9%A5%EC%A5%C3%A5%C8%A1%CA%B8%EE%C9%E4%A1%CB"
+   "source": "https://talewiki.com/?Item/%CB%C9%B6%F1/%CF%D3/%A5%D6%A5%EC%A5%B9%A5%EC%A5%C3%A5%C8%A1%CA%B8%EE%C9%E4%A1%CB",
+   "image": "images/item/a0306e45c91b788b.png"
   },
   {
    "id": "6ffb02-9-27",
@@ -8380,7 +8559,8 @@
    "etaFee": 313680000,
    "eta": true,
    "upgradable": true,
-   "source": "https://talewiki.com/?Item/%CB%C9%B6%F1/%CF%D3/%A5%D6%A5%EC%A5%B9%A5%EC%A5%C3%A5%C8%A1%CA%B8%EE%C9%E4%A1%CB"
+   "source": "https://talewiki.com/?Item/%CB%C9%B6%F1/%CF%D3/%A5%D6%A5%EC%A5%B9%A5%EC%A5%C3%A5%C8%A1%CA%B8%EE%C9%E4%A1%CB",
+   "image": "images/item/a0306e45c91b788b.png"
   },
   {
    "id": "718c81-9-15",
@@ -8436,7 +8616,8 @@
    "etaFee": null,
    "eta": false,
    "upgradable": true,
-   "source": "https://talewiki.com/?Item/%CB%C9%B6%F1/%CF%D3/%CA%AA%CD%FD%C3%C6%C1%D2"
+   "source": "https://talewiki.com/?Item/%CB%C9%B6%F1/%CF%D3/%CA%AA%CD%FD%C3%C6%C1%D2",
+   "image": "images/item/3eacf5061ebfe371.png"
   },
   {
    "id": "718c81-9-21",
@@ -8464,7 +8645,8 @@
    "etaFee": null,
    "eta": false,
    "upgradable": true,
-   "source": "https://talewiki.com/?Item/%CB%C9%B6%F1/%CF%D3/%CA%AA%CD%FD%C3%C6%C1%D2"
+   "source": "https://talewiki.com/?Item/%CB%C9%B6%F1/%CF%D3/%CA%AA%CD%FD%C3%C6%C1%D2",
+   "image": "images/item/b6ea38ce96592fd3.png"
   },
   {
    "id": "718c81-9-24",
@@ -8576,7 +8758,8 @@
    "etaFee": null,
    "eta": false,
    "upgradable": true,
-   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%A5%C8%A1%BC%A5%C6%A5%E0"
+   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%A5%C8%A1%BC%A5%C6%A5%E0",
+   "image": "images/item/6246890787eac3b1.png"
   },
   {
    "id": "821926-6-12",
@@ -8604,7 +8787,8 @@
    "etaFee": null,
    "eta": false,
    "upgradable": true,
-   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%A5%C8%A1%BC%A5%C6%A5%E0"
+   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%A5%C8%A1%BC%A5%C6%A5%E0",
+   "image": "images/item/94dff919b32bf0a3.png"
   },
   {
    "id": "821926-6-15",
@@ -8688,7 +8872,8 @@
    "etaFee": null,
    "eta": false,
    "upgradable": true,
-   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%A5%C8%A1%BC%A5%C6%A5%E0"
+   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%A5%C8%A1%BC%A5%C6%A5%E0",
+   "image": "images/item/d6945c59d18183bf.png"
   },
   {
    "id": "821926-6-24",
@@ -8716,7 +8901,8 @@
    "etaFee": null,
    "eta": false,
    "upgradable": true,
-   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%A5%C8%A1%BC%A5%C6%A5%E0"
+   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%A5%C8%A1%BC%A5%C6%A5%E0",
+   "image": "images/item/ba439166beffdb04.png"
   },
   {
    "id": "821926-6-27",
@@ -8826,7 +9012,8 @@
    "etaFee": null,
    "eta": false,
    "upgradable": true,
-   "source": "https://talewiki.com/?Item/%CB%C9%B6%F1/%CF%D3/%CB%E2%CB%A1%C1%D0%B7%F5"
+   "source": "https://talewiki.com/?Item/%CB%C9%B6%F1/%CF%D3/%CB%E2%CB%A1%C1%D0%B7%F5",
+   "image": "images/item/7ddb70d9f6ca8349.png"
   },
   {
    "id": "9174b3-8-12",
@@ -8853,7 +9040,8 @@
    "etaFee": null,
    "eta": false,
    "upgradable": true,
-   "source": "https://talewiki.com/?Item/%CB%C9%B6%F1/%CF%D3/%CB%E2%CB%A1%C1%D0%B7%F5"
+   "source": "https://talewiki.com/?Item/%CB%C9%B6%F1/%CF%D3/%CB%E2%CB%A1%C1%D0%B7%F5",
+   "image": "images/item/13d74357c7a53550.png"
   },
   {
    "id": "9174b3-8-15",
@@ -8934,7 +9122,8 @@
    "etaFee": null,
    "eta": false,
    "upgradable": true,
-   "source": "https://talewiki.com/?Item/%CB%C9%B6%F1/%CF%D3/%CB%E2%CB%A1%C1%D0%B7%F5"
+   "source": "https://talewiki.com/?Item/%CB%C9%B6%F1/%CF%D3/%CB%E2%CB%A1%C1%D0%B7%F5",
+   "image": "images/item/082a311ba6c86883.png"
   },
   {
    "id": "9174b3-8-24",
@@ -8961,7 +9150,8 @@
    "etaFee": 296680000,
    "eta": true,
    "upgradable": true,
-   "source": "https://talewiki.com/?Item/%CB%C9%B6%F1/%CF%D3/%CB%E2%CB%A1%C1%D0%B7%F5"
+   "source": "https://talewiki.com/?Item/%CB%C9%B6%F1/%CF%D3/%CB%E2%CB%A1%C1%D0%B7%F5",
+   "image": "images/item/0b695de9f3eec337.png"
   },
   {
    "id": "9174b3-8-27",
@@ -8988,7 +9178,8 @@
    "etaFee": 313680000,
    "eta": true,
    "upgradable": true,
-   "source": "https://talewiki.com/?Item/%CB%C9%B6%F1/%CF%D3/%CB%E2%CB%A1%C1%D0%B7%F5"
+   "source": "https://talewiki.com/?Item/%CB%C9%B6%F1/%CF%D3/%CB%E2%CB%A1%C1%D0%B7%F5",
+   "image": "images/item/0b695de9f3eec337.png"
   },
   {
    "id": "9649fd-10-6",
@@ -9044,7 +9235,8 @@
    "etaFee": null,
    "eta": false,
    "upgradable": true,
-   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%A5%B9%A5%E2%A1%BC%A5%EB%A5%BD%A1%BC%A5%C9"
+   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%A5%B9%A5%E2%A1%BC%A5%EB%A5%BD%A1%BC%A5%C9",
+   "image": "images/item/434228a0869b12eb.png"
   },
   {
    "id": "9649fd-10-12",
@@ -9072,7 +9264,8 @@
    "etaFee": null,
    "eta": false,
    "upgradable": true,
-   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%A5%B9%A5%E2%A1%BC%A5%EB%A5%BD%A1%BC%A5%C9"
+   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%A5%B9%A5%E2%A1%BC%A5%EB%A5%BD%A1%BC%A5%C9",
+   "image": "images/item/797f9889536a54a1.png"
   },
   {
    "id": "9649fd-10-15",
@@ -9156,7 +9349,8 @@
    "etaFee": null,
    "eta": false,
    "upgradable": true,
-   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%A5%B9%A5%E2%A1%BC%A5%EB%A5%BD%A1%BC%A5%C9"
+   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%A5%B9%A5%E2%A1%BC%A5%EB%A5%BD%A1%BC%A5%C9",
+   "image": "images/item/d6945c59d18183bf.png"
   },
   {
    "id": "9649fd-10-24",
@@ -9184,7 +9378,8 @@
    "etaFee": null,
    "eta": false,
    "upgradable": true,
-   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%A5%B9%A5%E2%A1%BC%A5%EB%A5%BD%A1%BC%A5%C9"
+   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%A5%B9%A5%E2%A1%BC%A5%EB%A5%BD%A1%BC%A5%C9",
+   "image": "images/item/a01d787b188960e2.png"
   },
   {
    "id": "9649fd-10-27",
@@ -9212,7 +9407,8 @@
    "etaFee": 296680000,
    "eta": true,
    "upgradable": true,
-   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%A5%B9%A5%E2%A1%BC%A5%EB%A5%BD%A1%BC%A5%C9"
+   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%A5%B9%A5%E2%A1%BC%A5%EB%A5%BD%A1%BC%A5%C9",
+   "image": "images/item/620650ccb9406dce.png"
   },
   {
    "id": "9649fd-10-30",
@@ -9240,7 +9436,8 @@
    "etaFee": 313680000,
    "eta": true,
    "upgradable": true,
-   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%A5%B9%A5%E2%A1%BC%A5%EB%A5%BD%A1%BC%A5%C9"
+   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%A5%B9%A5%E2%A1%BC%A5%EB%A5%BD%A1%BC%A5%C9",
+   "image": "images/item/620650ccb9406dce.png"
   },
   {
    "id": "992699-9-36",
@@ -9290,7 +9487,8 @@
    "etaFee": null,
    "eta": false,
    "upgradable": true,
-   "source": "https://talewiki.com/?Item/%CB%C9%B6%F1/%CF%D3/%A5%CA%A5%C3%A5%AF%A5%EB"
+   "source": "https://talewiki.com/?Item/%CB%C9%B6%F1/%CF%D3/%A5%CA%A5%C3%A5%AF%A5%EB",
+   "image": "images/item/68b45587cc39fd21.png"
   },
   {
    "id": "992699-9-42",
@@ -9315,7 +9513,8 @@
    "etaFee": null,
    "eta": false,
    "upgradable": true,
-   "source": "https://talewiki.com/?Item/%CB%C9%B6%F1/%CF%D3/%A5%CA%A5%C3%A5%AF%A5%EB"
+   "source": "https://talewiki.com/?Item/%CB%C9%B6%F1/%CF%D3/%A5%CA%A5%C3%A5%AF%A5%EB",
+   "image": "images/item/2684524ac447e9a1.png"
   },
   {
    "id": "992699-9-45",
@@ -9340,7 +9539,8 @@
    "etaFee": 296680000,
    "eta": true,
    "upgradable": true,
-   "source": "https://talewiki.com/?Item/%CB%C9%B6%F1/%CF%D3/%A5%CA%A5%C3%A5%AF%A5%EB"
+   "source": "https://talewiki.com/?Item/%CB%C9%B6%F1/%CF%D3/%A5%CA%A5%C3%A5%AF%A5%EB",
+   "image": "images/item/dba0b2077a6d703e.png"
   },
   {
    "id": "992699-9-48",
@@ -9365,7 +9565,8 @@
    "etaFee": 313680000,
    "eta": true,
    "upgradable": true,
-   "source": "https://talewiki.com/?Item/%CB%C9%B6%F1/%CF%D3/%A5%CA%A5%C3%A5%AF%A5%EB"
+   "source": "https://talewiki.com/?Item/%CB%C9%B6%F1/%CF%D3/%A5%CA%A5%C3%A5%AF%A5%EB",
+   "image": "images/item/dba0b2077a6d703e.png"
   },
   {
    "id": "a1bc4c-9-15",
@@ -9415,7 +9616,8 @@
    "etaFee": null,
    "eta": false,
    "upgradable": true,
-   "source": "https://talewiki.com/?Item/%CB%C9%B6%F1/%CF%D3/%A5%B9%A5%DA%A5%EB%A5%D6%A5%C3%A5%AF"
+   "source": "https://talewiki.com/?Item/%CB%C9%B6%F1/%CF%D3/%A5%B9%A5%DA%A5%EB%A5%D6%A5%C3%A5%AF",
+   "image": "images/item/8838c1554bbb96d1.png"
   },
   {
    "id": "a1bc4c-9-21",
@@ -9440,7 +9642,8 @@
    "etaFee": null,
    "eta": false,
    "upgradable": true,
-   "source": "https://talewiki.com/?Item/%CB%C9%B6%F1/%CF%D3/%A5%B9%A5%DA%A5%EB%A5%D6%A5%C3%A5%AF"
+   "source": "https://talewiki.com/?Item/%CB%C9%B6%F1/%CF%D3/%A5%B9%A5%DA%A5%EB%A5%D6%A5%C3%A5%AF",
+   "image": "images/item/fa8fa161339e0d58.png"
   },
   {
    "id": "a1bc4c-9-24",
@@ -9546,7 +9749,8 @@
    "etaFee": null,
    "eta": false,
    "upgradable": true,
-   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%C3%BB%C5%E1"
+   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%C3%BB%C5%E1",
+   "image": "images/item/eb8ee14740cb4013.png"
   },
   {
    "id": "a1c6b7-11-12",
@@ -9574,7 +9778,8 @@
    "etaFee": null,
    "eta": false,
    "upgradable": true,
-   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%C3%BB%C5%E1"
+   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%C3%BB%C5%E1",
+   "image": "images/item/ff11306dd0a0be10.png"
   },
   {
    "id": "a1c6b7-11-15",
@@ -9602,7 +9807,8 @@
    "etaFee": null,
    "eta": false,
    "upgradable": true,
-   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%C3%BB%C5%E1"
+   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%C3%BB%C5%E1",
+   "image": "images/item/25b6770e71fa2dbf.png"
   },
   {
    "id": "a1c6b7-11-18",
@@ -9686,7 +9892,8 @@
    "etaFee": null,
    "eta": false,
    "upgradable": true,
-   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%C3%BB%C5%E1"
+   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%C3%BB%C5%E1",
+   "image": "images/item/d6945c59d18183bf.png"
   },
   {
    "id": "a1c6b7-11-27",
@@ -9714,7 +9921,8 @@
    "etaFee": null,
    "eta": false,
    "upgradable": true,
-   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%C3%BB%C5%E1"
+   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%C3%BB%C5%E1",
+   "image": "images/item/023e537f193ab95c.png"
   },
   {
    "id": "a1c6b7-11-30",
@@ -9742,7 +9950,8 @@
    "etaFee": 296680000,
    "eta": true,
    "upgradable": true,
-   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%C3%BB%C5%E1"
+   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%C3%BB%C5%E1",
+   "image": "images/item/1c0a3fcae70e01d5.png"
   },
   {
    "id": "a1c6b7-11-33",
@@ -9770,7 +9979,8 @@
    "etaFee": 313680000,
    "eta": true,
    "upgradable": true,
-   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%C3%BB%C5%E1"
+   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%C3%BB%C5%E1",
+   "image": "images/item/1c0a3fcae70e01d5.png"
   },
   {
    "id": "adae6b-10-6",
@@ -9826,7 +10036,8 @@
    "etaFee": null,
    "eta": false,
    "upgradable": true,
-   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%A5%AF%A5%ED%A1%BC"
+   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%A5%AF%A5%ED%A1%BC",
+   "image": "images/item/efe5f148b88b53c9.png"
   },
   {
    "id": "adae6b-10-12",
@@ -9854,7 +10065,8 @@
    "etaFee": null,
    "eta": false,
    "upgradable": true,
-   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%A5%AF%A5%ED%A1%BC"
+   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%A5%AF%A5%ED%A1%BC",
+   "image": "images/item/313082333017b2d8.png"
   },
   {
    "id": "adae6b-10-15",
@@ -9938,7 +10150,8 @@
    "etaFee": null,
    "eta": false,
    "upgradable": true,
-   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%A5%AF%A5%ED%A1%BC"
+   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%A5%AF%A5%ED%A1%BC",
+   "image": "images/item/d6945c59d18183bf.png"
   },
   {
    "id": "adae6b-10-24",
@@ -9966,7 +10179,8 @@
    "etaFee": null,
    "eta": false,
    "upgradable": true,
-   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%A5%AF%A5%ED%A1%BC"
+   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%A5%AF%A5%ED%A1%BC",
+   "image": "images/item/f54db3f8d73115eb.png"
   },
   {
    "id": "adae6b-10-27",
@@ -10080,7 +10294,8 @@
    "etaFee": null,
    "eta": false,
    "upgradable": true,
-   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%BA%D9%B7%F5"
+   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%BA%D9%B7%F5",
+   "image": "images/item/7dc7628852c17d85.png"
   },
   {
    "id": "b24eaf-11-12",
@@ -10109,7 +10324,8 @@
    "etaFee": null,
    "eta": false,
    "upgradable": true,
-   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%BA%D9%B7%F5"
+   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%BA%D9%B7%F5",
+   "image": "images/item/b43a07441560f85d.png"
   },
   {
    "id": "b24eaf-11-15",
@@ -10138,7 +10354,8 @@
    "etaFee": null,
    "eta": false,
    "upgradable": true,
-   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%BA%D9%B7%F5"
+   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%BA%D9%B7%F5",
+   "image": "images/item/8f1985b9e05ceee6.png"
   },
   {
    "id": "b24eaf-11-18",
@@ -10225,7 +10442,8 @@
    "etaFee": null,
    "eta": false,
    "upgradable": true,
-   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%BA%D9%B7%F5"
+   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%BA%D9%B7%F5",
+   "image": "images/item/d6945c59d18183bf.png"
   },
   {
    "id": "b24eaf-11-27",
@@ -10254,7 +10472,8 @@
    "etaFee": null,
    "eta": false,
    "upgradable": true,
-   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%BA%D9%B7%F5"
+   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%BA%D9%B7%F5",
+   "image": "images/item/3c6026a932ead362.png"
   },
   {
    "id": "b24eaf-11-30",
@@ -10337,7 +10556,8 @@
    "etaFee": null,
    "eta": false,
    "upgradable": true,
-   "source": "https://talewiki.com/?Item/%A5%A2%A5%AF%A5%BB%A5%B5%A5%EA/%BC%EA"
+   "source": "https://talewiki.com/?Item/%A5%A2%A5%AF%A5%BB%A5%B5%A5%EA/%BC%EA",
+   "image": "images/item/966ce4e2b9aabf03.png"
   },
   {
    "id": "b34cda-8-33",
@@ -10362,7 +10582,8 @@
    "etaFee": null,
    "eta": false,
    "upgradable": true,
-   "source": "https://talewiki.com/?Item/%A5%A2%A5%AF%A5%BB%A5%B5%A5%EA/%BC%EA"
+   "source": "https://talewiki.com/?Item/%A5%A2%A5%AF%A5%BB%A5%B5%A5%EA/%BC%EA",
+   "image": "images/item/72fbe68b0f15fb7d.png"
   },
   {
    "id": "b34cda-8-40",
@@ -10387,7 +10608,8 @@
    "etaFee": null,
    "eta": false,
    "upgradable": true,
-   "source": "https://talewiki.com/?Item/%A5%A2%A5%AF%A5%BB%A5%B5%A5%EA/%BC%EA"
+   "source": "https://talewiki.com/?Item/%A5%A2%A5%AF%A5%BB%A5%B5%A5%EA/%BC%EA",
+   "image": "images/item/fb3bc6d0a44f04a9.png"
   },
   {
    "id": "b34cda-8-43",
@@ -10412,7 +10634,8 @@
    "etaFee": null,
    "eta": false,
    "upgradable": true,
-   "source": "https://talewiki.com/?Item/%A5%A2%A5%AF%A5%BB%A5%B5%A5%EA/%BC%EA"
+   "source": "https://talewiki.com/?Item/%A5%A2%A5%AF%A5%BB%A5%B5%A5%EA/%BC%EA",
+   "image": "images/item/190f909c6ccd48c5.png"
   },
   {
    "id": "b34cda-8-46",
@@ -10437,7 +10660,8 @@
    "etaFee": null,
    "eta": false,
    "upgradable": true,
-   "source": "https://talewiki.com/?Item/%A5%A2%A5%AF%A5%BB%A5%B5%A5%EA/%BC%EA"
+   "source": "https://talewiki.com/?Item/%A5%A2%A5%AF%A5%BB%A5%B5%A5%EA/%BC%EA",
+   "image": "images/item/9eddbe10771ae55c.png"
   },
   {
    "id": "b34cda-8-56",
@@ -10462,7 +10686,8 @@
    "etaFee": null,
    "eta": false,
    "upgradable": true,
-   "source": "https://talewiki.com/?Item/%A5%A2%A5%AF%A5%BB%A5%B5%A5%EA/%BC%EA"
+   "source": "https://talewiki.com/?Item/%A5%A2%A5%AF%A5%BB%A5%B5%A5%EA/%BC%EA",
+   "image": "images/item/c8d5c635a989fb3b.png"
   },
   {
    "id": "b34cda-8-60",
@@ -10687,7 +10912,8 @@
    "etaFee": null,
    "eta": false,
    "upgradable": true,
-   "source": "https://talewiki.com/?Item/%A5%A2%A5%AF%A5%BB%A5%B5%A5%EA/%BC%EA"
+   "source": "https://talewiki.com/?Item/%A5%A2%A5%AF%A5%BB%A5%B5%A5%EA/%BC%EA",
+   "image": "images/item/d7849c33dd71946e.png"
   },
   {
    "id": "b34cda-21-4",
@@ -10712,7 +10938,8 @@
    "etaFee": null,
    "eta": false,
    "upgradable": true,
-   "source": "https://talewiki.com/?Item/%A5%A2%A5%AF%A5%BB%A5%B5%A5%EA/%BC%EA"
+   "source": "https://talewiki.com/?Item/%A5%A2%A5%AF%A5%BB%A5%B5%A5%EA/%BC%EA",
+   "image": "images/item/b74eb0b902ac730e.png"
   },
   {
    "id": "b34cda-22-4",
@@ -10737,7 +10964,8 @@
    "etaFee": 296680000,
    "eta": true,
    "upgradable": true,
-   "source": "https://talewiki.com/?Item/%A5%A2%A5%AF%A5%BB%A5%B5%A5%EA/%BC%EA"
+   "source": "https://talewiki.com/?Item/%A5%A2%A5%AF%A5%BB%A5%B5%A5%EA/%BC%EA",
+   "image": "images/item/f0b66e6689d1f9b3.png"
   },
   {
    "id": "b34cda-22-7",
@@ -10762,7 +10990,8 @@
    "etaFee": 313680000,
    "eta": true,
    "upgradable": true,
-   "source": "https://talewiki.com/?Item/%A5%A2%A5%AF%A5%BB%A5%B5%A5%EA/%BC%EA"
+   "source": "https://talewiki.com/?Item/%A5%A2%A5%AF%A5%BB%A5%B5%A5%EA/%BC%EA",
+   "image": "images/item/f0b66e6689d1f9b3.png"
   },
   {
    "id": "b95072-10-6",
@@ -10830,7 +11059,8 @@
    "etaFee": null,
    "eta": false,
    "upgradable": true,
-   "source": "https://talewiki.com/?Item/%CB%C9%B6%F1/%B3%BB/%A5%DE%A5%B8%A5%C3%A5%AF%A5%A2%A1%BC%A5%DE%A1%BC"
+   "source": "https://talewiki.com/?Item/%CB%C9%B6%F1/%B3%BB/%A5%DE%A5%B8%A5%C3%A5%AF%A5%A2%A1%BC%A5%DE%A1%BC",
+   "image": "images/item/4ce9ad4ba0950f75.png"
   },
   {
    "id": "b95072-10-12",
@@ -10864,7 +11094,8 @@
    "etaFee": null,
    "eta": false,
    "upgradable": true,
-   "source": "https://talewiki.com/?Item/%CB%C9%B6%F1/%B3%BB/%A5%DE%A5%B8%A5%C3%A5%AF%A5%A2%A1%BC%A5%DE%A1%BC"
+   "source": "https://talewiki.com/?Item/%CB%C9%B6%F1/%B3%BB/%A5%DE%A5%B8%A5%C3%A5%AF%A5%A2%A1%BC%A5%DE%A1%BC",
+   "image": "images/item/978ac16bfee053cb.png"
   },
   {
    "id": "b95072-10-15",
@@ -10966,7 +11197,8 @@
    "etaFee": null,
    "eta": false,
    "upgradable": true,
-   "source": "https://talewiki.com/?Item/%CB%C9%B6%F1/%B3%BB/%A5%DE%A5%B8%A5%C3%A5%AF%A5%A2%A1%BC%A5%DE%A1%BC"
+   "source": "https://talewiki.com/?Item/%CB%C9%B6%F1/%B3%BB/%A5%DE%A5%B8%A5%C3%A5%AF%A5%A2%A1%BC%A5%DE%A1%BC",
+   "image": "images/item/42b440da8d9d4b14.png"
   },
   {
    "id": "b95072-10-24",
@@ -11090,7 +11322,8 @@
    "etaFee": null,
    "eta": false,
    "upgradable": true,
-   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%A5%BD%A1%BC%A5%C9%A5%B7%A5%A7%A5%A4%A5%D7"
+   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%A5%BD%A1%BC%A5%C9%A5%B7%A5%A7%A5%A4%A5%D7",
+   "image": "images/item/578b4462b94eae7f.png"
   },
   {
    "id": "c39c77-4-12",
@@ -11118,7 +11351,8 @@
    "etaFee": null,
    "eta": false,
    "upgradable": true,
-   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%A5%BD%A1%BC%A5%C9%A5%B7%A5%A7%A5%A4%A5%D7"
+   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%A5%BD%A1%BC%A5%C9%A5%B7%A5%A7%A5%A4%A5%D7",
+   "image": "images/item/17b73eee6206b1c8.png"
   },
   {
    "id": "c39c77-4-15",
@@ -11202,7 +11436,8 @@
    "etaFee": null,
    "eta": false,
    "upgradable": true,
-   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%A5%BD%A1%BC%A5%C9%A5%B7%A5%A7%A5%A4%A5%D7"
+   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%A5%BD%A1%BC%A5%C9%A5%B7%A5%A7%A5%A4%A5%D7",
+   "image": "images/item/d6945c59d18183bf.png"
   },
   {
    "id": "c39c77-4-24",
@@ -11230,7 +11465,8 @@
    "etaFee": null,
    "eta": false,
    "upgradable": true,
-   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%A5%BD%A1%BC%A5%C9%A5%B7%A5%A7%A5%A4%A5%D7"
+   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%A5%BD%A1%BC%A5%C9%A5%B7%A5%A7%A5%A4%A5%D7",
+   "image": "images/item/8fe434f17e2769ba.png"
   },
   {
    "id": "c39c77-4-27",
@@ -11258,7 +11494,8 @@
    "etaFee": 296680000,
    "eta": true,
    "upgradable": true,
-   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%A5%BD%A1%BC%A5%C9%A5%B7%A5%A7%A5%A4%A5%D7"
+   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%A5%BD%A1%BC%A5%C9%A5%B7%A5%A7%A5%A4%A5%D7",
+   "image": "images/skill/87d6f5f0190cce33.png"
   },
   {
    "id": "c39c77-4-30",
@@ -11286,7 +11523,8 @@
    "etaFee": 313680000,
    "eta": true,
    "upgradable": true,
-   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%A5%BD%A1%BC%A5%C9%A5%B7%A5%A7%A5%A4%A5%D7"
+   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%A5%BD%A1%BC%A5%C9%A5%B7%A5%A7%A5%A4%A5%D7",
+   "image": "images/skill/87d6f5f0190cce33.png"
   },
   {
    "id": "c8ad25-11-6",
@@ -11342,7 +11580,8 @@
    "etaFee": null,
    "eta": false,
    "upgradable": true,
-   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%C0%BB%BE%F3"
+   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%C0%BB%BE%F3",
+   "image": "images/item/acac72e06e97c7c8.png"
   },
   {
    "id": "c8ad25-11-12",
@@ -11370,7 +11609,8 @@
    "etaFee": null,
    "eta": false,
    "upgradable": true,
-   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%C0%BB%BE%F3"
+   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%C0%BB%BE%F3",
+   "image": "images/item/783fc6c17c40d860.png"
   },
   {
    "id": "c8ad25-11-15",
@@ -11398,7 +11638,8 @@
    "etaFee": null,
    "eta": false,
    "upgradable": true,
-   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%C0%BB%BE%F3"
+   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%C0%BB%BE%F3",
+   "image": "images/item/13129bd76c194425.png"
   },
   {
    "id": "c8ad25-11-18",
@@ -11426,7 +11667,8 @@
    "etaFee": null,
    "eta": false,
    "upgradable": true,
-   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%C0%BB%BE%F3"
+   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%C0%BB%BE%F3",
+   "image": "images/item/907fea957f3b1fa9.png"
   },
   {
    "id": "c8ad25-11-21",
@@ -11454,7 +11696,8 @@
    "etaFee": null,
    "eta": false,
    "upgradable": true,
-   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%C0%BB%BE%F3"
+   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%C0%BB%BE%F3",
+   "image": "images/item/d6945c59d18183bf.png"
   },
   {
    "id": "c8ad25-11-24",
@@ -11482,7 +11725,8 @@
    "etaFee": null,
    "eta": false,
    "upgradable": true,
-   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%C0%BB%BE%F3"
+   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%C0%BB%BE%F3",
+   "image": "images/item/954360df426c335b.png"
   },
   {
    "id": "c8ad25-11-27",
@@ -11510,7 +11754,8 @@
    "etaFee": 296680000,
    "eta": true,
    "upgradable": true,
-   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%C0%BB%BE%F3"
+   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%C0%BB%BE%F3",
+   "image": "images/item/889f58d1c69eb1db.png"
   },
   {
    "id": "c8ad25-11-30",
@@ -11538,7 +11783,8 @@
    "etaFee": 313680000,
    "eta": true,
    "upgradable": true,
-   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%C0%BB%BE%F3"
+   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%C0%BB%BE%F3",
+   "image": "images/item/889f58d1c69eb1db.png"
   },
   {
    "id": "ca2824-11-6",
@@ -11594,7 +11840,8 @@
    "etaFee": null,
    "eta": false,
    "upgradable": true,
-   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%CF%A2%C0%DC%DB%FE"
+   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%CF%A2%C0%DC%DB%FE",
+   "image": "images/item/1c8aff2ad59d350a.png"
   },
   {
    "id": "ca2824-11-12",
@@ -11622,7 +11869,8 @@
    "etaFee": null,
    "eta": false,
    "upgradable": true,
-   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%CF%A2%C0%DC%DB%FE"
+   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%CF%A2%C0%DC%DB%FE",
+   "image": "images/item/2f8c5c2bc7cd57bb.png"
   },
   {
    "id": "ca2824-11-15",
@@ -11678,7 +11926,8 @@
    "etaFee": null,
    "eta": false,
    "upgradable": true,
-   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%CF%A2%C0%DC%DB%FE"
+   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%CF%A2%C0%DC%DB%FE",
+   "image": "images/item/d6945c59d18183bf.png"
   },
   {
    "id": "ca2824-11-21",
@@ -11706,7 +11955,8 @@
    "etaFee": null,
    "eta": false,
    "upgradable": true,
-   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%CF%A2%C0%DC%DB%FE"
+   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%CF%A2%C0%DC%DB%FE",
+   "image": "images/item/0c6a527749d09bc5.png"
   },
   {
    "id": "ca2824-11-24",
@@ -11734,7 +11984,8 @@
    "etaFee": 296680000,
    "eta": true,
    "upgradable": true,
-   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%CF%A2%C0%DC%DB%FE"
+   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%CF%A2%C0%DC%DB%FE",
+   "image": "images/item/ee6de090edb6731e.png"
   },
   {
    "id": "ca2824-11-27",
@@ -11762,7 +12013,8 @@
    "etaFee": 313680000,
    "eta": true,
    "upgradable": true,
-   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%CF%A2%C0%DC%DB%FE"
+   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%CF%A2%C0%DC%DB%FE",
+   "image": "images/item/ee6de090edb6731e.png"
   },
   {
    "id": "cc935a-8-6",
@@ -11818,7 +12070,8 @@
    "etaFee": null,
    "eta": false,
    "upgradable": true,
-   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%CA%AA%CD%FD%C1%D0%B7%F5"
+   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%CA%AA%CD%FD%C1%D0%B7%F5",
+   "image": "images/item/bae227577d5b0682.png"
   },
   {
    "id": "cc935a-8-12",
@@ -11846,7 +12099,8 @@
    "etaFee": null,
    "eta": false,
    "upgradable": true,
-   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%CA%AA%CD%FD%C1%D0%B7%F5"
+   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%CA%AA%CD%FD%C1%D0%B7%F5",
+   "image": "images/item/d2c9d5a3861f769b.png"
   },
   {
    "id": "cc935a-8-15",
@@ -11930,7 +12184,8 @@
    "etaFee": null,
    "eta": false,
    "upgradable": true,
-   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%CA%AA%CD%FD%C1%D0%B7%F5"
+   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%CA%AA%CD%FD%C1%D0%B7%F5",
+   "image": "images/item/d6945c59d18183bf.png"
   },
   {
    "id": "cc935a-8-24",
@@ -11958,7 +12213,8 @@
    "etaFee": null,
    "eta": false,
    "upgradable": true,
-   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%CA%AA%CD%FD%C1%D0%B7%F5"
+   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%CA%AA%CD%FD%C1%D0%B7%F5",
+   "image": "images/item/695a3c59037e3b77.png"
   },
   {
    "id": "cc935a-8-27",
@@ -11986,7 +12242,8 @@
    "etaFee": 296680000,
    "eta": true,
    "upgradable": true,
-   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%CA%AA%CD%FD%C1%D0%B7%F5"
+   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%CA%AA%CD%FD%C1%D0%B7%F5",
+   "image": "images/item/4e29b29a2b576392.png"
   },
   {
    "id": "cc935a-8-30",
@@ -12014,7 +12271,8 @@
    "etaFee": 313680000,
    "eta": true,
    "upgradable": true,
-   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%CA%AA%CD%FD%C1%D0%B7%F5"
+   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%CA%AA%CD%FD%C1%D0%B7%F5",
+   "image": "images/item/4e29b29a2b576392.png"
   },
   {
    "id": "cd2d45-11-6",
@@ -12070,7 +12328,8 @@
    "etaFee": null,
    "eta": false,
    "upgradable": true,
-   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%C9%E0"
+   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%C9%E0",
+   "image": "images/item/84f4f68b48dc625c.png"
   },
   {
    "id": "cd2d45-11-15",
@@ -12098,7 +12357,8 @@
    "etaFee": null,
    "eta": false,
    "upgradable": true,
-   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%C9%E0"
+   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%C9%E0",
+   "image": "images/item/1ef4e261b0ae7e81.png"
   },
   {
    "id": "cd2d45-11-18",
@@ -12154,7 +12414,8 @@
    "etaFee": null,
    "eta": false,
    "upgradable": true,
-   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%C9%E0"
+   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%C9%E0",
+   "image": "images/item/d6945c59d18183bf.png"
   },
   {
    "id": "cd2d45-11-24",
@@ -12182,7 +12443,8 @@
    "etaFee": null,
    "eta": false,
    "upgradable": true,
-   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%C9%E0"
+   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%C9%E0",
+   "image": "images/item/e3d8c5aa36f7f43f.png"
   },
   {
    "id": "cd2d45-11-27",
@@ -12210,7 +12472,8 @@
    "etaFee": 296680000,
    "eta": true,
    "upgradable": true,
-   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%C9%E0"
+   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%C9%E0",
+   "image": "images/item/b1f88c92b7799f51.png"
   },
   {
    "id": "cd2d45-11-30",
@@ -12238,7 +12501,8 @@
    "etaFee": 313680000,
    "eta": true,
    "upgradable": true,
-   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%C9%E0"
+   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%C9%E0",
+   "image": "images/item/b1f88c92b7799f51.png"
   },
   {
    "id": "cf622d-31-12",
@@ -12363,7 +12627,8 @@
    "etaFee": null,
    "eta": false,
    "upgradable": true,
-   "source": "https://talewiki.com/?Item/%A5%A2%A5%AF%A5%BB%A5%B5%A5%EA/%C2%CE"
+   "source": "https://talewiki.com/?Item/%A5%A2%A5%AF%A5%BB%A5%B5%A5%EA/%C2%CE",
+   "image": "images/item/303d79160022ce9a.png"
   },
   {
    "id": "cf622d-32-7",
@@ -12388,7 +12653,8 @@
    "etaFee": null,
    "eta": false,
    "upgradable": true,
-   "source": "https://talewiki.com/?Item/%A5%A2%A5%AF%A5%BB%A5%B5%A5%EA/%C2%CE"
+   "source": "https://talewiki.com/?Item/%A5%A2%A5%AF%A5%BB%A5%B5%A5%EA/%C2%CE",
+   "image": "images/item/66c19d0402ab5696.png"
   },
   {
    "id": "cf622d-33-4",
@@ -12413,7 +12679,8 @@
    "etaFee": null,
    "eta": false,
    "upgradable": true,
-   "source": "https://talewiki.com/?Item/%A5%A2%A5%AF%A5%BB%A5%B5%A5%EA/%C2%CE"
+   "source": "https://talewiki.com/?Item/%A5%A2%A5%AF%A5%BB%A5%B5%A5%EA/%C2%CE",
+   "image": "images/item/293dd720ea1ee394.png"
   },
   {
    "id": "cf622d-34-4",
@@ -12438,7 +12705,8 @@
    "etaFee": 296680000,
    "eta": true,
    "upgradable": true,
-   "source": "https://talewiki.com/?Item/%A5%A2%A5%AF%A5%BB%A5%B5%A5%EA/%C2%CE"
+   "source": "https://talewiki.com/?Item/%A5%A2%A5%AF%A5%BB%A5%B5%A5%EA/%C2%CE",
+   "image": "images/item/3e91b6115561ed4c.png"
   },
   {
    "id": "cf622d-34-7",
@@ -12463,7 +12731,8 @@
    "etaFee": 313680000,
    "eta": true,
    "upgradable": true,
-   "source": "https://talewiki.com/?Item/%A5%A2%A5%AF%A5%BB%A5%B5%A5%EA/%C2%CE"
+   "source": "https://talewiki.com/?Item/%A5%A2%A5%AF%A5%BB%A5%B5%A5%EA/%C2%CE",
+   "image": "images/item/3e91b6115561ed4c.png"
   },
   {
    "id": "d1e3da-8-6",
@@ -12517,7 +12786,8 @@
    "etaFee": null,
    "eta": false,
    "upgradable": true,
-   "source": "https://talewiki.com/?Item/%CB%C9%B6%F1/%CF%D3/%CA%AA%CD%FD%C1%D0%B7%F5"
+   "source": "https://talewiki.com/?Item/%CB%C9%B6%F1/%CF%D3/%CA%AA%CD%FD%C1%D0%B7%F5",
+   "image": "images/item/bc710052c5882f68.png"
   },
   {
    "id": "d1e3da-8-12",
@@ -12544,7 +12814,8 @@
    "etaFee": null,
    "eta": false,
    "upgradable": true,
-   "source": "https://talewiki.com/?Item/%CB%C9%B6%F1/%CF%D3/%CA%AA%CD%FD%C1%D0%B7%F5"
+   "source": "https://talewiki.com/?Item/%CB%C9%B6%F1/%CF%D3/%CA%AA%CD%FD%C1%D0%B7%F5",
+   "image": "images/item/d2c9d5a3861f769b.png"
   },
   {
    "id": "d1e3da-8-15",
@@ -12652,7 +12923,8 @@
    "etaFee": null,
    "eta": false,
    "upgradable": true,
-   "source": "https://talewiki.com/?Item/%CB%C9%B6%F1/%CF%D3/%CA%AA%CD%FD%C1%D0%B7%F5"
+   "source": "https://talewiki.com/?Item/%CB%C9%B6%F1/%CF%D3/%CA%AA%CD%FD%C1%D0%B7%F5",
+   "image": "images/item/ee6333e08ea2ef03.png"
   },
   {
    "id": "d1e3da-8-27",
@@ -12679,7 +12951,8 @@
    "etaFee": 296680000,
    "eta": true,
    "upgradable": true,
-   "source": "https://talewiki.com/?Item/%CB%C9%B6%F1/%CF%D3/%CA%AA%CD%FD%C1%D0%B7%F5"
+   "source": "https://talewiki.com/?Item/%CB%C9%B6%F1/%CF%D3/%CA%AA%CD%FD%C1%D0%B7%F5",
+   "image": "images/item/4e29b29a2b576392.png"
   },
   {
    "id": "d1e3da-8-30",
@@ -12706,7 +12979,8 @@
    "etaFee": 313680000,
    "eta": true,
    "upgradable": true,
-   "source": "https://talewiki.com/?Item/%CB%C9%B6%F1/%CF%D3/%CA%AA%CD%FD%C1%D0%B7%F5"
+   "source": "https://talewiki.com/?Item/%CB%C9%B6%F1/%CF%D3/%CA%AA%CD%FD%C1%D0%B7%F5",
+   "image": "images/item/4e29b29a2b576392.png"
   },
   {
    "id": "dab14d-11-6",
@@ -12778,7 +13052,8 @@
    "etaFee": null,
    "eta": false,
    "upgradable": true,
-   "source": "https://talewiki.com/?Item/%CB%C9%B6%F1/%B3%BB/%BD%C5%B3%BB"
+   "source": "https://talewiki.com/?Item/%CB%C9%B6%F1/%B3%BB/%BD%C5%B3%BB",
+   "image": "images/item/3df5e0b5443cdd47.png"
   },
   {
    "id": "dab14d-11-12",
@@ -13030,7 +13305,8 @@
    "etaFee": null,
    "eta": false,
    "upgradable": true,
-   "source": "https://talewiki.com/?Item/%CB%C9%B6%F1/%B3%BB/%BD%C5%B3%BB"
+   "source": "https://talewiki.com/?Item/%CB%C9%B6%F1/%B3%BB/%BD%C5%B3%BB",
+   "image": "images/item/2e1e93ca4e845acd.png"
   },
   {
    "id": "dab14d-11-25",
@@ -13066,7 +13342,8 @@
    "etaFee": null,
    "eta": false,
    "upgradable": true,
-   "source": "https://talewiki.com/?Item/%CB%C9%B6%F1/%B3%BB/%BD%C5%B3%BB"
+   "source": "https://talewiki.com/?Item/%CB%C9%B6%F1/%B3%BB/%BD%C5%B3%BB",
+   "image": "images/item/cd3e5ea776af3c62.png"
   },
   {
    "id": "dab14d-11-28",
@@ -13102,7 +13379,8 @@
    "etaFee": null,
    "eta": false,
    "upgradable": true,
-   "source": "https://talewiki.com/?Item/%CB%C9%B6%F1/%B3%BB/%BD%C5%B3%BB"
+   "source": "https://talewiki.com/?Item/%CB%C9%B6%F1/%B3%BB/%BD%C5%B3%BB",
+   "image": "images/item/5467b8e4bd550463.png"
   },
   {
    "id": "dab14d-11-31",
@@ -13246,7 +13524,8 @@
    "etaFee": null,
    "eta": false,
    "upgradable": true,
-   "source": "https://talewiki.com/?Item/%CB%C9%B6%F1/%B3%BB/%BD%C5%B3%BB"
+   "source": "https://talewiki.com/?Item/%CB%C9%B6%F1/%B3%BB/%BD%C5%B3%BB",
+   "image": "images/item/fe556cec095f158f.png"
   },
   {
    "id": "dab14d-11-43",
@@ -13374,7 +13653,8 @@
    "etaFee": null,
    "eta": false,
    "upgradable": true,
-   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%CB%E2%CB%A1%BD%C6"
+   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%CB%E2%CB%A1%BD%C6",
+   "image": "images/item/f8b5eb0cebdd080d.png"
   },
   {
    "id": "de693c-10-12",
@@ -13402,7 +13682,8 @@
    "etaFee": null,
    "eta": false,
    "upgradable": true,
-   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%CB%E2%CB%A1%BD%C6"
+   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%CB%E2%CB%A1%BD%C6",
+   "image": "images/item/2fda57e0956a2525.png"
   },
   {
    "id": "de693c-10-15",
@@ -13458,7 +13739,8 @@
    "etaFee": null,
    "eta": false,
    "upgradable": true,
-   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%CB%E2%CB%A1%BD%C6"
+   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%CB%E2%CB%A1%BD%C6",
+   "image": "images/item/d6945c59d18183bf.png"
   },
   {
    "id": "de693c-10-21",
@@ -13486,7 +13768,8 @@
    "etaFee": null,
    "eta": false,
    "upgradable": true,
-   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%CB%E2%CB%A1%BD%C6"
+   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%CB%E2%CB%A1%BD%C6",
+   "image": "images/item/6d90d62ca147a721.png"
   },
   {
    "id": "de693c-10-24",
@@ -13514,7 +13797,8 @@
    "etaFee": 296680000,
    "eta": true,
    "upgradable": true,
-   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%CB%E2%CB%A1%BD%C6"
+   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%CB%E2%CB%A1%BD%C6",
+   "image": "images/item/052c97810b0aab1a.png"
   },
   {
    "id": "de693c-10-27",
@@ -13542,7 +13826,8 @@
    "etaFee": 313680000,
    "eta": true,
    "upgradable": true,
-   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%CB%E2%CB%A1%BD%C6"
+   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%CB%E2%CB%A1%BD%C6",
+   "image": "images/item/052c97810b0aab1a.png"
   },
   {
    "id": "e13498-4-41",
@@ -13567,7 +13852,8 @@
    "etaFee": null,
    "eta": false,
    "upgradable": true,
-   "source": "https://talewiki.com/?Item/%A5%A2%A5%AF%A5%BB%A5%B5%A5%EA%A1%BC%CD%D1%C1%F5%C8%F7/%A5%A2%A1%BC%A5%C6%A5%A3%A5%D5%A5%A1%A5%AF%A5%C8"
+   "source": "https://talewiki.com/?Item/%A5%A2%A5%AF%A5%BB%A5%B5%A5%EA%A1%BC%CD%D1%C1%F5%C8%F7/%A5%A2%A1%BC%A5%C6%A5%A3%A5%D5%A5%A1%A5%AF%A5%C8",
+   "image": "images/item/a8682a55b56b01a4.png"
   },
   {
    "id": "e13498-4-44",
@@ -13592,7 +13878,8 @@
    "etaFee": null,
    "eta": false,
    "upgradable": true,
-   "source": "https://talewiki.com/?Item/%A5%A2%A5%AF%A5%BB%A5%B5%A5%EA%A1%BC%CD%D1%C1%F5%C8%F7/%A5%A2%A1%BC%A5%C6%A5%A3%A5%D5%A5%A1%A5%AF%A5%C8"
+   "source": "https://talewiki.com/?Item/%A5%A2%A5%AF%A5%BB%A5%B5%A5%EA%A1%BC%CD%D1%C1%F5%C8%F7/%A5%A2%A1%BC%A5%C6%A5%A3%A5%D5%A5%A1%A5%AF%A5%C8",
+   "image": "images/item/006bfeac73e9925a.png"
   },
   {
    "id": "e13498-4-58",
@@ -13617,7 +13904,8 @@
    "etaFee": null,
    "eta": false,
    "upgradable": true,
-   "source": "https://talewiki.com/?Item/%A5%A2%A5%AF%A5%BB%A5%B5%A5%EA%A1%BC%CD%D1%C1%F5%C8%F7/%A5%A2%A1%BC%A5%C6%A5%A3%A5%D5%A5%A1%A5%AF%A5%C8"
+   "source": "https://talewiki.com/?Item/%A5%A2%A5%AF%A5%BB%A5%B5%A5%EA%A1%BC%CD%D1%C1%F5%C8%F7/%A5%A2%A1%BC%A5%C6%A5%A3%A5%D5%A5%A1%A5%AF%A5%C8",
+   "image": "images/item/590e1faed51b7cb2.png"
   },
   {
    "id": "e13498-4-61",
@@ -13642,7 +13930,8 @@
    "etaFee": null,
    "eta": false,
    "upgradable": true,
-   "source": "https://talewiki.com/?Item/%A5%A2%A5%AF%A5%BB%A5%B5%A5%EA%A1%BC%CD%D1%C1%F5%C8%F7/%A5%A2%A1%BC%A5%C6%A5%A3%A5%D5%A5%A1%A5%AF%A5%C8"
+   "source": "https://talewiki.com/?Item/%A5%A2%A5%AF%A5%BB%A5%B5%A5%EA%A1%BC%CD%D1%C1%F5%C8%F7/%A5%A2%A1%BC%A5%C6%A5%A3%A5%D5%A5%A1%A5%AF%A5%C8",
+   "image": "images/item/749cc204e0dd58a4.png"
   },
   {
    "id": "e13498-4-65",
@@ -13667,7 +13956,8 @@
    "etaFee": null,
    "eta": false,
    "upgradable": true,
-   "source": "https://talewiki.com/?Item/%A5%A2%A5%AF%A5%BB%A5%B5%A5%EA%A1%BC%CD%D1%C1%F5%C8%F7/%A5%A2%A1%BC%A5%C6%A5%A3%A5%D5%A5%A1%A5%AF%A5%C8"
+   "source": "https://talewiki.com/?Item/%A5%A2%A5%AF%A5%BB%A5%B5%A5%EA%A1%BC%CD%D1%C1%F5%C8%F7/%A5%A2%A1%BC%A5%C6%A5%A3%A5%D5%A5%A1%A5%AF%A5%C8",
+   "image": "images/item/b949b7d1dcb9a5ed.png"
   },
   {
    "id": "e13498-4-68",
@@ -13692,7 +13982,8 @@
    "etaFee": null,
    "eta": false,
    "upgradable": true,
-   "source": "https://talewiki.com/?Item/%A5%A2%A5%AF%A5%BB%A5%B5%A5%EA%A1%BC%CD%D1%C1%F5%C8%F7/%A5%A2%A1%BC%A5%C6%A5%A3%A5%D5%A5%A1%A5%AF%A5%C8"
+   "source": "https://talewiki.com/?Item/%A5%A2%A5%AF%A5%BB%A5%B5%A5%EA%A1%BC%CD%D1%C1%F5%C8%F7/%A5%A2%A1%BC%A5%C6%A5%A3%A5%D5%A5%A1%A5%AF%A5%C8",
+   "image": "images/item/608691a10c1578e2.png"
   },
   {
    "id": "e13498-4-72",
@@ -13717,7 +14008,8 @@
    "etaFee": null,
    "eta": false,
    "upgradable": true,
-   "source": "https://talewiki.com/?Item/%A5%A2%A5%AF%A5%BB%A5%B5%A5%EA%A1%BC%CD%D1%C1%F5%C8%F7/%A5%A2%A1%BC%A5%C6%A5%A3%A5%D5%A5%A1%A5%AF%A5%C8"
+   "source": "https://talewiki.com/?Item/%A5%A2%A5%AF%A5%BB%A5%B5%A5%EA%A1%BC%CD%D1%C1%F5%C8%F7/%A5%A2%A1%BC%A5%C6%A5%A3%A5%D5%A5%A1%A5%AF%A5%C8",
+   "image": "images/item/ca426724fc494aff.png"
   },
   {
    "id": "e13498-4-75",
@@ -13742,7 +14034,8 @@
    "etaFee": null,
    "eta": false,
    "upgradable": true,
-   "source": "https://talewiki.com/?Item/%A5%A2%A5%AF%A5%BB%A5%B5%A5%EA%A1%BC%CD%D1%C1%F5%C8%F7/%A5%A2%A1%BC%A5%C6%A5%A3%A5%D5%A5%A1%A5%AF%A5%C8"
+   "source": "https://talewiki.com/?Item/%A5%A2%A5%AF%A5%BB%A5%B5%A5%EA%A1%BC%CD%D1%C1%F5%C8%F7/%A5%A2%A1%BC%A5%C6%A5%A3%A5%D5%A5%A1%A5%AF%A5%C8",
+   "image": "images/item/8b476b6b47e31393.png"
   },
   {
    "id": "e13498-4-78",
@@ -13767,7 +14060,8 @@
    "etaFee": null,
    "eta": false,
    "upgradable": true,
-   "source": "https://talewiki.com/?Item/%A5%A2%A5%AF%A5%BB%A5%B5%A5%EA%A1%BC%CD%D1%C1%F5%C8%F7/%A5%A2%A1%BC%A5%C6%A5%A3%A5%D5%A5%A1%A5%AF%A5%C8"
+   "source": "https://talewiki.com/?Item/%A5%A2%A5%AF%A5%BB%A5%B5%A5%EA%A1%BC%CD%D1%C1%F5%C8%F7/%A5%A2%A1%BC%A5%C6%A5%A3%A5%D5%A5%A1%A5%AF%A5%C8",
+   "image": "images/item/feeadd4221f5a773.png"
   },
   {
    "id": "e13498-4-82",
@@ -13792,7 +14086,8 @@
    "etaFee": null,
    "eta": false,
    "upgradable": true,
-   "source": "https://talewiki.com/?Item/%A5%A2%A5%AF%A5%BB%A5%B5%A5%EA%A1%BC%CD%D1%C1%F5%C8%F7/%A5%A2%A1%BC%A5%C6%A5%A3%A5%D5%A5%A1%A5%AF%A5%C8"
+   "source": "https://talewiki.com/?Item/%A5%A2%A5%AF%A5%BB%A5%B5%A5%EA%A1%BC%CD%D1%C1%F5%C8%F7/%A5%A2%A1%BC%A5%C6%A5%A3%A5%D5%A5%A1%A5%AF%A5%C8",
+   "image": "images/item/0b4d174516ecad80.png"
   },
   {
    "id": "e13498-4-85",
@@ -13817,7 +14112,8 @@
    "etaFee": null,
    "eta": false,
    "upgradable": true,
-   "source": "https://talewiki.com/?Item/%A5%A2%A5%AF%A5%BB%A5%B5%A5%EA%A1%BC%CD%D1%C1%F5%C8%F7/%A5%A2%A1%BC%A5%C6%A5%A3%A5%D5%A5%A1%A5%AF%A5%C8"
+   "source": "https://talewiki.com/?Item/%A5%A2%A5%AF%A5%BB%A5%B5%A5%EA%A1%BC%CD%D1%C1%F5%C8%F7/%A5%A2%A1%BC%A5%C6%A5%A3%A5%D5%A5%A1%A5%AF%A5%C8",
+   "image": "images/item/a78f45f642f9fc86.png"
   },
   {
    "id": "e13498-15-3",
@@ -13842,7 +14138,8 @@
    "etaFee": null,
    "eta": false,
    "upgradable": true,
-   "source": "https://talewiki.com/?Item/%A5%A2%A5%AF%A5%BB%A5%B5%A5%EA%A1%BC%CD%D1%C1%F5%C8%F7/%A5%A2%A1%BC%A5%C6%A5%A3%A5%D5%A5%A1%A5%AF%A5%C8"
+   "source": "https://talewiki.com/?Item/%A5%A2%A5%AF%A5%BB%A5%B5%A5%EA%A1%BC%CD%D1%C1%F5%C8%F7/%A5%A2%A1%BC%A5%C6%A5%A3%A5%D5%A5%A1%A5%AF%A5%C8",
+   "image": "images/item/193ebd76826a775d.png"
   },
   {
    "id": "e13498-15-6",
@@ -13867,7 +14164,8 @@
    "etaFee": null,
    "eta": false,
    "upgradable": true,
-   "source": "https://talewiki.com/?Item/%A5%A2%A5%AF%A5%BB%A5%B5%A5%EA%A1%BC%CD%D1%C1%F5%C8%F7/%A5%A2%A1%BC%A5%C6%A5%A3%A5%D5%A5%A1%A5%AF%A5%C8"
+   "source": "https://talewiki.com/?Item/%A5%A2%A5%AF%A5%BB%A5%B5%A5%EA%A1%BC%CD%D1%C1%F5%C8%F7/%A5%A2%A1%BC%A5%C6%A5%A3%A5%D5%A5%A1%A5%AF%A5%C8",
+   "image": "images/item/da37200475a58554.png"
   },
   {
    "id": "e13498-15-9",
@@ -13892,7 +14190,8 @@
    "etaFee": null,
    "eta": false,
    "upgradable": true,
-   "source": "https://talewiki.com/?Item/%A5%A2%A5%AF%A5%BB%A5%B5%A5%EA%A1%BC%CD%D1%C1%F5%C8%F7/%A5%A2%A1%BC%A5%C6%A5%A3%A5%D5%A5%A1%A5%AF%A5%C8"
+   "source": "https://talewiki.com/?Item/%A5%A2%A5%AF%A5%BB%A5%B5%A5%EA%A1%BC%CD%D1%C1%F5%C8%F7/%A5%A2%A1%BC%A5%C6%A5%A3%A5%D5%A5%A1%A5%AF%A5%C8",
+   "image": "images/item/cf2206355417af93.png"
   },
   {
    "id": "e13498-15-12",
@@ -13917,7 +14216,8 @@
    "etaFee": null,
    "eta": false,
    "upgradable": true,
-   "source": "https://talewiki.com/?Item/%A5%A2%A5%AF%A5%BB%A5%B5%A5%EA%A1%BC%CD%D1%C1%F5%C8%F7/%A5%A2%A1%BC%A5%C6%A5%A3%A5%D5%A5%A1%A5%AF%A5%C8"
+   "source": "https://talewiki.com/?Item/%A5%A2%A5%AF%A5%BB%A5%B5%A5%EA%A1%BC%CD%D1%C1%F5%C8%F7/%A5%A2%A1%BC%A5%C6%A5%A3%A5%D5%A5%A1%A5%AF%A5%C8",
+   "image": "images/item/28119ddec49a9c15.png"
   },
   {
    "id": "e13498-15-15",
@@ -13942,7 +14242,8 @@
    "etaFee": null,
    "eta": false,
    "upgradable": true,
-   "source": "https://talewiki.com/?Item/%A5%A2%A5%AF%A5%BB%A5%B5%A5%EA%A1%BC%CD%D1%C1%F5%C8%F7/%A5%A2%A1%BC%A5%C6%A5%A3%A5%D5%A5%A1%A5%AF%A5%C8"
+   "source": "https://talewiki.com/?Item/%A5%A2%A5%AF%A5%BB%A5%B5%A5%EA%A1%BC%CD%D1%C1%F5%C8%F7/%A5%A2%A1%BC%A5%C6%A5%A3%A5%D5%A5%A1%A5%AF%A5%C8",
+   "image": "images/item/e384738fe18858c7.png"
   },
   {
    "id": "e13498-15-18",
@@ -13967,7 +14268,8 @@
    "etaFee": null,
    "eta": false,
    "upgradable": true,
-   "source": "https://talewiki.com/?Item/%A5%A2%A5%AF%A5%BB%A5%B5%A5%EA%A1%BC%CD%D1%C1%F5%C8%F7/%A5%A2%A1%BC%A5%C6%A5%A3%A5%D5%A5%A1%A5%AF%A5%C8"
+   "source": "https://talewiki.com/?Item/%A5%A2%A5%AF%A5%BB%A5%B5%A5%EA%A1%BC%CD%D1%C1%F5%C8%F7/%A5%A2%A1%BC%A5%C6%A5%A3%A5%D5%A5%A1%A5%AF%A5%C8",
+   "image": "images/item/6a6545ab064344b8.png"
   },
   {
    "id": "e13498-15-21",
@@ -13992,7 +14294,8 @@
    "etaFee": null,
    "eta": false,
    "upgradable": true,
-   "source": "https://talewiki.com/?Item/%A5%A2%A5%AF%A5%BB%A5%B5%A5%EA%A1%BC%CD%D1%C1%F5%C8%F7/%A5%A2%A1%BC%A5%C6%A5%A3%A5%D5%A5%A1%A5%AF%A5%C8"
+   "source": "https://talewiki.com/?Item/%A5%A2%A5%AF%A5%BB%A5%B5%A5%EA%A1%BC%CD%D1%C1%F5%C8%F7/%A5%A2%A1%BC%A5%C6%A5%A3%A5%D5%A5%A1%A5%AF%A5%C8",
+   "image": "images/item/8e5e26df85a6e83f.png"
   },
   {
    "id": "e13498-15-24",
@@ -14017,7 +14320,8 @@
    "etaFee": null,
    "eta": false,
    "upgradable": true,
-   "source": "https://talewiki.com/?Item/%A5%A2%A5%AF%A5%BB%A5%B5%A5%EA%A1%BC%CD%D1%C1%F5%C8%F7/%A5%A2%A1%BC%A5%C6%A5%A3%A5%D5%A5%A1%A5%AF%A5%C8"
+   "source": "https://talewiki.com/?Item/%A5%A2%A5%AF%A5%BB%A5%B5%A5%EA%A1%BC%CD%D1%C1%F5%C8%F7/%A5%A2%A1%BC%A5%C6%A5%A3%A5%D5%A5%A1%A5%AF%A5%C8",
+   "image": "images/item/6c25fbefe38bb4e7.png"
   },
   {
    "id": "e13498-15-27",
@@ -14042,7 +14346,8 @@
    "etaFee": null,
    "eta": false,
    "upgradable": true,
-   "source": "https://talewiki.com/?Item/%A5%A2%A5%AF%A5%BB%A5%B5%A5%EA%A1%BC%CD%D1%C1%F5%C8%F7/%A5%A2%A1%BC%A5%C6%A5%A3%A5%D5%A5%A1%A5%AF%A5%C8"
+   "source": "https://talewiki.com/?Item/%A5%A2%A5%AF%A5%BB%A5%B5%A5%EA%A1%BC%CD%D1%C1%F5%C8%F7/%A5%A2%A1%BC%A5%C6%A5%A3%A5%D5%A5%A1%A5%AF%A5%C8",
+   "image": "images/item/7d8773806ae5f98a.png"
   },
   {
    "id": "e13498-15-30",
@@ -14067,7 +14372,8 @@
    "etaFee": null,
    "eta": false,
    "upgradable": true,
-   "source": "https://talewiki.com/?Item/%A5%A2%A5%AF%A5%BB%A5%B5%A5%EA%A1%BC%CD%D1%C1%F5%C8%F7/%A5%A2%A1%BC%A5%C6%A5%A3%A5%D5%A5%A1%A5%AF%A5%C8"
+   "source": "https://talewiki.com/?Item/%A5%A2%A5%AF%A5%BB%A5%B5%A5%EA%A1%BC%CD%D1%C1%F5%C8%F7/%A5%A2%A1%BC%A5%C6%A5%A3%A5%D5%A5%A1%A5%AF%A5%C8",
+   "image": "images/item/1dfe1c2d4e79143f.png"
   },
   {
    "id": "e13498-15-33",
@@ -14092,7 +14398,8 @@
    "etaFee": null,
    "eta": false,
    "upgradable": true,
-   "source": "https://talewiki.com/?Item/%A5%A2%A5%AF%A5%BB%A5%B5%A5%EA%A1%BC%CD%D1%C1%F5%C8%F7/%A5%A2%A1%BC%A5%C6%A5%A3%A5%D5%A5%A1%A5%AF%A5%C8"
+   "source": "https://talewiki.com/?Item/%A5%A2%A5%AF%A5%BB%A5%B5%A5%EA%A1%BC%CD%D1%C1%F5%C8%F7/%A5%A2%A1%BC%A5%C6%A5%A3%A5%D5%A5%A1%A5%AF%A5%C8",
+   "image": "images/item/535a39ad48654f9d.png"
   },
   {
    "id": "e13498-15-36",
@@ -14117,7 +14424,8 @@
    "etaFee": null,
    "eta": false,
    "upgradable": true,
-   "source": "https://talewiki.com/?Item/%A5%A2%A5%AF%A5%BB%A5%B5%A5%EA%A1%BC%CD%D1%C1%F5%C8%F7/%A5%A2%A1%BC%A5%C6%A5%A3%A5%D5%A5%A1%A5%AF%A5%C8"
+   "source": "https://talewiki.com/?Item/%A5%A2%A5%AF%A5%BB%A5%B5%A5%EA%A1%BC%CD%D1%C1%F5%C8%F7/%A5%A2%A1%BC%A5%C6%A5%A3%A5%D5%A5%A1%A5%AF%A5%C8",
+   "image": "images/item/4cc6d785d1d4c357.png"
   },
   {
    "id": "e13498-15-39",
@@ -14142,7 +14450,8 @@
    "etaFee": null,
    "eta": false,
    "upgradable": true,
-   "source": "https://talewiki.com/?Item/%A5%A2%A5%AF%A5%BB%A5%B5%A5%EA%A1%BC%CD%D1%C1%F5%C8%F7/%A5%A2%A1%BC%A5%C6%A5%A3%A5%D5%A5%A1%A5%AF%A5%C8"
+   "source": "https://talewiki.com/?Item/%A5%A2%A5%AF%A5%BB%A5%B5%A5%EA%A1%BC%CD%D1%C1%F5%C8%F7/%A5%A2%A1%BC%A5%C6%A5%A3%A5%D5%A5%A1%A5%AF%A5%C8",
+   "image": "images/item/337741f3267d460d.png"
   },
   {
    "id": "e13498-15-42",
@@ -14167,7 +14476,8 @@
    "etaFee": null,
    "eta": false,
    "upgradable": true,
-   "source": "https://talewiki.com/?Item/%A5%A2%A5%AF%A5%BB%A5%B5%A5%EA%A1%BC%CD%D1%C1%F5%C8%F7/%A5%A2%A1%BC%A5%C6%A5%A3%A5%D5%A5%A1%A5%AF%A5%C8"
+   "source": "https://talewiki.com/?Item/%A5%A2%A5%AF%A5%BB%A5%B5%A5%EA%A1%BC%CD%D1%C1%F5%C8%F7/%A5%A2%A1%BC%A5%C6%A5%A3%A5%D5%A5%A1%A5%AF%A5%C8",
+   "image": "images/item/04f3183b16036bc1.png"
   },
   {
    "id": "e13498-15-45",
@@ -14192,7 +14502,8 @@
    "etaFee": null,
    "eta": false,
    "upgradable": true,
-   "source": "https://talewiki.com/?Item/%A5%A2%A5%AF%A5%BB%A5%B5%A5%EA%A1%BC%CD%D1%C1%F5%C8%F7/%A5%A2%A1%BC%A5%C6%A5%A3%A5%D5%A5%A1%A5%AF%A5%C8"
+   "source": "https://talewiki.com/?Item/%A5%A2%A5%AF%A5%BB%A5%B5%A5%EA%A1%BC%CD%D1%C1%F5%C8%F7/%A5%A2%A1%BC%A5%C6%A5%A3%A5%D5%A5%A1%A5%AF%A5%C8",
+   "image": "images/item/932b34c70dddf4df.png"
   },
   {
    "id": "e13498-15-48",
@@ -14217,7 +14528,8 @@
    "etaFee": null,
    "eta": false,
    "upgradable": true,
-   "source": "https://talewiki.com/?Item/%A5%A2%A5%AF%A5%BB%A5%B5%A5%EA%A1%BC%CD%D1%C1%F5%C8%F7/%A5%A2%A1%BC%A5%C6%A5%A3%A5%D5%A5%A1%A5%AF%A5%C8"
+   "source": "https://talewiki.com/?Item/%A5%A2%A5%AF%A5%BB%A5%B5%A5%EA%A1%BC%CD%D1%C1%F5%C8%F7/%A5%A2%A1%BC%A5%C6%A5%A3%A5%D5%A5%A1%A5%AF%A5%C8",
+   "image": "images/item/9953789347cd3228.png"
   },
   {
    "id": "e13498-15-51",
@@ -14242,7 +14554,8 @@
    "etaFee": null,
    "eta": false,
    "upgradable": true,
-   "source": "https://talewiki.com/?Item/%A5%A2%A5%AF%A5%BB%A5%B5%A5%EA%A1%BC%CD%D1%C1%F5%C8%F7/%A5%A2%A1%BC%A5%C6%A5%A3%A5%D5%A5%A1%A5%AF%A5%C8"
+   "source": "https://talewiki.com/?Item/%A5%A2%A5%AF%A5%BB%A5%B5%A5%EA%A1%BC%CD%D1%C1%F5%C8%F7/%A5%A2%A1%BC%A5%C6%A5%A3%A5%D5%A5%A1%A5%AF%A5%C8",
+   "image": "images/item/ec9b73c6cee4f817.png"
   },
   {
    "id": "e13498-15-54",
@@ -14267,7 +14580,8 @@
    "etaFee": null,
    "eta": false,
    "upgradable": true,
-   "source": "https://talewiki.com/?Item/%A5%A2%A5%AF%A5%BB%A5%B5%A5%EA%A1%BC%CD%D1%C1%F5%C8%F7/%A5%A2%A1%BC%A5%C6%A5%A3%A5%D5%A5%A1%A5%AF%A5%C8"
+   "source": "https://talewiki.com/?Item/%A5%A2%A5%AF%A5%BB%A5%B5%A5%EA%A1%BC%CD%D1%C1%F5%C8%F7/%A5%A2%A1%BC%A5%C6%A5%A3%A5%D5%A5%A1%A5%AF%A5%C8",
+   "image": "images/item/762947c2fd50457e.png"
   },
   {
    "id": "e13498-15-57",
@@ -14292,7 +14606,8 @@
    "etaFee": null,
    "eta": false,
    "upgradable": true,
-   "source": "https://talewiki.com/?Item/%A5%A2%A5%AF%A5%BB%A5%B5%A5%EA%A1%BC%CD%D1%C1%F5%C8%F7/%A5%A2%A1%BC%A5%C6%A5%A3%A5%D5%A5%A1%A5%AF%A5%C8"
+   "source": "https://talewiki.com/?Item/%A5%A2%A5%AF%A5%BB%A5%B5%A5%EA%A1%BC%CD%D1%C1%F5%C8%F7/%A5%A2%A1%BC%A5%C6%A5%A3%A5%D5%A5%A1%A5%AF%A5%C8",
+   "image": "images/item/143e9ba9f739a302.png"
   },
   {
    "id": "e13498-15-60",
@@ -14317,7 +14632,8 @@
    "etaFee": null,
    "eta": false,
    "upgradable": true,
-   "source": "https://talewiki.com/?Item/%A5%A2%A5%AF%A5%BB%A5%B5%A5%EA%A1%BC%CD%D1%C1%F5%C8%F7/%A5%A2%A1%BC%A5%C6%A5%A3%A5%D5%A5%A1%A5%AF%A5%C8"
+   "source": "https://talewiki.com/?Item/%A5%A2%A5%AF%A5%BB%A5%B5%A5%EA%A1%BC%CD%D1%C1%F5%C8%F7/%A5%A2%A1%BC%A5%C6%A5%A3%A5%D5%A5%A1%A5%AF%A5%C8",
+   "image": "images/item/4995f1a0c0bf592e.png"
   },
   {
    "id": "e13498-15-63",
@@ -14342,7 +14658,8 @@
    "etaFee": null,
    "eta": false,
    "upgradable": true,
-   "source": "https://talewiki.com/?Item/%A5%A2%A5%AF%A5%BB%A5%B5%A5%EA%A1%BC%CD%D1%C1%F5%C8%F7/%A5%A2%A1%BC%A5%C6%A5%A3%A5%D5%A5%A1%A5%AF%A5%C8"
+   "source": "https://talewiki.com/?Item/%A5%A2%A5%AF%A5%BB%A5%B5%A5%EA%A1%BC%CD%D1%C1%F5%C8%F7/%A5%A2%A1%BC%A5%C6%A5%A3%A5%D5%A5%A1%A5%AF%A5%C8",
+   "image": "images/item/4c6e5c6f3443564c.png"
   },
   {
    "id": "e13498-15-66",
@@ -14367,7 +14684,8 @@
    "etaFee": null,
    "eta": false,
    "upgradable": true,
-   "source": "https://talewiki.com/?Item/%A5%A2%A5%AF%A5%BB%A5%B5%A5%EA%A1%BC%CD%D1%C1%F5%C8%F7/%A5%A2%A1%BC%A5%C6%A5%A3%A5%D5%A5%A1%A5%AF%A5%C8"
+   "source": "https://talewiki.com/?Item/%A5%A2%A5%AF%A5%BB%A5%B5%A5%EA%A1%BC%CD%D1%C1%F5%C8%F7/%A5%A2%A1%BC%A5%C6%A5%A3%A5%D5%A5%A1%A5%AF%A5%C8",
+   "image": "images/item/b3164fb537bee0d4.png"
   },
   {
    "id": "e13498-15-69",
@@ -14392,7 +14710,8 @@
    "etaFee": null,
    "eta": false,
    "upgradable": true,
-   "source": "https://talewiki.com/?Item/%A5%A2%A5%AF%A5%BB%A5%B5%A5%EA%A1%BC%CD%D1%C1%F5%C8%F7/%A5%A2%A1%BC%A5%C6%A5%A3%A5%D5%A5%A1%A5%AF%A5%C8"
+   "source": "https://talewiki.com/?Item/%A5%A2%A5%AF%A5%BB%A5%B5%A5%EA%A1%BC%CD%D1%C1%F5%C8%F7/%A5%A2%A1%BC%A5%C6%A5%A3%A5%D5%A5%A1%A5%AF%A5%C8",
+   "image": "images/item/fb02fabc3d52d8dc.png"
   },
   {
    "id": "e13498-15-72",
@@ -14417,7 +14736,8 @@
    "etaFee": null,
    "eta": false,
    "upgradable": true,
-   "source": "https://talewiki.com/?Item/%A5%A2%A5%AF%A5%BB%A5%B5%A5%EA%A1%BC%CD%D1%C1%F5%C8%F7/%A5%A2%A1%BC%A5%C6%A5%A3%A5%D5%A5%A1%A5%AF%A5%C8"
+   "source": "https://talewiki.com/?Item/%A5%A2%A5%AF%A5%BB%A5%B5%A5%EA%A1%BC%CD%D1%C1%F5%C8%F7/%A5%A2%A1%BC%A5%C6%A5%A3%A5%D5%A5%A1%A5%AF%A5%C8",
+   "image": "images/item/0fc57728c3713d12.png"
   },
   {
    "id": "e13498-15-75",
@@ -14442,7 +14762,8 @@
    "etaFee": null,
    "eta": false,
    "upgradable": true,
-   "source": "https://talewiki.com/?Item/%A5%A2%A5%AF%A5%BB%A5%B5%A5%EA%A1%BC%CD%D1%C1%F5%C8%F7/%A5%A2%A1%BC%A5%C6%A5%A3%A5%D5%A5%A1%A5%AF%A5%C8"
+   "source": "https://talewiki.com/?Item/%A5%A2%A5%AF%A5%BB%A5%B5%A5%EA%A1%BC%CD%D1%C1%F5%C8%F7/%A5%A2%A1%BC%A5%C6%A5%A3%A5%D5%A5%A1%A5%AF%A5%C8",
+   "image": "images/item/aa71486afecd1106.png"
   },
   {
    "id": "e13498-15-78",
@@ -14467,7 +14788,8 @@
    "etaFee": null,
    "eta": false,
    "upgradable": true,
-   "source": "https://talewiki.com/?Item/%A5%A2%A5%AF%A5%BB%A5%B5%A5%EA%A1%BC%CD%D1%C1%F5%C8%F7/%A5%A2%A1%BC%A5%C6%A5%A3%A5%D5%A5%A1%A5%AF%A5%C8"
+   "source": "https://talewiki.com/?Item/%A5%A2%A5%AF%A5%BB%A5%B5%A5%EA%A1%BC%CD%D1%C1%F5%C8%F7/%A5%A2%A1%BC%A5%C6%A5%A3%A5%D5%A5%A1%A5%AF%A5%C8",
+   "image": "images/item/6bbb391a7f4428df.png"
   },
   {
    "id": "e13498-15-81",
@@ -14492,7 +14814,8 @@
    "etaFee": null,
    "eta": false,
    "upgradable": true,
-   "source": "https://talewiki.com/?Item/%A5%A2%A5%AF%A5%BB%A5%B5%A5%EA%A1%BC%CD%D1%C1%F5%C8%F7/%A5%A2%A1%BC%A5%C6%A5%A3%A5%D5%A5%A1%A5%AF%A5%C8"
+   "source": "https://talewiki.com/?Item/%A5%A2%A5%AF%A5%BB%A5%B5%A5%EA%A1%BC%CD%D1%C1%F5%C8%F7/%A5%A2%A1%BC%A5%C6%A5%A3%A5%D5%A5%A1%A5%AF%A5%C8",
+   "image": "images/item/fd26e474f2a04ba6.png"
   },
   {
    "id": "e13498-15-84",
@@ -14517,7 +14840,8 @@
    "etaFee": null,
    "eta": false,
    "upgradable": true,
-   "source": "https://talewiki.com/?Item/%A5%A2%A5%AF%A5%BB%A5%B5%A5%EA%A1%BC%CD%D1%C1%F5%C8%F7/%A5%A2%A1%BC%A5%C6%A5%A3%A5%D5%A5%A1%A5%AF%A5%C8"
+   "source": "https://talewiki.com/?Item/%A5%A2%A5%AF%A5%BB%A5%B5%A5%EA%A1%BC%CD%D1%C1%F5%C8%F7/%A5%A2%A1%BC%A5%C6%A5%A3%A5%D5%A5%A1%A5%AF%A5%C8",
+   "image": "images/item/c096f348c5046ce6.png"
   },
   {
    "id": "e13498-15-87",
@@ -14542,7 +14866,8 @@
    "etaFee": null,
    "eta": false,
    "upgradable": true,
-   "source": "https://talewiki.com/?Item/%A5%A2%A5%AF%A5%BB%A5%B5%A5%EA%A1%BC%CD%D1%C1%F5%C8%F7/%A5%A2%A1%BC%A5%C6%A5%A3%A5%D5%A5%A1%A5%AF%A5%C8"
+   "source": "https://talewiki.com/?Item/%A5%A2%A5%AF%A5%BB%A5%B5%A5%EA%A1%BC%CD%D1%C1%F5%C8%F7/%A5%A2%A1%BC%A5%C6%A5%A3%A5%D5%A5%A1%A5%AF%A5%C8",
+   "image": "images/item/466667b56943bbea.png"
   },
   {
    "id": "e13498-15-90",
@@ -14567,7 +14892,8 @@
    "etaFee": null,
    "eta": false,
    "upgradable": true,
-   "source": "https://talewiki.com/?Item/%A5%A2%A5%AF%A5%BB%A5%B5%A5%EA%A1%BC%CD%D1%C1%F5%C8%F7/%A5%A2%A1%BC%A5%C6%A5%A3%A5%D5%A5%A1%A5%AF%A5%C8"
+   "source": "https://talewiki.com/?Item/%A5%A2%A5%AF%A5%BB%A5%B5%A5%EA%A1%BC%CD%D1%C1%F5%C8%F7/%A5%A2%A1%BC%A5%C6%A5%A3%A5%D5%A5%A1%A5%AF%A5%C8",
+   "image": "images/item/52b9d50516b6b122.png"
   },
   {
    "id": "e13498-15-93",
@@ -14592,7 +14918,8 @@
    "etaFee": null,
    "eta": false,
    "upgradable": true,
-   "source": "https://talewiki.com/?Item/%A5%A2%A5%AF%A5%BB%A5%B5%A5%EA%A1%BC%CD%D1%C1%F5%C8%F7/%A5%A2%A1%BC%A5%C6%A5%A3%A5%D5%A5%A1%A5%AF%A5%C8"
+   "source": "https://talewiki.com/?Item/%A5%A2%A5%AF%A5%BB%A5%B5%A5%EA%A1%BC%CD%D1%C1%F5%C8%F7/%A5%A2%A1%BC%A5%C6%A5%A3%A5%D5%A5%A1%A5%AF%A5%C8",
+   "image": "images/item/47a7fbc761116bed.png"
   },
   {
    "id": "e13498-15-96",
@@ -14617,7 +14944,8 @@
    "etaFee": null,
    "eta": false,
    "upgradable": true,
-   "source": "https://talewiki.com/?Item/%A5%A2%A5%AF%A5%BB%A5%B5%A5%EA%A1%BC%CD%D1%C1%F5%C8%F7/%A5%A2%A1%BC%A5%C6%A5%A3%A5%D5%A5%A1%A5%AF%A5%C8"
+   "source": "https://talewiki.com/?Item/%A5%A2%A5%AF%A5%BB%A5%B5%A5%EA%A1%BC%CD%D1%C1%F5%C8%F7/%A5%A2%A1%BC%A5%C6%A5%A3%A5%D5%A5%A1%A5%AF%A5%C8",
+   "image": "images/item/2af25c45b3a9ce92.png"
   },
   {
    "id": "e13498-16-7",
@@ -14642,7 +14970,8 @@
    "etaFee": null,
    "eta": false,
    "upgradable": true,
-   "source": "https://talewiki.com/?Item/%A5%A2%A5%AF%A5%BB%A5%B5%A5%EA%A1%BC%CD%D1%C1%F5%C8%F7/%A5%A2%A1%BC%A5%C6%A5%A3%A5%D5%A5%A1%A5%AF%A5%C8"
+   "source": "https://talewiki.com/?Item/%A5%A2%A5%AF%A5%BB%A5%B5%A5%EA%A1%BC%CD%D1%C1%F5%C8%F7/%A5%A2%A1%BC%A5%C6%A5%A3%A5%D5%A5%A1%A5%AF%A5%C8",
+   "image": "images/item/74970d99c26760c8.png"
   },
   {
    "id": "e13498-16-10",
@@ -14667,7 +14996,8 @@
    "etaFee": null,
    "eta": false,
    "upgradable": true,
-   "source": "https://talewiki.com/?Item/%A5%A2%A5%AF%A5%BB%A5%B5%A5%EA%A1%BC%CD%D1%C1%F5%C8%F7/%A5%A2%A1%BC%A5%C6%A5%A3%A5%D5%A5%A1%A5%AF%A5%C8"
+   "source": "https://talewiki.com/?Item/%A5%A2%A5%AF%A5%BB%A5%B5%A5%EA%A1%BC%CD%D1%C1%F5%C8%F7/%A5%A2%A1%BC%A5%C6%A5%A3%A5%D5%A5%A1%A5%AF%A5%C8",
+   "image": "images/item/8ac526ef65ac9bd5.png"
   },
   {
    "id": "e13498-16-13",
@@ -14692,7 +15022,8 @@
    "etaFee": null,
    "eta": false,
    "upgradable": true,
-   "source": "https://talewiki.com/?Item/%A5%A2%A5%AF%A5%BB%A5%B5%A5%EA%A1%BC%CD%D1%C1%F5%C8%F7/%A5%A2%A1%BC%A5%C6%A5%A3%A5%D5%A5%A1%A5%AF%A5%C8"
+   "source": "https://talewiki.com/?Item/%A5%A2%A5%AF%A5%BB%A5%B5%A5%EA%A1%BC%CD%D1%C1%F5%C8%F7/%A5%A2%A1%BC%A5%C6%A5%A3%A5%D5%A5%A1%A5%AF%A5%C8",
+   "image": "images/item/8ac526ef65ac9bd5.png"
   },
   {
    "id": "e13498-16-22",
@@ -14717,7 +15048,8 @@
    "etaFee": null,
    "eta": false,
    "upgradable": true,
-   "source": "https://talewiki.com/?Item/%A5%A2%A5%AF%A5%BB%A5%B5%A5%EA%A1%BC%CD%D1%C1%F5%C8%F7/%A5%A2%A1%BC%A5%C6%A5%A3%A5%D5%A5%A1%A5%AF%A5%C8"
+   "source": "https://talewiki.com/?Item/%A5%A2%A5%AF%A5%BB%A5%B5%A5%EA%A1%BC%CD%D1%C1%F5%C8%F7/%A5%A2%A1%BC%A5%C6%A5%A3%A5%D5%A5%A1%A5%AF%A5%C8",
+   "image": "images/item/73d66b0e7339b71c.png"
   },
   {
    "id": "e13498-16-25",
@@ -14742,7 +15074,8 @@
    "etaFee": null,
    "eta": false,
    "upgradable": true,
-   "source": "https://talewiki.com/?Item/%A5%A2%A5%AF%A5%BB%A5%B5%A5%EA%A1%BC%CD%D1%C1%F5%C8%F7/%A5%A2%A1%BC%A5%C6%A5%A3%A5%D5%A5%A1%A5%AF%A5%C8"
+   "source": "https://talewiki.com/?Item/%A5%A2%A5%AF%A5%BB%A5%B5%A5%EA%A1%BC%CD%D1%C1%F5%C8%F7/%A5%A2%A1%BC%A5%C6%A5%A3%A5%D5%A5%A1%A5%AF%A5%C8",
+   "image": "images/item/f9ebcf0adbaf5ec8.png"
   },
   {
    "id": "e13498-16-28",
@@ -14767,7 +15100,8 @@
    "etaFee": null,
    "eta": false,
    "upgradable": true,
-   "source": "https://talewiki.com/?Item/%A5%A2%A5%AF%A5%BB%A5%B5%A5%EA%A1%BC%CD%D1%C1%F5%C8%F7/%A5%A2%A1%BC%A5%C6%A5%A3%A5%D5%A5%A1%A5%AF%A5%C8"
+   "source": "https://talewiki.com/?Item/%A5%A2%A5%AF%A5%BB%A5%B5%A5%EA%A1%BC%CD%D1%C1%F5%C8%F7/%A5%A2%A1%BC%A5%C6%A5%A3%A5%D5%A5%A1%A5%AF%A5%C8",
+   "image": "images/item/91018d54f1450da7.png"
   },
   {
    "id": "e13498-16-31",
@@ -14792,7 +15126,8 @@
    "etaFee": null,
    "eta": false,
    "upgradable": true,
-   "source": "https://talewiki.com/?Item/%A5%A2%A5%AF%A5%BB%A5%B5%A5%EA%A1%BC%CD%D1%C1%F5%C8%F7/%A5%A2%A1%BC%A5%C6%A5%A3%A5%D5%A5%A1%A5%AF%A5%C8"
+   "source": "https://talewiki.com/?Item/%A5%A2%A5%AF%A5%BB%A5%B5%A5%EA%A1%BC%CD%D1%C1%F5%C8%F7/%A5%A2%A1%BC%A5%C6%A5%A3%A5%D5%A5%A1%A5%AF%A5%C8",
+   "image": "images/item/91018d54f1450da7.png"
   },
   {
    "id": "e13498-17-19",
@@ -14817,7 +15152,8 @@
    "etaFee": null,
    "eta": true,
    "upgradable": true,
-   "source": "https://talewiki.com/?Item/%A5%A2%A5%AF%A5%BB%A5%B5%A5%EA%A1%BC%CD%D1%C1%F5%C8%F7/%A5%A2%A1%BC%A5%C6%A5%A3%A5%D5%A5%A1%A5%AF%A5%C8"
+   "source": "https://talewiki.com/?Item/%A5%A2%A5%AF%A5%BB%A5%B5%A5%EA%A1%BC%CD%D1%C1%F5%C8%F7/%A5%A2%A1%BC%A5%C6%A5%A3%A5%D5%A5%A1%A5%AF%A5%C8",
+   "image": "images/item/7faa99ae558481c0.png"
   },
   {
    "id": "e13498-17-25",
@@ -14842,7 +15178,8 @@
    "etaFee": null,
    "eta": true,
    "upgradable": true,
-   "source": "https://talewiki.com/?Item/%A5%A2%A5%AF%A5%BB%A5%B5%A5%EA%A1%BC%CD%D1%C1%F5%C8%F7/%A5%A2%A1%BC%A5%C6%A5%A3%A5%D5%A5%A1%A5%AF%A5%C8"
+   "source": "https://talewiki.com/?Item/%A5%A2%A5%AF%A5%BB%A5%B5%A5%EA%A1%BC%CD%D1%C1%F5%C8%F7/%A5%A2%A1%BC%A5%C6%A5%A3%A5%D5%A5%A1%A5%AF%A5%C8",
+   "image": "images/item/8a7529f3e13774a4.png"
   },
   {
    "id": "e13498-17-28",
@@ -14867,7 +15204,8 @@
    "etaFee": null,
    "eta": true,
    "upgradable": true,
-   "source": "https://talewiki.com/?Item/%A5%A2%A5%AF%A5%BB%A5%B5%A5%EA%A1%BC%CD%D1%C1%F5%C8%F7/%A5%A2%A1%BC%A5%C6%A5%A3%A5%D5%A5%A1%A5%AF%A5%C8"
+   "source": "https://talewiki.com/?Item/%A5%A2%A5%AF%A5%BB%A5%B5%A5%EA%A1%BC%CD%D1%C1%F5%C8%F7/%A5%A2%A1%BC%A5%C6%A5%A3%A5%D5%A5%A1%A5%AF%A5%C8",
+   "image": "images/item/e388f4e10d746bc3.png"
   },
   {
    "id": "e45718-9-15",
@@ -14923,7 +15261,8 @@
    "etaFee": null,
    "eta": false,
    "upgradable": true,
-   "source": "https://talewiki.com/?Item/%CB%C9%B6%F1/%CF%D3/%BF%E5%BE%BD%B6%CC"
+   "source": "https://talewiki.com/?Item/%CB%C9%B6%F1/%CF%D3/%BF%E5%BE%BD%B6%CC",
+   "image": "images/item/775cfc2172d90aee.png"
   },
   {
    "id": "e45718-9-21",
@@ -14951,7 +15290,8 @@
    "etaFee": null,
    "eta": false,
    "upgradable": true,
-   "source": "https://talewiki.com/?Item/%CB%C9%B6%F1/%CF%D3/%BF%E5%BE%BD%B6%CC"
+   "source": "https://talewiki.com/?Item/%CB%C9%B6%F1/%CF%D3/%BF%E5%BE%BD%B6%CC",
+   "image": "images/item/7abd6b0f5f290733.png"
   },
   {
    "id": "e45718-9-24",
@@ -15035,7 +15375,8 @@
    "etaFee": null,
    "eta": false,
    "upgradable": true,
-   "source": "https://talewiki.com/?Item/%CB%C9%B6%F1/%CF%D3/%A5%B7%A1%BC%A5%EB%A5%C9"
+   "source": "https://talewiki.com/?Item/%CB%C9%B6%F1/%CF%D3/%A5%B7%A1%BC%A5%EB%A5%C9",
+   "image": "images/item/4f8b89d46119d101.png"
   },
   {
    "id": "e8a7e3-11-9",
@@ -15091,7 +15432,8 @@
    "etaFee": null,
    "eta": false,
    "upgradable": true,
-   "source": "https://talewiki.com/?Item/%CB%C9%B6%F1/%CF%D3/%A5%B7%A1%BC%A5%EB%A5%C9"
+   "source": "https://talewiki.com/?Item/%CB%C9%B6%F1/%CF%D3/%A5%B7%A1%BC%A5%EB%A5%C9",
+   "image": "images/item/c7d11b296d834bf8.png"
   },
   {
    "id": "e8a7e3-11-15",
@@ -15119,7 +15461,8 @@
    "etaFee": null,
    "eta": false,
    "upgradable": true,
-   "source": "https://talewiki.com/?Item/%CB%C9%B6%F1/%CF%D3/%A5%B7%A1%BC%A5%EB%A5%C9"
+   "source": "https://talewiki.com/?Item/%CB%C9%B6%F1/%CF%D3/%A5%B7%A1%BC%A5%EB%A5%C9",
+   "image": "images/item/057962fc3222b5df.png"
   },
   {
    "id": "e8a7e3-11-18",
@@ -15175,7 +15518,8 @@
    "etaFee": null,
    "eta": false,
    "upgradable": true,
-   "source": "https://talewiki.com/?Item/%CB%C9%B6%F1/%CF%D3/%A5%B7%A1%BC%A5%EB%A5%C9"
+   "source": "https://talewiki.com/?Item/%CB%C9%B6%F1/%CF%D3/%A5%B7%A1%BC%A5%EB%A5%C9",
+   "image": "images/item/2ebfe741610fc6ad.png"
   },
   {
    "id": "e8a7e3-11-24",
@@ -15289,7 +15633,8 @@
    "etaFee": null,
    "eta": false,
    "upgradable": true,
-   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%C2%E7%B7%F5"
+   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%C2%E7%B7%F5",
+   "image": "images/item/5958bd0a309c54e3.png"
   },
   {
    "id": "f060e1-11-12",
@@ -15318,7 +15663,8 @@
    "etaFee": null,
    "eta": false,
    "upgradable": true,
-   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%C2%E7%B7%F5"
+   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%C2%E7%B7%F5",
+   "image": "images/item/4227ae60f0a8f3da.png"
   },
   {
    "id": "f060e1-11-15",
@@ -15347,7 +15693,8 @@
    "etaFee": null,
    "eta": false,
    "upgradable": true,
-   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%C2%E7%B7%F5"
+   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%C2%E7%B7%F5",
+   "image": "images/item/94a0dec4ee97aea8.png"
   },
   {
    "id": "f060e1-11-18",
@@ -15405,7 +15752,8 @@
    "etaFee": null,
    "eta": false,
    "upgradable": true,
-   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%C2%E7%B7%F5"
+   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%C2%E7%B7%F5",
+   "image": "images/item/d6945c59d18183bf.png"
   },
   {
    "id": "f060e1-11-24",
@@ -15434,7 +15782,8 @@
    "etaFee": null,
    "eta": false,
    "upgradable": true,
-   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%C2%E7%B7%F5"
+   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%C2%E7%B7%F5",
+   "image": "images/item/622aa82c298cd3f4.png"
   },
   {
    "id": "f060e1-11-27",
@@ -15548,7 +15897,8 @@
    "etaFee": null,
    "eta": false,
    "upgradable": true,
-   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%A5%EF%A5%F3%A5%C9"
+   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%A5%EF%A5%F3%A5%C9",
+   "image": "images/item/4849b10481550654.png"
   },
   {
    "id": "f72e3d-10-12",
@@ -15576,7 +15926,8 @@
    "etaFee": null,
    "eta": false,
    "upgradable": true,
-   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%A5%EF%A5%F3%A5%C9"
+   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%A5%EF%A5%F3%A5%C9",
+   "image": "images/item/934992427669aa38.png"
   },
   {
    "id": "f72e3d-10-15",
@@ -15604,7 +15955,8 @@
    "etaFee": null,
    "eta": false,
    "upgradable": true,
-   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%A5%EF%A5%F3%A5%C9"
+   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%A5%EF%A5%F3%A5%C9",
+   "image": "images/item/907fea957f3b1fa9.png"
   },
   {
    "id": "f72e3d-10-18",
@@ -15632,7 +15984,8 @@
    "etaFee": null,
    "eta": false,
    "upgradable": true,
-   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%A5%EF%A5%F3%A5%C9"
+   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%A5%EF%A5%F3%A5%C9",
+   "image": "images/item/d6945c59d18183bf.png"
   },
   {
    "id": "f72e3d-10-21",
@@ -15660,7 +16013,8 @@
    "etaFee": null,
    "eta": false,
    "upgradable": true,
-   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%A5%EF%A5%F3%A5%C9"
+   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%A5%EF%A5%F3%A5%C9",
+   "image": "images/item/c1fd1614f900c039.png"
   },
   {
    "id": "f72e3d-10-24",
@@ -15688,7 +16042,8 @@
    "etaFee": 296680000,
    "eta": true,
    "upgradable": true,
-   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%A5%EF%A5%F3%A5%C9"
+   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%A5%EF%A5%F3%A5%C9",
+   "image": "images/item/842bf8abf880ff72.png"
   },
   {
    "id": "f72e3d-10-27",
@@ -15716,7 +16071,8 @@
    "etaFee": 313680000,
    "eta": true,
    "upgradable": true,
-   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%A5%EF%A5%F3%A5%C9"
+   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%A5%EF%A5%F3%A5%C9",
+   "image": "images/item/842bf8abf880ff72.png"
   },
   {
    "id": "010274-9-4",
@@ -15770,7 +16126,8 @@
    "etaFee": null,
    "eta": false,
    "upgradable": true,
-   "source": "https://talewiki.com/?Item/%CB%C9%B6%F1/%CF%D3/%CB%E2%CE%CF%C3%C6%C1%D2"
+   "source": "https://talewiki.com/?Item/%CB%C9%B6%F1/%CF%D3/%CB%E2%CE%CF%C3%C6%C1%D2",
+   "image": "images/item/a341c7c9c4f76f59.png"
   },
   {
    "id": "03c814-10-10",
@@ -15795,7 +16152,8 @@
    "etaFee": null,
    "eta": false,
    "upgradable": true,
-   "source": "https://talewiki.com/?Item/%CB%C9%B6%F1/%B3%BB/%B7%DA%B3%BB"
+   "source": "https://talewiki.com/?Item/%CB%C9%B6%F1/%B3%BB/%B7%DA%B3%BB",
+   "image": "images/item/3ec10cadf98f27cc.png"
   },
   {
    "id": "03c814-10-24",
@@ -15820,7 +16178,8 @@
    "etaFee": null,
    "eta": false,
    "upgradable": true,
-   "source": "https://talewiki.com/?Item/%CB%C9%B6%F1/%B3%BB/%B7%DA%B3%BB"
+   "source": "https://talewiki.com/?Item/%CB%C9%B6%F1/%B3%BB/%B7%DA%B3%BB",
+   "image": "images/item/cff91689b7baa53e.png"
   },
   {
    "id": "076ae7-9-4",
@@ -15848,7 +16207,8 @@
    "etaFee": null,
    "eta": false,
    "upgradable": true,
-   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%A5%BB%A5%D7%A5%BF%A1%BC"
+   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%A5%BB%A5%D7%A5%BF%A1%BC",
+   "image": "images/item/a51c1ccecd612840.png"
   },
   {
    "id": "076ae7-9-10",
@@ -15876,7 +16236,8 @@
    "etaFee": null,
    "eta": false,
    "upgradable": true,
-   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%A5%BB%A5%D7%A5%BF%A1%BC"
+   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%A5%BB%A5%D7%A5%BF%A1%BC",
+   "image": "images/item/87e77e6f1a34be00.png"
   },
   {
    "id": "0af93c-7-4",
@@ -15904,7 +16265,8 @@
    "etaFee": null,
    "eta": false,
    "upgradable": true,
-   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%CB%E2%CB%A1%C1%D0%B7%F5"
+   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%CB%E2%CB%A1%C1%D0%B7%F5",
+   "image": "images/item/b8050f3a9e9a7f69.png"
   },
   {
    "id": "0af93c-7-10",
@@ -15932,7 +16294,8 @@
    "etaFee": null,
    "eta": false,
    "upgradable": true,
-   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%CB%E2%CB%A1%C1%D0%B7%F5"
+   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%CB%E2%CB%A1%C1%D0%B7%F5",
+   "image": "images/item/5b4b12733e243d10.png"
   },
   {
    "id": "0f511e-9-4",
@@ -15960,7 +16323,8 @@
    "etaFee": null,
    "eta": false,
    "upgradable": true,
-   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%CA%AA%CD%FD%BD%C6"
+   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%CA%AA%CD%FD%BD%C6",
+   "image": "images/item/1ba46242cd5a4085.png"
   },
   {
    "id": "0f511e-9-10",
@@ -15988,7 +16352,8 @@
    "etaFee": null,
    "eta": false,
    "upgradable": true,
-   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%CA%AA%CD%FD%BD%C6"
+   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%CA%AA%CD%FD%BD%C6",
+   "image": "images/item/7162be8504169e2f.png"
   },
   {
    "id": "0f6f28-7-7",
@@ -16016,7 +16381,8 @@
    "etaFee": null,
    "eta": false,
    "upgradable": true,
-   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%A5%CF%A5%F3%A5%DE%A1%BC"
+   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%A5%CF%A5%F3%A5%DE%A1%BC",
+   "image": "images/item/2618f98e5cb3d43a.png"
   },
   {
    "id": "0f6f28-7-16",
@@ -16044,7 +16410,8 @@
    "etaFee": null,
    "eta": false,
    "upgradable": true,
-   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%A5%CF%A5%F3%A5%DE%A1%BC"
+   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%A5%CF%A5%F3%A5%DE%A1%BC",
+   "image": "images/item/6d29302b0a85eaaf.png"
   },
   {
    "id": "138ed8-10-4",
@@ -16072,7 +16439,8 @@
    "etaFee": null,
    "eta": false,
    "upgradable": true,
-   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%C3%BB%B7%F5"
+   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%C3%BB%B7%F5",
+   "image": "images/item/3267b06aeeba0c78.png"
   },
   {
    "id": "138ed8-10-10",
@@ -16100,7 +16468,8 @@
    "etaFee": null,
    "eta": false,
    "upgradable": true,
-   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%C3%BB%B7%F5"
+   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%C3%BB%B7%F5",
+   "image": "images/item/3bd9f6d2717971c1.png"
   },
   {
    "id": "13bca8-9-4",
@@ -16128,7 +16497,8 @@
    "etaFee": null,
    "eta": false,
    "upgradable": true,
-   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%A5%AB%A1%BC%A5%E9"
+   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%A5%AB%A1%BC%A5%E9",
+   "image": "images/item/76f05f143d829713.png"
   },
   {
    "id": "13bca8-9-10",
@@ -16156,7 +16526,8 @@
    "etaFee": null,
    "eta": false,
    "upgradable": true,
-   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%A5%AB%A1%BC%A5%E9"
+   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%A5%AB%A1%BC%A5%E9",
+   "image": "images/item/1ae70bfd31240c3e.png"
   },
   {
    "id": "19873f-10-4",
@@ -16184,7 +16555,8 @@
    "etaFee": null,
    "eta": false,
    "upgradable": true,
-   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%CB%C0"
+   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%CB%C0",
+   "image": "images/item/7a6ab16e99ad779b.png"
   },
   {
    "id": "19873f-10-10",
@@ -16212,7 +16584,8 @@
    "etaFee": null,
    "eta": false,
    "upgradable": true,
-   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%CB%C0"
+   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%CB%C0",
+   "image": "images/item/bf643970a5b00d80.png"
   },
   {
    "id": "199b5c-10-4",
@@ -16240,7 +16613,8 @@
    "etaFee": null,
    "eta": false,
    "upgradable": true,
-   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%C1%E4"
+   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%C1%E4",
+   "image": "images/item/278225088d9bda4b.png"
   },
   {
    "id": "199b5c-10-10",
@@ -16268,7 +16642,8 @@
    "etaFee": null,
    "eta": false,
    "upgradable": true,
-   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%C1%E4"
+   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%C1%E4",
+   "image": "images/item/e67ec3e9687867a4.png"
   },
   {
    "id": "19cf31-10-7",
@@ -16298,7 +16673,8 @@
    "etaFee": null,
    "eta": false,
    "upgradable": true,
-   "source": "https://talewiki.com/?Item/%CB%C9%B6%F1/%B3%BB/%A5%ED%A1%BC%A5%D6"
+   "source": "https://talewiki.com/?Item/%CB%C9%B6%F1/%B3%BB/%A5%ED%A1%BC%A5%D6",
+   "image": "images/item/6a61b73d9471824a.png"
   },
   {
    "id": "19cf31-10-21",
@@ -16328,7 +16704,8 @@
    "etaFee": null,
    "eta": false,
    "upgradable": true,
-   "source": "https://talewiki.com/?Item/%CB%C9%B6%F1/%B3%BB/%A5%ED%A1%BC%A5%D6"
+   "source": "https://talewiki.com/?Item/%CB%C9%B6%F1/%B3%BB/%A5%ED%A1%BC%A5%D6",
+   "image": "images/item/928b6973065e4089.png"
   },
   {
    "id": "22566b-10-4",
@@ -16357,7 +16734,8 @@
    "etaFee": null,
    "eta": false,
    "upgradable": true,
-   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%C2%C0%C5%E1"
+   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%C2%C0%C5%E1",
+   "image": "images/item/aaba48e8c364f41e.png"
   },
   {
    "id": "22566b-10-13",
@@ -16386,7 +16764,8 @@
    "etaFee": null,
    "eta": false,
    "upgradable": true,
-   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%C2%C0%C5%E1"
+   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%C2%C0%C5%E1",
+   "image": "images/item/a4fd5463f763cc21.png"
   },
   {
    "id": "2606a3-8-4",
@@ -16413,7 +16792,8 @@
    "etaFee": null,
    "eta": false,
    "upgradable": true,
-   "source": "https://talewiki.com/?Item/%CB%C9%B6%F1/%CF%D3/%A5%DA%A5%F3%A5%C7%A5%E5%A5%E9%A5%E0"
+   "source": "https://talewiki.com/?Item/%CB%C9%B6%F1/%CF%D3/%A5%DA%A5%F3%A5%C7%A5%E5%A5%E9%A5%E0",
+   "image": "images/item/a50a5d723bd25b0c.png"
   },
   {
    "id": "2606a3-8-10",
@@ -16440,7 +16820,8 @@
    "etaFee": null,
    "eta": false,
    "upgradable": true,
-   "source": "https://talewiki.com/?Item/%CB%C9%B6%F1/%CF%D3/%A5%DA%A5%F3%A5%C7%A5%E5%A5%E9%A5%E0"
+   "source": "https://talewiki.com/?Item/%CB%C9%B6%F1/%CF%D3/%A5%DA%A5%F3%A5%C7%A5%E5%A5%E9%A5%E0",
+   "image": "images/item/a50a5d723bd25b0c.png"
   },
   {
    "id": "2bde10-10-4",
@@ -16469,7 +16850,8 @@
    "etaFee": null,
    "eta": false,
    "upgradable": true,
-   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%CB%E2%BE%F3"
+   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%CB%E2%BE%F3",
+   "image": "images/item/ec6dd8a3eb6133bf.png"
   },
   {
    "id": "2bde10-10-13",
@@ -16498,7 +16880,8 @@
    "etaFee": null,
    "eta": false,
    "upgradable": true,
-   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%CB%E2%BE%F3"
+   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%CB%E2%BE%F3",
+   "image": "images/item/a93561712995eda3.png"
   },
   {
    "id": "35bdc3-10-4",
@@ -16526,7 +16909,8 @@
    "etaFee": null,
    "eta": false,
    "upgradable": true,
-   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%C0%EF%BE%F3"
+   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%C0%EF%BE%F3",
+   "image": "images/item/7a0c47f592add62b.png"
   },
   {
    "id": "35bdc3-10-10",
@@ -16554,7 +16938,8 @@
    "etaFee": null,
    "eta": false,
    "upgradable": true,
-   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%C0%EF%BE%F3"
+   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%C0%EF%BE%F3",
+   "image": "images/item/51be4212543bee17.png"
   },
   {
    "id": "36ef66-5-4",
@@ -16582,7 +16967,8 @@
    "etaFee": null,
    "eta": false,
    "upgradable": true,
-   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%A5%CF%A5%F3%A5%C9%A5%E9%A5%F3%A5%C1%A5%E3%A1%BC"
+   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%A5%CF%A5%F3%A5%C9%A5%E9%A5%F3%A5%C1%A5%E3%A1%BC",
+   "image": "images/item/203d4fed667d5663.png"
   },
   {
    "id": "36ef66-5-10",
@@ -16610,7 +16996,8 @@
    "etaFee": null,
    "eta": false,
    "upgradable": true,
-   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%A5%CF%A5%F3%A5%C9%A5%E9%A5%F3%A5%C1%A5%E3%A1%BC"
+   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%A5%CF%A5%F3%A5%C9%A5%E9%A5%F3%A5%C1%A5%E3%A1%BC",
+   "image": "images/item/68eb411fc219f8d4.png"
   },
   {
    "id": "3eccc7-9-4",
@@ -16641,7 +17028,8 @@
    "etaFee": null,
    "eta": false,
    "upgradable": true,
-   "source": "https://talewiki.com/?Item/%CB%C9%B6%F1/%CF%D3/%A5%D0%A5%F3%A5%C9"
+   "source": "https://talewiki.com/?Item/%CB%C9%B6%F1/%CF%D3/%A5%D0%A5%F3%A5%C9",
+   "image": "images/item/363de7ec1f664145.png"
   },
   {
    "id": "3eccc7-9-10",
@@ -16672,7 +17060,8 @@
    "etaFee": null,
    "eta": false,
    "upgradable": true,
-   "source": "https://talewiki.com/?Item/%CB%C9%B6%F1/%CF%D3/%A5%D0%A5%F3%A5%C9"
+   "source": "https://talewiki.com/?Item/%CB%C9%B6%F1/%CF%D3/%A5%D0%A5%F3%A5%C9",
+   "image": "images/item/d0d710dec7ea4f60.png"
   },
   {
    "id": "3fd2ee-10-13",
@@ -16703,7 +17092,8 @@
    "etaFee": null,
    "eta": false,
    "upgradable": true,
-   "source": "https://talewiki.com/?Item/%CB%C9%B6%F1/%B3%BB/%C9%FE"
+   "source": "https://talewiki.com/?Item/%CB%C9%B6%F1/%B3%BB/%C9%FE",
+   "image": "images/item/87dea1025d874d6f.png"
   },
   {
    "id": "3fd2ee-10-24",
@@ -16734,7 +17124,8 @@
    "etaFee": null,
    "eta": false,
    "upgradable": true,
-   "source": "https://talewiki.com/?Item/%CB%C9%B6%F1/%B3%BB/%C9%FE"
+   "source": "https://talewiki.com/?Item/%CB%C9%B6%F1/%B3%BB/%C9%FE",
+   "image": "images/item/63d82cc75f791c5f.png"
   },
   {
    "id": "438206-17-4",
@@ -16759,7 +17150,8 @@
    "etaFee": null,
    "eta": false,
    "upgradable": true,
-   "source": "https://talewiki.com/?Item/%CB%C9%B6%F1/%B3%F5"
+   "source": "https://talewiki.com/?Item/%CB%C9%B6%F1/%B3%F5",
+   "image": "images/item/1cba2b070fec46ea.png"
   },
   {
    "id": "438206-18-4",
@@ -16784,7 +17176,8 @@
    "etaFee": null,
    "eta": false,
    "upgradable": true,
-   "source": "https://talewiki.com/?Item/%CB%C9%B6%F1/%B3%F5"
+   "source": "https://talewiki.com/?Item/%CB%C9%B6%F1/%B3%F5",
+   "image": "images/item/693c7b1d97bc4def.png"
   },
   {
    "id": "43c67c-18-4",
@@ -16809,7 +17202,8 @@
    "etaFee": null,
    "eta": false,
    "upgradable": true,
-   "source": "https://talewiki.com/?Item/%A5%A2%A5%AF%A5%BB%A5%B5%A5%EA/%B4%E9"
+   "source": "https://talewiki.com/?Item/%A5%A2%A5%AF%A5%BB%A5%B5%A5%EA/%B4%E9",
+   "image": "images/item/c9d7331ba8e416cc.png"
   },
   {
    "id": "43c67c-19-4",
@@ -16834,7 +17228,8 @@
    "etaFee": null,
    "eta": false,
    "upgradable": true,
-   "source": "https://talewiki.com/?Item/%A5%A2%A5%AF%A5%BB%A5%B5%A5%EA/%B4%E9"
+   "source": "https://talewiki.com/?Item/%A5%A2%A5%AF%A5%BB%A5%B5%A5%EA/%B4%E9",
+   "image": "images/item/1a17998d12edf9fb.png"
   },
   {
    "id": "4df6ec-14-4",
@@ -16859,7 +17254,8 @@
    "etaFee": null,
    "eta": false,
    "upgradable": true,
-   "source": "https://talewiki.com/?Item/%A5%A2%A5%AF%A5%BB%A5%B5%A5%EA/%C2%AD"
+   "source": "https://talewiki.com/?Item/%A5%A2%A5%AF%A5%BB%A5%B5%A5%EA/%C2%AD",
+   "image": "images/item/05d6834d2e931c71.png"
   },
   {
    "id": "4df6ec-15-4",
@@ -16884,7 +17280,8 @@
    "etaFee": null,
    "eta": false,
    "upgradable": true,
-   "source": "https://talewiki.com/?Item/%A5%A2%A5%AF%A5%BB%A5%B5%A5%EA/%C2%AD"
+   "source": "https://talewiki.com/?Item/%A5%A2%A5%AF%A5%BB%A5%B5%A5%EA/%C2%AD",
+   "image": "images/item/20e691d864ea4d30.png"
   },
   {
    "id": "50df1b-10-4",
@@ -16913,7 +17310,8 @@
    "etaFee": null,
    "eta": false,
    "upgradable": true,
-   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%C4%B9%B7%F5"
+   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%C4%B9%B7%F5",
+   "image": "images/item/7452a6fc9cc67735.png"
   },
   {
    "id": "50df1b-10-13",
@@ -16942,7 +17340,8 @@
    "etaFee": null,
    "eta": false,
    "upgradable": true,
-   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%C4%B9%B7%F5"
+   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%C4%B9%B7%F5",
+   "image": "images/item/cd76a74022f4a545.png"
   },
   {
    "id": "5d1664-7-4",
@@ -16970,7 +17369,8 @@
    "etaFee": null,
    "eta": false,
    "upgradable": true,
-   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%A5%A2%A1%BC%A5%DF%A5%F3%A5%B0%A5%BD%A1%BC%A5%C9"
+   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%A5%A2%A1%BC%A5%DF%A5%F3%A5%B0%A5%BD%A1%BC%A5%C9",
+   "image": "images/item/7be3398deb324ec4.png"
   },
   {
    "id": "5d1664-7-10",
@@ -16998,7 +17398,8 @@
    "etaFee": null,
    "eta": false,
    "upgradable": true,
-   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%A5%A2%A1%BC%A5%DF%A5%F3%A5%B0%A5%BD%A1%BC%A5%C9"
+   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%A5%A2%A1%BC%A5%DF%A5%F3%A5%B0%A5%BD%A1%BC%A5%C9",
+   "image": "images/item/cbeaee1a771e6579.png"
   },
   {
    "id": "634511-7-4",
@@ -17026,7 +17427,8 @@
    "etaFee": null,
    "eta": false,
    "upgradable": true,
-   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%A5%B5%A5%A4%A5%BA"
+   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%A5%B5%A5%A4%A5%BA",
+   "image": "images/item/44a48afeb46fc38b.png"
   },
   {
    "id": "634511-7-10",
@@ -17054,7 +17456,8 @@
    "etaFee": null,
    "eta": false,
    "upgradable": true,
-   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%A5%B5%A5%A4%A5%BA"
+   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%A5%B5%A5%A4%A5%BA",
+   "image": "images/item/e7affdb10ac5cbbe.png"
   },
   {
    "id": "66663a-10-4",
@@ -17085,7 +17488,8 @@
    "etaFee": null,
    "eta": false,
    "upgradable": true,
-   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%C5%E1"
+   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%C5%E1",
+   "image": "images/item/d286b2277ada658a.png"
   },
   {
    "id": "66663a-10-13",
@@ -17116,7 +17520,8 @@
    "etaFee": null,
    "eta": false,
    "upgradable": true,
-   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%C5%E1"
+   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%C5%E1",
+   "image": "images/item/ebbd2a3fa598a8b1.png"
   },
   {
    "id": "6a818e-10-4",
@@ -17144,7 +17549,8 @@
    "etaFee": null,
    "eta": false,
    "upgradable": true,
-   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%CA%DC"
+   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%CA%DC",
+   "image": "images/item/0e27591e2601f45e.png"
   },
   {
    "id": "6a818e-10-10",
@@ -17172,7 +17578,8 @@
    "etaFee": null,
    "eta": false,
    "upgradable": true,
-   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%CA%DC"
+   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%CA%DC",
+   "image": "images/item/58cc7f44e38ec7d3.png"
   },
   {
    "id": "6fd944-9-4",
@@ -17200,7 +17607,8 @@
    "etaFee": null,
    "eta": false,
    "upgradable": true,
-   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%A5%CF%A5%F3%A5%C9%A5%D9%A5%EB"
+   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%A5%CF%A5%F3%A5%C9%A5%D9%A5%EB",
+   "image": "images/item/f7afd5f218772451.png"
   },
   {
    "id": "6fd944-9-10",
@@ -17228,7 +17636,8 @@
    "etaFee": null,
    "eta": false,
    "upgradable": true,
-   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%A5%CF%A5%F3%A5%C9%A5%D9%A5%EB"
+   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%A5%CF%A5%F3%A5%C9%A5%D9%A5%EB",
+   "image": "images/item/b26b2850fe2744fb.png"
   },
   {
    "id": "6ffb02-9-4",
@@ -17258,7 +17667,8 @@
    "etaFee": null,
    "eta": false,
    "upgradable": true,
-   "source": "https://talewiki.com/?Item/%CB%C9%B6%F1/%CF%D3/%A5%D6%A5%EC%A5%B9%A5%EC%A5%C3%A5%C8%A1%CA%B8%EE%C9%E4%A1%CB"
+   "source": "https://talewiki.com/?Item/%CB%C9%B6%F1/%CF%D3/%A5%D6%A5%EC%A5%B9%A5%EC%A5%C3%A5%C8%A1%CA%B8%EE%C9%E4%A1%CB",
+   "image": "images/item/39139ef849f1e770.png"
   },
   {
    "id": "6ffb02-9-10",
@@ -17288,7 +17698,8 @@
    "etaFee": null,
    "eta": false,
    "upgradable": true,
-   "source": "https://talewiki.com/?Item/%CB%C9%B6%F1/%CF%D3/%A5%D6%A5%EC%A5%B9%A5%EC%A5%C3%A5%C8%A1%CA%B8%EE%C9%E4%A1%CB"
+   "source": "https://talewiki.com/?Item/%CB%C9%B6%F1/%CF%D3/%A5%D6%A5%EC%A5%B9%A5%EC%A5%C3%A5%C8%A1%CA%B8%EE%C9%E4%A1%CB",
+   "image": "images/item/797e942687295a49.png"
   },
   {
    "id": "718c81-9-4",
@@ -17344,7 +17755,8 @@
    "etaFee": null,
    "eta": false,
    "upgradable": true,
-   "source": "https://talewiki.com/?Item/%CB%C9%B6%F1/%CF%D3/%CA%AA%CD%FD%C3%C6%C1%D2"
+   "source": "https://talewiki.com/?Item/%CB%C9%B6%F1/%CF%D3/%CA%AA%CD%FD%C3%C6%C1%D2",
+   "image": "images/item/abad033c0f31486e.png"
   },
   {
    "id": "821926-5-4",
@@ -17372,7 +17784,8 @@
    "etaFee": null,
    "eta": false,
    "upgradable": true,
-   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%A5%C8%A1%BC%A5%C6%A5%E0"
+   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%A5%C8%A1%BC%A5%C6%A5%E0",
+   "image": "images/item/c8cd7b398c6c2d9e.png"
   },
   {
    "id": "821926-5-10",
@@ -17400,7 +17813,8 @@
    "etaFee": null,
    "eta": false,
    "upgradable": true,
-   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%A5%C8%A1%BC%A5%C6%A5%E0"
+   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%A5%C8%A1%BC%A5%C6%A5%E0",
+   "image": "images/item/6d2c1b0ed6805e0a.png"
   },
   {
    "id": "9174b3-7-4",
@@ -17427,7 +17841,8 @@
    "etaFee": null,
    "eta": false,
    "upgradable": true,
-   "source": "https://talewiki.com/?Item/%CB%C9%B6%F1/%CF%D3/%CB%E2%CB%A1%C1%D0%B7%F5"
+   "source": "https://talewiki.com/?Item/%CB%C9%B6%F1/%CF%D3/%CB%E2%CB%A1%C1%D0%B7%F5",
+   "image": "images/item/4f02f491d499d409.png"
   },
   {
    "id": "9174b3-7-10",
@@ -17454,7 +17869,8 @@
    "etaFee": null,
    "eta": false,
    "upgradable": true,
-   "source": "https://talewiki.com/?Item/%CB%C9%B6%F1/%CF%D3/%CB%E2%CB%A1%C1%D0%B7%F5"
+   "source": "https://talewiki.com/?Item/%CB%C9%B6%F1/%CF%D3/%CB%E2%CB%A1%C1%D0%B7%F5",
+   "image": "images/item/6622ad33b14acc49.png"
   },
   {
    "id": "9649fd-9-4",
@@ -17482,7 +17898,8 @@
    "etaFee": null,
    "eta": false,
    "upgradable": true,
-   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%A5%B9%A5%E2%A1%BC%A5%EB%A5%BD%A1%BC%A5%C9"
+   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%A5%B9%A5%E2%A1%BC%A5%EB%A5%BD%A1%BC%A5%C9",
+   "image": "images/item/d7348084f822fb16.png"
   },
   {
    "id": "9649fd-9-10",
@@ -17510,7 +17927,8 @@
    "etaFee": null,
    "eta": false,
    "upgradable": true,
-   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%A5%B9%A5%E2%A1%BC%A5%EB%A5%BD%A1%BC%A5%C9"
+   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%A5%B9%A5%E2%A1%BC%A5%EB%A5%BD%A1%BC%A5%C9",
+   "image": "images/item/1c14ed2798c62caa.png"
   },
   {
    "id": "992699-9-22",
@@ -17542,7 +17960,8 @@
    "etaFee": null,
    "eta": false,
    "upgradable": true,
-   "source": "https://talewiki.com/?Item/%CB%C9%B6%F1/%CF%D3/%A5%CA%A5%C3%A5%AF%A5%EB"
+   "source": "https://talewiki.com/?Item/%CB%C9%B6%F1/%CF%D3/%A5%CA%A5%C3%A5%AF%A5%EB",
+   "image": "images/item/fae2a3df765bb25f.png"
   },
   {
    "id": "992699-9-25",
@@ -17567,7 +17986,8 @@
    "etaFee": null,
    "eta": false,
    "upgradable": true,
-   "source": "https://talewiki.com/?Item/%CB%C9%B6%F1/%CF%D3/%A5%CA%A5%C3%A5%AF%A5%EB"
+   "source": "https://talewiki.com/?Item/%CB%C9%B6%F1/%CF%D3/%A5%CA%A5%C3%A5%AF%A5%EB",
+   "image": "images/item/5446e06570a2efc0.png"
   },
   {
    "id": "992699-9-31",
@@ -17592,7 +18012,8 @@
    "etaFee": null,
    "eta": false,
    "upgradable": true,
-   "source": "https://talewiki.com/?Item/%CB%C9%B6%F1/%CF%D3/%A5%CA%A5%C3%A5%AF%A5%EB"
+   "source": "https://talewiki.com/?Item/%CB%C9%B6%F1/%CF%D3/%A5%CA%A5%C3%A5%AF%A5%EB",
+   "image": "images/item/2929df86c0e3c129.png"
   },
   {
    "id": "a1bc4c-9-4",
@@ -17617,7 +18038,8 @@
    "etaFee": null,
    "eta": false,
    "upgradable": true,
-   "source": "https://talewiki.com/?Item/%CB%C9%B6%F1/%CF%D3/%A5%B9%A5%DA%A5%EB%A5%D6%A5%C3%A5%AF"
+   "source": "https://talewiki.com/?Item/%CB%C9%B6%F1/%CF%D3/%A5%B9%A5%DA%A5%EB%A5%D6%A5%C3%A5%AF",
+   "image": "images/item/71385c751e6ff582.png"
   },
   {
    "id": "a1bc4c-9-10",
@@ -17642,7 +18064,8 @@
    "etaFee": null,
    "eta": false,
    "upgradable": true,
-   "source": "https://talewiki.com/?Item/%CB%C9%B6%F1/%CF%D3/%A5%B9%A5%DA%A5%EB%A5%D6%A5%C3%A5%AF"
+   "source": "https://talewiki.com/?Item/%CB%C9%B6%F1/%CF%D3/%A5%B9%A5%DA%A5%EB%A5%D6%A5%C3%A5%AF",
+   "image": "images/item/bbc9fc9018c87c24.png"
   },
   {
    "id": "a1c6b7-10-4",
@@ -17670,7 +18093,8 @@
    "etaFee": null,
    "eta": false,
    "upgradable": true,
-   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%C3%BB%C5%E1"
+   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%C3%BB%C5%E1",
+   "image": "images/item/28f3af7004ce14ea.png"
   },
   {
    "id": "a1c6b7-10-13",
@@ -17698,7 +18122,8 @@
    "etaFee": null,
    "eta": false,
    "upgradable": true,
-   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%C3%BB%C5%E1"
+   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%C3%BB%C5%E1",
+   "image": "images/item/77dc9b35290c0f17.png"
   },
   {
    "id": "adae6b-9-4",
@@ -17726,7 +18151,8 @@
    "etaFee": null,
    "eta": false,
    "upgradable": true,
-   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%A5%AF%A5%ED%A1%BC"
+   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%A5%AF%A5%ED%A1%BC",
+   "image": "images/item/fa935458a104c416.png"
   },
   {
    "id": "adae6b-9-10",
@@ -17754,7 +18180,8 @@
    "etaFee": null,
    "eta": false,
    "upgradable": true,
-   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%A5%AF%A5%ED%A1%BC"
+   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%A5%AF%A5%ED%A1%BC",
+   "image": "images/item/04533c54424812fd.png"
   },
   {
    "id": "b24eaf-10-4",
@@ -17783,7 +18210,8 @@
    "etaFee": null,
    "eta": false,
    "upgradable": true,
-   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%BA%D9%B7%F5"
+   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%BA%D9%B7%F5",
+   "image": "images/item/081e6243bc445c9d.png"
   },
   {
    "id": "b24eaf-10-10",
@@ -17812,7 +18240,8 @@
    "etaFee": null,
    "eta": false,
    "upgradable": true,
-   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%BA%D9%B7%F5"
+   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%BA%D9%B7%F5",
+   "image": "images/item/1863101e0863bd27.png"
   },
   {
    "id": "b34cda-17-4",
@@ -17837,7 +18266,8 @@
    "etaFee": null,
    "eta": false,
    "upgradable": true,
-   "source": "https://talewiki.com/?Item/%A5%A2%A5%AF%A5%BB%A5%B5%A5%EA/%BC%EA"
+   "source": "https://talewiki.com/?Item/%A5%A2%A5%AF%A5%BB%A5%B5%A5%EA/%BC%EA",
+   "image": "images/item/519525d74a2bfcc5.png"
   },
   {
    "id": "b34cda-18-4",
@@ -17862,7 +18292,8 @@
    "etaFee": null,
    "eta": false,
    "upgradable": true,
-   "source": "https://talewiki.com/?Item/%A5%A2%A5%AF%A5%BB%A5%B5%A5%EA/%BC%EA"
+   "source": "https://talewiki.com/?Item/%A5%A2%A5%AF%A5%BB%A5%B5%A5%EA/%BC%EA",
+   "image": "images/item/62227675491510c0.png"
   },
   {
    "id": "b95072-9-7",
@@ -17896,7 +18327,8 @@
    "etaFee": null,
    "eta": false,
    "upgradable": true,
-   "source": "https://talewiki.com/?Item/%CB%C9%B6%F1/%B3%BB/%A5%DE%A5%B8%A5%C3%A5%AF%A5%A2%A1%BC%A5%DE%A1%BC"
+   "source": "https://talewiki.com/?Item/%CB%C9%B6%F1/%B3%BB/%A5%DE%A5%B8%A5%C3%A5%AF%A5%A2%A1%BC%A5%DE%A1%BC",
+   "image": "images/item/b18a1d11aee70112.png"
   },
   {
    "id": "b95072-9-16",
@@ -17930,7 +18362,8 @@
    "etaFee": null,
    "eta": false,
    "upgradable": true,
-   "source": "https://talewiki.com/?Item/%CB%C9%B6%F1/%B3%BB/%A5%DE%A5%B8%A5%C3%A5%AF%A5%A2%A1%BC%A5%DE%A1%BC"
+   "source": "https://talewiki.com/?Item/%CB%C9%B6%F1/%B3%BB/%A5%DE%A5%B8%A5%C3%A5%AF%A5%A2%A1%BC%A5%DE%A1%BC",
+   "image": "images/item/53543157a7c6f021.png"
   },
   {
    "id": "c39c77-3-4",
@@ -17958,7 +18391,8 @@
    "etaFee": null,
    "eta": false,
    "upgradable": true,
-   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%A5%BD%A1%BC%A5%C9%A5%B7%A5%A7%A5%A4%A5%D7"
+   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%A5%BD%A1%BC%A5%C9%A5%B7%A5%A7%A5%A4%A5%D7",
+   "image": "images/item/30cd3053b3dde121.png"
   },
   {
    "id": "c39c77-3-10",
@@ -17986,7 +18420,8 @@
    "etaFee": null,
    "eta": false,
    "upgradable": true,
-   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%A5%BD%A1%BC%A5%C9%A5%B7%A5%A7%A5%A4%A5%D7"
+   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%A5%BD%A1%BC%A5%C9%A5%B7%A5%A7%A5%A4%A5%D7",
+   "image": "images/item/460916bfa3286748.png"
   },
   {
    "id": "c8ad25-10-4",
@@ -18014,7 +18449,8 @@
    "etaFee": null,
    "eta": false,
    "upgradable": true,
-   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%C0%BB%BE%F3"
+   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%C0%BB%BE%F3",
+   "image": "images/item/e77b815fc05687e3.png"
   },
   {
    "id": "c8ad25-10-13",
@@ -18042,7 +18478,8 @@
    "etaFee": null,
    "eta": false,
    "upgradable": true,
-   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%C0%BB%BE%F3"
+   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%C0%BB%BE%F3",
+   "image": "images/item/197fd3f831ea098e.png"
   },
   {
    "id": "ca2824-10-4",
@@ -18070,7 +18507,8 @@
    "etaFee": null,
    "eta": false,
    "upgradable": true,
-   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%CF%A2%C0%DC%DB%FE"
+   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%CF%A2%C0%DC%DB%FE",
+   "image": "images/item/75ce4496fd974de0.png"
   },
   {
    "id": "ca2824-10-10",
@@ -18098,7 +18536,8 @@
    "etaFee": null,
    "eta": false,
    "upgradable": true,
-   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%CF%A2%C0%DC%DB%FE"
+   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%CF%A2%C0%DC%DB%FE",
+   "image": "images/item/f6ebf5116aa33ac9.png"
   },
   {
    "id": "cc935a-7-4",
@@ -18126,7 +18565,8 @@
    "etaFee": null,
    "eta": false,
    "upgradable": true,
-   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%CA%AA%CD%FD%C1%D0%B7%F5"
+   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%CA%AA%CD%FD%C1%D0%B7%F5",
+   "image": "images/item/af4cbd63613427de.png"
   },
   {
    "id": "cc935a-7-13",
@@ -18154,7 +18594,8 @@
    "etaFee": null,
    "eta": false,
    "upgradable": true,
-   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%CA%AA%CD%FD%C1%D0%B7%F5"
+   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%CA%AA%CD%FD%C1%D0%B7%F5",
+   "image": "images/item/527d3e860f8021ee.png"
   },
   {
    "id": "cd2d45-10-4",
@@ -18182,7 +18623,8 @@
    "etaFee": null,
    "eta": false,
    "upgradable": true,
-   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%C9%E0"
+   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%C9%E0",
+   "image": "images/item/b0009d5867a7f706.png"
   },
   {
    "id": "cd2d45-10-10",
@@ -18210,7 +18652,8 @@
    "etaFee": null,
    "eta": false,
    "upgradable": true,
-   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%C9%E0"
+   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%C9%E0",
+   "image": "images/item/e1a93ad22c3c4884.png"
   },
   {
    "id": "cf622d-29-4",
@@ -18235,7 +18678,8 @@
    "etaFee": null,
    "eta": false,
    "upgradable": true,
-   "source": "https://talewiki.com/?Item/%A5%A2%A5%AF%A5%BB%A5%B5%A5%EA/%C2%CE"
+   "source": "https://talewiki.com/?Item/%A5%A2%A5%AF%A5%BB%A5%B5%A5%EA/%C2%CE",
+   "image": "images/item/cd27d7ce0771ff21.png"
   },
   {
    "id": "cf622d-30-4",
@@ -18260,7 +18704,8 @@
    "etaFee": null,
    "eta": false,
    "upgradable": true,
-   "source": "https://talewiki.com/?Item/%A5%A2%A5%AF%A5%BB%A5%B5%A5%EA/%C2%CE"
+   "source": "https://talewiki.com/?Item/%A5%A2%A5%AF%A5%BB%A5%B5%A5%EA/%C2%CE",
+   "image": "images/item/fdc6ab79b087752a.png"
   },
   {
    "id": "d1e3da-7-4",
@@ -18287,7 +18732,8 @@
    "etaFee": null,
    "eta": false,
    "upgradable": true,
-   "source": "https://talewiki.com/?Item/%CB%C9%B6%F1/%CF%D3/%CA%AA%CD%FD%C1%D0%B7%F5"
+   "source": "https://talewiki.com/?Item/%CB%C9%B6%F1/%CF%D3/%CA%AA%CD%FD%C1%D0%B7%F5",
+   "image": "images/item/afb84bc4629f3b44.png"
   },
   {
    "id": "d1e3da-7-13",
@@ -18314,7 +18760,8 @@
    "etaFee": null,
    "eta": false,
    "upgradable": true,
-   "source": "https://talewiki.com/?Item/%CB%C9%B6%F1/%CF%D3/%CA%AA%CD%FD%C1%D0%B7%F5"
+   "source": "https://talewiki.com/?Item/%CB%C9%B6%F1/%CF%D3/%CA%AA%CD%FD%C1%D0%B7%F5",
+   "image": "images/item/0509cdae81f47752.png"
   },
   {
    "id": "dab14d-10-10",
@@ -18350,7 +18797,8 @@
    "etaFee": null,
    "eta": false,
    "upgradable": true,
-   "source": "https://talewiki.com/?Item/%CB%C9%B6%F1/%B3%BB/%BD%C5%B3%BB"
+   "source": "https://talewiki.com/?Item/%CB%C9%B6%F1/%B3%BB/%BD%C5%B3%BB",
+   "image": "images/item/eef70f0c47a849fa.png"
   },
   {
    "id": "dab14d-10-24",
@@ -18386,7 +18834,8 @@
    "etaFee": null,
    "eta": false,
    "upgradable": true,
-   "source": "https://talewiki.com/?Item/%CB%C9%B6%F1/%B3%BB/%BD%C5%B3%BB"
+   "source": "https://talewiki.com/?Item/%CB%C9%B6%F1/%B3%BB/%BD%C5%B3%BB",
+   "image": "images/item/d7cd65a144d2e64f.png"
   },
   {
    "id": "de693c-9-4",
@@ -18414,7 +18863,8 @@
    "etaFee": null,
    "eta": false,
    "upgradable": true,
-   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%CB%E2%CB%A1%BD%C6"
+   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%CB%E2%CB%A1%BD%C6",
+   "image": "images/item/6af4bf18305c48e1.png"
   },
   {
    "id": "de693c-9-10",
@@ -18442,7 +18892,8 @@
    "etaFee": null,
    "eta": false,
    "upgradable": true,
-   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%CB%E2%CB%A1%BD%C6"
+   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%CB%E2%CB%A1%BD%C6",
+   "image": "images/item/601d172fc2ffb572.png"
   },
   {
    "id": "e45718-9-4",
@@ -18470,7 +18921,8 @@
    "etaFee": null,
    "eta": false,
    "upgradable": true,
-   "source": "https://talewiki.com/?Item/%CB%C9%B6%F1/%CF%D3/%BF%E5%BE%BD%B6%CC"
+   "source": "https://talewiki.com/?Item/%CB%C9%B6%F1/%CF%D3/%BF%E5%BE%BD%B6%CC",
+   "image": "images/item/8edef150cbc8277f.png"
   },
   {
    "id": "e45718-9-10",
@@ -18498,7 +18950,8 @@
    "etaFee": null,
    "eta": false,
    "upgradable": true,
-   "source": "https://talewiki.com/?Item/%CB%C9%B6%F1/%CF%D3/%BF%E5%BE%BD%B6%CC"
+   "source": "https://talewiki.com/?Item/%CB%C9%B6%F1/%CF%D3/%BF%E5%BE%BD%B6%CC",
+   "image": "images/item/5014d1f89f8f671e.png"
   },
   {
    "id": "e8a7e3-10-4",
@@ -18526,7 +18979,8 @@
    "etaFee": null,
    "eta": false,
    "upgradable": true,
-   "source": "https://talewiki.com/?Item/%CB%C9%B6%F1/%CF%D3/%A5%B7%A1%BC%A5%EB%A5%C9"
+   "source": "https://talewiki.com/?Item/%CB%C9%B6%F1/%CF%D3/%A5%B7%A1%BC%A5%EB%A5%C9",
+   "image": "images/item/2e856a4301b46be0.png"
   },
   {
    "id": "e8a7e3-10-13",
@@ -18554,7 +19008,8 @@
    "etaFee": null,
    "eta": false,
    "upgradable": true,
-   "source": "https://talewiki.com/?Item/%CB%C9%B6%F1/%CF%D3/%A5%B7%A1%BC%A5%EB%A5%C9"
+   "source": "https://talewiki.com/?Item/%CB%C9%B6%F1/%CF%D3/%A5%B7%A1%BC%A5%EB%A5%C9",
+   "image": "images/item/5f876bba1f33395a.png"
   },
   {
    "id": "f060e1-10-4",
@@ -18583,7 +19038,8 @@
    "etaFee": null,
    "eta": false,
    "upgradable": true,
-   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%C2%E7%B7%F5"
+   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%C2%E7%B7%F5",
+   "image": "images/item/49f2bf3d40306917.png"
   },
   {
    "id": "f060e1-10-13",
@@ -18612,7 +19068,8 @@
    "etaFee": null,
    "eta": false,
    "upgradable": true,
-   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%C2%E7%B7%F5"
+   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%C2%E7%B7%F5",
+   "image": "images/item/352bfab50dd89767.png"
   },
   {
    "id": "f72e3d-9-4",
@@ -18640,7 +19097,8 @@
    "etaFee": null,
    "eta": false,
    "upgradable": true,
-   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%A5%EF%A5%F3%A5%C9"
+   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%A5%EF%A5%F3%A5%C9",
+   "image": "images/item/0370994a379ec949.png"
   },
   {
    "id": "f72e3d-9-10",
@@ -18668,7 +19126,8 @@
    "etaFee": null,
    "eta": false,
    "upgradable": true,
-   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%A5%EF%A5%F3%A5%C9"
+   "source": "https://talewiki.com/?Item/%C9%F0%B4%EF/%A5%EF%A5%F3%A5%C9",
+   "image": "images/item/d517f1236d89e23b.png"
   },
   {
    "id": "a1bc4c-3-12",
@@ -18693,7 +19152,8 @@
    "etaFee": null,
    "eta": false,
    "upgradable": true,
-   "source": "https://talewiki.com/?Item/%CB%C9%B6%F1/%CF%D3/%A5%B9%A5%DA%A5%EB%A5%D6%A5%C3%A5%AF"
+   "source": "https://talewiki.com/?Item/%CB%C9%B6%F1/%CF%D3/%A5%B9%A5%DA%A5%EB%A5%D6%A5%C3%A5%AF",
+   "image": "images/item/8134860f62a7e851.png"
   },
   {
    "id": "a1bc4c-5-4",
@@ -18718,7 +19178,8 @@
    "etaFee": null,
    "eta": false,
    "upgradable": true,
-   "source": "https://talewiki.com/?Item/%CB%C9%B6%F1/%CF%D3/%A5%B9%A5%DA%A5%EB%A5%D6%A5%C3%A5%AF"
+   "source": "https://talewiki.com/?Item/%CB%C9%B6%F1/%CF%D3/%A5%B9%A5%DA%A5%EB%A5%D6%A5%C3%A5%AF",
+   "image": "images/item/8134860f62a7e851.png"
   },
   {
    "id": "a1bc4c-5-5",
@@ -18743,7 +19204,8 @@
    "etaFee": null,
    "eta": false,
    "upgradable": true,
-   "source": "https://talewiki.com/?Item/%CB%C9%B6%F1/%CF%D3/%A5%B9%A5%DA%A5%EB%A5%D6%A5%C3%A5%AF"
+   "source": "https://talewiki.com/?Item/%CB%C9%B6%F1/%CF%D3/%A5%B9%A5%DA%A5%EB%A5%D6%A5%C3%A5%AF",
+   "image": "images/item/8134860f62a7e851.png"
   }
  ]
 }

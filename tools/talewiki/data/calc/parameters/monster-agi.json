@@ -131,7 +131,8 @@
    "agi_approx": false,
    "hp": null,
    "source_url": "https://talewiki.com/?%BC%ED%A4%EA%BE%EC%BE%F0%CA%F3%B0%EC%CD%F7",
-   "source_page": "狩り場情報一覧"
+   "source_page": "狩り場情報一覧",
+   "image": "images/misc/e37be646a90573bf.png"
   },
   {
    "name": "討伐戦ボス*3",
@@ -157,7 +158,8 @@
    "agi_approx": false,
    "hp": null,
    "source_url": "https://talewiki.com/?%BC%ED%A4%EA%BE%EC%BE%F0%CA%F3%B0%EC%CD%F7",
-   "source_page": "狩り場情報一覧"
+   "source_page": "狩り場情報一覧",
+   "image": "images/misc/e795dbb9d8683a1d.png"
   },
   {
    "name": "セリニアコス(H)",
@@ -170,7 +172,8 @@
    "agi_approx": false,
    "hp": null,
    "source_url": "https://talewiki.com/?%BC%ED%A4%EA%BE%EC%BE%F0%CA%F3%B0%EC%CD%F7",
-   "source_page": "狩り場情報一覧"
+   "source_page": "狩り場情報一覧",
+   "image": "images/monster/2fe214452c520b88.gif"
   },
   {
    "name": "キシニク(H)",
@@ -183,7 +186,8 @@
    "agi_approx": false,
    "hp": null,
    "source_url": "https://talewiki.com/?%BC%ED%A4%EA%BE%EC%BE%F0%CA%F3%B0%EC%CD%F7",
-   "source_page": "狩り場情報一覧"
+   "source_page": "狩り場情報一覧",
+   "image": "images/monster/0e84ec18f0446583.png"
   },
   {
    "name": "一般モンスター",
@@ -235,7 +239,8 @@
    "agi_approx": false,
    "hp": null,
    "source_url": "https://talewiki.com/?%BC%ED%A4%EA%BE%EC%BE%F0%CA%F3%B0%EC%CD%F7",
-   "source_page": "狩り場情報一覧"
+   "source_page": "狩り場情報一覧",
+   "image": "images/monster/1f4613493c96a8dd.gif"
   },
   {
    "name": "バンダレックス・ダ・アノマラド",
@@ -248,7 +253,8 @@
    "agi_approx": true,
    "hp": null,
    "source_url": "https://talewiki.com/?%BC%ED%A4%EA%BE%EC%BE%F0%CA%F3%B0%EC%CD%F7",
-   "source_page": "狩り場情報一覧"
+   "source_page": "狩り場情報一覧",
+   "image": "images/monster/114603a93702abb2.gif"
   },
   {
    "name": "兄弟の鍛冶場",
@@ -274,7 +280,8 @@
    "agi_approx": false,
    "hp": null,
    "source_url": "https://talewiki.com/?%BC%ED%A4%EA%BE%EC%BE%F0%CA%F3%B0%EC%CD%F7",
-   "source_page": "狩り場情報一覧"
+   "source_page": "狩り場情報一覧",
+   "image": "images/monster/e52973e3e91ae858.png"
   },
   {
    "name": "ボス(ノーマル)",
@@ -287,7 +294,8 @@
    "agi_approx": true,
    "hp": null,
    "source_url": "https://talewiki.com/?%BC%ED%A4%EA%BE%EC%BE%F0%CA%F3%B0%EC%CD%F7",
-   "source_page": "狩り場情報一覧"
+   "source_page": "狩り場情報一覧",
+   "image": "images/misc/e37be646a90573bf.png"
   },
   {
    "name": "ボス(ハード)",
@@ -300,7 +308,8 @@
    "agi_approx": false,
    "hp": null,
    "source_url": "https://talewiki.com/?%BC%ED%A4%EA%BE%EC%BE%F0%CA%F3%B0%EC%CD%F7",
-   "source_page": "狩り場情報一覧"
+   "source_page": "狩り場情報一覧",
+   "image": "images/misc/e37be646a90573bf.png"
   },
   {
    "name": "ボス(ヘル)",
@@ -313,7 +322,8 @@
    "agi_approx": false,
    "hp": null,
    "source_url": "https://talewiki.com/?%BC%ED%A4%EA%BE%EC%BE%F0%CA%F3%B0%EC%CD%F7",
-   "source_page": "狩り場情報一覧"
+   "source_page": "狩り場情報一覧",
+   "image": "images/misc/e37be646a90573bf.png"
   },
   {
    "name": "ボス(コアマスター)",
@@ -326,7 +336,8 @@
    "agi_approx": false,
    "hp": null,
    "source_url": "https://talewiki.com/?%BC%ED%A4%EA%BE%EC%BE%F0%CA%F3%B0%EC%CD%F7",
-   "source_page": "狩り場情報一覧"
+   "source_page": "狩り場情報一覧",
+   "image": "images/misc/e37be646a90573bf.png"
   },
   {
    "name": "通常MOB/タワー",
@@ -404,7 +415,8 @@
    "agi_approx": false,
    "hp": null,
    "source_url": "https://talewiki.com/?%BC%ED%A4%EA%BE%EC%BE%F0%CA%F3%B0%EC%CD%F7",
-   "source_page": "狩り場情報一覧"
+   "source_page": "狩り場情報一覧",
+   "image": "images/misc/e37be646a90573bf.png"
   },
   {
    "name": "アイスバブル",
@@ -417,7 +429,8 @@
    "agi_approx": false,
    "hp": null,
    "source_url": "https://talewiki.com/?Monster/%A5%A2%A5%A4%A5%B9%A5%D0%A5%D6%A5%EB",
-   "source_page": "Monster/アイスバブル"
+   "source_page": "Monster/アイスバブル",
+   "image": "images/monster/ff87321a7490e153.png"
   },
   {
    "name": "アイスバブル",
@@ -430,7 +443,8 @@
    "agi_approx": false,
    "hp": null,
    "source_url": "https://talewiki.com/?Monster/%A5%A2%A5%A4%A5%B9%A5%D0%A5%D6%A5%EB",
-   "source_page": "Monster/アイスバブル"
+   "source_page": "Monster/アイスバブル",
+   "image": "images/monster/ff87321a7490e153.png"
   },
   {
    "name": "アイスバブル",
@@ -443,7 +457,8 @@
    "agi_approx": false,
    "hp": null,
    "source_url": "https://talewiki.com/?Monster/%A5%A2%A5%A4%A5%B9%A5%D0%A5%D6%A5%EB",
-   "source_page": "Monster/アイスバブル"
+   "source_page": "Monster/アイスバブル",
+   "image": "images/monster/ff87321a7490e153.png"
   },
   {
    "name": "アグニ",
@@ -456,7 +471,8 @@
    "agi_approx": false,
    "hp": 500000000,
    "source_url": "https://talewiki.com/?Monster/%A5%A2%A5%B0%A5%CB",
-   "source_page": "Monster/アグニ"
+   "source_page": "Monster/アグニ",
+   "image": "images/monster/8c8c67bfa1f846f0.png"
   },
   {
    "name": "アモール",
@@ -469,7 +485,8 @@
    "agi_approx": false,
    "hp": null,
    "source_url": "https://talewiki.com/?Monster/%A5%A2%A5%E2%A1%BC%A5%EB",
-   "source_page": "Monster/アモール"
+   "source_page": "Monster/アモール",
+   "image": "images/monster/b89704a294b5dc2e.png"
   },
   {
    "name": "アモール",
@@ -482,7 +499,8 @@
    "agi_approx": false,
    "hp": null,
    "source_url": "https://talewiki.com/?Monster/%A5%A2%A5%E2%A1%BC%A5%EB",
-   "source_page": "Monster/アモール"
+   "source_page": "Monster/アモール",
+   "image": "images/monster/b89704a294b5dc2e.png"
   },
   {
    "name": "アモール",
@@ -495,7 +513,8 @@
    "agi_approx": false,
    "hp": null,
    "source_url": "https://talewiki.com/?Monster/%A5%A2%A5%E2%A1%BC%A5%EB",
-   "source_page": "Monster/アモール"
+   "source_page": "Monster/アモール",
+   "image": "images/monster/b89704a294b5dc2e.png"
   },
   {
    "name": "アルティ",
@@ -508,7 +527,8 @@
    "agi_approx": false,
    "hp": 1000000,
    "source_url": "https://talewiki.com/?Monster/%A5%A2%A5%EB%A5%C6%A5%A3",
-   "source_page": "Monster/アルティ"
+   "source_page": "Monster/アルティ",
+   "image": "images/monster/4172eda5179c37a8.png"
   },
   {
    "name": "アンフェル",
@@ -521,7 +541,8 @@
    "agi_approx": false,
    "hp": null,
    "source_url": "https://talewiki.com/?Monster/%A5%A2%A5%F3%A5%D5%A5%A7%A5%EB",
-   "source_page": "Monster/アンフェル"
+   "source_page": "Monster/アンフェル",
+   "image": "images/monster/143d61ce456e4604.png"
   },
   {
    "name": "アンフェル",
@@ -534,7 +555,8 @@
    "agi_approx": false,
    "hp": null,
    "source_url": "https://talewiki.com/?Monster/%A5%A2%A5%F3%A5%D5%A5%A7%A5%EB",
-   "source_page": "Monster/アンフェル"
+   "source_page": "Monster/アンフェル",
+   "image": "images/monster/143d61ce456e4604.png"
   },
   {
    "name": "アンフェル",
@@ -547,7 +569,8 @@
    "agi_approx": false,
    "hp": null,
    "source_url": "https://talewiki.com/?Monster/%A5%A2%A5%F3%A5%D5%A5%A7%A5%EB",
-   "source_page": "Monster/アンフェル"
+   "source_page": "Monster/アンフェル",
+   "image": "images/monster/143d61ce456e4604.png"
   },
   {
    "name": "アーカン",
@@ -560,7 +583,8 @@
    "agi_approx": false,
    "hp": 2000000000,
    "source_url": "https://talewiki.com/?Monster/%A5%A2%A1%BC%A5%AB%A5%F3",
-   "source_page": "Monster/アーカン"
+   "source_page": "Monster/アーカン",
+   "image": "images/monster/2c625582cf987479.png"
   },
   {
    "name": "イキ",
@@ -573,7 +597,8 @@
    "agi_approx": false,
    "hp": 1000000,
    "source_url": "https://talewiki.com/?Monster/%A5%A4%A5%AD",
-   "source_page": "Monster/イキ"
+   "source_page": "Monster/イキ",
+   "image": "images/monster/77266a924e763ec8.png"
   },
   {
    "name": "イグニー",
@@ -586,7 +611,8 @@
    "agi_approx": false,
    "hp": null,
    "source_url": "https://talewiki.com/?Monster/%A5%A4%A5%B0%A5%CB%A1%BC",
-   "source_page": "Monster/イグニー"
+   "source_page": "Monster/イグニー",
+   "image": "images/monster/ac726367b03bcc9c.png"
   },
   {
    "name": "イグニー",
@@ -599,7 +625,8 @@
    "agi_approx": false,
    "hp": null,
    "source_url": "https://talewiki.com/?Monster/%A5%A4%A5%B0%A5%CB%A1%BC",
-   "source_page": "Monster/イグニー"
+   "source_page": "Monster/イグニー",
+   "image": "images/monster/ac726367b03bcc9c.png"
   },
   {
    "name": "イグニー",
@@ -612,7 +639,8 @@
    "agi_approx": false,
    "hp": null,
    "source_url": "https://talewiki.com/?Monster/%A5%A4%A5%B0%A5%CB%A1%BC",
-   "source_page": "Monster/イグニー"
+   "source_page": "Monster/イグニー",
+   "image": "images/monster/ac726367b03bcc9c.png"
   },
   {
    "name": "イグリム",
@@ -625,7 +653,8 @@
    "agi_approx": false,
    "hp": null,
    "source_url": "https://talewiki.com/?Monster/%A5%A4%A5%B0%A5%EA%A5%E0",
-   "source_page": "Monster/イグリム"
+   "source_page": "Monster/イグリム",
+   "image": "images/monster/0e4f9745df06a089.png"
   },
   {
    "name": "イグリム",
@@ -638,7 +667,8 @@
    "agi_approx": false,
    "hp": null,
    "source_url": "https://talewiki.com/?Monster/%A5%A4%A5%B0%A5%EA%A5%E0",
-   "source_page": "Monster/イグリム"
+   "source_page": "Monster/イグリム",
+   "image": "images/monster/0e4f9745df06a089.png"
   },
   {
    "name": "イグリム",
@@ -651,7 +681,8 @@
    "agi_approx": false,
    "hp": null,
    "source_url": "https://talewiki.com/?Monster/%A5%A4%A5%B0%A5%EA%A5%E0",
-   "source_page": "Monster/イグリム"
+   "source_page": "Monster/イグリム",
+   "image": "images/monster/0e4f9745df06a089.png"
   },
   {
    "name": "イグリム",
@@ -664,7 +695,8 @@
    "agi_approx": false,
    "hp": null,
    "source_url": "https://talewiki.com/?Monster/%A5%A4%A5%B0%A5%EA%A5%E0",
-   "source_page": "Monster/イグリム"
+   "source_page": "Monster/イグリム",
+   "image": "images/monster/0e4f9745df06a089.png"
   },
   {
    "name": "イスティン",
@@ -677,7 +709,8 @@
    "agi_approx": false,
    "hp": 1000000,
    "source_url": "https://talewiki.com/?Monster/%A5%A4%A5%B9%A5%C6%A5%A3%A5%F3",
-   "source_page": "Monster/イスティン"
+   "source_page": "Monster/イスティン",
+   "image": "images/monster/bf5a952a3ac0c43f.png"
   },
   {
    "name": "イリム",
@@ -690,7 +723,8 @@
    "agi_approx": false,
    "hp": 1000000,
    "source_url": "https://talewiki.com/?Monster/%A5%A4%A5%EA%A5%E0",
-   "source_page": "Monster/イリム"
+   "source_page": "Monster/イリム",
+   "image": "images/monster/1cd3163b0c199f04.png"
   },
   {
    "name": "ウィズ",
@@ -742,7 +776,8 @@
    "agi_approx": false,
    "hp": 1000000,
    "source_url": "https://talewiki.com/?Monster/%A5%A6%A5%B7%A5%E5",
-   "source_page": "Monster/ウシュ"
+   "source_page": "Monster/ウシュ",
+   "image": "images/monster/6344ed02ac203d5d.png"
   },
   {
    "name": "ウルル",
@@ -755,7 +790,8 @@
    "agi_approx": false,
    "hp": null,
    "source_url": "https://talewiki.com/?Monster/%A5%A6%A5%EB%A5%EB",
-   "source_page": "Monster/ウルル"
+   "source_page": "Monster/ウルル",
+   "image": "images/monster/3f85e0ab54b0ff8c.png"
   },
   {
    "name": "ウルル",
@@ -768,7 +804,8 @@
    "agi_approx": false,
    "hp": null,
    "source_url": "https://talewiki.com/?Monster/%A5%A6%A5%EB%A5%EB",
-   "source_page": "Monster/ウルル"
+   "source_page": "Monster/ウルル",
+   "image": "images/monster/3f85e0ab54b0ff8c.png"
   },
   {
    "name": "ウルル",
@@ -781,7 +818,8 @@
    "agi_approx": false,
    "hp": null,
    "source_url": "https://talewiki.com/?Monster/%A5%A6%A5%EB%A5%EB",
-   "source_page": "Monster/ウルル"
+   "source_page": "Monster/ウルル",
+   "image": "images/monster/3f85e0ab54b0ff8c.png"
   },
   {
    "name": "ウンディー",
@@ -794,7 +832,8 @@
    "agi_approx": false,
    "hp": null,
    "source_url": "https://talewiki.com/?Monster/%A5%A6%A5%F3%A5%C7%A5%A3%A1%BC",
-   "source_page": "Monster/ウンディー"
+   "source_page": "Monster/ウンディー",
+   "image": "images/monster/247f4c802043ad4b.png"
   },
   {
    "name": "ウンディー",
@@ -807,7 +846,8 @@
    "agi_approx": false,
    "hp": null,
    "source_url": "https://talewiki.com/?Monster/%A5%A6%A5%F3%A5%C7%A5%A3%A1%BC",
-   "source_page": "Monster/ウンディー"
+   "source_page": "Monster/ウンディー",
+   "image": "images/monster/247f4c802043ad4b.png"
   },
   {
    "name": "ウンディー",
@@ -820,7 +860,8 @@
    "agi_approx": false,
    "hp": null,
    "source_url": "https://talewiki.com/?Monster/%A5%A6%A5%F3%A5%C7%A5%A3%A1%BC",
-   "source_page": "Monster/ウンディー"
+   "source_page": "Monster/ウンディー",
+   "image": "images/monster/247f4c802043ad4b.png"
   },
   {
    "name": "エアル",
@@ -833,7 +874,8 @@
    "agi_approx": false,
    "hp": null,
    "source_url": "https://talewiki.com/?Monster/%A5%A8%A5%A2%A5%EB",
-   "source_page": "Monster/エアル"
+   "source_page": "Monster/エアル",
+   "image": "images/monster/86e3b385afab9c87.png"
   },
   {
    "name": "エアル",
@@ -846,7 +888,8 @@
    "agi_approx": false,
    "hp": null,
    "source_url": "https://talewiki.com/?Monster/%A5%A8%A5%A2%A5%EB",
-   "source_page": "Monster/エアル"
+   "source_page": "Monster/エアル",
+   "image": "images/monster/86e3b385afab9c87.png"
   },
   {
    "name": "エアル",
@@ -859,7 +902,8 @@
    "agi_approx": false,
    "hp": null,
    "source_url": "https://talewiki.com/?Monster/%A5%A8%A5%A2%A5%EB",
-   "source_page": "Monster/エアル"
+   "source_page": "Monster/エアル",
+   "image": "images/monster/86e3b385afab9c87.png"
   },
   {
    "name": "エスラム",
@@ -872,7 +916,8 @@
    "agi_approx": false,
    "hp": 1000000,
    "source_url": "https://talewiki.com/?Monster/%A5%A8%A5%B9%A5%E9%A5%E0",
-   "source_page": "Monster/エスラム"
+   "source_page": "Monster/エスラム",
+   "image": "images/monster/7844061f4fd9aa29.png"
   },
   {
    "name": "エズイズ",
@@ -885,7 +930,8 @@
    "agi_approx": false,
    "hp": 1000000,
    "source_url": "https://talewiki.com/?Monster/%A5%A8%A5%BA%A5%A4%A5%BA",
-   "source_page": "Monster/エズイズ"
+   "source_page": "Monster/エズイズ",
+   "image": "images/monster/0ad2a9a056d750ce.png"
   },
   {
    "name": "エズエズ",
@@ -898,7 +944,8 @@
    "agi_approx": false,
    "hp": 1000000,
    "source_url": "https://talewiki.com/?Monster/%A5%A8%A5%BA%A5%A8%A5%BA",
-   "source_page": "Monster/エズエズ"
+   "source_page": "Monster/エズエズ",
+   "image": "images/monster/8af9be11c6032a87.png"
   },
   {
    "name": "エズリム",
@@ -911,7 +958,8 @@
    "agi_approx": false,
    "hp": 1000000,
    "source_url": "https://talewiki.com/?Monster/%A5%A8%A5%BA%A5%EA%A5%E0",
-   "source_page": "Monster/エズリム"
+   "source_page": "Monster/エズリム",
+   "image": "images/monster/6da47b241178392c.png"
   },
   {
    "name": "エメス",
@@ -924,7 +972,8 @@
    "agi_approx": false,
    "hp": 500000000,
    "source_url": "https://talewiki.com/?Monster/%A5%A8%A5%E1%A5%B9",
-   "source_page": "Monster/エメス"
+   "source_page": "Monster/エメス",
+   "image": "images/monster/eea62437b6a8b63c.png"
   },
   {
    "name": "オルム",
@@ -937,7 +986,8 @@
    "agi_approx": false,
    "hp": null,
    "source_url": "https://talewiki.com/?Monster/%A5%AA%A5%EB%A5%E0",
-   "source_page": "Monster/オルム"
+   "source_page": "Monster/オルム",
+   "image": "images/monster/dfece328b2c5fde3.png"
   },
   {
    "name": "オレア",
@@ -950,7 +1000,8 @@
    "agi_approx": false,
    "hp": null,
    "source_url": "https://talewiki.com/?Monster/%A5%AA%A5%EC%A5%A2",
-   "source_page": "Monster/オレア"
+   "source_page": "Monster/オレア",
+   "image": "images/monster/47966f15ce889ab3.png"
   },
   {
    "name": "カッセル",
@@ -963,7 +1014,8 @@
    "agi_approx": false,
    "hp": null,
    "source_url": "https://talewiki.com/?Monster/%A5%AB%A5%C3%A5%BB%A5%EB",
-   "source_page": "Monster/カッセル"
+   "source_page": "Monster/カッセル",
+   "image": "images/monster/71af3c415352b656.png"
   },
   {
    "name": "カッセル",
@@ -976,7 +1028,8 @@
    "agi_approx": false,
    "hp": null,
    "source_url": "https://talewiki.com/?Monster/%A5%AB%A5%C3%A5%BB%A5%EB",
-   "source_page": "Monster/カッセル"
+   "source_page": "Monster/カッセル",
+   "image": "images/monster/71af3c415352b656.png"
   },
   {
    "name": "カッセル",
@@ -989,7 +1042,8 @@
    "agi_approx": false,
    "hp": null,
    "source_url": "https://talewiki.com/?Monster/%A5%AB%A5%C3%A5%BB%A5%EB",
-   "source_page": "Monster/カッセル"
+   "source_page": "Monster/カッセル",
+   "image": "images/monster/71af3c415352b656.png"
   },
   {
    "name": "カース",
@@ -1002,7 +1056,8 @@
    "agi_approx": false,
    "hp": null,
    "source_url": "https://talewiki.com/?Monster/%A5%AB%A1%BC%A5%B9",
-   "source_page": "Monster/カース"
+   "source_page": "Monster/カース",
+   "image": "images/monster/1b076eb2673887f1.png"
   },
   {
    "name": "カース",
@@ -1015,7 +1070,8 @@
    "agi_approx": false,
    "hp": null,
    "source_url": "https://talewiki.com/?Monster/%A5%AB%A1%BC%A5%B9",
-   "source_page": "Monster/カース"
+   "source_page": "Monster/カース",
+   "image": "images/monster/1b076eb2673887f1.png"
   },
   {
    "name": "カース",
@@ -1028,7 +1084,8 @@
    "agi_approx": false,
    "hp": null,
    "source_url": "https://talewiki.com/?Monster/%A5%AB%A1%BC%A5%B9",
-   "source_page": "Monster/カース"
+   "source_page": "Monster/カース",
+   "image": "images/monster/1b076eb2673887f1.png"
   },
   {
    "name": "キャスピー/精霊の神殿",
@@ -1080,7 +1137,8 @@
    "agi_approx": false,
    "hp": null,
    "source_url": "https://talewiki.com/?Monster/%A5%AD%A5%E5%A5%D4",
-   "source_page": "Monster/キュピ"
+   "source_page": "Monster/キュピ",
+   "image": "images/monster/f0da51561817be4f.png"
   },
   {
    "name": "キュピ",
@@ -1093,7 +1151,8 @@
    "agi_approx": false,
    "hp": null,
    "source_url": "https://talewiki.com/?Monster/%A5%AD%A5%E5%A5%D4",
-   "source_page": "Monster/キュピ"
+   "source_page": "Monster/キュピ",
+   "image": "images/monster/f0da51561817be4f.png"
   },
   {
    "name": "キュピ",
@@ -1106,7 +1165,8 @@
    "agi_approx": false,
    "hp": null,
    "source_url": "https://talewiki.com/?Monster/%A5%AD%A5%E5%A5%D4",
-   "source_page": "Monster/キュピ"
+   "source_page": "Monster/キュピ",
+   "image": "images/monster/f0da51561817be4f.png"
   },
   {
    "name": "キルリゴール",
@@ -1119,7 +1179,8 @@
    "agi_approx": false,
    "hp": 2000000,
    "source_url": "https://talewiki.com/?Monster/%A5%AD%A5%EB%A5%EA%A5%B4%A1%BC%A5%EB",
-   "source_page": "Monster/キルリゴール"
+   "source_page": "Monster/キルリゴール",
+   "image": "images/monster/27c4928c53df8409.png"
   },
   {
    "name": "クルル",
@@ -1132,7 +1193,8 @@
    "agi_approx": false,
    "hp": null,
    "source_url": "https://talewiki.com/?Monster/%A5%AF%A5%EB%A5%EB",
-   "source_page": "Monster/クルル"
+   "source_page": "Monster/クルル",
+   "image": "images/monster/72a40a88db45ac70.png"
   },
   {
    "name": "クルル",
@@ -1145,7 +1207,8 @@
    "agi_approx": false,
    "hp": null,
    "source_url": "https://talewiki.com/?Monster/%A5%AF%A5%EB%A5%EB",
-   "source_page": "Monster/クルル"
+   "source_page": "Monster/クルル",
+   "image": "images/monster/72a40a88db45ac70.png"
   },
   {
    "name": "クルル",
@@ -1158,7 +1221,8 @@
    "agi_approx": false,
    "hp": null,
    "source_url": "https://talewiki.com/?Monster/%A5%AF%A5%EB%A5%EB",
-   "source_page": "Monster/クルル"
+   "source_page": "Monster/クルル",
+   "image": "images/monster/72a40a88db45ac70.png"
   },
   {
    "name": "クルンケル",
@@ -1171,7 +1235,8 @@
    "agi_approx": false,
    "hp": null,
    "source_url": "https://talewiki.com/?Monster/%A5%AF%A5%EB%A5%F3%A5%B1%A5%EB",
-   "source_page": "Monster/クルンケル"
+   "source_page": "Monster/クルンケル",
+   "image": "images/monster/8f74d7ad9d348b8d.png"
   },
   {
    "name": "クルンケル",
@@ -1184,7 +1249,8 @@
    "agi_approx": false,
    "hp": null,
    "source_url": "https://talewiki.com/?Monster/%A5%AF%A5%EB%A5%F3%A5%B1%A5%EB",
-   "source_page": "Monster/クルンケル"
+   "source_page": "Monster/クルンケル",
+   "image": "images/monster/8f74d7ad9d348b8d.png"
   },
   {
    "name": "クルンケル",
@@ -1197,7 +1263,8 @@
    "agi_approx": false,
    "hp": null,
    "source_url": "https://talewiki.com/?Monster/%A5%AF%A5%EB%A5%F3%A5%B1%A5%EB",
-   "source_page": "Monster/クルンケル"
+   "source_page": "Monster/クルンケル",
+   "image": "images/monster/8f74d7ad9d348b8d.png"
   },
   {
    "name": "グリー",
@@ -1210,7 +1277,8 @@
    "agi_approx": false,
    "hp": null,
    "source_url": "https://talewiki.com/?Monster/%A5%B0%A5%EA%A1%BC",
-   "source_page": "Monster/グリー"
+   "source_page": "Monster/グリー",
+   "image": "images/monster/94679f06160dddc9.png"
   },
   {
    "name": "グリー",
@@ -1223,7 +1291,8 @@
    "agi_approx": false,
    "hp": null,
    "source_url": "https://talewiki.com/?Monster/%A5%B0%A5%EA%A1%BC",
-   "source_page": "Monster/グリー"
+   "source_page": "Monster/グリー",
+   "image": "images/monster/94679f06160dddc9.png"
   },
   {
    "name": "グリー",
@@ -1236,7 +1305,8 @@
    "agi_approx": false,
    "hp": null,
    "source_url": "https://talewiki.com/?Monster/%A5%B0%A5%EA%A1%BC",
-   "source_page": "Monster/グリー"
+   "source_page": "Monster/グリー",
+   "image": "images/monster/94679f06160dddc9.png"
   },
   {
    "name": "グレシア",
@@ -1249,7 +1319,8 @@
    "agi_approx": false,
    "hp": null,
    "source_url": "https://talewiki.com/?Monster/%A5%B0%A5%EC%A5%B7%A5%A2",
-   "source_page": "Monster/グレシア"
+   "source_page": "Monster/グレシア",
+   "image": "images/monster/165a24fe6b6275cd.png"
   },
   {
    "name": "グレシア",
@@ -1262,7 +1333,8 @@
    "agi_approx": false,
    "hp": null,
    "source_url": "https://talewiki.com/?Monster/%A5%B0%A5%EC%A5%B7%A5%A2",
-   "source_page": "Monster/グレシア"
+   "source_page": "Monster/グレシア",
+   "image": "images/monster/165a24fe6b6275cd.png"
   },
   {
    "name": "グレシア",
@@ -1275,7 +1347,8 @@
    "agi_approx": false,
    "hp": null,
    "source_url": "https://talewiki.com/?Monster/%A5%B0%A5%EC%A5%B7%A5%A2",
-   "source_page": "Monster/グレシア"
+   "source_page": "Monster/グレシア",
+   "image": "images/monster/165a24fe6b6275cd.png"
   },
   {
    "name": "グレシア",
@@ -1288,7 +1361,8 @@
    "agi_approx": false,
    "hp": null,
    "source_url": "https://talewiki.com/?Monster/%A5%B0%A5%EC%A5%B7%A5%A2",
-   "source_page": "Monster/グレシア"
+   "source_page": "Monster/グレシア",
+   "image": "images/monster/165a24fe6b6275cd.png"
   },
   {
    "name": "グレシス",
@@ -1301,7 +1375,8 @@
    "agi_approx": false,
    "hp": null,
    "source_url": "https://talewiki.com/?Monster/%A5%B0%A5%EC%A5%B7%A5%B9",
-   "source_page": "Monster/グレシス"
+   "source_page": "Monster/グレシス",
+   "image": "images/monster/882b32ffcacbeec4.png"
   },
   {
    "name": "グレシス",
@@ -1314,7 +1389,8 @@
    "agi_approx": false,
    "hp": null,
    "source_url": "https://talewiki.com/?Monster/%A5%B0%A5%EC%A5%B7%A5%B9",
-   "source_page": "Monster/グレシス"
+   "source_page": "Monster/グレシス",
+   "image": "images/monster/882b32ffcacbeec4.png"
   },
   {
    "name": "グレシス",
@@ -1327,7 +1403,8 @@
    "agi_approx": false,
    "hp": null,
    "source_url": "https://talewiki.com/?Monster/%A5%B0%A5%EC%A5%B7%A5%B9",
-   "source_page": "Monster/グレシス"
+   "source_page": "Monster/グレシス",
+   "image": "images/monster/882b32ffcacbeec4.png"
   },
   {
    "name": "ケルビル",
@@ -1340,7 +1417,8 @@
    "agi_approx": false,
    "hp": 2000000,
    "source_url": "https://talewiki.com/?Monster/%A5%B1%A5%EB%A5%D3%A5%EB",
-   "source_page": "Monster/ケルビル"
+   "source_page": "Monster/ケルビル",
+   "image": "images/monster/ec5956a444ddb6bf.png"
   },
   {
    "name": "ゲイル",
@@ -1353,7 +1431,8 @@
    "agi_approx": false,
    "hp": null,
    "source_url": "https://talewiki.com/?Monster/%A5%B2%A5%A4%A5%EB",
-   "source_page": "Monster/ゲイル"
+   "source_page": "Monster/ゲイル",
+   "image": "images/monster/89f33b302dfff428.png"
   },
   {
    "name": "ゲイル",
@@ -1366,7 +1445,8 @@
    "agi_approx": false,
    "hp": null,
    "source_url": "https://talewiki.com/?Monster/%A5%B2%A5%A4%A5%EB",
-   "source_page": "Monster/ゲイル"
+   "source_page": "Monster/ゲイル",
+   "image": "images/monster/89f33b302dfff428.png"
   },
   {
    "name": "ゲイル",
@@ -1379,7 +1459,8 @@
    "agi_approx": false,
    "hp": null,
    "source_url": "https://talewiki.com/?Monster/%A5%B2%A5%A4%A5%EB",
-   "source_page": "Monster/ゲイル"
+   "source_page": "Monster/ゲイル",
+   "image": "images/monster/89f33b302dfff428.png"
   },
   {
    "name": "ゴルモダフ",
@@ -1418,7 +1499,8 @@
    "agi_approx": false,
    "hp": 2000000,
    "source_url": "https://talewiki.com/?Monster/%A5%B4%A1%BC%A5%EB%A5%B4%A5%C9",
-   "source_page": "Monster/ゴールゴド"
+   "source_page": "Monster/ゴールゴド",
+   "image": "images/monster/9a54e2536414c013.png"
   },
   {
    "name": "サムヌ",
@@ -1431,7 +1513,8 @@
    "agi_approx": false,
    "hp": 1000000,
    "source_url": "https://talewiki.com/?Monster/%A5%B5%A5%E0%A5%CC",
-   "source_page": "Monster/サムヌ"
+   "source_page": "Monster/サムヌ",
+   "image": "images/monster/7ef42aa746a4bf49.png"
   },
   {
    "name": "シルバン",
@@ -1444,7 +1527,8 @@
    "agi_approx": false,
    "hp": null,
    "source_url": "https://talewiki.com/?Monster/%A5%B7%A5%EB%A5%D0%A5%F3",
-   "source_page": "Monster/シルバン"
+   "source_page": "Monster/シルバン",
+   "image": "images/monster/3618aceb3a4709e1.png"
   },
   {
    "name": "シンサー",
@@ -1457,7 +1541,8 @@
    "agi_approx": false,
    "hp": 1000000,
    "source_url": "https://talewiki.com/?Monster/%A5%B7%A5%F3%A5%B5%A1%BC",
-   "source_page": "Monster/シンサー"
+   "source_page": "Monster/シンサー",
+   "image": "images/monster/4902b191232852ba.png"
   },
   {
    "name": "スケルトンマーダラー",
@@ -1470,7 +1555,8 @@
    "agi_approx": false,
    "hp": 2500000,
    "source_url": "https://talewiki.com/?Monster/%A5%B9%A5%B1%A5%EB%A5%C8%A5%F3%A5%DE%A1%BC%A5%C0%A5%E9%A1%BC",
-   "source_page": "Monster/スケルトンマーダラー"
+   "source_page": "Monster/スケルトンマーダラー",
+   "image": "images/monster/31c5d1717d7b3d85.png"
   },
   {
    "name": "ストーカー",
@@ -1483,7 +1569,8 @@
    "agi_approx": false,
    "hp": null,
    "source_url": "https://talewiki.com/?Monster/%A5%B9%A5%C8%A1%BC%A5%AB%A1%BC",
-   "source_page": "Monster/ストーカー"
+   "source_page": "Monster/ストーカー",
+   "image": "images/monster/0b46221fde404fa4.png"
   },
   {
    "name": "ストーカー",
@@ -1496,7 +1583,8 @@
    "agi_approx": false,
    "hp": null,
    "source_url": "https://talewiki.com/?Monster/%A5%B9%A5%C8%A1%BC%A5%AB%A1%BC",
-   "source_page": "Monster/ストーカー"
+   "source_page": "Monster/ストーカー",
+   "image": "images/monster/0b46221fde404fa4.png"
   },
   {
    "name": "ストーカー",
@@ -1509,7 +1597,8 @@
    "agi_approx": false,
    "hp": null,
    "source_url": "https://talewiki.com/?Monster/%A5%B9%A5%C8%A1%BC%A5%AB%A1%BC",
-   "source_page": "Monster/ストーカー"
+   "source_page": "Monster/ストーカー",
+   "image": "images/monster/0b46221fde404fa4.png"
   },
   {
    "name": "スフォルツェンド",
@@ -1535,7 +1624,8 @@
    "agi_approx": false,
    "hp": 1000000000,
    "source_url": "https://talewiki.com/?Monster/%A5%B9%A5%EB%A5%C8",
-   "source_page": "Monster/スルト"
+   "source_page": "Monster/スルト",
+   "image": "images/monster/9afe3ed56ea198c8.png"
   },
   {
    "name": "セイント",
@@ -1548,7 +1638,8 @@
    "agi_approx": false,
    "hp": null,
    "source_url": "https://talewiki.com/?Monster/%A5%BB%A5%A4%A5%F3%A5%C8",
-   "source_page": "Monster/セイント"
+   "source_page": "Monster/セイント",
+   "image": "images/monster/e69a3fc5af1c063a.png"
   },
   {
    "name": "セイント",
@@ -1561,7 +1652,8 @@
    "agi_approx": false,
    "hp": null,
    "source_url": "https://talewiki.com/?Monster/%A5%BB%A5%A4%A5%F3%A5%C8",
-   "source_page": "Monster/セイント"
+   "source_page": "Monster/セイント",
+   "image": "images/monster/e69a3fc5af1c063a.png"
   },
   {
    "name": "セイント",
@@ -1574,7 +1666,8 @@
    "agi_approx": false,
    "hp": null,
    "source_url": "https://talewiki.com/?Monster/%A5%BB%A5%A4%A5%F3%A5%C8",
-   "source_page": "Monster/セイント"
+   "source_page": "Monster/セイント",
+   "image": "images/monster/e69a3fc5af1c063a.png"
   },
   {
    "name": "セベッド",
@@ -1587,7 +1680,8 @@
    "agi_approx": false,
    "hp": 1000000,
    "source_url": "https://talewiki.com/?Monster/%A5%BB%A5%D9%A5%C3%A5%C9",
-   "source_page": "Monster/セベッド"
+   "source_page": "Monster/セベッド",
+   "image": "images/monster/aa9ae36e8d84cfd0.png"
   },
   {
    "name": "ツイゲル",
@@ -1600,7 +1694,8 @@
    "agi_approx": false,
    "hp": null,
    "source_url": "https://talewiki.com/?Monster/%A5%C4%A5%A4%A5%B2%A5%EB",
-   "source_page": "Monster/ツイゲル"
+   "source_page": "Monster/ツイゲル",
+   "image": "images/monster/a7019903ae657a15.png"
   },
   {
    "name": "ツイゲル",
@@ -1613,7 +1708,8 @@
    "agi_approx": false,
    "hp": null,
    "source_url": "https://talewiki.com/?Monster/%A5%C4%A5%A4%A5%B2%A5%EB",
-   "source_page": "Monster/ツイゲル"
+   "source_page": "Monster/ツイゲル",
+   "image": "images/monster/a7019903ae657a15.png"
   },
   {
    "name": "ツイゲル",
@@ -1626,7 +1722,8 @@
    "agi_approx": false,
    "hp": null,
    "source_url": "https://talewiki.com/?Monster/%A5%C4%A5%A4%A5%B2%A5%EB",
-   "source_page": "Monster/ツイゲル"
+   "source_page": "Monster/ツイゲル",
+   "image": "images/monster/a7019903ae657a15.png"
   },
   {
    "name": "ディネ",
@@ -1639,7 +1736,8 @@
    "agi_approx": false,
    "hp": null,
    "source_url": "https://talewiki.com/?Monster/%A5%C7%A5%A3%A5%CD",
-   "source_page": "Monster/ディネ"
+   "source_page": "Monster/ディネ",
+   "image": "images/monster/95f185dfe209abb7.png"
   },
   {
    "name": "ディネ",
@@ -1652,7 +1750,8 @@
    "agi_approx": false,
    "hp": null,
    "source_url": "https://talewiki.com/?Monster/%A5%C7%A5%A3%A5%CD",
-   "source_page": "Monster/ディネ"
+   "source_page": "Monster/ディネ",
+   "image": "images/monster/95f185dfe209abb7.png"
   },
   {
    "name": "ディネ",
@@ -1665,7 +1764,8 @@
    "agi_approx": false,
    "hp": null,
    "source_url": "https://talewiki.com/?Monster/%A5%C7%A5%A3%A5%CD",
-   "source_page": "Monster/ディネ"
+   "source_page": "Monster/ディネ",
+   "image": "images/monster/95f185dfe209abb7.png"
   },
   {
    "name": "デス",
@@ -1678,7 +1778,8 @@
    "agi_approx": false,
    "hp": null,
    "source_url": "https://talewiki.com/?Monster/%A5%C7%A5%B9",
-   "source_page": "Monster/デス"
+   "source_page": "Monster/デス",
+   "image": "images/monster/8a02e546bed1eba4.png"
   },
   {
    "name": "デス",
@@ -1691,7 +1792,8 @@
    "agi_approx": false,
    "hp": null,
    "source_url": "https://talewiki.com/?Monster/%A5%C7%A5%B9",
-   "source_page": "Monster/デス"
+   "source_page": "Monster/デス",
+   "image": "images/monster/8a02e546bed1eba4.png"
   },
   {
    "name": "デス",
@@ -1704,7 +1806,8 @@
    "agi_approx": false,
    "hp": null,
    "source_url": "https://talewiki.com/?Monster/%A5%C7%A5%B9",
-   "source_page": "Monster/デス"
+   "source_page": "Monster/デス",
+   "image": "images/monster/8a02e546bed1eba4.png"
   },
   {
    "name": "ネルガル",
@@ -1717,7 +1820,8 @@
    "agi_approx": false,
    "hp": null,
    "source_url": "https://talewiki.com/?Monster/%A5%CD%A5%EB%A5%AC%A5%EB",
-   "source_page": "Monster/ネルガル"
+   "source_page": "Monster/ネルガル",
+   "image": "images/npc/5749a70711256744.png"
   },
   {
    "name": "ネルガル",
@@ -1730,7 +1834,8 @@
    "agi_approx": false,
    "hp": null,
    "source_url": "https://talewiki.com/?Monster/%A5%CD%A5%EB%A5%AC%A5%EB",
-   "source_page": "Monster/ネルガル"
+   "source_page": "Monster/ネルガル",
+   "image": "images/npc/5749a70711256744.png"
   },
   {
    "name": "ノア",
@@ -1743,7 +1848,8 @@
    "agi_approx": false,
    "hp": null,
    "source_url": "https://talewiki.com/?Monster/%A5%CE%A5%A2",
-   "source_page": "Monster/ノア"
+   "source_page": "Monster/ノア",
+   "image": "images/monster/1a9b54bc16b3d3f0.png"
   },
   {
    "name": "ノア",
@@ -1756,7 +1862,8 @@
    "agi_approx": false,
    "hp": null,
    "source_url": "https://talewiki.com/?Monster/%A5%CE%A5%A2",
-   "source_page": "Monster/ノア"
+   "source_page": "Monster/ノア",
+   "image": "images/monster/1a9b54bc16b3d3f0.png"
   },
   {
    "name": "ノア",
@@ -1769,7 +1876,8 @@
    "agi_approx": false,
    "hp": null,
    "source_url": "https://talewiki.com/?Monster/%A5%CE%A5%A2",
-   "source_page": "Monster/ノア"
+   "source_page": "Monster/ノア",
+   "image": "images/monster/1a9b54bc16b3d3f0.png"
   },
   {
    "name": "ハンシウム",
@@ -1782,7 +1890,8 @@
    "agi_approx": false,
    "hp": 1000000,
    "source_url": "https://talewiki.com/?Monster/%A5%CF%A5%F3%A5%B7%A5%A6%A5%E0",
-   "source_page": "Monster/ハンシウム"
+   "source_page": "Monster/ハンシウム",
+   "image": "images/monster/dc817805f0d23d01.png"
   },
   {
    "name": "バハムート",
@@ -1795,7 +1904,8 @@
    "agi_approx": false,
    "hp": null,
    "source_url": "https://talewiki.com/?Monster/%A5%D0%A5%CF%A5%E0%A1%BC%A5%C8",
-   "source_page": "Monster/バハムート"
+   "source_page": "Monster/バハムート",
+   "image": "images/monster/158a16defbdd9c37.png"
   },
   {
    "name": "バハムート",
@@ -1808,7 +1918,8 @@
    "agi_approx": false,
    "hp": null,
    "source_url": "https://talewiki.com/?Monster/%A5%D0%A5%CF%A5%E0%A1%BC%A5%C8",
-   "source_page": "Monster/バハムート"
+   "source_page": "Monster/バハムート",
+   "image": "images/monster/158a16defbdd9c37.png"
   },
   {
    "name": "バハムート",
@@ -1821,7 +1932,8 @@
    "agi_approx": false,
    "hp": null,
    "source_url": "https://talewiki.com/?Monster/%A5%D0%A5%CF%A5%E0%A1%BC%A5%C8",
-   "source_page": "Monster/バハムート"
+   "source_page": "Monster/バハムート",
+   "image": "images/monster/158a16defbdd9c37.png"
   },
   {
    "name": "ピケル/精霊の神殿",
@@ -1873,7 +1985,8 @@
    "agi_approx": false,
    "hp": null,
    "source_url": "https://talewiki.com/?Monster/%A5%D5%A5%A9%A1%BC%A5%D3%A5%A2",
-   "source_page": "Monster/フォービア"
+   "source_page": "Monster/フォービア",
+   "image": "images/monster/06eb0c2aa567428f.png"
   },
   {
    "name": "フォービア",
@@ -1886,7 +1999,8 @@
    "agi_approx": false,
    "hp": null,
    "source_url": "https://talewiki.com/?Monster/%A5%D5%A5%A9%A1%BC%A5%D3%A5%A2",
-   "source_page": "Monster/フォービア"
+   "source_page": "Monster/フォービア",
+   "image": "images/monster/06eb0c2aa567428f.png"
   },
   {
    "name": "フォービア",
@@ -1899,7 +2013,8 @@
    "agi_approx": false,
    "hp": null,
    "source_url": "https://talewiki.com/?Monster/%A5%D5%A5%A9%A1%BC%A5%D3%A5%A2",
-   "source_page": "Monster/フォービア"
+   "source_page": "Monster/フォービア",
+   "image": "images/monster/06eb0c2aa567428f.png"
   },
   {
    "name": "フレア",
@@ -1912,7 +2027,8 @@
    "agi_approx": false,
    "hp": null,
    "source_url": "https://talewiki.com/?Monster/%A5%D5%A5%EC%A5%A2",
-   "source_page": "Monster/フレア"
+   "source_page": "Monster/フレア",
+   "image": "images/monster/6608c9a9110a85a6.png"
   },
   {
    "name": "フレア",
@@ -1925,7 +2041,8 @@
    "agi_approx": false,
    "hp": null,
    "source_url": "https://talewiki.com/?Monster/%A5%D5%A5%EC%A5%A2",
-   "source_page": "Monster/フレア"
+   "source_page": "Monster/フレア",
+   "image": "images/monster/6608c9a9110a85a6.png"
   },
   {
    "name": "フレア",
@@ -1938,7 +2055,8 @@
    "agi_approx": false,
    "hp": null,
    "source_url": "https://talewiki.com/?Monster/%A5%D5%A5%EC%A5%A2",
-   "source_page": "Monster/フレア"
+   "source_page": "Monster/フレア",
+   "image": "images/monster/6608c9a9110a85a6.png"
   },
   {
    "name": "ブリオニア",
@@ -1951,7 +2069,8 @@
    "agi_approx": false,
    "hp": null,
    "source_url": "https://talewiki.com/?Monster/%A5%D6%A5%EA%A5%AA%A5%CB%A5%A2",
-   "source_page": "Monster/ブリオニア"
+   "source_page": "Monster/ブリオニア",
+   "image": "images/monster/4ea15a61ebfa3260.png"
   },
   {
    "name": "ブリオニア",
@@ -1964,7 +2083,8 @@
    "agi_approx": false,
    "hp": null,
    "source_url": "https://talewiki.com/?Monster/%A5%D6%A5%EA%A5%AA%A5%CB%A5%A2",
-   "source_page": "Monster/ブリオニア"
+   "source_page": "Monster/ブリオニア",
+   "image": "images/monster/4ea15a61ebfa3260.png"
   },
   {
    "name": "ブリオニア",
@@ -1977,7 +2097,8 @@
    "agi_approx": false,
    "hp": null,
    "source_url": "https://talewiki.com/?Monster/%A5%D6%A5%EA%A5%AA%A5%CB%A5%A2",
-   "source_page": "Monster/ブリオニア"
+   "source_page": "Monster/ブリオニア",
+   "image": "images/monster/4ea15a61ebfa3260.png"
   },
   {
    "name": "ブリッサ",
@@ -1990,7 +2111,8 @@
    "agi_approx": false,
    "hp": null,
    "source_url": "https://talewiki.com/?Monster/%A5%D6%A5%EA%A5%C3%A5%B5",
-   "source_page": "Monster/ブリッサ"
+   "source_page": "Monster/ブリッサ",
+   "image": "images/monster/192e22761fe0860b.png"
   },
   {
    "name": "ブリッサ",
@@ -2003,7 +2125,8 @@
    "agi_approx": false,
    "hp": null,
    "source_url": "https://talewiki.com/?Monster/%A5%D6%A5%EA%A5%C3%A5%B5",
-   "source_page": "Monster/ブリッサ"
+   "source_page": "Monster/ブリッサ",
+   "image": "images/monster/192e22761fe0860b.png"
   },
   {
    "name": "ブリッサ",
@@ -2016,7 +2139,8 @@
    "agi_approx": false,
    "hp": null,
    "source_url": "https://talewiki.com/?Monster/%A5%D6%A5%EA%A5%C3%A5%B5",
-   "source_page": "Monster/ブリッサ"
+   "source_page": "Monster/ブリッサ",
+   "image": "images/monster/192e22761fe0860b.png"
   },
   {
    "name": "ブリー",
@@ -2029,7 +2153,8 @@
    "agi_approx": false,
    "hp": null,
    "source_url": "https://talewiki.com/?Monster/%A5%D6%A5%EA%A1%BC",
-   "source_page": "Monster/ブリー"
+   "source_page": "Monster/ブリー",
+   "image": "images/monster/49513dc72448d70e.png"
   },
   {
    "name": "ブリー",
@@ -2042,7 +2167,8 @@
    "agi_approx": false,
    "hp": null,
    "source_url": "https://talewiki.com/?Monster/%A5%D6%A5%EA%A1%BC",
-   "source_page": "Monster/ブリー"
+   "source_page": "Monster/ブリー",
+   "image": "images/monster/49513dc72448d70e.png"
   },
   {
    "name": "ブリー",
@@ -2055,7 +2181,8 @@
    "agi_approx": false,
    "hp": null,
    "source_url": "https://talewiki.com/?Monster/%A5%D6%A5%EA%A1%BC",
-   "source_page": "Monster/ブリー"
+   "source_page": "Monster/ブリー",
+   "image": "images/monster/49513dc72448d70e.png"
   },
   {
    "name": "ブリーズ",
@@ -2068,7 +2195,8 @@
    "agi_approx": false,
    "hp": null,
    "source_url": "https://talewiki.com/?Monster/%A5%D6%A5%EA%A1%BC%A5%BA",
-   "source_page": "Monster/ブリーズ"
+   "source_page": "Monster/ブリーズ",
+   "image": "images/monster/cdcdbac9bc33e60c.png"
   },
   {
    "name": "ブリーズ",
@@ -2081,7 +2209,8 @@
    "agi_approx": false,
    "hp": null,
    "source_url": "https://talewiki.com/?Monster/%A5%D6%A5%EA%A1%BC%A5%BA",
-   "source_page": "Monster/ブリーズ"
+   "source_page": "Monster/ブリーズ",
+   "image": "images/monster/cdcdbac9bc33e60c.png"
   },
   {
    "name": "ブリーズ",
@@ -2094,7 +2223,8 @@
    "agi_approx": false,
    "hp": null,
    "source_url": "https://talewiki.com/?Monster/%A5%D6%A5%EA%A1%BC%A5%BA",
-   "source_page": "Monster/ブリーズ"
+   "source_page": "Monster/ブリーズ",
+   "image": "images/monster/cdcdbac9bc33e60c.png"
   },
   {
    "name": "ヘカテー",
@@ -2107,7 +2237,8 @@
    "agi_approx": false,
    "hp": null,
    "source_url": "https://talewiki.com/?Monster/%A5%D8%A5%AB%A5%C6%A1%BC",
-   "source_page": "Monster/ヘカテー"
+   "source_page": "Monster/ヘカテー",
+   "image": "images/monster/6a530f500fd5dacd.png"
   },
   {
    "name": "マインツ",
@@ -2120,7 +2251,8 @@
    "agi_approx": false,
    "hp": null,
    "source_url": "https://talewiki.com/?Monster/%A5%DE%A5%A4%A5%F3%A5%C4",
-   "source_page": "Monster/マインツ"
+   "source_page": "Monster/マインツ",
+   "image": "images/monster/83c2c800cc0154cf.png"
   },
   {
    "name": "マインツ",
@@ -2133,7 +2265,8 @@
    "agi_approx": false,
    "hp": null,
    "source_url": "https://talewiki.com/?Monster/%A5%DE%A5%A4%A5%F3%A5%C4",
-   "source_page": "Monster/マインツ"
+   "source_page": "Monster/マインツ",
+   "image": "images/monster/83c2c800cc0154cf.png"
   },
   {
    "name": "マインツ",
@@ -2146,7 +2279,8 @@
    "agi_approx": false,
    "hp": null,
    "source_url": "https://talewiki.com/?Monster/%A5%DE%A5%A4%A5%F3%A5%C4",
-   "source_page": "Monster/マインツ"
+   "source_page": "Monster/マインツ",
+   "image": "images/monster/83c2c800cc0154cf.png"
   },
   {
    "name": "ミイラ",
@@ -2159,7 +2293,8 @@
    "agi_approx": false,
    "hp": 2500000,
    "source_url": "https://talewiki.com/?Monster/%A5%DF%A5%A4%A5%E9",
-   "source_page": "Monster/ミイラ"
+   "source_page": "Monster/ミイラ",
+   "image": "images/monster/0b67ec2bac50662d.png"
   },
   {
    "name": "ミケル",
@@ -2172,7 +2307,8 @@
    "agi_approx": false,
    "hp": null,
    "source_url": "https://talewiki.com/?Monster/%A5%DF%A5%B1%A5%EB",
-   "source_page": "Monster/ミケル"
+   "source_page": "Monster/ミケル",
+   "image": "images/monster/52081ab9e536273a.png"
   },
   {
    "name": "ミケル",
@@ -2185,7 +2321,8 @@
    "agi_approx": false,
    "hp": null,
    "source_url": "https://talewiki.com/?Monster/%A5%DF%A5%B1%A5%EB",
-   "source_page": "Monster/ミケル"
+   "source_page": "Monster/ミケル",
+   "image": "images/monster/52081ab9e536273a.png"
   },
   {
    "name": "ミケル",
@@ -2198,7 +2335,8 @@
    "agi_approx": false,
    "hp": null,
    "source_url": "https://talewiki.com/?Monster/%A5%DF%A5%B1%A5%EB",
-   "source_page": "Monster/ミケル"
+   "source_page": "Monster/ミケル",
+   "image": "images/monster/52081ab9e536273a.png"
   },
   {
    "name": "モロス",
@@ -2211,7 +2349,8 @@
    "agi_approx": false,
    "hp": null,
    "source_url": "https://talewiki.com/?Monster/%A5%E2%A5%ED%A5%B9",
-   "source_page": "Monster/モロス"
+   "source_page": "Monster/モロス",
+   "image": "images/monster/b3ee84c6daa6f1b8.png"
   },
   {
    "name": "ユマオルム",
@@ -2224,7 +2363,8 @@
    "agi_approx": false,
    "hp": null,
    "source_url": "https://talewiki.com/?Monster/%A5%E6%A5%DE%A5%AA%A5%EB%A5%E0",
-   "source_page": "Monster/ユマオルム"
+   "source_page": "Monster/ユマオルム",
+   "image": "images/monster/4a27f48607e6c054.png"
   },
   {
    "name": "ユマゲリ",
@@ -2237,7 +2377,8 @@
    "agi_approx": false,
    "hp": null,
    "source_url": "https://talewiki.com/?Monster/%A5%E6%A5%DE%A5%B2%A5%EA",
-   "source_page": "Monster/ユマゲリ"
+   "source_page": "Monster/ユマゲリ",
+   "image": "images/monster/875c80247802fda8.png"
   },
   {
    "name": "ユマフレキ",
@@ -2250,7 +2391,8 @@
    "agi_approx": false,
    "hp": null,
    "source_url": "https://talewiki.com/?Monster/%A5%E6%A5%DE%A5%D5%A5%EC%A5%AD",
-   "source_page": "Monster/ユマフレキ"
+   "source_page": "Monster/ユマフレキ",
+   "image": "images/monster/58543bc55557501a.png"
   },
   {
    "name": "ユマベア",
@@ -2263,7 +2405,8 @@
    "agi_approx": false,
    "hp": null,
    "source_url": "https://talewiki.com/?Monster/%A5%E6%A5%DE%A5%D9%A5%A2",
-   "source_page": "Monster/ユマベア"
+   "source_page": "Monster/ユマベア",
+   "image": "images/monster/a0d378343fc489b6.png"
   },
   {
    "name": "ユミゲリ",
@@ -2276,7 +2419,8 @@
    "agi_approx": false,
    "hp": null,
    "source_url": "https://talewiki.com/?Monster/%A5%E6%A5%DF%A5%B2%A5%EA",
-   "source_page": "Monster/ユミゲリ"
+   "source_page": "Monster/ユミゲリ",
+   "image": "images/monster/54d11eac66c59fc0.png"
   },
   {
    "name": "ユミニュクテリス",
@@ -2289,7 +2433,8 @@
    "agi_approx": false,
    "hp": null,
    "source_url": "https://talewiki.com/?Monster/%A5%E6%A5%DF%A5%CB%A5%E5%A5%AF%A5%C6%A5%EA%A5%B9",
-   "source_page": "Monster/ユミニュクテリス"
+   "source_page": "Monster/ユミニュクテリス",
+   "image": "images/monster/b48e5ea774745937.png"
   },
   {
    "name": "ユミベア",
@@ -2302,7 +2447,8 @@
    "agi_approx": false,
    "hp": null,
    "source_url": "https://talewiki.com/?Monster/%A5%E6%A5%DF%A5%D9%A5%A2",
-   "source_page": "Monster/ユミベア"
+   "source_page": "Monster/ユミベア",
+   "image": "images/monster/d2f7c34396c17333.png"
   },
   {
    "name": "ラッケル",
@@ -2315,7 +2461,8 @@
    "agi_approx": false,
    "hp": null,
    "source_url": "https://talewiki.com/?Monster/%A5%E9%A5%C3%A5%B1%A5%EB",
-   "source_page": "Monster/ラッケル"
+   "source_page": "Monster/ラッケル",
+   "image": "images/monster/3c4a3122f7cba13f.png"
   },
   {
    "name": "ラッケル",
@@ -2328,7 +2475,8 @@
    "agi_approx": false,
    "hp": null,
    "source_url": "https://talewiki.com/?Monster/%A5%E9%A5%C3%A5%B1%A5%EB",
-   "source_page": "Monster/ラッケル"
+   "source_page": "Monster/ラッケル",
+   "image": "images/monster/3c4a3122f7cba13f.png"
   },
   {
    "name": "ラッケル",
@@ -2341,7 +2489,8 @@
    "agi_approx": false,
    "hp": null,
    "source_url": "https://talewiki.com/?Monster/%A5%E9%A5%C3%A5%B1%A5%EB",
-   "source_page": "Monster/ラッケル"
+   "source_page": "Monster/ラッケル",
+   "image": "images/monster/3c4a3122f7cba13f.png"
   },
   {
    "name": "ラフィック",
@@ -2354,7 +2503,8 @@
    "agi_approx": false,
    "hp": null,
    "source_url": "https://talewiki.com/?Monster/%A5%E9%A5%D5%A5%A3%A5%C3%A5%AF",
-   "source_page": "Monster/ラフィック"
+   "source_page": "Monster/ラフィック",
+   "image": "images/monster/4be13fff35772469.png"
   },
   {
    "name": "ラフィック",
@@ -2367,7 +2517,8 @@
    "agi_approx": false,
    "hp": null,
    "source_url": "https://talewiki.com/?Monster/%A5%E9%A5%D5%A5%A3%A5%C3%A5%AF",
-   "source_page": "Monster/ラフィック"
+   "source_page": "Monster/ラフィック",
+   "image": "images/monster/4be13fff35772469.png"
   },
   {
    "name": "ラフィック",
@@ -2380,7 +2531,8 @@
    "agi_approx": false,
    "hp": null,
    "source_url": "https://talewiki.com/?Monster/%A5%E9%A5%D5%A5%A3%A5%C3%A5%AF",
-   "source_page": "Monster/ラフィック"
+   "source_page": "Monster/ラフィック",
+   "image": "images/monster/4be13fff35772469.png"
   },
   {
    "name": "リッパー",
@@ -2393,7 +2545,8 @@
    "agi_approx": false,
    "hp": null,
    "source_url": "https://talewiki.com/?Monster/%A5%EA%A5%C3%A5%D1%A1%BC",
-   "source_page": "Monster/リッパー"
+   "source_page": "Monster/リッパー",
+   "image": "images/monster/aa3cc0fc64c8dbd6.png"
   },
   {
    "name": "リッパー",
@@ -2406,7 +2559,8 @@
    "agi_approx": false,
    "hp": null,
    "source_url": "https://talewiki.com/?Monster/%A5%EA%A5%C3%A5%D1%A1%BC",
-   "source_page": "Monster/リッパー"
+   "source_page": "Monster/リッパー",
+   "image": "images/monster/aa3cc0fc64c8dbd6.png"
   },
   {
    "name": "リッパー",
@@ -2419,7 +2573,8 @@
    "agi_approx": false,
    "hp": null,
    "source_url": "https://talewiki.com/?Monster/%A5%EA%A5%C3%A5%D1%A1%BC",
-   "source_page": "Monster/リッパー"
+   "source_page": "Monster/リッパー",
+   "image": "images/monster/aa3cc0fc64c8dbd6.png"
   },
   {
    "name": "ルミエ",
@@ -2432,7 +2587,8 @@
    "agi_approx": false,
    "hp": null,
    "source_url": "https://talewiki.com/?Monster/%A5%EB%A5%DF%A5%A8",
-   "source_page": "Monster/ルミエ"
+   "source_page": "Monster/ルミエ",
+   "image": "images/monster/03de8010c99971fa.png"
   },
   {
    "name": "ルミエ",
@@ -2445,7 +2601,8 @@
    "agi_approx": false,
    "hp": null,
    "source_url": "https://talewiki.com/?Monster/%A5%EB%A5%DF%A5%A8",
-   "source_page": "Monster/ルミエ"
+   "source_page": "Monster/ルミエ",
+   "image": "images/monster/03de8010c99971fa.png"
   },
   {
    "name": "ルミエ",
@@ -2458,7 +2615,8 @@
    "agi_approx": false,
    "hp": null,
    "source_url": "https://talewiki.com/?Monster/%A5%EB%A5%DF%A5%A8",
-   "source_page": "Monster/ルミエ"
+   "source_page": "Monster/ルミエ",
+   "image": "images/monster/03de8010c99971fa.png"
   },
   {
    "name": "ルミナス",
@@ -2471,7 +2629,8 @@
    "agi_approx": false,
    "hp": null,
    "source_url": "https://talewiki.com/?Monster/%A5%EB%A5%DF%A5%CA%A5%B9",
-   "source_page": "Monster/ルミナス"
+   "source_page": "Monster/ルミナス",
+   "image": "images/monster/94da830fbc33e5aa.png"
   },
   {
    "name": "レイジ",
@@ -2484,7 +2643,8 @@
    "agi_approx": false,
    "hp": null,
    "source_url": "https://talewiki.com/?Monster/%A5%EC%A5%A4%A5%B8",
-   "source_page": "Monster/レイジ"
+   "source_page": "Monster/レイジ",
+   "image": "images/monster/5b15c3bbb47f660f.png"
   },
   {
    "name": "レイジ",
@@ -2497,7 +2657,8 @@
    "agi_approx": false,
    "hp": null,
    "source_url": "https://talewiki.com/?Monster/%A5%EC%A5%A4%A5%B8",
-   "source_page": "Monster/レイジ"
+   "source_page": "Monster/レイジ",
+   "image": "images/monster/5b15c3bbb47f660f.png"
   },
   {
    "name": "レイジ",
@@ -2510,7 +2671,8 @@
    "agi_approx": false,
    "hp": null,
    "source_url": "https://talewiki.com/?Monster/%A5%EC%A5%A4%A5%B8",
-   "source_page": "Monster/レイジ"
+   "source_page": "Monster/レイジ",
+   "image": "images/monster/5b15c3bbb47f660f.png"
   },
   {
    "name": "レビュ",
@@ -2523,7 +2685,8 @@
    "agi_approx": false,
    "hp": 1000000,
    "source_url": "https://talewiki.com/?Monster/%A5%EC%A5%D3%A5%E5",
-   "source_page": "Monster/レビュ"
+   "source_page": "Monster/レビュ",
+   "image": "images/monster/6c040b31416a755c.png"
   },
   {
    "name": "ロキ",
@@ -2536,7 +2699,8 @@
    "agi_approx": false,
    "hp": null,
    "source_url": "https://talewiki.com/?Monster/%A5%ED%A5%AD",
-   "source_page": "Monster/ロキ"
+   "source_page": "Monster/ロキ",
+   "image": "images/monster/98621a3dbc0a4b48.png"
   },
   {
    "name": "ロキ",
@@ -2549,7 +2713,8 @@
    "agi_approx": false,
    "hp": null,
    "source_url": "https://talewiki.com/?Monster/%A5%ED%A5%AD",
-   "source_page": "Monster/ロキ"
+   "source_page": "Monster/ロキ",
+   "image": "images/monster/98621a3dbc0a4b48.png"
   },
   {
    "name": "ロキ",
@@ -2562,7 +2727,8 @@
    "agi_approx": false,
    "hp": null,
    "source_url": "https://talewiki.com/?Monster/%A5%ED%A5%AD",
-   "source_page": "Monster/ロキ"
+   "source_page": "Monster/ロキ",
+   "image": "images/monster/98621a3dbc0a4b48.png"
   },
   {
    "name": "ヴァルナ",
@@ -2575,7 +2741,8 @@
    "agi_approx": false,
    "hp": 500000000,
    "source_url": "https://talewiki.com/?Monster/%A5%F4%A5%A1%A5%EB%A5%CA",
-   "source_page": "Monster/ヴァルナ"
+   "source_page": "Monster/ヴァルナ",
+   "image": "images/monster/9bb02e240ef3223d.png"
   },
   {
    "name": "使命の継承者ニックス",
@@ -2588,7 +2755,8 @@
    "agi_approx": false,
    "hp": null,
    "source_url": "https://talewiki.com/?Monster/%BB%C8%CC%BF%A4%CE%B7%D1%BE%B5%BC%D4%A5%CB%A5%C3%A5%AF%A5%B9",
-   "source_page": "Monster/使命の継承者ニックス"
+   "source_page": "Monster/使命の継承者ニックス",
+   "image": "images/misc/9c445a3ea7f7d955.png"
   },
   {
    "name": "凶悪なゼリーサップ",
@@ -2601,7 +2769,8 @@
    "agi_approx": false,
    "hp": 500000000,
    "source_url": "https://talewiki.com/?Monster/%B6%A7%B0%AD%A4%CA%A5%BC%A5%EA%A1%BC%A5%B5%A5%C3%A5%D7",
-   "source_page": "Monster/凶悪なゼリーサップ"
+   "source_page": "Monster/凶悪なゼリーサップ",
+   "image": "images/monster/687477409cb25e74.png"
   },
   {
    "name": "凶悪なフレイムゴードン",
@@ -2614,7 +2783,8 @@
    "agi_approx": false,
    "hp": 500000000,
    "source_url": "https://talewiki.com/?Monster/%B6%A7%B0%AD%A4%CA%A5%D5%A5%EC%A5%A4%A5%E0%A5%B4%A1%BC%A5%C9%A5%F3",
-   "source_page": "Monster/凶悪なフレイムゴードン"
+   "source_page": "Monster/凶悪なフレイムゴードン",
+   "image": "images/monster/059224f3123f4051.png"
   },
   {
    "name": "凶悪なモリアン",
@@ -2627,7 +2797,8 @@
    "agi_approx": false,
    "hp": 800000000,
    "source_url": "https://talewiki.com/?Monster/%B6%A7%B0%AD%A4%CA%A5%E2%A5%EA%A5%A2%A5%F3",
-   "source_page": "Monster/凶悪なモリアン"
+   "source_page": "Monster/凶悪なモリアン",
+   "image": "images/monster/58d36c4089753898.png"
   },
   {
    "name": "凶悪な司書ゴンプ",
@@ -2640,7 +2811,8 @@
    "agi_approx": false,
    "hp": 800000000,
    "source_url": "https://talewiki.com/?Monster/%B6%A7%B0%AD%A4%CA%BB%CA%BD%F1%A5%B4%A5%F3%A5%D7",
-   "source_page": "Monster/凶悪な司書ゴンプ"
+   "source_page": "Monster/凶悪な司書ゴンプ",
+   "image": "images/monster/913e4e89365432d1.png"
   },
   {
    "name": "凶悪な囚人バルバロル",
@@ -2653,7 +2825,8 @@
    "agi_approx": false,
    "hp": 500000000,
    "source_url": "https://talewiki.com/?Monster/%B6%A7%B0%AD%A4%CA%BC%FC%BF%CD%A5%D0%A5%EB%A5%D0%A5%ED%A5%EB",
-   "source_page": "Monster/凶悪な囚人バルバロル"
+   "source_page": "Monster/凶悪な囚人バルバロル",
+   "image": "images/monster/d509d6022a0d7d57.png"
   },
   {
    "name": "凶悪な執行人アンク",
@@ -2666,7 +2839,8 @@
    "agi_approx": false,
    "hp": 500000000,
    "source_url": "https://talewiki.com/?Monster/%B6%A7%B0%AD%A4%CA%BC%B9%B9%D4%BF%CD%A5%A2%A5%F3%A5%AF",
-   "source_page": "Monster/凶悪な執行人アンク"
+   "source_page": "Monster/凶悪な執行人アンク",
+   "image": "images/monster/d57e297cb2e3f4e0.png"
   },
   {
    "name": "凶暴な火の巨人",
@@ -2679,7 +2853,8 @@
    "agi_approx": false,
    "hp": 25000000,
    "source_url": "https://talewiki.com/?Monster/%B6%A7%CB%BD%A4%CA%B2%D0%A4%CE%B5%F0%BF%CD",
-   "source_page": "Monster/凶暴な火の巨人"
+   "source_page": "Monster/凶暴な火の巨人",
+   "image": "images/monster/8ded90fafa95b9b4.png"
   },
   {
    "name": "凶暴な火の巨人：防衛戦",
@@ -2705,7 +2880,8 @@
    "agi_approx": false,
    "hp": 50000000,
    "source_url": "https://talewiki.com/?Monster/%CE%CF%A4%CE%BA%AC%B8%BB",
-   "source_page": "Monster/力の根源"
+   "source_page": "Monster/力の根源",
+   "image": "images/monster/494f493db107b69a.png"
   },
   {
    "name": "土の精霊/精霊の神殿",
@@ -2757,7 +2933,8 @@
    "agi_approx": false,
    "hp": 80000000,
    "source_url": "https://talewiki.com/?Monster/%B5%F0%BF%CD%C2%B2%A4%CE%B0%C5%BB%A6%BC%D4",
-   "source_page": "Monster/巨人族の暗殺者"
+   "source_page": "Monster/巨人族の暗殺者",
+   "image": "images/monster/e2a4b98e94a3b353.png"
   },
   {
    "name": "歩兵",
@@ -2770,7 +2947,8 @@
    "agi_approx": false,
    "hp": null,
    "source_url": "https://talewiki.com/?Monster/%CA%E2%CA%BC",
-   "source_page": "Monster/歩兵"
+   "source_page": "Monster/歩兵",
+   "image": "images/monster/0f1ddf84ce4d44ad.png"
   },
   {
    "name": "水の精霊/精霊の神殿",
@@ -2822,7 +3000,8 @@
    "agi_approx": false,
    "hp": 2500000,
    "source_url": "https://talewiki.com/?Monster/%BF%BC%CA%A5%A4%CE%BC%CD%BC%EA",
-   "source_page": "Monster/深淵の射手"
+   "source_page": "Monster/深淵の射手",
+   "image": "images/monster/caac49051916b839.png"
   },
   {
    "name": "深淵の弓使い",
@@ -2835,7 +3014,8 @@
    "agi_approx": false,
    "hp": 2500000,
    "source_url": "https://talewiki.com/?Monster/%BF%BC%CA%A5%A4%CE%B5%DD%BB%C8%A4%A4",
-   "source_page": "Monster/深淵の弓使い"
+   "source_page": "Monster/深淵の弓使い",
+   "image": "images/monster/f5248b6e06534a7a.png"
   },
   {
    "name": "深淵の戦士",
@@ -2848,7 +3028,8 @@
    "agi_approx": false,
    "hp": 2500000,
    "source_url": "https://talewiki.com/?Monster/%BF%BC%CA%A5%A4%CE%C0%EF%BB%CE",
-   "source_page": "Monster/深淵の戦士"
+   "source_page": "Monster/深淵の戦士",
+   "image": "images/monster/a783b9ed488adfc3.png"
   },
   {
    "name": "深淵の暗殺者",
@@ -2874,7 +3055,8 @@
    "agi_approx": false,
    "hp": null,
    "source_url": "https://talewiki.com/?Monster/%BF%BC%CA%A5%A4%CE%C2%E81%BB%C8%C5%CC",
-   "source_page": "Monster/深淵の第1使徒"
+   "source_page": "Monster/深淵の第1使徒",
+   "image": "images/monster/46b4b6d0f23c7c18.png"
   },
   {
    "name": "深淵の第2使徒",
@@ -2887,7 +3069,8 @@
    "agi_approx": false,
    "hp": null,
    "source_url": "https://talewiki.com/?Monster/%BF%BC%CA%A5%A4%CE%C2%E82%BB%C8%C5%CC",
-   "source_page": "Monster/深淵の第2使徒"
+   "source_page": "Monster/深淵の第2使徒",
+   "image": "images/monster/5ea502d400ee5413.png"
   },
   {
    "name": "深淵の第3使徒",
@@ -2900,7 +3083,8 @@
    "agi_approx": false,
    "hp": null,
    "source_url": "https://talewiki.com/?Monster/%BF%BC%CA%A5%A4%CE%C2%E83%BB%C8%C5%CC",
-   "source_page": "Monster/深淵の第3使徒"
+   "source_page": "Monster/深淵の第3使徒",
+   "image": "images/monster/55ee6094e8ddb8aa.png"
   },
   {
    "name": "深淵の第4使徒",
@@ -2913,7 +3097,8 @@
    "agi_approx": false,
    "hp": null,
    "source_url": "https://talewiki.com/?Monster/%BF%BC%CA%A5%A4%CE%C2%E84%BB%C8%C5%CC",
-   "source_page": "Monster/深淵の第4使徒"
+   "source_page": "Monster/深淵の第4使徒",
+   "image": "images/monster/8f39764fc145bfe2.png"
   },
   {
    "name": "深淵の第5使徒",
@@ -2926,7 +3111,8 @@
    "agi_approx": false,
    "hp": null,
    "source_url": "https://talewiki.com/?Monster/%BF%BC%CA%A5%A4%CE%C2%E85%BB%C8%C5%CC",
-   "source_page": "Monster/深淵の第5使徒"
+   "source_page": "Monster/深淵の第5使徒",
+   "image": "images/monster/957dfb8e73b7151e.png"
   },
   {
    "name": "深淵の騎士",
@@ -2939,7 +3125,8 @@
    "agi_approx": false,
    "hp": 2500000,
    "source_url": "https://talewiki.com/?Monster/%BF%BC%CA%A5%A4%CE%B5%B3%BB%CE",
-   "source_page": "Monster/深淵の騎士"
+   "source_page": "Monster/深淵の騎士",
+   "image": "images/monster/a6756acd80c7eefa.png"
   },
   {
    "name": "火の巨人",
@@ -2952,7 +3139,8 @@
    "agi_approx": false,
    "hp": 10000000,
    "source_url": "https://talewiki.com/?Monster/%B2%D0%A4%CE%B5%F0%BF%CD",
-   "source_page": "Monster/火の巨人"
+   "source_page": "Monster/火の巨人",
+   "image": "images/monster/89f89e9a24f5e24c.png"
   },
   {
    "name": "火の巨人族魔法使い",
@@ -2965,7 +3153,8 @@
    "agi_approx": false,
    "hp": 40000000,
    "source_url": "https://talewiki.com/?Monster/%B2%D0%A4%CE%B5%F0%BF%CD%C2%B2%CB%E2%CB%A1%BB%C8%A4%A4",
-   "source_page": "Monster/火の巨人族魔法使い"
+   "source_page": "Monster/火の巨人族魔法使い",
+   "image": "images/monster/f9d19fcee65248e7.png"
   },
   {
    "name": "火の巨人：防衛戦",
@@ -3030,7 +3219,8 @@
    "agi_approx": false,
    "hp": 800000000,
    "source_url": "https://talewiki.com/?Monster/%B6%B8%C0%EF%BB%CE",
-   "source_page": "Monster/狂戦士"
+   "source_page": "Monster/狂戦士",
+   "image": "images/monster/1a8cc02ce68b9897.png"
   },
   {
    "name": "神鳥",
@@ -3043,7 +3233,8 @@
    "agi_approx": false,
    "hp": null,
    "source_url": "https://talewiki.com/?Monster/%BF%C0%C4%BB",
-   "source_page": "Monster/神鳥"
+   "source_page": "Monster/神鳥",
+   "image": "images/monster/213afb9764bcc9e1.png"
   },
   {
    "name": "風の精霊/精霊の神殿",

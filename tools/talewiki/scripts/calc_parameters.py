@@ -474,7 +474,8 @@ def validate_values(spec):
                     "id", "name", "slot", "level", "characters", "base", "caps",
                     "mix", "bianuFee", "etaFee", "eta", "upgradable", "source"} | (
                     {"weapon_type"} if isinstance(row, dict)
-                    and row.get("slot") == "weapon" else set()) \
+                    and row.get("slot") == "weapon" else set()) | (
+                    {"image"} if isinstance(row, dict) and "image" in row else set()) \
                     or isinstance(row, dict) and row.get("slot") == "weapon" and (
                         not isinstance(row.get("weapon_type"), str)
                         or not row["weapon_type"].strip()) \
@@ -528,7 +529,8 @@ def validate_values(spec):
             if not isinstance(row, dict) \
                     or set(row) != {"name", "context", "section", "level",
                                     "agi_base", "agi_fixed", "agi_total",
-                                    "agi_approx", "hp", "source_url", "source_page"} \
+                                    "agi_approx", "hp", "source_url", "source_page"} | (
+                                    {"image"} if isinstance(row, dict) and "image" in row else set()) \
                     or not row["name"] or not isinstance(row["agi_approx"], bool):
                 raise ValueError("calc parameters: invalid monster AGI row")
             for field in ("agi_base", "agi_fixed", "agi_total", "hp", "level"):
@@ -756,12 +758,36 @@ def failure_section_blocks_of(doc):
     return [b for b in existing if is_failure_section_block(b)]
 
 
+def entity_images(data_dir):
+    """Name -> distributed image path from the image registry, if present.
+
+    Mapped equipment/skill/monster rows win; every other entity falls back
+    to an exact attachment filename-stem match so item entities beyond the
+    masters still get an icon. Unmatched entities get no icon.
+    """
+    path = Path(data_dir) / "images" / "registry.json"
+    if not path.exists():
+        return {}
+    registry = json.loads(path.read_text(encoding="utf-8"))
+    images = {}
+    for ref in registry.get("references", []):
+        stem = Path(ref.get("src", "")).stem
+        if stem and ref.get("path"):
+            images.setdefault(stem, ref["path"])
+    for rows in registry.get("mapped", {}).values():
+        for row in rows:
+            if row.get("name") and row.get("image"):
+                images[row["name"]] = row["image"]
+    return images
+
+
 def apply_parameters(data_dir, knowledge_dir, root_dir):
     specs = read_parameters(data_dir, root_dir)
     docs = documents(knowledge_dir)
     wanted = {}
     guidance = simulator_guidance(data_dir, specs)
     failure_blocks = failure_section_blocks(specs)
+    images = entity_images(data_dir)
     for spec in specs:
         for key in spec["entity_refs"]:
             if key not in docs:
@@ -771,8 +797,9 @@ def apply_parameters(data_dir, knowledge_dir, root_dir):
     # Replace, including removed bindings; never let a previous generation linger.
     for key, doc in docs.items():
         attrs = doc.entity.get("attributes", {})
+        image = images.get(doc.name)
         if key not in wanted and key not in guidance and "calc_parameters" not in attrs and "simulator_guidance" not in attrs \
-                and not failure_section_blocks_of(doc):
+                and not failure_section_blocks_of(doc) and attrs.get("image") == image:
             continue
         apply_failure_sections(doc, failure_blocks.get(key, []))
         if key in wanted:
@@ -784,6 +811,10 @@ def apply_parameters(data_dir, knowledge_dir, root_dir):
             doc.entity.setdefault("attributes", {})["simulator_guidance"] = guidance[key]
         else:
             doc.entity.get("attributes", {}).pop("simulator_guidance", None)
+        if image:
+            doc.entity.setdefault("attributes", {})["image"] = image
+        else:
+            doc.entity.get("attributes", {}).pop("image", None)
         doc.path.write_text(json.dumps(doc.doc, ensure_ascii=False, indent=1), encoding="utf-8")
     return {"calc_parameters_matched": sum(len(v) for v in wanted.values()),
             "parameter_sets": len(specs), "entities_matched": len(wanted)}
@@ -801,6 +832,7 @@ def verify_parameters(data_dir, knowledge_dir, root_dir):
                 wanted.setdefault(key, []).append(payload(spec))
     guidance = simulator_guidance(data_dir, specs)
     failure_blocks = failure_section_blocks(specs)
+    images = entity_images(data_dir)
     for key, doc in docs.items():
         actual = doc.entity.get("attributes", {}).get("calc_parameters", [])
         if canonical_json(actual) != canonical_json(wanted.get(key, [])):
