@@ -24,7 +24,24 @@
      "kind": "infinity"
     },
     "affordable_trials": "0",
-    "budget_cumulative_probability": "0.000000"
+    "budget_cumulative_probability": "0.000000",
+    "trials_variance": {
+     "kind": "infinity"
+    },
+    "trials_stddev": {
+     "kind": "infinity"
+    },
+    "successes_variance": "0.00",
+    "successes_stddev": "0.00",
+    "cost_variance": {
+     "kind": "infinity"
+    },
+    "cost_stddev": {
+     "kind": "infinity"
+    },
+    "cost_for_50": "0",
+    "cost_for_90": "0",
+    "cost_for_99": "0"
    }
   },
   {
@@ -51,7 +68,24 @@
      "kind": "infinity"
     },
     "affordable_trials": "0",
-    "budget_cumulative_probability": "0.000000"
+    "budget_cumulative_probability": "0.000000",
+    "trials_variance": {
+     "kind": "infinity"
+    },
+    "trials_stddev": {
+     "kind": "infinity"
+    },
+    "successes_variance": "0.00",
+    "successes_stddev": "0.00",
+    "cost_variance": {
+     "kind": "infinity"
+    },
+    "cost_stddev": {
+     "kind": "infinity"
+    },
+    "cost_for_50": "0",
+    "cost_for_90": "0",
+    "cost_for_99": "0"
    }
   },
   {
@@ -70,7 +104,16 @@
     "trials_for_90": "1",
     "trials_for_99": "1",
     "affordable_trials": "0",
-    "budget_cumulative_probability": "0.000000"
+    "budget_cumulative_probability": "0.000000",
+    "trials_variance": "0.00",
+    "trials_stddev": "0.00",
+    "successes_variance": "0.00",
+    "successes_stddev": "0.00",
+    "cost_variance": "0.00",
+    "cost_stddev": "0.00",
+    "cost_for_50": "0",
+    "cost_for_90": "0",
+    "cost_for_99": "0"
    }
   },
   {
@@ -89,7 +132,16 @@
     "trials_for_90": "1",
     "trials_for_99": "1",
     "affordable_trials": "0",
-    "budget_cumulative_probability": "0.000000"
+    "budget_cumulative_probability": "0.000000",
+    "trials_variance": "0.00",
+    "trials_stddev": "0.00",
+    "successes_variance": "0.00",
+    "successes_stddev": "0.00",
+    "cost_variance": "0.00",
+    "cost_stddev": "0.00",
+    "cost_for_50": "0",
+    "cost_for_90": "0",
+    "cost_for_99": "0"
    }
   },
   {
@@ -108,7 +160,16 @@
     "trials_for_90": "4",
     "trials_for_99": "7",
     "affordable_trials": "0",
-    "budget_cumulative_probability": "0.000000"
+    "budget_cumulative_probability": "0.000000",
+    "trials_variance": "2.00",
+    "trials_stddev": "1.41",
+    "successes_variance": "0.50",
+    "successes_stddev": "0.71",
+    "cost_variance": "0.00",
+    "cost_stddev": "0.00",
+    "cost_for_50": "0",
+    "cost_for_90": "0",
+    "cost_for_99": "0"
    }
   },
   {
@@ -127,7 +188,16 @@
     "trials_for_90": "23025",
     "trials_for_99": "46050",
     "affordable_trials": "0",
-    "budget_cumulative_probability": "0.000000"
+    "budget_cumulative_probability": "0.000000",
+    "trials_variance": "99990000.00",
+    "trials_stddev": "9999.50",
+    "successes_variance": "1.00",
+    "successes_stddev": "1.00",
+    "cost_variance": "0.00",
+    "cost_stddev": "0.00",
+    "cost_for_50": "0",
+    "cost_for_90": "0",
+    "cost_for_99": "0"
    }
   },
   {
@@ -146,14 +216,23 @@
     "trials_for_90": "2302585092993",
     "trials_for_99": "4605170185986",
     "affordable_trials": "0",
-    "budget_cumulative_probability": "0.000000"
+    "budget_cumulative_probability": "0.000000",
+    "trials_variance": "999999999999000007462092.80",
+    "trials_stddev": "999999999999.50",
+    "successes_variance": "1.00",
+    "successes_stddev": "1.00",
+    "cost_variance": "0.00",
+    "cost_stddev": "0.00",
+    "cost_for_50": "0",
+    "cost_for_90": "0",
+    "cost_for_99": "0"
    }
   },
   {
    "id": "probability-0.0000005-1",
    "rule_id": "term:cumulative-probability",
    "inputs": {
-    "probability": 5e-07,
+    "probability": 5e-7,
     "trial_count": 1
    },
    "status": "ok",
@@ -165,7 +244,16 @@
     "trials_for_90": "4605170",
     "trials_for_99": "9210339",
     "affordable_trials": "0",
-    "budget_cumulative_probability": "0.000000"
+    "budget_cumulative_probability": "0.000000",
+    "trials_variance": "3999998000000.00",
+    "trials_stddev": "1999999.50",
+    "successes_variance": "0.00",
+    "successes_stddev": "0.00",
+    "cost_variance": "0.00",
+    "cost_stddev": "0.00",
+    "cost_for_50": "0",
+    "cost_for_90": "0",
+    "cost_for_99": "0"
    }
   },
   {
@@ -184,7 +272,16 @@
     "trials_for_90": "1",
     "trials_for_99": "1",
     "affordable_trials": "0",
-    "budget_cumulative_probability": "0.000000"
+    "budget_cumulative_probability": "0.000000",
+    "trials_variance": "0.00",
+    "trials_stddev": "0.00",
+    "successes_variance": "0.00",
+    "successes_stddev": "0.00",
+    "cost_variance": "0.00",
+    "cost_stddev": "0.00",
+    "cost_for_50": "0",
+    "cost_for_90": "0",
+    "cost_for_99": "0"
    }
   },
   {
@@ -203,7 +300,16 @@
     "trials_for_90": "4",
     "trials_for_99": "7",
     "affordable_trials": "0",
-    "budget_cumulative_probability": "0.000000"
+    "budget_cumulative_probability": "0.000000",
+    "trials_variance": "2.00",
+    "trials_stddev": "1.41",
+    "successes_variance": "2251799813685247.68",
+    "successes_stddev": "47453132.81",
+    "cost_variance": "0.00",
+    "cost_stddev": "0.00",
+    "cost_for_50": "0",
+    "cost_for_90": "0",
+    "cost_for_99": "0"
    }
   },
   {
@@ -270,17 +376,17 @@
     "experience": "15000000000",
     "seed_cost": "900000000",
     "materials": {
-     "経験の聖水": "325",
-     "ルイナ・ラピス": "120",
      "エオニス・ラピス": "1",
-     "ルイナ・ジェマ": "25"
+     "ルイナ・ジェマ": "25",
+     "ルイナ・ラピス": "120",
+     "経験の聖水": "325"
     },
     "shortage_seed": "900000000",
     "shortage_materials": {
-     "経験の聖水": "325",
-     "ルイナ・ラピス": "120",
      "エオニス・ラピス": "1",
-     "ルイナ・ジェマ": "25"
+     "ルイナ・ジェマ": "25",
+     "ルイナ・ラピス": "120",
+     "経験の聖水": "325"
     }
    }
   },
@@ -296,15 +402,15 @@
     "experience": "10000000000",
     "seed_cost": "1000000000",
     "materials": {
-     "経験の聖水": "500",
      "ジェネロ・ジェマ": "40",
-     "レイティアの枯れた花": "40"
+     "レイティアの枯れた花": "40",
+     "経験の聖水": "500"
     },
     "shortage_seed": "1000000000",
     "shortage_materials": {
-     "経験の聖水": "500",
      "ジェネロ・ジェマ": "40",
-     "レイティアの枯れた花": "40"
+     "レイティアの枯れた花": "40",
+     "経験の聖水": "500"
     }
    }
   },
@@ -320,22 +426,22 @@
     "experience": "690000000000",
     "seed_cost": "49000000000",
     "materials": {
-     "経験の聖水": "23000",
-     "ルイナ・ラピス": "960",
      "エオニス・ラピス": "15",
-     "ルイナ・ジェマ": "500",
      "ジェネロ・ジェマ": "1960",
+     "ルイナ・ジェマ": "500",
+     "ルイナ・ラピス": "960",
      "レイティアの枯れた花": "760",
+     "経験の聖水": "23000",
      "設計者の指輪": "1"
     },
     "shortage_seed": "49000000000",
     "shortage_materials": {
-     "経験の聖水": "23000",
-     "ルイナ・ラピス": "960",
      "エオニス・ラピス": "15",
-     "ルイナ・ジェマ": "500",
      "ジェネロ・ジェマ": "1960",
+     "ルイナ・ジェマ": "500",
+     "ルイナ・ラピス": "960",
      "レイティアの枯れた花": "760",
+     "経験の聖水": "23000",
      "設計者の指輪": "1"
     }
    }
@@ -354,7 +460,17 @@
     "expected_stones": "0.00",
     "shortage_seed": "0",
     "stage_count": "0",
-    "next_stage_probability_percent": "0.0000"
+    "next_stage_probability_percent": "0.0000",
+    "trials_variance": "0.00",
+    "trials_stddev": "0.00",
+    "cost_variance": "0.00",
+    "cost_stddev": "0.00",
+    "cost_for_50": "0",
+    "cost_for_90": "0",
+    "cost_for_99": "0",
+    "trials_for_50": "0",
+    "trials_for_90": "0",
+    "trials_for_99": "0"
    }
   },
   {
@@ -371,7 +487,17 @@
     "expected_stones": "0.00",
     "shortage_seed": "0",
     "stage_count": "0",
-    "next_stage_probability_percent": "0.0000"
+    "next_stage_probability_percent": "0.0000",
+    "trials_variance": "0.00",
+    "trials_stddev": "0.00",
+    "cost_variance": "0.00",
+    "cost_stddev": "0.00",
+    "cost_for_50": "0",
+    "cost_for_90": "0",
+    "cost_for_99": "0",
+    "trials_for_50": "0",
+    "trials_for_90": "0",
+    "trials_for_99": "0"
    }
   },
   {
@@ -388,7 +514,17 @@
     "expected_stones": "10000.00",
     "shortage_seed": "93000000000",
     "stage_count": "1",
-    "next_stage_probability_percent": "0.0100"
+    "next_stage_probability_percent": "0.0100",
+    "trials_variance": "99990000.00",
+    "trials_stddev": "9999.50",
+    "cost_variance": "8648135099999999995412.48",
+    "cost_stddev": "92995349883.74",
+    "cost_for_50": "64467600000",
+    "cost_for_90": "214132500000",
+    "cost_for_99": "428265000000",
+    "trials_for_50": "6932",
+    "trials_for_90": "23025",
+    "trials_for_99": "46050"
    }
   },
   {
@@ -405,7 +541,17 @@
     "expected_stones": "22222.22",
     "shortage_seed": "111944444444",
     "stage_count": "1",
-    "next_stage_probability_percent": "0.0090"
+    "next_stage_probability_percent": "0.0090",
+    "trials_variance": "123445679.01",
+    "trials_stddev": "11110.61",
+    "cost_variance": "12530430801697529292390.40",
+    "cost_stddev": "111939406831.10",
+    "cost_for_50": "77597650000",
+    "cost_for_90": "257758800000",
+    "cost_for_99": "515507525000",
+    "trials_for_50": "7702",
+    "trials_for_90": "25584",
+    "trials_for_99": "51167"
    }
   },
   {
@@ -422,7 +568,17 @@
     "expected_stones": "37500.00",
     "shortage_seed": "135625000000",
     "stage_count": "1",
-    "next_stage_probability_percent": "0.0080"
+    "next_stage_probability_percent": "0.0080",
+    "trials_variance": "156237500.00",
+    "trials_stddev": "12499.50",
+    "cost_variance": "18392669093749997332070.40",
+    "cost_stddev": "135619574891.50",
+    "cost_for_50": "94004400000",
+    "cost_for_90": "312284700000",
+    "cost_for_99": "624558550000",
+    "trials_for_50": "8664",
+    "trials_for_90": "28782",
+    "trials_for_99": "57563"
    }
   },
   {
@@ -439,7 +595,17 @@
     "expected_stones": "69722.22",
     "shortage_seed": "340569444444",
     "stage_count": "3",
-    "next_stage_probability_percent": "0.0100"
+    "next_stage_probability_percent": "0.0100",
+    "trials_variance": "379673179.01",
+    "trials_stddev": "19485.20",
+    "cost_variance": "39571234995447522593341.44",
+    "cost_stddev": "198925199498.32",
+    "cost_for_50": "299290903707",
+    "cost_for_90": "600342978350",
+    "cost_for_99": "963365871798",
+    "trials_for_50": "29918",
+    "trials_for_90": "59711",
+    "trials_for_99": "94606"
    }
   },
   {
@@ -598,7 +764,7 @@
    "id": "rounding-boundary-0.0000005-2-0",
    "rule_id": "term:cumulative-probability",
    "inputs": {
-    "probability": 2.5000003125000775e-07,
+    "probability": 2.5000003125000775e-7,
     "trial_count": 2
    },
    "status": "ok",
@@ -610,14 +776,23 @@
     "trials_for_90": "9210339",
     "trials_for_99": "18420677",
     "affordable_trials": "0",
-    "budget_cumulative_probability": "0.000000"
+    "budget_cumulative_probability": "0.000000",
+    "trials_variance": "15999992000000.26",
+    "trials_stddev": "3999999.00",
+    "successes_variance": "0.00",
+    "successes_stddev": "0.00",
+    "cost_variance": "0.00",
+    "cost_stddev": "0.00",
+    "cost_for_50": "0",
+    "cost_for_90": "0",
+    "cost_for_99": "0"
    }
   },
   {
    "id": "rounding-boundary-0.0000005-2-1",
    "rule_id": "term:cumulative-probability",
    "inputs": {
-    "probability": 2.500000312500078e-07,
+    "probability": 2.500000312500078e-7,
     "trial_count": 2
    },
    "status": "ok",
@@ -629,14 +804,23 @@
     "trials_for_90": "9210339",
     "trials_for_99": "18420677",
     "affordable_trials": "0",
-    "budget_cumulative_probability": "0.000000"
+    "budget_cumulative_probability": "0.000000",
+    "trials_variance": "15999992000000.25",
+    "trials_stddev": "3999999.00",
+    "successes_variance": "0.00",
+    "successes_stddev": "0.00",
+    "cost_variance": "0.00",
+    "cost_stddev": "0.00",
+    "cost_for_50": "0",
+    "cost_for_90": "0",
+    "cost_for_99": "0"
    }
   },
   {
    "id": "rounding-boundary-0.0000005-2-2",
    "rule_id": "term:cumulative-probability",
    "inputs": {
-    "probability": 2.5000003125000786e-07,
+    "probability": 2.5000003125000786e-7,
     "trial_count": 2
    },
    "status": "ok",
@@ -648,14 +832,23 @@
     "trials_for_90": "9210339",
     "trials_for_99": "18420677",
     "affordable_trials": "0",
-    "budget_cumulative_probability": "0.000000"
+    "budget_cumulative_probability": "0.000000",
+    "trials_variance": "15999992000000.25",
+    "trials_stddev": "3999999.00",
+    "successes_variance": "0.00",
+    "successes_stddev": "0.00",
+    "cost_variance": "0.00",
+    "cost_stddev": "0.00",
+    "cost_for_50": "0",
+    "cost_for_90": "0",
+    "cost_for_99": "0"
    }
   },
   {
    "id": "rounding-boundary-0.0000005-7-0",
    "rule_id": "term:cumulative-probability",
    "inputs": {
-    "probability": 7.142858673469861e-08,
+    "probability": 7.142858673469861e-8,
     "trial_count": 7
    },
    "status": "ok",
@@ -667,14 +860,23 @@
     "trials_for_90": "32236184",
     "trials_for_99": "64472367",
     "affordable_trials": "0",
-    "budget_cumulative_probability": "0.000000"
+    "budget_cumulative_probability": "0.000000",
+    "trials_variance": "195999902000004.08",
+    "trials_stddev": "13999996.50",
+    "successes_variance": "0.00",
+    "successes_stddev": "0.00",
+    "cost_variance": "0.00",
+    "cost_stddev": "0.00",
+    "cost_for_50": "0",
+    "cost_for_90": "0",
+    "cost_for_99": "0"
    }
   },
   {
    "id": "rounding-boundary-0.0000005-7-1",
    "rule_id": "term:cumulative-probability",
    "inputs": {
-    "probability": 7.142858673469862e-08,
+    "probability": 7.142858673469862e-8,
     "trial_count": 7
    },
    "status": "ok",
@@ -686,14 +888,23 @@
     "trials_for_90": "32236184",
     "trials_for_99": "64472367",
     "affordable_trials": "0",
-    "budget_cumulative_probability": "0.000000"
+    "budget_cumulative_probability": "0.000000",
+    "trials_variance": "195999902000003.96",
+    "trials_stddev": "13999996.50",
+    "successes_variance": "0.00",
+    "successes_stddev": "0.00",
+    "cost_variance": "0.00",
+    "cost_stddev": "0.00",
+    "cost_for_50": "0",
+    "cost_for_90": "0",
+    "cost_for_99": "0"
    }
   },
   {
    "id": "rounding-boundary-0.0000005-7-2",
    "rule_id": "term:cumulative-probability",
    "inputs": {
-    "probability": 7.142858673469863e-08,
+    "probability": 7.142858673469863e-8,
     "trial_count": 7
    },
    "status": "ok",
@@ -705,14 +916,23 @@
     "trials_for_90": "32236184",
     "trials_for_99": "64472367",
     "affordable_trials": "0",
-    "budget_cumulative_probability": "0.000000"
+    "budget_cumulative_probability": "0.000000",
+    "trials_variance": "195999902000003.92",
+    "trials_stddev": "13999996.50",
+    "successes_variance": "0.00",
+    "successes_stddev": "0.00",
+    "cost_variance": "0.00",
+    "cost_stddev": "0.00",
+    "cost_for_50": "0",
+    "cost_for_90": "0",
+    "cost_for_99": "0"
    }
   },
   {
    "id": "rounding-boundary-0.0000005-100-0",
    "rule_id": "term:cumulative-probability",
    "inputs": {
-    "probability": 5.00000123750041e-09,
+    "probability": 5.00000123750041e-9,
     "trial_count": 100
    },
    "status": "ok",
@@ -724,14 +944,23 @@
     "trials_for_90": "460516904",
     "trials_for_99": "921033807",
     "affordable_trials": "0",
-    "budget_cumulative_probability": "0.000000"
+    "budget_cumulative_probability": "0.000000",
+    "trials_variance": "39999980000000849.92",
+    "trials_stddev": "199999950.00",
+    "successes_variance": "0.00",
+    "successes_stddev": "0.00",
+    "cost_variance": "0.00",
+    "cost_stddev": "0.00",
+    "cost_for_50": "0",
+    "cost_for_90": "0",
+    "cost_for_99": "0"
    }
   },
   {
    "id": "rounding-boundary-0.0000005-100-1",
    "rule_id": "term:cumulative-probability",
    "inputs": {
-    "probability": 5.0000012375004106e-09,
+    "probability": 5.0000012375004106e-9,
     "trial_count": 100
    },
    "status": "ok",
@@ -743,14 +972,23 @@
     "trials_for_90": "460516904",
     "trials_for_99": "921033807",
     "affordable_trials": "0",
-    "budget_cumulative_probability": "0.000000"
+    "budget_cumulative_probability": "0.000000",
+    "trials_variance": "39999980000000829.44",
+    "trials_stddev": "199999950.00",
+    "successes_variance": "0.00",
+    "successes_stddev": "0.00",
+    "cost_variance": "0.00",
+    "cost_stddev": "0.00",
+    "cost_for_50": "0",
+    "cost_for_90": "0",
+    "cost_for_99": "0"
    }
   },
   {
    "id": "rounding-boundary-0.0000005-100-2",
    "rule_id": "term:cumulative-probability",
    "inputs": {
-    "probability": 5.000001237500411e-09,
+    "probability": 5.000001237500411e-9,
     "trial_count": 100
    },
    "status": "ok",
@@ -762,7 +1000,16 @@
     "trials_for_90": "460516904",
     "trials_for_99": "921033807",
     "affordable_trials": "0",
-    "budget_cumulative_probability": "0.000000"
+    "budget_cumulative_probability": "0.000000",
+    "trials_variance": "39999980000000814.08",
+    "trials_stddev": "199999950.00",
+    "successes_variance": "0.00",
+    "successes_stddev": "0.00",
+    "cost_variance": "0.00",
+    "cost_stddev": "0.00",
+    "cost_for_50": "0",
+    "cost_for_90": "0",
+    "cost_for_99": "0"
    }
   },
   {
@@ -781,7 +1028,16 @@
     "trials_for_90": "46051690347",
     "trials_for_99": "92103380694",
     "affordable_trials": "0",
-    "budget_cumulative_probability": "0.000000"
+    "budget_cumulative_probability": "0.000000",
+    "trials_variance": "399999800000008389918.72",
+    "trials_stddev": "19999995000.00",
+    "successes_variance": "0.00",
+    "successes_stddev": "0.00",
+    "cost_variance": "0.00",
+    "cost_stddev": "0.00",
+    "cost_for_50": "0",
+    "cost_for_90": "0",
+    "cost_for_99": "0"
    }
   },
   {
@@ -800,7 +1056,16 @@
     "trials_for_90": "46051690347",
     "trials_for_99": "92103380694",
     "affordable_trials": "0",
-    "budget_cumulative_probability": "0.000000"
+    "budget_cumulative_probability": "0.000000",
+    "trials_variance": "399999800000008306032.64",
+    "trials_stddev": "19999995000.00",
+    "successes_variance": "0.00",
+    "successes_stddev": "0.00",
+    "cost_variance": "0.00",
+    "cost_stddev": "0.00",
+    "cost_for_50": "0",
+    "cost_for_90": "0",
+    "cost_for_99": "0"
    }
   },
   {
@@ -819,7 +1084,16 @@
     "trials_for_90": "46051690347",
     "trials_for_99": "92103380694",
     "affordable_trials": "0",
-    "budget_cumulative_probability": "0.000000"
+    "budget_cumulative_probability": "0.000000",
+    "trials_variance": "399999800000008222146.56",
+    "trials_stddev": "19999995000.00",
+    "successes_variance": "0.00",
+    "successes_stddev": "0.00",
+    "cost_variance": "0.00",
+    "cost_stddev": "0.00",
+    "cost_for_50": "0",
+    "cost_for_90": "0",
+    "cost_for_99": "0"
    }
   },
   {
@@ -838,7 +1112,16 @@
     "trials_for_90": "35",
     "trials_for_99": "70",
     "affordable_trials": "0",
-    "budget_cumulative_probability": "0.000000"
+    "budget_cumulative_probability": "0.000000",
+    "trials_variance": "230.29",
+    "trials_stddev": "15.18",
+    "successes_variance": "0.12",
+    "successes_stddev": "0.35",
+    "cost_variance": "0.00",
+    "cost_stddev": "0.00",
+    "cost_for_50": "0",
+    "cost_for_90": "0",
+    "cost_for_99": "0"
    }
   },
   {
@@ -857,7 +1140,16 @@
     "trials_for_90": "35",
     "trials_for_99": "70",
     "affordable_trials": "0",
-    "budget_cumulative_probability": "0.000000"
+    "budget_cumulative_probability": "0.000000",
+    "trials_variance": "230.29",
+    "trials_stddev": "15.18",
+    "successes_variance": "0.12",
+    "successes_stddev": "0.35",
+    "cost_variance": "0.00",
+    "cost_stddev": "0.00",
+    "cost_for_50": "0",
+    "cost_for_90": "0",
+    "cost_for_99": "0"
    }
   },
   {
@@ -876,7 +1168,16 @@
     "trials_for_90": "35",
     "trials_for_99": "70",
     "affordable_trials": "0",
-    "budget_cumulative_probability": "0.000000"
+    "budget_cumulative_probability": "0.000000",
+    "trials_variance": "230.29",
+    "trials_stddev": "15.18",
+    "successes_variance": "0.12",
+    "successes_stddev": "0.35",
+    "cost_variance": "0.00",
+    "cost_stddev": "0.00",
+    "cost_for_50": "0",
+    "cost_for_90": "0",
+    "cost_for_99": "0"
    }
   },
   {
@@ -895,7 +1196,16 @@
     "trials_for_90": "123",
     "trials_for_99": "245",
     "affordable_trials": "0",
-    "budget_cumulative_probability": "0.000000"
+    "budget_cumulative_probability": "0.000000",
+    "trials_variance": "2822.00",
+    "trials_stddev": "53.12",
+    "successes_variance": "0.13",
+    "successes_stddev": "0.36",
+    "cost_variance": "0.00",
+    "cost_stddev": "0.00",
+    "cost_for_50": "0",
+    "cost_for_90": "0",
+    "cost_for_99": "0"
    }
   },
   {
@@ -914,7 +1224,16 @@
     "trials_for_90": "123",
     "trials_for_99": "245",
     "affordable_trials": "0",
-    "budget_cumulative_probability": "0.000000"
+    "budget_cumulative_probability": "0.000000",
+    "trials_variance": "2822.00",
+    "trials_stddev": "53.12",
+    "successes_variance": "0.13",
+    "successes_stddev": "0.36",
+    "cost_variance": "0.00",
+    "cost_stddev": "0.00",
+    "cost_for_50": "0",
+    "cost_for_90": "0",
+    "cost_for_99": "0"
    }
   },
   {
@@ -933,7 +1252,16 @@
     "trials_for_90": "123",
     "trials_for_99": "245",
     "affordable_trials": "0",
-    "budget_cumulative_probability": "0.000000"
+    "budget_cumulative_probability": "0.000000",
+    "trials_variance": "2822.00",
+    "trials_stddev": "53.12",
+    "successes_variance": "0.13",
+    "successes_stddev": "0.36",
+    "cost_variance": "0.00",
+    "cost_stddev": "0.00",
+    "cost_for_50": "0",
+    "cost_for_90": "0",
+    "cost_for_99": "0"
    }
   },
   {
@@ -952,7 +1280,16 @@
     "trials_for_90": "1748",
     "trials_for_99": "3495",
     "affordable_trials": "0",
-    "budget_cumulative_probability": "0.000000"
+    "budget_cumulative_probability": "0.000000",
+    "trials_variance": "575935.42",
+    "trials_stddev": "758.90",
+    "successes_variance": "0.13",
+    "successes_stddev": "0.36",
+    "cost_variance": "0.00",
+    "cost_stddev": "0.00",
+    "cost_for_50": "0",
+    "cost_for_90": "0",
+    "cost_for_99": "0"
    }
   },
   {
@@ -971,7 +1308,16 @@
     "trials_for_90": "1748",
     "trials_for_99": "3495",
     "affordable_trials": "0",
-    "budget_cumulative_probability": "0.000000"
+    "budget_cumulative_probability": "0.000000",
+    "trials_variance": "575935.42",
+    "trials_stddev": "758.90",
+    "successes_variance": "0.13",
+    "successes_stddev": "0.36",
+    "cost_variance": "0.00",
+    "cost_stddev": "0.00",
+    "cost_for_50": "0",
+    "cost_for_90": "0",
+    "cost_for_99": "0"
    }
   },
   {
@@ -990,14 +1336,23 @@
     "trials_for_90": "1748",
     "trials_for_99": "3495",
     "affordable_trials": "0",
-    "budget_cumulative_probability": "0.000000"
+    "budget_cumulative_probability": "0.000000",
+    "trials_variance": "575935.42",
+    "trials_stddev": "758.90",
+    "successes_variance": "0.13",
+    "successes_stddev": "0.36",
+    "cost_variance": "0.00",
+    "cost_stddev": "0.00",
+    "cost_for_50": "0",
+    "cost_for_90": "0",
+    "cost_for_99": "0"
    }
   },
   {
    "id": "rounding-boundary-0.1234565-10000-0",
    "rule_id": "term:cumulative-probability",
    "inputs": {
-    "probability": 1.3176807849631078e-05,
+    "probability": 0.000013176807849631078,
     "trial_count": 10000
    },
    "status": "ok",
@@ -1009,14 +1364,23 @@
     "trials_for_90": "174745",
     "trials_for_99": "349489",
     "affordable_trials": "0",
-    "budget_cumulative_probability": "0.000000"
+    "budget_cumulative_probability": "0.000000",
+    "trials_variance": "5759355036.93",
+    "trials_stddev": "75890.41",
+    "successes_variance": "0.13",
+    "successes_stddev": "0.36",
+    "cost_variance": "0.00",
+    "cost_stddev": "0.00",
+    "cost_for_50": "0",
+    "cost_for_90": "0",
+    "cost_for_99": "0"
    }
   },
   {
    "id": "rounding-boundary-0.1234565-10000-1",
    "rule_id": "term:cumulative-probability",
    "inputs": {
-    "probability": 1.317680784963108e-05,
+    "probability": 0.00001317680784963108,
     "trial_count": 10000
    },
    "status": "ok",
@@ -1028,14 +1392,23 @@
     "trials_for_90": "174745",
     "trials_for_99": "349489",
     "affordable_trials": "0",
-    "budget_cumulative_probability": "0.000000"
+    "budget_cumulative_probability": "0.000000",
+    "trials_variance": "5759355036.93",
+    "trials_stddev": "75890.41",
+    "successes_variance": "0.13",
+    "successes_stddev": "0.36",
+    "cost_variance": "0.00",
+    "cost_stddev": "0.00",
+    "cost_for_50": "0",
+    "cost_for_90": "0",
+    "cost_for_99": "0"
    }
   },
   {
    "id": "rounding-boundary-0.1234565-10000-2",
    "rule_id": "term:cumulative-probability",
    "inputs": {
-    "probability": 1.3176807849631082e-05,
+    "probability": 0.000013176807849631082,
     "trial_count": 10000
    },
    "status": "ok",
@@ -1047,7 +1420,16 @@
     "trials_for_90": "174745",
     "trials_for_99": "349489",
     "affordable_trials": "0",
-    "budget_cumulative_probability": "0.000000"
+    "budget_cumulative_probability": "0.000000",
+    "trials_variance": "5759355036.93",
+    "trials_stddev": "75890.41",
+    "successes_variance": "0.13",
+    "successes_stddev": "0.36",
+    "cost_variance": "0.00",
+    "cost_stddev": "0.00",
+    "cost_for_50": "0",
+    "cost_for_90": "0",
+    "cost_for_99": "0"
    }
   },
   {
@@ -1066,7 +1448,16 @@
     "trials_for_90": "7",
     "trials_for_99": "14",
     "affordable_trials": "0",
-    "budget_cumulative_probability": "0.000000"
+    "budget_cumulative_probability": "0.000000",
+    "trials_variance": "8.24",
+    "trials_stddev": "2.87",
+    "successes_variance": "0.41",
+    "successes_stddev": "0.64",
+    "cost_variance": "0.00",
+    "cost_stddev": "0.00",
+    "cost_for_50": "0",
+    "cost_for_90": "0",
+    "cost_for_99": "0"
    }
   },
   {
@@ -1085,7 +1476,16 @@
     "trials_for_90": "7",
     "trials_for_99": "14",
     "affordable_trials": "0",
-    "budget_cumulative_probability": "0.000000"
+    "budget_cumulative_probability": "0.000000",
+    "trials_variance": "8.24",
+    "trials_stddev": "2.87",
+    "successes_variance": "0.41",
+    "successes_stddev": "0.64",
+    "cost_variance": "0.00",
+    "cost_stddev": "0.00",
+    "cost_for_50": "0",
+    "cost_for_90": "0",
+    "cost_for_99": "0"
    }
   },
   {
@@ -1104,7 +1504,16 @@
     "trials_for_90": "7",
     "trials_for_99": "14",
     "affordable_trials": "0",
-    "budget_cumulative_probability": "0.000000"
+    "budget_cumulative_probability": "0.000000",
+    "trials_variance": "8.24",
+    "trials_stddev": "2.87",
+    "successes_variance": "0.41",
+    "successes_stddev": "0.64",
+    "cost_variance": "0.00",
+    "cost_stddev": "0.00",
+    "cost_for_50": "0",
+    "cost_for_90": "0",
+    "cost_for_99": "0"
    }
   },
   {
@@ -1123,7 +1532,16 @@
     "trials_for_90": "24",
     "trials_for_99": "47",
     "affordable_trials": "0",
-    "budget_cumulative_probability": "0.000000"
+    "budget_cumulative_probability": "0.000000",
+    "trials_variance": "101.90",
+    "trials_stddev": "10.09",
+    "successes_variance": "0.60",
+    "successes_stddev": "0.77",
+    "cost_variance": "0.00",
+    "cost_stddev": "0.00",
+    "cost_for_50": "0",
+    "cost_for_90": "0",
+    "cost_for_99": "0"
    }
   },
   {
@@ -1142,7 +1560,16 @@
     "trials_for_90": "24",
     "trials_for_99": "47",
     "affordable_trials": "0",
-    "budget_cumulative_probability": "0.000000"
+    "budget_cumulative_probability": "0.000000",
+    "trials_variance": "101.90",
+    "trials_stddev": "10.09",
+    "successes_variance": "0.60",
+    "successes_stddev": "0.77",
+    "cost_variance": "0.00",
+    "cost_stddev": "0.00",
+    "cost_for_50": "0",
+    "cost_for_90": "0",
+    "cost_for_99": "0"
    }
   },
   {
@@ -1161,7 +1588,16 @@
     "trials_for_90": "24",
     "trials_for_99": "47",
     "affordable_trials": "0",
-    "budget_cumulative_probability": "0.000000"
+    "budget_cumulative_probability": "0.000000",
+    "trials_variance": "101.90",
+    "trials_stddev": "10.09",
+    "successes_variance": "0.60",
+    "successes_stddev": "0.77",
+    "cost_variance": "0.00",
+    "cost_stddev": "0.00",
+    "cost_for_50": "0",
+    "cost_for_90": "0",
+    "cost_for_99": "0"
    }
   },
   {
@@ -1180,7 +1616,16 @@
     "trials_for_90": "333",
     "trials_for_99": "665",
     "affordable_trials": "0",
-    "budget_cumulative_probability": "0.000000"
+    "budget_cumulative_probability": "0.000000",
+    "trials_variance": "20813.67",
+    "trials_stddev": "144.27",
+    "successes_variance": "0.69",
+    "successes_stddev": "0.83",
+    "cost_variance": "0.00",
+    "cost_stddev": "0.00",
+    "cost_for_50": "0",
+    "cost_for_90": "0",
+    "cost_for_99": "0"
    }
   },
   {
@@ -1199,7 +1644,16 @@
     "trials_for_90": "333",
     "trials_for_99": "665",
     "affordable_trials": "0",
-    "budget_cumulative_probability": "0.000000"
+    "budget_cumulative_probability": "0.000000",
+    "trials_variance": "20813.67",
+    "trials_stddev": "144.27",
+    "successes_variance": "0.69",
+    "successes_stddev": "0.83",
+    "cost_variance": "0.00",
+    "cost_stddev": "0.00",
+    "cost_for_50": "0",
+    "cost_for_90": "0",
+    "cost_for_99": "0"
    }
   },
   {
@@ -1218,14 +1672,23 @@
     "trials_for_90": "333",
     "trials_for_99": "665",
     "affordable_trials": "0",
-    "budget_cumulative_probability": "0.000000"
+    "budget_cumulative_probability": "0.000000",
+    "trials_variance": "20813.67",
+    "trials_stddev": "144.27",
+    "successes_variance": "0.69",
+    "successes_stddev": "0.83",
+    "cost_variance": "0.00",
+    "cost_stddev": "0.00",
+    "cost_for_50": "0",
+    "cost_for_90": "0",
+    "cost_for_99": "0"
    }
   },
   {
    "id": "rounding-boundary-0.4999995-10000-0",
    "rule_id": "term:cumulative-probability",
    "inputs": {
-    "probability": 6.93122158534093e-05,
+    "probability": 0.0000693122158534093,
     "trial_count": 10000
    },
    "status": "ok",
@@ -1237,14 +1700,23 @@
     "trials_for_90": "33220",
     "trials_for_99": "66439",
     "affordable_trials": "0",
-    "budget_cumulative_probability": "0.000000"
+    "budget_cumulative_probability": "0.000000",
+    "trials_variance": "208137498.57",
+    "trials_stddev": "14426.97",
+    "successes_variance": "0.69",
+    "successes_stddev": "0.83",
+    "cost_variance": "0.00",
+    "cost_stddev": "0.00",
+    "cost_for_50": "0",
+    "cost_for_90": "0",
+    "cost_for_99": "0"
    }
   },
   {
    "id": "rounding-boundary-0.4999995-10000-1",
    "rule_id": "term:cumulative-probability",
    "inputs": {
-    "probability": 6.931221585340931e-05,
+    "probability": 0.00006931221585340931,
     "trial_count": 10000
    },
    "status": "ok",
@@ -1256,14 +1728,23 @@
     "trials_for_90": "33220",
     "trials_for_99": "66439",
     "affordable_trials": "0",
-    "budget_cumulative_probability": "0.000000"
+    "budget_cumulative_probability": "0.000000",
+    "trials_variance": "208137498.57",
+    "trials_stddev": "14426.97",
+    "successes_variance": "0.69",
+    "successes_stddev": "0.83",
+    "cost_variance": "0.00",
+    "cost_stddev": "0.00",
+    "cost_for_50": "0",
+    "cost_for_90": "0",
+    "cost_for_99": "0"
    }
   },
   {
    "id": "rounding-boundary-0.4999995-10000-2",
    "rule_id": "term:cumulative-probability",
    "inputs": {
-    "probability": 6.931221585340933e-05,
+    "probability": 0.00006931221585340933,
     "trial_count": 10000
    },
    "status": "ok",
@@ -1275,7 +1756,16 @@
     "trials_for_90": "33220",
     "trials_for_99": "66439",
     "affordable_trials": "0",
-    "budget_cumulative_probability": "0.000000"
+    "budget_cumulative_probability": "0.000000",
+    "trials_variance": "208137498.57",
+    "trials_stddev": "14426.97",
+    "successes_variance": "0.69",
+    "successes_stddev": "0.83",
+    "cost_variance": "0.00",
+    "cost_stddev": "0.00",
+    "cost_for_50": "0",
+    "cost_for_90": "0",
+    "cost_for_99": "0"
    }
   },
   {
@@ -1294,7 +1784,16 @@
     "trials_for_90": "1",
     "trials_for_99": "1",
     "affordable_trials": "0",
-    "budget_cumulative_probability": "0.000000"
+    "budget_cumulative_probability": "0.000000",
+    "trials_variance": "0.00",
+    "trials_stddev": "0.04",
+    "successes_variance": "0.00",
+    "successes_stddev": "0.05",
+    "cost_variance": "0.00",
+    "cost_stddev": "0.00",
+    "cost_for_50": "0",
+    "cost_for_90": "0",
+    "cost_for_99": "0"
    }
   },
   {
@@ -1313,7 +1812,16 @@
     "trials_for_90": "1",
     "trials_for_99": "1",
     "affordable_trials": "0",
-    "budget_cumulative_probability": "0.000000"
+    "budget_cumulative_probability": "0.000000",
+    "trials_variance": "0.00",
+    "trials_stddev": "0.04",
+    "successes_variance": "0.00",
+    "successes_stddev": "0.05",
+    "cost_variance": "0.00",
+    "cost_stddev": "0.00",
+    "cost_for_50": "0",
+    "cost_for_90": "0",
+    "cost_for_99": "0"
    }
   },
   {
@@ -1332,7 +1840,16 @@
     "trials_for_90": "1",
     "trials_for_99": "1",
     "affordable_trials": "0",
-    "budget_cumulative_probability": "0.000000"
+    "budget_cumulative_probability": "0.000000",
+    "trials_variance": "0.00",
+    "trials_stddev": "0.04",
+    "successes_variance": "0.00",
+    "successes_stddev": "0.05",
+    "cost_variance": "0.00",
+    "cost_stddev": "0.00",
+    "cost_for_50": "0",
+    "cost_for_90": "0",
+    "cost_for_99": "0"
    }
   },
   {
@@ -1351,7 +1868,16 @@
     "trials_for_90": "2",
     "trials_for_99": "3",
     "affordable_trials": "0",
-    "budget_cumulative_probability": "0.000000"
+    "budget_cumulative_probability": "0.000000",
+    "trials_variance": "0.20",
+    "trials_stddev": "0.45",
+    "successes_variance": "0.88",
+    "successes_stddev": "0.94",
+    "cost_variance": "0.00",
+    "cost_stddev": "0.00",
+    "cost_for_50": "0",
+    "cost_for_90": "0",
+    "cost_for_99": "0"
    }
   },
   {
@@ -1370,7 +1896,16 @@
     "trials_for_90": "2",
     "trials_for_99": "3",
     "affordable_trials": "0",
-    "budget_cumulative_probability": "0.000000"
+    "budget_cumulative_probability": "0.000000",
+    "trials_variance": "0.20",
+    "trials_stddev": "0.45",
+    "successes_variance": "0.88",
+    "successes_stddev": "0.94",
+    "cost_variance": "0.00",
+    "cost_stddev": "0.00",
+    "cost_for_50": "0",
+    "cost_for_90": "0",
+    "cost_for_99": "0"
    }
   },
   {
@@ -1389,7 +1924,16 @@
     "trials_for_90": "2",
     "trials_for_99": "3",
     "affordable_trials": "0",
-    "budget_cumulative_probability": "0.000000"
+    "budget_cumulative_probability": "0.000000",
+    "trials_variance": "0.20",
+    "trials_stddev": "0.45",
+    "successes_variance": "0.88",
+    "successes_stddev": "0.94",
+    "cost_variance": "0.00",
+    "cost_stddev": "0.00",
+    "cost_for_50": "0",
+    "cost_for_90": "0",
+    "cost_for_99": "0"
    }
   },
   {
@@ -1408,7 +1952,16 @@
     "trials_for_90": "18",
     "trials_for_99": "35",
     "affordable_trials": "0",
-    "budget_cumulative_probability": "0.000000"
+    "budget_cumulative_probability": "0.000000",
+    "trials_variance": "55.53",
+    "trials_stddev": "7.45",
+    "successes_variance": "10.97",
+    "successes_stddev": "3.31",
+    "cost_variance": "0.00",
+    "cost_stddev": "0.00",
+    "cost_for_50": "0",
+    "cost_for_90": "0",
+    "cost_for_99": "0"
    }
   },
   {
@@ -1427,7 +1980,16 @@
     "trials_for_90": "18",
     "trials_for_99": "35",
     "affordable_trials": "0",
-    "budget_cumulative_probability": "0.000000"
+    "budget_cumulative_probability": "0.000000",
+    "trials_variance": "55.53",
+    "trials_stddev": "7.45",
+    "successes_variance": "10.97",
+    "successes_stddev": "3.31",
+    "cost_variance": "0.00",
+    "cost_stddev": "0.00",
+    "cost_for_50": "0",
+    "cost_for_90": "0",
+    "cost_for_99": "0"
    }
   },
   {
@@ -1446,7 +2008,16 @@
     "trials_for_90": "18",
     "trials_for_99": "35",
     "affordable_trials": "0",
-    "budget_cumulative_probability": "0.000000"
+    "budget_cumulative_probability": "0.000000",
+    "trials_variance": "55.53",
+    "trials_stddev": "7.45",
+    "successes_variance": "10.97",
+    "successes_stddev": "3.31",
+    "cost_variance": "0.00",
+    "cost_stddev": "0.00",
+    "cost_for_50": "0",
+    "cost_for_90": "0",
+    "cost_for_99": "0"
    }
   },
   {
@@ -1465,7 +2036,16 @@
     "trials_for_90": "1718",
     "trials_for_99": "3435",
     "affordable_trials": "0",
-    "budget_cumulative_probability": "0.000000"
+    "budget_cumulative_probability": "0.000000",
+    "trials_variance": "556082.77",
+    "trials_stddev": "745.71",
+    "successes_variance": "13.38",
+    "successes_stddev": "3.66",
+    "cost_variance": "0.00",
+    "cost_stddev": "0.00",
+    "cost_for_50": "0",
+    "cost_for_90": "0",
+    "cost_for_99": "0"
    }
   },
   {
@@ -1484,7 +2064,16 @@
     "trials_for_90": "1718",
     "trials_for_99": "3435",
     "affordable_trials": "0",
-    "budget_cumulative_probability": "0.000000"
+    "budget_cumulative_probability": "0.000000",
+    "trials_variance": "556082.77",
+    "trials_stddev": "745.71",
+    "successes_variance": "13.38",
+    "successes_stddev": "3.66",
+    "cost_variance": "0.00",
+    "cost_stddev": "0.00",
+    "cost_for_50": "0",
+    "cost_for_90": "0",
+    "cost_for_99": "0"
    }
   },
   {
@@ -1503,7 +2092,16 @@
     "trials_for_90": "1718",
     "trials_for_99": "3435",
     "affordable_trials": "0",
-    "budget_cumulative_probability": "0.000000"
+    "budget_cumulative_probability": "0.000000",
+    "trials_variance": "556082.77",
+    "trials_stddev": "745.71",
+    "successes_variance": "13.38",
+    "successes_stddev": "3.66",
+    "cost_variance": "0.00",
+    "cost_stddev": "0.00",
+    "cost_for_50": "0",
+    "cost_for_90": "0",
+    "cost_for_99": "0"
    }
   },
   {
@@ -1518,13 +2116,13 @@
     "experience": "95000000000",
     "seed_cost": "5700000000",
     "materials": {
-     "経験の聖水": "1900",
-     "ルイナ・ラピス": "900"
+     "ルイナ・ラピス": "900",
+     "経験の聖水": "1900"
     },
     "shortage_seed": "5700000000",
     "shortage_materials": {
-     "経験の聖水": "1900",
-     "ルイナ・ラピス": "900"
+     "ルイナ・ラピス": "900",
+     "経験の聖水": "1900"
     }
    }
   },
@@ -1540,15 +2138,15 @@
     "experience": "5000000000",
     "seed_cost": "300000000",
     "materials": {
-     "経験の聖水": "100",
+     "エオニス・ラピス": "1",
      "ルイナ・ラピス": "60",
-     "エオニス・ラピス": "1"
+     "経験の聖水": "100"
     },
     "shortage_seed": "300000000",
     "shortage_materials": {
-     "経験の聖水": "100",
+     "エオニス・ラピス": "1",
      "ルイナ・ラピス": "60",
-     "エオニス・ラピス": "1"
+     "経験の聖水": "100"
     }
    }
   },
@@ -1564,13 +2162,13 @@
     "experience": "95000000000",
     "seed_cost": "5700000000",
     "materials": {
-     "経験の聖水": "2375",
-     "ルイナ・ジェマ": "475"
+     "ルイナ・ジェマ": "475",
+     "経験の聖水": "2375"
     },
     "shortage_seed": "5700000000",
     "shortage_materials": {
-     "経験の聖水": "2375",
-     "ルイナ・ジェマ": "475"
+     "ルイナ・ジェマ": "475",
+     "経験の聖水": "2375"
     }
    }
   },
@@ -1586,15 +2184,15 @@
     "experience": "5000000000",
     "seed_cost": "300000000",
     "materials": {
-     "経験の聖水": "125",
+     "エオニス・ラピス": "3",
      "ルイナ・ジェマ": "25",
-     "エオニス・ラピス": "3"
+     "経験の聖水": "125"
     },
     "shortage_seed": "300000000",
     "shortage_materials": {
-     "経験の聖水": "125",
+     "エオニス・ラピス": "3",
      "ルイナ・ジェマ": "25",
-     "エオニス・ラピス": "3"
+     "経験の聖水": "125"
     }
    }
   },
@@ -1610,13 +2208,13 @@
     "experience": "95000000000",
     "seed_cost": "5700000000",
     "materials": {
-     "経験の聖水": "3325",
-     "ジェネロ・ジェマ": "570"
+     "ジェネロ・ジェマ": "570",
+     "経験の聖水": "3325"
     },
     "shortage_seed": "5700000000",
     "shortage_materials": {
-     "経験の聖水": "3325",
-     "ジェネロ・ジェマ": "570"
+     "ジェネロ・ジェマ": "570",
+     "経験の聖水": "3325"
     }
    }
   },
@@ -1632,15 +2230,15 @@
     "experience": "5000000000",
     "seed_cost": "300000000",
     "materials": {
-     "経験の聖水": "175",
+     "エオニス・ラピス": "3",
      "ジェネロ・ジェマ": "30",
-     "エオニス・ラピス": "3"
+     "経験の聖水": "175"
     },
     "shortage_seed": "300000000",
     "shortage_materials": {
-     "経験の聖水": "175",
+     "エオニス・ラピス": "3",
      "ジェネロ・ジェマ": "30",
-     "エオニス・ラピス": "3"
+     "経験の聖水": "175"
     }
    }
   },
@@ -1656,13 +2254,13 @@
     "experience": "190000000000",
     "seed_cost": "11400000000",
     "materials": {
-     "経験の聖水": "5200",
-     "ジェネロ・ジェマ": "570"
+     "ジェネロ・ジェマ": "570",
+     "経験の聖水": "5200"
     },
     "shortage_seed": "11400000000",
     "shortage_materials": {
-     "経験の聖水": "5200",
-     "ジェネロ・ジェマ": "570"
+     "ジェネロ・ジェマ": "570",
+     "経験の聖水": "5200"
     }
    }
   },
@@ -1678,15 +2276,15 @@
     "experience": "10000000000",
     "seed_cost": "600000000",
     "materials": {
-     "経験の聖水": "300",
+     "エオニス・ラピス": "3",
      "ジェネロ・ジェマ": "30",
-     "エオニス・ラピス": "3"
+     "経験の聖水": "300"
     },
     "shortage_seed": "600000000",
     "shortage_materials": {
-     "経験の聖水": "300",
+     "エオニス・ラピス": "3",
      "ジェネロ・ジェマ": "30",
-     "エオニス・ラピス": "3"
+     "経験の聖水": "300"
     }
    }
   },
@@ -1702,15 +2300,15 @@
     "experience": "90000000000",
     "seed_cost": "9000000000",
     "materials": {
-     "経験の聖水": "4500",
      "ジェネロ・ジェマ": "360",
-     "レイティアの枯れた花": "360"
+     "レイティアの枯れた花": "360",
+     "経験の聖水": "4500"
     },
     "shortage_seed": "9000000000",
     "shortage_materials": {
-     "経験の聖水": "4500",
      "ジェネロ・ジェマ": "360",
-     "レイティアの枯れた花": "360"
+     "レイティアの枯れた花": "360",
+     "経験の聖水": "4500"
     }
    }
   },
@@ -1726,18 +2324,18 @@
     "experience": "10000000000",
     "seed_cost": "1000000000",
     "materials": {
-     "経験の聖水": "500",
-     "ジェネロ・ジェマ": "40",
      "エオニス・ラピス": "5",
+     "ジェネロ・ジェマ": "40",
      "レイティアの枯れた花": "40",
+     "経験の聖水": "500",
      "設計者の指輪": "1"
     },
     "shortage_seed": "1000000000",
     "shortage_materials": {
-     "経験の聖水": "500",
-     "ジェネロ・ジェマ": "40",
      "エオニス・ラピス": "5",
+     "ジェネロ・ジェマ": "40",
      "レイティアの枯れた花": "40",
+     "経験の聖水": "500",
      "設計者の指輪": "1"
     }
    }
@@ -1754,15 +2352,15 @@
     "experience": "90000000000",
     "seed_cost": "9000000000",
     "materials": {
-     "経験の聖水": "4500",
      "ジェネロ・ジェマ": "360",
-     "レイティアの枯れた花": "360"
+     "レイティアの枯れた花": "360",
+     "経験の聖水": "4500"
     },
     "shortage_seed": "9000000000",
     "shortage_materials": {
-     "経験の聖水": "4500",
      "ジェネロ・ジェマ": "360",
-     "レイティアの枯れた花": "360"
+     "レイティアの枯れた花": "360",
+     "経験の聖水": "4500"
     }
    }
   },
@@ -1778,22 +2376,22 @@
     "experience": "690000000000",
     "seed_cost": "49000000000",
     "materials": {
-     "経験の聖水": "23000",
-     "ルイナ・ラピス": "960",
      "エオニス・ラピス": "15",
-     "ルイナ・ジェマ": "500",
      "ジェネロ・ジェマ": "1960",
+     "ルイナ・ジェマ": "500",
+     "ルイナ・ラピス": "960",
      "レイティアの枯れた花": "760",
+     "経験の聖水": "23000",
      "設計者の指輪": "1"
     },
     "shortage_seed": "49000000000",
     "shortage_materials": {
-     "経験の聖水": "23000",
-     "ルイナ・ラピス": "960",
      "エオニス・ラピス": "15",
-     "ルイナ・ジェマ": "500",
      "ジェネロ・ジェマ": "1960",
+     "ルイナ・ジェマ": "500",
+     "ルイナ・ラピス": "960",
      "レイティアの枯れた花": "760",
+     "経験の聖水": "23000",
      "設計者の指輪": "1"
     }
    }
@@ -1812,7 +2410,17 @@
     "expected_stones": "10000.00",
     "shortage_seed": "93000000000",
     "stage_count": "1",
-    "next_stage_probability_percent": "0.0100"
+    "next_stage_probability_percent": "0.0100",
+    "trials_variance": "99990000.00",
+    "trials_stddev": "9999.50",
+    "cost_variance": "8648135099999999995412.48",
+    "cost_stddev": "92995349883.74",
+    "cost_for_50": "64467600000",
+    "cost_for_90": "214132500000",
+    "cost_for_99": "428265000000",
+    "trials_for_50": "6932",
+    "trials_for_90": "23025",
+    "trials_for_99": "46050"
    }
   },
   {
@@ -1829,7 +2437,17 @@
     "expected_stones": "22222.22",
     "shortage_seed": "111944444444",
     "stage_count": "1",
-    "next_stage_probability_percent": "0.0090"
+    "next_stage_probability_percent": "0.0090",
+    "trials_variance": "123445679.01",
+    "trials_stddev": "11110.61",
+    "cost_variance": "12530430801697529292390.40",
+    "cost_stddev": "111939406831.10",
+    "cost_for_50": "77597650000",
+    "cost_for_90": "257758800000",
+    "cost_for_99": "515507525000",
+    "trials_for_50": "7702",
+    "trials_for_90": "25584",
+    "trials_for_99": "51167"
    }
   },
   {
@@ -1846,7 +2464,17 @@
     "expected_stones": "37500.00",
     "shortage_seed": "135625000000",
     "stage_count": "1",
-    "next_stage_probability_percent": "0.0080"
+    "next_stage_probability_percent": "0.0080",
+    "trials_variance": "156237500.00",
+    "trials_stddev": "12499.50",
+    "cost_variance": "18392669093749997332070.40",
+    "cost_stddev": "135619574891.50",
+    "cost_for_50": "94004400000",
+    "cost_for_90": "312284700000",
+    "cost_for_99": "624558550000",
+    "trials_for_50": "8664",
+    "trials_for_90": "28782",
+    "trials_for_99": "57563"
    }
   },
   {
@@ -1863,7 +2491,17 @@
     "expected_stones": "69722.22",
     "shortage_seed": "340569444444",
     "stage_count": "3",
-    "next_stage_probability_percent": "0.0100"
+    "next_stage_probability_percent": "0.0100",
+    "trials_variance": "379673179.01",
+    "trials_stddev": "19485.20",
+    "cost_variance": "39571234995447522593341.44",
+    "cost_stddev": "198925199498.32",
+    "cost_for_50": "299290903707",
+    "cost_for_90": "600342978350",
+    "cost_for_99": "963365871798",
+    "trials_for_50": "29918",
+    "trials_for_90": "59711",
+    "trials_for_99": "94606"
    }
   },
   {
@@ -1882,7 +2520,16 @@
     "trials_for_90": "4",
     "trials_for_99": "7",
     "affordable_trials": "0",
-    "budget_cumulative_probability": "0.000000"
+    "budget_cumulative_probability": "0.000000",
+    "trials_variance": "2.00",
+    "trials_stddev": "1.41",
+    "successes_variance": "1.75",
+    "successes_stddev": "1.32",
+    "cost_variance": "0.00",
+    "cost_stddev": "0.00",
+    "cost_for_50": "0",
+    "cost_for_90": "0",
+    "cost_for_99": "0"
    }
   },
   {
@@ -1901,14 +2548,23 @@
     "trials_for_90": "4",
     "trials_for_99": "7",
     "affordable_trials": "0",
-    "budget_cumulative_probability": "0.000000"
+    "budget_cumulative_probability": "0.000000",
+    "trials_variance": "2.00",
+    "trials_stddev": "1.41",
+    "successes_variance": "0.25",
+    "successes_stddev": "0.50",
+    "cost_variance": "0.00",
+    "cost_stddev": "0.00",
+    "cost_for_50": "0",
+    "cost_for_90": "0",
+    "cost_for_99": "0"
    }
   },
   {
    "id": "rounding-tie-or-extreme-2",
    "rule_id": "term:cumulative-probability",
    "inputs": {
-    "probability": 5e-07,
+    "probability": 5e-7,
     "trial_count": 1
    },
    "status": "ok",
@@ -1920,14 +2576,23 @@
     "trials_for_90": "4605170",
     "trials_for_99": "9210339",
     "affordable_trials": "0",
-    "budget_cumulative_probability": "0.000000"
+    "budget_cumulative_probability": "0.000000",
+    "trials_variance": "3999998000000.00",
+    "trials_stddev": "1999999.50",
+    "successes_variance": "0.00",
+    "successes_stddev": "0.00",
+    "cost_variance": "0.00",
+    "cost_stddev": "0.00",
+    "cost_for_50": "0",
+    "cost_for_90": "0",
+    "cost_for_99": "0"
    }
   },
   {
    "id": "rounding-tie-or-extreme-3",
    "rule_id": "term:cumulative-probability",
    "inputs": {
-    "probability": 1.5e-06,
+    "probability": 0.0000015,
     "trial_count": 1
    },
    "status": "ok",
@@ -1939,7 +2604,16 @@
     "trials_for_90": "1535056",
     "trials_for_99": "3070112",
     "affordable_trials": "0",
-    "budget_cumulative_probability": "0.000000"
+    "budget_cumulative_probability": "0.000000",
+    "trials_variance": "444443777777.78",
+    "trials_stddev": "666666.17",
+    "successes_variance": "0.00",
+    "successes_stddev": "0.00",
+    "cost_variance": "0.00",
+    "cost_stddev": "0.00",
+    "cost_for_50": "0",
+    "cost_for_90": "0",
+    "cost_for_99": "0"
    }
   },
   {
@@ -1958,7 +2632,24 @@
     "trials_for_90": "460517018598809136799999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999",
     "trials_for_99": "921034037197618273599999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999998",
     "affordable_trials": "0",
-    "budget_cumulative_probability": "0.000000"
+    "budget_cumulative_probability": "0.000000",
+    "trials_variance": {
+     "kind": "infinity"
+    },
+    "trials_stddev": {
+     "kind": "infinity"
+    },
+    "successes_variance": "0.00",
+    "successes_stddev": "0.00",
+    "cost_variance": {
+     "kind": "infinity"
+    },
+    "cost_stddev": {
+     "kind": "infinity"
+    },
+    "cost_for_50": "0",
+    "cost_for_90": "0",
+    "cost_for_99": "0"
    }
   },
   {
@@ -1977,7 +2668,16 @@
     "trials_for_90": "230258509299404568399",
     "trials_for_99": "460517018598809136798",
     "affordable_trials": "0",
-    "budget_cumulative_probability": "0.000000"
+    "budget_cumulative_probability": "0.000000",
+    "trials_variance": "10000000000000000448857126780759167855493.12",
+    "trials_stddev": "100000000000000000000.00",
+    "successes_variance": "0.00",
+    "successes_stddev": "0.01",
+    "cost_variance": "0.00",
+    "cost_stddev": "0.00",
+    "cost_for_50": "0",
+    "cost_for_90": "0",
+    "cost_for_99": "0"
    }
   },
   {
@@ -1996,7 +2696,16 @@
     "trials_for_90": "1",
     "trials_for_99": "1",
     "affordable_trials": "0",
-    "budget_cumulative_probability": "0.000000"
+    "budget_cumulative_probability": "0.000000",
+    "trials_variance": "0.00",
+    "trials_stddev": "0.00",
+    "successes_variance": "1.00",
+    "successes_stddev": "1.00",
+    "cost_variance": "0.00",
+    "cost_stddev": "0.00",
+    "cost_for_50": "0",
+    "cost_for_90": "0",
+    "cost_for_99": "0"
    }
   },
   {
@@ -2015,7 +2724,16 @@
     "trials_for_90": "41479675097265141704875",
     "trials_for_99": "82959350194530283409749",
     "affordable_trials": "0",
-    "budget_cumulative_probability": "0.000000"
+    "budget_cumulative_probability": "0.000000",
+    "trials_variance": "324518391399156742883033861437013794069309030.40",
+    "trials_stddev": "18014394005881983504220.16",
+    "successes_variance": "0.00",
+    "successes_stddev": "0.00",
+    "cost_variance": "0.00",
+    "cost_stddev": "0.00",
+    "cost_for_50": "0",
+    "cost_for_90": "0",
+    "cost_for_99": "0"
    }
   },
   {
@@ -2034,7 +2752,16 @@
     "trials_for_90": "41479675097265134232562",
     "trials_for_99": "82959350194530268465124",
     "affordable_trials": "0",
-    "budget_cumulative_probability": "0.000000"
+    "budget_cumulative_probability": "0.000000",
+    "trials_variance": "324518391399156540058937824920309554596796170.24",
+    "trials_stddev": "18014394005881978135511.04",
+    "successes_variance": "0.00",
+    "successes_stddev": "0.00",
+    "cost_variance": "0.00",
+    "cost_stddev": "0.00",
+    "cost_for_50": "0",
+    "cost_for_90": "0",
+    "cost_for_99": "0"
    }
   },
   {
@@ -2053,7 +2780,16 @@
     "trials_for_90": "41479675097265126760250",
     "trials_for_99": "82959350194530253520500",
     "affordable_trials": "0",
-    "budget_cumulative_probability": "0.000000"
+    "budget_cumulative_probability": "0.000000",
+    "trials_variance": "324518391399156438646889806661957434860539740.16",
+    "trials_stddev": "18014394005881975451156.48",
+    "successes_variance": "0.00",
+    "successes_stddev": "0.00",
+    "cost_variance": "0.00",
+    "cost_stddev": "0.00",
+    "cost_for_50": "0",
+    "cost_for_90": "0",
+    "cost_for_99": "0"
    }
   },
   {
@@ -2072,7 +2808,16 @@
     "trials_for_90": "157395526500092337",
     "trials_for_99": "314791053000184674",
     "affordable_trials": "0",
-    "budget_cumulative_probability": "0.000000"
+    "budget_cumulative_probability": "0.000000",
+    "trials_variance": "4672543916541982366019755653820579.84",
+    "trials_stddev": "68356008635247144.96",
+    "successes_variance": "0.13",
+    "successes_stddev": "0.36",
+    "cost_variance": "0.00",
+    "cost_stddev": "0.00",
+    "cost_for_50": "0",
+    "cost_for_90": "0",
+    "cost_for_99": "0"
    }
   },
   {
@@ -2091,7 +2836,16 @@
     "trials_for_90": "157395526500092305",
     "trials_for_99": "314791053000184609",
     "affordable_trials": "0",
-    "budget_cumulative_probability": "0.000000"
+    "budget_cumulative_probability": "0.000000",
+    "trials_variance": "4672543916541980152410466808674385.92",
+    "trials_stddev": "68356008635247124.48",
+    "successes_variance": "0.13",
+    "successes_stddev": "0.36",
+    "cost_variance": "0.00",
+    "cost_stddev": "0.00",
+    "cost_for_50": "0",
+    "cost_for_90": "0",
+    "cost_for_99": "0"
    }
   },
   {
@@ -2110,7 +2864,16 @@
     "trials_for_90": "157395526500092273",
     "trials_for_99": "314791053000184545",
     "affordable_trials": "0",
-    "budget_cumulative_probability": "0.000000"
+    "budget_cumulative_probability": "0.000000",
+    "trials_variance": "4672543916541978676670940911910256.64",
+    "trials_stddev": "68356008635247124.48",
+    "successes_variance": "0.13",
+    "successes_stddev": "0.36",
+    "cost_variance": "0.00",
+    "cost_stddev": "0.00",
+    "cost_for_50": "0",
+    "cost_for_90": "0",
+    "cost_for_99": "0"
    }
   },
   {
@@ -2129,7 +2892,16 @@
     "trials_for_90": "29921311427878642",
     "trials_for_99": "59842622855757284",
     "affordable_trials": "0",
-    "budget_cumulative_probability": "0.000000"
+    "budget_cumulative_probability": "0.000000",
+    "trials_variance": "168861200066200096706724057936035.84",
+    "trials_stddev": "12994660444436403.20",
+    "successes_variance": "0.69",
+    "successes_stddev": "0.83",
+    "cost_variance": "0.00",
+    "cost_stddev": "0.00",
+    "cost_for_50": "0",
+    "cost_for_90": "0",
+    "cost_for_99": "0"
    }
   },
   {
@@ -2148,7 +2920,16 @@
     "trials_for_90": "29921311427878638",
     "trials_for_99": "59842622855757276",
     "affordable_trials": "0",
-    "budget_cumulative_probability": "0.000000"
+    "budget_cumulative_probability": "0.000000",
+    "trials_variance": "168861200066200027531433781525217.28",
+    "trials_stddev": "12994660444436400.64",
+    "successes_variance": "0.69",
+    "successes_stddev": "0.83",
+    "cost_variance": "0.00",
+    "cost_stddev": "0.00",
+    "cost_for_50": "0",
+    "cost_for_90": "0",
+    "cost_for_99": "0"
    }
   },
   {
@@ -2167,7 +2948,16 @@
     "trials_for_90": "29921311427878634",
     "trials_for_99": "59842622855757268",
     "affordable_trials": "0",
-    "budget_cumulative_probability": "0.000000"
+    "budget_cumulative_probability": "0.000000",
+    "trials_variance": "168861200066200004473003689388277.76",
+    "trials_stddev": "12994660444436400.64",
+    "successes_variance": "0.69",
+    "successes_stddev": "0.83",
+    "cost_variance": "0.00",
+    "cost_stddev": "0.00",
+    "cost_for_50": "0",
+    "cost_for_90": "0",
+    "cost_for_99": "0"
    }
   },
   {
@@ -2186,7 +2976,16 @@
     "trials_for_90": "1546590040365317",
     "trials_for_99": "3093180080730633",
     "affordable_trials": "0",
-    "budget_cumulative_probability": "0.000000"
+    "budget_cumulative_probability": "0.000000",
+    "trials_variance": "451148004566493366333020873687.04",
+    "trials_stddev": "671675520297184.40",
+    "successes_variance": "13.41",
+    "successes_stddev": "3.66",
+    "cost_variance": "0.00",
+    "cost_stddev": "0.00",
+    "cost_for_50": "0",
+    "cost_for_90": "0",
+    "cost_for_99": "0"
    }
   },
   {
@@ -2205,7 +3004,16 @@
     "trials_for_90": "1546590040365317",
     "trials_for_99": "3093180080730633",
     "affordable_trials": "0",
-    "budget_cumulative_probability": "0.000000"
+    "budget_cumulative_probability": "0.000000",
+    "trials_variance": "451148004566493186189035778867.20",
+    "trials_stddev": "671675520297184.24",
+    "successes_variance": "13.41",
+    "successes_stddev": "3.66",
+    "cost_variance": "0.00",
+    "cost_stddev": "0.00",
+    "cost_for_50": "0",
+    "cost_for_90": "0",
+    "cost_for_99": "0"
    }
   },
   {
@@ -2224,7 +3032,16 @@
     "trials_for_90": "1546590040365316",
     "trials_for_99": "3093180080730632",
     "affordable_trials": "0",
-    "budget_cumulative_probability": "0.000000"
+    "budget_cumulative_probability": "0.000000",
+    "trials_variance": "451148004566493096117043231457.28",
+    "trials_stddev": "671675520297184.16",
+    "successes_variance": "13.41",
+    "successes_stddev": "3.66",
+    "cost_variance": "0.00",
+    "cost_stddev": "0.00",
+    "cost_for_50": "0",
+    "cost_for_90": "0",
+    "cost_for_99": "0"
    }
   },
   {
@@ -2242,7 +3059,17 @@
     "expected_souls": "0.00",
     "shortage_seed": "439166667",
     "stage_count": "3",
-    "next_stage_probability_percent": "100.0000"
+    "next_stage_probability_percent": "100.0000",
+    "trials_variance": "1.42",
+    "trials_stddev": "1.19",
+    "cost_variance": "20049027777777776.64",
+    "cost_stddev": "141594589.51",
+    "cost_for_50": "441000000",
+    "cost_for_90": "573000000",
+    "cost_for_99": "936000000",
+    "trials_for_50": "4",
+    "trials_for_90": "5",
+    "trials_for_99": "8"
    }
   },
   {
@@ -2260,7 +3087,17 @@
     "expected_souls": "600.00",
     "shortage_seed": "91078732800",
     "stage_count": "1",
-    "next_stage_probability_percent": "0.5000"
+    "next_stage_probability_percent": "0.5000",
+    "trials_variance": "39800.00",
+    "trials_stddev": "199.50",
+    "cost_variance": "8253858890611526111068.16",
+    "cost_stddev": "90850750633.18",
+    "cost_for_50": "63299719296",
+    "cost_for_90": "209481085440",
+    "cost_for_99": "418506777216",
+    "trials_for_50": "139",
+    "trials_for_90": "460",
+    "trials_for_99": "919"
    }
   },
   {
@@ -2280,7 +3117,17 @@
     "expected_crystals": "0.00",
     "shortage_seed": "57357143",
     "stage_count": "4",
-    "next_stage_probability_percent": "100.0000"
+    "next_stage_probability_percent": "100.0000",
+    "trials_variance": "22.61",
+    "trials_stddev": "4.76",
+    "cost_variance": "935520408163265.28",
+    "cost_stddev": "30586278.10",
+    "cost_for_50": "48500000",
+    "cost_for_90": "98000000",
+    "cost_for_99": "165000000",
+    "trials_for_50": "8",
+    "trials_for_90": "16",
+    "trials_for_99": "26"
    }
   },
   {
@@ -2300,7 +3147,17 @@
     "expected_crystals": "160.00",
     "shortage_seed": "750000000",
     "stage_count": "4",
-    "next_stage_probability_percent": "5.0000"
+    "next_stage_probability_percent": "5.0000",
+    "trials_variance": "1520.00",
+    "trials_stddev": "38.99",
+    "cost_variance": "133712499999999959.04",
+    "cost_stddev": "365667198.42",
+    "cost_for_50": "695700000",
+    "cost_for_90": "1250100000",
+    "cost_for_99": "1881000000",
+    "trials_for_50": "74",
+    "trials_for_90": "132",
+    "trials_for_99": "198"
    }
   },
   {
@@ -2320,7 +3177,11 @@
     "trials_for_90": "5116",
     "trials_for_99": "10232",
     "destruction_probability": "0.000000",
-    "protection_cap": "0"
+    "protection_cap": "0",
+    "trials_variance": "4936049.38",
+    "trials_stddev": "2221.72",
+    "successes_variance": "0.00",
+    "successes_stddev": "0.07"
    }
   },
   {
@@ -2340,7 +3201,11 @@
     "trials_for_90": "23025",
     "trials_for_99": "46050",
     "destruction_probability": "0.000000",
-    "protection_cap": "0"
+    "protection_cap": "0",
+    "trials_variance": "99990000.00",
+    "trials_stddev": "9999.50",
+    "successes_variance": "0.01",
+    "successes_stddev": "0.10"
    }
   },
   {
@@ -2360,7 +3225,11 @@
     "trials_for_90": "230",
     "trials_for_99": "459",
     "destruction_probability": "0.000000",
-    "protection_cap": "0"
+    "protection_cap": "0",
+    "trials_variance": "9900.00",
+    "trials_stddev": "99.50",
+    "successes_variance": "0.10",
+    "successes_stddev": "0.31"
    }
   },
   {
@@ -2381,7 +3250,16 @@
     "trials_for_99": "334",
     "expected_books": "72.99",
     "expected_book_points": "6569",
-    "book_seed_price": "150000000"
+    "book_seed_price": "150000000",
+    "trials_variance": "5254.94",
+    "trials_stddev": "72.49",
+    "successes_variance": "1.35",
+    "successes_stddev": "1.16",
+    "cost_variance": "42565027.44",
+    "cost_stddev": "6524.19",
+    "cost_for_50": "4590",
+    "cost_for_90": "15030",
+    "cost_for_99": "30060"
    }
   },
   {
@@ -2616,7 +3494,12 @@
     "per_hit_expected": "141012",
     "total_expected": "141013",
     "next_stage_expected": "260952.68",
-    "next_stage_difference": "119939.76"
+    "next_stage_difference": "119939.76",
+    "damage_variance": "587634992.33",
+    "damage_stddev": "24241.18",
+    "damage_for_50": "136660",
+    "damage_for_90": "175664",
+    "damage_for_99": "198322"
    }
   },
   {
@@ -2745,7 +3628,16 @@
     "trials_for_99": "254",
     "expected_books": "55.47",
     "expected_book_points": "4993",
-    "book_seed_price": "150000000"
+    "book_seed_price": "150000000",
+    "trials_variance": "3021.94",
+    "trials_stddev": "54.97",
+    "successes_variance": "1.77",
+    "successes_stddev": "1.33",
+    "cost_variance": "24477717.51",
+    "cost_stddev": "4947.50",
+    "cost_for_50": "3510",
+    "cost_for_90": "11430",
+    "cost_for_99": "22860"
    }
   },
   {
@@ -2769,7 +3661,20 @@
     "trial_powder": "3",
     "trial_seed": "3000000",
     "evolution_material": "0",
-    "evolution_seed": "0"
+    "evolution_seed": "0",
+    "trials_variance": "0.00",
+    "trials_stddev": "0.00",
+    "cost_variance": "0.00",
+    "cost_stddev": "0.00",
+    "cost_for_50": "0",
+    "cost_for_90": "0",
+    "cost_for_99": "0",
+    "trials_for_50": "0",
+    "trials_for_90": "0",
+    "trials_for_99": "0",
+    "specific_trials_variance": "76.47",
+    "specific_trials_stddev": "8.74",
+    "trials_for_99_specific": "41"
    }
   },
   {
@@ -2793,7 +3698,20 @@
     "trial_powder": "0",
     "trial_seed": "0",
     "evolution_material": "0",
-    "evolution_seed": "0"
+    "evolution_seed": "0",
+    "trials_variance": "0.00",
+    "trials_stddev": "0.00",
+    "cost_variance": "0.00",
+    "cost_stddev": "0.00",
+    "cost_for_50": "0",
+    "cost_for_90": "0",
+    "cost_for_99": "0",
+    "trials_for_50": "0",
+    "trials_for_90": "0",
+    "trials_for_99": "0",
+    "specific_trials_variance": "380.00",
+    "specific_trials_stddev": "19.49",
+    "trials_for_99_specific": "90"
    }
   },
   {
@@ -2854,7 +3772,23 @@
     "second_last_enchant_min_gain": "0",
     "bianu_total_cost": "0",
     "eta_total_seed": "0",
-    "recommended_total_cost": "0"
+    "recommended_total_cost": "0",
+    "trials_variance": "0.00",
+    "trials_stddev": "0.00",
+    "cost_variance": "0.00",
+    "cost_stddev": "0.00",
+    "cost_for_50": "0",
+    "cost_for_90": "0",
+    "cost_for_99": "0",
+    "scroll_trials_variance": "0.00",
+    "scroll_trials_stddev": "0.00",
+    "bianu_trials_variance": "0.00",
+    "bianu_trials_stddev": "0.00",
+    "eta_trials_variance": "0.00",
+    "eta_trials_stddev": "0.00",
+    "trials_for_50": "0",
+    "trials_for_90": "0",
+    "trials_for_99": "0"
    }
   },
   {
@@ -2902,7 +3836,23 @@
     "second_last_enchant_min_gain": "0",
     "bianu_total_cost": "5000000",
     "eta_total_seed": "0",
-    "recommended_total_cost": "5000000"
+    "recommended_total_cost": "5000000",
+    "trials_variance": "180.00",
+    "trials_stddev": "13.42",
+    "cost_variance": "0.00",
+    "cost_stddev": "0.00",
+    "cost_for_50": "5000000",
+    "cost_for_90": "5000000",
+    "cost_for_99": "5000000",
+    "scroll_trials_variance": "180.00",
+    "scroll_trials_stddev": "13.42",
+    "bianu_trials_variance": "0.00",
+    "bianu_trials_stddev": "0.00",
+    "eta_trials_variance": "0.00",
+    "eta_trials_stddev": "0.00",
+    "trials_for_50": "17",
+    "trials_for_90": "38",
+    "trials_for_99": "64"
    }
   },
   {
@@ -2951,7 +3901,23 @@
     "second_last_enchant_min_gain": "0",
     "bianu_total_cost": "565798650794",
     "eta_total_seed": "210005000000",
-    "recommended_total_cost": "210005000000"
+    "recommended_total_cost": "210005000000",
+    "trials_variance": "99900.00",
+    "trials_stddev": "316.07",
+    "cost_variance": "4365899999999999166382.08",
+    "cost_stddev": "66074957434.72",
+    "cost_for_50": "203075000000",
+    "cost_for_90": "297785000000",
+    "cost_for_99": "393545000000",
+    "scroll_trials_variance": "900.00",
+    "scroll_trials_stddev": "30.00",
+    "bianu_trials_variance": "415850513.10",
+    "bianu_trials_stddev": "20392.41",
+    "eta_trials_variance": "99000.00",
+    "eta_trials_stddev": "314.64",
+    "trials_for_50": "1067",
+    "trials_for_90": "1520",
+    "trials_for_99": "1976"
    }
   },
   {
@@ -3000,7 +3966,23 @@
     "second_last_enchant_min_gain": "0",
     "bianu_total_cost": "960000600000",
     "eta_total_seed": "249600600000",
-    "recommended_total_cost": "249600600000"
+    "recommended_total_cost": "249600600000",
+    "trials_variance": "148200.00",
+    "trials_stddev": "384.97",
+    "cost_variance": "5139763200029399722229.76",
+    "cost_stddev": "71692141829.00",
+    "cost_for_50": "242741916859",
+    "cost_for_90": "344872153858",
+    "cost_for_99": "449498445529",
+    "scroll_trials_variance": "29400.00",
+    "scroll_trials_stddev": "171.46",
+    "bianu_trials_variance": "1199880000.00",
+    "bianu_trials_stddev": "34639.28",
+    "eta_trials_variance": "118800.00",
+    "eta_trials_stddev": "344.67",
+    "trials_for_50": "1770",
+    "trials_for_90": "2308",
+    "trials_for_99": "2826"
    }
   },
   {
@@ -3103,9 +4085,9 @@
    "status": "ok",
    "outputs": {
     "required_materials": {
+     "アークロン激闘の証": "50",
      "古代騎士の兜の破片": "5",
-     "要塞守護者の防具の欠片": "3",
-     "アークロン激闘の証": "50"
+     "要塞守護者の防具の欠片": "3"
     },
     "total_material_kinds": "3",
     "total_material_count": "58",
@@ -3126,21 +4108,21 @@
    "status": "ok",
    "outputs": {
     "required_materials": {
+     "アークロン激闘の証": "50",
      "古代騎士の兜の破片": "5",
-     "要塞守護者の防具の欠片": "3",
-     "アークロン激闘の証": "50"
+     "要塞守護者の防具の欠片": "3"
     },
     "shortage_materials": {
+     "アークロン激闘の証": "0",
      "古代騎士の兜の破片": "3",
-     "要塞守護者の防具の欠片": "3",
-     "アークロン激闘の証": "0"
+     "要塞守護者の防具の欠片": "3"
     },
     "total_material_kinds": "3",
     "total_material_count": "58",
     "surplus_materials": {
+     "アークロン激闘の証": "10",
      "古代騎士の兜の破片": "0",
-     "要塞守護者の防具の欠片": "0",
-     "アークロン激闘の証": "10"
+     "要塞守護者の防具の欠片": "0"
     },
     "pre_evolution_equipment_count": "1"
    }
@@ -3235,7 +4217,23 @@
     "second_last_enchant_min_gain": "0",
     "bianu_total_cost": "75798650794",
     "eta_total_seed": "0",
-    "recommended_total_cost": "75798650794"
+    "recommended_total_cost": "75798650794",
+    "trials_variance": "19344227.55",
+    "trials_stddev": "4398.21",
+    "cost_variance": "1934395754598135454760.96",
+    "cost_stddev": "43981766160.51",
+    "cost_for_50": "67445000000",
+    "cost_for_90": "134695000000",
+    "cost_for_99": "213585000000",
+    "scroll_trials_variance": "270.00",
+    "scroll_trials_stddev": "16.43",
+    "bianu_trials_variance": "19343957.55",
+    "bianu_trials_stddev": "4398.18",
+    "eta_trials_variance": "0.00",
+    "eta_trials_stddev": "0.00",
+    "trials_for_50": "6774",
+    "trials_for_90": "13499",
+    "trials_for_99": "21388"
    }
   },
   {
@@ -3283,7 +4281,23 @@
     "second_last_enchant_min_gain": "0",
     "bianu_total_cost": "14290714286",
     "eta_total_seed": "0",
-    "recommended_total_cost": "14290714286"
+    "recommended_total_cost": "14290714286",
+    "trials_variance": "2039567.76",
+    "trials_stddev": "1428.13",
+    "cost_variance": "203938775510204085698.56",
+    "cost_stddev": "14280713410.41",
+    "cost_for_50": "9905000000",
+    "cost_for_90": "32895000000",
+    "cost_for_99": "65775000000",
+    "scroll_trials_variance": "180.00",
+    "scroll_trials_stddev": "13.42",
+    "bianu_trials_variance": "2039387.76",
+    "bianu_trials_stddev": "1428.07",
+    "eta_trials_variance": "0.00",
+    "eta_trials_stddev": "0.00",
+    "trials_for_50": "1010",
+    "trials_for_90": "3309",
+    "trials_for_99": "6597"
    }
   },
   {
@@ -3331,7 +4345,23 @@
     "second_last_enchant_min_gain": "0",
     "bianu_total_cost": "14285764286",
     "eta_total_seed": "0",
-    "recommended_total_cost": "14285764286"
+    "recommended_total_cost": "14285764286",
+    "trials_variance": "2041837.76",
+    "trials_stddev": "1428.93",
+    "cost_variance": "203938775512654104494.08",
+    "cost_stddev": "14280713410.49",
+    "cost_for_50": "9897084430",
+    "cost_for_90": "32880197718",
+    "cost_for_99": "65750348432",
+    "scroll_trials_variance": "2450.00",
+    "scroll_trials_stddev": "49.50",
+    "bianu_trials_variance": "2039387.76",
+    "bianu_trials_stddev": "1428.07",
+    "eta_trials_variance": "0.00",
+    "eta_trials_stddev": "0.00",
+    "trials_for_50": "1041",
+    "trials_for_90": "3340",
+    "trials_for_99": "6628"
    }
   },
   {
@@ -3379,7 +4409,23 @@
     "second_last_enchant_min_gain": "0",
     "bianu_total_cost": "14285764286",
     "eta_total_seed": "0",
-    "recommended_total_cost": "14285764286"
+    "recommended_total_cost": "14285764286",
+    "trials_variance": "2041837.76",
+    "trials_stddev": "1428.93",
+    "cost_variance": "203938775512654104494.08",
+    "cost_stddev": "14280713410.49",
+    "cost_for_50": "9897084430",
+    "cost_for_90": "32880197718",
+    "cost_for_99": "65750348432",
+    "scroll_trials_variance": "2450.00",
+    "scroll_trials_stddev": "49.50",
+    "bianu_trials_variance": "2039387.76",
+    "bianu_trials_stddev": "1428.07",
+    "eta_trials_variance": "0.00",
+    "eta_trials_stddev": "0.00",
+    "trials_for_50": "1041",
+    "trials_for_90": "3340",
+    "trials_for_99": "6628"
    }
   },
   {
@@ -3553,11 +4599,11 @@
    "status": "ok",
    "outputs": {
     "required_materials": {
+     "ルーンの原石": "10",
+     "偽・月の女王の軍の印章": "3",
      "偽・月の女王の軍の武器の破片": "2",
      "加工された月の鉱物": "1",
-     "ルーンの原石": "10",
-     "月の薬草": "40",
-     "偽・月の女王の軍の印章": "3"
+     "月の薬草": "40"
     },
     "total_material_kinds": "5",
     "total_material_count": "56",
@@ -3617,7 +4663,23 @@
     "second_last_enchant_min_gain": "17",
     "bianu_total_cost": "29681329670",
     "eta_total_seed": "0",
-    "recommended_total_cost": "29681329670"
+    "recommended_total_cost": "29681329670",
+    "trials_variance": "4405073.20",
+    "trials_stddev": "2098.83",
+    "cost_variance": "440471319888902330777.60",
+    "cost_stddev": "20987408603.47",
+    "cost_for_50": "24901000000",
+    "cost_for_90": "57721000000",
+    "cost_for_99": "98551000000",
+    "scroll_trials_variance": "360.00",
+    "scroll_trials_stddev": "18.97",
+    "bianu_trials_variance": "4404713.20",
+    "bianu_trials_stddev": "2098.74",
+    "eta_trials_variance": "0.00",
+    "eta_trials_stddev": "0.00",
+    "trials_for_50": "2529",
+    "trials_for_90": "5811",
+    "trials_for_99": "9894"
    }
   },
   {
@@ -3665,7 +4727,23 @@
     "second_last_enchant_min_gain": "0",
     "bianu_total_cost": "565798650794",
     "eta_total_seed": "210005000000",
-    "recommended_total_cost": "210005000000"
+    "recommended_total_cost": "210005000000",
+    "trials_variance": "99900.00",
+    "trials_stddev": "316.07",
+    "cost_variance": "4365899999999999166382.08",
+    "cost_stddev": "66074957434.72",
+    "cost_for_50": "203075000000",
+    "cost_for_90": "297785000000",
+    "cost_for_99": "393545000000",
+    "scroll_trials_variance": "900.00",
+    "scroll_trials_stddev": "30.00",
+    "bianu_trials_variance": "415850513.10",
+    "bianu_trials_stddev": "20392.41",
+    "eta_trials_variance": "99000.00",
+    "eta_trials_stddev": "314.64",
+    "trials_for_50": "1067",
+    "trials_for_90": "1520",
+    "trials_for_99": "1976"
    }
   },
   {
@@ -3696,7 +4774,12 @@
     "per_hit_expected": "28680",
     "total_expected": "28680",
     "next_stage_expected": "141012.92",
-    "next_stage_difference": "112332.92"
+    "next_stage_difference": "112332.92",
+    "damage_variance": "0.00",
+    "damage_stddev": "0.00",
+    "damage_for_50": "28680",
+    "damage_for_90": "28680",
+    "damage_for_99": "28680"
    }
   },
   {
@@ -3728,7 +4811,12 @@
     "per_hit_expected": "0",
     "total_expected": "0",
     "next_stage_expected": "998.00",
-    "next_stage_difference": "998.00"
+    "next_stage_difference": "998.00",
+    "damage_variance": "0.00",
+    "damage_stddev": "0.00",
+    "damage_for_50": "0",
+    "damage_for_90": "0",
+    "damage_for_99": "0"
    }
   },
   {
@@ -3760,7 +4848,12 @@
     "per_hit_expected": "141012",
     "total_expected": "141013",
     "next_stage_expected": "260952.68",
-    "next_stage_difference": "119939.76"
+    "next_stage_difference": "119939.76",
+    "damage_variance": "587634992.33",
+    "damage_stddev": "24241.18",
+    "damage_for_50": "136660",
+    "damage_for_90": "175664",
+    "damage_for_99": "198322"
    }
   },
   {
@@ -3792,7 +4885,12 @@
     "per_hit_expected": "141012",
     "total_expected": "141013",
     "next_stage_expected": "260952.68",
-    "next_stage_difference": "119939.76"
+    "next_stage_difference": "119939.76",
+    "damage_variance": "587634992.33",
+    "damage_stddev": "24241.18",
+    "damage_for_50": "136660",
+    "damage_for_90": "175664",
+    "damage_for_99": "198322"
    }
   },
   {
@@ -3824,7 +4922,12 @@
     "per_hit_expected": "28680",
     "total_expected": "28680",
     "next_stage_expected": "141012.92",
-    "next_stage_difference": "112332.92"
+    "next_stage_difference": "112332.92",
+    "damage_variance": "0.00",
+    "damage_stddev": "0.00",
+    "damage_for_50": "28680",
+    "damage_for_90": "28680",
+    "damage_for_99": "28680"
    }
   },
   {
@@ -3863,7 +4966,16 @@
     "trials_for_90": "230",
     "trials_for_99": "459",
     "affordable_trials": "50",
-    "budget_cumulative_probability": "0.394994"
+    "budget_cumulative_probability": "0.394994",
+    "trials_variance": "9900.00",
+    "trials_stddev": "99.50",
+    "successes_variance": "0.99",
+    "successes_stddev": "0.99",
+    "cost_variance": "9900000000000000.00",
+    "cost_stddev": "99498743.71",
+    "cost_for_50": "69000000",
+    "cost_for_90": "230000000",
+    "cost_for_99": "459000000"
    }
   },
   {
@@ -3885,7 +4997,16 @@
     "trials_for_99": "9209",
     "expected_books": "2000.00",
     "expected_book_points": "180000",
-    "book_seed_price": "150000000"
+    "book_seed_price": "150000000",
+    "trials_variance": "3998000.00",
+    "trials_stddev": "1999.50",
+    "successes_variance": "0.50",
+    "successes_stddev": "0.71",
+    "cost_variance": "32383800000.00",
+    "cost_stddev": "179954.99",
+    "cost_for_50": "124740",
+    "cost_for_90": "414450",
+    "cost_for_99": "828810"
    }
   },
   {
@@ -3911,7 +5032,20 @@
     "trial_powder": "12",
     "trial_seed": "16000000",
     "evolution_material": "15",
-    "evolution_seed": "200000000"
+    "evolution_seed": "200000000",
+    "trials_variance": "131.36",
+    "trials_stddev": "11.46",
+    "cost_variance": "3284023668639053.44",
+    "cost_stddev": "57306401.64",
+    "cost_for_50": "225000000",
+    "cost_for_90": "305000000",
+    "cost_for_99": "390000000",
+    "trials_for_50": "45",
+    "trials_for_90": "61",
+    "trials_for_99": "78",
+    "specific_trials_variance": "121.60",
+    "specific_trials_stddev": "11.03",
+    "trials_for_99_specific": "51"
    }
   },
   {
@@ -3983,7 +5117,17 @@
     "expected_crystals": "0.00",
     "shortage_seed": "23000000",
     "stage_count": "1",
-    "next_stage_probability_percent": "100.0000"
+    "next_stage_probability_percent": "100.0000",
+    "trials_variance": "0.00",
+    "trials_stddev": "0.00",
+    "cost_variance": "0.00",
+    "cost_stddev": "0.00",
+    "cost_for_50": "24000000",
+    "cost_for_90": "24000000",
+    "cost_for_99": "24000000",
+    "trials_for_50": "6",
+    "trials_for_90": "6",
+    "trials_for_99": "6"
    }
   },
   {
@@ -4022,7 +5166,11 @@
     "trials_for_90": "6",
     "trials_for_99": "11",
     "destruction_probability": "0.448000",
-    "protection_cap": "30"
+    "protection_cap": "30",
+    "trials_variance": "4.94",
+    "trials_stddev": "2.22",
+    "successes_variance": "0.23",
+    "successes_stddev": "0.48"
    }
   },
   {
@@ -4042,7 +5190,11 @@
     "trials_for_90": "10",
     "trials_for_99": "20",
     "destruction_probability": "0.790000",
-    "protection_cap": "60"
+    "protection_cap": "60",
+    "trials_variance": "17.91",
+    "trials_stddev": "4.23",
+    "successes_variance": "0.17",
+    "successes_stddev": "0.41"
    }
   },
   {
@@ -4067,7 +5219,20 @@
     "trial_powder": "12",
     "trial_seed": "16000000",
     "evolution_material": "15",
-    "evolution_seed": "200000000"
+    "evolution_seed": "200000000",
+    "trials_variance": "200.00",
+    "trials_stddev": "14.14",
+    "cost_variance": "0.00",
+    "cost_stddev": "0.00",
+    "cost_for_50": "0",
+    "cost_for_90": "0",
+    "cost_for_99": "0",
+    "trials_for_50": "49",
+    "trials_for_90": "69",
+    "trials_for_99": "89",
+    "specific_trials_variance": "90.00",
+    "specific_trials_stddev": "9.49",
+    "trials_for_99_specific": "44"
    }
   },
   {
@@ -4089,7 +5254,16 @@
     "trials_for_99": "334",
     "expected_books": "72.99",
     "expected_book_points": "14599",
-    "book_seed_price": "0"
+    "book_seed_price": "0",
+    "trials_variance": "5254.94",
+    "trials_stddev": "72.49",
+    "successes_variance": "0.01",
+    "successes_stddev": "0.12",
+    "cost_variance": "210197666.36",
+    "cost_stddev": "14498.20",
+    "cost_for_50": "10200",
+    "cost_for_90": "33400",
+    "cost_for_99": "66800"
    }
   },
   {
@@ -4106,7 +5280,17 @@
     "expected_stones": "0.00",
     "shortage_seed": "0",
     "stage_count": "1",
-    "next_stage_probability_percent": "7.0000"
+    "next_stage_probability_percent": "7.0000",
+    "trials_variance": "189.80",
+    "trials_stddev": "13.78",
+    "cost_variance": "0.00",
+    "cost_stddev": "0.00",
+    "cost_for_50": "0",
+    "cost_for_90": "0",
+    "cost_for_99": "0",
+    "trials_for_50": "10",
+    "trials_for_90": "32",
+    "trials_for_99": "64"
    }
   },
   {
@@ -4125,7 +5309,17 @@
     "expected_stones": "0.00",
     "shortage_seed": "0",
     "stage_count": "1",
-    "next_stage_probability_percent": "10.0000"
+    "next_stage_probability_percent": "10.0000",
+    "trials_variance": "66618420.71",
+    "trials_stddev": "8162.01",
+    "cost_variance": "0.00",
+    "cost_stddev": "0.00",
+    "cost_for_50": "0",
+    "cost_for_90": "0",
+    "cost_for_99": "0",
+    "trials_for_50": "4112",
+    "trials_for_90": "17465",
+    "trials_for_99": "36569"
    }
   },
   {
@@ -4225,12 +5419,12 @@
    "status": "ok",
    "outputs": {
     "required_materials": {
+     "ルーンの原石": "40",
+     "偽・月の女王の軍の印章": "12",
      "偽・月の女王の軍の武具": "2",
      "偽・月の女王の軍の鎧の破片": "6",
      "加工された月の鉱物": "2",
-     "ルーンの原石": "40",
-     "月の薬草": "200",
-     "偽・月の女王の軍の印章": "12"
+     "月の薬草": "200"
     },
     "total_material_kinds": "6",
     "total_material_count": "262",
@@ -4254,7 +5448,17 @@
     "hammers_per_trial": "1",
     "seed_per_trial": "1000000",
     "expected_hammers": "200.00",
-    "expected_seed": "200000000"
+    "expected_seed": "200000000",
+    "trials_variance": "39800.00",
+    "trials_stddev": "199.50",
+    "cost_variance": "39800000000000000.00",
+    "cost_stddev": "199499373.43",
+    "cost_for_50": "139000000",
+    "cost_for_90": "460000000",
+    "cost_for_99": "919000000",
+    "trials_for_50": "139",
+    "trials_for_90": "460",
+    "trials_for_99": "919"
    }
   },
   {
@@ -4274,7 +5478,17 @@
     "hammers_per_trial": "2",
     "seed_per_trial": "3000000",
     "expected_hammers": "6.78",
-    "expected_seed": "10168423"
+    "expected_seed": "10168423",
+    "trials_variance": "8.10",
+    "trials_stddev": "2.85",
+    "cost_variance": "72891556947712.06",
+    "cost_stddev": "8537655.24",
+    "cost_for_50": "6000000",
+    "cost_for_90": "21000000",
+    "cost_for_99": "42000000",
+    "trials_for_50": "2",
+    "trials_for_90": "7",
+    "trials_for_99": "14"
    }
   },
   {
@@ -4294,7 +5508,17 @@
     "hammers_per_trial": "1",
     "seed_per_trial": "2000000",
     "expected_hammers": "28.03",
-    "expected_seed": "56060096"
+    "expected_seed": "56060096",
+    "trials_variance": "757.65",
+    "trials_stddev": "27.53",
+    "cost_variance": "3030614218150344.32",
+    "cost_stddev": "55051014.69",
+    "cost_for_50": "40000000",
+    "cost_for_90": "128000000",
+    "cost_for_99": "254000000",
+    "trials_for_50": "20",
+    "trials_for_90": "64",
+    "trials_for_99": "127"
    }
   },
   {
@@ -4314,7 +5538,17 @@
     "hammers_per_trial": "1",
     "seed_per_trial": "1000000",
     "expected_hammers": "500.00",
-    "expected_seed": "500000000"
+    "expected_seed": "500000000",
+    "trials_variance": "249500.00",
+    "trials_stddev": "499.50",
+    "cost_variance": "249500000000000000.00",
+    "cost_stddev": "499499749.75",
+    "cost_for_50": "347000000",
+    "cost_for_90": "1151000000",
+    "cost_for_99": "2301000000",
+    "trials_for_50": "347",
+    "trials_for_90": "1151",
+    "trials_for_99": "2301"
    }
   },
   {

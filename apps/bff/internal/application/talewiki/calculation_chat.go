@@ -1933,6 +1933,20 @@ func calculationAnswer(result knowledge.CalculationResult) string {
 		"appearance_probability": "出現確率（0〜1）", "multiplier": "合成倍率",
 		"hit_value": "命中値", "expected_powder": "期待粉消費量",
 		"expected_souls": "期待職人の魂消費量", "expected_crystals": "期待結晶消費量",
+		"trials_variance": "試行回数の分散", "trials_stddev": "試行回数の標準偏差",
+		"trials_for_50": "50%到達に必要な試行回数", "trials_for_90": "90%到達に必要な試行回数",
+		"trials_for_99": "99%到達に必要な試行回数",
+		"cost_variance": "費用の分散", "cost_stddev": "費用の標準偏差",
+		"cost_for_50": "費用（50%到達）", "cost_for_90": "費用（90%到達）", "cost_for_99": "費用（99%到達）",
+		"successes_variance": "成功回数の分散", "successes_stddev": "成功回数の標準偏差",
+		"damage_variance": "追加ダメージの分散", "damage_stddev": "追加ダメージの標準偏差",
+		"damage_for_50": "追加ダメージ（50%点）", "damage_for_90": "追加ダメージ（90%点）", "damage_for_99": "追加ダメージ（99%点）",
+		"specific_trials_variance": "特定の能力値が上がるまでの試行回数の分散",
+		"specific_trials_stddev": "特定の能力値が上がるまでの試行回数の標準偏差",
+		"trials_for_99_specific": "特定の能力値が99%で上がる試行回数",
+		"scroll_trials_variance": "呪文書試行回数の分散", "scroll_trials_stddev": "呪文書試行回数の標準偏差",
+		"bianu_trials_variance": "ビアヌ試行回数の分散", "bianu_trials_stddev": "ビアヌ試行回数の標準偏差",
+		"eta_trials_variance": "エタ試行回数の分散", "eta_trials_stddev": "エタ試行回数の標準偏差",
 	}
 	var lines []string
 	var appendValue func(string, any)

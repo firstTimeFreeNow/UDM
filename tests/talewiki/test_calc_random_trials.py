@@ -88,8 +88,8 @@ class CalcRandomTrialsTest(unittest.TestCase):
             r'export const (CHAT|SIMULATOR)_RANDOM_TRIAL_LIMIT = (\d+);', ts))
         go_limits = dict(re.findall(
             r'(Chat|Simulator)RandomTrialLimit\s+= (\d+)', go))
-        self.assertEqual(ts_limits, {'CHAT': '10000', 'SIMULATOR': '10000'})
-        self.assertEqual(go_limits, {'Chat': '10000', 'Simulator': '10000'})
+        self.assertEqual(ts_limits, {'CHAT': '10000', 'SIMULATOR': '1000000'})
+        self.assertEqual(go_limits, {'Chat': '10000', 'Simulator': '1000000'})
 
     def test_no_korean_reference_mode_or_forbidden_name_in_trial_surfaces(self):
         for relative in ('apps/web/lib/talewiki/calc/engine.ts',

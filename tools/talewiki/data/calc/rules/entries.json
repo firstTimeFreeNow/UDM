@@ -976,6 +976,166 @@
       "mode": "half_up",
       "digits": 0
      }
+    },
+    {
+     "name": "trials_variance",
+     "label": "試行回数の分散",
+     "type": "decimal",
+     "unit": "trials",
+     "rounding": {
+      "mode": "half_up",
+      "digits": 2
+     }
+    },
+    {
+     "name": "trials_stddev",
+     "label": "試行回数の標準偏差",
+     "type": "decimal",
+     "unit": "trials",
+     "rounding": {
+      "mode": "half_up",
+      "digits": 2
+     }
+    },
+    {
+     "name": "cost_variance",
+     "label": "推奨方式の総費用の分散",
+     "type": "decimal",
+     "unit": "SEED",
+     "rounding": {
+      "mode": "half_up",
+      "digits": 2
+     }
+    },
+    {
+     "name": "cost_stddev",
+     "label": "推奨方式の総費用の標準偏差",
+     "type": "decimal",
+     "unit": "SEED",
+     "rounding": {
+      "mode": "half_up",
+      "digits": 2
+     }
+    },
+    {
+     "name": "cost_for_50",
+     "label": "推奨方式の総費用（50%到達）",
+     "type": "integer",
+     "unit": "SEED",
+     "rounding": {
+      "mode": "half_up",
+      "digits": 0
+     }
+    },
+    {
+     "name": "cost_for_90",
+     "label": "推奨方式の総費用（90%到達）",
+     "type": "integer",
+     "unit": "SEED",
+     "rounding": {
+      "mode": "half_up",
+      "digits": 0
+     }
+    },
+    {
+     "name": "cost_for_99",
+     "label": "推奨方式の総費用（99%到達）",
+     "type": "integer",
+     "unit": "SEED",
+     "rounding": {
+      "mode": "half_up",
+      "digits": 0
+     }
+    },
+    {
+     "name": "scroll_trials_variance",
+     "label": "呪文書試行回数の分散",
+     "type": "decimal",
+     "unit": "trials",
+     "rounding": {
+      "mode": "half_up",
+      "digits": 2
+     }
+    },
+    {
+     "name": "scroll_trials_stddev",
+     "label": "呪文書試行回数の標準偏差",
+     "type": "decimal",
+     "unit": "trials",
+     "rounding": {
+      "mode": "half_up",
+      "digits": 2
+     }
+    },
+    {
+     "name": "bianu_trials_variance",
+     "label": "ビアヌ試行回数の分散",
+     "type": "decimal",
+     "unit": "trials",
+     "rounding": {
+      "mode": "half_up",
+      "digits": 2
+     }
+    },
+    {
+     "name": "bianu_trials_stddev",
+     "label": "ビアヌ試行回数の標準偏差",
+     "type": "decimal",
+     "unit": "trials",
+     "rounding": {
+      "mode": "half_up",
+      "digits": 2
+     }
+    },
+    {
+     "name": "eta_trials_variance",
+     "label": "エタ試行回数の分散",
+     "type": "decimal",
+     "unit": "trials",
+     "rounding": {
+      "mode": "half_up",
+      "digits": 2
+     }
+    },
+    {
+     "name": "eta_trials_stddev",
+     "label": "エタ試行回数の標準偏差",
+     "type": "decimal",
+     "unit": "trials",
+     "rounding": {
+      "mode": "half_up",
+      "digits": 2
+     }
+    },
+    {
+     "name": "trials_for_50",
+     "label": "50%到達に必要な試行回数",
+     "type": "integer",
+     "unit": "trials",
+     "rounding": {
+      "mode": "half_up",
+      "digits": 0
+     }
+    },
+    {
+     "name": "trials_for_90",
+     "label": "90%到達に必要な試行回数",
+     "type": "integer",
+     "unit": "trials",
+     "rounding": {
+      "mode": "half_up",
+      "digits": 0
+     }
+    },
+    {
+     "name": "trials_for_99",
+     "label": "99%到達に必要な試行回数",
+     "type": "integer",
+     "unit": "trials",
+     "rounding": {
+      "mode": "half_up",
+      "digits": 0
+     }
     }
    ],
    "methods": [
@@ -1068,7 +1228,25 @@
        "eta_scroll_seed": 200000000,
        "eta_scroll_elso": 30000,
        "bianu_min_fee": 3000000
-      }
+      },
+      "distribution_outputs": [
+       "trials_variance",
+       "trials_stddev",
+       "cost_variance",
+       "cost_stddev",
+       "cost_for_50",
+       "cost_for_90",
+       "cost_for_99",
+       "scroll_trials_variance",
+       "scroll_trials_stddev",
+       "bianu_trials_variance",
+       "bianu_trials_stddev",
+       "eta_trials_variance",
+       "eta_trials_stddev",
+       "trials_for_50",
+       "trials_for_90",
+       "trials_for_99"
+      ]
      }
     }
    ],
@@ -1263,6 +1441,46 @@
       "mode": "half_up",
       "digits": 0
      }
+    },
+    {
+     "name": "trials_variance",
+     "label": "試行回数の分散",
+     "type": "decimal",
+     "unit": "trials",
+     "rounding": {
+      "mode": "half_up",
+      "digits": 2
+     }
+    },
+    {
+     "name": "trials_stddev",
+     "label": "試行回数の標準偏差",
+     "type": "decimal",
+     "unit": "trials",
+     "rounding": {
+      "mode": "half_up",
+      "digits": 2
+     }
+    },
+    {
+     "name": "successes_variance",
+     "label": "成功回数の分散",
+     "type": "decimal",
+     "unit": "count",
+     "rounding": {
+      "mode": "half_up",
+      "digits": 2
+     }
+    },
+    {
+     "name": "successes_stddev",
+     "label": "成功回数の標準偏差",
+     "type": "decimal",
+     "unit": "count",
+     "rounding": {
+      "mode": "half_up",
+      "digits": 2
+     }
     }
    ],
    "methods": [
@@ -1286,6 +1504,12 @@
        "trials_for_99",
        "destruction_probability",
        "protection_cap"
+      ],
+      "distribution_outputs": [
+       "trials_variance",
+       "trials_stddev",
+       "successes_variance",
+       "successes_stddev"
       ]
      }
     }
@@ -1613,6 +1837,56 @@
       "mode": "half_up",
       "digits": 2
      }
+    },
+    {
+     "name": "damage_variance",
+     "label": "追加ダメージの分散",
+     "type": "decimal",
+     "unit": "damage",
+     "rounding": {
+      "mode": "half_up",
+      "digits": 2
+     }
+    },
+    {
+     "name": "damage_stddev",
+     "label": "追加ダメージの標準偏差",
+     "type": "decimal",
+     "unit": "damage",
+     "rounding": {
+      "mode": "half_up",
+      "digits": 2
+     }
+    },
+    {
+     "name": "damage_for_50",
+     "label": "追加ダメージ（50%点）",
+     "type": "integer",
+     "unit": "damage",
+     "rounding": {
+      "mode": "half_up",
+      "digits": 0
+     }
+    },
+    {
+     "name": "damage_for_90",
+     "label": "追加ダメージ（90%点）",
+     "type": "integer",
+     "unit": "damage",
+     "rounding": {
+      "mode": "half_up",
+      "digits": 0
+     }
+    },
+    {
+     "name": "damage_for_99",
+     "label": "追加ダメージ（99%点）",
+     "type": "integer",
+     "unit": "damage",
+     "rounding": {
+      "mode": "half_up",
+      "digits": 0
+     }
     }
    ],
    "methods": [
@@ -1802,7 +2076,14 @@
         "10": "28.8",
         "11": "40.0"
        }
-      }
+      },
+      "distribution_outputs": [
+       "damage_variance",
+       "damage_stddev",
+       "damage_for_50",
+       "damage_for_90",
+       "damage_for_99"
+      ]
      }
     }
    ],
@@ -3671,6 +3952,106 @@
       "mode": "half_up",
       "digits": 4
      }
+    },
+    {
+     "name": "trials_variance",
+     "label": "試行回数の分散",
+     "type": "decimal",
+     "unit": "trials",
+     "rounding": {
+      "mode": "half_up",
+      "digits": 2
+     }
+    },
+    {
+     "name": "trials_stddev",
+     "label": "試行回数の標準偏差",
+     "type": "decimal",
+     "unit": "trials",
+     "rounding": {
+      "mode": "half_up",
+      "digits": 2
+     }
+    },
+    {
+     "name": "cost_variance",
+     "label": "SEED費用の分散",
+     "type": "decimal",
+     "unit": "SEED",
+     "rounding": {
+      "mode": "half_up",
+      "digits": 2
+     }
+    },
+    {
+     "name": "cost_stddev",
+     "label": "SEED費用の標準偏差",
+     "type": "decimal",
+     "unit": "SEED",
+     "rounding": {
+      "mode": "half_up",
+      "digits": 2
+     }
+    },
+    {
+     "name": "cost_for_50",
+     "label": "SEED費用（50%到達）",
+     "type": "integer",
+     "unit": "SEED",
+     "rounding": {
+      "mode": "half_up",
+      "digits": 0
+     }
+    },
+    {
+     "name": "cost_for_90",
+     "label": "SEED費用（90%到達）",
+     "type": "integer",
+     "unit": "SEED",
+     "rounding": {
+      "mode": "half_up",
+      "digits": 0
+     }
+    },
+    {
+     "name": "cost_for_99",
+     "label": "SEED費用（99%到達）",
+     "type": "integer",
+     "unit": "SEED",
+     "rounding": {
+      "mode": "half_up",
+      "digits": 0
+     }
+    },
+    {
+     "name": "trials_for_50",
+     "label": "50%到達に必要な試行回数",
+     "type": "integer",
+     "unit": "trials",
+     "rounding": {
+      "mode": "half_up",
+      "digits": 0
+     }
+    },
+    {
+     "name": "trials_for_90",
+     "label": "90%到達に必要な試行回数",
+     "type": "integer",
+     "unit": "trials",
+     "rounding": {
+      "mode": "half_up",
+      "digits": 0
+     }
+    },
+    {
+     "name": "trials_for_99",
+     "label": "99%到達に必要な試行回数",
+     "type": "integer",
+     "unit": "trials",
+     "rounding": {
+      "mode": "half_up",
+      "digits": 0
+     }
     }
    ],
    "methods": [
@@ -3717,7 +4098,19 @@
       ],
       "discount_percent": "input:discount_percent",
       "owned_seed": "input:owned_seed",
-      "slot_count": "input:slot_count"
+      "slot_count": "input:slot_count",
+      "distribution_outputs": [
+       "trials_variance",
+       "trials_stddev",
+       "cost_variance",
+       "cost_stddev",
+       "cost_for_50",
+       "cost_for_90",
+       "cost_for_99",
+       "trials_for_50",
+       "trials_for_90",
+       "trials_for_99"
+      ]
      }
     }
    ],
@@ -3961,6 +4354,136 @@
       "mode": "half_up",
       "digits": 0
      }
+    },
+    {
+     "name": "trials_variance",
+     "label": "試行回数の分散",
+     "type": "decimal",
+     "unit": "trials",
+     "rounding": {
+      "mode": "half_up",
+      "digits": 2
+     }
+    },
+    {
+     "name": "trials_stddev",
+     "label": "試行回数の標準偏差",
+     "type": "decimal",
+     "unit": "trials",
+     "rounding": {
+      "mode": "half_up",
+      "digits": 2
+     }
+    },
+    {
+     "name": "cost_variance",
+     "label": "全能力値を上げる費用の分散",
+     "type": "decimal",
+     "unit": "SEED",
+     "rounding": {
+      "mode": "half_up",
+      "digits": 2
+     }
+    },
+    {
+     "name": "cost_stddev",
+     "label": "全能力値を上げる費用の標準偏差",
+     "type": "decimal",
+     "unit": "SEED",
+     "rounding": {
+      "mode": "half_up",
+      "digits": 2
+     }
+    },
+    {
+     "name": "cost_for_50",
+     "label": "全能力値を上げる費用（50%到達）",
+     "type": "integer",
+     "unit": "SEED",
+     "rounding": {
+      "mode": "half_up",
+      "digits": 0
+     }
+    },
+    {
+     "name": "cost_for_90",
+     "label": "全能力値を上げる費用（90%到達）",
+     "type": "integer",
+     "unit": "SEED",
+     "rounding": {
+      "mode": "half_up",
+      "digits": 0
+     }
+    },
+    {
+     "name": "cost_for_99",
+     "label": "全能力値を上げる費用（99%到達）",
+     "type": "integer",
+     "unit": "SEED",
+     "rounding": {
+      "mode": "half_up",
+      "digits": 0
+     }
+    },
+    {
+     "name": "trials_for_50",
+     "label": "50%到達に必要な試行回数",
+     "type": "integer",
+     "unit": "trials",
+     "rounding": {
+      "mode": "half_up",
+      "digits": 0
+     }
+    },
+    {
+     "name": "trials_for_90",
+     "label": "90%到達に必要な試行回数",
+     "type": "integer",
+     "unit": "trials",
+     "rounding": {
+      "mode": "half_up",
+      "digits": 0
+     }
+    },
+    {
+     "name": "trials_for_99",
+     "label": "99%到達に必要な試行回数",
+     "type": "integer",
+     "unit": "trials",
+     "rounding": {
+      "mode": "half_up",
+      "digits": 0
+     }
+    },
+    {
+     "name": "specific_trials_variance",
+     "label": "特定の能力値が上がるまでの試行回数の分散",
+     "type": "decimal",
+     "unit": "trials",
+     "rounding": {
+      "mode": "half_up",
+      "digits": 2
+     }
+    },
+    {
+     "name": "specific_trials_stddev",
+     "label": "特定の能力値が上がるまでの試行回数の標準偏差",
+     "type": "decimal",
+     "unit": "trials",
+     "rounding": {
+      "mode": "half_up",
+      "digits": 2
+     }
+    },
+    {
+     "name": "trials_for_99_specific",
+     "label": "特定の能力値が99%で上がる試行回数",
+     "type": "integer",
+     "unit": "trials",
+     "rounding": {
+      "mode": "half_up",
+      "digits": 0
+     }
     }
    ],
    "methods": [
@@ -4054,7 +4577,22 @@
          300000000
         ]
        ]
-      }
+      },
+      "distribution_outputs": [
+       "trials_variance",
+       "trials_stddev",
+       "cost_variance",
+       "cost_stddev",
+       "cost_for_50",
+       "cost_for_90",
+       "cost_for_99",
+       "trials_for_50",
+       "trials_for_90",
+       "trials_for_99",
+       "specific_trials_variance",
+       "specific_trials_stddev",
+       "trials_for_99_specific"
+      ]
      }
     }
    ],
@@ -4236,6 +4774,106 @@
       "mode": "half_up",
       "digits": 4
      }
+    },
+    {
+     "name": "trials_variance",
+     "label": "試行回数の分散",
+     "type": "decimal",
+     "unit": "trials",
+     "rounding": {
+      "mode": "half_up",
+      "digits": 2
+     }
+    },
+    {
+     "name": "trials_stddev",
+     "label": "試行回数の標準偏差",
+     "type": "decimal",
+     "unit": "trials",
+     "rounding": {
+      "mode": "half_up",
+      "digits": 2
+     }
+    },
+    {
+     "name": "cost_variance",
+     "label": "SEED費用の分散",
+     "type": "decimal",
+     "unit": "SEED",
+     "rounding": {
+      "mode": "half_up",
+      "digits": 2
+     }
+    },
+    {
+     "name": "cost_stddev",
+     "label": "SEED費用の標準偏差",
+     "type": "decimal",
+     "unit": "SEED",
+     "rounding": {
+      "mode": "half_up",
+      "digits": 2
+     }
+    },
+    {
+     "name": "cost_for_50",
+     "label": "SEED費用（50%到達）",
+     "type": "integer",
+     "unit": "SEED",
+     "rounding": {
+      "mode": "half_up",
+      "digits": 0
+     }
+    },
+    {
+     "name": "cost_for_90",
+     "label": "SEED費用（90%到達）",
+     "type": "integer",
+     "unit": "SEED",
+     "rounding": {
+      "mode": "half_up",
+      "digits": 0
+     }
+    },
+    {
+     "name": "cost_for_99",
+     "label": "SEED費用（99%到達）",
+     "type": "integer",
+     "unit": "SEED",
+     "rounding": {
+      "mode": "half_up",
+      "digits": 0
+     }
+    },
+    {
+     "name": "trials_for_50",
+     "label": "50%到達に必要な試行回数",
+     "type": "integer",
+     "unit": "trials",
+     "rounding": {
+      "mode": "half_up",
+      "digits": 0
+     }
+    },
+    {
+     "name": "trials_for_90",
+     "label": "90%到達に必要な試行回数",
+     "type": "integer",
+     "unit": "trials",
+     "rounding": {
+      "mode": "half_up",
+      "digits": 0
+     }
+    },
+    {
+     "name": "trials_for_99",
+     "label": "99%到達に必要な試行回数",
+     "type": "integer",
+     "unit": "trials",
+     "rounding": {
+      "mode": "half_up",
+      "digits": 0
+     }
     }
    ],
    "methods": [
@@ -4266,7 +4904,19 @@
        "next_stage_probability_percent"
       ],
       "discount_percent": "input:discount_percent",
-      "owned_seed": "input:owned_seed"
+      "owned_seed": "input:owned_seed",
+      "distribution_outputs": [
+       "trials_variance",
+       "trials_stddev",
+       "cost_variance",
+       "cost_stddev",
+       "cost_for_50",
+       "cost_for_90",
+       "cost_for_99",
+       "trials_for_50",
+       "trials_for_90",
+       "trials_for_99"
+      ]
      }
     }
    ],
@@ -4446,6 +5096,106 @@
       "mode": "half_up",
       "digits": 4
      }
+    },
+    {
+     "name": "trials_variance",
+     "label": "試行回数の分散",
+     "type": "decimal",
+     "unit": "trials",
+     "rounding": {
+      "mode": "half_up",
+      "digits": 2
+     }
+    },
+    {
+     "name": "trials_stddev",
+     "label": "試行回数の標準偏差",
+     "type": "decimal",
+     "unit": "trials",
+     "rounding": {
+      "mode": "half_up",
+      "digits": 2
+     }
+    },
+    {
+     "name": "cost_variance",
+     "label": "SEED費用の分散",
+     "type": "decimal",
+     "unit": "SEED",
+     "rounding": {
+      "mode": "half_up",
+      "digits": 2
+     }
+    },
+    {
+     "name": "cost_stddev",
+     "label": "SEED費用の標準偏差",
+     "type": "decimal",
+     "unit": "SEED",
+     "rounding": {
+      "mode": "half_up",
+      "digits": 2
+     }
+    },
+    {
+     "name": "cost_for_50",
+     "label": "SEED費用（50%到達）",
+     "type": "integer",
+     "unit": "SEED",
+     "rounding": {
+      "mode": "half_up",
+      "digits": 0
+     }
+    },
+    {
+     "name": "cost_for_90",
+     "label": "SEED費用（90%到達）",
+     "type": "integer",
+     "unit": "SEED",
+     "rounding": {
+      "mode": "half_up",
+      "digits": 0
+     }
+    },
+    {
+     "name": "cost_for_99",
+     "label": "SEED費用（99%到達）",
+     "type": "integer",
+     "unit": "SEED",
+     "rounding": {
+      "mode": "half_up",
+      "digits": 0
+     }
+    },
+    {
+     "name": "trials_for_50",
+     "label": "50%到達に必要な試行回数",
+     "type": "integer",
+     "unit": "trials",
+     "rounding": {
+      "mode": "half_up",
+      "digits": 0
+     }
+    },
+    {
+     "name": "trials_for_90",
+     "label": "90%到達に必要な試行回数",
+     "type": "integer",
+     "unit": "trials",
+     "rounding": {
+      "mode": "half_up",
+      "digits": 0
+     }
+    },
+    {
+     "name": "trials_for_99",
+     "label": "99%到達に必要な試行回数",
+     "type": "integer",
+     "unit": "trials",
+     "rounding": {
+      "mode": "half_up",
+      "digits": 0
+     }
     }
    ],
    "methods": [
@@ -4477,7 +5227,19 @@
        "next_stage_probability_percent"
       ],
       "discount_percent": "input:discount_percent",
-      "owned_seed": "input:owned_seed"
+      "owned_seed": "input:owned_seed",
+      "distribution_outputs": [
+       "trials_variance",
+       "trials_stddev",
+       "cost_variance",
+       "cost_stddev",
+       "cost_for_50",
+       "cost_for_90",
+       "cost_for_99",
+       "trials_for_50",
+       "trials_for_90",
+       "trials_for_99"
+      ]
      }
     }
    ],
@@ -4690,6 +5452,96 @@
       "mode": "half_up",
       "digits": 0
      }
+    },
+    {
+     "name": "trials_variance",
+     "label": "試行回数の分散",
+     "type": "decimal",
+     "unit": "trials",
+     "rounding": {
+      "mode": "half_up",
+      "digits": 2
+     }
+    },
+    {
+     "name": "trials_stddev",
+     "label": "試行回数の標準偏差",
+     "type": "decimal",
+     "unit": "trials",
+     "rounding": {
+      "mode": "half_up",
+      "digits": 2
+     }
+    },
+    {
+     "name": "successes_variance",
+     "label": "成功回数の分散",
+     "type": "decimal",
+     "unit": "count",
+     "rounding": {
+      "mode": "half_up",
+      "digits": 2
+     }
+    },
+    {
+     "name": "successes_stddev",
+     "label": "成功回数の標準偏差",
+     "type": "decimal",
+     "unit": "count",
+     "rounding": {
+      "mode": "half_up",
+      "digits": 2
+     }
+    },
+    {
+     "name": "cost_variance",
+     "label": "消費ポイントの分散",
+     "type": "decimal",
+     "unit": "points",
+     "rounding": {
+      "mode": "half_up",
+      "digits": 2
+     }
+    },
+    {
+     "name": "cost_stddev",
+     "label": "消費ポイントの標準偏差",
+     "type": "decimal",
+     "unit": "points",
+     "rounding": {
+      "mode": "half_up",
+      "digits": 2
+     }
+    },
+    {
+     "name": "cost_for_50",
+     "label": "消費ポイント（50%到達）",
+     "type": "integer",
+     "unit": "points",
+     "rounding": {
+      "mode": "half_up",
+      "digits": 0
+     }
+    },
+    {
+     "name": "cost_for_90",
+     "label": "消費ポイント（90%到達）",
+     "type": "integer",
+     "unit": "points",
+     "rounding": {
+      "mode": "half_up",
+      "digits": 0
+     }
+    },
+    {
+     "name": "cost_for_99",
+     "label": "消費ポイント（99%到達）",
+     "type": "integer",
+     "unit": "points",
+     "rounding": {
+      "mode": "half_up",
+      "digits": 0
+     }
     }
    ],
    "methods": [
@@ -4715,7 +5567,18 @@
        "expected_book_points",
        "book_seed_price"
       ],
-      "target_band": "input:target_band"
+      "target_band": "input:target_band",
+      "distribution_outputs": [
+       "trials_variance",
+       "trials_stddev",
+       "successes_variance",
+       "successes_stddev",
+       "cost_variance",
+       "cost_stddev",
+       "cost_for_50",
+       "cost_for_90",
+       "cost_for_99"
+      ]
      }
     }
    ],
@@ -4875,6 +5738,106 @@
      "label": "期待SEED",
      "type": "decimal_or_infinity",
      "unit": "SEED",
+     "rounding": {
+      "mode": "half_up",
+      "digits": 0
+     }
+    },
+    {
+     "name": "trials_variance",
+     "label": "試行回数の分散",
+     "type": "decimal",
+     "unit": "trials",
+     "rounding": {
+      "mode": "half_up",
+      "digits": 2
+     }
+    },
+    {
+     "name": "trials_stddev",
+     "label": "試行回数の標準偏差",
+     "type": "decimal",
+     "unit": "trials",
+     "rounding": {
+      "mode": "half_up",
+      "digits": 2
+     }
+    },
+    {
+     "name": "cost_variance",
+     "label": "SEED費用の分散",
+     "type": "decimal",
+     "unit": "SEED",
+     "rounding": {
+      "mode": "half_up",
+      "digits": 2
+     }
+    },
+    {
+     "name": "cost_stddev",
+     "label": "SEED費用の標準偏差",
+     "type": "decimal",
+     "unit": "SEED",
+     "rounding": {
+      "mode": "half_up",
+      "digits": 2
+     }
+    },
+    {
+     "name": "cost_for_50",
+     "label": "SEED費用（50%到達）",
+     "type": "integer",
+     "unit": "SEED",
+     "rounding": {
+      "mode": "half_up",
+      "digits": 0
+     }
+    },
+    {
+     "name": "cost_for_90",
+     "label": "SEED費用（90%到達）",
+     "type": "integer",
+     "unit": "SEED",
+     "rounding": {
+      "mode": "half_up",
+      "digits": 0
+     }
+    },
+    {
+     "name": "cost_for_99",
+     "label": "SEED費用（99%到達）",
+     "type": "integer",
+     "unit": "SEED",
+     "rounding": {
+      "mode": "half_up",
+      "digits": 0
+     }
+    },
+    {
+     "name": "trials_for_50",
+     "label": "50%到達に必要な試行回数",
+     "type": "integer",
+     "unit": "trials",
+     "rounding": {
+      "mode": "half_up",
+      "digits": 0
+     }
+    },
+    {
+     "name": "trials_for_90",
+     "label": "90%到達に必要な試行回数",
+     "type": "integer",
+     "unit": "trials",
+     "rounding": {
+      "mode": "half_up",
+      "digits": 0
+     }
+    },
+    {
+     "name": "trials_for_99",
+     "label": "99%到達に必要な試行回数",
+     "type": "integer",
+     "unit": "trials",
      "rounding": {
       "mode": "half_up",
       "digits": 0
@@ -5266,7 +6229,19 @@
          ]
         ]
        ]
-      }
+      },
+      "distribution_outputs": [
+       "trials_variance",
+       "trials_stddev",
+       "cost_variance",
+       "cost_stddev",
+       "cost_for_50",
+       "cost_for_90",
+       "cost_for_99",
+       "trials_for_50",
+       "trials_for_90",
+       "trials_for_99"
+      ]
      }
     }
    ],
@@ -5529,6 +6504,96 @@
       "mode": "half_up",
       "digits": 6
      }
+    },
+    {
+     "name": "trials_variance",
+     "label": "試行回数の分散",
+     "type": "decimal",
+     "unit": "trials",
+     "rounding": {
+      "mode": "half_up",
+      "digits": 2
+     }
+    },
+    {
+     "name": "trials_stddev",
+     "label": "試行回数の標準偏差",
+     "type": "decimal",
+     "unit": "trials",
+     "rounding": {
+      "mode": "half_up",
+      "digits": 2
+     }
+    },
+    {
+     "name": "successes_variance",
+     "label": "成功回数の分散",
+     "type": "decimal",
+     "unit": "count",
+     "rounding": {
+      "mode": "half_up",
+      "digits": 2
+     }
+    },
+    {
+     "name": "successes_stddev",
+     "label": "成功回数の標準偏差",
+     "type": "decimal",
+     "unit": "count",
+     "rounding": {
+      "mode": "half_up",
+      "digits": 2
+     }
+    },
+    {
+     "name": "cost_variance",
+     "label": "費用の分散",
+     "type": "decimal",
+     "unit": "SEED",
+     "rounding": {
+      "mode": "half_up",
+      "digits": 2
+     }
+    },
+    {
+     "name": "cost_stddev",
+     "label": "費用の標準偏差",
+     "type": "decimal",
+     "unit": "SEED",
+     "rounding": {
+      "mode": "half_up",
+      "digits": 2
+     }
+    },
+    {
+     "name": "cost_for_50",
+     "label": "費用（50%到達）",
+     "type": "integer",
+     "unit": "SEED",
+     "rounding": {
+      "mode": "half_up",
+      "digits": 0
+     }
+    },
+    {
+     "name": "cost_for_90",
+     "label": "費用（90%到達）",
+     "type": "integer",
+     "unit": "SEED",
+     "rounding": {
+      "mode": "half_up",
+      "digits": 0
+     }
+    },
+    {
+     "name": "cost_for_99",
+     "label": "費用（99%到達）",
+     "type": "integer",
+     "unit": "SEED",
+     "rounding": {
+      "mode": "half_up",
+      "digits": 0
+     }
     }
    ],
    "methods": [
@@ -5549,7 +6614,18 @@
        "budget_cumulative_probability"
       ],
       "cost_per_trial": "input:cost_per_trial",
-      "budget": "input:budget"
+      "budget": "input:budget",
+      "distribution_outputs": [
+       "trials_variance",
+       "trials_stddev",
+       "successes_variance",
+       "successes_stddev",
+       "cost_variance",
+       "cost_stddev",
+       "cost_for_50",
+       "cost_for_90",
+       "cost_for_99"
+      ]
      }
     },
     {

@@ -12,6 +12,7 @@ import (
 	"math"
 	"math/big"
 	"regexp"
+	"sort"
 	"strconv"
 	"strings"
 )
@@ -42,12 +43,13 @@ type CalculationResult struct {
 	Reasons []string       `json:"reasons"`
 }
 
-// Initial, adjustable random-trial caps. They are separate constants so the
-// chat and simulator surfaces can be tuned independently after measurement;
-// neither value is a measured optimum. Keep in sync with engine.ts.
+// Random-trial caps per surface. They are separate constants so the chat
+// and simulator surfaces can be tuned independently; the simulator budget
+// is large enough for repeated samples of low-probability rules. Keep in
+// sync with engine.ts.
 const (
 	ChatRandomTrialLimit      = 10000
-	SimulatorRandomTrialLimit = 10000
+	SimulatorRandomTrialLimit = 1000000
 )
 
 // RandomTrialTheoretical carries the theoretical values a trial summary must
@@ -60,6 +62,26 @@ type RandomTrialTheoretical struct {
 	CumulativeProbability string   `json:"cumulative_probability,omitempty"`
 	ExpectedTrials        any      `json:"expected_trials,omitempty"`
 	StageProbabilities    []string `json:"stage_probabilities,omitempty"`
+	// Analytic distribution values, filled only in the repeated-samples
+	// mode so the single-run summary keeps its existing shape. Quantiles
+	// are integer strings, or {"kind":"infinity"} when a probability is 0.
+	TrialsVariance any    `json:"trials_variance,omitempty"`
+	TrialsStddev   any    `json:"trials_stddev,omitempty"`
+	TrialsFor50    any    `json:"trials_for_50,omitempty"`
+	TrialsFor90    any    `json:"trials_for_90,omitempty"`
+	TrialsFor99    any    `json:"trials_for_99,omitempty"`
+	DamageVariance string `json:"damage_variance,omitempty"`
+	DamageStddev   string `json:"damage_stddev,omitempty"`
+	DamageFor50    string `json:"damage_for_50,omitempty"`
+	DamageFor90    string `json:"damage_for_90,omitempty"`
+	DamageFor99    string `json:"damage_for_99,omitempty"`
+}
+
+// RandomTrialHistogramBin is one equal-width bin of the repeated samples.
+type RandomTrialHistogramBin struct {
+	From  float64 `json:"from"`
+	To    float64 `json:"to"`
+	Count int     `json:"count"`
 }
 
 // RandomTrialResult is a summary only; individual draws are never returned.
@@ -70,7 +92,7 @@ type RandomTrialResult struct {
 	Region          string                 `json:"region"`
 	Version         string                 `json:"version"`
 	SHA256          string                 `json:"sha256"`
-	Kind            string                 `json:"kind,omitempty"` // bernoulli | level_transition
+	Kind            string                 `json:"kind,omitempty"` // bernoulli | level_transition | markov | weapon
 	Seed            string                 `json:"seed"`           // normalized unsigned 64-bit decimal
 	RequestedTrials int                    `json:"requested_trials"`
 	Trials          int                    `json:"trials"` // draws executed; level transitions stop at the target
@@ -78,6 +100,19 @@ type RandomTrialResult struct {
 	Completed       bool                   `json:"completed"`
 	Theoretical     RandomTrialTheoretical `json:"theoretical"`
 	Reasons         []string               `json:"reasons"`
+	// Repeated-samples summary, present only in that mode (pointers so a
+	// zero-sample result still serializes the fields, and the single-run
+	// JSON shape is unchanged). Sample values are draws to completion, or
+	// damage for the weapon kind.
+	SampleCount      *int                       `json:"sample_count,omitempty"`
+	SampleMean       *string                    `json:"sample_mean,omitempty"`
+	SampleStddev     *string                    `json:"sample_stddev,omitempty"`
+	SampleFor50      *float64                   `json:"sample_for_50,omitempty"`
+	SampleFor90      *float64                   `json:"sample_for_90,omitempty"`
+	SampleFor99      *float64                   `json:"sample_for_99,omitempty"`
+	Histogram        *[]RandomTrialHistogramBin `json:"histogram,omitempty"`
+	LowSample        *bool                      `json:"low_sample,omitempty"`
+	CompletedSamples *int                       `json:"completed_samples,omitempty"`
 }
 type calculationPort struct {
 	Name  string `json:"name"`
@@ -87,7 +122,7 @@ type calculationPort struct {
 		Min *float64 `json:"min"`
 		Max *float64 `json:"max"`
 	} `json:"range"`
-	Required bool            `json:"required"`
+	Required bool `json:"required"`
 	// RequiredWhen makes an input applicable only when the selector input
 	// equals the declared value; unrelated inputs may be absent and a
 	// supplied unrelated value is ignored.
@@ -491,13 +526,51 @@ func (e *CalculationEngine) calculateInternal(ruleID string, inputs map[string]a
 }
 
 // trialSpec is the probability derived while computing the theoretical
-// outputs, reused by RunRandomTrials so trials never re-derive it by a
-// second path.
+// outputs, reused by RunRandomTrials and by the distribution outputs so
+// neither re-derives it by a second path. Keep the model in sync with
+// engine.ts: identical float64 operations in identical order.
+//
+// kind is bernoulli (one geometric stage), level_transition (independent
+// geometric stages), markov (enhancement +0..+11 with drops) or weapon
+// (a distribution over damage values).
 type trialSpec struct {
-	kind           string // bernoulli | level_transition
-	probability    *big.Rat
-	probabilities  []*big.Rat
+	kind           string
+	probability    *big.Rat   // bernoulli
+	probabilities  []*big.Rat // geometric stages; bernoulli holds [probability]
 	expectedTrials *big.Rat
+	// stageCosts is the per-trial cost aligned with probabilities (SEED,
+	// or points where the rule label says points); fixedCost is a constant
+	// added once (a non-consumable scroll price). hasCost distinguishes a
+	// declared zero cost from no cost model.
+	stageCosts []float64
+	fixedCost  float64
+	hasCost    bool
+	// trialCount is the declared trial_count input for binomial
+	// successes variance; nil when the rule has no such input.
+	trialCount *float64
+	// markov states 0..markovTo-1 starting at markovFrom.
+	markovFrom, markovTo int
+	markovProbabilities  []*big.Rat // success probability per state
+	markovDropTo         []int      // drop target per state, -1 = stay on failure
+	markovDropProb       []*big.Rat // unconditional drop probability per state
+	// weapon damage distribution, merged and sorted by value; bands keep
+	// the table order for sampling.
+	weaponValues []weaponValue
+	weaponBands  []weaponBand
+	// extras holds sub-distributions addressed by output-name prefix:
+	// "specific" (relic), "scroll"/"bianu"/"eta" (encrypt optimization).
+	extras map[string]*trialSpec
+}
+
+type weaponValue struct {
+	value       float64
+	probability float64
+}
+
+type weaponBand struct {
+	probability *big.Rat
+	loK, hiK    int64 // enhancement constant x5 range, integers uniform
+	apply       func(k int64) float64
 }
 
 // splitmix64. Identical arithmetic in engine.ts (explicit BigInt masking
@@ -525,6 +598,13 @@ var randomTrialMethods = map[string]bool{
 	"encrypt_probability": true, "exclusive_draw": true, "level_transition": true,
 }
 
+// Declared-calculation rules whose formula yields a trialSpec. Other
+// declared formulas have no probability model and stay unsupported.
+var randomTrialDeclaredRules = map[string]bool{
+	"calculator:encrypt": true, "calculator:weapon": true,
+	"simulator:relic": true, "simulator:hammer": true,
+}
+
 // SupportsRandomTrials reports ready rules whose probability this engine can
 // derive. Inputs and equipment context are still validated by
 // RunRandomTrials itself.
@@ -534,9 +614,13 @@ func (e *CalculationEngine) SupportsRandomTrials(ruleID string) bool {
 		return false
 	}
 	for _, method := range rule.Methods {
-		if !randomTrialMethods[method.Type] {
-			return false
+		if randomTrialMethods[method.Type] {
+			continue
 		}
+		if method.Type == "declared_calculation" && randomTrialDeclaredRules[ruleID] {
+			continue
+		}
+		return false
 	}
 	return true
 }
@@ -545,13 +629,104 @@ func (e *CalculationEngine) SupportsRandomTrials(ruleID string) bool {
 // returns only the summary plus theoretical values. surface is "chat" or
 // "simulator"; seed is an unsigned 64-bit decimal string, matching engine.ts.
 func (e *CalculationEngine) RunRandomTrials(ruleID string, inputs map[string]any, surface string, trials int, seed string, equipment ...CalculationEquipment) RandomTrialResult {
-	return e.RunRandomTrialsWithLimit(ruleID, inputs, surface, trials, seed, 0, equipment...)
+	return e.runRandomTrials(ruleID, inputs, surface, trials, seed, 0, false, equipment...)
 }
 
 // RunRandomTrialsWithLimit is RunRandomTrials with a caller-configured cap.
 // A positive limit replaces the surface default, so the configured chat cap
 // is the effective cap instead of a second, ignored setting.
 func (e *CalculationEngine) RunRandomTrialsWithLimit(ruleID string, inputs map[string]any, surface string, trials int, seed string, limitOverride int, equipment ...CalculationEquipment) RandomTrialResult {
+	return e.runRandomTrials(ruleID, inputs, surface, trials, seed, limitOverride, false, equipment...)
+}
+
+// RunRandomTrialsRepeated is the repeated-samples mode: trials is a total
+// draw budget, spent on complete samples (draws to first success, draws to
+// the target stage, or one weapon damage draw counting as one trial). An
+// incomplete final sample is discarded. The existing summary fields
+// describe the first completed sample; the sample_* fields summarize all
+// completed samples. The single-run mode above is unchanged.
+func (e *CalculationEngine) RunRandomTrialsRepeated(ruleID string, inputs map[string]any, surface string, trials int, seed string, equipment ...CalculationEquipment) RandomTrialResult {
+	return e.runRandomTrials(ruleID, inputs, surface, trials, seed, 0, true, equipment...)
+}
+
+// RunRandomTrialsRepeatedWithLimit is RunRandomTrialsRepeated with a
+// caller-configured cap, as in RunRandomTrialsWithLimit.
+func (e *CalculationEngine) RunRandomTrialsRepeatedWithLimit(ruleID string, inputs map[string]any, surface string, trials int, seed string, limitOverride int, equipment ...CalculationEquipment) RandomTrialResult {
+	return e.runRandomTrials(ruleID, inputs, surface, trials, seed, limitOverride, true, equipment...)
+}
+
+// drawWeaponSample draws one damage value: the band is chosen by
+// cumulative probability with draw/2^64, then the integer k in the band by
+// the next draw modulo the band width. A fixed stage still consumes the
+// draw pair so the stream position depends only on the sample count.
+func drawWeaponSample(rng *splitmix64, spec *trialSpec) float64 {
+	draw := rng.next()
+	cumulative := new(big.Rat)
+	band := spec.weaponBands[len(spec.weaponBands)-1]
+	for _, candidate := range spec.weaponBands {
+		cumulative.Add(cumulative, candidate.probability)
+		if drawSucceeds(draw, cumulative) {
+			band = candidate
+			break
+		}
+	}
+	k := band.loK + int64(rng.next()%uint64(band.hiK-band.loK+1))
+	return band.apply(k)
+}
+
+// runOneSample runs one sample within budget draws. It returns the sample
+// value (draws to completion, or damage), the draws consumed against the
+// budget, the stages completed, and whether the sample completed. A
+// zero-stage sample completes immediately consuming no budget; callers
+// must not loop on it.
+func runOneSample(rng *splitmix64, spec *trialSpec, budget int) (value float64, consumed, stages int, completed bool) {
+	switch spec.kind {
+	case "weapon":
+		if budget < 1 {
+			return 0, 0, 0, false
+		}
+		return drawWeaponSample(rng, spec), 1, 1, true
+	case "bernoulli":
+		for consumed < budget {
+			consumed++
+			if drawSucceeds(rng.next(), spec.probability) {
+				return float64(consumed), consumed, 1, true
+			}
+		}
+		return 0, consumed, 0, false
+	case "markov":
+		state := spec.markovFrom
+		for state < spec.markovTo && consumed < budget {
+			consumed++
+			draw := rng.next()
+			p := spec.markovProbabilities[state]
+			if drawSucceeds(draw, p) {
+				state++
+			} else if spec.markovDropTo[state] >= 0 {
+				// One draw per trial: [p, p+drop) drops, the rest stays.
+				threshold := new(big.Rat).Add(p, spec.markovDropProb[state])
+				if drawSucceeds(draw, threshold) {
+					state = spec.markovDropTo[state]
+				}
+			}
+		}
+		stages = state - spec.markovFrom
+		if stages < 0 {
+			stages = 0
+		}
+		return float64(consumed), consumed, stages, state >= spec.markovTo
+	default: // level_transition
+		for consumed < budget && stages < len(spec.probabilities) {
+			consumed++
+			if drawSucceeds(rng.next(), spec.probabilities[stages]) {
+				stages++
+			}
+		}
+		return float64(consumed), consumed, stages, stages == len(spec.probabilities)
+	}
+}
+
+func (e *CalculationEngine) runRandomTrials(ruleID string, inputs map[string]any, surface string, trials int, seed string, limitOverride int, repeated bool, equipment ...CalculationEquipment) RandomTrialResult {
 	summary := RandomTrialResult{
 		Status: "unavailable", RuleID: ruleID, Region: "jp",
 		Version: e.document.Version, SHA256: e.document.SHA256,
@@ -604,7 +779,9 @@ func (e *CalculationEngine) RunRandomTrialsWithLimit(ruleID string, inputs map[s
 	}
 	rng := &splitmix64{state: seedValue}
 	summary.Kind = spec.kind
-	if spec.kind == "bernoulli" {
+	if repeated {
+		runRepeatedSamples(&summary, rng, spec, trials)
+	} else if spec.kind == "bernoulli" {
 		for i := 0; i < trials; i++ {
 			if drawSucceeds(rng.next(), spec.probability) {
 				summary.Successes++
@@ -612,6 +789,28 @@ func (e *CalculationEngine) RunRandomTrialsWithLimit(ruleID string, inputs map[s
 		}
 		summary.Trials = trials
 		summary.Completed = true
+	} else if spec.kind == "weapon" {
+		// One damage sample per requested trial; there is no success
+		// count, so Successes reports the samples drawn.
+		for i := 0; i < trials; i++ {
+			drawWeaponSample(rng, spec)
+		}
+		summary.Trials = trials
+		summary.Successes = trials
+		summary.Completed = true
+	} else {
+		// Failure retains the stage (markov failure may drop); a success
+		// advances one stage. Stop as soon as the target is reached, so
+		// Trials can be below the requested budget.
+		_, consumed, stages, completed := runOneSample(rng, spec, trials)
+		summary.Trials = consumed
+		summary.Successes = stages
+		summary.Completed = completed
+	}
+	// Theoretical values. The single-run shape is unchanged; the repeated
+	// mode additionally carries the analytic distribution.
+	switch spec.kind {
+	case "bernoulli":
 		expected := new(big.Rat).Mul(spec.probability, new(big.Rat).SetInt64(int64(trials)))
 		summary.Theoretical.Probability = spec.probability.FloatString(6)
 		summary.Theoretical.ExpectedSuccesses = expected.FloatString(6)
@@ -621,24 +820,149 @@ func (e *CalculationEngine) RunRandomTrialsWithLimit(ruleID string, inputs map[s
 		} else {
 			summary.Theoretical.ExpectedTrials = new(big.Rat).Inv(spec.probability).FloatString(2)
 		}
-	} else {
-		// Failure retains the stage (already enforced for the theoretical
-		// result); a success advances one stage. Stop as soon as the target
-		// stage is reached, so Trials can be below the requested budget.
-		for summary.Trials < trials && summary.Successes < len(spec.probabilities) {
-			summary.Trials++
-			if drawSucceeds(rng.next(), spec.probabilities[summary.Successes]) {
-				summary.Successes++
-			}
-		}
-		summary.Completed = summary.Successes == len(spec.probabilities)
+	case "level_transition":
 		summary.Theoretical.ExpectedTrials = spec.expectedTrials.FloatString(2)
 		for _, probability := range spec.probabilities {
 			summary.Theoretical.StageProbabilities = append(summary.Theoretical.StageProbabilities, probability.FloatString(6))
 		}
+	case "markov":
+		summary.Theoretical.ExpectedTrials = spec.expectedTrials.FloatString(2)
+		for state := spec.markovFrom; state < spec.markovTo; state++ {
+			summary.Theoretical.StageProbabilities = append(summary.Theoretical.StageProbabilities, spec.markovProbabilities[state].FloatString(6))
+		}
+	}
+	if repeated {
+		fillTheoreticalDistribution(&summary.Theoretical, spec)
 	}
 	summary.Status = "ok"
 	return summary
+}
+
+// fillTheoreticalDistribution adds analytic variance/stddev/quantiles to a
+// repeated-samples summary.
+func fillTheoreticalDistribution(theoretical *RandomTrialTheoretical, spec *trialSpec) {
+	if spec.kind == "weapon" {
+		if len(spec.weaponValues) == 0 {
+			return
+		}
+		variance, quantiles := weaponStats(spec)
+		theoretical.DamageVariance = formatFloatHalfUp(variance, 2)
+		theoretical.DamageStddev = formatFloatHalfUp(math.Sqrt(variance), 2)
+		theoretical.DamageFor50 = formatFloatHalfUp(quantiles[0], 0)
+		theoretical.DamageFor90 = formatFloatHalfUp(quantiles[1], 0)
+		theoretical.DamageFor99 = formatFloatHalfUp(quantiles[2], 0)
+		return
+	}
+	var variance float64
+	var quantiles [3]float64
+	var infinite bool
+	if spec.kind == "markov" {
+		_, variance = markovMoments(spec)
+		quantiles = markovQuantiles(spec)
+	} else {
+		probs := specProbabilities(spec)
+		variance, infinite = stageVariance(probs)
+		if !infinite {
+			quantiles, infinite = trialsQuantiles(probs)
+		}
+	}
+	if infinite || math.IsInf(variance, 0) || math.IsNaN(variance) {
+		infinity := map[string]string{"kind": "infinity"}
+		theoretical.TrialsVariance = infinity
+		theoretical.TrialsStddev = infinity
+		theoretical.TrialsFor50 = infinity
+		theoretical.TrialsFor90 = infinity
+		theoretical.TrialsFor99 = infinity
+		return
+	}
+	theoretical.TrialsVariance = formatFloatHalfUp(variance, 2)
+	theoretical.TrialsStddev = formatFloatHalfUp(math.Sqrt(variance), 2)
+	theoretical.TrialsFor50 = formatFloatHalfUp(quantiles[0], 0)
+	theoretical.TrialsFor90 = formatFloatHalfUp(quantiles[1], 0)
+	theoretical.TrialsFor99 = formatFloatHalfUp(quantiles[2], 0)
+}
+
+// runRepeatedSamples spends the budget on complete samples and fills the
+// sample summary. The first completed sample fills Trials/Successes.
+func runRepeatedSamples(summary *RandomTrialResult, rng *splitmix64, spec *trialSpec, budget int) {
+	var samples []float64
+	remaining := budget
+	firstTrials, firstStages := 0, 0
+	for remaining > 0 {
+		value, consumed, stages, completed := runOneSample(rng, spec, remaining)
+		if !completed {
+			break
+		}
+		if len(samples) == 0 {
+			firstTrials, firstStages = consumed, stages
+		}
+		samples = append(samples, value)
+		remaining -= consumed
+		if consumed == 0 {
+			// Zero-stage sample: one sample represents the degenerate
+			// distribution; looping would never spend the budget.
+			break
+		}
+	}
+	summary.Trials = firstTrials
+	summary.Successes = firstStages
+	summary.Completed = len(samples) > 0
+	count := len(samples)
+	summary.SampleCount = &count
+	summary.CompletedSamples = &count
+	low := count < 100
+	summary.LowSample = &low
+	meanText, stddevText := "0.00", "0.00"
+	quantiles := [3]float64{}
+	histogram := []RandomTrialHistogramBin{}
+	if count > 0 {
+		sum := 0.0
+		for _, v := range samples {
+			sum += v
+		}
+		mean := sum / float64(count)
+		variance := 0.0
+		for _, v := range samples {
+			d := v - mean
+			variance += d * d
+		}
+		variance /= float64(count)
+		meanText = formatFloatHalfUp(mean, 2)
+		stddevText = formatFloatHalfUp(math.Sqrt(variance), 2)
+		sorted := append([]float64{}, samples...)
+		sort.Float64s(sorted)
+		for i, q := range []float64{0.5, 0.9, 0.99} {
+			index := int(math.Ceil(q*float64(count))) - 1
+			if index < 0 {
+				index = 0
+			}
+			quantiles[i] = sorted[index]
+		}
+		min, max := sorted[0], sorted[count-1]
+		if min == max {
+			histogram = append(histogram, RandomTrialHistogramBin{From: min, To: max, Count: count})
+		} else {
+			width := (max - min) / 20
+			for i := 0; i < 20; i++ {
+				histogram = append(histogram, RandomTrialHistogramBin{
+					From: min + float64(i)*width, To: min + float64(i+1)*width,
+				})
+			}
+			for _, v := range samples {
+				index := int((v - min) / width)
+				if index > 19 {
+					index = 19
+				}
+				histogram[index].Count++
+			}
+		}
+	}
+	summary.SampleMean = &meanText
+	summary.SampleStddev = &stddevText
+	summary.SampleFor50 = &quantiles[0]
+	summary.SampleFor90 = &quantiles[1]
+	summary.SampleFor99 = &quantiles[2]
+	summary.Histogram = &histogram
 }
 
 type calculationValue struct {
@@ -647,6 +971,12 @@ type calculationValue struct {
 	infinity    bool
 	probability *big.Rat
 	trials      uint64
+	// text is a preformatted distribution value (float64 half_up, see
+	// formatFloatHalfUp); distribution marks values that may be infinity
+	// even when the port type is plain decimal/integer.
+	text         string
+	hasText      bool
+	distribution bool
 }
 
 // formatCumulative certifies the final rounding with outward integer bounds.
@@ -731,6 +1061,680 @@ func trialsFor(p *big.Rat, q float64) *big.Rat {
 	return new(big.Rat).SetInt(n)
 }
 
+// --- Distribution outputs -------------------------------------------------
+// Analytic variance/stddev/quantiles derived from the same trialSpec as
+// the random trials. All float64 operations and their order are mirrored
+// in engine.ts; do not reassociate them. Values are filled only for output
+// names the rule declares, so definitions without distribution outputs
+// keep their existing result shape.
+
+const distributionTrialCap = 2000000
+
+// formatFloatHalfUp formats v with half_up rounding at digits, identical
+// in both engines: scaled = v * 10^digits, rounded = floor(scaled + 0.5),
+// then the exact integer value of that float64 as a decimal string (so
+// variances beyond 2^53 print the same digits in Go and TypeScript).
+func formatFloatHalfUp(v float64, digits int) string {
+	if v < 0 {
+		return "-" + formatFloatHalfUp(-v, digits)
+	}
+	factor := 1.0
+	for i := 0; i < digits; i++ {
+		factor *= 10
+	}
+	rounded := math.Floor(v*factor + 0.5)
+	text, _ := new(big.Float).SetFloat64(rounded).Int(nil)
+	digitsText := text.String()
+	if digits == 0 {
+		return digitsText
+	}
+	for len(digitsText) <= digits {
+		digitsText = "0" + digitsText
+	}
+	return digitsText[:len(digitsText)-digits] + "." + digitsText[len(digitsText)-digits:]
+}
+
+func specProbabilities(spec *trialSpec) []float64 {
+	probs := make([]float64, len(spec.probabilities))
+	for i, p := range spec.probabilities {
+		probs[i], _ = p.Float64()
+	}
+	return probs
+}
+
+func specStageCost(spec *trialSpec, i int) float64 {
+	if i < len(spec.stageCosts) {
+		return spec.stageCosts[i]
+	}
+	return 0
+}
+
+// stageVariance is sum (1-p)/p^2 over geometric stages; infinite when any
+// stage probability is 0. Empty stages have variance 0.
+func stageVariance(probs []float64) (float64, bool) {
+	variance := 0.0
+	for _, p := range probs {
+		if p == 0 {
+			return 0, true
+		}
+		variance += (1 - p) / (p * p)
+	}
+	return variance, false
+}
+
+func costVariance(spec *trialSpec, probs []float64) (float64, bool) {
+	if spec.kind == "markov" {
+		return 0, false
+	}
+	variance := 0.0
+	for i, p := range probs {
+		if p == 0 {
+			return 0, true
+		}
+		c := specStageCost(spec, i)
+		variance += c * c * (1 - p) / (p * p)
+	}
+	return variance, false
+}
+
+// trialsPMF convolves geometric stage pmfs. dp is indexed by total trials.
+// Each stage expands t with g[t] = p*dp[t-1] + (1-p)*g[t-1] until the
+// cumulative mass reaches the threshold (the final stage uses
+// finalThreshold; earlier stages keep 1-1e-12 so truncating an early stage
+// cannot move the final 99% quantile), capped at distributionTrialCap.
+func trialsPMF(probs []float64, finalThreshold float64) []float64 {
+	dp := []float64{1}
+	for stage, p := range probs {
+		threshold := finalThreshold
+		if stage < len(probs)-1 {
+			threshold = 1 - 1e-12
+		}
+		// Earlier truncation already discarded up to 1e-12 of mass, so
+		// the reachable cumulative is the retained mass; stop 1e-12
+		// short of it instead of expanding to the cap.
+		dpMass := 0.0
+		for _, prob := range dp {
+			dpMass += prob
+		}
+		if threshold > dpMass-1e-12 {
+			threshold = dpMass - 1e-12
+		}
+		g := make([]float64, 1, len(dp)+64)
+		cumulative := 0.0
+		for t := 1; ; t++ {
+			prev := 0.0
+			if t-1 < len(dp) {
+				prev = dp[t-1]
+			}
+			gt := p*prev + (1-p)*g[t-1]
+			g = append(g, gt)
+			cumulative += gt
+			if cumulative >= threshold || t >= distributionTrialCap {
+				break
+			}
+		}
+		dp = g
+	}
+	return dp
+}
+
+func quantilesFromPMF(dp []float64) [3]float64 {
+	quantiles := [3]float64{distributionTrialCap, distributionTrialCap, distributionTrialCap}
+	targets := [3]float64{0.5, 0.9, 0.99}
+	found := 0
+	cumulative := 0.0
+	for t, prob := range dp {
+		cumulative += prob
+		for found < 3 && cumulative >= targets[found] {
+			quantiles[found] = float64(t)
+			found++
+		}
+		if found == 3 {
+			break
+		}
+	}
+	return quantiles
+}
+
+// trialsQuantiles returns the 50/90/99% trial counts for geometric stages.
+func trialsQuantiles(probs []float64) ([3]float64, bool) {
+	for _, p := range probs {
+		if p == 0 {
+			return [3]float64{}, true
+		}
+	}
+	if len(probs) == 0 {
+		return [3]float64{}, false
+	}
+	return quantilesFromPMF(trialsPMF(probs, 1-1e-12)), false
+}
+
+// costQuantiles convolves per-cost-group trial distributions. Stages are
+// grouped by their per-trial cost in first-appearance order; each group's
+// pmf is truncated at cumulative 0.999999 with entries below 1e-12 pruned
+// (tail mass is not renormalized). Convolution iterates existing costs in
+// ascending order so float addition order is deterministic. Entries below
+// 1e-15 are pruned, and a map over 400000 entries sheds its smallest
+// probabilities while the pruned mass stays below 1e-9.
+//
+// The exact map convolution is used only when the product of the group
+// pmf entry counts is at most 400000: for enhancement +12..+15 or a full
+// siena/core range each group pmf has ~1e5 entries and the exact map
+// would need ~1e10 entries. Larger cases use costQuantilesBinned.
+func costQuantiles(spec *trialSpec, probs []float64) ([3]float64, bool) {
+	if spec.kind == "markov" {
+		return [3]float64{}, false
+	}
+	var groupCosts []float64
+	groupProbs := map[float64][]float64{}
+	for i, p := range probs {
+		c := specStageCost(spec, i)
+		if c == 0 {
+			continue
+		}
+		if _, ok := groupProbs[c]; !ok {
+			groupCosts = append(groupCosts, c)
+		}
+		groupProbs[c] = append(groupProbs[c], p)
+	}
+	if len(groupCosts) == 0 {
+		return [3]float64{spec.fixedCost, spec.fixedCost, spec.fixedCost}, false
+	}
+	for _, p := range probs {
+		if p == 0 {
+			return [3]float64{}, true
+		}
+	}
+	if len(groupCosts) == 1 {
+		c := groupCosts[0]
+		q, _ := trialsQuantiles(groupProbs[c])
+		return [3]float64{c*q[0] + spec.fixedCost, c*q[1] + spec.fixedCost, c*q[2] + spec.fixedCost}, false
+	}
+	// Estimate the exact convolution size before building any map.
+	product := 1.0
+	groupPMFs := map[float64][]float64{}
+	for _, c := range groupCosts {
+		pmf := trialsPMF(groupProbs[c], 0.999999)
+		groupPMFs[c] = pmf
+		entries := 0
+		for t := 1; t < len(pmf); t++ {
+			if pmf[t] >= 1e-12 {
+				entries++
+			}
+		}
+		product *= float64(entries)
+		if product > 400000 {
+			return costQuantilesBinned(spec, probs), false
+		}
+	}
+	dist := map[float64]float64{0: 1}
+	for _, c := range groupCosts {
+		pmf := groupPMFs[c]
+		type entry struct {
+			trials int
+			prob   float64
+		}
+		var entries []entry
+		for t := 1; t < len(pmf); t++ {
+			if pmf[t] >= 1e-12 {
+				entries = append(entries, entry{t, pmf[t]})
+			}
+		}
+		keys := make([]float64, 0, len(dist))
+		for cost := range dist {
+			keys = append(keys, cost)
+		}
+		sort.Float64s(keys)
+		next := map[float64]float64{}
+		for _, cost := range keys {
+			prob := dist[cost]
+			for _, e := range entries {
+				next[cost+c*float64(e.trials)] += prob * e.prob
+			}
+		}
+		for cost, prob := range next {
+			if prob < 1e-15 {
+				delete(next, cost)
+			}
+		}
+		if len(next) > 400000 {
+			type costProb struct {
+				cost, prob float64
+			}
+			sorted := make([]costProb, 0, len(next))
+			for cost, prob := range next {
+				sorted = append(sorted, costProb{cost, prob})
+			}
+			sort.Slice(sorted, func(i, j int) bool {
+				if sorted[i].prob != sorted[j].prob {
+					return sorted[i].prob < sorted[j].prob
+				}
+				return sorted[i].cost < sorted[j].cost
+			})
+			prunedMass := 0.0
+			for _, e := range sorted {
+				if len(next) <= 400000 || prunedMass+e.prob >= 1e-9 {
+					break
+				}
+				delete(next, e.cost)
+				prunedMass += e.prob
+			}
+		}
+		dist = next
+	}
+	costs := make([]float64, 0, len(dist))
+	for cost := range dist {
+		costs = append(costs, cost)
+	}
+	sort.Float64s(costs)
+	targets := [3]float64{0.5, 0.9, 0.99}
+	quantiles := [3]float64{}
+	found := 0
+	cumulative := 0.0
+	for _, cost := range costs {
+		cumulative += dist[cost]
+		for found < 3 && cumulative >= targets[found] {
+			quantiles[found] = cost + spec.fixedCost
+			found++
+		}
+	}
+	for ; found < 3; found++ {
+		// Ignored tail mass left the cumulative below the target; the
+		// largest retained cost is the deterministic fallback.
+		quantiles[found] = costs[len(costs)-1] + spec.fixedCost
+	}
+	return quantiles, false
+}
+
+// costQuantilesBinned approximates cost quantiles for large multi-cost
+// distributions by DP over cost bins. Bin width starts at the smallest
+// per-trial cost / 20 and grows only enough to keep stages*bins within
+// 24000000 and bins at most 2000000; the bin range covers mean + 6 stddev. Each stage cost rounds
+// to a whole number of bins (half_up, at least 1) and the stage recurrence
+// is g[x] = p*dp[x-step] + (1-p)*g[x-step], expanding only to the bins
+// covering that stage's cumulative mean + 6 stddev. All operations and
+// their order are mirrored in engine.ts.
+func costQuantilesBinned(spec *trialSpec, probs []float64) [3]float64 {
+	type stage struct{ p, c float64 }
+	var stages []stage
+	minCost := math.Inf(1)
+	mean, variance := 0.0, 0.0
+	for i, p := range probs {
+		c := specStageCost(spec, i)
+		if c == 0 {
+			continue
+		}
+		stages = append(stages, stage{p, c})
+		if c < minCost {
+			minCost = c
+		}
+		mean += c / p
+		variance += c * c * (1 - p) / (p * p)
+	}
+	if len(stages) == 0 || variance == 0 {
+		return [3]float64{mean + spec.fixedCost, mean + spec.fixedCost, mean + spec.fixedCost}
+	}
+	upper := mean + 6*math.Sqrt(variance)
+	width := minCost / 20
+	bins := int(math.Ceil(upper / width))
+	if bins > 2000000 {
+		width *= float64(bins) / 2000000
+		bins = int(math.Ceil(upper / width))
+	}
+	if work := float64(len(stages)) * float64(bins); work > 24000000 {
+		width *= work / 24000000
+		bins = int(math.Ceil(upper / width))
+	}
+	if bins < 1 {
+		bins = 1
+	}
+	dp := make([]float64, bins+1)
+	dp[0] = 1
+	g := make([]float64, bins+1)
+	stageMean, stageVariance := 0.0, 0.0
+	meanOffset := 0.0
+	limit := 0
+	for _, st := range stages {
+		step := int(math.Floor(st.c/width + 0.5))
+		if step == 0 {
+			// A per-trial cost far below the bin width (a 1000-SEED
+			// scroll next to a 200M-SEED eta stage) cannot round to a
+			// whole bin without inflating it by orders of magnitude;
+			// it contributes its mean as a constant instead.
+			meanOffset += st.c / st.p
+			continue
+		}
+		stageMean += st.c / st.p
+		stageVariance += st.c * st.c * (1 - st.p) / (st.p * st.p)
+		limit = int(math.Ceil((stageMean + 6*math.Sqrt(stageVariance)) / width))
+		if limit > bins {
+			limit = bins
+		}
+		clear(g[:limit+1])
+		for x := step; x <= limit; x++ {
+			g[x] = st.p*dp[x-step] + (1-st.p)*g[x-step]
+		}
+		dp, g = g, dp
+	}
+	if limit == 0 {
+		return [3]float64{mean + spec.fixedCost, mean + spec.fixedCost, mean + spec.fixedCost}
+	}
+	targets := [3]float64{0.5, 0.9, 0.99}
+	quantiles := [3]float64{}
+	found := 0
+	cumulative := 0.0
+	for x := 0; x <= limit; x++ {
+		cumulative += dp[x]
+		for found < 3 && cumulative >= targets[found] {
+			quantiles[found] = float64(x)*width + meanOffset + spec.fixedCost
+			found++
+		}
+		if found == 3 {
+			break
+		}
+	}
+	for ; found < 3; found++ {
+		quantiles[found] = float64(limit)*width + meanOffset + spec.fixedCost
+	}
+	return quantiles
+}
+
+// markovTransitions builds per-state (target, probability) lists in
+// success, drop, stay order; target -1 is the absorbing goal.
+func markovTransitions(spec *trialSpec) [][][2]any {
+	n := spec.markovTo
+	transitions := make([][][2]any, n)
+	for i := 0; i < n; i++ {
+		p, _ := spec.markovProbabilities[i].Float64()
+		drop := 0.0
+		if spec.markovDropProb[i] != nil {
+			drop, _ = spec.markovDropProb[i].Float64()
+		}
+		success := i + 1
+		if success >= n {
+			success = -1
+		}
+		list := [][2]any{{success, p}}
+		if spec.markovDropTo[i] >= 0 && drop > 0 {
+			list = append(list, [2]any{spec.markovDropTo[i], drop})
+		}
+		list = append(list, [2]any{i, 1 - p - drop})
+		transitions[i] = list
+	}
+	return transitions
+}
+
+// solveMarkovSystem solves (I-P)x = rhs by Gauss-Jordan elimination with
+// the first nonzero pivot in each column, mirroring engine.ts.
+func solveMarkovSystem(transitions [][][2]any, rhs []float64) []float64 {
+	n := len(transitions)
+	matrix := make([][]float64, n)
+	for i := 0; i < n; i++ {
+		row := make([]float64, n)
+		row[i] = 1
+		for _, tr := range transitions[i] {
+			if target := tr[0].(int); target >= 0 {
+				row[target] -= tr[1].(float64)
+			}
+		}
+		matrix[i] = row
+	}
+	b := append([]float64{}, rhs...)
+	for c := 0; c < n; c++ {
+		pivot := c
+		for pivot < n && matrix[pivot][c] == 0 {
+			pivot++
+		}
+		if pivot == n {
+			continue
+		}
+		matrix[c], matrix[pivot] = matrix[pivot], matrix[c]
+		b[c], b[pivot] = b[pivot], b[c]
+		for r := 0; r < n; r++ {
+			if r == c || matrix[r][c] == 0 {
+				continue
+			}
+			factor := matrix[r][c] / matrix[c][c]
+			for j := 0; j < n; j++ {
+				matrix[r][j] -= factor * matrix[c][j]
+			}
+			b[r] -= factor * b[c]
+		}
+	}
+	x := make([]float64, n)
+	for i := 0; i < n; i++ {
+		if matrix[i][i] != 0 {
+			x[i] = b[i] / matrix[i][i]
+		}
+	}
+	return x
+}
+
+// markovMoments returns mean and variance of trials to the target via the
+// first- and second-moment linear equations.
+func markovMoments(spec *trialSpec) (float64, float64) {
+	if spec.markovFrom >= spec.markovTo {
+		return 0, 0
+	}
+	transitions := markovTransitions(spec)
+	ones := make([]float64, spec.markovTo)
+	for i := range ones {
+		ones[i] = 1
+	}
+	mean := solveMarkovSystem(transitions, ones)
+	rhs := make([]float64, spec.markovTo)
+	for i := 0; i < spec.markovTo; i++ {
+		sum := 0.0
+		for _, tr := range transitions[i] {
+			if target := tr[0].(int); target >= 0 {
+				sum += tr[1].(float64) * mean[target]
+			}
+		}
+		rhs[i] = 1 + 2*sum
+	}
+	second := solveMarkovSystem(transitions, rhs)
+	m := mean[spec.markovFrom]
+	variance := second[spec.markovFrom] - m*m
+	if variance < 0 {
+		variance = 0
+	}
+	return m, variance
+}
+
+// markovQuantiles iterates the state distribution until the absorbed mass
+// reaches 0.99, capped at distributionTrialCap trials.
+func markovQuantiles(spec *trialSpec) [3]float64 {
+	if spec.markovFrom >= spec.markovTo {
+		return [3]float64{}
+	}
+	transitions := markovTransitions(spec)
+	dist := make([]float64, spec.markovTo)
+	dist[spec.markovFrom] = 1
+	next := make([]float64, spec.markovTo)
+	absorbed := 0.0
+	targets := [3]float64{0.5, 0.9, 0.99}
+	quantiles := [3]float64{distributionTrialCap, distributionTrialCap, distributionTrialCap}
+	found := 0
+	for t := 1; t <= distributionTrialCap; t++ {
+		clear(next)
+		for i, mass := range dist {
+			if mass == 0 {
+				continue
+			}
+			for _, tr := range transitions[i] {
+				if target := tr[0].(int); target < 0 {
+					absorbed += mass * tr[1].(float64)
+				} else {
+					next[target] += mass * tr[1].(float64)
+				}
+			}
+		}
+		dist, next = next, dist
+		for found < 3 && absorbed >= targets[found] {
+			quantiles[found] = float64(t)
+			found++
+		}
+		if found == 3 {
+			break
+		}
+	}
+	return quantiles
+}
+
+func weaponStats(spec *trialSpec) (float64, [3]float64) {
+	mean := 0.0
+	for _, v := range spec.weaponValues {
+		mean += v.probability * v.value
+	}
+	variance := 0.0
+	for _, v := range spec.weaponValues {
+		d := v.value - mean
+		variance += v.probability * d * d
+	}
+	targets := [3]float64{0.5, 0.9, 0.99}
+	quantiles := [3]float64{}
+	found := 0
+	cumulative := 0.0
+	for _, v := range spec.weaponValues {
+		cumulative += v.probability
+		for found < 3 && cumulative >= targets[found] {
+			quantiles[found] = v.value
+			found++
+		}
+	}
+	for ; found < 3; found++ {
+		quantiles[found] = spec.weaponValues[len(spec.weaponValues)-1].value
+	}
+	return variance, quantiles
+}
+
+// fillDistributionOutputs adds declared distribution outputs that the
+// methods did not already produce. Undeclared names are never added.
+func fillDistributionOutputs(rule calculationRule, values map[string]calculationValue, spec *trialSpec) {
+	if spec == nil {
+		return
+	}
+	declared := map[string]bool{}
+	for _, port := range rule.Outputs {
+		declared[port.Name] = true
+	}
+	needed := func(names ...string) bool {
+		for _, name := range names {
+			if declared[name] {
+				if _, ok := values[name]; !ok {
+					return true
+				}
+			}
+		}
+		return false
+	}
+	set := func(name string, value calculationValue) {
+		if declared[name] {
+			if _, ok := values[name]; !ok {
+				value.distribution = true
+				values[name] = value
+			}
+		}
+	}
+	text := func(s string) calculationValue { return calculationValue{text: s, hasText: true} }
+	infinity := calculationValue{infinity: true}
+	// fillTrials fills <prefix>trials_variance/stddev and, when quantile
+	// names are given, the three quantile outputs for one (sub-)spec.
+	fillTrials := func(prefix string, sub *trialSpec, quantileNames [3]string) {
+		if sub == nil {
+			return
+		}
+		var probs []float64
+		if sub.kind != "markov" {
+			probs = specProbabilities(sub)
+		}
+		if needed(prefix+"trials_variance", prefix+"trials_stddev") {
+			var variance float64
+			var infinite bool
+			if sub.kind == "markov" {
+				_, variance = markovMoments(sub)
+			} else {
+				variance, infinite = stageVariance(probs)
+			}
+			if infinite || math.IsInf(variance, 0) || math.IsNaN(variance) {
+				set(prefix+"trials_variance", infinity)
+				set(prefix+"trials_stddev", infinity)
+			} else {
+				set(prefix+"trials_variance", text(formatFloatHalfUp(variance, 2)))
+				set(prefix+"trials_stddev", text(formatFloatHalfUp(math.Sqrt(variance), 2)))
+			}
+		}
+		if quantileNames[0] != "" && needed(quantileNames[0], quantileNames[1], quantileNames[2]) {
+			var quantiles [3]float64
+			var infinite bool
+			if sub.kind == "markov" {
+				quantiles = markovQuantiles(sub)
+			} else {
+				quantiles, infinite = trialsQuantiles(probs)
+			}
+			for i, name := range quantileNames {
+				if infinite {
+					set(name, infinity)
+				} else {
+					set(name, text(formatFloatHalfUp(quantiles[i], 0)))
+				}
+			}
+		}
+	}
+	if spec.kind == "weapon" {
+		if needed("damage_variance", "damage_stddev", "damage_for_50", "damage_for_90", "damage_for_99") && len(spec.weaponValues) > 0 {
+			variance, quantiles := weaponStats(spec)
+			if math.IsInf(variance, 0) || math.IsNaN(variance) {
+				set("damage_variance", infinity)
+				set("damage_stddev", infinity)
+			} else {
+				set("damage_variance", text(formatFloatHalfUp(variance, 2)))
+				set("damage_stddev", text(formatFloatHalfUp(math.Sqrt(variance), 2)))
+			}
+			for i, name := range []string{"damage_for_50", "damage_for_90", "damage_for_99"} {
+				set(name, text(formatFloatHalfUp(quantiles[i], 0)))
+			}
+		}
+		return
+	}
+	fillTrials("", spec, [3]string{"trials_for_50", "trials_for_90", "trials_for_99"})
+	probs := specProbabilities(spec)
+	if needed("cost_variance", "cost_stddev") {
+		variance, infinite := costVariance(spec, probs)
+		if infinite || math.IsInf(variance, 0) || math.IsNaN(variance) {
+			set("cost_variance", infinity)
+			set("cost_stddev", infinity)
+		} else {
+			set("cost_variance", text(formatFloatHalfUp(variance, 2)))
+			set("cost_stddev", text(formatFloatHalfUp(math.Sqrt(variance), 2)))
+		}
+	}
+	if needed("cost_for_50", "cost_for_90", "cost_for_99") {
+		quantiles, infinite := costQuantiles(spec, probs)
+		for i, name := range []string{"cost_for_50", "cost_for_90", "cost_for_99"} {
+			if infinite {
+				set(name, infinity)
+			} else {
+				set(name, text(formatFloatHalfUp(quantiles[i], 0)))
+			}
+		}
+	}
+	if spec.trialCount != nil && spec.probability != nil && needed("successes_variance", "successes_stddev") {
+		p, _ := spec.probability.Float64()
+		variance := *spec.trialCount * p * (1 - p)
+		set("successes_variance", text(formatFloatHalfUp(variance, 2)))
+		set("successes_stddev", text(formatFloatHalfUp(math.Sqrt(variance), 2)))
+	}
+	if specific := spec.extras["specific"]; specific != nil {
+		fillTrials("specific_", specific, [3]string{"trials_for_50_specific", "trials_for_90_specific", "trials_for_99_specific"})
+	}
+	for _, prefix := range []string{"scroll", "bianu", "eta"} {
+		if sub := spec.extras[prefix]; sub != nil {
+			fillTrials(prefix+"_", sub, [3]string{})
+		}
+	}
+}
+
 func (e *CalculationEngine) calculateRule(rule calculationRule, inputs map[string]any) (map[string]any, *trialSpec, error) {
 	fail := errors.New("unsupported or unverified definition")
 	// A ready assumption-based rule is an unknown premise: the generated
@@ -745,7 +1749,7 @@ func (e *CalculationEngine) calculateRule(rule calculationRule, inputs map[strin
 	var spec *trialSpec
 	specConflict := false
 	recordSpec := func(next *trialSpec) {
-		if specConflict {
+		if specConflict || next == nil {
 			return
 		}
 		if spec == nil {
@@ -755,6 +1759,18 @@ func (e *CalculationEngine) calculateRule(rule calculationRule, inputs map[strin
 		if spec.kind != "bernoulli" || next.kind != "bernoulli" || spec.probability.Cmp(next.probability) != 0 {
 			spec = nil
 			specConflict = true
+			return
+		}
+		// Same bernoulli probability from two methods (cumulative
+		// probability + expectation): merge the cost/trial-count model
+		// whichever method declared it.
+		if spec.trialCount == nil {
+			spec.trialCount = next.trialCount
+		}
+		if !spec.hasCost && next.hasCost {
+			spec.stageCosts = next.stageCosts
+			spec.fixedCost = next.fixedCost
+			spec.hasCost = true
 		}
 	}
 	for _, m := range rule.Methods {
@@ -783,7 +1799,16 @@ func (e *CalculationEngine) calculateRule(rule calculationRule, inputs map[strin
 				return nil, nil, fail
 			}
 			if q, err := rational(p); err == nil {
-				recordSpec(&trialSpec{kind: "bernoulli", probability: q})
+				next := &trialSpec{kind: "bernoulli", probability: q, probabilities: []*big.Rat{q}}
+				if m.Type == "cumulative_probability" {
+					if n, err := operand(b.Trials, inputs); err == nil {
+						next.trialCount = &n
+					}
+					cost, _ := operand(b.CostPerTrial, inputs)
+					next.stageCosts = []float64{cost}
+					next.hasCost = true
+				}
+				recordSpec(next)
 			}
 			if m.Type == "expectation" {
 				if b.Distribution != "geometric" || b.ZeroProbability != "infinity" {
@@ -1042,15 +2067,31 @@ func (e *CalculationEngine) calculateRule(rule calculationRule, inputs map[strin
 					}
 					values[b.ExtraOutputs[2]] = calculationValue{scalar: nextProb}
 				}
-				probabilities := []*big.Rat{}
-				if from < to {
-					percent := basePercent[int(from)] + int64(luck)
+				// Markov model over states 0..to-1: success advances one
+				// stage, failure at +7 or above may drop (probability
+				// (1-p)*(10-tags)/10), otherwise the stage is retained.
+				markov := &trialSpec{
+					kind: "markov", expectedTrials: new(big.Rat).Set(expected),
+					markovFrom: int(from), markovTo: int(to), hasCost: true,
+				}
+				for i := 0; i < int(to); i++ {
+					percent := basePercent[i] + int64(luck)
 					if percent > 100 {
 						percent = 100
 					}
-					probabilities = append(probabilities, big.NewRat(percent, 100))
+					prob := big.NewRat(percent, 100)
+					markov.markovProbabilities = append(markov.markovProbabilities, prob)
+					if i >= 7 {
+						failProb := new(big.Rat).Sub(big.NewRat(1, 1), prob)
+						markov.markovDropTo = append(markov.markovDropTo, dropTo[i])
+						markov.markovDropProb = append(markov.markovDropProb,
+							new(big.Rat).Mul(failProb, big.NewRat(int64(10-tags), 10)))
+					} else {
+						markov.markovDropTo = append(markov.markovDropTo, -1)
+						markov.markovDropProb = append(markov.markovDropProb, new(big.Rat))
+					}
 				}
-				recordSpec(&trialSpec{kind: "level_transition", probabilities: probabilities, expectedTrials: new(big.Rat).Set(expected)})
+				recordSpec(markov)
 			} else {
 				var aggregate string
 				if (parameter.Values["type"] != "equipment_enhancement" && parameter.Values["type"] != "siena_amplification" && parameter.Values["type"] != "core_enhancement") || parameter.Values["failure_behavior"] != "retain_level" || b.FailureBehavior != parameter.ID+"#/values/failure_behavior" || !b.ConsumeOnFailure || b.Discount != "none" || json.Unmarshal(b.Aggregate, &aggregate) != nil || aggregate != "sum_geometric_expectations" {
@@ -1080,6 +2121,8 @@ func (e *CalculationEngine) calculateRule(rule calculationRule, inputs map[strin
 					return nil, nil, fail
 				}
 				stageProbabilities := []*big.Rat{}
+				stageSeedCosts := []float64{}
+				seedField := b.CostFields["expected_seed_cost"]
 				for _, row := range selected {
 					prob, ok := row[probabilityField].(string)
 					if !ok {
@@ -1090,6 +2133,16 @@ func (e *CalculationEngine) calculateRule(rule calculationRule, inputs map[strin
 						return nil, nil, fail
 					}
 					stageProbabilities = append(stageProbabilities, new(big.Rat).Set(p))
+					seedCost := 0.0
+					if seedField != "" {
+						if c, err := number(row[seedField]); err == nil {
+							seedCost = c
+							if costTransform == "floor_half" {
+								seedCost = math.Floor(seedCost / 2)
+							}
+						}
+					}
+					stageSeedCosts = append(stageSeedCosts, seedCost)
 					trials := new(big.Rat).Inv(p)
 					totals[b.AttemptsOutput].Add(totals[b.AttemptsOutput], trials)
 					for name, field := range b.CostFields {
@@ -1144,7 +2197,22 @@ func (e *CalculationEngine) calculateRule(rule calculationRule, inputs map[strin
 					}
 					values[b.ExtraOutputs[2]] = calculationValue{scalar: nextProb}
 				}
-				recordSpec(&trialSpec{kind: "level_transition", probabilities: stageProbabilities, expectedTrials: new(big.Rat).Set(totals[b.AttemptsOutput])})
+				// The stage list (and its seed costs, discount applied)
+				// repeats slot_count times, matching the multiplied
+				// expected trials and seed cost above.
+				discountFactor := 1.0
+				if v, err := operand(b.DiscountPercent, inputs); err == nil {
+					discountFactor = 1 - v/100
+				}
+				repeatedProbabilities := []*big.Rat{}
+				repeatedCosts := []float64{}
+				for slot := int64(0); slot < slotCount; slot++ {
+					repeatedProbabilities = append(repeatedProbabilities, stageProbabilities...)
+					for _, c := range stageSeedCosts {
+						repeatedCosts = append(repeatedCosts, c*discountFactor)
+					}
+				}
+				recordSpec(&trialSpec{kind: "level_transition", probabilities: repeatedProbabilities, stageCosts: repeatedCosts, hasCost: true, expectedTrials: new(big.Rat).Set(totals[b.AttemptsOutput])})
 			}
 		case "linear_expression":
 			if len(m.ParameterRefs) != 0 || len(b.Terms) == 0 {
@@ -1337,108 +2405,108 @@ func (e *CalculationEngine) calculateRule(rule calculationRule, inputs map[strin
 					return nil, nil, fail
 				}
 				set(0, new(big.Rat).Mul(new(big.Rat).Mul(power, crit), big.NewRat(1, 100)))
-			if b.Formula == "damage_estimate" {
-				kind, err := num("calculation_kind")
-				if err != nil {
-					return nil, nil, fail
-				}
-				if kind == 1 {
-					attack, e1 := num("attack_power")
-					defense, e2 := num("defense")
-					hits, e3 := num("hits")
-					elemDiff, e4 := num("element_difference")
-					combo, e5 := num("combo")
-					weapon, e6 := num("weapon_additional_total")
-					skillInc, e7 := inp("skill_increase_percent")
-					skillFixed, e8 := inp("skill_fixed_percent")
-					critInc, e9 := inp("critical_increase_percent")
-					other, e10 := inp("other_multiplier_percent")
-					if e1 != nil || e2 != nil || e3 != nil || e4 != nil || e5 != nil || e6 != nil || e7 != nil || e8 != nil || e9 != nil || e10 != nil || hits < 1 {
+				if b.Formula == "damage_estimate" {
+					kind, err := num("calculation_kind")
+					if err != nil {
 						return nil, nil, fail
 					}
-					trunc2 := func(q *big.Rat) *big.Rat {
-						scaled := new(big.Rat).Mul(q, big.NewRat(100, 1))
-						return new(big.Rat).SetFrac(new(big.Int).Quo(scaled.Num(), scaled.Denom()), big.NewInt(100))
-					}
-					d := trunc2(new(big.Rat).Add(new(big.Rat).Mul(new(big.Rat).Mul(power, big.NewRat(1, 100)), new(big.Rat).Add(big.NewRat(1, 1), new(big.Rat).Mul(skillInc, big.NewRat(1, 100)))), new(big.Rat).Mul(skillFixed, big.NewRat(1, 100))))
-					f := trunc2(new(big.Rat).Mul(new(big.Rat).Mul(crit, big.NewRat(1, 100)), new(big.Rat).Add(big.NewRat(1, 1), new(big.Rat).Mul(critInc, big.NewRat(1, 100)))))
-					elem := elemDiff
-					if elem < 0 {
-						elem = 0
-					}
-					if elem > 80 {
-						elem = 80
-					}
-					base := attack - defense
-					if base < 0 {
-						base = 0
-					}
-					per := big.NewRat(int64(base), 1)
-					buffAttack, buffFinal, buffErr := combatBuffs()
-					if buffErr != nil {
-						return nil, nil, buffErr
-					}
-					if v, err := num("attack_damage_percent"); err == nil {
-						buffAttack += int64(v)
-						if buffAttack > 290 {
-							buffAttack = 290
+					if kind == 1 {
+						attack, e1 := num("attack_power")
+						defense, e2 := num("defense")
+						hits, e3 := num("hits")
+						elemDiff, e4 := num("element_difference")
+						combo, e5 := num("combo")
+						weapon, e6 := num("weapon_additional_total")
+						skillInc, e7 := inp("skill_increase_percent")
+						skillFixed, e8 := inp("skill_fixed_percent")
+						critInc, e9 := inp("critical_increase_percent")
+						other, e10 := inp("other_multiplier_percent")
+						if e1 != nil || e2 != nil || e3 != nil || e4 != nil || e5 != nil || e6 != nil || e7 != nil || e8 != nil || e9 != nil || e10 != nil || hits < 1 {
+							return nil, nil, fail
 						}
-					}
-					if v, err := num("final_damage_percent"); err == nil {
-						buffFinal += int64(v)
-						if buffFinal > 45 {
-							buffFinal = 45
+						trunc2 := func(q *big.Rat) *big.Rat {
+							scaled := new(big.Rat).Mul(q, big.NewRat(100, 1))
+							return new(big.Rat).SetFrac(new(big.Int).Quo(scaled.Num(), scaled.Denom()), big.NewInt(100))
 						}
+						d := trunc2(new(big.Rat).Add(new(big.Rat).Mul(new(big.Rat).Mul(power, big.NewRat(1, 100)), new(big.Rat).Add(big.NewRat(1, 1), new(big.Rat).Mul(skillInc, big.NewRat(1, 100)))), new(big.Rat).Mul(skillFixed, big.NewRat(1, 100))))
+						f := trunc2(new(big.Rat).Mul(new(big.Rat).Mul(crit, big.NewRat(1, 100)), new(big.Rat).Add(big.NewRat(1, 1), new(big.Rat).Mul(critInc, big.NewRat(1, 100)))))
+						elem := elemDiff
+						if elem < 0 {
+							elem = 0
+						}
+						if elem > 80 {
+							elem = 80
+						}
+						base := attack - defense
+						if base < 0 {
+							base = 0
+						}
+						per := big.NewRat(int64(base), 1)
+						buffAttack, buffFinal, buffErr := combatBuffs()
+						if buffErr != nil {
+							return nil, nil, buffErr
+						}
+						if v, err := num("attack_damage_percent"); err == nil {
+							buffAttack += int64(v)
+							if buffAttack > 290 {
+								buffAttack = 290
+							}
+						}
+						if v, err := num("final_damage_percent"); err == nil {
+							buffFinal += int64(v)
+							if buffFinal > 45 {
+								buffFinal = 45
+							}
+						}
+						for _, m := range []*big.Rat{d, f, big.NewRat(int64(100000+elem*625), 100000), new(big.Rat).Mul(other, big.NewRat(1, 100)), big.NewRat(100+buffAttack, 100), big.NewRat(100+buffFinal, 100)} {
+							per.Mul(per, m)
+						}
+						if combo == 1 {
+							per.Mul(per, big.NewRat(115, 100))
+						}
+						perHit := floorRat(per)
+						total := new(big.Rat).Add(new(big.Rat).Mul(perHit, big.NewRat(int64(hits), 1)), big.NewRat(int64(int(weapon)/int(hits)*int(hits)), 1))
+						set(1, perHit)
+						set(2, total)
+						set(3, new(big.Rat).Mul(new(big.Rat).Mul(power, crit), big.NewRat(int64(hits), 100)))
+						noncrit := perHit
+						if f.Sign() != 0 {
+							noncrit = floorRat(new(big.Rat).Quo(per, f))
+						}
+						set(4, noncrit)
+						critRate := big.NewRat(100, 1)
+						if v, err := inp("critical_rate_percent"); err == nil {
+							critRate = v
+						}
+						weaponAdd := int64(int(weapon) / int(hits) * int(hits))
+						noncritTotal := new(big.Rat).Add(new(big.Rat).Mul(noncrit, big.NewRat(int64(hits), 1)), big.NewRat(weaponAdd, 1))
+						set(5, new(big.Rat).Add(noncritTotal, new(big.Rat).Mul(new(big.Rat).Quo(critRate, big.NewRat(100, 1)), new(big.Rat).Sub(total, noncritTotal))))
+						targetTotal, _ := num("target_total_damage")
+						denom := new(big.Rat).Mul(d, f)
+						denom.Mul(denom, big.NewRat(int64(100000+elem*625), 100000))
+						denom.Mul(denom, new(big.Rat).Mul(other, big.NewRat(1, 100)))
+						denom.Mul(denom, big.NewRat(100+buffAttack, 100))
+						denom.Mul(denom, big.NewRat(100+buffFinal, 100))
+						if combo == 1 {
+							denom.Mul(denom, big.NewRat(115, 100))
+						}
+						neededBase := new(big.Rat)
+						if int64(targetTotal) > weaponAdd && denom.Sign() != 0 {
+							neededBase = new(big.Rat).Quo(big.NewRat(int64(targetTotal)-weaponAdd, int64(hits)), denom)
+						}
+						needed := new(big.Rat)
+						if targetTotal != 0 {
+							needed.Add(neededBase, big.NewRat(int64(defense), 1))
+						}
+						ceil := new(big.Int).Quo(needed.Num(), needed.Denom())
+						if new(big.Int).Rem(needed.Num(), needed.Denom()).Sign() != 0 {
+							ceil.Add(ceil, big.NewInt(1))
+						}
+						set(6, new(big.Rat).SetInt(ceil))
+					} else {
+						set(3, new(big.Rat).Mul(new(big.Rat).Mul(power, crit), big.NewRat(1, 100)))
 					}
-					for _, m := range []*big.Rat{d, f, big.NewRat(int64(100000+elem*625), 100000), new(big.Rat).Mul(other, big.NewRat(1, 100)), big.NewRat(100+buffAttack, 100), big.NewRat(100+buffFinal, 100)} {
-						per.Mul(per, m)
-					}
-					if combo == 1 {
-						per.Mul(per, big.NewRat(115, 100))
-					}
-					perHit := floorRat(per)
-					total := new(big.Rat).Add(new(big.Rat).Mul(perHit, big.NewRat(int64(hits), 1)), big.NewRat(int64(int(weapon)/int(hits)*int(hits)), 1))
-					set(1, perHit)
-					set(2, total)
-					set(3, new(big.Rat).Mul(new(big.Rat).Mul(power, crit), big.NewRat(int64(hits), 100)))
-					noncrit := perHit
-					if f.Sign() != 0 {
-						noncrit = floorRat(new(big.Rat).Quo(per, f))
-					}
-					set(4, noncrit)
-					critRate := big.NewRat(100, 1)
-					if v, err := inp("critical_rate_percent"); err == nil {
-						critRate = v
-					}
-					weaponAdd := int64(int(weapon) / int(hits) * int(hits))
-					noncritTotal := new(big.Rat).Add(new(big.Rat).Mul(noncrit, big.NewRat(int64(hits), 1)), big.NewRat(weaponAdd, 1))
-					set(5, new(big.Rat).Add(noncritTotal, new(big.Rat).Mul(new(big.Rat).Quo(critRate, big.NewRat(100, 1)), new(big.Rat).Sub(total, noncritTotal))))
-					targetTotal, _ := num("target_total_damage")
-					denom := new(big.Rat).Mul(d, f)
-					denom.Mul(denom, big.NewRat(int64(100000+elem*625), 100000))
-					denom.Mul(denom, new(big.Rat).Mul(other, big.NewRat(1, 100)))
-					denom.Mul(denom, big.NewRat(100+buffAttack, 100))
-					denom.Mul(denom, big.NewRat(100+buffFinal, 100))
-					if combo == 1 {
-						denom.Mul(denom, big.NewRat(115, 100))
-					}
-					neededBase := new(big.Rat)
-					if int64(targetTotal) > weaponAdd && denom.Sign() != 0 {
-						neededBase = new(big.Rat).Quo(big.NewRat(int64(targetTotal)-weaponAdd, int64(hits)), denom)
-					}
-					needed := new(big.Rat)
-					if targetTotal != 0 {
-						needed.Add(neededBase, big.NewRat(int64(defense), 1))
-					}
-					ceil := new(big.Int).Quo(needed.Num(), needed.Denom())
-					if new(big.Int).Rem(needed.Num(), needed.Denom()).Sign() != 0 {
-						ceil.Add(ceil, big.NewInt(1))
-					}
-					set(6, new(big.Rat).SetInt(ceil))
-				} else {
-					set(3, new(big.Rat).Mul(new(big.Rat).Mul(power, crit), big.NewRat(1, 100)))
 				}
-			}
 			case "weapon_damage":
 				seriesIdx, err1 := num("series")
 				stage, err2 := num("stage")
@@ -1595,6 +2663,61 @@ func (e *CalculationEngine) calculateRule(rule calculationRule, inputs map[strin
 				}
 				set(16, nextExpected)
 				set(17, new(big.Rat).Sub(nextExpected, expected))
+				// Damage distribution: a fixed stage is a single value;
+				// banded stages draw the band by its probability, then an
+				// integer k uniformly in the band, value = apply(k/5).
+				weapon := &trialSpec{kind: "weapon"}
+				if fixedRaw, hasFixed := fixedByStage[strconv.Itoa(int(stage))]; hasFixed {
+					if fixed, err := rational(fixedRaw); err == nil {
+						value, _ := apply(fixed).Float64()
+						weapon.weaponValues = []weaponValue{{value: value, probability: 1}}
+						weapon.weaponBands = []weaponBand{{probability: big.NewRat(1, 1), loK: 0, hiK: 0,
+							apply: func(int64) float64 { return value }}}
+					}
+				} else if bands, okB := bandsByStage[strconv.Itoa(int(stage))].([]any); okB {
+					for _, raw := range bands {
+						band, ok := raw.([]any)
+						if !ok || len(band) != 3 {
+							continue
+						}
+						prob, e1 := rational(band[0])
+						lo, e2 := rational(band[1])
+						hi, e3 := rational(band[2])
+						if e1 != nil || e2 != nil || e3 != nil {
+							continue
+						}
+						loK := new(big.Rat).Mul(lo, big.NewRat(5, 1)).Num().Int64()
+						hiK := new(big.Rat).Mul(hi, big.NewRat(5, 1)).Num().Int64()
+						weapon.weaponBands = append(weapon.weaponBands, weaponBand{
+							probability: prob, loK: loK, hiK: hiK,
+							apply: func(k int64) float64 {
+								v, _ := apply(big.NewRat(k, 5)).Float64()
+								return v
+							},
+						})
+						probFloat, _ := prob.Float64()
+						each := probFloat / float64(hiK-loK+1)
+						for k := loK; k <= hiK; k++ {
+							v, _ := apply(big.NewRat(k, 5)).Float64()
+							weapon.weaponValues = append(weapon.weaponValues, weaponValue{value: v, probability: each})
+						}
+					}
+					sort.SliceStable(weapon.weaponValues, func(i, j int) bool {
+						return weapon.weaponValues[i].value < weapon.weaponValues[j].value
+					})
+					merged := weapon.weaponValues[:0]
+					for _, v := range weapon.weaponValues {
+						if len(merged) > 0 && merged[len(merged)-1].value == v.value {
+							merged[len(merged)-1].probability += v.probability
+						} else {
+							merged = append(merged, v)
+						}
+					}
+					weapon.weaponValues = merged
+				}
+				if len(weapon.weaponValues) > 0 {
+					recordSpec(weapon)
+				}
 			case "one_kill":
 				mode, err := num("mode")
 				if err != nil {
@@ -1760,6 +2883,9 @@ func (e *CalculationEngine) calculateRule(rule calculationRule, inputs map[strin
 				}
 				set(3, big.NewRat(hammers, 1))
 				set(4, big.NewRat(seed, 1))
+				recordSpec(&trialSpec{kind: "bernoulli", probability: new(big.Rat).Set(anySlot),
+					probabilities: []*big.Rat{new(big.Rat).Set(anySlot)},
+					stageCosts:    []float64{float64(seed)}, hasCost: true})
 			case "relic_success":
 				series, e1 := num("series")
 				stage, e2 := num("stage")
@@ -1809,6 +2935,26 @@ func (e *CalculationEngine) calculateRule(rule calculationRule, inputs map[strin
 				set(8, big.NewRat(costs[1], 1))
 				set(9, big.NewRat(costs[2], 1))
 				set(10, big.NewRat(costs[3], 1))
+				// All-remaining distribution: remaining_total geometric
+				// stages at percent/100, each costing cost_per_trial. The
+				// specific-kind distribution is a single bernoulli stage.
+				// An absurd remaining_total gets no spec (distribution
+				// outputs and random trials unavailable) rather than an
+				// unbounded stage list; theoretical outputs still compute.
+				if remainingTotal >= 0 && remainingTotal <= 100000 {
+					stageProb := big.NewRat(int64(percent), 100)
+					relic := &trialSpec{kind: "level_transition", hasCost: true,
+						expectedTrials: new(big.Rat).Set(expectedAll),
+						extras: map[string]*trialSpec{"specific": {
+							kind: "bernoulli", probability: new(big.Rat).Set(specific),
+							probabilities: []*big.Rat{new(big.Rat).Set(specific)},
+						}}}
+					for i := 0; i < int(remainingTotal); i++ {
+						relic.probabilities = append(relic.probabilities, stageProb)
+						relic.stageCosts = append(relic.stageCosts, costPerTrial)
+					}
+					recordSpec(relic)
+				}
 			case "encrypt_optimization":
 				scrolls, ok := b.Table["scrolls"].([]any)
 				if !ok {
@@ -1821,6 +2967,9 @@ func (e *CalculationEngine) calculateRule(rule calculationRule, inputs map[strin
 				type statResult struct {
 					enchants, reached, truncated, lastMinGain, feasible int
 					trials, cost                                        *big.Rat
+					rate                                                *big.Rat
+					price                                               float64
+					consumable                                          bool
 				}
 				statPlan := func(prefix string) (statResult, bool) {
 					var r statResult
@@ -1873,6 +3022,9 @@ func (e *CalculationEngine) calculateRule(rule calculationRule, inputs map[strin
 					if r.reached >= int(target) {
 						r.feasible = 1
 					}
+					r.rate = rate
+					r.price, _ = price.Float64()
+					r.consumable = consumable == 1
 					return r, true
 				}
 				primary, ok1 := statPlan("")
@@ -1989,6 +3141,66 @@ func (e *CalculationEngine) calculateRule(rule calculationRule, inputs map[strin
 				} else {
 					set(24, bianuTotal)
 				}
+				// Distribution model: each enchant is a geometric stage at
+				// the scroll rate (consumable scrolls cost their price per
+				// trial; a non-consumable scroll is a fixed constant), each
+				// increment is a bianu stage at (14-step)/20000 costing the
+				// fee, or an eta stage at 1/100 costing fee + scroll seed.
+				// The common distribution is scroll + the recommended
+				// method (scroll only when no increment is needed).
+				if primary.enchants+second.enchants+used <= 100000 {
+					scrollSpec := &trialSpec{kind: "level_transition", hasCost: true}
+					for _, stat := range []statResult{primary, second} {
+						for i := 0; i < stat.enchants; i++ {
+							scrollSpec.probabilities = append(scrollSpec.probabilities, stat.rate)
+							if stat.consumable {
+								scrollSpec.stageCosts = append(scrollSpec.stageCosts, stat.price)
+							} else {
+								scrollSpec.stageCosts = append(scrollSpec.stageCosts, 0)
+							}
+						}
+						if !stat.consumable && stat.enchants > 0 {
+							scrollSpec.fixedCost += stat.price
+						}
+					}
+					bianuSpec := &trialSpec{kind: "level_transition", hasCost: true}
+					for i := 0; i < used; i++ {
+						step := int(successes) + i
+						if step > 12 {
+							step = 12
+						}
+						bianuSpec.probabilities = append(bianuSpec.probabilities, big.NewRat(int64(14-step), 20000))
+						bianuSpec.stageCosts = append(bianuSpec.stageCosts, float64(bianuFee))
+					}
+					etaSpec := &trialSpec{kind: "level_transition", hasCost: true}
+					if etaAvailable == 1 {
+						etaFeeRaw, _ := num("eta_fee")
+						etaScrollSeed, _ := number(b.Table["eta_scroll_seed"])
+						etaStageCost := float64(discountFee(etaFeeRaw) + int64(etaScrollSeed))
+						for i := 0; i < used; i++ {
+							etaSpec.probabilities = append(etaSpec.probabilities, big.NewRat(1, 100))
+							etaSpec.stageCosts = append(etaSpec.stageCosts, etaStageCost)
+						}
+					}
+					common := &trialSpec{kind: "level_transition", hasCost: true,
+						fixedCost: scrollSpec.fixedCost,
+						extras:    map[string]*trialSpec{"scroll": scrollSpec, "bianu": bianuSpec, "eta": etaSpec}}
+					common.probabilities = append(common.probabilities, scrollSpec.probabilities...)
+					common.stageCosts = append(common.stageCosts, scrollSpec.stageCosts...)
+					expectedCommon := new(big.Rat).Set(scrollTrials)
+					switch recommended {
+					case 1:
+						common.probabilities = append(common.probabilities, bianuSpec.probabilities...)
+						common.stageCosts = append(common.stageCosts, bianuSpec.stageCosts...)
+						expectedCommon.Add(expectedCommon, bianuTrials)
+					case 2:
+						common.probabilities = append(common.probabilities, etaSpec.probabilities...)
+						common.stageCosts = append(common.stageCosts, etaSpec.stageCosts...)
+						expectedCommon.Add(expectedCommon, etaTrials)
+					}
+					common.expectedTrials = expectedCommon
+					recordSpec(common)
+				}
 			case "equipment_materials":
 				if len(m.ParameterRefs) != 1 {
 					return nil, nil, fail
@@ -2028,23 +3240,23 @@ func (e *CalculationEngine) calculateRule(rule calculationRule, inputs map[strin
 					if name == "" || err != nil || !qty.IsInt() {
 						return nil, nil, fail
 					}
-						mats = append(mats, mat{name, qty.Num().Int64()})
-					}
-					craftCount := int64(1)
-					if v, err := num("craft_count"); err == nil {
-						craftCount = int64(v)
-					}
-					if craftCount < 1 {
-						return nil, nil, fail
-					}
-					totalCount := int64(0)
-					for _, m := range mats {
-						required[m.name] = big.NewRat(m.qty*craftCount, 1)
-						totalCount += m.qty * craftCount
+					mats = append(mats, mat{name, qty.Num().Int64()})
+				}
+				craftCount := int64(1)
+				if v, err := num("craft_count"); err == nil {
+					craftCount = int64(v)
+				}
+				if craftCount < 1 {
+					return nil, nil, fail
+				}
+				totalCount := int64(0)
+				for _, m := range mats {
+					required[m.name] = big.NewRat(m.qty*craftCount, 1)
+					totalCount += m.qty * craftCount
 				}
 				values[b.Outputs[0]] = calculationValue{record: required}
-					values[b.Outputs[3]] = calculationValue{scalar: big.NewRat(int64(len(mats)), 1)}
-					values[b.Outputs[4]] = calculationValue{scalar: big.NewRat(totalCount, 1)}
+				values[b.Outputs[3]] = calculationValue{scalar: big.NewRat(int64(len(mats)), 1)}
+				values[b.Outputs[4]] = calculationValue{scalar: big.NewRat(totalCount, 1)}
 				preEvolution := int64(0)
 				if routeType == "evolution" {
 					preEvolution = craftCount
@@ -2207,7 +3419,8 @@ func (e *CalculationEngine) calculateRule(rule calculationRule, inputs map[strin
 				if probability == nil || probability.Sign() <= 0 || probability.Cmp(big.NewRat(1, 1)) > 0 || err != nil || trials < 0 || trials != math.Trunc(trials) || (len(b.Outputs) != 3 && len(b.Outputs) != 6 && len(b.Outputs) != 8) {
 					return nil, nil, fail
 				}
-				recordSpec(&trialSpec{kind: "bernoulli", probability: new(big.Rat).Set(probability)})
+				recordSpec(&trialSpec{kind: "bernoulli", probability: new(big.Rat).Set(probability),
+					probabilities: []*big.Rat{new(big.Rat).Set(probability)}, trialCount: &trials})
 				values[b.Outputs[0]] = calculationValue{scalar: probability}
 				values[b.Outputs[1]] = calculationValue{probability: probability, trials: uint64(trials)}
 				values[b.Outputs[2]] = calculationValue{scalar: new(big.Rat).Inv(probability)}
@@ -2313,7 +3526,15 @@ func (e *CalculationEngine) calculateRule(rule calculationRule, inputs map[strin
 				if !found || probability.Sign() <= 0 || probability.Cmp(big.NewRat(1, 1)) > 0 || err != nil || trials < 0 || trials != math.Trunc(trials) || (len(b.Outputs) != 3 && len(b.Outputs) != 6 && len(b.Outputs) != 9) {
 					return nil, nil, fail
 				}
-				recordSpec(&trialSpec{kind: "bernoulli", probability: new(big.Rat).Set(probability)})
+				// Cost is book points per trial: 90, or 200 for the other
+				// book kind (matching the expected_book_points output).
+				pointsPerTrial := 90.0
+				if resetKind, _ := operand("input:reset_kind", inputs); resetKind == 1 {
+					pointsPerTrial = 200
+				}
+				recordSpec(&trialSpec{kind: "bernoulli", probability: new(big.Rat).Set(probability),
+					probabilities: []*big.Rat{new(big.Rat).Set(probability)}, trialCount: &trials,
+					stageCosts: []float64{pointsPerTrial}, hasCost: true})
 				values[b.Outputs[0]] = calculationValue{scalar: probability}
 				values[b.Outputs[1]] = calculationValue{probability: probability, trials: uint64(trials)}
 				values[b.Outputs[2]] = calculationValue{scalar: new(big.Rat).Inv(probability)}
@@ -2416,6 +3637,7 @@ func (e *CalculationEngine) calculateRule(rule calculationRule, inputs map[strin
 			return nil, nil, fail
 		}
 	}
+	fillDistributionOutputs(rule, values, spec)
 	if len(values) == 0 || len(values) > len(rule.Outputs) {
 		return nil, nil, fail
 	}
@@ -2430,10 +3652,12 @@ func (e *CalculationEngine) calculateRule(rule calculationRule, inputs map[strin
 			return nil, nil, fail
 		}
 		switch {
+		case value.hasText:
+			outputs[port.Name] = value.text
 		case value.probability != nil:
 			outputs[port.Name] = formatCumulative(value.probability, value.trials, *r.Digits)
 		case value.infinity:
-			if port.Type != "decimal_or_infinity" {
+			if port.Type != "decimal_or_infinity" && !value.distribution {
 				return nil, nil, fail
 			}
 			outputs[port.Name] = map[string]string{"kind": "infinity"}

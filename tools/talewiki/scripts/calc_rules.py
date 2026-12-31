@@ -147,6 +147,10 @@ def validate_ready_method(method, rule, parameters):
                           'extra_outputs': list, 'current_enchant_value': str, 'is_effect': str},
         'declared_calculation': {'formula': str, 'inputs': dict, 'outputs': list, 'table': dict},
     }
+    # Distribution outputs (variance/stddev/quantiles) are computed by both
+    # engines from the same probability spec as the theoretical outputs.
+    if kind in schemas and 'distribution_outputs' in bindings:
+        schemas[kind]['distribution_outputs'] = list
     # Optional level-transition selectors (core dungeon category / class).
     if kind == 'level_transition':
         for optional in ('probability_field_by_input', 'cost_transform_by_input', 'extra_outputs', 'discount_percent', 'owned_seed', 'slot_count'):
@@ -163,7 +167,7 @@ def validate_ready_method(method, rule, parameters):
     if kind in ('cumulative_probability', 'expectation'):
         expected = {'probability', 'trials', 'output', 'extra_outputs', 'cost_per_trial', 'budget'} if kind == 'cumulative_probability' else {
             'distribution', 'probability', 'output', 'zero_probability'}
-        if method['parameter_refs'] or method['formula_refs'] or set(bindings) != expected \
+        if method['parameter_refs'] or method['formula_refs'] or set(bindings) - {'distribution_outputs'} != expected \
                 or bindings['probability'] != 'input:probability' \
                 or kind == 'cumulative_probability' and bindings['trials'] != 'input:trial_count' \
                 or kind == 'expectation' and (bindings['distribution'] != 'geometric' or bindings['zero_probability'] != 'infinity'):
@@ -206,7 +210,7 @@ def validate_ready_method(method, rule, parameters):
         else:
             expected = {'rows', 'from', 'to', 'interval', 'failure_behavior', 'probability_field',
                         'cost_fields', 'aggregate', 'attempts_output', 'consume_on_failure', 'discount'}
-            if not expected <= set(bindings) <= expected | {'probability_field_by_input', 'cost_transform_by_input', 'extra_outputs', 'discount_percent', 'owned_seed', 'slot_count'} or bindings['failure_behavior'] != refs[0] + '#/values/failure_behavior' \
+            if not expected <= set(bindings) <= expected | {'probability_field_by_input', 'cost_transform_by_input', 'extra_outputs', 'discount_percent', 'owned_seed', 'slot_count', 'distribution_outputs'} or bindings['failure_behavior'] != refs[0] + '#/values/failure_behavior' \
                     or pointer(bindings['failure_behavior'], parameters) != 'retain_level' \
                     or bindings['aggregate'] != 'sum_geometric_expectations' \
                     or bindings['consume_on_failure'] is not True or bindings['discount'] != 'none':
@@ -383,7 +387,7 @@ def validate_ready_method(method, rule, parameters):
                         or existing.get('type') != 'string' or existing.get('repeated') is not True:
                     raise ValueError('calc rules: invalid exclusive draw band/existing contract')
     outputs = set(outputs_by_name)
-    bound = set(bindings.get('outputs', [])) | set(bindings.get('extra_outputs', [])) | set(bindings.get('cost_fields', {}))
+    bound = set(bindings.get('outputs', [])) | set(bindings.get('extra_outputs', [])) | set(bindings.get('cost_fields', {})) | set(bindings.get('distribution_outputs', []))
     bound.update(bindings[k] for k in ('output', 'attempts_output') if k in bindings)
     if kind == 'declared_calculation':
         bound.update(bindings['outputs'])

@@ -14,7 +14,7 @@ export type CalculationResult = { status: "ok" | "blocked" | "invalid_input" | "
  * chat and simulator surfaces can be tuned independently after measurement;
  * neither value is a measured optimum. Keep in sync with calculation.go. */
 export const CHAT_RANDOM_TRIAL_LIMIT = 10000;
-export const SIMULATOR_RANDOM_TRIAL_LIMIT = 10000;
+export const SIMULATOR_RANDOM_TRIAL_LIMIT = 1000000;
 export type RandomTrialSurface = "chat" | "simulator";
 export type RandomTrialOptions = { surface: RandomTrialSurface; trials: number; seed: string; equipment?: CalculationEquipment; /** Caller-configured cap replacing the surface default when positive. */ limit?: number };
 export type RandomTrialTheoretical = {
@@ -30,12 +30,26 @@ export type RandomTrialTheoretical = {
   expected_trials?: string | { kind: "infinity" };
   /** Per-stage probabilities in order (level-transition rules only). */
   stage_probabilities?: string[];
+  /** Analytic distribution of one sample (repeated-samples mode only), half_up
+   * to 2 digits, or infinity when a stage probability is 0. Weapon rules
+   * use the damage_* names instead of trials_*. */
+  trials_variance?: string | { kind: "infinity" };
+  trials_stddev?: string | { kind: "infinity" };
+  trials_for_50?: string | { kind: "infinity" };
+  trials_for_90?: string | { kind: "infinity" };
+  trials_for_99?: string | { kind: "infinity" };
+  damage_variance?: string;
+  damage_stddev?: string;
+  damage_for_50?: string;
+  damage_for_90?: string;
+  damage_for_99?: string;
 };
+export type RandomTrialHistogramBin = { from: number; to: number; count: number };
 export type RandomTrialResult = {
   status: CalculationResult["status"]; rule_id: string; version: string; sha256: string;
   /** Only Japanese parameters are ever loaded; there is no Korean-reference mode. */
   region: "jp";
-  kind: "bernoulli" | "level_transition" | null;
+  kind: "bernoulli" | "level_transition" | "markov" | "weapon" | null;
   /** Normalized unsigned 64-bit decimal seed actually used. */
   seed: string;
   requested_trials: number;
@@ -47,11 +61,36 @@ export type RandomTrialResult = {
   completed: boolean;
   theoretical: RandomTrialTheoretical;
   reasons: string[];
+  /** Repeated-samples mode only: completed samples within the draw budget.
+   * successes/trials/completed describe the first completed sample (stages
+   * completed, its draws, whether any completed); with no completed sample
+   * they are 0/0/false. */
+  sample_count?: number;
+  completed_samples?: number;
+  /** Population mean/stddev of the samples, half_up to 2 digits; "0.00"
+   * when no sample completed. */
+  sample_mean?: string;
+  sample_stddev?: string;
+  /** Sample quantiles: sorted samples at index ceil(q*n)-1; 0 when no
+   * sample completed. */
+  sample_for_50?: number;
+  sample_for_90?: number;
+  sample_for_99?: number;
+  /** 20 equal-width bins from the smallest to the largest sample (one bin
+   * when all samples are equal); empty when no sample completed. */
+  histogram?: RandomTrialHistogramBin[];
+  /** True when sample_count < 100, so sample statistics are only a guide. */
+  low_sample?: boolean;
 };
 export type CalculationEngine = {
   (ruleId: string, inputs: Record<string, unknown>, equipment?: CalculationEquipment): CalculationResult;
   /** Summary only; never returns the individual draws. */
   runRandomTrials(ruleId: string, inputs: Record<string, unknown>, options: RandomTrialOptions): RandomTrialResult;
+  /** Repeated-samples mode: `trials` is a total draw budget spent on
+   * complete samples (draws to first success, draws to the target stage,
+   * or one weapon damage draw counting as one trial); an incomplete final
+   * sample is discarded. Mirrors RunRandomTrialsRepeated in calculation.go. */
+  runRandomTrialsRepeated(ruleId: string, inputs: Record<string, unknown>, options: RandomTrialOptions): RandomTrialResult;
   /** Ready rules whose probability this engine can derive. Inputs and
    * equipment context are still validated by runRandomTrials itself. */
   supportsRandomTrials(ruleId: string): boolean;
@@ -146,6 +185,402 @@ function trialsFor(probability: Rational, q: number): Rational | "infinity" {
   const n = (ratio[0] + ratio[1] - ONE) / ratio[1];
   return [n < ONE ? ONE : n, ONE];
 }
+/** Distribution outputs are computed in float64 with a fixed operation
+ * order, identical to calculation.go, so both engines print the same
+ * strings. Stage probabilities are the float64 value of the exact rational
+ * probability; sums accumulate in stage order. */
+type StageDistribution = { probabilities: number[]; stageCosts: number[]; fixedCost: number };
+const DISTRIBUTION_TRIAL_CAP = 2000000;
+/** Half-up formatting of a float64: scaled = v * 10^digits (factor built by
+ * repeated multiplication), rounded = floor(scaled + 0.5), then the exact
+ * integer value of that float64 as a decimal string (BigInt of a float
+ * above 2^53 converts its exact value, matching Go big.Float). */
+function formatFloatHalfUp(value: number, digits: number): string {
+  if (value < 0) return "-" + formatFloatHalfUp(-value, digits);
+  let factor = 1;
+  for (let i = 0; i < digits; i++) factor *= 10;
+  const rounded = BigInt(Math.floor(value * factor + 0.5));
+  const text = rounded.toString().padStart(digits + 1, "0");
+  return digits ? text.slice(0, -digits) + "." + text.slice(-digits) : text;
+}
+/** Correctly rounded float64 value of a probability rational, matching Go
+ * big.Rat.Float64: long division to 80 decimal digits, then the JS number
+ * parser rounds that decimal string to the nearest float64. */
+function floatProbability(probability: Rational): number {
+  const [n, d] = probability;
+  if (n === ZERO) return 0;
+  let remainder = n % d;
+  let text = (n / d).toString() + ".";
+  for (let i = 0; i < 80 && remainder !== ZERO; i++) {
+    remainder *= TEN;
+    text += (remainder / d).toString();
+    remainder %= d;
+  }
+  return Number(text);
+}
+/** Sum (1-p)/p^2 over geometric stages; infinite when any stage
+ * probability is 0. Empty stages have variance 0. */
+function stageVariance(probabilities: number[]): { variance: number; infinite: boolean } {
+  let variance = 0;
+  for (const p of probabilities) {
+    if (p === 0) return { variance: 0, infinite: true };
+    variance += (1 - p) / (p * p);
+  }
+  return { variance, infinite: false };
+}
+function costVariance(distribution: StageDistribution): { variance: number; infinite: boolean } {
+  let variance = 0;
+  for (let i = 0; i < distribution.probabilities.length; i++) {
+    const p = distribution.probabilities[i];
+    if (p === 0) return { variance: 0, infinite: true };
+    const c = distribution.stageCosts[i] ?? 0;
+    variance += c * c * (1 - p) / (p * p);
+  }
+  return { variance, infinite: false };
+}
+/** Pmf of the sum of independent geometric stage trials, indexed by total
+ * trials. Each stage expands t with g[t] = p*dp[t-1] + (1-p)*g[t-1] until
+ * the cumulative mass reaches the threshold (the final stage uses
+ * finalThreshold; earlier stages keep 1-1e-12 so truncating an early stage
+ * cannot move the final 99% quantile), capped at DISTRIBUTION_TRIAL_CAP.
+ * Earlier truncation already discarded up to 1e-12 of mass, so the
+ * reachable cumulative is the retained mass; the threshold stops 1e-12
+ * short of it instead of expanding to the cap. */
+function trialsPMF(probabilities: number[], finalThreshold: number): number[] {
+  let dp = [1];
+  probabilities.forEach((p, stage) => {
+    let threshold = stage < probabilities.length - 1 ? 1 - 1e-12 : finalThreshold;
+    let dpMass = 0;
+    for (const prob of dp) dpMass += prob;
+    if (threshold > dpMass - 1e-12) threshold = dpMass - 1e-12;
+    const g = [0];
+    let cumulative = 0;
+    for (let t = 1; ; t++) {
+      const prev = t - 1 < dp.length ? dp[t - 1] : 0;
+      const gt = p * prev + (1 - p) * g[t - 1];
+      g.push(gt);
+      cumulative += gt;
+      if (cumulative >= threshold || t >= DISTRIBUTION_TRIAL_CAP) break;
+    }
+    dp = g;
+  });
+  return dp;
+}
+function quantilesFromPMF(dp: number[]): [number, number, number] {
+  const quantiles: [number, number, number] = [DISTRIBUTION_TRIAL_CAP, DISTRIBUTION_TRIAL_CAP, DISTRIBUTION_TRIAL_CAP];
+  const targets = [0.5, 0.9, 0.99];
+  let found = 0;
+  let cumulative = 0;
+  for (let t = 0; t < dp.length; t++) {
+    cumulative += dp[t];
+    while (found < 3 && cumulative >= targets[found]) quantiles[found++] = t;
+    if (found === 3) break;
+  }
+  return quantiles;
+}
+/** The 50/90/99% trial counts for geometric stages. */
+function trialsQuantiles(probabilities: number[]): { quantiles: [number, number, number]; infinite: boolean } {
+  for (const p of probabilities) {
+    if (p === 0) return { quantiles: [0, 0, 0], infinite: true };
+  }
+  if (!probabilities.length) return { quantiles: [0, 0, 0], infinite: false };
+  return { quantiles: quantilesFromPMF(trialsPMF(probabilities, 1 - 1e-12)), infinite: false };
+}
+/** Cost quantiles by convolving per-cost-group trial distributions. Stages
+ * are grouped by their per-trial cost in first-appearance order; each
+ * group's pmf is truncated at cumulative 0.999999 with entries below 1e-12
+ * pruned (tail mass is not renormalized). Convolution iterates existing
+ * costs in ascending order so float addition order is deterministic.
+ * Entries below 1e-15 are pruned, and a map over 400000 entries sheds its
+ * smallest probabilities while the pruned mass stays below 1e-9.
+ *
+ * The exact map convolution is used only when the product of the group pmf
+ * entry counts is at most 400000: for enhancement +12..+15 or a full
+ * siena/core range each group pmf has ~1e5 entries and the exact map would
+ * need ~1e10 entries. Larger cases use costQuantilesBinned. */
+function costQuantiles(distribution: StageDistribution): { quantiles: [number, number, number]; infinite: boolean } {
+  const { probabilities, stageCosts, fixedCost } = distribution;
+  const groupCosts: number[] = [];
+  const groupProbs = new Map<number, number[]>();
+  probabilities.forEach((p, i) => {
+    const c = stageCosts[i] ?? 0;
+    if (c === 0) return;
+    const group = groupProbs.get(c);
+    if (group) group.push(p);
+    else { groupCosts.push(c); groupProbs.set(c, [p]); }
+  });
+  if (!groupCosts.length) return { quantiles: [fixedCost, fixedCost, fixedCost], infinite: false };
+  for (const p of probabilities) {
+    if (p === 0) return { quantiles: [0, 0, 0], infinite: true };
+  }
+  if (groupCosts.length === 1) {
+    const c = groupCosts[0];
+    const { quantiles } = trialsQuantiles(groupProbs.get(c)!);
+    return {
+      quantiles: [c * quantiles[0] + fixedCost, c * quantiles[1] + fixedCost, c * quantiles[2] + fixedCost],
+      infinite: false,
+    };
+  }
+  // Estimate the exact convolution size before building any map.
+  let product = 1;
+  const groupPMFs = new Map<number, number[]>();
+  for (const c of groupCosts) {
+    const pmf = trialsPMF(groupProbs.get(c)!, 0.999999);
+    groupPMFs.set(c, pmf);
+    let entries = 0;
+    for (let t = 1; t < pmf.length; t++) if (pmf[t] >= 1e-12) entries++;
+    product *= entries;
+    if (product > 400000) return { quantiles: costQuantilesBinned(distribution), infinite: false };
+  }
+  let dist = new Map<number, number>([[0, 1]]);
+  for (const c of groupCosts) {
+    const pmf = groupPMFs.get(c)!;
+    const entries: { trials: number; prob: number }[] = [];
+    for (let t = 1; t < pmf.length; t++) if (pmf[t] >= 1e-12) entries.push({ trials: t, prob: pmf[t] });
+    const keys = [...dist.keys()].sort((a, b) => a - b);
+    const next = new Map<number, number>();
+    for (const cost of keys) {
+      const prob = dist.get(cost)!;
+      for (const entry of entries) {
+        const total = cost + c * entry.trials;
+        next.set(total, (next.get(total) ?? 0) + prob * entry.prob);
+      }
+    }
+    for (const [cost, prob] of next) if (prob < 1e-15) next.delete(cost);
+    if (next.size > 400000) {
+      const sorted = [...next.entries()]
+        .map(([cost, prob]) => ({ cost, prob }))
+        .sort((a, b) => (a.prob !== b.prob ? a.prob - b.prob : a.cost - b.cost));
+      let prunedMass = 0;
+      for (const entry of sorted) {
+        if (next.size <= 400000 || prunedMass + entry.prob >= 1e-9) break;
+        next.delete(entry.cost);
+        prunedMass += entry.prob;
+      }
+    }
+    dist = next;
+  }
+  const costs = [...dist.keys()].sort((a, b) => a - b);
+  const targets = [0.5, 0.9, 0.99];
+  const quantiles: [number, number, number] = [0, 0, 0];
+  let found = 0;
+  let cumulative = 0;
+  for (const cost of costs) {
+    cumulative += dist.get(cost)!;
+    while (found < 3 && cumulative >= targets[found]) quantiles[found++] = cost + fixedCost;
+  }
+  while (found < 3) {
+    // Ignored tail mass left the cumulative below the target; the largest
+    // retained cost is the deterministic fallback.
+    quantiles[found++] = costs[costs.length - 1] + fixedCost;
+  }
+  return { quantiles, infinite: false };
+}
+/** Approximate cost quantiles for large multi-cost distributions by DP over
+ * cost bins. Bin width starts at the smallest per-trial cost / 20 and grows
+ * only enough to keep stages*bins within 24000000 and bins at most
+ * 2000000; the bin range covers mean + 6 stddev. Each stage cost rounds to
+ * a whole number of bins (half_up, at least 1) and the stage recurrence is
+ * g[x] = p*dp[x-step] + (1-p)*g[x-step], expanding only to the bins
+ * covering that stage's cumulative mean + 6 stddev. */
+function costQuantilesBinned(distribution: StageDistribution): [number, number, number] {
+  const { probabilities, stageCosts, fixedCost } = distribution;
+  const stages: { p: number; c: number }[] = [];
+  let minCost = Infinity;
+  let mean = 0, variance = 0;
+  probabilities.forEach((p, i) => {
+    const c = stageCosts[i] ?? 0;
+    if (c === 0) return;
+    stages.push({ p, c });
+    if (c < minCost) minCost = c;
+    mean += c / p;
+    variance += c * c * (1 - p) / (p * p);
+  });
+  if (!stages.length || variance === 0) {
+    return [mean + fixedCost, mean + fixedCost, mean + fixedCost];
+  }
+  const upper = mean + 6 * Math.sqrt(variance);
+  let width = minCost / 20;
+  let bins = Math.ceil(upper / width);
+  if (bins > 2000000) {
+    width *= bins / 2000000;
+    bins = Math.ceil(upper / width);
+  }
+  const work = stages.length * bins;
+  if (work > 24000000) {
+    width *= work / 24000000;
+    bins = Math.ceil(upper / width);
+  }
+  if (bins < 1) bins = 1;
+  let dp = new Float64Array(bins + 1);
+  dp[0] = 1;
+  let g = new Float64Array(bins + 1);
+  let stageMean = 0, stageVarianceSum = 0;
+  let meanOffset = 0;
+  let limit = 0;
+  for (const stage of stages) {
+    const step = Math.floor(stage.c / width + 0.5);
+    if (step === 0) {
+      // A per-trial cost far below the bin width (a 1000-SEED scroll next
+      // to a 200M-SEED eta stage) cannot round to a whole bin without
+      // inflating it by orders of magnitude; it contributes its mean as a
+      // constant instead.
+      meanOffset += stage.c / stage.p;
+      continue;
+    }
+    stageMean += stage.c / stage.p;
+    stageVarianceSum += stage.c * stage.c * (1 - stage.p) / (stage.p * stage.p);
+    limit = Math.ceil((stageMean + 6 * Math.sqrt(stageVarianceSum)) / width);
+    if (limit > bins) limit = bins;
+    g.fill(0, 0, limit + 1);
+    for (let x = step; x <= limit; x++) {
+      g[x] = stage.p * dp[x - step] + (1 - stage.p) * g[x - step];
+    }
+    [dp, g] = [g, dp];
+  }
+  if (limit === 0) return [mean + fixedCost, mean + fixedCost, mean + fixedCost];
+  const targets = [0.5, 0.9, 0.99];
+  const quantiles: [number, number, number] = [0, 0, 0];
+  let found = 0;
+  let cumulative = 0;
+  for (let x = 0; x <= limit; x++) {
+    cumulative += dp[x];
+    while (found < 3 && cumulative >= targets[found]) {
+      quantiles[found++] = x * width + meanOffset + fixedCost;
+    }
+    if (found === 3) break;
+  }
+  while (found < 3) quantiles[found++] = limit * width + meanOffset + fixedCost;
+  return quantiles;
+}
+type MarkovSpec = {
+  from: number; to: number;
+  /** Success probability per state 0..to-1. */
+  probabilities: Rational[];
+  /** Drop target per state, -1 = stay on failure. */
+  dropTo: number[];
+  /** Unconditional drop probability per state. */
+  dropProb: Rational[];
+};
+const MARKOV_BASE_PERCENT = [100, 70, 50, 30, 20, 10, 7, 7, 5, 5, 5];
+const MARKOV_DROP_TO = [0, 0, 0, 0, 0, 0, 0, 6, 6, 6, 0];
+/** Per-state (target, probability) lists in success, drop, stay order;
+ * target -1 is the absorbing goal. */
+function markovTransitions(spec: MarkovSpec): { target: number; probability: number }[][] {
+  const transitions: { target: number; probability: number }[][] = [];
+  for (let i = 0; i < spec.to; i++) {
+    const p = floatProbability(spec.probabilities[i]);
+    const drop = floatProbability(spec.dropProb[i]);
+    const success = i + 1 >= spec.to ? -1 : i + 1;
+    const list = [{ target: success, probability: p }];
+    if (spec.dropTo[i] >= 0 && drop > 0) list.push({ target: spec.dropTo[i], probability: drop });
+    list.push({ target: i, probability: 1 - p - drop });
+    transitions.push(list);
+  }
+  return transitions;
+}
+/** Solve (I-P)x = rhs by Gauss-Jordan elimination with the first nonzero
+ * pivot in each column. */
+function solveMarkovSystem(
+  transitions: { target: number; probability: number }[][],
+  rhs: number[],
+): number[] {
+  const n = transitions.length;
+  const matrix: number[][] = transitions.map((list, i) => {
+    const row = new Array<number>(n).fill(0);
+    row[i] = 1;
+    for (const transition of list) {
+      if (transition.target >= 0) row[transition.target] -= transition.probability;
+    }
+    return row;
+  });
+  const b = [...rhs];
+  for (let c = 0; c < n; c++) {
+    let pivot = c;
+    while (pivot < n && matrix[pivot][c] === 0) pivot++;
+    if (pivot === n) continue;
+    [matrix[c], matrix[pivot]] = [matrix[pivot], matrix[c]];
+    [b[c], b[pivot]] = [b[pivot], b[c]];
+    for (let r = 0; r < n; r++) {
+      if (r === c || matrix[r][c] === 0) continue;
+      const factor = matrix[r][c] / matrix[c][c];
+      for (let j = 0; j < n; j++) matrix[r][j] -= factor * matrix[c][j];
+      b[r] -= factor * b[c];
+    }
+  }
+  const x = new Array<number>(n).fill(0);
+  for (let i = 0; i < n; i++) {
+    if (matrix[i][i] !== 0) x[i] = b[i] / matrix[i][i];
+  }
+  return x;
+}
+/** Mean and variance of trials to the target via the first- and
+ * second-moment linear equations. */
+function markovMoments(spec: MarkovSpec): { mean: number; variance: number } {
+  if (spec.from >= spec.to) return { mean: 0, variance: 0 };
+  const transitions = markovTransitions(spec);
+  const mean = solveMarkovSystem(transitions, new Array<number>(spec.to).fill(1));
+  const rhs = transitions.map((list) => {
+    let sum = 0;
+    for (const transition of list) {
+      if (transition.target >= 0) sum += transition.probability * mean[transition.target];
+    }
+    return 1 + 2 * sum;
+  });
+  const second = solveMarkovSystem(transitions, rhs);
+  const m = mean[spec.from];
+  let variance = second[spec.from] - m * m;
+  if (variance < 0) variance = 0;
+  return { mean: m, variance };
+}
+/** Iterate the state distribution until the absorbed mass reaches 0.99,
+ * capped at DISTRIBUTION_TRIAL_CAP trials. */
+function markovQuantiles(spec: MarkovSpec): [number, number, number] {
+  if (spec.from >= spec.to) return [0, 0, 0];
+  const transitions = markovTransitions(spec);
+  let dist = new Float64Array(spec.to);
+  dist[spec.from] = 1;
+  let next = new Float64Array(spec.to);
+  let absorbed = 0;
+  const targets = [0.5, 0.9, 0.99];
+  const quantiles: [number, number, number] = [DISTRIBUTION_TRIAL_CAP, DISTRIBUTION_TRIAL_CAP, DISTRIBUTION_TRIAL_CAP];
+  let found = 0;
+  for (let t = 1; t <= DISTRIBUTION_TRIAL_CAP; t++) {
+    next.fill(0);
+    for (let i = 0; i < spec.to; i++) {
+      const mass = dist[i];
+      if (mass === 0) continue;
+      for (const transition of transitions[i]) {
+        if (transition.target < 0) absorbed += mass * transition.probability;
+        else next[transition.target] += mass * transition.probability;
+      }
+    }
+    [dist, next] = [next, dist];
+    while (found < 3 && absorbed >= targets[found]) quantiles[found++] = t;
+    if (found === 3) break;
+  }
+  return quantiles;
+}
+type WeaponEntry = { value: number; probability: number };
+function weaponStats(entries: WeaponEntry[]): { variance: number; quantiles: [number, number, number] } {
+  let mean = 0;
+  for (const entry of entries) mean += entry.probability * entry.value;
+  let variance = 0;
+  for (const entry of entries) {
+    const d = entry.value - mean;
+    variance += entry.probability * d * d;
+  }
+  const targets = [0.5, 0.9, 0.99];
+  const quantiles: [number, number, number] = [0, 0, 0];
+  let found = 0;
+  let cumulative = 0;
+  for (const entry of entries) {
+    cumulative += entry.probability;
+    while (found < 3 && cumulative >= targets[found]) quantiles[found++] = entry.value;
+  }
+  while (found < 3) quantiles[found++] = entries[entries.length - 1].value;
+  return { variance, quantiles };
+}
 function object(value: unknown): Record<string, unknown> {
   if (!value || typeof value !== "object" || Array.isArray(value)) throw Error("expected object");
   return value as Record<string, unknown>;
@@ -162,9 +597,38 @@ function resolve(reference: unknown, inputs: Record<string, unknown>): number {
 }
 const supported = new Set(["table_lookup", "level_transition", "cumulative_probability", "expectation", "encrypt_probability", "exclusive_draw", "buff_composition", "linear_expression", "inherit_count", "declared_calculation"]);
 const randomTrialMethods = new Set(["cumulative_probability", "expectation", "encrypt_probability", "exclusive_draw", "level_transition"]);
+type DistributionExtras = {
+  /** Binomial trial count for successes_variance/stddev, when declared. */
+  successesTrialCount?: number;
+  /** Relic: distribution of trials to raise one specific stat. */
+  specific?: StageDistribution;
+  /** Encrypt optimization: per-method stage probabilities. */
+  scrollProbabilities?: number[];
+  bianuProbabilities?: number[];
+  etaProbabilities?: number[];
+};
+type WeaponBand = { probability: Rational; values: number[] };
 type TrialSpec =
-  | { kind: "bernoulli"; probability: Rational }
-  | { kind: "level_transition"; probabilities: Rational[]; expectedTrials: Rational };
+  | { kind: "bernoulli"; probability: Rational; distribution: StageDistribution; extras: DistributionExtras }
+  | { kind: "level_transition"; probabilities: Rational[]; expectedTrials: Rational; distribution: StageDistribution; extras: DistributionExtras }
+  | { kind: "markov"; markov: MarkovSpec; expectedTrials: Rational }
+  | { kind: "weapon"; bands: WeaponBand[]; fixedValue: number | null; entries: WeaponEntry[]; expectedDamage: Rational };
+function stageDistribution(probabilities: Rational[], stageCosts: number[], fixedCost = 0): StageDistribution {
+  return { probabilities: probabilities.map(floatProbability), stageCosts, fixedCost };
+}
+/** Declared-calculation rules whose probability the engine can derive for
+ * random trials even though their method type is not in randomTrialMethods. */
+const declaredRandomTrialRules = new Set(["calculator:encrypt", "calculator:weapon", "simulator:relic", "simulator:hammer"]);
+const distributionOutputNames = new Set([
+  "trials_variance", "trials_stddev", "trials_for_50", "trials_for_90", "trials_for_99",
+  "cost_variance", "cost_stddev", "cost_for_50", "cost_for_90", "cost_for_99",
+  "successes_variance", "successes_stddev",
+  "damage_variance", "damage_stddev", "damage_for_50", "damage_for_90", "damage_for_99",
+  "specific_trials_variance", "specific_trials_stddev", "trials_for_99_specific",
+  "scroll_trials_variance", "scroll_trials_stddev",
+  "bianu_trials_variance", "bianu_trials_stddev",
+  "eta_trials_variance", "eta_trials_stddev",
+]);
 const UINT64_MASK = (ONE << BigInt(64)) - ONE;
 /** splitmix64. Identical arithmetic in calculation.go (uint64 overflow there,
  * explicit masking here); seed 0 yields 0xe220a8397b1dcdaf first. */
@@ -217,7 +681,14 @@ export function createCalculationEngine(document: CalculationDocument): Calculat
       if (!spec) { spec = next; return; }
       const same = spec.kind === "bernoulli" && next.kind === "bernoulli" &&
         spec.probability[0] * next.probability[1] === next.probability[0] * spec.probability[1];
-      if (!same) { spec = null; specConflict = true; }
+      if (!same) { spec = null; specConflict = true; return; }
+      // The cumulative-probability rule records the same bernoulli spec
+      // twice (cumulative + expectation); keep the recording that carries
+      // the trial count and per-trial cost for the distribution outputs.
+      if (spec.kind === "bernoulli" && next.kind === "bernoulli" &&
+          spec.extras.successesTrialCount === undefined && next.extras.successesTrialCount !== undefined) {
+        spec = next;
+      }
     };
     const rule = rules.get(ruleId);
     if (!rule) { result.reasons = ["unknown_rule"]; return { result, spec }; }
@@ -275,7 +746,9 @@ export function createCalculationEngine(document: CalculationDocument): Calculat
       // document validator (calc_definitions.py) rejects it, so neither
       // engine computes it even if such a document is delivered.
       if (rule.assumption || !rule.methods.length || !rule.prerequisites.length) throw Error("unknown_premise");
-      const outputs = new Map<string, Rational | Cumulative | Map<string, Rational> | "infinity">();
+      // String values are distribution outputs already formatted by
+      // formatFloatHalfUp; "infinity" keeps its existing object form.
+      const outputs = new Map<string, Rational | Cumulative | Map<string, Rational> | string>();
       for (const method of rule.methods) {
         if (!supported.has(method.type) || method.formula_refs.length) throw Error("unsupported_method");
         const b = object(method.bindings);
@@ -287,13 +760,19 @@ export function createCalculationEngine(document: CalculationDocument): Calculat
           if (method.parameter_refs.length) throw Error("invalid_probability_method");
           const p = resolve(b.probability, inputs);
           if (p < 0 || p > 1) throw Error("invalid_probability");
-          recordSpec({ kind: "bernoulli", probability: rational(p) });
           if (method.type === "expectation") {
+            recordSpec({ kind: "bernoulli", probability: rational(p), distribution: stageDistribution([rational(p)], [0]), extras: {} });
             if (b.distribution !== "geometric" || b.zero_probability !== "infinity") throw Error("unsupported_expectation");
             const [n,d] = rational(p); outputs.set(text(b.output), p === 0 ? "infinity" : [d,n]);
           } else {
             const n = resolve(b.trials, inputs);
             if (!Number.isSafeInteger(n) || n < 0) throw Error("invalid_trials");
+            const costPerTrial = inputs.cost_per_trial === undefined ? 0 : numeric(inputs.cost_per_trial);
+            recordSpec({
+              kind: "bernoulli", probability: rational(p),
+              distribution: stageDistribution([rational(p)], [costPerTrial]),
+              extras: { successesTrialCount: n },
+            });
             outputs.set(text(b.output), {probability:rational(p), trials:n});
             const extra = b.extra_outputs as string[] | undefined;
             if (extra) {
@@ -490,6 +969,30 @@ export function createCalculationEngine(document: CalculationDocument): Calculat
             const nextExpected = stage < 15 ? expectedFor(stage + 1) : expected;
             set(16, nextExpected);
             set(17, add(nextExpected, mul(expected, [-ONE, ONE])));
+            // Damage distribution: a fixed stage is a single value; band
+            // stages give each integer constant k in the band equal
+            // probability bandProb/count with value apply(k/5).
+            if (fixed) {
+              const value = Number(apply(rational(fixed))[0]);
+              recordSpec({ kind: "weapon", bands: [], fixedValue: value, entries: [{ value, probability: 1 }], expectedDamage: expected });
+            } else if (bands) {
+              const weaponBands: WeaponBand[] = bands.map(([prob, lo, hi]) => {
+                const loK = Math.round(Number(lo) * 5), hiK = Math.round(Number(hi) * 5);
+                const values: number[] = [];
+                for (let k = loK; k <= hiK; k++) values.push(Number(apply([BigInt(k), BigInt(5)])[0]));
+                return { probability: rational(prob), values };
+              });
+              const sorted = weaponBands.flatMap((band) =>
+                band.values.map((value) => ({ value, probability: floatProbability(band.probability) / band.values.length })));
+              sorted.sort((a, b) => a.value - b.value);
+              const entries: WeaponEntry[] = [];
+              for (const entry of sorted) {
+                const last = entries.at(-1);
+                if (last && last.value === entry.value) last.probability += entry.probability;
+                else entries.push({ ...entry });
+              }
+              recordSpec({ kind: "weapon", bands: weaponBands, fixedValue: null, entries, expectedDamage: expected });
+            }
           } else if (formula === "one_kill") {
             const perHit = num("mode") === 0 ? inp("eta_cap_per_hit") : inp("measured_per_hit");
             const base = add(mul(perHit, inp("hits")), inp("weapon_additional"));
@@ -554,6 +1057,10 @@ export function createCalculationEngine(document: CalculationDocument): Calculat
               set(6, mul(trials, [BigInt(seed), ONE]));
             }
             set(3, [BigInt(hammers), ONE]); set(4, [BigInt(seed), ONE]);
+            recordSpec({
+              kind: "bernoulli", probability: anySlot,
+              distribution: stageDistribution([anySlot], [seed]), extras: {},
+            });
           } else if (formula === "relic_success") {
             const seriesIndex = num("series") * 10 + num("stage");
             const diff = num("difficulty") - seriesIndex;
@@ -574,6 +1081,20 @@ export function createCalculationEngine(document: CalculationDocument): Calculat
             const costs = num("series") === 0 ? (table.shincho_costs as number[][])[num("stage") - 1] : [0, 0, 0, 0];
             set(7, [BigInt(costs[0]), ONE]); set(8, [BigInt(costs[1]), ONE]);
             set(9, [BigInt(costs[2]), ONE]); set(10, [BigInt(costs[3]), ONE]);
+            // All remaining stats: one geometric stage per remaining point,
+            // each with probability percent/100 and the per-trial cost.
+            // An absurd remaining_total gets no spec (distribution outputs
+            // and random trials unavailable) rather than an unbounded stage
+            // list; theoretical outputs still compute.
+            if (remainingTotal >= 0 && remainingTotal <= 100000) {
+              const stageProbability: Rational = [BigInt(percent), BigInt(100)];
+              const stageProbabilities = Array.from({ length: remainingTotal }, () => stageProbability);
+              recordSpec({
+                kind: "level_transition", probabilities: stageProbabilities, expectedTrials: expectedAll,
+                distribution: stageDistribution(stageProbabilities, stageProbabilities.map(() => costPerTrial)),
+                extras: { specific: stageDistribution([specific], [0]) },
+              });
+            }
           } else if (formula === "encrypt_optimization") {
             const scrolls = table.scrolls as [number, string, number][];
             // 1回のエンチャント上昇値は呪文書の種類と段階で決まる固定値であり、
@@ -598,13 +1119,15 @@ export function createCalculationEngine(document: CalculationDocument): Calculat
               const cost = consumable ? mul(trials, inp(prefix + "scroll_price")) : (enchants > 0 ? inp(prefix + "scroll_price") : [ZERO, ONE] as Rational);
               const truncated = Math.max(0, current + enchants * gain - cap);
               const lastMinGain = enchants === 0 ? 0 : Math.max(0, effectiveTarget - (current + (enchants - 1) * gain));
-              return {enchants, reached, trials, cost, truncated, lastMinGain, feasible: reached >= target ? 1 : 0};
+              return {enchants, reached, trials, cost, truncated, lastMinGain, feasible: reached >= target ? 1 : 0,
+                rate: rational(rateText), consumable: consumable !== 0, price: num(prefix + "scroll_price")};
             };
             const primary = statPlan("");
             const secondEnabled = inputs.second_enabled === undefined ? 0 : num("second_enabled");
             if (secondEnabled !== 0 && secondEnabled !== 1) throw Error("invalid_second_enabled");
             const second = secondEnabled === 1 ? statPlan("second_")
-              : {enchants: 0, reached: 0, trials: [ZERO, ONE] as Rational, cost: [ZERO, ONE] as Rational, truncated: 0, lastMinGain: 0, feasible: 1};
+              : {enchants: 0, reached: 0, trials: [ZERO, ONE] as Rational, cost: [ZERO, ONE] as Rational, truncated: 0, lastMinGain: 0, feasible: 1,
+                rate: [ONE, ONE] as Rational, consumable: false, price: 0};
             const mixMax = 4; // 合成回数上限はどの装備でも4で固定
             if (num("mix_count") < 1 || num("mix_count") > mixMax) throw Error("invalid_mix_count");
             let mix = num("mix_count"), increments = 0;
@@ -643,6 +1166,48 @@ export function createCalculationEngine(document: CalculationDocument): Calculat
             const etaTotal = etaAvailable ? add(etaSeed, scrollCost) : [ZERO, ONE] as Rational;
             set(22, bianuTotal); set(23, etaTotal);
             set(24, recommended === 2 ? etaTotal : bianuTotal);
+            // Distribution of the recommended method: scroll stages (each
+            // enchant success is geometric with the scroll rate) followed by
+            // bianu stages p=(14-step)/20000 with step capped at 12, or eta
+            // stages p=0.01. A non-consumable scroll is a fixed price added
+            // to cost quantiles with no variance; a consumable scroll costs
+            // its price per trial.
+            const scrollStages: { probability: Rational; cost: number }[] = [];
+            let fixedCost = 0;
+            for (const plan of [primary, second]) {
+              for (let i = 0; i < plan.enchants; i++) {
+                scrollStages.push({ probability: plan.rate, cost: plan.consumable ? plan.price : 0 });
+              }
+              if (!plan.consumable && plan.enchants > 0) fixedCost += plan.price;
+            }
+            const bianuProbabilities: Rational[] = [];
+            for (let i = 0; i < used; i++) {
+              const step = Math.min(num("current_successes") + i, 12);
+              bianuProbabilities.push([BigInt(14 - step), BigInt(20000)]);
+            }
+            const etaProbabilities: Rational[] = etaAvailable
+              ? Array.from({ length: used }, () => [ONE, BigInt(100)] as Rational) : [];
+            const methodStages = recommended === 1
+              ? bianuProbabilities.map((probability) => ({ probability, cost: bianuFee }))
+              : recommended === 2
+                ? etaProbabilities.map((probability) => ({ probability, cost: discountFee(num("eta_fee")) + Number(table.eta_scroll_seed) }))
+                : [];
+            const allStages = [...scrollStages, ...methodStages];
+            if (primary.enchants + second.enchants + used <= 100000) recordSpec({
+              kind: "level_transition",
+              probabilities: allStages.map((stage) => stage.probability),
+              expectedTrials: add(scrollTrials, recommended === 1 ? bianuTrials : recommended === 2 ? etaTrials : [ZERO, ONE]),
+              distribution: stageDistribution(
+                allStages.map((stage) => stage.probability),
+                allStages.map((stage) => stage.cost),
+                fixedCost,
+              ),
+              extras: {
+                scrollProbabilities: scrollStages.map((stage) => floatProbability(stage.probability)),
+                bianuProbabilities: bianuProbabilities.map(floatProbability),
+                etaProbabilities: etaProbabilities.map(floatProbability),
+              },
+            });
           } else if (formula === "equipment_materials") {
             const parameter = parameters.get(method.parameter_refs[0]);
             const recipes = parameter?.values.recipes as {name: string; route_type?: string; materials: {name: string; quantity: number}[]}[] | undefined;
@@ -713,8 +1278,12 @@ export function createCalculationEngine(document: CalculationDocument): Calculat
             if (!row) throw Error("uncovered_stage");
             const probability = rational(text(row.probability));
             if (probability[0] <= ZERO || probability[0] > probability[1]) throw Error("invalid_probability");
-            recordSpec({ kind: "bernoulli", probability });
             const trials = resolve(b.trials, inputs);
+            recordSpec({
+              kind: "bernoulli", probability,
+              distribution: stageDistribution([probability], [0]),
+              extras: { successesTrialCount: trials },
+            });
             if (!Number.isSafeInteger(trials) || trials < 0) throw Error("invalid_trials");
             const names = b.outputs as string[];
             outputs.set(names[0], probability);
@@ -758,8 +1327,14 @@ export function createCalculationEngine(document: CalculationDocument): Calculat
             if (rest[0] <= ZERO) throw Error("existing_options_unresolved");
             const probability = divRat(targetProbability, rest);
             if (probability[0] <= ZERO || probability[0] > probability[1]) throw Error("invalid_probability");
-            recordSpec({ kind: "bernoulli", probability });
             const trials = resolve(b.trials, inputs);
+            // Cost is book points per trial: 90 or 200 by book kind, the
+            // same values the expected-book-points output below uses.
+            recordSpec({
+              kind: "bernoulli", probability,
+              distribution: stageDistribution([probability], [inputs.reset_kind === 1 ? 200 : 90]),
+              extras: { successesTrialCount: trials },
+            });
             if (!Number.isSafeInteger(trials) || trials < 0) throw Error("invalid_trials");
             const names = b.outputs as string[];
             outputs.set(names[0], probability);
@@ -857,8 +1432,8 @@ export function createCalculationEngine(document: CalculationDocument): Calculat
             // +0〜+11: 韓国版で確認した仕様に基づく成功率・下落モデル。
             // 失敗時は+7以上でのみ下落し、幸運石は成功率+1%/個（最大5）、
             // 札はペナルティ発生確率-10%/個（最大5）。
-            const basePercent = [100, 70, 50, 30, 20, 10, 7, 7, 5, 5, 5];
-            const dropTo = [0, 0, 0, 0, 0, 0, 0, 6, 6, 6, 0];
+            const basePercent = MARKOV_BASE_PERCENT;
+            const dropTo = MARKOV_DROP_TO;
             const luck = inputs.luck_stones === undefined ? 0 : numeric(inputs.luck_stones);
             const tags = inputs.protection_tags === undefined ? 0 : numeric(inputs.protection_tags);
             if (![luck, tags].every(v => Number.isSafeInteger(v) && v >= 0 && v <= 5)) throw Error("invalid_enhance_items");
@@ -905,7 +1480,28 @@ export function createCalculationEngine(document: CalculationDocument): Calculat
               outputs.set(extra[1], [BigInt(to - from), ONE]);
               outputs.set(extra[2], from < to ? [BigInt(Math.min(100, basePercent[from] + luck)), ONE] : [ZERO, ONE]);
             }
-            recordSpec({ kind: "level_transition", probabilities: from < to ? [[BigInt(Math.min(100, basePercent[from] + luck)), BigInt(100)] as Rational] : [], expectedTrials: expected });
+            // Failure can drop the stage, so this range is a Markov chain,
+            // not a single geometric stage.
+            const markovProbabilities: Rational[] = [];
+            const markovDropTo: number[] = [];
+            const markovDropProb: Rational[] = [];
+            for (let i = 0; i < to; i++) {
+              const probability: Rational = [BigInt(Math.min(100, basePercent[i] + luck)), BigInt(100)];
+              markovProbabilities.push(probability);
+              if (i >= 7) {
+                const fail = sub([ONE, ONE], probability);
+                markovDropTo.push(dropTo[i]);
+                markovDropProb.push(mul(fail, [BigInt(10 - tags), BigInt(10)]));
+              } else {
+                markovDropTo.push(-1);
+                markovDropProb.push([ZERO, ONE]);
+              }
+            }
+            recordSpec({
+              kind: "markov",
+              markov: { from, to, probabilities: markovProbabilities, dropTo: markovDropTo, dropProb: markovDropProb },
+              expectedTrials: expected,
+            });
           } else {
             if (!["equipment_enhancement", "siena_amplification", "core_enhancement"].includes(String(values.type)) || values.failure_behavior !== "retain_level" || b.failure_behavior !== parameter.id + "#/values/failure_behavior" || b.consume_on_failure !== true || b.discount !== "none" || b.aggregate !== "sum_geometric_expectations") throw Error("unknown_transition");
             const costs = object(b.cost_fields), attempts = text(b.attempts_output);
@@ -917,10 +1513,15 @@ export function createCalculationEngine(document: CalculationDocument): Calculat
             const costTransform = costSelector ? costSelector.transforms[resolve(costSelector.input, inputs)] : "none";
             if (!probField || !["none", "floor_half"].includes(costTransform)) throw Error("invalid_selector");
             const stageProbabilities: Rational[] = [];
+            const stageSeedCosts: number[] = [];
+            const seedField = costs.expected_seed_cost === undefined ? null : text(costs.expected_seed_cost);
             for (const row of selected) {
               const probability = text(row[probField]), [n,d] = rational(probability);
               if (n <= ZERO || n > d) throw Error("invalid_probability");
               stageProbabilities.push([n, d]);
+              let seedCost = seedField === null ? 0 : numeric(row[seedField]);
+              if (costTransform === "floor_half") seedCost = Math.floor(seedCost / 2);
+              stageSeedCosts.push(seedCost);
               outputs.set(attempts,add(outputs.get(attempts) as Rational,[d,n]));
               for (const [name,field] of Object.entries(costs)) {
                 let cost = numeric(row[text(field)]);
@@ -949,7 +1550,124 @@ export function createCalculationEngine(document: CalculationDocument): Calculat
               outputs.set(extra[1], [BigInt(selected.length), ONE]);
               outputs.set(extra[2], selected.length ? mul(stageProbabilities[0], [BigInt(100), ONE]) : [ZERO, ONE]);
             }
-            recordSpec({ kind: "level_transition", probabilities: stageProbabilities, expectedTrials: outputs.get(attempts) as Rational });
+            // The stage list (and its per-stage seed costs, after the cost
+            // transform and the discount factor) repeats slot_count times,
+            // matching the multiplied expectations above.
+            const discountFactor = inputs.discount_percent === undefined
+              ? 1 : 1 - numeric(inputs.discount_percent) / 100;
+            const repeatedProbabilities: Rational[] = [];
+            const repeatedCosts: number[] = [];
+            for (let slot = 0; slot < slotCount; slot++) {
+              repeatedProbabilities.push(...stageProbabilities);
+              repeatedCosts.push(...stageSeedCosts.map((cost) => cost * discountFactor));
+            }
+            recordSpec({
+              kind: "level_transition", probabilities: repeatedProbabilities,
+              expectedTrials: outputs.get(attempts) as Rational,
+              distribution: stageDistribution(repeatedProbabilities, repeatedCosts),
+              extras: {},
+            });
+          }
+        }
+      }
+      // Distribution outputs are filled by name only when the rule declares
+      // them and no method already produced them (existing trials_for_*
+      // values keep their original derivation).
+      const currentSpec = spec as TrialSpec | null;
+      if (currentSpec) {
+        const declared = new Set(rule.outputs.map((port) => port.name));
+        const needed = (...names: string[]) =>
+          names.some((name) => declared.has(name) && !outputs.has(name));
+        const set = (name: string, value: string) => {
+          if (declared.has(name) && !outputs.has(name)) outputs.set(name, value);
+        };
+        // fillTrials fills <prefix>trials_variance/stddev and, when quantile
+        // names are given, the three quantile outputs for one (sub-)spec.
+        const fillTrials = (
+          prefix: string,
+          probabilities: number[] | null,
+          markov: MarkovSpec | null,
+          quantileNames: [string, string, string] | null,
+        ) => {
+          if (needed(prefix + "trials_variance", prefix + "trials_stddev")) {
+            const { variance, infinite } = markov
+              ? { variance: markovMoments(markov).variance, infinite: false }
+              : stageVariance(probabilities!);
+            if (infinite || !Number.isFinite(variance)) {
+              set(prefix + "trials_variance", "infinity");
+              set(prefix + "trials_stddev", "infinity");
+            } else {
+              set(prefix + "trials_variance", formatFloatHalfUp(variance, 2));
+              set(prefix + "trials_stddev", formatFloatHalfUp(Math.sqrt(variance), 2));
+            }
+          }
+          if (quantileNames && needed(...quantileNames)) {
+            const { quantiles, infinite } = markov
+              ? { quantiles: markovQuantiles(markov), infinite: false }
+              : trialsQuantiles(probabilities!);
+            quantileNames.forEach((name, i) => {
+              set(name, infinite ? "infinity" : formatFloatHalfUp(quantiles[i], 0));
+            });
+          }
+        };
+        if (currentSpec.kind === "weapon") {
+          if (needed("damage_variance", "damage_stddev", "damage_for_50", "damage_for_90", "damage_for_99") &&
+              currentSpec.entries.length) {
+            const { variance, quantiles } = weaponStats(currentSpec.entries);
+            if (!Number.isFinite(variance)) {
+              set("damage_variance", "infinity");
+              set("damage_stddev", "infinity");
+            } else {
+              set("damage_variance", formatFloatHalfUp(variance, 2));
+              set("damage_stddev", formatFloatHalfUp(Math.sqrt(variance), 2));
+            }
+            ["damage_for_50", "damage_for_90", "damage_for_99"].forEach((name, i) => {
+              set(name, formatFloatHalfUp(quantiles[i], 0));
+            });
+          }
+        } else {
+          const markov = currentSpec.kind === "markov" ? currentSpec.markov : null;
+          const distribution: StageDistribution = currentSpec.kind === "markov"
+            ? { probabilities: [], stageCosts: [], fixedCost: 0 }
+            : currentSpec.distribution;
+          fillTrials("", markov ? null : distribution.probabilities, markov,
+            ["trials_for_50", "trials_for_90", "trials_for_99"]);
+          if (needed("cost_variance", "cost_stddev")) {
+            const { variance, infinite } = markov
+              ? { variance: 0, infinite: false }
+              : costVariance(distribution);
+            if (infinite || !Number.isFinite(variance)) {
+              set("cost_variance", "infinity");
+              set("cost_stddev", "infinity");
+            } else {
+              set("cost_variance", formatFloatHalfUp(variance, 2));
+              set("cost_stddev", formatFloatHalfUp(Math.sqrt(variance), 2));
+            }
+          }
+          if (needed("cost_for_50", "cost_for_90", "cost_for_99")) {
+            const { quantiles, infinite } = markov
+              ? { quantiles: [0, 0, 0] as [number, number, number], infinite: false }
+              : costQuantiles(distribution);
+            ["cost_for_50", "cost_for_90", "cost_for_99"].forEach((name, i) => {
+              set(name, infinite || !Number.isFinite(quantiles[i]) ? "infinity" : formatFloatHalfUp(quantiles[i], 0));
+            });
+          }
+          if (currentSpec.kind !== "markov") {
+            const extras = currentSpec.extras;
+            if (extras.successesTrialCount !== undefined && currentSpec.kind === "bernoulli" &&
+                needed("successes_variance", "successes_stddev")) {
+              const p = floatProbability(currentSpec.probability);
+              const variance = extras.successesTrialCount * p * (1 - p);
+              set("successes_variance", formatFloatHalfUp(variance, 2));
+              set("successes_stddev", formatFloatHalfUp(Math.sqrt(variance), 2));
+            }
+            if (extras.specific) {
+              fillTrials("specific_", extras.specific.probabilities, null,
+                ["trials_for_50_specific", "trials_for_90_specific", "trials_for_99_specific"]);
+            }
+            if (extras.scrollProbabilities) fillTrials("scroll_", extras.scrollProbabilities, null, null);
+            if (extras.bianuProbabilities) fillTrials("bianu_", extras.bianuProbabilities, null, null);
+            if (extras.etaProbabilities) fillTrials("eta_", extras.etaProbabilities, null, null);
           }
         }
       }
@@ -958,9 +1676,12 @@ export function createCalculationEngine(document: CalculationDocument): Calculat
         const value = outputs.get(port.name), rounding = port.rounding;
         if (!value || rounding?.mode !== "half_up" || rounding.digits === null || !Number.isInteger(rounding.digits) || rounding.digits < 0 || rounding.digits > 12) throw Error("invalid_output");
         if (value === "infinity") {
-          if (port.type !== "decimal_or_infinity") throw Error("unexpected_infinity");
+          // Distribution outputs declare plain decimal/integer types but
+          // still take the infinity form when a stage probability is 0.
+          if (port.type !== "decimal_or_infinity" && !distributionOutputNames.has(port.name)) throw Error("unexpected_infinity");
           return [port.name,{kind:"infinity"}];
         }
+        if (typeof value === "string") return [port.name,value];
         if (value instanceof Map) return [port.name,Object.fromEntries([...value].sort(([a],[b])=>a < b ? -1 : a > b ? 1 : 0).map(([name,q])=>[name,format(q,rounding.digits!)]))];
         if (!Array.isArray(value)) return [port.name,formatCumulative(value,rounding.digits)];
         return [port.name,format(value,rounding.digits)];
@@ -983,9 +1704,10 @@ export function createCalculationEngine(document: CalculationDocument): Calculat
   engine.supportsRandomTrials = (ruleId) => {
     const rule = rules.get(ruleId);
     return Boolean(rule && rule.status === "ready" && rule.methods.length &&
-      rule.methods.every(method => randomTrialMethods.has(method.type)));
+      rule.methods.every(method => randomTrialMethods.has(method.type) ||
+        (method.type === "declared_calculation" && declaredRandomTrialRules.has(ruleId))));
   };
-  engine.runRandomTrials = (ruleId, inputs, options) => {
+  const runRandomTrials = (ruleId: string, inputs: Record<string, unknown>, options: RandomTrialOptions, repeated: boolean): RandomTrialResult => {
     const summary: RandomTrialResult = {
       status: "unavailable", rule_id: ruleId, version: document.version, sha256: document.sha256,
       region: "jp", kind: null, seed: typeof options?.seed === "string" ? options.seed : "",
@@ -1010,33 +1732,214 @@ export function createCalculationEngine(document: CalculationDocument): Calculat
     if (!spec) { summary.status = "blocked"; summary.reasons = ["random_trials_not_supported"]; return summary; }
     const next = splitmix64(seed);
     summary.kind = spec.kind;
-    if (spec.kind === "bernoulli") {
-      const [n, d] = spec.probability;
-      for (let i = 0; i < options.trials; i++) if (drawSucceeds(next(), spec.probability)) summary.successes++;
-      summary.trials = options.trials;
-      summary.completed = true;
-      summary.theoretical = {
-        probability: format(spec.probability, 6),
-        expected_successes: format([n * BigInt(options.trials), d], 6),
-        cumulative_probability: formatCumulative({ probability: spec.probability, trials: options.trials }, 6),
-        expected_trials: n === ZERO ? { kind: "infinity" } : format([d, n], 2),
-      };
-    } else {
-      // Failure retains the stage (already enforced for the theoretical
-      // result); a success advances one stage. Stop as soon as the target
-      // stage is reached, so `trials` can be below the requested budget.
-      while (summary.trials < options.trials && summary.successes < spec.probabilities.length) {
-        summary.trials++;
-        if (drawSucceeds(next(), spec.probabilities[summary.successes])) summary.successes++;
+    const budget = options.trials;
+    // One markov attempt consumes one draw, partitioned exactly: success
+    // when draw/2^64 < p, drop when p <= draw/2^64 < p+drop, stay otherwise.
+    const markovStep = (markov: MarkovSpec, state: number): number => {
+      const draw = next();
+      const success = markov.probabilities[state];
+      if (drawSucceeds(draw, success)) return state + 1;
+      if (markov.dropTo[state] >= 0 && markov.dropProb[state][0] !== ZERO &&
+          drawSucceeds(draw, add(success, markov.dropProb[state]))) {
+        return markov.dropTo[state];
       }
-      summary.completed = summary.successes === spec.probabilities.length;
-      summary.theoretical = {
-        expected_trials: format(spec.expectedTrials, 2),
-        stage_probabilities: spec.probabilities.map(probability => format(probability, 6)),
-      };
+      return state;
+    };
+    // One weapon sample counts as one trial but consumes two draws: the
+    // band by cumulative probability (exact comparison, bands in table
+    // order), then the integer constant within the band by modulo. A fixed
+    // stage still consumes both draws and returns its single value.
+    const weaponSample = (weapon: Extract<TrialSpec, { kind: "weapon" }>): number => {
+      const bandDraw = next();
+      const indexDraw = next();
+      if (weapon.fixedValue !== null) return weapon.fixedValue;
+      let cumulative: Rational = [ZERO, ONE];
+      for (const band of weapon.bands) {
+        cumulative = add(cumulative, band.probability);
+        if (drawSucceeds(bandDraw, cumulative)) {
+          return band.values[Number(indexDraw % BigInt(band.values.length))];
+        }
+      }
+      const last = weapon.bands.at(-1)!;
+      return last.values[Number(indexDraw % BigInt(last.values.length))];
+    };
+    const theoretical = (): RandomTrialTheoretical => {
+      if (spec.kind === "bernoulli") {
+        const [n, d] = spec.probability;
+        return {
+          probability: format(spec.probability, 6),
+          expected_successes: format([n * BigInt(budget), d], 6),
+          cumulative_probability: formatCumulative({ probability: spec.probability, trials: budget }, 6),
+          expected_trials: n === ZERO ? { kind: "infinity" } : format([d, n], 2),
+        };
+      }
+      if (spec.kind === "level_transition") {
+        return {
+          expected_trials: format(spec.expectedTrials, 2),
+          stage_probabilities: spec.probabilities.map(probability => format(probability, 6)),
+        };
+      }
+      if (spec.kind === "markov") {
+        const stageProbabilities: string[] = [];
+        for (let i = spec.markov.from; i < spec.markov.to; i++) {
+          stageProbabilities.push(format(spec.markov.probabilities[i], 6));
+        }
+        return { expected_trials: format(spec.expectedTrials, 2), stage_probabilities: stageProbabilities };
+      }
+      // Weapon rules have no expected_trials; repeated mode adds damage_*.
+      return {};
+    };
+    if (!repeated) {
+      if (spec.kind === "bernoulli") {
+        for (let i = 0; i < budget; i++) if (drawSucceeds(next(), spec.probability)) summary.successes++;
+        summary.trials = budget;
+        summary.completed = true;
+      } else if (spec.kind === "level_transition") {
+        // Failure retains the stage (already enforced for the theoretical
+        // result); a success advances one stage. Stop as soon as the target
+        // stage is reached, so `trials` can be below the requested budget.
+        while (summary.trials < budget && summary.successes < spec.probabilities.length) {
+          summary.trials++;
+          if (drawSucceeds(next(), spec.probabilities[summary.successes])) summary.successes++;
+        }
+        summary.completed = summary.successes === spec.probabilities.length;
+      } else if (spec.kind === "markov") {
+        let state = spec.markov.from;
+        while (summary.trials < budget && state < spec.markov.to) {
+          summary.trials++;
+          state = markovStep(spec.markov, state);
+        }
+        summary.successes = Math.max(0, state - spec.markov.from);
+        summary.completed = state >= spec.markov.to;
+      } else {
+        for (let i = 0; i < budget; i++) weaponSample(spec);
+        summary.trials = budget;
+        summary.successes = budget;
+        summary.completed = true;
+      }
+      summary.theoretical = theoretical();
+      summary.status = "ok";
+      return summary;
+    }
+    // Repetitions: the budget is total draws. Run samples back to back and
+    // discard an incomplete final sample. A sample that needs no draws
+    // (empty stage list) is reported once instead of looping forever.
+    const samples: number[] = [];
+    let remaining = budget;
+    let firstStages = 0, firstDraws = 0;
+    while (remaining > 0) {
+      let value = 0, draws = 0, stages = 0, completedSample = false;
+      if (spec.kind === "bernoulli") {
+        while (draws < remaining) {
+          draws++;
+          if (drawSucceeds(next(), spec.probability)) { completedSample = true; stages = 1; break; }
+        }
+        value = draws;
+      } else if (spec.kind === "level_transition") {
+        while (draws < remaining && stages < spec.probabilities.length) {
+          draws++;
+          if (drawSucceeds(next(), spec.probabilities[stages])) stages++;
+        }
+        completedSample = stages === spec.probabilities.length;
+        value = draws;
+      } else if (spec.kind === "markov") {
+        let state = spec.markov.from;
+        while (draws < remaining && state < spec.markov.to) {
+          draws++;
+          state = markovStep(spec.markov, state);
+        }
+        stages = Math.max(0, state - spec.markov.from);
+        completedSample = state >= spec.markov.to;
+        value = draws;
+      } else {
+        value = weaponSample(spec);
+        draws = 1;
+        stages = 1;
+        completedSample = true;
+      }
+      if (!completedSample) break;
+      if (samples.length === 0) { firstStages = stages; firstDraws = draws; }
+      samples.push(value);
+      remaining -= draws;
+      if (draws === 0) break;
+    }
+    summary.sample_count = samples.length;
+    summary.completed_samples = samples.length;
+    summary.low_sample = samples.length < 100;
+    summary.completed = samples.length > 0;
+    summary.successes = firstStages;
+    summary.trials = firstDraws;
+    if (samples.length) {
+      let sum = 0;
+      for (const sample of samples) sum += sample;
+      const mean = sum / samples.length;
+      let squared = 0;
+      for (const sample of samples) {
+        const diff = sample - mean;
+        squared += diff * diff;
+      }
+      const stddev = Math.sqrt(squared / samples.length);
+      const sorted = [...samples].sort((a, b) => a - b);
+      const sampleQuantile = (q: number) => sorted[Math.ceil(q * sorted.length) - 1];
+      summary.sample_mean = formatFloatHalfUp(mean, 2);
+      summary.sample_stddev = formatFloatHalfUp(stddev, 2);
+      summary.sample_for_50 = sampleQuantile(0.5);
+      summary.sample_for_90 = sampleQuantile(0.9);
+      summary.sample_for_99 = sampleQuantile(0.99);
+      const min = sorted[0], max = sorted[sorted.length - 1];
+      if (min === max) {
+        summary.histogram = [{ from: min, to: max, count: sorted.length }];
+      } else {
+        const width = (max - min) / 20;
+        const bins: RandomTrialHistogramBin[] = Array.from({ length: 20 }, (_, i) => ({
+          from: min + i * width, to: min + (i + 1) * width, count: 0,
+        }));
+        for (const sample of samples) {
+          bins[Math.min(19, Math.floor((sample - min) / width))].count++;
+        }
+        summary.histogram = bins;
+      }
+    } else {
+      summary.sample_mean = "0.00";
+      summary.sample_stddev = "0.00";
+      summary.sample_for_50 = 0;
+      summary.sample_for_90 = 0;
+      summary.sample_for_99 = 0;
+      summary.histogram = [];
+    }
+    summary.theoretical = theoretical();
+    if (spec.kind === "weapon") {
+      const { variance, quantiles } = weaponStats(spec.entries);
+      summary.theoretical.damage_variance = formatFloatHalfUp(variance, 2);
+      summary.theoretical.damage_stddev = formatFloatHalfUp(Math.sqrt(variance), 2);
+      summary.theoretical.damage_for_50 = formatFloatHalfUp(quantiles[0], 0);
+      summary.theoretical.damage_for_90 = formatFloatHalfUp(quantiles[1], 0);
+      summary.theoretical.damage_for_99 = formatFloatHalfUp(quantiles[2], 0);
+    } else {
+      const { variance, infinite } = spec.kind === "markov"
+        ? { variance: markovMoments(spec.markov).variance, infinite: false }
+        : stageVariance(spec.distribution.probabilities);
+      if (infinite || !Number.isFinite(variance)) {
+        summary.theoretical.trials_variance = { kind: "infinity" };
+        summary.theoretical.trials_stddev = { kind: "infinity" };
+        summary.theoretical.trials_for_50 = { kind: "infinity" };
+        summary.theoretical.trials_for_90 = { kind: "infinity" };
+        summary.theoretical.trials_for_99 = { kind: "infinity" };
+      } else {
+        const quantiles = spec.kind === "markov"
+          ? markovQuantiles(spec.markov)
+          : trialsQuantiles(spec.distribution.probabilities).quantiles;
+        summary.theoretical.trials_variance = formatFloatHalfUp(variance, 2);
+        summary.theoretical.trials_stddev = formatFloatHalfUp(Math.sqrt(variance), 2);
+        summary.theoretical.trials_for_50 = formatFloatHalfUp(quantiles[0], 0);
+        summary.theoretical.trials_for_90 = formatFloatHalfUp(quantiles[1], 0);
+        summary.theoretical.trials_for_99 = formatFloatHalfUp(quantiles[2], 0);
+      }
     }
     summary.status = "ok";
     return summary;
   };
+  engine.runRandomTrials = (ruleId, inputs, options) => runRandomTrials(ruleId, inputs, options, false);
+  engine.runRandomTrialsRepeated = (ruleId, inputs, options) => runRandomTrials(ruleId, inputs, options, true);
   return engine;
 }

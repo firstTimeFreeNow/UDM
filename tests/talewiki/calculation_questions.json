@@ -38,7 +38,16 @@
         "trials_for_90": "230",
         "trials_for_99": "459",
         "affordable_trials": "0",
-        "budget_cumulative_probability": "0.000000"
+        "budget_cumulative_probability": "0.000000",
+        "trials_variance": "9900.00",
+        "trials_stddev": "99.50",
+        "successes_variance": "0.99",
+        "successes_stddev": "0.99",
+        "cost_variance": "0.00",
+        "cost_stddev": "0.00",
+        "cost_for_50": "0",
+        "cost_for_90": "0",
+        "cost_for_99": "0"
       }
     },
     {
@@ -100,7 +109,17 @@
         "expected_stones": "10000.00",
         "shortage_seed": "93000000000",
         "stage_count": "1",
-        "next_stage_probability_percent": "0.0100"
+        "next_stage_probability_percent": "0.0100",
+        "trials_variance": "99990000.00",
+        "trials_stddev": "9999.50",
+        "cost_variance": "8648135099999999995412.48",
+        "cost_stddev": "92995349883.74",
+        "cost_for_50": "64467600000",
+        "cost_for_90": "214132500000",
+        "cost_for_99": "428265000000",
+        "trials_for_50": "6932",
+        "trials_for_90": "23025",
+        "trials_for_99": "46050"
       }
     },
     {
@@ -170,7 +189,16 @@
         "trials_for_90": "22",
         "trials_for_99": "44",
         "affordable_trials": "0",
-        "budget_cumulative_probability": "0.000000"
+        "budget_cumulative_probability": "0.000000",
+        "trials_variance": "90.00",
+        "trials_stddev": "9.49",
+        "successes_variance": "0.18",
+        "successes_stddev": "0.42",
+        "cost_variance": "0.00",
+        "cost_stddev": "0.00",
+        "cost_for_50": "0",
+        "cost_for_90": "0",
+        "cost_for_99": "0"
       }
     },
     {
@@ -196,7 +224,16 @@
         "trials_for_90": "22",
         "trials_for_99": "44",
         "affordable_trials": "0",
-        "budget_cumulative_probability": "0.000000"
+        "budget_cumulative_probability": "0.000000",
+        "trials_variance": "90.00",
+        "trials_stddev": "9.49",
+        "successes_variance": "0.18",
+        "successes_stddev": "0.42",
+        "cost_variance": "0.00",
+        "cost_stddev": "0.00",
+        "cost_for_50": "0",
+        "cost_for_90": "0",
+        "cost_for_99": "0"
       }
     },
     {
