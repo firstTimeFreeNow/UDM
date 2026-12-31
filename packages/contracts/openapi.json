@@ -2103,6 +2103,10 @@
             "items": {
               "type": "string"
             }
+          },
+          "image": {
+            "type": "string",
+            "description": "Self-hosted icon path relative to the talewiki-data distribution root, e.g. images/item/herb.png. Absent when the entity has no image."
           }
         },
         "required": [
@@ -2145,6 +2149,10 @@
             "items": {
               "type": "string"
             }
+          },
+          "image": {
+            "type": "string",
+            "description": "Self-hosted icon path relative to the talewiki-data distribution root, e.g. images/item/herb.png. Absent when the entity has no image."
           },
           "matchedBy": {
             "type": "array",
@@ -2393,6 +2401,13 @@
           },
           "related": {
             "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/TalewikiEntityRef"
+            }
+          },
+          "references": {
+            "type": "array",
+            "description": "Refs resolving entity_ref ids inside document that are neither the entity nor in related, so body references can show title and icon.",
             "items": {
               "$ref": "#/components/schemas/TalewikiEntityRef"
             }

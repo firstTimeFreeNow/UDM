@@ -53,6 +53,25 @@ func TestRankingSQLWeights(t *testing.T) {
 	}
 }
 
+func TestRankingSQLCarriesImagePath(t *testing.T) {
+	// Search and ask candidates share this query, so the icon path
+	// from attributes.image (string or {path} object) rides along.
+	for _, sql := range []string{rankingSQL(true, true), rankingSQL(false, false)} {
+		for _, want := range []string{
+			"jsonb_typeof(e.attributes->'image')",
+			"e.attributes->'image'->>'path'",
+			"coalesce(r.image, '')",
+		} {
+			if !strings.Contains(sql, want) {
+				t.Errorf("rankingSQL missing %q", want)
+			}
+		}
+	}
+	if got := imagePathSQL("other"); !strings.Contains(got, "other.attributes->>'image'") {
+		t.Errorf("imagePathSQL alias: %s", got)
+	}
+}
+
 func TestRankingSQLWithoutExtensions(t *testing.T) {
 	sql := rankingSQL(false, false)
 	if strings.Contains(sql, "similarity(") || strings.Contains(sql, "entity_embeddings") {

@@ -14,6 +14,7 @@ import type {
   BffSource,
 } from "../../../lib/talewiki/bff/types";
 import { typeLabel, viewHref } from "../../../lib/talewiki/bff/types";
+import EntityIcon from "../EntityIcon";
 
 export function EntityBadges({ entity }: { entity: BffEntityRef }) {
   const type = typeLabel(entity.type);
@@ -34,11 +35,17 @@ export function EntityLink({
   if (entity.type && entity.slug) {
     return (
       <Link href={viewHref(entity.type, entity.slug)} className={className}>
+        <EntityIcon image={entity.image} />
         {text}
       </Link>
     );
   }
-  return <span className={className}>{text}</span>;
+  return (
+    <span className={className}>
+      <EntityIcon image={entity.image} />
+      {text}
+    </span>
+  );
 }
 
 function SourceLink({ source, label }: { source: BffSource; label?: string }) {

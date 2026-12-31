@@ -25,6 +25,7 @@ import type {
   BffViewResponse,
 } from "./types.ts";
 import { displayTitle, simulatorHref } from "./types.ts";
+import { imagePathOf } from "../image.ts";
 
 /**
  * BFFオリジンの検証。既存クライアント（lib/udm-api）と同じ条件:
@@ -252,6 +253,7 @@ export function normalizeEntity(value: unknown): BffEntityRef | null {
     freshness: str(record.freshness),
     reach: str(record.reach),
     categories,
+    image: imagePathOf(record.image),
   };
 }
 
@@ -285,7 +287,30 @@ function normalizeRelated(value: unknown): BffRelated | null {
 
 // ---- 構造化ドキュメントの正規化 ----
 
-function normalizeInlines(value: unknown): BffInline[] {
+type DocumentRefs = {
+  entities: Map<string, BffEntityRef>;
+  sources: Map<string, BffSource>;
+};
+
+const EMPTY_REFS: DocumentRefs = { entities: new Map(), sources: new Map() };
+
+/** entityId（"skill:chogo" 形式）だけの参照を、関連実体・本文参照一覧で解決する */
+function resolveEntityId(
+  id: string,
+  refs: DocumentRefs,
+  label?: string,
+): BffEntityRef | null {
+  const known = refs.entities.get(id);
+  if (known) return known;
+  const separator = id.indexOf(":");
+  if (separator <= 0) return null;
+  const type = id.slice(0, separator);
+  const slug = id.slice(separator + 1);
+  if (!slug) return null;
+  return { id, type, slug, title: label ?? slug, categories: [] };
+}
+
+function normalizeInlines(value: unknown, refs: DocumentRefs = EMPTY_REFS): BffInline[] {
   if (typeof value === "string") return value ? [{ kind: "text", text: value }] : [];
   if (!Array.isArray(value)) return [];
   const inlines: BffInline[] = [];
@@ -297,12 +322,16 @@ function normalizeInlines(value: unknown): BffInline[] {
     if (!isRecord(item)) continue;
     const kind = str(item.type) ?? str(item.kind) ?? "";
     if (kind === "entity_ref" || kind === "entityRef" || kind === "entity") {
-      const entity = normalizeEntity(item);
+      const label = firstStr(item, ["label", "text"]);
+      const entityId = str(item.entityId) ?? str(item.entity_id);
+      const entity =
+        normalizeEntity(item) ??
+        (entityId ? resolveEntityId(entityId, refs, label) : null);
       if (entity) {
         inlines.push({
           kind: "entity",
           entity,
-          label: firstStr(item, ["label", "text"]) ?? entity.title,
+          label: label ?? entity.title,
         });
         continue;
       }
@@ -324,32 +353,14 @@ function normalizeInlines(value: unknown): BffInline[] {
   return inlines;
 }
 
-function blockTextInlines(record: Record<string, unknown>): BffInline[] {
+function blockTextInlines(
+  record: Record<string, unknown>,
+  refs: DocumentRefs = EMPTY_REFS,
+): BffInline[] {
   const segments = record.segments ?? record.inlines ?? record.children;
-  const inlines = normalizeInlines(segments);
+  const inlines = normalizeInlines(segments, refs);
   if (inlines.length > 0) return inlines;
-  return normalizeInlines(record.text ?? record.body ?? record.value);
-}
-
-type DocumentRefs = {
-  entities: Map<string, BffEntityRef>;
-  sources: Map<string, BffSource>;
-};
-
-/** entityId（"skill:chogo" 形式）だけの参照を、関連実体一覧で解決する */
-function resolveEntityId(
-  id: string,
-  refs: DocumentRefs,
-  label?: string,
-): BffEntityRef | null {
-  const known = refs.entities.get(id);
-  if (known) return known;
-  const separator = id.indexOf(":");
-  if (separator <= 0) return null;
-  const type = id.slice(0, separator);
-  const slug = id.slice(separator + 1);
-  if (!slug) return null;
-  return { id, type, slug, title: label ?? slug, categories: [] };
+  return normalizeInlines(record.text ?? record.body ?? record.value, refs);
 }
 
 function blockSourceInlines(
@@ -385,7 +396,7 @@ function normalizeBlock(value: unknown, refs: DocumentRefs): BffBlock | null {
       const rawItems = Array.isArray(value.items) ? value.items : [];
       const items = rawItems
         .map((item) =>
-          isRecord(item) ? blockTextInlines(item) : normalizeInlines(item),
+          isRecord(item) ? blockTextInlines(item, refs) : normalizeInlines(item, refs),
         )
         .filter((item) => item.length > 0);
       if (items.length === 0) return null;
@@ -399,7 +410,7 @@ function normalizeBlock(value: unknown, refs: DocumentRefs): BffBlock | null {
       const rawHeaders = value.headers ?? value.columns ?? value.header;
       const headers = Array.isArray(rawHeaders)
         ? rawHeaders.map((cell) =>
-            isRecord(cell) ? blockTextInlines(cell) : normalizeInlines(cell),
+            isRecord(cell) ? blockTextInlines(cell, refs) : normalizeInlines(cell, refs),
           )
         : [];
       const rawRows = Array.isArray(value.rows) ? value.rows : [];
@@ -407,7 +418,7 @@ function normalizeBlock(value: unknown, refs: DocumentRefs): BffBlock | null {
         .filter((row): row is unknown[] => Array.isArray(row))
         .map((row) =>
           row.map((cell) =>
-            isRecord(cell) ? blockTextInlines(cell) : normalizeInlines(cell),
+            isRecord(cell) ? blockTextInlines(cell, refs) : normalizeInlines(cell, refs),
           ),
         )
         .filter((row) => row.length > 0);
@@ -462,7 +473,7 @@ function normalizeBlock(value: unknown, refs: DocumentRefs): BffBlock | null {
     case "note":
     case "callout": {
       const inlines = [
-        ...blockTextInlines(value),
+        ...blockTextInlines(value, refs),
         ...blockSourceInlines(value, refs),
       ];
       return inlines.length > 0 ? { kind: "note", inlines } : null;
@@ -471,7 +482,7 @@ function normalizeBlock(value: unknown, refs: DocumentRefs): BffBlock | null {
       // paragraph および未知のブロックは、本文テキストがあれば段落として出す。
       // テキストが無い未知ブロックは内部構造を晒さず落とす。
       const inlines = [
-        ...blockTextInlines(value),
+        ...blockTextInlines(value, refs),
         ...blockSourceInlines(value, refs),
       ];
       return inlines.length > 0 ? { kind: "paragraph", inlines } : null;
@@ -611,12 +622,19 @@ export function normalizeViewResponse(body: unknown): BffViewResponse {
     .map(normalizeSource)
     .filter((source): source is BffSource => source !== null);
   const simulatorGuidance = normalizeSimulatorGuidance(body.simulatorGuidance);
+  // 本文の entity_ref 解決先は、実体自身・関連実体・サーバーが解決した
+  // 本文参照（references）の和集合。題名とアイコンはここから付く。
+  const references = (Array.isArray(body.references) ? body.references : [])
+    .map(normalizeEntity)
+    .filter((item): item is BffEntityRef => item !== null);
   return {
     datasetVersion: str(body.datasetVersion),
     entity,
     simulatorGuidance,
     sections: normalizeSections(body.document, {
-      entities: new Map(related.map((item) => [item.id, item])),
+      entities: new Map(
+        [entity, ...related, ...references].map((item) => [item.id, item]),
+      ),
       sources: new Map(sources.map((source) => [source.id, source])),
     }),
     related,

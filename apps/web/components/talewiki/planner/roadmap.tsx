@@ -18,6 +18,7 @@ import {
 } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { SLOTS, STATS, STAT_LABELS } from "@/lib/talewiki/planner/data";
+import EntityIcon from "../EntityIcon";
 import type {
   Operation,
   Plan,
@@ -120,7 +121,7 @@ export function EquipmentCostCards({
             >
               <CardHeader>
                 <CardTitle>{cost.slot}</CardTitle>
-                {gear && <CardDescription>{gear.name}</CardDescription>}
+                {gear && <CardDescription><EntityIcon image={gear.image} />{gear.name}</CardDescription>}
               </CardHeader>
               <CardContent>
                 <CostDetails cost={cost} />
@@ -276,6 +277,7 @@ export function UpgradeRoadmap({
               <div className="mb-4 flex flex-wrap items-center gap-2">
                 <Badge variant="secondary">{group.slot.label}</Badge>
                 <h5 className="min-w-0 break-words text-sm font-semibold">
+                  <EntityIcon image={group.gear.image} />
                   {group.gear.name}
                 </h5>
                 {summary.milestones.find((m) => m.slot === group.slot.label)

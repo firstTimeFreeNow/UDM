@@ -1,5 +1,6 @@
 "use client";
 import { CompletionTime } from "./completion-time";
+import EntityIcon from "../EntityIcon";
 import { UpgradeSchedule } from "./upgrade-schedule";
 import { specialValues } from "@/lib/talewiki/planner/special-abilities";
 import { SpecialAbilityFields } from "./special-ability-fields";
@@ -786,7 +787,7 @@ export function Planner() {
                           {SLOTS.find((s) => s.id === g.slot)?.label}
                         </span>
                         <span className="min-w-0 flex-1 truncate text-sm font-medium">
-                          {g.included ? g.name : "未選択"}
+                          {g.included ? <><EntityIcon image={selected?.image ?? g.image} />{g.name}</> : "未選択"}
                         </span>
                         {g.included && (
                           <span className="mr-2 text-sm tabular-nums">

@@ -13,6 +13,8 @@ export type BffEntityRef = {
   /** 実用度コード（mainstream 等）または日本語ラベルそのもの */
   reach?: string;
   categories: string[];
+  /** アイコンの配布パス（talewiki-data相対）。無い実体はアイコンなし */
+  image?: string;
 };
 
 export type BffSearchResult = BffEntityRef & {

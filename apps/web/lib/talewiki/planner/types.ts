@@ -26,11 +26,15 @@ export type Equipment = {
   eta: boolean;
   upgradable: boolean;
   source: string;
+  /** アイコンの配布パス（talewiki-data相対）。マスタ未投入の装備は無し */
+  image?: string;
 };
 export type Gear = {
   slot: Slot;
   equipmentId: string;
   name: string;
+  /** 選択した装備のアイコン配布パス。手入力・未対応装備は無し */
+  image?: string;
   actual: Values;
   enchant: Values;
   base?: Values;

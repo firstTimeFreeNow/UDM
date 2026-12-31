@@ -23,6 +23,7 @@ import {
   trimHistory,
 } from "../../../lib/talewiki/bff/client";
 import { EntityBadges } from "./DocumentRenderer";
+import EntityIcon from "../EntityIcon";
 import type {
   BffFeedbackCategory,
   BffUsage,
@@ -407,6 +408,7 @@ export default function BffAsk({ initialTurns = [], onTurnsChange, visible = tru
                     <ol className={styles.ragSourceList}>
                       {turn.sources.map((source) => (
                         <li key={source.id} className={styles.ragSourceItem}>
+                          <EntityIcon image={source.image} />
                           {source.type && source.slug ? (
                             <Link
                               href={viewHref(source.type, source.slug)}

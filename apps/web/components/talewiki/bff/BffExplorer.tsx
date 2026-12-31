@@ -6,6 +6,7 @@ import styles from "../talewiki.module.css";
 import { BffError, searchTalewiki } from "../../../lib/talewiki/bff/client";
 import { createPortal } from "react-dom";
 import { EntityBadges } from "./DocumentRenderer";
+import EntityIcon from "../EntityIcon";
 import type { BffSearchResult, BffSimulatorGuidance } from "../../../lib/talewiki/bff/types";
 import { categoryLabel, hasPlannerGuidance, plannerHref, viewHref } from "../../../lib/talewiki/bff/types";
 
@@ -103,7 +104,7 @@ export default function BffExplorer({ sidebarTarget, onSearchStart }: { sidebarT
             {results.length === 0 ? <p className={styles.empty}>一致する記事がありません。言葉を変えて探してください。</p> :
               <ul className={styles.cardList}>{results.map((result) => <li key={result.id} className={styles.card}>
                 <Link href={viewHref(result.type, result.slug)} className={styles.cardLink}>
-                  <span className={styles.cardName}>{result.title}</span>
+                  <span className={styles.cardName}><EntityIcon image={result.image} />{result.title}</span>
                   <span className={styles.cardMeta}><EntityBadges entity={result} />
                     {result.categories.map(categoryLabel).filter(Boolean).join("、")}</span>
                   {result.summary ? <span className={styles.cardExcerpt}>{result.summary}</span> : null}

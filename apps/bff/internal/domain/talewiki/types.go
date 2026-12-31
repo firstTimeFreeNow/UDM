@@ -40,6 +40,34 @@ type EntityRef struct {
 	Freshness  string   `json:"freshness"`
 	Reach      string   `json:"reach"`
 	Categories []string `json:"categories"`
+	// Image is the self-hosted icon path relative to the talewiki-data
+	// distribution root (e.g. "images/item/herb.png"), taken from
+	// entities.attributes.image. Empty when the entity has no image;
+	// clients render no icon then.
+	Image string `json:"image,omitempty"`
+}
+
+// SanitizeImagePath keeps only a plain relative distribution path.
+// Anything else (absolute URL, scheme, leading slash, parent
+// traversal, whitespace or quotes) is dropped so a malformed
+// attributes.image can never turn into an external or escaping src.
+func SanitizeImagePath(s string) string {
+	s = strings.TrimSpace(s)
+	if s == "" || len(s) > 512 || strings.HasPrefix(s, "/") ||
+		strings.Contains(s, "://") || strings.Contains(s, "\\") {
+		return ""
+	}
+	for _, segment := range strings.Split(s, "/") {
+		if segment == "" || segment == "." || segment == ".." {
+			return ""
+		}
+	}
+	for _, r := range s {
+		if unicode.IsSpace(r) || unicode.IsControl(r) || r == '"' || r == '\'' || r == '<' || r == '>' {
+			return ""
+		}
+	}
+	return s
 }
 
 type SearchResult struct {
@@ -87,8 +115,61 @@ type ViewData struct {
 	Entity            EntityRef           `json:"entity"`
 	Document          json.RawMessage     `json:"document"`
 	Related           []EntityRef         `json:"related"`
+	// References resolves entity_ref ids inside Document that are not
+	// already the entity itself or in Related, so body references can
+	// show the referenced title and icon. It is not a related list.
+	References        []EntityRef         `json:"references,omitempty"`
 	Sources           []Source            `json:"sources"`
 	SimulatorGuidance []SimulatorGuidance `json:"simulatorGuidance"`
+}
+
+// DocumentEntityIDs collects the distinct entityId/entityIds values
+// anywhere in a view document, capped so a malformed document cannot
+// widen the reference lookup without bound.
+func DocumentEntityIDs(document json.RawMessage) []string {
+	const maxIDs = 200
+	var root any
+	if json.Unmarshal(document, &root) != nil {
+		return nil
+	}
+	seen := map[string]bool{}
+	var ids []string
+	var walk func(value any)
+	walk = func(value any) {
+		if len(ids) >= maxIDs {
+			return
+		}
+		switch v := value.(type) {
+		case map[string]any:
+			for key, item := range v {
+				if key == "entityId" {
+					if id, ok := item.(string); ok && id != "" && !seen[id] {
+						seen[id] = true
+						ids = append(ids, id)
+					}
+					continue
+				}
+				if key == "entityIds" {
+					if list, ok := item.([]any); ok {
+						for _, entry := range list {
+							if id, ok := entry.(string); ok && id != "" && !seen[id] {
+								seen[id] = true
+								ids = append(ids, id)
+							}
+						}
+					}
+					continue
+				}
+				walk(item)
+			}
+		case []any:
+			for _, item := range v {
+				walk(item)
+			}
+		}
+	}
+	walk(root)
+	return ids
 }
 
 type UsageData struct {

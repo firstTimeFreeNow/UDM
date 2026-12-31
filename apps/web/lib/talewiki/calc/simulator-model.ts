@@ -1,4 +1,5 @@
 import type { CalculationDocument, CalculationResult, RandomTrialResult } from "./engine.ts";
+import { imagePathOf } from "../image.ts";
 
 /**
  * Display metadata read from the verified calculation document.
@@ -21,6 +22,8 @@ export type InputPreset = {
   values: Record<string, string>;
   /** Discriminator appended to the label only when labels collide. */
   detail?: string;
+  /** Icon distribution path (talewiki-data relative) when the source row has one. */
+  image?: string;
 };
 
 export type SimulatorPort = {
@@ -274,6 +277,7 @@ function presetsFor(ruleId: string, parameters: ParameterSet[]): InputPreset[] {
             label: `${name}（${stat.label}）`,
             values,
             detail: `${text(row.slot)}・Lv${String(row.level ?? "")}・初期${String(base[stat.key] ?? "?")}・上限${cap}・合成${String(row.mix ?? "?")}`,
+            image: imagePathOf(row.image),
           });
         }
       }
@@ -299,6 +303,7 @@ function presetsFor(ruleId: string, parameters: ParameterSet[]): InputPreset[] {
           label: `${character}：${name}（SLv${String(row.skill_level ?? "?")}）`,
           values,
           detail: `${text(row.category)}・${text(row.dependency)}・威力${power}%×${String(row.hit_count ?? "?")}段`,
+          image: imagePathOf(row.image),
         });
       }
       continue;
@@ -319,6 +324,7 @@ function presetsFor(ruleId: string, parameters: ParameterSet[]): InputPreset[] {
             typeof row.agi_total === "number" ? `AGI合計${row.agi_total}${row.agi_approx ? "（推定）" : ""}` : "",
             typeof row.hp === "number" ? `HP${row.hp.toLocaleString("ja-JP")}` : "",
           ].filter(Boolean).join("・"),
+          image: imagePathOf(row.image),
         });
       }
       continue;
@@ -335,7 +341,7 @@ function presetsFor(ruleId: string, parameters: ParameterSet[]): InputPreset[] {
       critical_percent: String(multiplier * 100),
     };
     if (typeof hits === "number") values.hits = String(hits);
-    presets.push({ label: name, values });
+    presets.push({ label: name, values, image: imagePathOf(set.values.image) });
   }
   // Identical labels with identical values collapse; identical labels with
   // different values keep their discriminator so search stays unambiguous.

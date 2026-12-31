@@ -9,6 +9,7 @@ import { useCallback, useEffect, useState } from "react";
 import styles from "../talewiki.module.css";
 import { BffError, fetchTalewikiView } from "../../../lib/talewiki/bff/client";
 import DocumentRenderer, { EntityBadges, EntityLink } from "./DocumentRenderer";
+import EntityIcon from "../EntityIcon";
 import type { BffViewResponse } from "../../../lib/talewiki/bff/types";
 import { categoryLabel, hasPlannerGuidance, plannerHref, typeLabel } from "../../../lib/talewiki/bff/types";
 
@@ -115,7 +116,7 @@ export function BffArticle({ type, slug }: { type: string | null; slug: string |
         <span>{entity.title}</span>
       </nav>
 
-      <h1 className={styles.pageTitle}>{entity.title}</h1>
+      <h1 className={styles.pageTitle}><EntityIcon image={entity.image} />{entity.title}</h1>
 
       <p className={styles.badges}>
         <EntityBadges entity={entity} />

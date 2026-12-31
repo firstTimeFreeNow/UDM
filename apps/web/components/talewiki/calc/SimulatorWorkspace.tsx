@@ -28,6 +28,7 @@ import {
   type SimulatorRule,
 } from "../../../lib/talewiki/calc/simulator-model.ts";
 import styles from "./simulator.module.css";
+import EntityIcon from "../EntityIcon";
 
 type LoadState =
   | { kind: "loading" }
@@ -57,7 +58,7 @@ export default function SimulatorWorkspace() {
   const [trialError, setTrialError] = useState("");
   const [presetQuery, setPresetQuery] = useState("");
   const [lookupQuery, setLookupQuery] = useState("");
-  const [lookupResults, setLookupResults] = useState<{ type: string; slug: string; title: string }[]>([]);
+  const [lookupResults, setLookupResults] = useState<{ type: string; slug: string; title: string; image?: string }[]>([]);
   const [lookupNote, setLookupNote] = useState("");
 
   useEffect(() => {
@@ -193,7 +194,7 @@ export default function SimulatorWorkspace() {
     setLookupNote("検索しています。");
     try {
       const response = await searchTalewiki(lookupQuery.trim(), { type: lookup.entityType, limit: 10 });
-      setLookupResults(response.results.map((r) => ({ type: r.type, slug: r.slug, title: r.title })));
+      setLookupResults(response.results.map((r) => ({ type: r.type, slug: r.slug, title: r.title, image: r.image })));
       setLookupNote(response.results.length ? "" : "見つかりませんでした。手入力してください。");
     } catch {
       setLookupResults([]);
@@ -338,6 +339,7 @@ export default function SimulatorWorkspace() {
                               <option key={preset.label} value={preset.label} />
                             ))}
                           </datalist>
+                          <EntityIcon image={rule.presets.find((preset) => preset.label === presetQuery)?.image} />
                         </div>
                       ) : (
                         <div className={styles.choiceRow}>
@@ -352,6 +354,7 @@ export default function SimulatorWorkspace() {
                                 setRawInputs((current) => ({ ...current, ...preset.values }));
                               }}
                             >
+                              <EntityIcon image={preset.image} />
                               {preset.label}
                             </button>
                           ))}
@@ -380,6 +383,7 @@ export default function SimulatorWorkspace() {
                               className={styles.toggle}
                               onClick={() => applyLookup(result)}
                             >
+                              <EntityIcon image={result.image} />
                               {result.title}
                             </button>
                           ))}

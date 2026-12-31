@@ -69,6 +69,7 @@ export function selectEquipment(slot: Slot, equipment: Equipment): Gear {
     ...emptyGear(slot),
     equipmentId: equipment.id,
     name: equipment.name,
+    image: equipment.image,
     actual: Object.fromEntries(
       STATS.map((s) => [s, equipment.base[s] ?? 0]),
     ) as Values,

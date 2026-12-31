@@ -111,6 +111,18 @@ func likePatterns(terms []string) []string {
 const visibleEntity = `e.visibility IN ('public','search_only')
 	AND ($5 OR (e.freshness NOT IN ('old','archive') AND e.reach <> 'archive'))`
 
+// imagePathSQL reads attributes.image for the given entity alias.
+// Generation may store either the distribution path itself or an
+// object carrying it as "path" (the registry record); both resolve
+// to the path string, anything else to ''. The value is still passed
+// through knowledge.SanitizeImagePath before it reaches clients.
+func imagePathSQL(alias string) string {
+	return `CASE jsonb_typeof(` + alias + `.attributes->'image')
+		WHEN 'string' THEN ` + alias + `.attributes->>'image'
+		WHEN 'object' THEN coalesce(` + alias + `.attributes->'image'->>'path', '')
+		ELSE '' END`
+}
+
 // rankingSQL is the single-CTE ranking query shared by search and ask
 // candidate selection. $1 terms (first term is the core mention), $2
 // LIKE patterns aligned with $1, $3 type filter (” = any), $4 limit,
@@ -220,7 +232,8 @@ WITH matched(id, score, matched_by) AS (
 	         + CASE e.reach WHEN 'mainstream' THEN 3 WHEN 'top' THEN 2 ELSE 0 END AS score,
 	       coalesce((SELECT array_agg(category_path ORDER BY sort_order, category_path)
 	                 FROM talewiki_active.entity_categories WHERE entity_id = e.id), '{}') AS categories,
-	       coalesce(e.attributes->'simulator_guidance', '[]'::jsonb) AS simulator_guidance
+	       coalesce(e.attributes->'simulator_guidance', '[]'::jsonb) AS simulator_guidance,
+	       `+imagePathSQL("e")+` AS image
 	FROM agg a JOIN talewiki_active.entities e ON e.id = a.id
 	WHERE $3 = '' OR e.type = $3
 ), category_counts AS (
@@ -238,7 +251,7 @@ SELECT coalesce((SELECT version FROM talewiki_active.dataset_meta LIMIT 1), ''),
        coalesce(r.id, 0), coalesce(r.stable_key,''), coalesce(r.type,''), coalesce(r.slug,''),
        coalesce(r.name,''), coalesce(r.summary,''), coalesce(r.freshness,''), coalesce(r.reach,''),
        coalesce(r.matched_by, '{}'), coalesce(r.categories, '{}'), coalesce(r.score, 0),
-       coalesce(r.simulator_guidance, '[]'::jsonb)
+       coalesce(r.simulator_guidance, '[]'::jsonb), coalesce(r.image, '')
 FROM (SELECT 1) AS one
 LEFT JOIN (SELECT * FROM ranked WHERE score >= $7 ORDER BY score DESC, name LIMIT $4) r ON true
 ORDER BY r.score DESC NULLS LAST, r.name`
@@ -321,7 +334,8 @@ func scanRanked(rows pgx.Rows) ([]rankedRow, string, []knowledge.CategoryCount, 
 		var catsJSON, guidanceJSON []byte
 		if err := rows.Scan(&r.version, &catsJSON, &r.numericID, &r.result.ID, &r.result.Type,
 			&r.result.Slug, &r.result.Title, &r.result.Summary, &r.result.Freshness,
-			&r.result.Reach, &r.result.MatchedBy, &r.result.Categories, &r.score, &guidanceJSON); err != nil {
+			&r.result.Reach, &r.result.MatchedBy, &r.result.Categories, &r.score, &guidanceJSON,
+			&r.result.Image); err != nil {
 			return nil, "", nil, err
 		}
 		version = r.version
@@ -337,6 +351,7 @@ func scanRanked(rows pgx.Rows) ([]rankedRow, string, []knowledge.CategoryCount, 
 		if r.result.Categories == nil {
 			r.result.Categories = []string{}
 		}
+		r.result.Image = knowledge.SanitizeImagePath(r.result.Image)
 		sort.SliceStable(r.result.MatchedBy, func(i, j int) bool {
 			return matchedPriority[r.result.MatchedBy[i]] < matchedPriority[r.result.MatchedBy[j]]
 		})
@@ -379,7 +394,7 @@ func (s *PGStore) View(ctx context.Context, entityType, slug string) (*knowledge
 	ctx, cancel := context.WithTimeout(ctx, 8*time.Second)
 	defer cancel()
 	started := time.Now()
-	const q = `
+	q := `
 SELECT coalesce((SELECT version FROM talewiki_active.dataset_meta LIMIT 1), ''),
        e.stable_key, e.type, e.slug, e.name, coalesce(e.summary,''), e.freshness, e.reach,
        coalesce(e.description,''),
@@ -387,13 +402,15 @@ SELECT coalesce((SELECT version FROM talewiki_active.dataset_meta LIMIT 1), ''),
                  FROM talewiki_active.entity_categories WHERE entity_id = e.id), '{}'),
        vp.document,
        coalesce(e.attributes->'simulator_guidance', '[]'::jsonb),
+       ` + imagePathSQL("e") + `,
        coalesce((SELECT json_agg(rel ORDER BY rel->>'title') FROM (
            SELECT jsonb_build_object(
                'id', other.stable_key, 'type', other.type, 'slug', other.slug,
                'title', other.name, 'summary', coalesce(other.summary,''),
                'freshness', other.freshness, 'reach', other.reach,
                'categories', coalesce((SELECT json_agg(category_path ORDER BY sort_order, category_path)
-                   FROM talewiki_active.entity_categories WHERE entity_id = other.id), '[]'::json)
+                   FROM talewiki_active.entity_categories WHERE entity_id = other.id), '[]'::json),
+               'image', ` + imagePathSQL("other") + `
            ) AS rel
            FROM talewiki_active.relations r
            JOIN talewiki_active.entities other
@@ -425,7 +442,7 @@ WHERE e.type = $1 AND e.slug = $2 AND e.visibility IN ('public','search_only')`
 	err := s.reads.QueryRow(ctx, q, entityType, slug).Scan(
 		&v.DatasetVersion, &v.Entity.ID, &v.Entity.Type, &v.Entity.Slug, &v.Entity.Title,
 		&v.Entity.Summary, &v.Entity.Freshness, &v.Entity.Reach, &description,
-		&v.Entity.Categories, &document, &guidanceJSON, &relatedJSON, &sourcesJSON)
+		&v.Entity.Categories, &document, &guidanceJSON, &v.Entity.Image, &relatedJSON, &sourcesJSON)
 	if err == pgx.ErrNoRows {
 		return nil, nil
 	}
@@ -441,13 +458,36 @@ WHERE e.type = $1 AND e.slug = $2 AND e.visibility IN ('public','search_only')`
 	_ = json.Unmarshal(sourcesJSON, &v.Sources)
 	v.SimulatorGuidance = []knowledge.SimulatorGuidance{}
 	_ = json.Unmarshal(guidanceJSON, &v.SimulatorGuidance)
+	v.Entity.Image = knowledge.SanitizeImagePath(v.Entity.Image)
 	for i := range v.Related {
 		if v.Related[i].Categories == nil {
 			v.Related[i].Categories = []string{}
 		}
+		v.Related[i].Image = knowledge.SanitizeImagePath(v.Related[i].Image)
 	}
 	if len(document) > 0 && string(document) != "null" {
 		v.Document = document
+		// Body entity_ref ids that neither the entity itself nor the
+		// related list resolves still need a title and icon; fetch
+		// just those. A failure here only loses icons, so degrade to
+		// no references instead of failing the view.
+		known := map[string]bool{v.Entity.ID: true}
+		for _, rel := range v.Related {
+			known[rel.ID] = true
+		}
+		var missing []string
+		for _, id := range knowledge.DocumentEntityIDs(document) {
+			if !known[id] {
+				missing = append(missing, id)
+			}
+		}
+		if len(missing) > 0 {
+			if refs, err := s.entityRefsByKey(ctx, missing); err == nil {
+				v.References = refs
+			} else {
+				recordDegraded(ctx, "ViewReferences", err, started, 0, "")
+			}
+		}
 	} else {
 		sections := []any{}
 		if strings.TrimSpace(description) != "" {
@@ -459,6 +499,40 @@ WHERE e.type = $1 AND e.slug = $2 AND e.visibility IN ('public','search_only')`
 		v.Document, _ = json.Marshal(map[string]any{"schemaVersion": 1, "sections": sections})
 	}
 	return &v, nil
+}
+
+// entityRefsByKey resolves document entity_ref stable keys to refs
+// (title, icon) for the view's References. Visibility matches the
+// related list; freshness does not filter, because the document
+// itself already decided to reference the entity.
+func (s *PGStore) entityRefsByKey(ctx context.Context, keys []string) ([]knowledge.EntityRef, error) {
+	q := `
+SELECT e.stable_key, e.type, e.slug, e.name, coalesce(e.summary,''),
+       e.freshness, e.reach,
+       coalesce((SELECT array_agg(category_path ORDER BY sort_order, category_path)
+                 FROM talewiki_active.entity_categories WHERE entity_id = e.id), '{}'),
+       ` + imagePathSQL("e") + `
+FROM talewiki_active.entities e
+WHERE e.stable_key = ANY($1) AND e.visibility IN ('public','search_only')`
+	rows, err := s.reads.Query(ctx, q, keys)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	var refs []knowledge.EntityRef
+	for rows.Next() {
+		var ref knowledge.EntityRef
+		if err := rows.Scan(&ref.ID, &ref.Type, &ref.Slug, &ref.Title, &ref.Summary,
+			&ref.Freshness, &ref.Reach, &ref.Categories, &ref.Image); err != nil {
+			return nil, err
+		}
+		if ref.Categories == nil {
+			ref.Categories = []string{}
+		}
+		ref.Image = knowledge.SanitizeImagePath(ref.Image)
+		refs = append(refs, ref)
+	}
+	return refs, rows.Err()
 }
 
 func (s *PGStore) Candidates(ctx context.Context, rawQuestion string, embedding []float32, embeddingModel string, includeOld bool, limit int) ([]knowledge.Candidate, string, error) {
