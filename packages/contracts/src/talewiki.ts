@@ -7,6 +7,7 @@ export type TalewikiReach = Models['TalewikiReach'];
 export type TalewikiEntityRef = Models['TalewikiEntityRef'];
 export type TalewikiSearchResult = Models['TalewikiSearchResult'];
 export type TalewikiSearchData = Models['TalewikiSearchData'];
+export type TalewikiSimulatorGuidance = Models['TalewikiSimulatorGuidance'];
 export type TalewikiDocumentBlock = Models['TalewikiDocumentBlock'];
 export type TalewikiDocumentSection = Models['TalewikiDocumentSection'];
 export type TalewikiDocument = Models['TalewikiDocument'];

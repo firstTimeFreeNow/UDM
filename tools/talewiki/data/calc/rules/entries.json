@@ -1,16 +1,30 @@
 {
- "generatedAt": "2026-12-23",
+ "generatedAt": "2026-12-25",
  "rules": [
   {
    "id": "calculator:equipment",
-   "name": "calculator:equipment",
+   "name": "装備材料",
    "registry_key": "calculator:equipment",
    "entity_refs": [],
    "inputs": [
     {
-     "name": "equipment",
-     "type": "entity_key",
-     "unit": "stable_key",
+     "name": "calculation_kind",
+     "label": "計算の種類（0=必要材料、1=不足材料）",
+     "type": "integer",
+     "unit": "mode",
+     "range": {
+      "min": 0,
+      "max": 1
+     },
+     "required": true,
+     "default": null,
+     "repeated": false
+    },
+    {
+     "name": "recipe_name",
+     "label": "レシピ名（例：兜：アクィルス→アビス）",
+     "type": "string",
+     "unit": "recipe",
      "range": {
       "min": null,
       "max": null
@@ -21,88 +35,265 @@
     },
     {
      "name": "owned_materials",
-     "type": "record",
-     "unit": "items",
+     "label": "所持材料（素材名=個数、読点区切り）",
+     "type": "string",
+     "unit": "material",
      "range": {
       "min": null,
       "max": null
      },
-     "required": true,
+     "required": false,
      "default": null,
-     "repeated": true
+     "repeated": true,
+     "required_when": {
+      "input": "calculation_kind",
+      "equals": 1
+     }
+    },
+    {
+     "name": "craft_count",
+     "label": "作成・進化する個数（任意、未入力は1）",
+     "type": "integer",
+     "unit": "count",
+     "range": {
+      "min": 1,
+      "max": null
+     },
+     "required": false,
+     "default": null,
+     "repeated": false
     }
    ],
    "outputs": [
     {
-     "name": "missing_materials",
+     "name": "required_materials",
+     "label": "必要材料",
      "type": "record",
      "unit": "items",
      "rounding": {
-      "mode": "unresolved",
-      "digits": null
+      "mode": "half_up",
+      "digits": 0
+     }
+    },
+    {
+     "name": "shortage_materials",
+     "label": "不足材料",
+     "type": "record",
+     "unit": "items",
+     "rounding": {
+      "mode": "half_up",
+      "digits": 0
+     }
+    },
+    {
+     "name": "surplus_materials",
+     "label": "余る材料",
+     "type": "record",
+     "unit": "items",
+     "rounding": {
+      "mode": "half_up",
+      "digits": 0
+     }
+    },
+    {
+     "name": "total_material_kinds",
+     "label": "必要材料の種類数",
+     "type": "integer",
+     "unit": "count",
+     "rounding": {
+      "mode": "half_up",
+      "digits": 0
+     }
+    },
+    {
+     "name": "total_material_count",
+     "label": "必要材料の総個数",
+     "type": "integer",
+     "unit": "count",
+     "rounding": {
+      "mode": "half_up",
+      "digits": 0
+     }
+    },
+    {
+     "name": "pre_evolution_equipment_count",
+     "label": "必要な進化前装備の個数（進化レシピのみ）",
+     "type": "integer",
+     "unit": "items",
+     "rounding": {
+      "mode": "half_up",
+      "digits": 0
      }
     }
    ],
    "methods": [
     {
-     "type": "table_lookup",
+     "type": "declared_calculation",
      "parameter_refs": [
-      "jp:abyss-helm"
+      "jp:equipment-materials"
      ],
      "formula_refs": [],
-     "bindings": {}
+     "bindings": {
+      "formula": "equipment_materials",
+      "inputs": {
+       "calculation_kind": "input:calculation_kind",
+       "recipe_name": "input:recipe_name",
+       "owned_materials": "input:owned_materials",
+       "craft_count": "input:craft_count"
+      },
+      "outputs": [
+       "required_materials",
+       "shortage_materials",
+       "surplus_materials",
+       "total_material_kinds",
+       "total_material_count",
+       "pre_evolution_equipment_count"
+      ],
+      "table": {}
+     }
     }
    ],
-   "prerequisites": [],
-   "status": "blocked",
-   "blocked_reasons": [
-    "装備材料の入出力・必要数規則が未記録。能力値セットを材料表として使わない。"
+   "prerequisites": [
+    {
+     "id": "declared_definition",
+     "status": "required",
+     "description": "装備進化・製作の必要材料表（111レシピ）から、レシピ名で必要材料を出し、所持材料を与えると不足材料を出す。進化レシピ（82件）は進化前装備が別途必要で、その個数を出す。代替ルートとしてエクリプス製作（偽・月の女王の軍の武具をアビス装備の代わりに使用）、セイクリッド製作（エクリプスの進化型ではなく独立製作）、継承の結晶体製作、エーテリアルチューブ製作、ヘリア・フォシル作成、エンキリア作成とヘリア・ブラッドからのアップグレードを含む。インファーナルブレスレットはアクィルス盾進化の対象外のため進化レシピはない。ギャラクシーストーンとエーテルオーブの消費個数、進化・製作のSEED費用は資料で確定できず未収録（理由と確認方法は正データのunresolvedに記録）。",
+     "condition": {
+      "type": "definition"
+     }
+    }
    ],
-   "confidence": null,
+   "status": "ready",
+   "blocked_reasons": [],
+   "confidence": "inferred",
    "assumption": false,
-   "scope": "装備材料の不足計算。能力値表だけでは計算しない。",
+   "scope": "装備進化・製作の必要材料表（111レシピ）から、レシピ名で必要材料を出し、所持材料を与えると不足材料を出す。進化レシピ（82件）は進化前装備が別途必要で、その個数を出す。代替ルートとしてエクリプス製作（偽・月の女王の軍の武具をアビス装備の代わりに使用）、セイクリッド製作（エクリプスの進化型ではなく独立製作）、継承の結晶体製作、エーテリアルチューブ製作、ヘリア・フォシル作成、エンキリア作成とヘリア・ブラッドからのアップグレードを含む。インファーナルブレスレットはアクィルス盾進化の対象外のため進化レシピはない。ギャラクシーストーンとエーテルオーブの消費個数、進化・製作のSEED費用は資料で確定できず未収録（理由と確認方法は正データのunresolvedに記録）。",
    "source": [
     {
      "type": "external",
-     "ref": "https://talesdb.xyz/calculator/"
+     "ref": "https://talewiki.com/?%C1%F5%C8%F7%A5%B7%A5%B9%A5%C6%A5%E0/%BF%CA%B2%BD"
     }
    ],
-   "chat": "blocked",
+   "chat": "eligible_after_engine",
    "simulator_id": null,
    "random_trials": {
     "supported": false,
     "limit_ref": null,
     "status": "not_applicable"
    },
-   "guidance": "simulator"
+   "guidance": "simulator",
+   "description": "装備の進化・製作に必要な材料と、所持材料に対する不足材料を出します。"
   },
   {
    "id": "calculator:inherit",
-   "name": "calculator:inherit",
+   "name": "継承書",
    "registry_key": "calculator:inherit",
    "entity_refs": [],
    "inputs": [
     {
-     "name": "current_stage",
+     "name": "inherit_kind",
+     "label": "継承の種類",
      "type": "integer",
-     "unit": "stage",
+     "unit": "mode",
      "range": {
-      "min": null,
-      "max": null
+      "min": 0,
+      "max": 1
      },
      "required": true,
      "default": null,
      "repeated": false
     },
     {
-     "name": "target_stage",
+     "name": "current_successes",
+     "label": "インクリ成功回数",
+     "type": "integer",
+     "unit": "successes",
+     "range": {
+      "min": 0,
+      "max": null
+     },
+     "required": false,
+     "default": null,
+     "repeated": false,
+     "required_when": {
+      "input": "inherit_kind",
+      "equals": 0
+     }
+    },
+    {
+     "name": "enchant_total",
+     "label": "エンチャント値合計",
+     "type": "integer",
+     "unit": "points",
+     "range": {
+      "min": 0,
+      "max": null
+     },
+     "required": false,
+     "default": null,
+     "repeated": false,
+     "required_when": {
+      "input": "inherit_kind",
+      "equals": 0
+     }
+    },
+    {
+     "name": "target_level",
+     "label": "継承先装備レベル",
+     "type": "integer",
+     "unit": "level",
+     "range": {
+      "min": 0,
+      "max": null
+     },
+     "required": false,
+     "default": null,
+     "repeated": false,
+     "required_when": {
+      "input": "inherit_kind",
+      "equals": 0
+     }
+    },
+    {
+     "name": "enhancement_stage",
+     "label": "装備強化値",
      "type": "integer",
      "unit": "stage",
      "range": {
-      "min": null,
+      "min": 0,
+      "max": 15
+     },
+     "required": false,
+     "default": null,
+     "repeated": false,
+     "required_when": {
+      "input": "inherit_kind",
+      "equals": 1
+     }
+    },
+    {
+     "name": "current_enchant_value",
+     "label": "現在のエンチャント値（任意）",
+     "type": "integer",
+     "unit": "points",
+     "range": {
+      "min": 0,
       "max": null
      },
-     "required": true,
+     "required": false,
+     "default": null,
+     "repeated": false
+    },
+    {
+     "name": "is_effect",
+     "label": "エフェクト部位（0=いいえ、1=はい。任意）",
+     "type": "integer",
+     "unit": "mode",
+     "range": {
+      "min": 0,
+      "max": 1
+     },
+     "required": false,
      "default": null,
      "repeated": false
     }
@@ -110,59 +301,102 @@
    "outputs": [
     {
      "name": "required_count",
+     "label": "継承書の必要枚数",
      "type": "integer",
      "unit": "items",
      "rounding": {
-      "mode": "unresolved",
-      "digits": null
+      "mode": "half_up",
+      "digits": 0
+     }
+    },
+    {
+     "name": "inherited_value",
+     "label": "継承後の値",
+     "type": "integer",
+     "unit": "points",
+     "rounding": {
+      "mode": "half_up",
+      "digits": 0
+     }
+    },
+    {
+     "name": "next_threshold_distance",
+     "label": "継承書が1枚増えるまでのエンチャント合計の不足",
+     "type": "integer",
+     "unit": "points",
+     "rounding": {
+      "mode": "half_up",
+      "digits": 0
      }
     }
    ],
    "methods": [
     {
-     "type": null,
+     "type": "inherit_count",
      "parameter_refs": [],
      "formula_refs": [],
-     "bindings": {}
+     "bindings": {
+      "kind": "input:inherit_kind",
+      "current_successes": "input:current_successes",
+      "enchant_total": "input:enchant_total",
+      "target_level": "input:target_level",
+      "enhancement_stage": "input:enhancement_stage",
+      "output": "required_count",
+      "extra_outputs": [
+       "inherited_value",
+       "next_threshold_distance"
+      ],
+      "current_enchant_value": "input:current_enchant_value",
+      "is_effect": "input:is_effect"
+     }
     }
    ],
-   "prerequisites": [],
-   "status": "blocked",
-   "blocked_reasons": [
-    "必要数規則の日本版対応・個別アイテム正式名称が未確定。成功率も未確認。"
+   "prerequisites": [
+    {
+     "id": "inherit_kind_applicability",
+     "status": "required",
+     "description": "エンチャント継承と装備強化値継承を種類で分け、関係する入力だけを必須にする。継承先レベル301以上へのエンチャント継承は値が70%残り切り捨て、合成MAXが条件で、アビス装備と「小林さんちのメイドラゴン」タイアップ装備は例外。",
+     "condition": {
+      "type": "definition"
+     }
+    }
    ],
-   "confidence": null,
+   "status": "ready",
+   "blocked_reasons": [],
+   "confidence": "observed",
    "assumption": false,
-   "scope": "必要数のみを対象とし、成功期待値は含めない。",
+   "scope": "継承書の必要枚数と継承後の値。エンチャント継承は成功回数とエンチャント合計で枚数が決まり、継承先Lv301以上は消費2倍。エフェクト部位で継承先Lv301以上の場合は値の70%（切り捨て）を継承する。装備強化値継承は+12以上不可。",
    "source": [
     {
      "type": "external",
      "ref": "https://talesdb.xyz/calculator/inherit/"
     }
    ],
-   "chat": "blocked",
+   "chat": "eligible_after_engine",
    "simulator_id": null,
    "random_trials": {
     "supported": false,
     "limit_ref": null,
     "status": "not_applicable"
    },
-   "guidance": "simulator"
+   "guidance": "simulator",
+   "description": "継承書の必要枚数と継承後の値を出します。"
   },
   {
    "id": "calculator:encrypt",
-   "name": "calculator:encrypt",
+   "name": "インクリ最適化",
    "registry_key": "calculator:encrypt",
    "entity_refs": [
     "system:インクリ"
    ],
    "inputs": [
     {
-     "name": "current_stage",
+     "name": "current_value",
+     "label": "現在の能力値",
      "type": "integer",
-     "unit": "stage",
+     "unit": "points",
      "range": {
-      "min": null,
+      "min": 0,
       "max": null
      },
      "required": true,
@@ -170,12 +404,134 @@
      "repeated": false
     },
     {
-     "name": "target_stage",
+     "name": "target_value",
+     "label": "目標の能力値",
      "type": "integer",
-     "unit": "stage",
+     "unit": "points",
      "range": {
-      "min": null,
+      "min": 0,
       "max": null
+     },
+     "required": true,
+     "default": null,
+     "repeated": false
+    },
+    {
+     "name": "cap_value",
+     "label": "装備の強化上限値（例：スタリオンサインは700）",
+     "type": "integer",
+     "unit": "points",
+     "range": {
+      "min": 0,
+      "max": null
+     },
+     "required": true,
+     "default": null,
+     "repeated": false
+    },
+    {
+     "name": "mix_count",
+     "label": "現在の合成回数（上限4。初期状態は装備により2/4や4/4など）",
+     "type": "integer",
+     "unit": "count",
+     "range": {
+      "min": 1,
+      "max": 4
+     },
+     "required": true,
+     "default": null,
+     "repeated": false
+    },
+    {
+     "name": "current_successes",
+     "label": "成功済みインクリ回数",
+     "type": "integer",
+     "unit": "successes",
+     "range": {
+      "min": 0,
+      "max": null
+     },
+     "required": true,
+     "default": null,
+     "repeated": false
+    },
+    {
+     "name": "eta_eligible",
+     "label": "エタレベルが必要な装備か（0=いいえ、1=はい）",
+     "type": "integer",
+     "unit": "mode",
+     "range": {
+      "min": 0,
+      "max": 1
+     },
+     "required": true,
+     "default": null,
+     "repeated": false
+    },
+    {
+     "name": "bianu_fee",
+     "label": "ビアヌのインクリ手数料（SEED）",
+     "type": "integer",
+     "unit": "SEED",
+     "range": {
+      "min": 0,
+      "max": null
+     },
+     "required": true,
+     "default": null,
+     "repeated": false
+    },
+    {
+     "name": "eta_fee",
+     "label": "エタインクリ手数料（SEED）",
+     "type": "integer",
+     "unit": "SEED",
+     "range": {
+      "min": 0,
+      "max": null
+     },
+     "required": false,
+     "default": null,
+     "repeated": false,
+     "required_when": {
+      "input": "eta_eligible",
+      "equals": 1
+     }
+    },
+    {
+     "name": "discount",
+     "label": "手数料割引（0=なし、1=あり）",
+     "type": "integer",
+     "unit": "mode",
+     "range": {
+      "min": 0,
+      "max": 1
+     },
+     "required": true,
+     "default": null,
+     "repeated": false
+    },
+    {
+     "name": "scroll_stat",
+     "label": "付けるエンチャント呪文書の能力値種類（0=刺突・突き攻撃力、1=斬撃・斬り攻撃力、2=硬化・物理防御力、3=魔力・魔法攻撃力、4=抗魔・魔法防御力）",
+     "type": "integer",
+     "unit": "mode",
+     "range": {
+      "min": 0,
+      "max": 4
+     },
+     "required": true,
+     "default": null,
+     "repeated": false
+    },
+    {
+     "name": "scroll_kind",
+     "label": "付けるエンチャント呪文書の上昇値段階（0=上昇14、1=上昇17、2=上昇20、3=ELSO上昇12、4=ELSO上昇14）",
+     "type": "integer",
+     "unit": "mode",
+     "range": {
+      "min": 0,
+      "max": 4
      },
      "required": true,
      "default": null,
@@ -183,98 +539,824 @@
     },
     {
      "name": "scroll_price",
-     "type": "decimal",
+     "label": "呪文書の価格（相場）",
+     "type": "integer",
      "unit": "SEED",
      "range": {
-      "min": null,
+      "min": 0,
       "max": null
      },
      "required": true,
      "default": null,
      "repeated": false
+    },
+    {
+     "name": "current_scroll_kind",
+     "label": "現在ついている呪文書の上昇値段階（0=上昇14、1=上昇17、2=上昇20、3=ELSO上昇12、4=ELSO上昇14、5=なし）",
+     "type": "integer",
+     "unit": "mode",
+     "range": {
+      "min": 0,
+      "max": 5
+     },
+     "required": true,
+     "default": null,
+     "repeated": false
+    },
+    {
+     "name": "current_scroll_stat",
+     "label": "現在ついている呪文書の能力値種類（0=刺突・突き攻撃力、1=斬撃・斬り攻撃力、2=硬化・物理防御力、3=魔力・魔法攻撃力、4=抗魔・魔法防御力、5=なし）",
+     "type": "integer",
+     "unit": "mode",
+     "range": {
+      "min": 0,
+      "max": 5
+     },
+     "required": true,
+     "default": null,
+     "repeated": false
+    },
+    {
+     "name": "second_enabled",
+     "label": "2つ目の能力値も上げるか（任意。0=いいえ、1=はい。未入力はいいえ。例：MRとINT）",
+     "type": "integer",
+     "unit": "mode",
+     "range": {
+      "min": 0,
+      "max": 1
+     },
+     "required": false,
+     "default": null,
+     "repeated": false
+    },
+    {
+     "name": "second_current_value",
+     "label": "2つ目の能力値の現在値",
+     "type": "integer",
+     "unit": "points",
+     "range": {
+      "min": 0,
+      "max": null
+     },
+     "required": false,
+     "default": null,
+     "repeated": false,
+     "required_when": {
+      "input": "second_enabled",
+      "equals": 1
+     }
+    },
+    {
+     "name": "second_target_value",
+     "label": "2つ目の能力値の目標値",
+     "type": "integer",
+     "unit": "points",
+     "range": {
+      "min": 0,
+      "max": null
+     },
+     "required": false,
+     "default": null,
+     "repeated": false,
+     "required_when": {
+      "input": "second_enabled",
+      "equals": 1
+     }
+    },
+    {
+     "name": "second_cap_value",
+     "label": "2つ目の能力値の強化上限値",
+     "type": "integer",
+     "unit": "points",
+     "range": {
+      "min": 0,
+      "max": null
+     },
+     "required": false,
+     "default": null,
+     "repeated": false,
+     "required_when": {
+      "input": "second_enabled",
+      "equals": 1
+     }
+    },
+    {
+     "name": "second_scroll_stat",
+     "label": "2つ目に付ける呪文書の能力値種類（0=刺突・突き攻撃力、1=斬撃・斬り攻撃力、2=硬化・物理防御力、3=魔力・魔法攻撃力、4=抗魔・魔法防御力）",
+     "type": "integer",
+     "unit": "mode",
+     "range": {
+      "min": 0,
+      "max": 4
+     },
+     "required": false,
+     "default": null,
+     "repeated": false,
+     "required_when": {
+      "input": "second_enabled",
+      "equals": 1
+     }
+    },
+    {
+     "name": "second_scroll_kind",
+     "label": "2つ目に付ける呪文書の上昇値段階（0=上昇14、1=上昇17、2=上昇20、3=ELSO上昇12、4=ELSO上昇14）",
+     "type": "integer",
+     "unit": "mode",
+     "range": {
+      "min": 0,
+      "max": 4
+     },
+     "required": false,
+     "default": null,
+     "repeated": false,
+     "required_when": {
+      "input": "second_enabled",
+      "equals": 1
+     }
+    },
+    {
+     "name": "second_scroll_price",
+     "label": "2つ目の呪文書の価格（相場）",
+     "type": "integer",
+     "unit": "SEED",
+     "range": {
+      "min": 0,
+      "max": null
+     },
+     "required": false,
+     "default": null,
+     "repeated": false,
+     "required_when": {
+      "input": "second_enabled",
+      "equals": 1
+     }
+    },
+    {
+     "name": "second_current_scroll_kind",
+     "label": "2つ目の現在ついている呪文書の上昇値段階（0=上昇14、1=上昇17、2=上昇20、3=ELSO上昇12、4=ELSO上昇14、5=なし）",
+     "type": "integer",
+     "unit": "mode",
+     "range": {
+      "min": 0,
+      "max": 5
+     },
+     "required": false,
+     "default": null,
+     "repeated": false,
+     "required_when": {
+      "input": "second_enabled",
+      "equals": 1
+     }
+    },
+    {
+     "name": "second_current_scroll_stat",
+     "label": "2つ目の現在ついている呪文書の能力値種類（0=刺突・突き攻撃力、1=斬撃・斬り攻撃力、2=硬化・物理防御力、3=魔力・魔法攻撃力、4=抗魔・魔法防御力、5=なし）",
+     "type": "integer",
+     "unit": "mode",
+     "range": {
+      "min": 0,
+      "max": 5
+     },
+     "required": false,
+     "default": null,
+     "repeated": false,
+     "required_when": {
+      "input": "second_enabled",
+      "equals": 1
+     }
     }
    ],
    "outputs": [
     {
-     "name": "success_probability",
-     "type": "decimal",
-     "unit": "probability",
+     "name": "enchants_needed",
+     "label": "目標到達に必要なエンチャント回数",
+     "type": "integer",
+     "unit": "count",
      "rounding": {
-      "mode": "unresolved",
-      "digits": null
+      "mode": "half_up",
+      "digits": 0
      }
     },
     {
-     "name": "expected_cost",
+     "name": "increments_needed",
+     "label": "必要なインクリ回数",
+     "type": "integer",
+     "unit": "count",
+     "rounding": {
+      "mode": "half_up",
+      "digits": 0
+     }
+    },
+    {
+     "name": "reached_value",
+     "label": "到達する補正値",
+     "type": "integer",
+     "unit": "points",
+     "rounding": {
+      "mode": "half_up",
+      "digits": 0
+     }
+    },
+    {
+     "name": "scroll_expected_trials",
+     "label": "エンチャントの期待試行回数",
+     "type": "decimal",
+     "unit": "trials",
+     "rounding": {
+      "mode": "half_up",
+      "digits": 2
+     }
+    },
+    {
+     "name": "scroll_expected_cost",
+     "label": "呪文書の期待費用",
      "type": "decimal",
      "unit": "SEED",
      "rounding": {
-      "mode": "unresolved",
-      "digits": null
+      "mode": "half_up",
+      "digits": 0
+     }
+    },
+    {
+     "name": "bianu_expected_trials",
+     "label": "ビアヌの期待試行回数",
+     "type": "decimal",
+     "unit": "trials",
+     "rounding": {
+      "mode": "half_up",
+      "digits": 2
+     }
+    },
+    {
+     "name": "bianu_expected_seed",
+     "label": "ビアヌの期待費用（SEED）",
+     "type": "decimal",
+     "unit": "SEED",
+     "rounding": {
+      "mode": "half_up",
+      "digits": 0
+     }
+    },
+    {
+     "name": "eta_available",
+     "label": "エタインクリが使えるか（0/1）",
+     "type": "integer",
+     "unit": "mode",
+     "rounding": {
+      "mode": "half_up",
+      "digits": 0
+     }
+    },
+    {
+     "name": "eta_expected_trials",
+     "label": "エタの期待試行回数",
+     "type": "decimal",
+     "unit": "trials",
+     "rounding": {
+      "mode": "half_up",
+      "digits": 2
+     }
+    },
+    {
+     "name": "eta_expected_seed",
+     "label": "エタの期待費用（SEED払い）",
+     "type": "decimal",
+     "unit": "SEED",
+     "rounding": {
+      "mode": "half_up",
+      "digits": 0
+     }
+    },
+    {
+     "name": "eta_expected_elso",
+     "label": "エタの期待費用（ELSO払い）",
+     "type": "decimal",
+     "unit": "ELSO",
+     "rounding": {
+      "mode": "half_up",
+      "digits": 0
+     }
+    },
+    {
+     "name": "recommended_method",
+     "label": "推奨方式（0=到達済み、1=ビアヌ、2=エタ）",
+     "type": "integer",
+     "unit": "mode",
+     "rounding": {
+      "mode": "half_up",
+      "digits": 0
+     }
+    },
+    {
+     "name": "seed_difference",
+     "label": "期待費用の差（ビアヌ−エタ、SEED）",
+     "type": "decimal",
+     "unit": "SEED",
+     "rounding": {
+      "mode": "half_up",
+      "digits": 0
+     }
+    },
+    {
+     "name": "final_mix_count",
+     "label": "最終合成回数",
+     "type": "integer",
+     "unit": "count",
+     "rounding": {
+      "mode": "half_up",
+      "digits": 0
+     }
+    },
+    {
+     "name": "feasible",
+     "label": "目標到達可能か（0/1）",
+     "type": "integer",
+     "unit": "mode",
+     "rounding": {
+      "mode": "half_up",
+      "digits": 0
+     }
+    },
+    {
+     "name": "truncated_amount",
+     "label": "上限で切り捨てられる余り",
+     "type": "integer",
+     "unit": "points",
+     "rounding": {
+      "mode": "half_up",
+      "digits": 0
+     }
+    },
+    {
+     "name": "last_enchant_min_gain",
+     "label": "最後のエンチャントに必要な最小上昇値",
+     "type": "integer",
+     "unit": "points",
+     "rounding": {
+      "mode": "half_up",
+      "digits": 0
+     }
+    },
+    {
+     "name": "second_enchants_needed",
+     "label": "2つ目の能力値に必要なエンチャント回数",
+     "type": "integer",
+     "unit": "count",
+     "rounding": {
+      "mode": "half_up",
+      "digits": 0
+     }
+    },
+    {
+     "name": "second_reached_value",
+     "label": "2つ目の能力値の到達値",
+     "type": "integer",
+     "unit": "points",
+     "rounding": {
+      "mode": "half_up",
+      "digits": 0
+     }
+    },
+    {
+     "name": "second_feasible",
+     "label": "2つ目の能力値が目標到達可能か（0/1）",
+     "type": "integer",
+     "unit": "mode",
+     "rounding": {
+      "mode": "half_up",
+      "digits": 0
+     }
+    },
+    {
+     "name": "second_truncated_amount",
+     "label": "2つ目の能力値で上限により切り捨てられる余り",
+     "type": "integer",
+     "unit": "points",
+     "rounding": {
+      "mode": "half_up",
+      "digits": 0
+     }
+    },
+    {
+     "name": "second_last_enchant_min_gain",
+     "label": "2つ目の能力値で最後のエンチャントに必要な最小上昇値",
+     "type": "integer",
+     "unit": "points",
+     "rounding": {
+      "mode": "half_up",
+      "digits": 0
+     }
+    },
+    {
+     "name": "bianu_total_cost",
+     "label": "ビアヌ方式の総期待費用（呪文書込み・SEED）",
+     "type": "decimal",
+     "unit": "SEED",
+     "rounding": {
+      "mode": "half_up",
+      "digits": 0
+     }
+    },
+    {
+     "name": "eta_total_seed",
+     "label": "エタ方式の総期待SEED（呪文書込み）",
+     "type": "decimal",
+     "unit": "SEED",
+     "rounding": {
+      "mode": "half_up",
+      "digits": 0
+     }
+    },
+    {
+     "name": "recommended_total_cost",
+     "label": "推奨方式の総期待費用（SEED）",
+     "type": "decimal",
+     "unit": "SEED",
+     "rounding": {
+      "mode": "half_up",
+      "digits": 0
+     }
+    },
+    {
+     "name": "trials_variance",
+     "label": "試行回数の分散",
+     "type": "decimal",
+     "unit": "trials",
+     "rounding": {
+      "mode": "half_up",
+      "digits": 2
+     }
+    },
+    {
+     "name": "trials_stddev",
+     "label": "試行回数の標準偏差",
+     "type": "decimal",
+     "unit": "trials",
+     "rounding": {
+      "mode": "half_up",
+      "digits": 2
+     }
+    },
+    {
+     "name": "cost_variance",
+     "label": "推奨方式の総費用の分散",
+     "type": "decimal",
+     "unit": "SEED",
+     "rounding": {
+      "mode": "half_up",
+      "digits": 2
+     }
+    },
+    {
+     "name": "cost_stddev",
+     "label": "推奨方式の総費用の標準偏差",
+     "type": "decimal",
+     "unit": "SEED",
+     "rounding": {
+      "mode": "half_up",
+      "digits": 2
+     }
+    },
+    {
+     "name": "cost_for_50",
+     "label": "推奨方式の総費用（50%到達）",
+     "type": "integer",
+     "unit": "SEED",
+     "rounding": {
+      "mode": "half_up",
+      "digits": 0
+     }
+    },
+    {
+     "name": "cost_for_90",
+     "label": "推奨方式の総費用（90%到達）",
+     "type": "integer",
+     "unit": "SEED",
+     "rounding": {
+      "mode": "half_up",
+      "digits": 0
+     }
+    },
+    {
+     "name": "cost_for_99",
+     "label": "推奨方式の総費用（99%到達）",
+     "type": "integer",
+     "unit": "SEED",
+     "rounding": {
+      "mode": "half_up",
+      "digits": 0
+     }
+    },
+    {
+     "name": "scroll_trials_variance",
+     "label": "呪文書試行回数の分散",
+     "type": "decimal",
+     "unit": "trials",
+     "rounding": {
+      "mode": "half_up",
+      "digits": 2
+     }
+    },
+    {
+     "name": "scroll_trials_stddev",
+     "label": "呪文書試行回数の標準偏差",
+     "type": "decimal",
+     "unit": "trials",
+     "rounding": {
+      "mode": "half_up",
+      "digits": 2
+     }
+    },
+    {
+     "name": "bianu_trials_variance",
+     "label": "ビアヌ試行回数の分散",
+     "type": "decimal",
+     "unit": "trials",
+     "rounding": {
+      "mode": "half_up",
+      "digits": 2
+     }
+    },
+    {
+     "name": "bianu_trials_stddev",
+     "label": "ビアヌ試行回数の標準偏差",
+     "type": "decimal",
+     "unit": "trials",
+     "rounding": {
+      "mode": "half_up",
+      "digits": 2
+     }
+    },
+    {
+     "name": "eta_trials_variance",
+     "label": "エタ試行回数の分散",
+     "type": "decimal",
+     "unit": "trials",
+     "rounding": {
+      "mode": "half_up",
+      "digits": 2
+     }
+    },
+    {
+     "name": "eta_trials_stddev",
+     "label": "エタ試行回数の標準偏差",
+     "type": "decimal",
+     "unit": "trials",
+     "rounding": {
+      "mode": "half_up",
+      "digits": 2
+     }
+    },
+    {
+     "name": "trials_for_50",
+     "label": "50%到達に必要な試行回数",
+     "type": "integer",
+     "unit": "trials",
+     "rounding": {
+      "mode": "half_up",
+      "digits": 0
+     }
+    },
+    {
+     "name": "trials_for_90",
+     "label": "90%到達に必要な試行回数",
+     "type": "integer",
+     "unit": "trials",
+     "rounding": {
+      "mode": "half_up",
+      "digits": 0
+     }
+    },
+    {
+     "name": "trials_for_99",
+     "label": "99%到達に必要な試行回数",
+     "type": "integer",
+     "unit": "trials",
+     "rounding": {
+      "mode": "half_up",
+      "digits": 0
      }
     }
    ],
    "methods": [
     {
-     "type": "linear_expression",
+     "type": "declared_calculation",
      "parameter_refs": [],
      "formula_refs": [],
-     "bindings": {}
+     "bindings": {
+      "formula": "encrypt_optimization",
+      "inputs": {
+       "current_value": "input:current_value",
+       "target_value": "input:target_value",
+       "cap_value": "input:cap_value",
+       "mix_count": "input:mix_count",
+       "current_successes": "input:current_successes",
+       "eta_eligible": "input:eta_eligible",
+       "bianu_fee": "input:bianu_fee",
+       "eta_fee": "input:eta_fee",
+       "discount": "input:discount",
+       "scroll_kind": "input:scroll_kind",
+       "scroll_price": "input:scroll_price",
+       "current_scroll_kind": "input:current_scroll_kind",
+       "current_scroll_stat": "input:current_scroll_stat",
+       "scroll_stat": "input:scroll_stat",
+       "second_enabled": "input:second_enabled",
+       "second_current_value": "input:second_current_value",
+       "second_target_value": "input:second_target_value",
+       "second_cap_value": "input:second_cap_value",
+       "second_scroll_stat": "input:second_scroll_stat",
+       "second_scroll_kind": "input:second_scroll_kind",
+       "second_scroll_price": "input:second_scroll_price",
+       "second_current_scroll_kind": "input:second_current_scroll_kind",
+       "second_current_scroll_stat": "input:second_current_scroll_stat"
+      },
+      "outputs": [
+       "enchants_needed",
+       "increments_needed",
+       "reached_value",
+       "scroll_expected_trials",
+       "scroll_expected_cost",
+       "bianu_expected_trials",
+       "bianu_expected_seed",
+       "eta_available",
+       "eta_expected_trials",
+       "eta_expected_seed",
+       "eta_expected_elso",
+       "recommended_method",
+       "seed_difference",
+       "final_mix_count",
+       "feasible",
+       "truncated_amount",
+       "last_enchant_min_gain",
+       "second_enchants_needed",
+       "second_reached_value",
+       "second_feasible",
+       "second_truncated_amount",
+       "second_last_enchant_min_gain",
+       "bianu_total_cost",
+       "eta_total_seed",
+       "recommended_total_cost"
+      ],
+      "table": {
+       "scrolls": [
+        [
+         14,
+         "0.1",
+         0
+        ],
+        [
+         17,
+         "0.1",
+         0
+        ],
+        [
+         20,
+         "0.1",
+         0
+        ],
+        [
+         12,
+         "0.02",
+         1
+        ],
+        [
+         14,
+         "0.02",
+         1
+        ]
+       ],
+       "eta_scroll_seed": 200000000,
+       "eta_scroll_elso": 30000,
+       "bianu_min_fee": 3000000
+      },
+      "distribution_outputs": [
+       "trials_variance",
+       "trials_stddev",
+       "cost_variance",
+       "cost_stddev",
+       "cost_for_50",
+       "cost_for_90",
+       "cost_for_99",
+       "scroll_trials_variance",
+       "scroll_trials_stddev",
+       "bianu_trials_variance",
+       "bianu_trials_stddev",
+       "eta_trials_variance",
+       "eta_trials_stddev",
+       "trials_for_50",
+       "trials_for_90",
+       "trials_for_99"
+      ]
+     }
     }
    ],
-   "prerequisites": [],
-   "status": "blocked",
-   "blocked_reasons": [
-    "成功確率の日本版同一性は既存記録で確認済みだが、既存HTML内の式はまだ型付き規則から参照できない。数式を別管理へ転記しない。",
-    "最適化の入出力・日本版価格・手順が未確定。"
+   "prerequisites": [
+    {
+     "id": "declared_definition",
+     "status": "required",
+     "description": "インクリ最適化の定義が投入されていること。",
+     "condition": {
+      "type": "definition"
+     }
+    },
+    {
+     "id": "current_scroll_presence",
+     "status": "required",
+     "description": "現在ついている呪文書の上昇値段階と能力値種類は、どちらもなし（5）か、どちらもなし以外であること。",
+     "condition": {
+      "type": "absent_together",
+      "left": "input:current_scroll_kind",
+      "right": "input:current_scroll_stat",
+      "absent": 5
+     }
+    }
    ],
-   "confidence": null,
+   "status": "ready",
+   "blocked_reasons": [],
+   "confidence": "inferred",
    "assumption": false,
-   "scope": "既存の確率説明を保持する。最適化・試行結果を推測しない。",
+   "scope": "1部位で1つまたは2つの能力値を上げるために必要なエンチャント回数とインクリ成功回数、ビアヌ／エタの期待試行回数・期待費用、推奨方式を出します。目標が装備の強化上限値を超える場合は到達不可とし、上限到達までの回数を出します。",
    "source": [
     {
      "type": "external",
-     "ref": "https://talesdb.xyz/calculator/encrypt/"
+     "ref": "https://talesweaver.nexon.co.jp/notice/notice.aspx?no=148884"
+    },
+    {
+     "type": "external",
+     "ref": "https://wikiwiki.jp/komorebitw/%E3%82%A4%E3%83%B3%E3%82%AF%E3%83%AA"
+    },
+    {
+     "type": "external",
+     "ref": "http://talesweaver.nexon.co.jp/notice/notice.aspx?no=154958&p=3"
     }
    ],
-   "chat": "blocked",
+   "chat": "eligible_after_engine",
    "simulator_id": null,
    "random_trials": {
     "supported": false,
     "limit_ref": null,
     "status": "not_applicable"
    },
-   "guidance": "simulator"
+   "guidance": "simulator",
+   "description": "1部位で1つまたは2つの能力値を上げるのに必要なエンチャント・インクリ回数と、ビアヌ／エタの期待試行回数・期待費用、推奨方式を出します。目標が強化上限値を超える場合は到達不可として、上限到達までの回数を出します。"
   },
   {
    "id": "simulator:encrypt",
-   "name": "simulator:encrypt",
+   "name": "インクリ",
    "registry_key": "simulator:encrypt",
    "entity_refs": [
     "system:インクリ"
    ],
    "inputs": [
     {
-     "name": "stage",
+     "name": "mode",
      "type": "integer",
-     "unit": "stage",
+     "unit": "mode",
      "range": {
-      "min": null,
+      "min": 0,
+      "max": 5
+     },
+     "required": true,
+     "default": null,
+     "repeated": false,
+     "label": "インクリの種類（0=ビアヌ、1=エタ、2=ロード、3=加護、4=祝福、5=王室）"
+    },
+    {
+     "name": "current_successes",
+     "type": "integer",
+     "unit": "successes",
+     "range": {
+      "min": 0,
       "max": null
      },
      "required": true,
      "default": null,
-     "repeated": false
+     "repeated": false,
+     "label": "現在成功済みの回数"
     },
     {
      "name": "trial_count",
      "type": "integer",
      "unit": "trials",
      "range": {
-      "min": null,
+      "min": 0,
       "max": null
      },
      "required": true,
+     "default": null,
+     "repeated": false,
+     "label": "試行回数"
+    },
+    {
+     "name": "protection_scrolls",
+     "label": "装備破壊保護呪文書の使用枚数（任意、通常方式のみ）",
+     "type": "integer",
+     "unit": "count",
+     "range": {
+      "min": 0,
+      "max": 60
+     },
+     "required": false,
      "default": null,
      "repeated": false
     }
@@ -285,75 +1367,237 @@
      "type": "decimal",
      "unit": "probability",
      "rounding": {
-      "mode": "unresolved",
-      "digits": null
-     }
+      "mode": "half_up",
+      "digits": 6
+     },
+     "label": "成功確率"
     },
     {
      "name": "cumulative_probability",
      "type": "decimal",
      "unit": "probability",
      "rounding": {
-      "mode": "unresolved",
-      "digits": null
-     }
+      "mode": "half_up",
+      "digits": 6
+     },
+     "label": "累積成功確率"
     },
     {
      "name": "expected_trials",
      "type": "decimal",
      "unit": "trials",
      "rounding": {
-      "mode": "unresolved",
-      "digits": null
+      "mode": "half_up",
+      "digits": 2
+     },
+     "label": "期待試行回数"
+    },
+    {
+     "name": "trials_for_50",
+     "label": "50%到達に必要な試行回数",
+     "type": "decimal_or_infinity",
+     "unit": "trials",
+     "rounding": {
+      "mode": "half_up",
+      "digits": 0
+     }
+    },
+    {
+     "name": "trials_for_90",
+     "label": "90%到達に必要な試行回数",
+     "type": "decimal_or_infinity",
+     "unit": "trials",
+     "rounding": {
+      "mode": "half_up",
+      "digits": 0
+     }
+    },
+    {
+     "name": "trials_for_99",
+     "label": "99%到達に必要な試行回数",
+     "type": "decimal_or_infinity",
+     "unit": "trials",
+     "rounding": {
+      "mode": "half_up",
+      "digits": 0
+     }
+    },
+    {
+     "name": "destruction_probability",
+     "label": "1回で装備が破壊される確率",
+     "type": "decimal",
+     "unit": "probability",
+     "rounding": {
+      "mode": "half_up",
+      "digits": 6
+     }
+    },
+    {
+     "name": "protection_cap",
+     "label": "装備破壊保護呪文書の上限枚数",
+     "type": "integer",
+     "unit": "count",
+     "rounding": {
+      "mode": "half_up",
+      "digits": 0
+     }
+    },
+    {
+     "name": "trials_variance",
+     "label": "試行回数の分散",
+     "type": "decimal",
+     "unit": "trials",
+     "rounding": {
+      "mode": "half_up",
+      "digits": 2
+     }
+    },
+    {
+     "name": "trials_stddev",
+     "label": "試行回数の標準偏差",
+     "type": "decimal",
+     "unit": "trials",
+     "rounding": {
+      "mode": "half_up",
+      "digits": 2
+     }
+    },
+    {
+     "name": "successes_variance",
+     "label": "成功回数の分散",
+     "type": "decimal",
+     "unit": "count",
+     "rounding": {
+      "mode": "half_up",
+      "digits": 2
+     }
+    },
+    {
+     "name": "successes_stddev",
+     "label": "成功回数の標準偏差",
+     "type": "decimal",
+     "unit": "count",
+     "rounding": {
+      "mode": "half_up",
+      "digits": 2
      }
     }
    ],
    "methods": [
     {
-     "type": "linear_expression",
-     "parameter_refs": [],
+     "type": "encrypt_probability",
+     "parameter_refs": [
+      "jp:encrypt-probability"
+     ],
      "formula_refs": [],
-     "bindings": {}
+     "bindings": {
+      "modes": "jp:encrypt-probability#/values/modes",
+      "mode": "input:mode",
+      "current_successes": "input:current_successes",
+      "trials": "input:trial_count",
+      "outputs": [
+       "success_probability",
+       "cumulative_probability",
+       "expected_trials",
+       "trials_for_50",
+       "trials_for_90",
+       "trials_for_99",
+       "destruction_probability",
+       "protection_cap"
+      ],
+      "distribution_outputs": [
+       "trials_variance",
+       "trials_stddev",
+       "successes_variance",
+       "successes_stddev"
+      ]
+     }
     }
    ],
-   "prerequisites": [],
-   "status": "blocked",
-   "blocked_reasons": [
-    "成功確率の日本版同一性は既存記録で確認済みだが、既存HTML内の式はまだ型付き規則から参照できない。数式を別管理へ転記しない。",
-    "試行対象段階の固定／更新・試行上限の接続は未確定。"
+   "prerequisites": [
+    {
+     "id": "constant_probability",
+     "status": "required",
+     "description": "各段階で独立かつ確率一定の試行を仮定する期待値。確定消費量ではない。",
+     "condition": {
+      "type": "independent_constant_probability"
+     }
+    },
+    {
+     "id": "mode_applicability",
+     "status": "required",
+     "description": "ビアヌのインクリとエタインクリを分離する。エタインクリはエタレベルが必要な装備のみ。現在成功済み回数でビアヌ確率が決まり、12回以降は0.010%。",
+     "condition": {
+      "type": "mode_applicability"
+     }
+    }
    ],
-   "confidence": null,
+   "status": "ready",
+   "blocked_reasons": [],
+   "confidence": "observed",
    "assumption": false,
-   "scope": "既存の確率説明を保持する。最適化・試行結果を推測しない。",
+   "scope": "ビアヌ（成功済み回数で確率変化、12回以降0.010%）、エタ（1%）、通常4方式（ロード21%・加護26%・祝福31%・王室36%。失敗時は装備破壊、保護呪文書で軽減）の成功確率・累積・期待試行回数と破壊確率。通常方式の費用は未確認のため出さない。",
    "source": [
     {
      "type": "external",
      "ref": "https://talesdb.xyz/simulator/encrypt/"
+    },
+    {
+     "type": "external",
+     "ref": "http://talesweaver.nexon.co.jp/notice/update.aspx?no=154901&p=3"
     }
    ],
-   "chat": "blocked",
+   "chat": "eligible_after_engine",
    "simulator_id": "encrypt",
    "random_trials": {
     "supported": true,
-    "limit_ref": null,
-    "status": "pending_engine"
+    "limit_ref": "chat_random_trial_limit",
+    "status": "available"
    },
-   "guidance": "simulator"
+   "guidance": "simulator",
+   "description": "インクリの成功確率・累積成功確率・期待試行回数と、通常方式の破壊確率を出します。"
   },
   {
    "id": "calculator:weapon",
-   "name": "calculator:weapon",
+   "name": "武器強化ダメージ",
    "registry_key": "calculator:weapon",
    "entity_refs": [
     "system:装備強化"
    ],
    "inputs": [
     {
-     "name": "weapon_family",
-     "type": "string",
-     "unit": "category",
+     "name": "stage",
+     "label": "装備強化段階（+0〜+15。+12からは等級が確率で決まる）",
+     "type": "integer",
+     "unit": "stage",
      "range": {
-      "min": null,
+      "min": 0,
+      "max": 15
+     },
+     "required": true,
+     "default": null,
+     "repeated": false
+    },
+    {
+     "name": "series",
+     "label": "武器系統（0=STAB系・突き、1=STAB+HACK系・物理複合、2=HACK系・斬り、3=INT系・魔法攻撃、4=INT+HACK系・魔法と斬り、5=MR系・魔法防御）",
+     "type": "integer",
+     "unit": "mode",
+     "range": {
+      "min": 0,
+      "max": 5
+     },
+     "required": true,
+     "default": null,
+     "repeated": false
+    },
+    {
+     "name": "main_stat",
+     "label": "武器の主能力値（固有＋エンチャント分のみ）",
+     "type": "integer",
+     "unit": "points",
+     "range": {
+      "min": 0,
       "max": null
      },
      "required": true,
@@ -361,72 +1605,522 @@
      "repeated": false
     },
     {
-     "name": "stage",
+     "name": "sub_stat",
+     "label": "武器の副能力値（固有＋エンチャント分のみ）",
      "type": "integer",
-     "unit": "stage",
+     "unit": "points",
      "range": {
-      "min": null,
+      "min": 0,
       "max": null
      },
      "required": true,
+     "default": null,
+     "repeated": false
+    },
+    {
+     "name": "own_damage",
+     "label": "自分の追加ダメージ（任意。入力すると等級を判定）",
+     "type": "integer",
+     "unit": "damage",
+     "range": {
+      "min": 0,
+      "max": null
+     },
+     "required": false,
+     "default": null,
+     "repeated": false
+    },
+    {
+     "name": "hits",
+     "label": "スキルヒット数（任意）",
+     "type": "integer",
+     "unit": "count",
+     "range": {
+      "min": 1,
+      "max": null
+     },
+     "required": false,
+     "default": null,
+     "repeated": false
+    },
+    {
+     "name": "soul_link_percent",
+     "label": "ソウルリンク武器強化効果増加（%・任意）",
+     "type": "decimal",
+     "unit": "percent",
+     "range": {
+      "min": 0,
+      "max": null
+     },
+     "required": false,
      "default": null,
      "repeated": false
     }
    ],
    "outputs": [
     {
-     "name": "damage_distribution",
-     "type": "record",
-     "unit": "damage",
-     "rounding": {
-      "mode": "unresolved",
-      "digits": null
-     }
-    },
-    {
      "name": "expected_damage",
+     "label": "追加ダメージ期待値",
      "type": "decimal",
      "unit": "damage",
      "rounding": {
-      "mode": "unresolved",
-      "digits": null
+      "mode": "half_up",
+      "digits": 2
+     }
+    },
+    {
+     "name": "min_damage",
+     "label": "追加ダメージ最小値",
+     "type": "decimal",
+     "unit": "damage",
+     "rounding": {
+      "mode": "half_up",
+      "digits": 0
+     }
+    },
+    {
+     "name": "max_damage",
+     "label": "追加ダメージ最大値",
+     "type": "decimal",
+     "unit": "damage",
+     "rounding": {
+      "mode": "half_up",
+      "digits": 0
+     }
+    },
+    {
+     "name": "band_lowest_min",
+     "label": "最下（5%）最小",
+     "type": "decimal",
+     "unit": "damage",
+     "rounding": {
+      "mode": "half_up",
+      "digits": 0
+     }
+    },
+    {
+     "name": "band_lowest_max",
+     "label": "最下（5%）最大",
+     "type": "decimal",
+     "unit": "damage",
+     "rounding": {
+      "mode": "half_up",
+      "digits": 0
+     }
+    },
+    {
+     "name": "band_low_min",
+     "label": "下（38%）最小",
+     "type": "decimal",
+     "unit": "damage",
+     "rounding": {
+      "mode": "half_up",
+      "digits": 0
+     }
+    },
+    {
+     "name": "band_low_max",
+     "label": "下（38%）最大",
+     "type": "decimal",
+     "unit": "damage",
+     "rounding": {
+      "mode": "half_up",
+      "digits": 0
+     }
+    },
+    {
+     "name": "band_middle_min",
+     "label": "中（45%）最小",
+     "type": "decimal",
+     "unit": "damage",
+     "rounding": {
+      "mode": "half_up",
+      "digits": 0
+     }
+    },
+    {
+     "name": "band_middle_max",
+     "label": "中（45%）最大",
+     "type": "decimal",
+     "unit": "damage",
+     "rounding": {
+      "mode": "half_up",
+      "digits": 0
+     }
+    },
+    {
+     "name": "band_high_min",
+     "label": "上（10%）最小",
+     "type": "decimal",
+     "unit": "damage",
+     "rounding": {
+      "mode": "half_up",
+      "digits": 0
+     }
+    },
+    {
+     "name": "band_high_max",
+     "label": "上（10%）最大",
+     "type": "decimal",
+     "unit": "damage",
+     "rounding": {
+      "mode": "half_up",
+      "digits": 0
+     }
+    },
+    {
+     "name": "band_highest_min",
+     "label": "最上（2%）最小",
+     "type": "decimal",
+     "unit": "damage",
+     "rounding": {
+      "mode": "half_up",
+      "digits": 0
+     }
+    },
+    {
+     "name": "band_highest_max",
+     "label": "最上（2%）最大",
+     "type": "decimal",
+     "unit": "damage",
+     "rounding": {
+      "mode": "half_up",
+      "digits": 0
+     }
+    },
+    {
+     "name": "own_band",
+     "label": "自分の等級（0=最下、1=下、2=中、3=上、4=最上、5=範囲外・等級なし、-1=未入力）",
+     "type": "integer",
+     "unit": "mode",
+     "rounding": {
+      "mode": "half_up",
+      "digits": 0
+     }
+    },
+    {
+     "name": "per_hit_expected",
+     "label": "1ヒットあたり期待追加ダメージ",
+     "type": "decimal",
+     "unit": "damage",
+     "rounding": {
+      "mode": "half_up",
+      "digits": 0
+     }
+    },
+    {
+     "name": "total_expected",
+     "label": "ソウルリンク込み期待追加ダメージ合計",
+     "type": "decimal",
+     "unit": "damage",
+     "rounding": {
+      "mode": "half_up",
+      "digits": 0
+     }
+    },
+    {
+     "name": "next_stage_expected",
+     "label": "次の強化段階の期待追加ダメージ",
+     "type": "decimal",
+     "unit": "damage",
+     "rounding": {
+      "mode": "half_up",
+      "digits": 2
+     }
+    },
+    {
+     "name": "next_stage_difference",
+     "label": "次の段階との期待値差",
+     "type": "decimal",
+     "unit": "damage",
+     "rounding": {
+      "mode": "half_up",
+      "digits": 2
+     }
+    },
+    {
+     "name": "damage_variance",
+     "label": "追加ダメージの分散",
+     "type": "decimal",
+     "unit": "damage",
+     "rounding": {
+      "mode": "half_up",
+      "digits": 2
+     }
+    },
+    {
+     "name": "damage_stddev",
+     "label": "追加ダメージの標準偏差",
+     "type": "decimal",
+     "unit": "damage",
+     "rounding": {
+      "mode": "half_up",
+      "digits": 2
+     }
+    },
+    {
+     "name": "damage_for_50",
+     "label": "追加ダメージ（50%点）",
+     "type": "integer",
+     "unit": "damage",
+     "rounding": {
+      "mode": "half_up",
+      "digits": 0
+     }
+    },
+    {
+     "name": "damage_for_90",
+     "label": "追加ダメージ（90%点）",
+     "type": "integer",
+     "unit": "damage",
+     "rounding": {
+      "mode": "half_up",
+      "digits": 0
+     }
+    },
+    {
+     "name": "damage_for_99",
+     "label": "追加ダメージ（99%点）",
+     "type": "integer",
+     "unit": "damage",
+     "rounding": {
+      "mode": "half_up",
+      "digits": 0
      }
     }
    ],
    "methods": [
     {
-     "type": "exclusive_draw",
+     "type": "declared_calculation",
      "parameter_refs": [],
      "formula_refs": [],
-     "bindings": {}
+     "bindings": {
+      "formula": "weapon_damage",
+      "inputs": {
+       "stage": "input:stage",
+       "series": "input:series",
+       "main_stat": "input:main_stat",
+       "sub_stat": "input:sub_stat",
+       "own_damage": "input:own_damage",
+       "hits": "input:hits",
+       "soul_link_percent": "input:soul_link_percent"
+      },
+      "outputs": [
+       "expected_damage",
+       "min_damage",
+       "max_damage",
+       "band_lowest_min",
+       "band_lowest_max",
+       "band_low_min",
+       "band_low_max",
+       "band_middle_min",
+       "band_middle_max",
+       "band_high_min",
+       "band_high_max",
+       "band_highest_min",
+       "band_highest_max",
+       "own_band",
+       "per_hit_expected",
+       "total_expected",
+       "next_stage_expected",
+       "next_stage_difference"
+      ],
+      "table": {
+       "series": [
+        [
+         "6.67",
+         "1.00"
+        ],
+        [
+         "4.55",
+         "4.55"
+        ],
+        [
+         "6.67",
+         "1.00"
+        ],
+        [
+         "6.95",
+         "1.05"
+        ],
+        [
+         "4.55",
+         "3.85"
+        ],
+        [
+         "7.70",
+         "0.70"
+        ]
+       ],
+       "bands": {
+        "12": [
+         [
+          "0.02",
+          "273",
+          "280"
+         ],
+         [
+          "0.10",
+          "238",
+          "272.8"
+         ],
+         [
+          "0.45",
+          "182",
+          "237.8"
+         ],
+         [
+          "0.38",
+          "154",
+          "181.8"
+         ],
+         [
+          "0.05",
+          "140",
+          "153.8"
+         ]
+        ],
+        "13": [
+         [
+          "0.02",
+          "452",
+          "460"
+         ],
+         [
+          "0.10",
+          "412",
+          "451.8"
+         ],
+         [
+          "0.45",
+          "346",
+          "411.8"
+         ],
+         [
+          "0.38",
+          "316",
+          "345.8"
+         ],
+         [
+          "0.05",
+          "300",
+          "315.8"
+         ]
+        ],
+        "14": [
+         [
+          "0.02",
+          "651",
+          "660"
+         ],
+         [
+          "0.10",
+          "606",
+          "650.8"
+         ],
+         [
+          "0.45",
+          "546",
+          "605.8"
+         ],
+         [
+          "0.38",
+          "498",
+          "545.8"
+         ],
+         [
+          "0.05",
+          "480",
+          "497.8"
+         ]
+        ],
+        "15": [
+         [
+          "0.02",
+          "870",
+          "880"
+         ],
+         [
+          "0.10",
+          "820",
+          "869.8"
+         ],
+         [
+          "0.45",
+          "740",
+          "819.8"
+         ],
+         [
+          "0.38",
+          "698",
+          "739.8"
+         ],
+         [
+          "0.05",
+          "680",
+          "697.8"
+         ]
+        ]
+       },
+       "fixed": {
+        "0": "0",
+        "1": "0.4",
+        "2": "1.0",
+        "3": "1.8",
+        "4": "3.0",
+        "5": "4.6",
+        "6": "6.8",
+        "7": "9.6",
+        "8": "14.2",
+        "9": "20.6",
+        "10": "28.8",
+        "11": "40.0"
+       }
+      },
+      "distribution_outputs": [
+       "damage_variance",
+       "damage_stddev",
+       "damage_for_50",
+       "damage_for_90",
+       "damage_for_99"
+      ]
+     }
     }
    ],
-   "prerequisites": [],
-   "status": "blocked",
-   "blocked_reasons": [
-    "系列係数・ダメージ分布の日本版同一性と型付きパラメータが未確認。"
+   "prerequisites": [
+    {
+     "id": "declared_definition",
+     "status": "required",
+     "description": "+0〜+11は固定倍率（+0は追加ダメージなし）、+12〜+15は等級ごとにランダムです。能力値は武器固有＋エンチャント分のみで、キャラクターのステータスやアビリティ等は含みません。自分の追加ダメージを入力すると等級を判定します。等級境界・確率は韓国版で確認した仕様に基づきます。",
+     "condition": {
+      "type": "definition"
+     }
+    }
    ],
-   "confidence": null,
+   "status": "ready",
+   "blocked_reasons": [],
+   "confidence": "inferred",
    "assumption": false,
-   "scope": "韓国の分布・係数を日本版へ適用しない。",
+   "scope": "+0〜+11は固定倍率（+0は追加ダメージなし）、+12〜+15は等級ごとにランダムです。能力値は武器固有＋エンチャント分のみで、キャラクターのステータスやアビリティ等は含みません。自分の追加ダメージを入力すると等級を判定します。等級境界・確率は韓国版で確認した仕様に基づきます。",
    "source": [
     {
      "type": "external",
      "ref": "https://talesdb.xyz/calculator/weapon/"
     }
    ],
-   "chat": "blocked",
+   "chat": "eligible_after_engine",
    "simulator_id": null,
    "random_trials": {
     "supported": false,
     "limit_ref": null,
     "status": "not_applicable"
    },
-   "guidance": "simulator"
+   "guidance": "simulator",
+   "description": "武器の系統と能力値、強化段階から追加ダメージの期待値と等級ごとの範囲を出します。自分の追加ダメージを入力すると等級も判定します。韓国版で確認した仕様に基づきます。"
   },
   {
    "id": "calculator:eta",
-   "name": "calculator:eta",
+   "name": "エタの意志",
    "registry_key": "calculator:eta",
    "entity_refs": [
     "system:エタの意志"
@@ -442,7 +2136,8 @@
      },
      "required": true,
      "default": null,
-     "repeated": false
+     "repeated": false,
+     "label": "現在のレベル"
     },
     {
      "name": "target_level",
@@ -454,7 +2149,34 @@
      },
      "required": true,
      "default": null,
+     "repeated": false,
+     "label": "目標のレベル"
+    },
+    {
+     "name": "owned_seed",
+     "label": "所持SEED（任意）",
+     "type": "integer",
+     "unit": "SEED",
+     "range": {
+      "min": 0,
+      "max": null
+     },
+     "required": false,
+     "default": null,
      "repeated": false
+    },
+    {
+     "name": "owned_materials",
+     "label": "所持材料（材料名=個数、任意）",
+     "type": "string",
+     "unit": "items",
+     "range": {
+      "min": null,
+      "max": null
+     },
+     "required": false,
+     "default": null,
+     "repeated": true
     }
    ],
    "outputs": [
@@ -465,7 +2187,8 @@
      "rounding": {
       "mode": "half_up",
       "digits": 0
-     }
+     },
+     "label": "経験値"
     },
     {
      "name": "seed_cost",
@@ -474,10 +2197,32 @@
      "rounding": {
       "mode": "half_up",
       "digits": 0
-     }
+     },
+     "label": "SEED費用"
     },
     {
      "name": "materials",
+     "type": "record",
+     "unit": "items",
+     "rounding": {
+      "mode": "half_up",
+      "digits": 0
+     },
+     "label": "材料"
+    },
+    {
+     "name": "shortage_seed",
+     "label": "不足SEED",
+     "type": "integer",
+     "unit": "SEED",
+     "rounding": {
+      "mode": "half_up",
+      "digits": 0
+     }
+    },
+    {
+     "name": "shortage_materials",
+     "label": "不足材料",
      "type": "record",
      "unit": "items",
      "rounding": {
@@ -507,7 +2252,13 @@
        "experience",
        "seed_cost",
        "materials"
-      ]
+      ],
+      "extra_outputs": [
+       "shortage_seed",
+       "shortage_materials"
+      ],
+      "owned_seed": "input:owned_seed",
+      "owned_materials": "input:owned_materials"
      }
     }
    ],
@@ -527,11 +2278,15 @@
    "blocked_reasons": [],
    "confidence": "observed",
    "assumption": false,
-   "scope": "1→100の指定区間の総必要量のみ。所持素材との差引・100→101は対象外。",
+   "scope": "現在レベルから目標レベルまでの必要経験値・SEED・材料。所持SEED・所持材料を与えると不足分も出す。",
    "source": [
     {
      "type": "external",
      "ref": "https://talesdb.xyz/calculator/eta/"
+    },
+    {
+     "type": "external",
+     "ref": "https://talesweaver.nexon.co.jp/notice/notice.aspx?no=151785"
     }
    ],
    "chat": "eligible_after_engine",
@@ -541,22 +2296,37 @@
     "limit_ref": null,
     "status": "not_applicable"
    },
-   "guidance": "simulator"
+   "guidance": "simulator",
+   "description": "現在レベルから目標レベルまでの必要経験値・SEED・材料と、所持分に対する不足分を出します。"
   },
   {
    "id": "calculator:damage",
-   "name": "calculator:damage",
+   "name": "係数・ダメージ",
    "registry_key": "calculator:damage",
    "entity_refs": [
     "system:ステータス"
    ],
    "inputs": [
     {
-     "name": "character",
-     "type": "entity_key",
-     "unit": "stable_key",
+     "name": "calculation_kind",
+     "label": "計算の種類（0=係数、1=与ダメージ概算）",
+     "type": "integer",
+     "unit": "mode",
      "range": {
-      "min": null,
+      "min": 0,
+      "max": 1
+     },
+     "required": true,
+     "default": null,
+     "repeated": false
+    },
+    {
+     "name": "power_percent",
+     "label": "スキル威力（%）",
+     "type": "decimal",
+     "unit": "percent",
+     "range": {
+      "min": 0,
       "max": null
      },
      "required": true,
@@ -564,11 +2334,12 @@
      "repeated": false
     },
     {
-     "name": "skill",
-     "type": "string",
-     "unit": "name",
+     "name": "critical_percent",
+     "label": "クリティカル倍率（%）",
+     "type": "decimal",
+     "unit": "percent",
      "range": {
-      "min": null,
+      "min": 0,
       "max": null
      },
      "required": true,
@@ -576,79 +2347,393 @@
      "repeated": false
     },
     {
-     "name": "dependency",
-     "type": "record",
+     "name": "attack_power",
+     "label": "攻撃力A（概算）",
+     "type": "integer",
+     "unit": "points",
+     "range": {
+      "min": 0,
+      "max": null
+     },
+     "required": false,
+     "default": null,
+     "repeated": false,
+     "required_when": {
+      "input": "calculation_kind",
+      "equals": 1
+     }
+    },
+    {
+     "name": "defense",
+     "label": "対象の防御力C",
+     "type": "integer",
+     "unit": "points",
+     "range": {
+      "min": 0,
+      "max": null
+     },
+     "required": false,
+     "default": null,
+     "repeated": false,
+     "required_when": {
+      "input": "calculation_kind",
+      "equals": 1
+     }
+    },
+    {
+     "name": "hits",
+     "label": "スキル段数",
+     "type": "integer",
+     "unit": "count",
+     "range": {
+      "min": 1,
+      "max": null
+     },
+     "required": false,
+     "default": null,
+     "repeated": false,
+     "required_when": {
+      "input": "calculation_kind",
+      "equals": 1
+     }
+    },
+    {
+     "name": "skill_increase_percent",
+     "label": "スキル倍率増加E1（%）",
+     "type": "decimal",
+     "unit": "percent",
+     "range": {
+      "min": 0,
+      "max": null
+     },
+     "required": false,
+     "default": null,
+     "repeated": false,
+     "required_when": {
+      "input": "calculation_kind",
+      "equals": 1
+     }
+    },
+    {
+     "name": "skill_fixed_percent",
+     "label": "スキル倍率増加E2（%分）",
+     "type": "decimal",
+     "unit": "percent",
+     "range": {
+      "min": 0,
+      "max": null
+     },
+     "required": false,
+     "default": null,
+     "repeated": false,
+     "required_when": {
+      "input": "calculation_kind",
+      "equals": 1
+     }
+    },
+    {
+     "name": "critical_increase_percent",
+     "label": "クリティカルダメージ増加G（%）",
+     "type": "decimal",
+     "unit": "percent",
+     "range": {
+      "min": 0,
+      "max": null
+     },
+     "required": false,
+     "default": null,
+     "repeated": false,
+     "required_when": {
+      "input": "calculation_kind",
+      "equals": 1
+     }
+    },
+    {
+     "name": "element_difference",
+     "label": "属性差",
+     "type": "integer",
      "unit": "points",
      "range": {
       "min": null,
       "max": null
      },
-     "required": true,
+     "required": false,
      "default": null,
-     "repeated": false
+     "repeated": false,
+     "required_when": {
+      "input": "calculation_kind",
+      "equals": 1
+     }
     },
     {
-     "name": "target",
-     "type": "entity_key",
-     "unit": "stable_key",
+     "name": "combo",
+     "label": "コンボボーナス（0=なし、1=あり）",
+     "type": "integer",
+     "unit": "mode",
+     "range": {
+      "min": 0,
+      "max": 1
+     },
+     "required": false,
+     "default": null,
+     "repeated": false,
+     "required_when": {
+      "input": "calculation_kind",
+      "equals": 1
+     }
+    },
+    {
+     "name": "other_multiplier_percent",
+     "label": "その他の倍率合計（100=等倍）",
+     "type": "decimal",
+     "unit": "percent",
+     "range": {
+      "min": 0,
+      "max": null
+     },
+     "required": false,
+     "default": null,
+     "repeated": false,
+     "required_when": {
+      "input": "calculation_kind",
+      "equals": 1
+     }
+    },
+    {
+     "name": "weapon_additional_total",
+     "label": "武器強化追加ダメージ総量",
+     "type": "integer",
+     "unit": "points",
+     "range": {
+      "min": 0,
+      "max": null
+     },
+     "required": false,
+     "default": null,
+     "repeated": false,
+     "required_when": {
+      "input": "calculation_kind",
+      "equals": 1
+     }
+    },
+    {
+     "name": "combat_buffs",
+     "label": "能力値バフ名（読点区切り、なしは空）",
+     "type": "string",
+     "unit": "buff",
      "range": {
       "min": null,
       "max": null
      },
-     "required": true,
+     "required": false,
+     "default": null,
+     "repeated": true,
+     "required_when": {
+      "input": "calculation_kind",
+      "equals": 1
+     }
+    },
+    {
+     "name": "critical_rate_percent",
+     "label": "クリティカル発生率（%・任意）",
+     "type": "decimal",
+     "unit": "percent",
+     "range": {
+      "min": 0,
+      "max": 100
+     },
+     "required": false,
+     "default": null,
+     "repeated": false
+    },
+    {
+     "name": "target_total_damage",
+     "label": "目標合計ダメージ（任意）",
+     "type": "integer",
+     "unit": "damage",
+     "range": {
+      "min": 0,
+      "max": null
+     },
+     "required": false,
+     "default": null,
+     "repeated": false
+    },
+    {
+     "name": "attack_damage_percent",
+     "label": "追加の攻撃ダメージ合計（%・任意、グループ限度290%）",
+     "type": "decimal",
+     "unit": "percent",
+     "range": {
+      "min": 0,
+      "max": 290
+     },
+     "required": false,
+     "default": null,
+     "repeated": false
+    },
+    {
+     "name": "final_damage_percent",
+     "label": "追加の最終ダメージ（%・任意、限度45%）",
+     "type": "decimal",
+     "unit": "percent",
+     "range": {
+      "min": 0,
+      "max": 45
+     },
+     "required": false,
      "default": null,
      "repeated": false
     }
    ],
    "outputs": [
     {
-     "name": "damage",
+     "name": "coefficient_percent",
+     "label": "係数（%）",
+     "type": "decimal",
+     "unit": "percent",
+     "rounding": {
+      "mode": "half_up",
+      "digits": 2
+     }
+    },
+    {
+     "name": "estimated_per_hit",
+     "label": "概算1段ダメージ",
+     "type": "integer",
+     "unit": "points",
+     "rounding": {
+      "mode": "half_up",
+      "digits": 0
+     }
+    },
+    {
+     "name": "estimated_total",
+     "label": "概算総ダメージ",
+     "type": "integer",
+     "unit": "points",
+     "rounding": {
+      "mode": "half_up",
+      "digits": 0
+     }
+    },
+    {
+     "name": "total_coefficient_percent",
+     "label": "合計係数（係数×ヒット数・%）",
+     "type": "decimal",
+     "unit": "percent",
+     "rounding": {
+      "mode": "half_up",
+      "digits": 2
+     }
+    },
+    {
+     "name": "noncritical_per_hit",
+     "label": "非クリティカル時1ヒット概算",
      "type": "decimal",
      "unit": "damage",
      "rounding": {
-      "mode": "unresolved",
-      "digits": null
+      "mode": "half_up",
+      "digits": 0
+     }
+    },
+    {
+     "name": "expected_total",
+     "label": "クリティカル発生率込み期待合計",
+     "type": "decimal",
+     "unit": "damage",
+     "rounding": {
+      "mode": "half_up",
+      "digits": 0
+     }
+    },
+    {
+     "name": "required_attack_power",
+     "label": "目標合計に必要な攻撃力概算",
+     "type": "decimal",
+     "unit": "points",
+     "rounding": {
+      "mode": "half_up",
+      "digits": 0
      }
     }
    ],
    "methods": [
     {
-     "type": null,
+     "type": "declared_calculation",
      "parameter_refs": [
-      "jp:lucian-vortex"
+      "jp:combat-buffs"
      ],
-     "formula_refs": [
-      "damage"
-     ],
-     "bindings": {}
+     "formula_refs": [],
+     "bindings": {
+      "formula": "damage_estimate",
+      "inputs": {
+       "calculation_kind": "input:calculation_kind",
+       "power_percent": "input:power_percent",
+       "critical_percent": "input:critical_percent",
+       "attack_power": "input:attack_power",
+       "defense": "input:defense",
+       "hits": "input:hits",
+       "skill_increase_percent": "input:skill_increase_percent",
+       "skill_fixed_percent": "input:skill_fixed_percent",
+       "critical_increase_percent": "input:critical_increase_percent",
+       "element_difference": "input:element_difference",
+       "combo": "input:combo",
+       "other_multiplier_percent": "input:other_multiplier_percent",
+       "weapon_additional_total": "input:weapon_additional_total",
+       "combat_buffs": "input:combat_buffs",
+       "critical_rate_percent": "input:critical_rate_percent",
+       "target_total_damage": "input:target_total_damage",
+       "attack_damage_percent": "input:attack_damage_percent",
+       "final_damage_percent": "input:final_damage_percent"
+      },
+      "outputs": [
+       "coefficient_percent",
+       "estimated_per_hit",
+       "estimated_total",
+       "total_coefficient_percent",
+       "noncritical_per_hit",
+       "expected_total",
+       "required_attack_power"
+      ],
+      "table": {}
+     }
     }
    ],
-   "prerequisites": [],
-   "status": "blocked",
-   "blocked_reasons": [
-    "既存damage式の未確定事項と変数対応・丸め位置が未解決。スキル性能だけでは与ダメージを確定できない。"
+   "prerequisites": [
+    {
+     "id": "declared_definition",
+     "status": "required",
+     "description": "係数（%）＝威力（%）×クリティカル倍率（%）÷100。打撃回数は含まない。与ダメージは概算で、攻撃力A・対象防御力C・実効係数・属性・コンボ・その他の倍率合計から1段と総量を求め、武器強化追加ダメージは段数で割って切り捨てて加える。能力値バフを指定すると、公式バフカテゴリーの限度で切り捨てた攻撃ダメージ合計と最終ダメージを倍率へ反映する。計算順序は確定していないため概算として表示する。",
+     "condition": {
+      "type": "definition"
+     }
+    }
    ],
-   "confidence": null,
+   "status": "ready",
+   "blocked_reasons": [],
+   "confidence": "observed",
    "assumption": false,
-   "scope": "既存damage式は参照のみ。係数は威力×クリティカル倍率であり打撃回数を含まない。",
+   "scope": "係数（%）＝威力（%）×クリティカル倍率（%）÷100。打撃回数は含まない。与ダメージは概算で、攻撃力A・対象防御力C・実効係数・属性・コンボ・その他の倍率合計から1段と総量を求め、武器強化追加ダメージは段数で割って切り捨てて加える。能力値バフを指定すると、公式バフカテゴリーの限度で切り捨てた攻撃ダメージ合計と最終ダメージを倍率へ反映する。計算順序は確定していないため概算として表示する。 カテゴリ別倍率は攻撃ダメージ合計と最終ダメージを直接入力でき、戦闘バフと合算して限度（攻撃290%・最終45%）で切り捨てる。",
    "source": [
     {
      "type": "external",
-     "ref": "https://talesdb.xyz/calculator/damage/"
+     "ref": "https://talewiki.com/?%A5%B9%A5%C6%A1%BF%A5%B9"
     }
    ],
-   "chat": "blocked",
+   "chat": "eligible_after_engine",
    "simulator_id": null,
    "random_trials": {
     "supported": false,
     "limit_ref": null,
     "status": "not_applicable"
    },
-   "guidance": "simulator"
+   "guidance": "simulator",
+   "description": "スキル係数と与ダメージを出します。与ダメージは概算です。"
   },
   {
    "id": "calculator:hit",
-   "name": "calculator:hit",
+   "name": "命中",
    "registry_key": "calculator:hit",
    "entity_refs": [
     "system:ステータス"
@@ -657,36 +2742,130 @@
     {
      "name": "final_dex",
      "type": "integer",
-     "unit": "points",
+     "unit": "DEX",
      "range": {
       "min": null,
       "max": null
      },
      "required": true,
      "default": null,
+     "repeated": false,
+     "label": "最終DEX"
+    },
+    {
+     "name": "hit_correction",
+     "type": "integer",
+     "unit": "hit",
+     "range": {
+      "min": null,
+      "max": null
+     },
+     "required": true,
+     "default": null,
+     "repeated": false,
+     "label": "命中補正合計"
+    },
+    {
+     "name": "enemy_agi_total",
+     "label": "敵AGI合計（任意。モンスター名から引くか手入力）",
+     "type": "integer",
+     "unit": "AGI",
+     "range": {
+      "min": 0,
+      "max": null
+     },
+     "required": false,
+     "default": null,
      "repeated": false
     },
     {
-     "name": "hit_corrections",
+     "name": "skill_hit",
+     "label": "スキル命中（Wiki表記値。任意）",
+     "type": "integer",
+     "unit": "points",
+     "range": {
+      "min": 0,
+      "max": null
+     },
+     "required": false,
+     "default": null,
+     "repeated": false
+    },
+    {
+     "name": "dependency_bonus",
+     "label": "依存ステータス補正（任意）",
      "type": "integer",
      "unit": "points",
      "range": {
       "min": null,
       "max": null
      },
-     "required": true,
+     "required": false,
      "default": null,
-     "repeated": true
+     "repeated": false
     },
     {
-     "name": "zone",
-     "type": "entity_key",
-     "unit": "stable_key",
+     "name": "dependency_penalty",
+     "label": "依存ステータス減算（任意）",
+     "type": "integer",
+     "unit": "points",
      "range": {
-      "min": null,
+      "min": 0,
       "max": null
      },
-     "required": true,
+     "required": false,
+     "default": null,
+     "repeated": false
+    },
+    {
+     "name": "hit_p_increase",
+     "label": "命中P増加（任意）",
+     "type": "integer",
+     "unit": "points",
+     "range": {
+      "min": 0,
+      "max": null
+     },
+     "required": false,
+     "default": null,
+     "repeated": false
+    },
+    {
+     "name": "hit_ratio_percent",
+     "label": "命中P比率（%・任意、未入力は100。集中105／的中剣135）",
+     "type": "integer",
+     "unit": "percent",
+     "range": {
+      "min": 1,
+      "max": null
+     },
+     "required": false,
+     "default": null,
+     "repeated": false
+    },
+    {
+     "name": "random_option",
+     "label": "ランダムオプション命中P（任意）",
+     "type": "integer",
+     "unit": "points",
+     "range": {
+      "min": 0,
+      "max": null
+     },
+     "required": false,
+     "default": null,
+     "repeated": false
+    },
+    {
+     "name": "enemy_evasion_correction",
+     "label": "敵の回避補正（装備回避率・敏捷補正等の合計。任意）",
+     "type": "integer",
+     "unit": "points",
+     "range": {
+      "min": 0,
+      "max": null
+     },
+     "required": false,
      "default": null,
      "repeated": false
     }
@@ -695,68 +2874,156 @@
     {
      "name": "hit_value",
      "type": "decimal",
-     "unit": "points",
+     "unit": "hit",
      "rounding": {
-      "mode": "unresolved",
-      "digits": null
+      "mode": "half_up",
+      "digits": 0
+     },
+     "label": "命中P"
+    },
+    {
+     "name": "enemy_evasion_p",
+     "label": "敵の回避P",
+     "type": "decimal",
+     "unit": "hit",
+     "rounding": {
+      "mode": "half_up",
+      "digits": 0
      }
     },
     {
-     "name": "shortfall",
+     "name": "required_hit_p",
+     "label": "必中命中P",
+     "type": "decimal",
+     "unit": "hit",
+     "rounding": {
+      "mode": "half_up",
+      "digits": 0
+     }
+    },
+    {
+     "name": "hit_rate_percent",
+     "label": "命中率（%）",
+     "type": "decimal",
+     "unit": "percent",
+     "rounding": {
+      "mode": "half_up",
+      "digits": 0
+     }
+    },
+    {
+     "name": "shortfall_p",
+     "label": "必中に不足する命中P",
      "type": "decimal",
      "unit": "points",
      "rounding": {
-      "mode": "unresolved",
-      "digits": null
+      "mode": "half_up",
+      "digits": 0
+     }
+    },
+    {
+     "name": "dex_shortfall",
+     "label": "必中に不足するDEX換算",
+     "type": "decimal",
+     "unit": "points",
+     "rounding": {
+      "mode": "half_up",
+      "digits": 0
      }
     }
    ],
    "methods": [
     {
-     "type": "linear_expression",
+     "type": "declared_calculation",
      "parameter_refs": [],
-     "formula_refs": [
-      "hit-rate",
-      "hit-point"
-     ],
-     "bindings": {}
+     "formula_refs": [],
+     "bindings": {
+      "formula": "hit_value",
+      "inputs": {
+       "final_dex": "input:final_dex",
+       "hit_correction": "input:hit_correction",
+       "enemy_agi_total": "input:enemy_agi_total",
+       "skill_hit": "input:skill_hit",
+       "dependency_bonus": "input:dependency_bonus",
+       "dependency_penalty": "input:dependency_penalty",
+       "hit_p_increase": "input:hit_p_increase",
+       "hit_ratio_percent": "input:hit_ratio_percent",
+       "random_option": "input:random_option",
+       "enemy_evasion_correction": "input:enemy_evasion_correction"
+      },
+      "outputs": [
+       "hit_value",
+       "enemy_evasion_p",
+       "required_hit_p",
+       "hit_rate_percent",
+       "shortfall_p",
+       "dex_shortfall"
+      ],
+      "table": {}
+     }
     }
    ],
-   "prerequisites": [],
-   "status": "blocked",
-   "blocked_reasons": [
-    "必要命中表の日本版同一性と型付き入力対応が未確認。命中値の和と既存の命中率式を同一視しない。"
+   "prerequisites": [
+    {
+     "id": "hit_definition",
+     "status": "required",
+     "description": "命中値=最終DEX+命中補正合計。敵AGI合計を与えた場合は回避P=floor(15+AGI合計×1.2)、必中命中P=回避P+100を出す。命中値は命中Pそのものではないため不足判定は含めない。",
+     "condition": {
+      "type": "definition"
+     }
+    }
    ],
-   "confidence": null,
+   "status": "ready",
+   "blocked_reasons": [],
+   "confidence": "observed",
    "assumption": false,
-   "scope": "命中値と必要命中との差。既存式への入力対応確定前は計算しない。",
+   "scope": "命中P＝floor((DEX＋装備命中補正＋(スキル命中＋15)＋依存補正−依存減算＋命中P増加)×命中P比率＋ランダムオプション)。回避P＝floor(15＋敵AGI合計×1.2＋敵回避補正)。命中率＝命中P−回避Pで、100以上で必中。不足分はDEX換算でも出す。",
    "source": [
     {
      "type": "external",
      "ref": "https://talesdb.xyz/calculator/hit/"
+    },
+    {
+     "type": "talewiki",
+     "ref": "狩り場情報一覧・計算式まとめ（2026-11-04取得）"
     }
    ],
-   "chat": "blocked",
+   "chat": "eligible_after_engine",
    "simulator_id": null,
    "random_trials": {
     "supported": false,
     "limit_ref": null,
     "status": "not_applicable"
    },
-   "guidance": "simulator"
+   "guidance": "simulator",
+   "description": "命中P・敵の回避P・命中率と、必中に不足する分を出します。"
   },
   {
    "id": "calculator:onekill",
-   "name": "calculator:onekill",
+   "name": "狩場1キル",
    "registry_key": "calculator:onekill",
    "entity_refs": [],
    "inputs": [
     {
-     "name": "zone",
-     "type": "entity_key",
-     "unit": "stable_key",
+     "name": "mode",
+     "label": "方式（0=全段エタ上限仮定、1=実測1段ダメージ）",
+     "type": "integer",
+     "unit": "mode",
      "range": {
-      "min": null,
+      "min": 0,
+      "max": 1
+     },
+     "required": true,
+     "default": null,
+     "repeated": false
+    },
+    {
+     "name": "enemy_hp",
+     "label": "敵HP",
+     "type": "integer",
+     "unit": "HP",
+     "range": {
+      "min": 0,
       "max": null
      },
      "required": true,
@@ -764,11 +3031,12 @@
      "repeated": false
     },
     {
-     "name": "character",
-     "type": "entity_key",
-     "unit": "stable_key",
+     "name": "hits",
+     "label": "スキル段数",
+     "type": "integer",
+     "unit": "hits",
      "range": {
-      "min": null,
+      "min": 1,
       "max": null
      },
      "required": true,
@@ -776,75 +3044,224 @@
      "repeated": false
     },
     {
-     "name": "skill",
+     "name": "weapon_additional",
+     "label": "武器強化の追加ダメージ",
+     "type": "integer",
+     "unit": "damage",
+     "range": {
+      "min": 0,
+      "max": null
+     },
+     "required": true,
+     "default": null,
+     "repeated": false
+    },
+    {
+     "name": "correction_percent",
+     "label": "補正率合計（%）",
+     "type": "decimal",
+     "unit": "percent",
+     "range": {
+      "min": 0,
+      "max": null
+     },
+     "required": true,
+     "default": null,
+     "repeated": false
+    },
+    {
+     "name": "eta_cap_per_hit",
+     "label": "エタ上限の1段ダメージ",
+     "type": "integer",
+     "unit": "damage",
+     "range": {
+      "min": 0,
+      "max": null
+     },
+     "required": false,
+     "default": null,
+     "repeated": false,
+     "required_when": {
+      "input": "mode",
+      "equals": 0
+     }
+    },
+    {
+     "name": "measured_per_hit",
+     "label": "実測1段ダメージ",
+     "type": "integer",
+     "unit": "damage",
+     "range": {
+      "min": 0,
+      "max": null
+     },
+     "required": false,
+     "default": null,
+     "repeated": false,
+     "required_when": {
+      "input": "mode",
+      "equals": 1
+     }
+    },
+    {
+     "name": "use_combat_buffs",
+     "label": "能力値バフ指定（0=なし、1=あり）",
+     "type": "integer",
+     "unit": "mode",
+     "range": {
+      "min": 0,
+      "max": 1
+     },
+     "required": true,
+     "default": null,
+     "repeated": false
+    },
+    {
+     "name": "combat_buffs",
+     "label": "能力値バフ名（読点区切り）",
      "type": "string",
-     "unit": "name",
+     "unit": "buff",
      "range": {
       "min": null,
       "max": null
      },
-     "required": true,
+     "required": false,
      "default": null,
-     "repeated": false
-    },
-    {
-     "name": "equipment",
-     "type": "record",
-     "unit": "equipment",
-     "range": {
-      "min": null,
-      "max": null
-     },
-     "required": true,
-     "default": null,
-     "repeated": true
+     "repeated": true,
+     "required_when": {
+      "input": "use_combat_buffs",
+      "equals": 1
+     }
     }
    ],
    "outputs": [
     {
-     "name": "requirements",
-     "type": "record",
-     "unit": "conditions",
+     "name": "total_damage",
+     "label": "合計ダメージ",
+     "type": "decimal",
+     "unit": "damage",
      "rounding": {
-      "mode": "unresolved",
-      "digits": null
+      "mode": "half_up",
+      "digits": 0
+     }
+    },
+    {
+     "name": "can_one_kill",
+     "label": "1キル可否（1=可、0=不可）",
+     "type": "integer",
+     "unit": "mode",
+     "rounding": {
+      "mode": "half_up",
+      "digits": 0
+     }
+    },
+    {
+     "name": "required_per_hit",
+     "label": "必要1段ダメージ目安",
+     "type": "decimal",
+     "unit": "damage",
+     "rounding": {
+      "mode": "half_up",
+      "digits": 2
+     }
+    },
+    {
+     "name": "shortage_damage",
+     "label": "1キルに不足するダメージ",
+     "type": "decimal",
+     "unit": "damage",
+     "rounding": {
+      "mode": "half_up",
+      "digits": 0
+     }
+    },
+    {
+     "name": "margin_percent",
+     "label": "敵HPに対する余裕（%）",
+     "type": "decimal",
+     "unit": "percent",
+     "rounding": {
+      "mode": "half_up",
+      "digits": 2
+     }
+    },
+    {
+     "name": "required_correction_percent",
+     "label": "1キルに必要な補正合計（%）",
+     "type": "decimal",
+     "unit": "percent",
+     "rounding": {
+      "mode": "half_up",
+      "digits": 2
      }
     }
    ],
    "methods": [
     {
-     "type": null,
-     "parameter_refs": [],
+     "type": "declared_calculation",
+     "parameter_refs": [
+      "jp:combat-buffs-onekill"
+     ],
      "formula_refs": [],
-     "bindings": {}
+     "bindings": {
+      "formula": "one_kill",
+      "inputs": {
+       "mode": "input:mode",
+       "enemy_hp": "input:enemy_hp",
+       "hits": "input:hits",
+       "weapon_additional": "input:weapon_additional",
+       "correction_percent": "input:correction_percent",
+       "eta_cap_per_hit": "input:eta_cap_per_hit",
+       "measured_per_hit": "input:measured_per_hit",
+       "use_combat_buffs": "input:use_combat_buffs",
+       "combat_buffs": "input:combat_buffs"
+      },
+      "outputs": [
+       "total_damage",
+       "can_one_kill",
+       "required_per_hit",
+       "shortage_damage",
+       "margin_percent",
+       "required_correction_percent"
+      ],
+      "table": {}
+     }
     }
    ],
-   "prerequisites": [],
-   "status": "blocked",
-   "blocked_reasons": [
-    "1キル判定式、対象条件、装備一式の入力対応が未確認。"
+   "prerequisites": [
+    {
+     "id": "declared_definition",
+     "status": "required",
+     "description": "TWCPages参照版の仕様を参照したモデル（コード複製なし）。基礎値＝1段×段数＋武器強化追加ダメージ、補正率合計を掛けて切り捨て加算し敵HPと比較する。全段上限仮定は条件付き試算であり命中保証や装備一式からの自動算出ではない。エタ上限値は入力で与える。韓国版で確認した仕様に基づく。能力値バフを指定すると、公式バフカテゴリーの限度で切り捨てた攻撃ダメージと最終ダメージを補正率へ加える。",
+     "condition": {
+      "type": "definition"
+     }
+    }
    ],
-   "confidence": null,
+   "status": "ready",
+   "blocked_reasons": [],
+   "confidence": "observed",
    "assumption": false,
-   "scope": "1キル条件の判定。",
+   "scope": "TWCPages参照版の仕様を参照したモデル（コード複製なし）。基礎値＝1段×段数＋武器強化追加ダメージ、補正率合計を掛けて切り捨て加算し敵HPと比較する。全段上限仮定は条件付き試算であり命中保証や装備一式からの自動算出ではない。エタ上限値は入力で与える。韓国版で確認した仕様に基づく。能力値バフを指定すると、公式バフカテゴリーの限度で切り捨てた攻撃ダメージと最終ダメージを補正率へ加える。",
    "source": [
     {
      "type": "external",
      "ref": "https://talesdb.xyz/calculator/onekill/"
     }
    ],
-   "chat": "blocked",
+   "chat": "eligible_after_engine",
    "simulator_id": null,
    "random_trials": {
     "supported": false,
     "limit_ref": null,
     "status": "not_applicable"
    },
-   "guidance": "simulator"
+   "guidance": "simulator",
+   "description": "敵HPに対して1キルできるかと、不足ダメージ・必要1段ダメージの目安を出します。韓国版で確認した仕様に基づきます。"
   },
   {
    "id": "calculator:exp",
-   "name": "calculator:exp",
+   "name": "経験値バフ",
    "registry_key": "calculator:exp",
    "entity_refs": [],
    "inputs": [
@@ -858,7 +3275,34 @@
      },
      "required": true,
      "default": null,
-     "repeated": true
+     "repeated": true,
+     "label": "バフ名（読点区切り）"
+    },
+    {
+     "name": "other_category_multiplier_percent",
+     "label": "他カテゴリ倍率（%・任意、未入力は100。イベント等の倍率は乗算）",
+     "type": "decimal",
+     "unit": "percent",
+     "range": {
+      "min": 0,
+      "max": null
+     },
+     "required": false,
+     "default": null,
+     "repeated": false
+    },
+    {
+     "name": "base_amount",
+     "label": "元の値（任意。経験値は基本経験値、レアは元のドロップ率%）",
+     "type": "decimal",
+     "unit": "points",
+     "range": {
+      "min": 0,
+      "max": null
+     },
+     "required": false,
+     "default": null,
+     "repeated": false
     }
    ],
    "outputs": [
@@ -867,47 +3311,97 @@
      "type": "decimal",
      "unit": "multiplier",
      "rounding": {
-      "mode": "unresolved",
-      "digits": null
+      "mode": "half_up",
+      "digits": 4
+     },
+     "label": "合成倍率"
+    },
+    {
+     "name": "total_multiplier",
+     "label": "合計倍率（他カテゴリ込み）",
+     "type": "decimal",
+     "unit": "multiplier",
+     "rounding": {
+      "mode": "half_up",
+      "digits": 4
+     }
+    },
+    {
+     "name": "expected_amount",
+     "label": "適用後の値",
+     "type": "decimal",
+     "unit": "points",
+     "rounding": {
+      "mode": "half_up",
+      "digits": 2
+     }
+    },
+    {
+     "name": "selected_count",
+     "label": "選択中のバフ数",
+     "type": "integer",
+     "unit": "count",
+     "rounding": {
+      "mode": "half_up",
+      "digits": 0
      }
     }
    ],
    "methods": [
     {
      "type": "buff_composition",
-     "parameter_refs": [],
-     "formula_refs": [
-      "experience"
+     "parameter_refs": [
+      "jp:experience-buffs"
      ],
-     "bindings": {}
+     "formula_refs": [],
+     "bindings": {
+      "blocks": "jp:experience-buffs#/values/blocks",
+      "buffs": "input:buffs",
+      "output": "multiplier",
+      "extra_outputs": [
+       "total_multiplier",
+       "expected_amount",
+       "selected_count"
+      ],
+      "other_category_multiplier_percent": "input:other_category_multiplier_percent",
+      "base_amount": "input:base_amount"
+     }
     }
    ],
-   "prerequisites": [],
-   "status": "blocked",
-   "blocked_reasons": [
-    "日本版バフの種類・倍率・重複可否・排他グループと既存式への入力対応が未確認。"
+   "prerequisites": [
+    {
+     "id": "same_block_exclusive",
+     "status": "required",
+     "description": "同じ分類ブロック内は重複不可。カテゴリA内は加算し、倍率=1+合計%/100。表外・数値未確定バフは扱わない。",
+     "condition": {
+      "type": "same_block_exclusive"
+     }
+    }
    ],
-   "confidence": null,
+   "status": "ready",
+   "blocked_reasons": [],
+   "confidence": "observed",
    "assumption": false,
-   "scope": "選択したバフの合成。韓国の種類数や値を既定値にしない。",
+   "scope": "日本版カテゴリAの合成倍率のみ。分類ブロックはTale Wiki計算式まとめの読みに、日本版Wiki・公式告知・クロール保存原文で確認できた表外バフを加えたもの。数値未確定・根拠のないバフは含めず、倍率直接入力とする。イベント等の他カテゴリは含めない。",
    "source": [
     {
      "type": "external",
      "ref": "https://talesdb.xyz/calculator/exp/"
     }
    ],
-   "chat": "blocked",
+   "chat": "eligible_after_engine",
    "simulator_id": null,
    "random_trials": {
     "supported": false,
     "limit_ref": null,
     "status": "not_applicable"
    },
-   "guidance": "simulator"
+   "guidance": "simulator",
+   "description": "経験値バフの分類ごとの合成倍率を出します。"
   },
   {
    "id": "calculator:rare",
-   "name": "calculator:rare",
+   "name": "レアバフ",
    "registry_key": "calculator:rare",
    "entity_refs": [],
    "inputs": [
@@ -921,7 +3415,34 @@
      },
      "required": true,
      "default": null,
-     "repeated": true
+     "repeated": true,
+     "label": "バフ名（読点区切り）"
+    },
+    {
+     "name": "other_category_multiplier_percent",
+     "label": "他カテゴリ倍率（%・任意、未入力は100。イベント等の倍率は乗算）",
+     "type": "decimal",
+     "unit": "percent",
+     "range": {
+      "min": 0,
+      "max": null
+     },
+     "required": false,
+     "default": null,
+     "repeated": false
+    },
+    {
+     "name": "base_amount",
+     "label": "元の値（任意。経験値は基本経験値、レアは元のドロップ率%）",
+     "type": "decimal",
+     "unit": "points",
+     "range": {
+      "min": 0,
+      "max": null
+     },
+     "required": false,
+     "default": null,
+     "repeated": false
     }
    ],
    "outputs": [
@@ -930,47 +3451,97 @@
      "type": "decimal",
      "unit": "multiplier",
      "rounding": {
-      "mode": "unresolved",
-      "digits": null
+      "mode": "half_up",
+      "digits": 4
+     },
+     "label": "合成倍率"
+    },
+    {
+     "name": "total_multiplier",
+     "label": "合計倍率（他カテゴリ込み）",
+     "type": "decimal",
+     "unit": "multiplier",
+     "rounding": {
+      "mode": "half_up",
+      "digits": 4
+     }
+    },
+    {
+     "name": "expected_amount",
+     "label": "適用後の値",
+     "type": "decimal",
+     "unit": "points",
+     "rounding": {
+      "mode": "half_up",
+      "digits": 2
+     }
+    },
+    {
+     "name": "selected_count",
+     "label": "選択中のバフ数",
+     "type": "integer",
+     "unit": "count",
+     "rounding": {
+      "mode": "half_up",
+      "digits": 0
      }
     }
    ],
    "methods": [
     {
      "type": "buff_composition",
-     "parameter_refs": [],
-     "formula_refs": [
-      "rare-drop-rate"
+     "parameter_refs": [
+      "jp:rare-buffs"
      ],
-     "bindings": {}
+     "formula_refs": [],
+     "bindings": {
+      "blocks": "jp:rare-buffs#/values/blocks",
+      "buffs": "input:buffs",
+      "output": "multiplier",
+      "extra_outputs": [
+       "total_multiplier",
+       "expected_amount",
+       "selected_count"
+      ],
+      "other_category_multiplier_percent": "input:other_category_multiplier_percent",
+      "base_amount": "input:base_amount"
+     }
     }
    ],
-   "prerequisites": [],
-   "status": "blocked",
-   "blocked_reasons": [
-    "日本版バフの種類・倍率・重複可否・排他グループと既存式への入力対応が未確認。"
+   "prerequisites": [
+    {
+     "id": "same_block_exclusive",
+     "status": "required",
+     "description": "同じ分類ブロック内は重複不可。カテゴリA内は加算し、倍率=1+合計%/100。表外・数値未確定バフは扱わない。",
+     "condition": {
+      "type": "same_block_exclusive"
+     }
+    }
    ],
-   "confidence": null,
+   "status": "ready",
+   "blocked_reasons": [],
+   "confidence": "observed",
    "assumption": false,
-   "scope": "選択したバフの合成。韓国の種類数や値を既定値にしない。",
+   "scope": "日本版カテゴリAの合成倍率のみ。分類ブロックはTale Wiki計算式まとめの読みに、日本版Wiki・公式告知・クロール保存原文で確認できた表外バフを加えたもの。数値未確定・根拠のないバフは含めず、倍率直接入力とする。イベント等の他カテゴリは含めない。",
    "source": [
     {
      "type": "external",
      "ref": "https://talesdb.xyz/calculator/rare/"
     }
    ],
-   "chat": "blocked",
+   "chat": "eligible_after_engine",
    "simulator_id": null,
    "random_trials": {
     "supported": false,
     "limit_ref": null,
     "status": "not_applicable"
    },
-   "guidance": "simulator"
+   "guidance": "simulator",
+   "description": "レアバフの分類ごとの合成倍率を出します。"
   },
   {
    "id": "simulator:redistribution",
-   "name": "simulator:redistribution",
+   "name": "ステータス再配分",
    "registry_key": "simulator:redistribution",
    "entity_refs": [
     "system:ステータス"
@@ -978,10 +3549,24 @@
    "inputs": [
     {
      "name": "level",
+     "label": "到達レベル",
      "type": "integer",
      "unit": "level",
      "range": {
-      "min": null,
+      "min": 1,
+      "max": 310
+     },
+     "required": true,
+     "default": null,
+     "repeated": false
+    },
+    {
+     "name": "bonus_points",
+     "label": "ボーナスポイント",
+     "type": "integer",
+     "unit": "points",
+     "range": {
+      "min": 0,
       "max": null
      },
      "required": true,
@@ -989,11 +3574,12 @@
      "repeated": false
     },
     {
-     "name": "current_stats",
-     "type": "record",
+     "name": "allocated_points",
+     "label": "配分済みポイント",
+     "type": "integer",
      "unit": "points",
      "range": {
-      "min": null,
+      "min": 0,
       "max": null
      },
      "required": true,
@@ -1001,14 +3587,28 @@
      "repeated": false
     },
     {
-     "name": "target_stats",
-     "type": "record",
-     "unit": "points",
+     "name": "type_change",
+     "label": "タイプ（スタイル）変更を含むか（任意、0=含まない、1=含む）",
+     "type": "integer",
+     "unit": "mode",
      "range": {
-      "min": null,
-      "max": null
+      "min": 0,
+      "max": 1
      },
-     "required": true,
+     "required": false,
+     "default": null,
+     "repeated": false
+    },
+    {
+     "name": "use_scroll",
+     "label": "タイプ変更スクロールを使うか（任意、0=イセルダ直接、1=スクロール）",
+     "type": "integer",
+     "unit": "mode",
+     "range": {
+      "min": 0,
+      "max": 1
+     },
+     "required": false,
      "default": null,
      "repeated": false
     }
@@ -1016,122 +3616,441 @@
    "outputs": [
     {
      "name": "total_points",
-     "type": "decimal",
+     "label": "再配分可能ポイント合計",
+     "type": "integer",
      "unit": "points",
      "rounding": {
-      "mode": "unresolved",
-      "digits": null
-     }
-    },
-    {
-     "name": "interval",
-     "type": "record",
-     "unit": "levels",
-     "rounding": {
-      "mode": "unresolved",
-      "digits": null
+      "mode": "half_up",
+      "digits": 0
      }
     },
     {
      "name": "remaining_points",
-     "type": "decimal",
+     "label": "残りポイント",
+     "type": "integer",
      "unit": "points",
      "rounding": {
-      "mode": "unresolved",
-      "digits": null
+      "mode": "half_up",
+      "digits": 0
+     }
+    },
+    {
+     "name": "level_points",
+     "label": "レベル分のポイント（ボーナス除く）",
+     "type": "integer",
+     "unit": "points",
+     "rounding": {
+      "mode": "half_up",
+      "digits": 0
+     }
+    },
+    {
+     "name": "over_allocated",
+     "label": "振り過ぎポイント",
+     "type": "integer",
+     "unit": "points",
+     "rounding": {
+      "mode": "half_up",
+      "digits": 0
+     }
+    },
+    {
+     "name": "redistribution_cost_points",
+     "label": "再配分に必要なネニャフルポイント",
+     "type": "integer",
+     "unit": "points",
+     "rounding": {
+      "mode": "half_up",
+      "digits": 0
      }
     }
    ],
    "methods": [
     {
-     "type": "table_lookup",
+     "type": "declared_calculation",
      "parameter_refs": [],
      "formula_refs": [],
-     "bindings": {}
+     "bindings": {
+      "formula": "redistribution",
+      "inputs": {
+       "level": "input:level",
+       "bonus_points": "input:bonus_points",
+       "allocated_points": "input:allocated_points",
+       "type_change": "input:type_change",
+       "use_scroll": "input:use_scroll"
+      },
+      "outputs": [
+       "total_points",
+       "remaining_points",
+       "level_points",
+       "over_allocated",
+       "redistribution_cost_points"
+      ],
+      "table": {
+       "intervals": [
+        [
+         2,
+         6,
+         2
+        ],
+        [
+         7,
+         22,
+         3
+        ],
+        [
+         23,
+         48,
+         4
+        ],
+        [
+         49,
+         80,
+         5
+        ],
+        [
+         81,
+         129,
+         6
+        ],
+        [
+         130,
+         175,
+         7
+        ],
+        [
+         176,
+         235,
+         8
+        ],
+        [
+         236,
+         265,
+         9
+        ],
+        [
+         266,
+         290,
+         12
+        ],
+        [
+         291,
+         310,
+         15
+        ]
+       ]
+      }
+     }
     }
    ],
-   "prerequisites": [],
-   "status": "blocked",
-   "blocked_reasons": [
-    "区間表の型付き日本版対応・ボーナス算出式・コスト式が未確定。"
+   "prerequisites": [
+    {
+     "id": "declared_definition",
+     "status": "required",
+     "description": "レベルアップポイントは到達レベル区間ごとの表引き（Lv310までの合計2,288pt）にボーナスポイントを加える。区間表は韓国版で確認した仕様に基づく。実施費用はLv309以下はネニャフルのNPC「イセルダ」から無料（2024-10-23公式）、Lv310はイセルダ直接でステータス再配分9,610pt・タイプ（スタイル）変更込み12,493pt（Tale Wiki式Lv×31、タイプ変更込みは×1.3からの算出）、タイプ変更スクロール交換は50,000pt（公式確認済み、自動再配分用）。再配分判定は累計経験値を参照するとTale Wikiにあり、再配分途中でレベルが下がっても元のレベル基準で消費される。ボーナス算出式は含めず、ボーナスは入力で与える。",
+     "condition": {
+      "type": "definition"
+     }
+    }
    ],
-   "confidence": null,
+   "status": "ready",
+   "blocked_reasons": [],
+   "confidence": "inferred",
    "assumption": false,
-   "scope": "区間・合計と実際の再配分可能性を区別する。",
+   "scope": "レベルアップポイントは到達レベル区間ごとの表引き（Lv310までの合計2,288pt）にボーナスポイントを加える。区間表は韓国版で確認した仕様に基づく。実施費用はLv309以下はネニャフルのNPC「イセルダ」から無料（2024-10-23公式）、Lv310はイセルダ直接でステータス再配分9,610pt・タイプ（スタイル）変更込み12,493pt（Tale Wiki式Lv×31、タイプ変更込みは×1.3からの算出）、タイプ変更スクロール交換は50,000pt（公式確認済み、自動再配分用）。再配分判定は累計経験値を参照するとTale Wikiにあり、再配分途中でレベルが下がっても元のレベル基準で消費される。ボーナス算出式は含めず、ボーナスは入力で与える。",
    "source": [
     {
      "type": "external",
      "ref": "https://talesdb.xyz/simulator/"
+    },
+    {
+     "type": "external",
+     "ref": "http://talesweaver.nexon.co.jp/notice/newest.aspx?no=153583&p=6"
+    },
+    {
+     "type": "external",
+     "ref": "https://talesweaver.nexon.co.jp/notice/notice.aspx?no=151629&p=15"
     }
    ],
-   "chat": "blocked",
+   "chat": "eligible_after_engine",
    "simulator_id": "redistribution",
    "random_trials": {
-    "supported": true,
+    "supported": false,
     "limit_ref": null,
-    "status": "pending_engine"
+    "status": "not_applicable"
    },
-   "guidance": "simulator"
+   "guidance": "simulator",
+   "description": "再配分できるポイントの合計・残りと、再配分に必要なネニャフルポイントを出します。"
   },
   {
    "id": "simulator:core",
-   "name": "simulator:core",
+   "name": "テシスコア強化",
    "registry_key": "simulator:core",
    "entity_refs": [
     "system:テシスコア"
    ],
    "inputs": [
     {
-     "name": "current_state",
-     "type": "record",
+     "name": "current_stage",
+     "type": "integer",
      "unit": "stage",
      "range": {
-      "min": null,
-      "max": null
+      "min": 0,
+      "max": 24
      },
      "required": true,
+     "default": null,
+     "repeated": false,
+     "label": "現在の段階"
+    },
+    {
+     "name": "target_stage",
+     "type": "integer",
+     "unit": "stage",
+     "range": {
+      "min": 0,
+      "max": 24
+     },
+     "required": true,
+     "default": null,
+     "repeated": false,
+     "label": "目標の段階"
+    },
+    {
+     "name": "dungeon_category",
+     "type": "integer",
+     "unit": "category",
+     "range": {
+      "min": 0,
+      "max": 1
+     },
+     "required": true,
+     "default": null,
+     "repeated": false,
+     "label": "ダンジョン区分"
+    },
+    {
+     "name": "core_class",
+     "type": "integer",
+     "unit": "class",
+     "range": {
+      "min": 0,
+      "max": 1
+     },
+     "required": true,
+     "default": null,
+     "repeated": false,
+     "label": "コア区分"
+    },
+    {
+     "name": "discount_percent",
+     "label": "SEED割引率（%・任意）",
+     "type": "decimal",
+     "unit": "percent",
+     "range": {
+      "min": 0,
+      "max": 100
+     },
+     "required": false,
      "default": null,
      "repeated": false
     },
     {
-     "name": "target_state",
-     "type": "record",
-     "unit": "stage",
+     "name": "owned_seed",
+     "label": "所持SEED（任意）",
+     "type": "integer",
+     "unit": "SEED",
      "range": {
-      "min": null,
+      "min": 0,
       "max": null
      },
-     "required": true,
+     "required": false,
+     "default": null,
+     "repeated": false
+    },
+    {
+     "name": "slot_count",
+     "label": "対象コア数（任意、未入力は1。3・6個でセット計画）",
+     "type": "integer",
+     "unit": "count",
+     "range": {
+      "min": 1,
+      "max": 6
+     },
+     "required": false,
      "default": null,
      "repeated": false
     }
    ],
    "outputs": [
     {
-     "name": "success_probability",
-     "type": "decimal",
-     "unit": "probability",
-     "rounding": {
-      "mode": "unresolved",
-      "digits": null
-     }
-    },
-    {
      "name": "expected_trials",
      "type": "decimal",
      "unit": "trials",
      "rounding": {
-      "mode": "unresolved",
-      "digits": null
+      "mode": "half_up",
+      "digits": 2
+     },
+     "label": "期待試行回数"
+    },
+    {
+     "name": "expected_seed_cost",
+     "type": "decimal",
+     "unit": "SEED",
+     "rounding": {
+      "mode": "half_up",
+      "digits": 2
+     },
+     "label": "期待SEED費用"
+    },
+    {
+     "name": "expected_powder",
+     "type": "decimal",
+     "unit": "items",
+     "rounding": {
+      "mode": "half_up",
+      "digits": 2
+     },
+     "label": "期待粉消費量"
+    },
+    {
+     "name": "expected_crystals",
+     "type": "decimal",
+     "unit": "items",
+     "rounding": {
+      "mode": "half_up",
+      "digits": 2
+     },
+     "label": "期待結晶消費量"
+    },
+    {
+     "name": "shortage_seed",
+     "label": "不足SEED（期待値）",
+     "type": "decimal",
+     "unit": "SEED",
+     "rounding": {
+      "mode": "half_up",
+      "digits": 0
      }
     },
     {
-     "name": "materials",
-     "type": "record",
-     "unit": "items",
+     "name": "stage_count",
+     "label": "対象段階数",
+     "type": "integer",
+     "unit": "count",
      "rounding": {
-      "mode": "unresolved",
-      "digits": null
+      "mode": "half_up",
+      "digits": 0
+     }
+    },
+    {
+     "name": "next_stage_probability_percent",
+     "label": "次の段階の成功率（%）",
+     "type": "decimal",
+     "unit": "percent",
+     "rounding": {
+      "mode": "half_up",
+      "digits": 4
+     }
+    },
+    {
+     "name": "trials_variance",
+     "label": "試行回数の分散",
+     "type": "decimal",
+     "unit": "trials",
+     "rounding": {
+      "mode": "half_up",
+      "digits": 2
+     }
+    },
+    {
+     "name": "trials_stddev",
+     "label": "試行回数の標準偏差",
+     "type": "decimal",
+     "unit": "trials",
+     "rounding": {
+      "mode": "half_up",
+      "digits": 2
+     }
+    },
+    {
+     "name": "cost_variance",
+     "label": "SEED費用の分散",
+     "type": "decimal",
+     "unit": "SEED",
+     "rounding": {
+      "mode": "half_up",
+      "digits": 2
+     }
+    },
+    {
+     "name": "cost_stddev",
+     "label": "SEED費用の標準偏差",
+     "type": "decimal",
+     "unit": "SEED",
+     "rounding": {
+      "mode": "half_up",
+      "digits": 2
+     }
+    },
+    {
+     "name": "cost_for_50",
+     "label": "SEED費用（50%到達）",
+     "type": "integer",
+     "unit": "SEED",
+     "rounding": {
+      "mode": "half_up",
+      "digits": 0
+     }
+    },
+    {
+     "name": "cost_for_90",
+     "label": "SEED費用（90%到達）",
+     "type": "integer",
+     "unit": "SEED",
+     "rounding": {
+      "mode": "half_up",
+      "digits": 0
+     }
+    },
+    {
+     "name": "cost_for_99",
+     "label": "SEED費用（99%到達）",
+     "type": "integer",
+     "unit": "SEED",
+     "rounding": {
+      "mode": "half_up",
+      "digits": 0
+     }
+    },
+    {
+     "name": "trials_for_50",
+     "label": "50%到達に必要な試行回数",
+     "type": "integer",
+     "unit": "trials",
+     "rounding": {
+      "mode": "half_up",
+      "digits": 0
+     }
+    },
+    {
+     "name": "trials_for_90",
+     "label": "90%到達に必要な試行回数",
+     "type": "integer",
+     "unit": "trials",
+     "rounding": {
+      "mode": "half_up",
+      "digits": 0
+     }
+    },
+    {
+     "name": "trials_for_99",
+     "label": "99%到達に必要な試行回数",
+     "type": "integer",
+     "unit": "trials",
+     "rounding": {
+      "mode": "half_up",
+      "digits": 0
      }
     }
    ],
@@ -1142,177 +4061,56 @@
       "jp:core-enhancement"
      ],
      "formula_refs": [],
-     "bindings": {}
-    }
-   ],
-   "prerequisites": [],
-   "status": "blocked",
-   "blocked_reasons": [
-    "失敗時挙動が未確認。補助系の材料半量・丸めも未確定。"
-   ],
-   "confidence": null,
-   "assumption": false,
-   "scope": "攻撃系24段階のみの資料。補助系へ外挿しない。",
-   "source": [
-    {
-     "type": "external",
-     "ref": "https://talesdb.xyz/simulator/core/"
-    }
-   ],
-   "chat": "blocked",
-   "simulator_id": "core",
-   "random_trials": {
-    "supported": true,
-    "limit_ref": null,
-    "status": "pending_engine"
-   },
-   "guidance": "simulator"
-  },
-  {
-   "id": "simulator:relic",
-   "name": "simulator:relic",
-   "registry_key": "simulator:relic",
-   "entity_refs": [],
-   "inputs": [
-    {
-     "name": "stage",
-     "type": "integer",
-     "unit": "stage",
-     "range": {
-      "min": null,
-      "max": null
-     },
-     "required": true,
-     "default": null,
-     "repeated": false
-    }
-   ],
-   "outputs": [
-    {
-     "name": "assumed_expectation",
-     "type": "decimal",
-     "unit": "points",
-     "rounding": {
-      "mode": "unresolved",
-      "digits": null
-     }
-    }
-   ],
-   "methods": [
-    {
-     "type": "expectation",
-     "parameter_refs": [],
-     "formula_refs": [],
-     "bindings": {}
-    }
-   ],
-   "prerequisites": [],
-   "status": "blocked",
-   "blocked_reasons": [
-    "公式式がなく、シミュレータ仮定の定義も型付き規則として未確認。"
-   ],
-   "confidence": null,
-   "assumption": true,
-   "scope": "仮定を明示して案内する対象。公式の期待値として回答しない。",
-   "source": [
-    {
-     "type": "external",
-     "ref": "https://talesdb.xyz/simulator/relic/"
-    }
-   ],
-   "chat": "blocked",
-   "simulator_id": "relic",
-   "random_trials": {
-    "supported": true,
-    "limit_ref": null,
-    "status": "pending_engine"
-   },
-   "guidance": "assumption_notice"
-  },
-  {
-   "id": "simulator:enhance",
-   "name": "simulator:enhance",
-   "registry_key": "simulator:enhance",
-   "entity_refs": [
-    "system:装備強化"
-   ],
-   "inputs": [
-    {
-     "name": "current_stage",
-     "type": "integer",
-     "unit": "stage",
-     "range": {
-      "min": 12,
-      "max": 15
-     },
-     "required": true,
-     "default": null,
-     "repeated": false
-    },
-    {
-     "name": "target_stage",
-     "type": "integer",
-     "unit": "stage",
-     "range": {
-      "min": 12,
-      "max": 15
-     },
-     "required": true,
-     "default": null,
-     "repeated": false
-    }
-   ],
-   "outputs": [
-    {
-     "name": "expected_trials",
-     "type": "decimal",
-     "unit": "trials",
-     "rounding": {
-      "mode": "half_up",
-      "digits": 2
-     }
-    },
-    {
-     "name": "expected_seed_cost",
-     "type": "decimal",
-     "unit": "SEED",
-     "rounding": {
-      "mode": "half_up",
-      "digits": 2
-     }
-    },
-    {
-     "name": "expected_stones",
-     "type": "decimal",
-     "unit": "items",
-     "rounding": {
-      "mode": "half_up",
-      "digits": 2
-     }
-    }
-   ],
-   "methods": [
-    {
-     "type": "level_transition",
-     "parameter_refs": [
-      "jp:equipment-enhancement"
-     ],
-     "formula_refs": [],
      "bindings": {
-      "rows": "jp:equipment-enhancement#/values/rows",
-      "failure_behavior": "jp:equipment-enhancement#/values/failure_behavior",
+      "rows": "jp:core-enhancement#/values/rows",
+      "failure_behavior": "jp:core-enhancement#/values/failure_behavior",
       "from": "input:current_stage",
       "to": "input:target_stage",
       "interval": "from_inclusive_to_exclusive",
-      "probability_field": "probability",
+      "probability_field": "probability_other",
+      "probability_field_by_input": {
+       "input": "input:dungeon_category",
+       "fields": [
+        "probability_mercurial_abyss",
+        "probability_other"
+       ]
+      },
       "cost_fields": {
        "expected_seed_cost": "seed_cost",
-       "expected_stones": "輝く強化の石"
+       "expected_powder": "core_powder",
+       "expected_crystals": "core_crystal"
+      },
+      "cost_transform_by_input": {
+       "input": "input:core_class",
+       "transforms": [
+        "none",
+        "floor_half"
+       ]
       },
       "aggregate": "sum_geometric_expectations",
       "attempts_output": "expected_trials",
       "consume_on_failure": true,
-      "discount": "none"
+      "discount": "none",
+      "extra_outputs": [
+       "shortage_seed",
+       "stage_count",
+       "next_stage_probability_percent"
+      ],
+      "discount_percent": "input:discount_percent",
+      "owned_seed": "input:owned_seed",
+      "slot_count": "input:slot_count",
+      "distribution_outputs": [
+       "trials_variance",
+       "trials_stddev",
+       "cost_variance",
+       "cost_stddev",
+       "cost_for_50",
+       "cost_for_90",
+       "cost_for_99",
+       "trials_for_50",
+       "trials_for_90",
+       "trials_for_99"
+      ]
      }
     }
    ],
@@ -1340,25 +4138,836 @@
    "blocked_reasons": [],
    "confidence": "observed",
    "assumption": false,
-   "scope": "Lv310の武器・鎧+12→+15の無割引・確率一定の各段階の期待回数と全試行消費量のみ。予算判定・乱数モードは後段。",
+   "scope": "テシスコアのコア強化。失敗時は段階維持。対象コア数（3・6個）・割引・所持SEEDを与えるとセット単位の期待費用と不足分も出す。補助系は材料が半量（切り捨て）。",
+   "source": [
+    {
+     "type": "external",
+     "ref": "https://talesdb.xyz/simulator/core/"
+    },
+    {
+     "type": "external",
+     "ref": "https://talesweaver.nexon.co.jp/notice/update.aspx?no=155031"
+    }
+   ],
+   "chat": "eligible_after_engine",
+   "simulator_id": "core",
+   "random_trials": {
+    "supported": true,
+    "limit_ref": "chat_random_trial_limit",
+    "status": "available"
+   },
+   "guidance": "simulator",
+   "description": "テシスコア強化の期待試行回数と期待費用を出します。失敗時は段階を維持します。"
+  },
+  {
+   "id": "simulator:relic",
+   "name": "神鳥レリック",
+   "registry_key": "simulator:relic",
+   "entity_refs": [],
+   "inputs": [
+    {
+     "name": "series",
+     "label": "系列（0=神鳥、1=ルナリア）",
+     "type": "integer",
+     "unit": "mode",
+     "range": {
+      "min": 0,
+      "max": 1
+     },
+     "required": true,
+     "default": null,
+     "repeated": false
+    },
+    {
+     "name": "stage",
+     "label": "レリック段階（+1〜+10）",
+     "type": "integer",
+     "unit": "stage",
+     "range": {
+      "min": 1,
+      "max": 10
+     },
+     "required": true,
+     "default": null,
+     "repeated": false
+    },
+    {
+     "name": "difficulty",
+     "label": "古代レリックの聖域の難易度（1〜20）",
+     "type": "integer",
+     "unit": "stage",
+     "range": {
+      "min": 1,
+      "max": 20
+     },
+     "required": true,
+     "default": null,
+     "repeated": false
+    },
+    {
+     "name": "remaining_kinds",
+     "label": "MAX未達の能力値の種類数",
+     "type": "integer",
+     "unit": "count",
+     "range": {
+      "min": 1,
+      "max": 5
+     },
+     "required": true,
+     "default": null,
+     "repeated": false
+    },
+    {
+     "name": "remaining_total",
+     "label": "MAXまでの残り増加量合計（任意）",
+     "type": "integer",
+     "unit": "points",
+     "range": {
+      "min": 0,
+      "max": null
+     },
+     "required": false,
+     "default": null,
+     "repeated": false
+    },
+    {
+     "name": "cost_per_trial",
+     "label": "1回費用（任意）",
+     "type": "integer",
+     "unit": "SEED",
+     "range": {
+      "min": 0,
+      "max": null
+     },
+     "required": false,
+     "default": null,
+     "repeated": false
+    }
+   ],
+   "outputs": [
+    {
+     "name": "success_percent",
+     "label": "強化成功率（%）",
+     "type": "decimal",
+     "unit": "percent",
+     "rounding": {
+      "mode": "half_up",
+      "digits": 2
+     }
+    },
+    {
+     "name": "expected_trials",
+     "label": "能力値が1つ上がるまでの期待試行回数",
+     "type": "decimal",
+     "unit": "trials",
+     "rounding": {
+      "mode": "half_up",
+      "digits": 2
+     }
+    },
+    {
+     "name": "expected_trials_specific",
+     "label": "特定の能力値が上がるまでの期待試行回数",
+     "type": "decimal",
+     "unit": "trials",
+     "rounding": {
+      "mode": "half_up",
+      "digits": 2
+     }
+    },
+    {
+     "name": "trials_for_50_specific",
+     "label": "特定の能力値が50%で上がる試行回数",
+     "type": "decimal_or_infinity",
+     "unit": "trials",
+     "rounding": {
+      "mode": "half_up",
+      "digits": 0
+     }
+    },
+    {
+     "name": "trials_for_90_specific",
+     "label": "特定の能力値が90%で上がる試行回数",
+     "type": "decimal_or_infinity",
+     "unit": "trials",
+     "rounding": {
+      "mode": "half_up",
+      "digits": 0
+     }
+    },
+    {
+     "name": "expected_trials_all",
+     "label": "残り増加量をすべて上げる期待試行回数",
+     "type": "decimal",
+     "unit": "trials",
+     "rounding": {
+      "mode": "half_up",
+      "digits": 2
+     }
+    },
+    {
+     "name": "expected_cost_all",
+     "label": "残り増加量をすべて上げる期待費用",
+     "type": "decimal",
+     "unit": "SEED",
+     "rounding": {
+      "mode": "half_up",
+      "digits": 0
+     }
+    },
+    {
+     "name": "trial_powder",
+     "label": "1回試行の凝縮された神鳥の粉",
+     "type": "integer",
+     "unit": "items",
+     "rounding": {
+      "mode": "half_up",
+      "digits": 0
+     }
+    },
+    {
+     "name": "trial_seed",
+     "label": "1回試行のSEED",
+     "type": "integer",
+     "unit": "SEED",
+     "rounding": {
+      "mode": "half_up",
+      "digits": 0
+     }
+    },
+    {
+     "name": "evolution_material",
+     "label": "進化コスト表の神鳥の浄水",
+     "type": "integer",
+     "unit": "items",
+     "rounding": {
+      "mode": "half_up",
+      "digits": 0
+     }
+    },
+    {
+     "name": "evolution_seed",
+     "label": "進化コスト表のSEED",
+     "type": "integer",
+     "unit": "SEED",
+     "rounding": {
+      "mode": "half_up",
+      "digits": 0
+     }
+    },
+    {
+     "name": "trials_variance",
+     "label": "試行回数の分散",
+     "type": "decimal",
+     "unit": "trials",
+     "rounding": {
+      "mode": "half_up",
+      "digits": 2
+     }
+    },
+    {
+     "name": "trials_stddev",
+     "label": "試行回数の標準偏差",
+     "type": "decimal",
+     "unit": "trials",
+     "rounding": {
+      "mode": "half_up",
+      "digits": 2
+     }
+    },
+    {
+     "name": "cost_variance",
+     "label": "全能力値を上げる費用の分散",
+     "type": "decimal",
+     "unit": "SEED",
+     "rounding": {
+      "mode": "half_up",
+      "digits": 2
+     }
+    },
+    {
+     "name": "cost_stddev",
+     "label": "全能力値を上げる費用の標準偏差",
+     "type": "decimal",
+     "unit": "SEED",
+     "rounding": {
+      "mode": "half_up",
+      "digits": 2
+     }
+    },
+    {
+     "name": "cost_for_50",
+     "label": "全能力値を上げる費用（50%到達）",
+     "type": "integer",
+     "unit": "SEED",
+     "rounding": {
+      "mode": "half_up",
+      "digits": 0
+     }
+    },
+    {
+     "name": "cost_for_90",
+     "label": "全能力値を上げる費用（90%到達）",
+     "type": "integer",
+     "unit": "SEED",
+     "rounding": {
+      "mode": "half_up",
+      "digits": 0
+     }
+    },
+    {
+     "name": "cost_for_99",
+     "label": "全能力値を上げる費用（99%到達）",
+     "type": "integer",
+     "unit": "SEED",
+     "rounding": {
+      "mode": "half_up",
+      "digits": 0
+     }
+    },
+    {
+     "name": "trials_for_50",
+     "label": "50%到達に必要な試行回数",
+     "type": "integer",
+     "unit": "trials",
+     "rounding": {
+      "mode": "half_up",
+      "digits": 0
+     }
+    },
+    {
+     "name": "trials_for_90",
+     "label": "90%到達に必要な試行回数",
+     "type": "integer",
+     "unit": "trials",
+     "rounding": {
+      "mode": "half_up",
+      "digits": 0
+     }
+    },
+    {
+     "name": "trials_for_99",
+     "label": "99%到達に必要な試行回数",
+     "type": "integer",
+     "unit": "trials",
+     "rounding": {
+      "mode": "half_up",
+      "digits": 0
+     }
+    },
+    {
+     "name": "specific_trials_variance",
+     "label": "特定の能力値が上がるまでの試行回数の分散",
+     "type": "decimal",
+     "unit": "trials",
+     "rounding": {
+      "mode": "half_up",
+      "digits": 2
+     }
+    },
+    {
+     "name": "specific_trials_stddev",
+     "label": "特定の能力値が上がるまでの試行回数の標準偏差",
+     "type": "decimal",
+     "unit": "trials",
+     "rounding": {
+      "mode": "half_up",
+      "digits": 2
+     }
+    },
+    {
+     "name": "trials_for_99_specific",
+     "label": "特定の能力値が99%で上がる試行回数",
+     "type": "integer",
+     "unit": "trials",
+     "rounding": {
+      "mode": "half_up",
+      "digits": 0
+     }
+    }
+   ],
+   "methods": [
+    {
+     "type": "declared_calculation",
+     "parameter_refs": [],
+     "formula_refs": [],
+     "bindings": {
+      "formula": "relic_success",
+      "inputs": {
+       "series": "input:series",
+       "stage": "input:stage",
+       "difficulty": "input:difficulty",
+       "remaining_kinds": "input:remaining_kinds",
+       "remaining_total": "input:remaining_total",
+       "cost_per_trial": "input:cost_per_trial"
+      },
+      "outputs": [
+       "success_percent",
+       "expected_trials",
+       "expected_trials_specific",
+       "trials_for_50_specific",
+       "trials_for_90_specific",
+       "expected_trials_all",
+       "expected_cost_all",
+       "trial_powder",
+       "trial_seed",
+       "evolution_material",
+       "evolution_seed"
+      ],
+      "table": {
+       "shincho_costs": [
+        [
+         3,
+         3000000,
+         0,
+         0
+        ],
+        [
+         5,
+         9000000,
+         3,
+         140000000
+        ],
+        [
+         7,
+         15000000,
+         6,
+         160000000
+        ],
+        [
+         10,
+         15000000,
+         10,
+         160000000
+        ],
+        [
+         12,
+         16000000,
+         15,
+         200000000
+        ],
+        [
+         14,
+         16500000,
+         21,
+         220000000
+        ],
+        [
+         16,
+         17000000,
+         28,
+         240000000
+        ],
+        [
+         17,
+         17500000,
+         36,
+         260000000
+        ],
+        [
+         18,
+         18000000,
+         45,
+         280000000
+        ],
+        [
+         19,
+         18500000,
+         54,
+         300000000
+        ]
+       ]
+      },
+      "distribution_outputs": [
+       "trials_variance",
+       "trials_stddev",
+       "cost_variance",
+       "cost_stddev",
+       "cost_for_50",
+       "cost_for_90",
+       "cost_for_99",
+       "trials_for_50",
+       "trials_for_90",
+       "trials_for_99",
+       "specific_trials_variance",
+       "specific_trials_stddev",
+       "trials_for_99_specific"
+      ]
+     }
+    }
+   ],
+   "prerequisites": [
+    {
+     "id": "declared_definition",
+     "status": "required",
+     "description": "強化成功率はレリック段階と難易度で決まる。成功時はMAX未達の能力値の中から等確率で1つが選ばれて+1される。韓国版で確認した仕様に基づく。",
+     "condition": {
+      "type": "definition"
+     }
+    }
+   ],
+   "status": "ready",
+   "blocked_reasons": [],
+   "confidence": "inferred",
+   "assumption": false,
+   "scope": "神鳥・ルナリアレリックの強化成功率と、能力値が上がるまでの期待試行回数。成功時はMAX未達の能力値から等確率で1つが+1される。韓国版で確認した仕様に基づく。 神鳥は試行・進化コスト表の値も出す。進化コストが1回分／累計かは未確定のため表の値として表示する。",
+   "source": [
+    {
+     "type": "external",
+     "ref": "https://talesdb.xyz/simulator/relic/"
+    }
+   ],
+   "chat": "eligible_after_engine",
+   "simulator_id": "relic",
+   "random_trials": {
+    "supported": false,
+    "limit_ref": null,
+    "status": "not_applicable"
+   },
+   "guidance": "simulator",
+   "description": "神鳥・ルナリアレリックの強化成功率と、能力値が上がるまでの期待試行回数を出します。韓国版で確認した仕様に基づきます。"
+  },
+  {
+   "id": "simulator:enhance",
+   "name": "装備強化",
+   "registry_key": "simulator:enhance",
+   "entity_refs": [
+    "system:装備強化"
+   ],
+   "inputs": [
+    {
+     "name": "current_stage",
+     "type": "integer",
+     "unit": "stage",
+     "range": {
+      "min": 0,
+      "max": 15
+     },
+     "required": true,
+     "default": null,
+     "repeated": false,
+     "label": "現在の段階"
+    },
+    {
+     "name": "target_stage",
+     "type": "integer",
+     "unit": "stage",
+     "range": {
+      "min": 0,
+      "max": 15
+     },
+     "required": true,
+     "default": null,
+     "repeated": false,
+     "label": "目標の段階"
+    },
+    {
+     "name": "discount_percent",
+     "label": "SEED割引率（%・任意）",
+     "type": "decimal",
+     "unit": "percent",
+     "range": {
+      "min": 0,
+      "max": 100
+     },
+     "required": false,
+     "default": null,
+     "repeated": false
+    },
+    {
+     "name": "owned_seed",
+     "label": "所持SEED（任意）",
+     "type": "integer",
+     "unit": "SEED",
+     "range": {
+      "min": 0,
+      "max": null
+     },
+     "required": false,
+     "default": null,
+     "repeated": false
+    },
+    {
+     "name": "luck_stones",
+     "label": "強化幸運石の使用個数（任意、0〜5、+11まで）",
+     "type": "integer",
+     "unit": "count",
+     "range": {
+      "min": 0,
+      "max": 5
+     },
+     "required": false,
+     "default": null,
+     "repeated": false
+    },
+    {
+     "name": "protection_tags",
+     "label": "強化の札の使用個数（任意、0〜5、+7以上）",
+     "type": "integer",
+     "unit": "count",
+     "range": {
+      "min": 0,
+      "max": 5
+     },
+     "required": false,
+     "default": null,
+     "repeated": false
+    }
+   ],
+   "outputs": [
+    {
+     "name": "expected_trials",
+     "type": "decimal",
+     "unit": "trials",
+     "rounding": {
+      "mode": "half_up",
+      "digits": 2
+     },
+     "label": "期待試行回数"
+    },
+    {
+     "name": "expected_seed_cost",
+     "type": "decimal",
+     "unit": "SEED",
+     "rounding": {
+      "mode": "half_up",
+      "digits": 2
+     },
+     "label": "期待SEED費用"
+    },
+    {
+     "name": "expected_stones",
+     "type": "decimal",
+     "unit": "items",
+     "rounding": {
+      "mode": "half_up",
+      "digits": 2
+     },
+     "label": "期待強化石消費量"
+    },
+    {
+     "name": "shortage_seed",
+     "label": "不足SEED（期待値）",
+     "type": "decimal",
+     "unit": "SEED",
+     "rounding": {
+      "mode": "half_up",
+      "digits": 0
+     }
+    },
+    {
+     "name": "stage_count",
+     "label": "対象段階数",
+     "type": "integer",
+     "unit": "count",
+     "rounding": {
+      "mode": "half_up",
+      "digits": 0
+     }
+    },
+    {
+     "name": "next_stage_probability_percent",
+     "label": "次の段階の成功率（%）",
+     "type": "decimal",
+     "unit": "percent",
+     "rounding": {
+      "mode": "half_up",
+      "digits": 4
+     }
+    },
+    {
+     "name": "trials_variance",
+     "label": "試行回数の分散",
+     "type": "decimal",
+     "unit": "trials",
+     "rounding": {
+      "mode": "half_up",
+      "digits": 2
+     }
+    },
+    {
+     "name": "trials_stddev",
+     "label": "試行回数の標準偏差",
+     "type": "decimal",
+     "unit": "trials",
+     "rounding": {
+      "mode": "half_up",
+      "digits": 2
+     }
+    },
+    {
+     "name": "cost_variance",
+     "label": "SEED費用の分散",
+     "type": "decimal",
+     "unit": "SEED",
+     "rounding": {
+      "mode": "half_up",
+      "digits": 2
+     }
+    },
+    {
+     "name": "cost_stddev",
+     "label": "SEED費用の標準偏差",
+     "type": "decimal",
+     "unit": "SEED",
+     "rounding": {
+      "mode": "half_up",
+      "digits": 2
+     }
+    },
+    {
+     "name": "cost_for_50",
+     "label": "SEED費用（50%到達）",
+     "type": "integer",
+     "unit": "SEED",
+     "rounding": {
+      "mode": "half_up",
+      "digits": 0
+     }
+    },
+    {
+     "name": "cost_for_90",
+     "label": "SEED費用（90%到達）",
+     "type": "integer",
+     "unit": "SEED",
+     "rounding": {
+      "mode": "half_up",
+      "digits": 0
+     }
+    },
+    {
+     "name": "cost_for_99",
+     "label": "SEED費用（99%到達）",
+     "type": "integer",
+     "unit": "SEED",
+     "rounding": {
+      "mode": "half_up",
+      "digits": 0
+     }
+    },
+    {
+     "name": "trials_for_50",
+     "label": "50%到達に必要な試行回数",
+     "type": "integer",
+     "unit": "trials",
+     "rounding": {
+      "mode": "half_up",
+      "digits": 0
+     }
+    },
+    {
+     "name": "trials_for_90",
+     "label": "90%到達に必要な試行回数",
+     "type": "integer",
+     "unit": "trials",
+     "rounding": {
+      "mode": "half_up",
+      "digits": 0
+     }
+    },
+    {
+     "name": "trials_for_99",
+     "label": "99%到達に必要な試行回数",
+     "type": "integer",
+     "unit": "trials",
+     "rounding": {
+      "mode": "half_up",
+      "digits": 0
+     }
+    }
+   ],
+   "methods": [
+    {
+     "type": "level_transition",
+     "parameter_refs": [
+      "jp:equipment-enhancement"
+     ],
+     "formula_refs": [],
+     "bindings": {
+      "rows": "jp:equipment-enhancement#/values/rows",
+      "failure_behavior": "jp:equipment-enhancement#/values/failure_behavior",
+      "from": "input:current_stage",
+      "to": "input:target_stage",
+      "interval": "from_inclusive_to_exclusive",
+      "probability_field": "probability",
+      "cost_fields": {
+       "expected_seed_cost": "seed_cost",
+       "expected_stones": "輝く強化の石"
+      },
+      "aggregate": "sum_geometric_expectations",
+      "attempts_output": "expected_trials",
+      "consume_on_failure": true,
+      "discount": "none",
+      "extra_outputs": [
+       "shortage_seed",
+       "stage_count",
+       "next_stage_probability_percent"
+      ],
+      "discount_percent": "input:discount_percent",
+      "owned_seed": "input:owned_seed",
+      "distribution_outputs": [
+       "trials_variance",
+       "trials_stddev",
+       "cost_variance",
+       "cost_stddev",
+       "cost_for_50",
+       "cost_for_90",
+       "cost_for_99",
+       "trials_for_50",
+       "trials_for_90",
+       "trials_for_99"
+      ]
+     }
+    }
+   ],
+   "prerequisites": [
+    {
+     "id": "ordered_stages",
+     "status": "required",
+     "description": "current_stage <= target_stage。同段階の期待値は0。",
+     "condition": {
+      "type": "less_than_or_equal",
+      "left": "input:current_stage",
+      "right": "input:target_stage"
+     }
+    },
+    {
+     "id": "constant_probability",
+     "status": "required",
+     "description": "各段階で独立かつ確率一定の試行を仮定する期待値。確定消費量ではない。",
+     "condition": {
+      "type": "independent_constant_probability"
+     }
+    }
+   ],
+   "status": "ready",
+   "blocked_reasons": [],
+   "confidence": "observed",
+   "assumption": false,
+   "scope": "装備強化。+12〜+15は失敗時段階維持で期待試行回数・SEED・強化石を出す。+0〜+11は韓国版で確認した仕様に基づく成功率・下落モデル（+7以上で失敗時下落、幸運石と札で軽減）で期待試行回数を出す。+11以下のSEED・強化石の段階別表は未確認のため0として出す。+11から+12への接続は未対応。",
    "source": [
     {
      "type": "external",
      "ref": "https://talesdb.xyz/simulator/enhance/"
+    },
+    {
+     "type": "external",
+     "ref": "https://talesweaver.nexon.co.jp/notice/notice.aspx?no=148884"
     }
    ],
    "chat": "eligible_after_engine",
    "simulator_id": "enhance",
    "random_trials": {
     "supported": true,
-    "limit_ref": null,
-    "status": "pending_engine"
+    "limit_ref": "chat_random_trial_limit",
+    "status": "available"
    },
-   "guidance": "simulator"
+   "guidance": "simulator",
+   "description": "装備強化の期待試行回数と期待費用を出します。+12〜+15は失敗しても段階を維持し、+7〜+11は失敗で段階が下がる場合があります。韓国版で確認した仕様に基づきます。"
   },
   {
    "id": "simulator:siena",
-   "name": "simulator:siena",
+   "name": "シエナのオーラ増幅",
    "registry_key": "simulator:siena",
    "entity_refs": [
     "system:シエナのオーラ"
@@ -1369,52 +4978,223 @@
      "type": "integer",
      "unit": "stage",
      "range": {
-      "min": null,
-      "max": null
+      "min": 0,
+      "max": 10
      },
      "required": true,
      "default": null,
-     "repeated": false
+     "repeated": false,
+     "label": "現在の段階"
     },
     {
      "name": "target_stage",
      "type": "integer",
      "unit": "stage",
      "range": {
-      "min": null,
-      "max": null
+      "min": 0,
+      "max": 10
      },
      "required": true,
+     "default": null,
+     "repeated": false,
+     "label": "目標の段階"
+    },
+    {
+     "name": "discount_percent",
+     "label": "SEED割引率（%・任意）",
+     "type": "decimal",
+     "unit": "percent",
+     "range": {
+      "min": 0,
+      "max": 100
+     },
+     "required": false,
+     "default": null,
+     "repeated": false
+    },
+    {
+     "name": "owned_seed",
+     "label": "所持SEED（任意）",
+     "type": "integer",
+     "unit": "SEED",
+     "range": {
+      "min": 0,
+      "max": null
+     },
+     "required": false,
      "default": null,
      "repeated": false
     }
    ],
    "outputs": [
     {
-     "name": "success_probability",
-     "type": "decimal",
-     "unit": "probability",
-     "rounding": {
-      "mode": "unresolved",
-      "digits": null
-     }
-    },
-    {
      "name": "expected_trials",
      "type": "decimal",
      "unit": "trials",
      "rounding": {
-      "mode": "unresolved",
-      "digits": null
+      "mode": "half_up",
+      "digits": 2
+     },
+     "label": "期待試行回数"
+    },
+    {
+     "name": "expected_seed_cost",
+     "type": "decimal",
+     "unit": "SEED",
+     "rounding": {
+      "mode": "half_up",
+      "digits": 2
+     },
+     "label": "期待SEED費用"
+    },
+    {
+     "name": "expected_powder",
+     "type": "decimal",
+     "unit": "items",
+     "rounding": {
+      "mode": "half_up",
+      "digits": 2
+     },
+     "label": "期待粉消費量"
+    },
+    {
+     "name": "expected_souls",
+     "type": "decimal",
+     "unit": "items",
+     "rounding": {
+      "mode": "half_up",
+      "digits": 2
+     },
+     "label": "期待職人の魂消費量"
+    },
+    {
+     "name": "shortage_seed",
+     "label": "不足SEED（期待値）",
+     "type": "decimal",
+     "unit": "SEED",
+     "rounding": {
+      "mode": "half_up",
+      "digits": 0
      }
     },
     {
-     "name": "materials",
-     "type": "record",
-     "unit": "items",
+     "name": "stage_count",
+     "label": "対象段階数",
+     "type": "integer",
+     "unit": "count",
      "rounding": {
-      "mode": "unresolved",
-      "digits": null
+      "mode": "half_up",
+      "digits": 0
+     }
+    },
+    {
+     "name": "next_stage_probability_percent",
+     "label": "次の段階の成功率（%）",
+     "type": "decimal",
+     "unit": "percent",
+     "rounding": {
+      "mode": "half_up",
+      "digits": 4
+     }
+    },
+    {
+     "name": "trials_variance",
+     "label": "試行回数の分散",
+     "type": "decimal",
+     "unit": "trials",
+     "rounding": {
+      "mode": "half_up",
+      "digits": 2
+     }
+    },
+    {
+     "name": "trials_stddev",
+     "label": "試行回数の標準偏差",
+     "type": "decimal",
+     "unit": "trials",
+     "rounding": {
+      "mode": "half_up",
+      "digits": 2
+     }
+    },
+    {
+     "name": "cost_variance",
+     "label": "SEED費用の分散",
+     "type": "decimal",
+     "unit": "SEED",
+     "rounding": {
+      "mode": "half_up",
+      "digits": 2
+     }
+    },
+    {
+     "name": "cost_stddev",
+     "label": "SEED費用の標準偏差",
+     "type": "decimal",
+     "unit": "SEED",
+     "rounding": {
+      "mode": "half_up",
+      "digits": 2
+     }
+    },
+    {
+     "name": "cost_for_50",
+     "label": "SEED費用（50%到達）",
+     "type": "integer",
+     "unit": "SEED",
+     "rounding": {
+      "mode": "half_up",
+      "digits": 0
+     }
+    },
+    {
+     "name": "cost_for_90",
+     "label": "SEED費用（90%到達）",
+     "type": "integer",
+     "unit": "SEED",
+     "rounding": {
+      "mode": "half_up",
+      "digits": 0
+     }
+    },
+    {
+     "name": "cost_for_99",
+     "label": "SEED費用（99%到達）",
+     "type": "integer",
+     "unit": "SEED",
+     "rounding": {
+      "mode": "half_up",
+      "digits": 0
+     }
+    },
+    {
+     "name": "trials_for_50",
+     "label": "50%到達に必要な試行回数",
+     "type": "integer",
+     "unit": "trials",
+     "rounding": {
+      "mode": "half_up",
+      "digits": 0
+     }
+    },
+    {
+     "name": "trials_for_90",
+     "label": "90%到達に必要な試行回数",
+     "type": "integer",
+     "unit": "trials",
+     "rounding": {
+      "mode": "half_up",
+      "digits": 0
+     }
+    },
+    {
+     "name": "trials_for_99",
+     "label": "99%到達に必要な試行回数",
+     "type": "integer",
+     "unit": "trials",
+     "rounding": {
+      "mode": "half_up",
+      "digits": 0
      }
     }
    ],
@@ -1425,31 +5205,88 @@
       "jp:siena-amplification"
      ],
      "formula_refs": [],
-     "bindings": {}
+     "bindings": {
+      "rows": "jp:siena-amplification#/values/rows",
+      "failure_behavior": "jp:siena-amplification#/values/failure_behavior",
+      "from": "input:current_stage",
+      "to": "input:target_stage",
+      "interval": "from_inclusive_to_exclusive",
+      "probability_field": "probability",
+      "cost_fields": {
+       "expected_seed_cost": "seed_cost",
+       "expected_powder": "ヒンデンの粉",
+       "expected_souls": "職人の魂"
+      },
+      "aggregate": "sum_geometric_expectations",
+      "attempts_output": "expected_trials",
+      "consume_on_failure": true,
+      "discount": "none",
+      "extra_outputs": [
+       "shortage_seed",
+       "stage_count",
+       "next_stage_probability_percent"
+      ],
+      "discount_percent": "input:discount_percent",
+      "owned_seed": "input:owned_seed",
+      "distribution_outputs": [
+       "trials_variance",
+       "trials_stddev",
+       "cost_variance",
+       "cost_stddev",
+       "cost_for_50",
+       "cost_for_90",
+       "cost_for_99",
+       "trials_for_50",
+       "trials_for_90",
+       "trials_for_99"
+      ]
+     }
     }
    ],
-   "prerequisites": [],
-   "status": "blocked",
-   "blocked_reasons": [
-    "日本版として承認済みの表に失敗時挙動が記載されていない。韓国参考表の下落条件で補完しない。"
+   "prerequisites": [
+    {
+     "id": "ordered_stages",
+     "status": "required",
+     "description": "current_stage <= target_stage。同段階の期待値は0。",
+     "condition": {
+      "type": "less_than_or_equal",
+      "left": "input:current_stage",
+      "right": "input:target_stage"
+     }
+    },
+    {
+     "id": "constant_probability",
+     "status": "required",
+     "description": "各段階で独立かつ確率一定の試行を仮定する期待値。確定消費量ではない。",
+     "condition": {
+      "type": "independent_constant_probability"
+     }
+    }
    ],
-   "confidence": null,
+   "status": "ready",
+   "blocked_reasons": [],
+   "confidence": "observed",
    "assumption": false,
-   "scope": "日本版10遷移。韓国参考表とは別の規則。",
+   "scope": "日本版シエナのオーラ増幅0→10。失敗時は段階維持（ユーザー確認済み）。無割引の期待回数と全試行消費量。",
    "source": [
     {
      "type": "external",
      "ref": "https://talesdb.xyz/simulator/siena/"
+    },
+    {
+     "type": "external",
+     "ref": "http://talesweaver.nexon.co.jp/notice/notice.aspx?no=154810&p=5"
     }
    ],
-   "chat": "blocked",
+   "chat": "eligible_after_engine",
    "simulator_id": "siena",
    "random_trials": {
     "supported": true,
-    "limit_ref": null,
-    "status": "pending_engine"
+    "limit_ref": "chat_random_trial_limit",
+    "status": "available"
    },
-   "guidance": "simulator"
+   "guidance": "simulator",
+   "description": "シエナのオーラ増幅の期待試行回数と期待費用を出します。失敗時は段階を維持します。"
   },
   {
    "id": "simulator:sienaaura",
@@ -1469,7 +5306,8 @@
      },
      "required": true,
      "default": null,
-     "repeated": false
+     "repeated": false,
+     "label": "対象オプション"
     },
     {
      "name": "existing_options",
@@ -1481,17 +5319,45 @@
      },
      "required": true,
      "default": null,
-     "repeated": true
+     "repeated": true,
+     "label": "既存オプション（読点区切り、なしの場合は空欄または「なし」）"
     },
     {
      "name": "trial_count",
      "type": "integer",
      "unit": "trials",
      "range": {
-      "min": null,
+      "min": 0,
       "max": null
      },
      "required": true,
+     "default": null,
+     "repeated": false,
+     "label": "試行回数"
+    },
+    {
+     "name": "target_band",
+     "label": "目標の帯（0=種類のみ、1=中帯以上、2=最上帯のみ。任意、未入力は0）",
+     "type": "integer",
+     "unit": "mode",
+     "range": {
+      "min": 0,
+      "max": 2
+     },
+     "required": false,
+     "default": null,
+     "repeated": false
+    },
+    {
+     "name": "reset_kind",
+     "label": "再設定の書（0=還流の書・全スロット、1=精還の書・1スロット。任意）",
+     "type": "integer",
+     "unit": "mode",
+     "range": {
+      "min": 0,
+      "max": 1
+     },
+     "required": false,
      "default": null,
      "repeated": false
     }
@@ -1502,35 +5368,179 @@
      "type": "decimal",
      "unit": "probability",
      "rounding": {
-      "mode": "unresolved",
-      "digits": null
-     }
+      "mode": "half_up",
+      "digits": 6
+     },
+     "label": "出現確率"
     },
     {
      "name": "cumulative_probability",
      "type": "decimal",
      "unit": "probability",
      "rounding": {
-      "mode": "unresolved",
-      "digits": null
-     }
+      "mode": "half_up",
+      "digits": 6
+     },
+     "label": "累積成功確率"
     },
     {
      "name": "expected_trials",
      "type": "decimal",
      "unit": "trials",
      "rounding": {
-      "mode": "unresolved",
-      "digits": null
+      "mode": "half_up",
+      "digits": 2
+     },
+     "label": "期待試行回数"
+    },
+    {
+     "name": "trials_for_50",
+     "label": "50%到達に必要な試行回数",
+     "type": "decimal_or_infinity",
+     "unit": "trials",
+     "rounding": {
+      "mode": "half_up",
+      "digits": 0
      }
     },
     {
-     "name": "value_range",
-     "type": "record",
-     "unit": "option_value",
+     "name": "trials_for_90",
+     "label": "90%到達に必要な試行回数",
+     "type": "decimal_or_infinity",
+     "unit": "trials",
      "rounding": {
-      "mode": "unresolved",
-      "digits": null
+      "mode": "half_up",
+      "digits": 0
+     }
+    },
+    {
+     "name": "trials_for_99",
+     "label": "99%到達に必要な試行回数",
+     "type": "decimal_or_infinity",
+     "unit": "trials",
+     "rounding": {
+      "mode": "half_up",
+      "digits": 0
+     }
+    },
+    {
+     "name": "expected_books",
+     "label": "期待消費冊数",
+     "type": "decimal",
+     "unit": "items",
+     "rounding": {
+      "mode": "half_up",
+      "digits": 2
+     }
+    },
+    {
+     "name": "expected_book_points",
+     "label": "期待消費NEXONポイント",
+     "type": "decimal",
+     "unit": "points",
+     "rounding": {
+      "mode": "half_up",
+      "digits": 0
+     }
+    },
+    {
+     "name": "book_seed_price",
+     "label": "書1冊のSEED価格（精還は未確認のため0）",
+     "type": "integer",
+     "unit": "SEED",
+     "rounding": {
+      "mode": "half_up",
+      "digits": 0
+     }
+    },
+    {
+     "name": "trials_variance",
+     "label": "試行回数の分散",
+     "type": "decimal",
+     "unit": "trials",
+     "rounding": {
+      "mode": "half_up",
+      "digits": 2
+     }
+    },
+    {
+     "name": "trials_stddev",
+     "label": "試行回数の標準偏差",
+     "type": "decimal",
+     "unit": "trials",
+     "rounding": {
+      "mode": "half_up",
+      "digits": 2
+     }
+    },
+    {
+     "name": "successes_variance",
+     "label": "成功回数の分散",
+     "type": "decimal",
+     "unit": "count",
+     "rounding": {
+      "mode": "half_up",
+      "digits": 2
+     }
+    },
+    {
+     "name": "successes_stddev",
+     "label": "成功回数の標準偏差",
+     "type": "decimal",
+     "unit": "count",
+     "rounding": {
+      "mode": "half_up",
+      "digits": 2
+     }
+    },
+    {
+     "name": "cost_variance",
+     "label": "消費ポイントの分散",
+     "type": "decimal",
+     "unit": "points",
+     "rounding": {
+      "mode": "half_up",
+      "digits": 2
+     }
+    },
+    {
+     "name": "cost_stddev",
+     "label": "消費ポイントの標準偏差",
+     "type": "decimal",
+     "unit": "points",
+     "rounding": {
+      "mode": "half_up",
+      "digits": 2
+     }
+    },
+    {
+     "name": "cost_for_50",
+     "label": "消費ポイント（50%到達）",
+     "type": "integer",
+     "unit": "points",
+     "rounding": {
+      "mode": "half_up",
+      "digits": 0
+     }
+    },
+    {
+     "name": "cost_for_90",
+     "label": "消費ポイント（90%到達）",
+     "type": "integer",
+     "unit": "points",
+     "rounding": {
+      "mode": "half_up",
+      "digits": 0
+     }
+    },
+    {
+     "name": "cost_for_99",
+     "label": "消費ポイント（99%到達）",
+     "type": "integer",
+     "unit": "points",
+     "rounding": {
+      "mode": "half_up",
+      "digits": 0
      }
     }
    ],
@@ -1541,53 +5551,82 @@
       "jp:siena-options"
      ],
      "formula_refs": [],
-     "bindings": {}
-    },
-    {
-     "type": "uniform_range",
-     "parameter_refs": [
-      "jp:siena-options"
-     ],
-     "formula_refs": [],
-     "bindings": {}
+     "bindings": {
+      "rows": "jp:siena-options#/values/rows",
+      "target": "input:target_option",
+      "existing": "input:existing_options",
+      "trials": "input:trial_count",
+      "outputs": [
+       "appearance_probability",
+       "cumulative_probability",
+       "expected_trials",
+       "trials_for_50",
+       "trials_for_90",
+       "trials_for_99",
+       "expected_books",
+       "expected_book_points",
+       "book_seed_price"
+      ],
+      "target_band": "input:target_band",
+      "distribution_outputs": [
+       "trials_variance",
+       "trials_stddev",
+       "successes_variance",
+       "successes_stddev",
+       "cost_variance",
+       "cost_stddev",
+       "cost_for_50",
+       "cost_for_90",
+       "cost_for_99"
+      ]
+     }
     }
    ],
-   "prerequisites": [],
-   "status": "blocked",
-   "blocked_reasons": [
-    "9種27範囲は正データ化済み。既存オプション除外後の再正規化、値の刻み、複数枠・再抽選条件の型付き日本版定義が未確定。"
+   "prerequisites": [
+    {
+     "id": "constant_probability",
+     "status": "required",
+     "description": "各段階で独立かつ確率一定の試行を仮定する期待値。確定消費量ではない。",
+     "condition": {
+      "type": "independent_constant_probability"
+     }
+    }
    ],
-   "confidence": null,
+   "status": "ready",
+   "blocked_reasons": [],
+   "confidence": "observed",
    "assumption": false,
-   "scope": "排他抽選と範囲内等確率を分ける。表の確率だけで複数枠の結果を返さない。",
+   "scope": "シエナのオーラ追加オプション。対象種類・目標帯の出現確率・累積・期待試行回数と、50/90/99%到達に必要な試行回数。既存オプションがある場合は、除外された種類の表記確率合計で割り直す再設定確率の式を使う。帯内は整数刻み・等確率。韓国版で確認した仕様に基づく。回避率増加は公式表に値・確率がないため含めていない。 還流の書（全スロット、90pt）と精還の書（1スロット、200pt）を区別し、期待消費冊数とポイントも出す。追加SEED費用は未確認のため出さない。",
    "source": [
     {
      "type": "external",
      "ref": "https://talesdb.xyz/simulator/sienaaura/"
     }
    ],
-   "chat": "blocked",
+   "chat": "eligible_after_engine",
    "simulator_id": "sienaaura",
    "random_trials": {
     "supported": true,
-    "limit_ref": null,
-    "status": "pending_engine"
+    "limit_ref": "chat_random_trial_limit",
+    "status": "available"
    },
-   "guidance": "simulator"
+   "guidance": "simulator",
+   "description": "シエナのオーラ追加オプションの出現確率・累積成功確率・期待試行回数を出します。韓国版で確認した仕様に基づきます。"
   },
   {
    "id": "simulator:hammer",
-   "name": "simulator:hammer",
+   "name": "エイラのハンマー",
    "registry_key": "simulator:hammer",
    "entity_refs": [],
    "inputs": [
     {
-     "name": "reroll_count",
+     "name": "target_kind",
+     "label": "狙う能力値（0=突き攻撃力、1=斬り攻撃力、2=魔法攻撃力、3=魔法防御力、4=物理複合攻撃力、5=魔法斬り攻撃力、6=物理ダメージ耐性、7=魔法ダメージ耐性、8=クリティカル被撃率減少、9=命中率、10=回避率、11=STAB、12=HACK、13=INT、14=DEF、15=MR、16=DEX、17=AGI）",
      "type": "integer",
-     "unit": "trials",
+     "unit": "count",
      "range": {
-      "min": null,
-      "max": null
+      "min": 0,
+      "max": 17
      },
      "required": true,
      "default": null,
@@ -1595,71 +5634,653 @@
     },
     {
      "name": "target_value",
+     "label": "狙う値以上（%の種類は%の数値）",
      "type": "integer",
      "unit": "points",
      "range": {
-      "min": null,
-      "max": null
+      "min": 1,
+      "max": 10
      },
      "required": true,
+     "default": null,
+     "repeated": false
+    },
+    {
+     "name": "slot_count",
+     "label": "対象スロット数（ロックしていないスロット数）",
+     "type": "integer",
+     "unit": "count",
+     "range": {
+      "min": 1,
+      "max": 10
+     },
+     "required": true,
+     "default": null,
+     "repeated": false
+    },
+    {
+     "name": "lock_count",
+     "label": "ロック（保護）するスロット数（任意、0〜9）",
+     "type": "integer",
+     "unit": "count",
+     "range": {
+      "min": 0,
+      "max": 9
+     },
+     "required": false,
      "default": null,
      "repeated": false
     }
    ],
    "outputs": [
     {
-     "name": "distribution",
-     "type": "record",
-     "unit": "probability",
-     "rounding": {
-      "mode": "unresolved",
-      "digits": null
-     }
-    },
-    {
-     "name": "reach_probability",
+     "name": "per_slot_probability",
+     "label": "1スロットあたりの出現確率",
      "type": "decimal",
      "unit": "probability",
      "rounding": {
-      "mode": "unresolved",
-      "digits": null
+      "mode": "half_up",
+      "digits": 6
+     }
+    },
+    {
+     "name": "any_slot_probability",
+     "label": "対象スロットのいずれかに出る確率",
+     "type": "decimal",
+     "unit": "probability",
+     "rounding": {
+      "mode": "half_up",
+      "digits": 6
+     }
+    },
+    {
+     "name": "expected_trials",
+     "label": "出るまでの期待試行回数",
+     "type": "decimal_or_infinity",
+     "unit": "trials",
+     "rounding": {
+      "mode": "half_up",
+      "digits": 2
+     }
+    },
+    {
+     "name": "hammers_per_trial",
+     "label": "1回あたりのエイラのハンマー個数",
+     "type": "integer",
+     "unit": "items",
+     "rounding": {
+      "mode": "half_up",
+      "digits": 0
+     }
+    },
+    {
+     "name": "seed_per_trial",
+     "label": "1回あたりのSEED",
+     "type": "integer",
+     "unit": "SEED",
+     "rounding": {
+      "mode": "half_up",
+      "digits": 0
+     }
+    },
+    {
+     "name": "expected_hammers",
+     "label": "期待ハンマー個数",
+     "type": "decimal_or_infinity",
+     "unit": "items",
+     "rounding": {
+      "mode": "half_up",
+      "digits": 2
+     }
+    },
+    {
+     "name": "expected_seed",
+     "label": "期待SEED",
+     "type": "decimal_or_infinity",
+     "unit": "SEED",
+     "rounding": {
+      "mode": "half_up",
+      "digits": 0
+     }
+    },
+    {
+     "name": "trials_variance",
+     "label": "試行回数の分散",
+     "type": "decimal",
+     "unit": "trials",
+     "rounding": {
+      "mode": "half_up",
+      "digits": 2
+     }
+    },
+    {
+     "name": "trials_stddev",
+     "label": "試行回数の標準偏差",
+     "type": "decimal",
+     "unit": "trials",
+     "rounding": {
+      "mode": "half_up",
+      "digits": 2
+     }
+    },
+    {
+     "name": "cost_variance",
+     "label": "SEED費用の分散",
+     "type": "decimal",
+     "unit": "SEED",
+     "rounding": {
+      "mode": "half_up",
+      "digits": 2
+     }
+    },
+    {
+     "name": "cost_stddev",
+     "label": "SEED費用の標準偏差",
+     "type": "decimal",
+     "unit": "SEED",
+     "rounding": {
+      "mode": "half_up",
+      "digits": 2
+     }
+    },
+    {
+     "name": "cost_for_50",
+     "label": "SEED費用（50%到達）",
+     "type": "integer",
+     "unit": "SEED",
+     "rounding": {
+      "mode": "half_up",
+      "digits": 0
+     }
+    },
+    {
+     "name": "cost_for_90",
+     "label": "SEED費用（90%到達）",
+     "type": "integer",
+     "unit": "SEED",
+     "rounding": {
+      "mode": "half_up",
+      "digits": 0
+     }
+    },
+    {
+     "name": "cost_for_99",
+     "label": "SEED費用（99%到達）",
+     "type": "integer",
+     "unit": "SEED",
+     "rounding": {
+      "mode": "half_up",
+      "digits": 0
+     }
+    },
+    {
+     "name": "trials_for_50",
+     "label": "50%到達に必要な試行回数",
+     "type": "integer",
+     "unit": "trials",
+     "rounding": {
+      "mode": "half_up",
+      "digits": 0
+     }
+    },
+    {
+     "name": "trials_for_90",
+     "label": "90%到達に必要な試行回数",
+     "type": "integer",
+     "unit": "trials",
+     "rounding": {
+      "mode": "half_up",
+      "digits": 0
+     }
+    },
+    {
+     "name": "trials_for_99",
+     "label": "99%到達に必要な試行回数",
+     "type": "integer",
+     "unit": "trials",
+     "rounding": {
+      "mode": "half_up",
+      "digits": 0
      }
     }
    ],
    "methods": [
     {
-     "type": "exclusive_draw",
+     "type": "declared_calculation",
      "parameter_refs": [],
      "formula_refs": [],
-     "bindings": {}
+     "bindings": {
+      "formula": "hammer_reroll",
+      "inputs": {
+       "target_kind": "input:target_kind",
+       "target_value": "input:target_value",
+       "slot_count": "input:slot_count",
+       "lock_count": "input:lock_count"
+      },
+      "outputs": [
+       "per_slot_probability",
+       "any_slot_probability",
+       "expected_trials",
+       "hammers_per_trial",
+       "seed_per_trial",
+       "expected_hammers",
+       "expected_seed"
+      ],
+      "table": {
+       "kinds": [
+        [
+         0,
+         [
+          [
+           1,
+           2,
+           "0.112"
+          ],
+          [
+           4,
+           5,
+           "0.05"
+          ],
+          [
+           6,
+           10,
+           "0.005"
+          ]
+         ]
+        ],
+        [
+         0,
+         [
+          [
+           1,
+           2,
+           "0.11"
+          ],
+          [
+           4,
+           5,
+           "0.05"
+          ],
+          [
+           6,
+           10,
+           "0.005"
+          ]
+         ]
+        ],
+        [
+         0,
+         [
+          [
+           1,
+           2,
+           "0.112"
+          ],
+          [
+           4,
+           5,
+           "0.05"
+          ],
+          [
+           6,
+           10,
+           "0.005"
+          ]
+         ]
+        ],
+        [
+         0,
+         [
+          [
+           1,
+           2,
+           "0.112"
+          ],
+          [
+           4,
+           5,
+           "0.05"
+          ],
+          [
+           6,
+           10,
+           "0.005"
+          ]
+         ]
+        ],
+        [
+         0,
+         [
+          [
+           1,
+           2,
+           "0.112"
+          ],
+          [
+           4,
+           5,
+           "0.05"
+          ],
+          [
+           6,
+           10,
+           "0.005"
+          ]
+         ]
+        ],
+        [
+         0,
+         [
+          [
+           1,
+           2,
+           "0.112"
+          ],
+          [
+           4,
+           5,
+           "0.05"
+          ],
+          [
+           6,
+           10,
+           "0.005"
+          ]
+         ]
+        ],
+        [
+         1,
+         [
+          [
+           1,
+           1,
+           "0.03"
+          ],
+          [
+           2,
+           2,
+           "0.02"
+          ],
+          [
+           3,
+           3,
+           "0.006"
+          ]
+         ]
+        ],
+        [
+         1,
+         [
+          [
+           1,
+           1,
+           "0.03"
+          ],
+          [
+           2,
+           2,
+           "0.02"
+          ],
+          [
+           3,
+           3,
+           "0.006"
+          ]
+         ]
+        ],
+        [
+         1,
+         [
+          [
+           1,
+           1,
+           "0.06"
+          ],
+          [
+           2,
+           2,
+           "0.05"
+          ],
+          [
+           3,
+           3,
+           "0.018"
+          ]
+         ]
+        ],
+        [
+         1,
+         [
+          [
+           1,
+           2,
+           "0.06"
+          ],
+          [
+           3,
+           4,
+           "0.05"
+          ],
+          [
+           5,
+           6,
+           "0.018"
+          ]
+         ]
+        ],
+        [
+         1,
+         [
+          [
+           1,
+           2,
+           "0.06"
+          ],
+          [
+           3,
+           4,
+           "0.05"
+          ],
+          [
+           5,
+           6,
+           "0.018"
+          ]
+         ]
+        ],
+        [
+         1,
+         [
+          [
+           1,
+           3,
+           "0.04"
+          ],
+          [
+           4,
+           6,
+           "0.03"
+          ],
+          [
+           7,
+           10,
+           "0.002"
+          ]
+         ]
+        ],
+        [
+         1,
+         [
+          [
+           1,
+           3,
+           "0.04"
+          ],
+          [
+           4,
+           6,
+           "0.03"
+          ],
+          [
+           7,
+           10,
+           "0.002"
+          ]
+         ]
+        ],
+        [
+         1,
+         [
+          [
+           1,
+           3,
+           "0.04"
+          ],
+          [
+           4,
+           6,
+           "0.03"
+          ],
+          [
+           7,
+           10,
+           "0.002"
+          ]
+         ]
+        ],
+        [
+         1,
+         [
+          [
+           1,
+           3,
+           "0.04"
+          ],
+          [
+           4,
+           6,
+           "0.03"
+          ],
+          [
+           7,
+           10,
+           "0.002"
+          ]
+         ]
+        ],
+        [
+         1,
+         [
+          [
+           1,
+           3,
+           "0.04"
+          ],
+          [
+           4,
+           6,
+           "0.03"
+          ],
+          [
+           7,
+           10,
+           "0.002"
+          ]
+         ]
+        ],
+        [
+         1,
+         [
+          [
+           1,
+           3,
+           "0.04"
+          ],
+          [
+           4,
+           6,
+           "0.03"
+          ],
+          [
+           7,
+           10,
+           "0.002"
+          ]
+         ]
+        ],
+        [
+         1,
+         [
+          [
+           1,
+           3,
+           "0.04"
+          ],
+          [
+           4,
+           6,
+           "0.03"
+          ],
+          [
+           7,
+           10,
+           "0.002"
+          ]
+         ]
+        ]
+       ]
+      },
+      "distribution_outputs": [
+       "trials_variance",
+       "trials_stddev",
+       "cost_variance",
+       "cost_stddev",
+       "cost_for_50",
+       "cost_for_90",
+       "cost_for_99",
+       "trials_for_50",
+       "trials_for_90",
+       "trials_for_99"
+      ]
+     }
     }
    ],
-   "prerequisites": [],
-   "status": "blocked",
-   "blocked_reasons": [
-    "値3の扱いと日本版同一性が未確認。"
+   "prerequisites": [
+    {
+     "id": "declared_definition",
+     "status": "required",
+     "description": "武器/盾とその他部位の能力値表はTale Wiki保存原文「装備システム/シエナのオーラ」に基づき、各表の合計は100%。帯内の値は等確率（韓国版で確認した仕様に基づく）。ロックしていない全スロットが設定確率で選び直され、種類も変わり得る。",
+     "condition": {
+      "type": "definition"
+     }
+    }
    ],
-   "confidence": null,
+   "status": "ready",
+   "blocked_reasons": [],
+   "confidence": "inferred",
    "assumption": false,
-   "scope": "韓国参考値を日本版の再抽選分布にしない。",
+   "scope": "狙う能力値（武器/盾6種・その他部位12種）と値を指定すると、1スロットあたりの出現確率、対象スロットのいずれかに出る確率、期待試行回数と費用を出す。ロックしていない全スロットが選び直されるため、種類も変わり得る。帯内の値は等確率とする。",
    "source": [
     {
-     "type": "external",
-     "ref": "https://talesdb.xyz/simulator/hammer/"
+     "type": "talewiki",
+     "ref": "装備システム/シエナのオーラ",
+     "path": "archive/originals/cab39397bec492c611acf87a.utf8.html",
+     "snapshot": "2026-11-04"
     }
    ],
-   "chat": "blocked",
+   "chat": "eligible_after_engine",
    "simulator_id": "hammer",
    "random_trials": {
-    "supported": true,
+    "supported": false,
     "limit_ref": null,
-    "status": "pending_engine"
+    "status": "not_applicable"
    },
-   "guidance": "simulator"
+   "guidance": "simulator",
+   "description": "狙う能力値と値が出る確率、期待試行回数と費用を出します。ロックしていないスロットはすべて選び直されます。"
   },
   {
    "id": "simulator:kit",
-   "name": "simulator:kit",
+   "name": "トゥートゥー箱",
    "registry_key": "simulator:kit",
    "entity_refs": [],
    "inputs": [
@@ -1673,7 +6294,8 @@
      },
      "required": true,
      "default": null,
-     "repeated": false
+     "repeated": false,
+     "label": "箱の種類"
     },
     {
      "name": "trial_count",
@@ -1685,7 +6307,8 @@
      },
      "required": true,
      "default": null,
-     "repeated": false
+     "repeated": false,
+     "label": "試行回数"
     }
    ],
    "outputs": [
@@ -1696,7 +6319,8 @@
      "rounding": {
       "mode": "unresolved",
       "digits": null
-     }
+     },
+     "label": "出現確率"
     },
     {
      "name": "cumulative_probability",
@@ -1705,7 +6329,8 @@
      "rounding": {
       "mode": "unresolved",
       "digits": null
-     }
+     },
+     "label": "累積成功確率"
     }
    ],
    "methods": [
@@ -1719,11 +6344,11 @@
    "prerequisites": [],
    "status": "blocked",
    "blocked_reasons": [
-    "日本版確率は未開示。韓国参考値は日本版回答の計算入力にしない。"
+    "後回し。今回の実装完了対象から外す。日本版確率は未開示であり、韓国参考値や未収集確率表を日本版確定値として補完しない。"
    ],
    "confidence": null,
    "assumption": false,
-   "scope": "韓国参考値しかない旨を伝えてシミュレータへ案内する対象。",
+   "scope": "シミュレータへ案内する対象。",
    "source": [
     {
      "type": "external",
@@ -1737,11 +6362,12 @@
     "limit_ref": null,
     "status": "pending_engine"
    },
-   "guidance": "korean_reference_notice"
+   "guidance": "korean_reference_notice",
+   "description": "トゥートゥー箱から狙うものが出る確率を出します。"
   },
   {
    "id": "term:cumulative-probability",
-   "name": "term:cumulative-probability",
+   "name": "累積確率の一般式",
    "registry_key": "term:cumulative-probability",
    "entity_refs": [],
    "inputs": [
@@ -1755,7 +6381,8 @@
      },
      "required": true,
      "default": null,
-     "repeated": false
+     "repeated": false,
+     "label": "成功確率（0〜1）"
     },
     {
      "name": "trial_count",
@@ -1766,6 +6393,33 @@
       "max": null
      },
      "required": true,
+     "default": null,
+     "repeated": false,
+     "label": "試行回数"
+    },
+    {
+     "name": "cost_per_trial",
+     "label": "1回費用（任意）",
+     "type": "integer",
+     "unit": "SEED",
+     "range": {
+      "min": 0,
+      "max": null
+     },
+     "required": false,
+     "default": null,
+     "repeated": false
+    },
+    {
+     "name": "budget",
+     "label": "予算（任意。1回費用と合わせて予算内到達確率を出す）",
+     "type": "integer",
+     "unit": "SEED",
+     "range": {
+      "min": 0,
+      "max": null
+     },
+     "required": false,
      "default": null,
      "repeated": false
     }
@@ -1778,7 +6432,8 @@
      "rounding": {
       "mode": "half_up",
       "digits": 6
-     }
+     },
+     "label": "累積成功確率"
     },
     {
      "name": "expected_trials",
@@ -1787,6 +6442,157 @@
      "rounding": {
       "mode": "half_up",
       "digits": 2
+     },
+     "label": "期待試行回数"
+    },
+    {
+     "name": "expected_successes",
+     "label": "期待成功回数",
+     "type": "decimal",
+     "unit": "count",
+     "rounding": {
+      "mode": "half_up",
+      "digits": 2
+     }
+    },
+    {
+     "name": "trials_for_50",
+     "label": "50%到達に必要な試行回数",
+     "type": "decimal_or_infinity",
+     "unit": "trials",
+     "rounding": {
+      "mode": "half_up",
+      "digits": 0
+     }
+    },
+    {
+     "name": "trials_for_90",
+     "label": "90%到達に必要な試行回数",
+     "type": "decimal_or_infinity",
+     "unit": "trials",
+     "rounding": {
+      "mode": "half_up",
+      "digits": 0
+     }
+    },
+    {
+     "name": "trials_for_99",
+     "label": "99%到達に必要な試行回数",
+     "type": "decimal_or_infinity",
+     "unit": "trials",
+     "rounding": {
+      "mode": "half_up",
+      "digits": 0
+     }
+    },
+    {
+     "name": "affordable_trials",
+     "label": "予算内で試せる回数",
+     "type": "integer",
+     "unit": "trials",
+     "rounding": {
+      "mode": "half_up",
+      "digits": 0
+     }
+    },
+    {
+     "name": "budget_cumulative_probability",
+     "label": "予算内で少なくとも1回成功する確率",
+     "type": "decimal",
+     "unit": "probability",
+     "rounding": {
+      "mode": "half_up",
+      "digits": 6
+     }
+    },
+    {
+     "name": "trials_variance",
+     "label": "試行回数の分散",
+     "type": "decimal",
+     "unit": "trials",
+     "rounding": {
+      "mode": "half_up",
+      "digits": 2
+     }
+    },
+    {
+     "name": "trials_stddev",
+     "label": "試行回数の標準偏差",
+     "type": "decimal",
+     "unit": "trials",
+     "rounding": {
+      "mode": "half_up",
+      "digits": 2
+     }
+    },
+    {
+     "name": "successes_variance",
+     "label": "成功回数の分散",
+     "type": "decimal",
+     "unit": "count",
+     "rounding": {
+      "mode": "half_up",
+      "digits": 2
+     }
+    },
+    {
+     "name": "successes_stddev",
+     "label": "成功回数の標準偏差",
+     "type": "decimal",
+     "unit": "count",
+     "rounding": {
+      "mode": "half_up",
+      "digits": 2
+     }
+    },
+    {
+     "name": "cost_variance",
+     "label": "費用の分散",
+     "type": "decimal",
+     "unit": "SEED",
+     "rounding": {
+      "mode": "half_up",
+      "digits": 2
+     }
+    },
+    {
+     "name": "cost_stddev",
+     "label": "費用の標準偏差",
+     "type": "decimal",
+     "unit": "SEED",
+     "rounding": {
+      "mode": "half_up",
+      "digits": 2
+     }
+    },
+    {
+     "name": "cost_for_50",
+     "label": "費用（50%到達）",
+     "type": "integer",
+     "unit": "SEED",
+     "rounding": {
+      "mode": "half_up",
+      "digits": 0
+     }
+    },
+    {
+     "name": "cost_for_90",
+     "label": "費用（90%到達）",
+     "type": "integer",
+     "unit": "SEED",
+     "rounding": {
+      "mode": "half_up",
+      "digits": 0
+     }
+    },
+    {
+     "name": "cost_for_99",
+     "label": "費用（99%到達）",
+     "type": "integer",
+     "unit": "SEED",
+     "rounding": {
+      "mode": "half_up",
+      "digits": 0
      }
     }
    ],
@@ -1798,7 +6604,28 @@
      "bindings": {
       "probability": "input:probability",
       "trials": "input:trial_count",
-      "output": "cumulative_probability"
+      "output": "cumulative_probability",
+      "extra_outputs": [
+       "expected_successes",
+       "trials_for_50",
+       "trials_for_90",
+       "trials_for_99",
+       "affordable_trials",
+       "budget_cumulative_probability"
+      ],
+      "cost_per_trial": "input:cost_per_trial",
+      "budget": "input:budget",
+      "distribution_outputs": [
+       "trials_variance",
+       "trials_stddev",
+       "successes_variance",
+       "successes_stddev",
+       "cost_variance",
+       "cost_stddev",
+       "cost_for_50",
+       "cost_for_90",
+       "cost_for_99"
+      ]
      }
     },
     {
@@ -1827,7 +6654,7 @@
    "blocked_reasons": [],
    "confidence": "confirmed",
    "assumption": false,
-   "scope": "独立かつ一定確率を入力する一般式のみ。n=0は累積確率0、p=0は期待回数が無限大。全利用者集計を取り込まない。",
+   "scope": "独立かつ一定確率を入力する一般式。累積確率・期待成功回数・期待試行回数と、50/90/99%到達に必要な試行回数を出す。1回費用と予算を与えると予算内で試せる回数と到達確率も出す。成功後に確率が変わる場合には使えない。",
    "source": [
     {
      "type": "existing",
@@ -1837,11 +6664,12 @@
    "chat": "eligible_after_engine",
    "simulator_id": null,
    "random_trials": {
-    "supported": false,
-    "limit_ref": null,
-    "status": "not_applicable"
+    "supported": true,
+    "limit_ref": "chat_random_trial_limit",
+    "status": "available"
    },
-   "guidance": "simulator"
+   "guidance": "simulator",
+   "description": "一定の成功確率から累積成功確率と期待試行回数を出します。成功後に確率が変わる場合には使えません。"
   }
  ]
 }

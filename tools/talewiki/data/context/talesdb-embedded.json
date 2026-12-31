@@ -1,15 +1,4 @@
 {
- "apply_encrypt_probability": {
-  "SOURCE": {
-   "name": "インクリプト最適化計算機（테일즈DB）",
-   "type": "external",
-   "url": "https://talesdb.xyz/calculator/encrypt/",
-   "observedAt": "2026-12-21",
-   "note": "韓国版ファンサイト。確率仕様はPixelWatch判断（2026-12-21）で日本版と同一として扱う。費用プリセットはウォン建てのため日本版費用として採用しない。"
-  },
-  "SECTION": "<!-- encrypt-probability:start --><h2>ビアヌ／エタインクリの成功確率と期待費用</h2><div class=\"card\">\n<p>ビアヌのインクリとエタインクリは、現在のインクリ段階が上がるほど成功確率が下がります。0段階の成功確率は0.070%で、1段階ごとに0.005パーセントポイント低下します。20%割引の適用有無で1回あたり費用が変わります。</p>\n<p>成功確率 p（%）＝ 0.070 − 0.005 × 現在のインクリ段階</p>\n<table class=\"cond\"><tr><th>現在のインクリ段階</th><th>成功確率</th><th>期待試行回数（1÷成功確率）</th></tr><tr><td>0</td><td>0.070%</td><td>約1,429回</td></tr><tr><td>1</td><td>0.065%</td><td>約1,538回</td></tr><tr><td>2</td><td>0.060%</td><td>約1,667回</td></tr><tr><td>3</td><td>0.055%</td><td>約1,818回</td></tr><tr><td>4</td><td>0.050%</td><td>約2,000回</td></tr><tr><td>5</td><td>0.045%</td><td>約2,222回</td></tr><tr><td>6</td><td>0.040%</td><td>約2,500回</td></tr><tr><td>7</td><td>0.035%</td><td>約2,857回</td></tr><tr><td>8</td><td>0.030%</td><td>約3,333回</td></tr><tr><td>9</td><td>0.025%</td><td>約4,000回</td></tr><tr><td>10</td><td>0.020%</td><td>約5,000回</td></tr><tr><td>11</td><td>0.015%</td><td>約6,667回</td></tr><tr><td>12</td><td>0.010%</td><td>約10,000回</td></tr><tr><td>13</td><td>0.005%</td><td>約20,000回</td></tr></table>\n<p>期待費用は、期待試行回数 × 1回あたり費用で概算できます。1回あたり費用は装備の種類・レベルと割引の有無で変わるため、日本版の実費用を入れて計算してください。注文書（数値12・14・15・16）を使う場合は、注文書価格と、注文書で到達した段階から先の期待費用の合計と比較し、安い組み合わせを選ぶのが最適化の考え方です。</p>\n<p class=\"src\">出典：<a href=\"https://talesdb.xyz/calculator/encrypt/\">インクリプト最適化計算機</a>（2026-12-21観測）</p>\n</div><!-- encrypt-probability:end -->",
-  "FORMULA_SECTION": "<!-- encrypt-probability:start --><h2>インクリ成功確率</h2><div class=\"card\">\n<p>ビアヌのインクリとエタインクリの成功確率 p（%）＝ 0.070 − 0.005 × 現在のインクリ段階。期待試行回数は 1÷(p÷100) 回、期待費用は期待試行回数 × 1回あたり費用で概算できます。段階別の表と注文書との比較は<a href=\"../system/system-e6e28b7552-view.html\">インクリ</a>を参照してください。</p>\n<p class=\"src\">出典：<a href=\"https://talesdb.xyz/calculator/encrypt/\">インクリプト最適化計算機</a>（2026-12-21観測）</p>\n</div><!-- encrypt-probability:end -->"
- },
  "apply_talesdb_context": {
   "SECTIONS": {
    "system-8d4613a0b6": "<!-- talesdb:start --><h2>付加オプションの確率の見方</h2><div class=\"card\">\n<p>付加オプションは、部位ごとに付くオプションの種類が決まり、等級によって数値の範囲（最小〜最大）と出現確率が変わります。同じオプションでも等級が上がるほど高い数値が出やすくなりますが、その分出現確率は下がります。範囲内の数値は均等に登場するため、狙う数値以上が出る確率は「そのオプション自体の出現確率 × 範囲内で狙い以上になる割合」で見積もれます。</p>\n<p>オプションを変える場合は、部位・等級・最小/最大・出現確率をセットで見て、期待試行回数（1÷出現確率）と費用を比較するのが判断の基準になります。</p>\n<p class=\"src\">出典：<a href=\"https://talesdb.xyz/equipment/bonus/\">付加オプション一覧</a>（2026-12-21観測）</p>\n</div><!-- talesdb:end -->",

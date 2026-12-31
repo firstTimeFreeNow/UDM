@@ -1,0 +1,1066 @@
+{
+ "generatedAt": "2026-12-25",
+ "source": "Tale Wiki「計算式まとめ」分類表と日本版Wiki・公式告知・クロール保存原文（2026-12-25確認）。表外バフは公式の重複可記述と現行性で割り当て、根拠のないものは含めない。能力値バフ（combat）は公式バフカテゴリーとTale Wiki「ステータス」による。",
+ "experience": {
+  "category": "A",
+  "composition": "multiplier = 1 + sum(add_percent)/100; same block mutually exclusive",
+  "blocks": [
+   {
+    "block": "E1",
+    "buffs": [
+     {
+      "name": "修練の石（各時間帯）",
+      "add_percent": 50
+     },
+     {
+      "name": "修練の石（覚醒）",
+      "add_percent": 50
+     }
+    ]
+   },
+   {
+    "block": "E2",
+    "buffs": [
+     {
+      "name": "ハゼのブローチ",
+      "add_percent": 100
+     }
+    ]
+   },
+   {
+    "block": "E3",
+    "buffs": [
+     {
+      "name": "修練の仙薬",
+      "add_percent": 300
+     }
+    ]
+   },
+   {
+    "block": "E4",
+    "buffs": [
+     {
+      "name": "最上級エオスの雫",
+      "add_percent": 500
+     }
+    ]
+   },
+   {
+    "block": "E5",
+    "buffs": [
+     {
+      "name": "伝説の焼き芋",
+      "add_percent": 1000
+     }
+    ]
+   },
+   {
+    "block": "E6",
+    "buffs": [
+     {
+      "name": "修練の結晶（課金）",
+      "add_percent": 50
+     },
+     {
+      "name": "修練の結晶（イベント）",
+      "add_percent": 100
+     },
+     {
+      "name": "エオスの雫",
+      "add_percent": 100
+     },
+     {
+      "name": "初級師匠の紋章",
+      "add_percent": 10
+     },
+     {
+      "name": "中級師匠の紋章",
+      "add_percent": 20
+     },
+     {
+      "name": "上級師匠の紋章",
+      "add_percent": 40
+     },
+     {
+      "name": "高級師匠の紋章",
+      "add_percent": 80
+     },
+     {
+      "name": "クラブ商店バフType E-1",
+      "add_percent": 150
+     },
+     {
+      "name": "クラブ商店バフType E-2",
+      "add_percent": 200
+     },
+     {
+      "name": "ユキダルマン族の特製ポーション",
+      "add_percent": 100
+     }
+    ]
+   },
+   {
+    "block": "E7",
+    "buffs": [
+     {
+      "name": "イルミネーション祭りのドリンク",
+      "add_percent": 15
+     }
+    ]
+   },
+   {
+    "block": "E8",
+    "buffs": [
+     {
+      "name": "(激)修練の結晶",
+      "add_percent": 200
+     }
+    ]
+   },
+   {
+    "block": "E9",
+    "buffs": [
+     {
+      "name": "モンスターハンターの協力承諾書",
+      "add_percent": 50
+     }
+    ]
+   },
+   {
+    "block": "E10",
+    "buffs": [
+     {
+      "name": "修練の石焼き芋（使用者）",
+      "add_percent": 1900
+     },
+     {
+      "name": "修練の石焼き芋（PT）",
+      "add_percent": 1000
+     },
+     {
+      "name": "お祭りの焼き芋（使用者）",
+      "add_percent": 900
+     },
+     {
+      "name": "お祭りの焼き芋（PT）",
+      "add_percent": 400
+     },
+     {
+      "name": "熟成された石焼き芋",
+      "add_percent": 900
+     },
+     {
+      "name": "経験の心臓",
+      "add_percent": 400
+     }
+    ]
+   },
+   {
+    "block": "E11",
+    "buffs": [
+     {
+      "name": "イザベルの秘法（経験値）",
+      "add_percent": 100
+     }
+    ]
+   },
+   {
+    "block": "E12",
+    "buffs": [
+     {
+      "name": "イザベルの特選秘薬（経験値）",
+      "add_percent": 500
+     }
+    ]
+   },
+   {
+    "block": "E13",
+    "buffs": [
+     {
+      "name": "たいへんよくできましたッピ（20個消費）",
+      "add_percent": 100
+     },
+     {
+      "name": "たいへんよくできましたッピ（50個消費）",
+      "add_percent": 150
+     },
+     {
+      "name": "挑戦課題完了スタンプ（500個消費）",
+      "add_percent": 400
+     }
+    ]
+   },
+   {
+    "block": "E14",
+    "buffs": [
+     {
+      "name": "マーゲイの手袋",
+      "add_percent": 75
+     }
+    ]
+   },
+   {
+    "block": "E15",
+    "buffs": [
+     {
+      "name": "イリエワニのぶーつ",
+      "add_percent": 75
+     }
+    ]
+   },
+   {
+    "block": "E16",
+    "buffs": [
+     {
+      "name": "アライグマといっしょ",
+      "add_percent": 15
+     },
+     {
+      "name": "キタキツネ&ギンギツネといっしょ",
+      "add_percent": 15
+     },
+     {
+      "name": "フェネックといっしょ",
+      "add_percent": 25
+     }
+    ]
+   },
+   {
+    "block": "E17",
+    "buffs": [
+     {
+      "name": "探検ポイント（25P消費）",
+      "add_percent": 100
+     },
+     {
+      "name": "探検ポイント（50P消費）",
+      "add_percent": 100
+     },
+     {
+      "name": "探検ポイント（30P消費・1分）",
+      "add_percent": 1000
+     }
+    ]
+   },
+   {
+    "block": "E18",
+    "buffs": [
+     {
+      "name": "経験値1.5倍（兜ランダムオプション）",
+      "add_percent": 50
+     }
+    ]
+   },
+   {
+    "block": "E20",
+    "buffs": [
+     {
+      "name": "デモニック（ジョシュア）",
+      "add_percent": 50
+     }
+    ]
+   },
+   {
+    "block": "E21",
+    "buffs": [
+     {
+      "name": "中央軍営",
+      "add_percent": 10
+     }
+    ]
+   },
+   {
+    "block": "E19",
+    "buffs": [
+     {
+      "name": "経験値増加（カードスキル・最大）",
+      "add_percent": 9
+     }
+    ]
+   },
+   {
+    "block": "E22",
+    "buffs": [
+     {
+      "name": "シオカンヘイムコアセット効果（3セット・進化無し）",
+      "add_percent": 3
+     },
+     {
+      "name": "シオカンヘイムコアセット効果（6セット・4進化）",
+      "add_percent": 100
+     }
+    ]
+   },
+   {
+    "block": "E23",
+    "buffs": [
+     {
+      "name": "研究（設計者の研究室・永続バフB・最大）",
+      "add_percent": 100
+     }
+    ]
+   },
+   {
+    "block": "E24",
+    "buffs": [
+     {
+      "name": "リンクステータス「経験値獲得量増加」（最大）",
+      "add_percent": 150
+     }
+    ]
+   },
+   {
+    "block": "E25",
+    "buffs": [
+     {
+      "name": "宝ケロバフ",
+      "add_percent": 400
+     }
+    ]
+   },
+   {
+    "block": "E26",
+    "buffs": [
+     {
+      "name": "プチ修練の石焼き芋",
+      "add_percent": 400
+     }
+    ]
+   },
+   {
+    "block": "E27",
+    "buffs": [
+     {
+      "name": "ルーンクリスタル（テイルズパス）",
+      "add_percent": 100
+     }
+    ]
+   },
+   {
+    "block": "E28",
+    "buffs": [
+     {
+      "name": "クラブSエフェクト（経験値）",
+      "add_percent": 100
+     }
+    ]
+   },
+   {
+    "block": "E29",
+    "buffs": [
+     {
+      "name": "ゼリッピの結晶（経験）",
+      "add_percent": 100
+     }
+    ]
+   },
+   {
+    "block": "E30",
+    "buffs": [
+     {
+      "name": "名誉の証（さざ波）",
+      "add_percent": 50
+     },
+     {
+      "name": "名誉の証（超加速）",
+      "add_percent": 150
+     },
+     {
+      "name": "バーニングラッシュマスター",
+      "add_percent": 30
+     }
+    ]
+   }
+  ]
+ },
+ "rare": {
+  "category": "A",
+  "composition": "multiplier = 1 + sum(add_percent)/100; same block mutually exclusive",
+  "blocks": [
+   {
+    "block": "R1",
+    "buffs": [
+     {
+      "name": "幸運の紋章",
+      "add_percent": 100
+     }
+    ]
+   },
+   {
+    "block": "R2",
+    "buffs": [
+     {
+      "name": "ハゼのブローチ",
+      "add_percent": 30
+     }
+    ]
+   },
+   {
+    "block": "R3",
+    "buffs": [
+     {
+      "name": "熟成された焼き芋",
+      "add_percent": 500
+     }
+    ]
+   },
+   {
+    "block": "R4",
+    "buffs": [
+     {
+      "name": "幸運の心臓",
+      "add_percent": 250
+     }
+    ]
+   },
+   {
+    "block": "R5",
+    "buffs": [
+     {
+      "name": "モンスターハンターのルーペ",
+      "add_percent": 100
+     }
+    ]
+   },
+   {
+    "block": "R6",
+    "buffs": [
+     {
+      "name": "イザベルの秘法（幸運）",
+      "add_percent": 50
+     }
+    ]
+   },
+   {
+    "block": "R7",
+    "buffs": [
+     {
+      "name": "イザベルの特選秘薬（幸運）",
+      "add_percent": 250
+     }
+    ]
+   },
+   {
+    "block": "R8",
+    "buffs": [
+     {
+      "name": "初級師匠の紋章",
+      "add_percent": 10
+     },
+     {
+      "name": "中級師匠の紋章",
+      "add_percent": 20
+     },
+     {
+      "name": "上級師匠の紋章",
+      "add_percent": 40
+     },
+     {
+      "name": "高級師匠の紋章",
+      "add_percent": 80
+     },
+     {
+      "name": "クラブ商店バフType R-1",
+      "add_percent": 150
+     },
+     {
+      "name": "クラブ商店バフType R-2",
+      "add_percent": 200
+     }
+    ]
+   },
+   {
+    "block": "R9",
+    "buffs": [
+     {
+      "name": "たいへんよくできましたッピ（20個消費）",
+      "add_percent": 100
+     },
+     {
+      "name": "たいへんよくできましたッピ（50個消費）",
+      "add_percent": 150
+     },
+     {
+      "name": "挑戦課題完了スタンプ（500個消費）",
+      "add_percent": 400
+     }
+    ]
+   },
+   {
+    "block": "R10",
+    "buffs": [
+     {
+      "name": "キタキツネ&ギンギツネといっしょ",
+      "add_percent": 15
+     },
+     {
+      "name": "ツチノコといっしょ",
+      "add_percent": 30
+     }
+    ]
+   },
+   {
+    "block": "R11",
+    "buffs": [
+     {
+      "name": "復元する者",
+      "add_percent": 50
+     },
+     {
+      "name": "備える者",
+      "add_percent": 50
+     },
+     {
+      "name": "維持する者",
+      "add_percent": 50
+     },
+     {
+      "name": "ルーンの絆",
+      "add_percent": 50
+     },
+     {
+      "name": "ルーンの絆Ⅱ",
+      "add_percent": 50
+     },
+     {
+      "name": "ルーンの絆Ⅲ",
+      "add_percent": 50
+     },
+     {
+      "name": "ルーンの絆Ⅳ",
+      "add_percent": 80
+     },
+     {
+      "name": "ルーンの絆Ⅴ",
+      "add_percent": 100
+     }
+    ]
+   },
+   {
+    "block": "R12",
+    "buffs": [
+     {
+      "name": "探検ポイント（25P消費）",
+      "add_percent": 100
+     },
+     {
+      "name": "探検ポイント（50P消費）",
+      "add_percent": 100
+     }
+    ]
+   },
+   {
+    "block": "R13",
+    "buffs": [
+     {
+      "name": "アバンドンロード争奪戦報酬クラブエフェクト",
+      "add_percent": 100
+     }
+    ]
+   },
+   {
+    "block": "R14",
+    "buffs": [
+     {
+      "name": "レアドロップ率1.5倍（兜ランダムオプション）",
+      "add_percent": 50
+     }
+    ]
+   },
+   {
+    "block": "R17",
+    "buffs": [
+     {
+      "name": "ﾃｲﾙｽﾞｳｨｰﾊﾞｰのｴﾈﾙｷﾞｰ",
+      "add_percent": 50
+     }
+    ]
+   },
+   {
+    "block": "R15",
+    "buffs": [
+     {
+      "name": "発掘のルーン（最大）",
+      "add_percent": 40
+     }
+    ]
+   },
+   {
+    "block": "R16",
+    "buffs": [
+     {
+      "name": "女神の微笑（カードスキル・最大）",
+      "add_percent": 20
+     }
+    ]
+   },
+   {
+    "block": "R18",
+    "buffs": [
+     {
+      "name": "幸運のお守り",
+      "add_percent": 30
+     }
+    ]
+   },
+   {
+    "block": "R19",
+    "buffs": [
+     {
+      "name": "(激)幸運の紋章",
+      "add_percent": 200
+     }
+    ]
+   },
+   {
+    "block": "R20",
+    "buffs": [
+     {
+      "name": "[新学期]ネニャフルのお守り",
+      "add_percent": 100
+     }
+    ]
+   },
+   {
+    "block": "R21",
+    "buffs": [
+     {
+      "name": "幸運のいちご",
+      "add_percent": 400
+     }
+    ]
+   },
+   {
+    "block": "R22",
+    "buffs": [
+     {
+      "name": "クラブSエフェクト（レア）",
+      "add_percent": 30
+     }
+    ]
+   },
+   {
+    "block": "R23",
+    "buffs": [
+     {
+      "name": "フラワーゼリッピの結晶（レアドロップ）",
+      "add_percent": 100
+     }
+    ]
+   }
+  ]
+ },
+ "combat": {
+  "composition": "category sums capped at cap_percent; attack categories add into X, final_damage multiplies separately as L; same exclusive_group letters mutually exclusive",
+  "source": "公式「バフカテゴリーについて」（2026-11-18更新）のグループ・カテゴリー限度と、Tale Wiki「ステータス」の能力値増加/減少カテゴリー・ダメージ増加/減少カテゴリー（2026-12-25確認）。数値が範囲・可変のもの、分類不明のものは含めない。公式表のうち系列攻撃力73%、ダメージ減少（基本発動15%／スキル30%／敵40%）、ダメージ耐性62%、ダメージ緩和40%、攻撃ダメージ グループ限度290%・被ダメージ グループ限度（吸収70%・減少80%）は、所属バフの個別数値が無いため未接続（2026-12-29確認）。",
+  "categories": [
+   {
+    "category": "attack_isabel",
+    "label": "攻撃ダメージ（イザベル）",
+    "cap_percent": 50,
+    "buffs": [
+     {
+      "name": "ユキダルマン族の特製ポーション（攻撃ダメージ）",
+      "add_percent": 20,
+      "exclusive_group": "AB"
+     },
+     {
+      "name": "イルミネーション祭りのドリンク（攻撃ダメージ）",
+      "add_percent": 10,
+      "exclusive_group": "A"
+     },
+     {
+      "name": "バフ濃縮液（攻撃ダメージ）",
+      "add_percent": 10,
+      "exclusive_group": "A"
+     },
+     {
+      "name": "月光のポーション",
+      "add_percent": 10,
+      "exclusive_group": "B"
+     },
+     {
+      "name": "怪力のポーション",
+      "add_percent": 10,
+      "exclusive_group": "B"
+     },
+     {
+      "name": "イザベルの秘法（ダメージ）",
+      "add_percent": 10,
+      "exclusive_group": "C"
+     },
+     {
+      "name": "桜枝のヒトカタ（攻撃ダメージ）",
+      "add_percent": 10,
+      "exclusive_group": "CE"
+     },
+     {
+      "name": "イザベルの特選秘薬（ダメージ）",
+      "add_percent": 10,
+      "exclusive_group": "D"
+     },
+     {
+      "name": "＜シルバーソード＞のクリームシチュー",
+      "add_percent": 20,
+      "exclusive_group": "D"
+     },
+     {
+      "name": "朧塚商店街のクリームパン",
+      "add_percent": 10,
+      "exclusive_group": "BCD"
+     },
+     {
+      "name": "おいしいフェスティバル料理（攻撃ダメージ）",
+      "add_percent": 20,
+      "exclusive_group": "E"
+     }
+    ]
+   },
+   {
+    "category": "attack_general",
+    "label": "攻撃ダメージ（一般）",
+    "cap_percent": 30,
+    "buffs": [
+     {
+      "name": "覚醒の秘薬",
+      "add_percent": 5,
+      "exclusive_group": "k"
+     },
+     {
+      "name": "改・覚醒の秘薬",
+      "add_percent": 5,
+      "exclusive_group": "k"
+     },
+     {
+      "name": "クラブ商店バフTypeP",
+      "add_percent": 5
+     },
+     {
+      "name": "怪力のハム",
+      "add_percent": 10
+     },
+     {
+      "name": "双子のお団子（攻撃ダメージ）",
+      "add_percent": 10
+     },
+     {
+      "name": "テイルズウィーバーのエネルギー（攻撃ダメージ）",
+      "add_percent": 5
+     },
+     {
+      "name": "攻撃力増加（Cランク）",
+      "add_percent": 5
+     },
+     {
+      "name": "スペシャル出席チェックバフ（攻撃ダメージ）",
+      "add_percent": 10
+     },
+     {
+      "name": "定着支援バフ（デイリーバーニング・攻撃ダメージ）",
+      "add_percent": 10
+     },
+     {
+      "name": "攻撃力+5%（1時間）",
+      "add_percent": 5,
+      "exclusive_group": "s"
+     },
+     {
+      "name": "攻撃力+5%（10時間）",
+      "add_percent": 5,
+      "exclusive_group": "s"
+     }
+    ]
+   },
+   {
+    "category": "attack_base",
+    "label": "攻撃ダメージ（基本発動）",
+    "cap_percent": 80,
+    "buffs": [
+     {
+      "name": "フィーバー（攻撃ダメージ）",
+      "add_percent": 10
+     }
+    ]
+   },
+   {
+    "category": "attack_skill",
+    "label": "攻撃ダメージ（スキル）",
+    "cap_percent": 65,
+    "buffs": [
+     {
+      "name": "勉強用チンキ剤",
+      "add_percent": 10
+     },
+     {
+      "name": "赤い目の名薬",
+      "add_percent": 20
+     },
+     {
+      "name": "アップライジング（攻撃ダメージ）",
+      "add_percent": 10
+     },
+     {
+      "name": "トランススピリット",
+      "add_percent": 10
+     },
+     {
+      "name": "光の歌（攻撃）",
+      "add_percent": 10
+     },
+     {
+      "name": "カース・ペンジュラム（攻撃ダメージ）",
+      "add_percent": 15
+     },
+     {
+      "name": "エンカレッジ（攻撃ダメージ）",
+      "add_percent": 3
+     },
+     {
+      "name": "ハーモニックスピリット",
+      "add_percent": 7
+     },
+     {
+      "name": "アルトリスティックスピリット（自身）",
+      "add_percent": 7
+     },
+     {
+      "name": "アルトリスティックスピリット（PT）",
+      "add_percent": 5
+     },
+     {
+      "name": "攻撃の熱気（PT）",
+      "add_percent": 5
+     },
+     {
+      "name": "鉄壁（PT・攻撃ダメージ）",
+      "add_percent": 5
+     },
+     {
+      "name": "ノン・ルトゥール（攻撃ダメージ）",
+      "add_percent": 4
+     },
+     {
+      "name": "ファイヤーオーラ",
+      "add_percent": 5
+     }
+    ]
+   },
+   {
+    "category": "attack_special",
+    "label": "攻撃ダメージ（特殊）",
+    "cap_percent": 65,
+    "buffs": [
+     {
+      "name": "エフェクト（装着時攻撃力+3%）",
+      "add_percent": 3
+     }
+    ]
+   },
+   {
+    "category": "attack_jp",
+    "label": "攻撃ダメージ（日本独自）",
+    "cap_percent": 30,
+    "buffs": [
+     {
+      "name": "略奪パン",
+      "add_percent": 20
+     },
+     {
+      "name": "茹でミミック",
+      "add_percent": 10
+     },
+     {
+      "name": "武器（装着時与ダメージ+3%）",
+      "add_percent": 3
+     }
+    ]
+   },
+   {
+    "category": "final_damage",
+    "label": "最終ダメージ",
+    "cap_percent": 45,
+    "buffs": [
+     {
+      "name": "古代レリックの聖域ミニゲームバフ",
+      "add_percent": 15
+     },
+     {
+      "name": "守護者のためのポーション（最終ダメージ）",
+      "add_percent": 10
+     },
+     {
+      "name": "クラブSエフェクト（攻撃力+5%）",
+      "add_percent": 5
+     }
+    ]
+   },
+   {
+    "category": "stat_ratio",
+    "label": "能力値割合増加（素ステータスに対する割合）",
+    "cap_percent": null,
+    "buffs": [
+     {
+      "name": "ユキダルマン族の特製ポーション（能力値）",
+      "add_percent": 30,
+      "exclusive_group": "ab"
+     },
+     {
+      "name": "イルミネーション祭りのドリンク（能力値）",
+      "add_percent": 30,
+      "exclusive_group": "ab"
+     },
+     {
+      "name": "充填の秘薬",
+      "add_percent": 20,
+      "exclusive_group": "a"
+     },
+     {
+      "name": "バフ濃縮液（能力値）",
+      "add_percent": 10,
+      "exclusive_group": "b"
+     },
+     {
+      "name": "イソレットの成長支援ポーション（能力値）",
+      "add_percent": 50,
+      "exclusive_group": "ab"
+     },
+     {
+      "name": "ノクターンの成長支援ポーション（能力値）",
+      "add_percent": 50,
+      "exclusive_group": "ab"
+     },
+     {
+      "name": "アナイスの成長支援ポーション（能力値）",
+      "add_percent": 50,
+      "exclusive_group": "ab"
+     },
+     {
+      "name": "守護者のためのポーション（能力値）",
+      "add_percent": 10
+     },
+     {
+      "name": "イザベルの特選秘薬（割合能力値）",
+      "add_percent": 50
+     },
+     {
+      "name": "イベントバフ（能力値）",
+      "add_percent": 10
+     }
+    ]
+   },
+   {
+    "category": "stat_fixed",
+    "label": "能力値固定値増加",
+    "cap_percent": null,
+    "buffs": [
+     {
+      "name": "祝福のポーション",
+      "add_percent": 20,
+      "exclusive_group": "f"
+     },
+     {
+      "name": "イザベルの秘法（固定能力値）",
+      "add_percent": 20,
+      "exclusive_group": "f"
+     },
+     {
+      "name": "イザベルの特選秘薬（固定能力値）",
+      "add_percent": 100
+     },
+     {
+      "name": "フィーバー（能力値）",
+      "add_percent": 30
+     },
+     {
+      "name": "ウガンポの葉っぱ",
+      "add_percent": 50
+     }
+    ]
+   },
+   {
+    "category": "damage_reduction_elixir",
+    "label": "被ダメージ減少（秘薬）",
+    "cap_percent": 20,
+    "buffs": [
+     {
+      "name": "保護の秘薬",
+      "add_percent": 10
+     }
+    ]
+   },
+   {
+    "category": "damage_reduction_general",
+    "label": "被ダメージ減少（一般）",
+    "cap_percent": 15,
+    "buffs": [
+     {
+      "name": "スペシャル出席チェックバフ（被ダメージ減少）",
+      "add_percent": 10
+     },
+     {
+      "name": "定着支援バフ（デイリーバーニング・被ダメージ減少）",
+      "add_percent": 10
+     },
+     {
+      "name": "双子のお団子（被ダメージ減少）",
+      "add_percent": 10
+     },
+     {
+      "name": "防御力+5%（1時間）",
+      "add_percent": 5,
+      "exclusive_group": "s"
+     },
+     {
+      "name": "防御力+5%（10時間）",
+      "add_percent": 5,
+      "exclusive_group": "s"
+     }
+    ]
+   },
+   {
+    "category": "damage_absorption",
+    "label": "物理/魔法ダメージ吸収",
+    "cap_percent": 70,
+    "buffs": [
+     {
+      "name": "テイルズウィーバーのエネルギー（ダメージ吸収）",
+      "add_percent": 70
+     },
+     {
+      "name": "カリル家のバフスクロール（ダメージ吸収）",
+      "add_percent": 70
+     },
+     {
+      "name": "イソレットの成長支援ポーション（ダメージ吸収）",
+      "add_percent": 70
+     },
+     {
+      "name": "ノクターンの成長支援ポーション（ダメージ吸収）",
+      "add_percent": 70
+     },
+     {
+      "name": "アナイスの成長支援ポーション（ダメージ吸収）",
+      "add_percent": 70
+     }
+    ]
+   }
+  ]
+ },
+ "unresolved": [
+  {
+   "item": "研究（設計者の研究室）のレア側数値",
+   "reason": "Tale Wiki「計算式まとめ」はレアドロップ倍率Aに研究を+x%とだけ書き、最大値が未記載。経験値側は最大+100%で登録済みだが、レア側を同値と推測しない。公式告知も研究バフの数値表を公表していない。2026-12-29に韓国版公式2025-11-27告知（設計者の研究室実装）も確認したが研究リストの数値表は公表されていない。保存原文「設計者の研究室」でもレアドロップ率増加は1段階当たり?表記である。",
+   "confirmation": "ゲーム内の設計者の研究室で研究リストのレア系バフ最大段階の数値表示を確認する。"
+  },
+  {
+   "item": "[新学期]エオスの雫",
+   "reason": "公式イベント告知は「30分間、モンスターを倒した時の獲得経験値が増加する。修練の結晶、エオスの雫と重複不可」とだけ書き、増加率を明記していない。重複不可の相手から分類ブロックは推定できるが、数値をエオスの雫（+100%）と同値と推測しない。1日期限のイベントアイテムで現行入手経路もない。分類ブロックはE6で確定（公式の重複不可相手である修練の結晶・エオスの雫がE6所属、2026-12-29確認）。未確定は増加率のみ。2026-12-29に日本版公式「新学期イベント開始」告知を再確認したが増加率の明記はない。",
+   "confirmation": "アイテムを所持している場合にゲーム内のアイテム説明で増加率を確認する。入手経路がない間は倍率直接入力とする。"
+  },
+  {
+   "item": "リノベーション成長支援ポーション",
+   "reason": "実体はキャラクター別3種（イソレット/ノクターンの成長支援ポーション、アナイスの成長支援ポーション）で、公式告知は「様々なバフ効果が適用される」とだけ書き、経験値・レアの増加率そのものの記述が確認できない。能力値+50%・ダメージ吸収70%はcombatに登録済みで、未確定は経験値・レア増加率のみ（2026-12-29確認）。2026-12-29に日本版公式2021-07-28リノベーション記念イベント告知を再確認したが、同時使用不可リスト（バフ濃縮液・エオスの雫等）のみで経験値・レア増加率の明記はない。",
+   "confirmation": "ゲーム内のアイテム説明で効果数値を確認する。"
+  }
+ ]
+}

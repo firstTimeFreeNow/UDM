@@ -19,11 +19,13 @@ import type {
   BffRelated,
   BffSearchResponse,
   BffSection,
+  BffSimulatorGuidance,
   BffSource,
   BffUsage,
   BffViewResponse,
 } from "./types.ts";
-import { displayTitle } from "./types.ts";
+import { displayTitle, simulatorHref } from "./types.ts";
+import { imagePathOf } from "../image.ts";
 
 /**
  * BFFオリジンの検証。既存クライアント（lib/udm-api）と同じ条件:
@@ -62,17 +64,16 @@ const ERROR_MESSAGES: Record<string, string> = {
   RATE_LIMITED: "短時間に質問が集中しています。少し待ってからもう一度お試しください。",
   DAILY_LIMIT_EXCEEDED: "今日の質問回数の上限に達しました。明日またお試しください。",
   GLOBAL_LIMIT_EXCEEDED: "現在、質問が集中しているため受け付けを止めています。時間をおいてお試しください。",
-  QUESTION_DISABLED: "質問機能は現在停止中です。検索と閲覧はそのまま使えます。",
+  QUESTION_DISABLED: "質問機能は現在停止中です。",
   NOT_FOUND: "指定されたページは見つかりませんでした。",
   INVALID_REQUEST: "入力内容を確認してください。",
-  DATABASE_ERROR: "サーバーのデータベース処理に失敗しました。時間をおいてもう一度お試しください。",
+  DATABASE_ERROR: "時間をおいてもう一度お試しください。",
   UPSTREAM_UNAVAILABLE:
     "サーバーに接続できませんでした。時間をおいてもう一度お試しください。検索と閲覧も使えない場合は、しばらく待ってから再読み込みしてください。",
-  CONFIG_REQUIRED:
-    "接続先が設定されていないため、この機能はまだ使えません。管理者に確認してください。",
+  CONFIG_REQUIRED: "時間をおいてもう一度お試しください。",
   NETWORK_ERROR:
     "サーバーに接続できませんでした。通信環境を確認して、もう一度お試しください。",
-  INVALID_RESPONSE: "サーバーから想定と違う応答が返りました。時間をおいてお試しください。",
+  INVALID_RESPONSE: "時間をおいてもう一度お試しください。",
 };
 
 export function errorMessageForCode(code: string): string {
@@ -252,6 +253,7 @@ export function normalizeEntity(value: unknown): BffEntityRef | null {
     freshness: str(record.freshness),
     reach: str(record.reach),
     categories,
+    image: imagePathOf(record.image),
   };
 }
 
@@ -285,7 +287,30 @@ function normalizeRelated(value: unknown): BffRelated | null {
 
 // ---- 構造化ドキュメントの正規化 ----
 
-function normalizeInlines(value: unknown): BffInline[] {
+type DocumentRefs = {
+  entities: Map<string, BffEntityRef>;
+  sources: Map<string, BffSource>;
+};
+
+const EMPTY_REFS: DocumentRefs = { entities: new Map(), sources: new Map() };
+
+/** entityId（"skill:chogo" 形式）だけの参照を、関連実体・本文参照一覧で解決する */
+function resolveEntityId(
+  id: string,
+  refs: DocumentRefs,
+  label?: string,
+): BffEntityRef | null {
+  const known = refs.entities.get(id);
+  if (known) return known;
+  const separator = id.indexOf(":");
+  if (separator <= 0) return null;
+  const type = id.slice(0, separator);
+  const slug = id.slice(separator + 1);
+  if (!slug) return null;
+  return { id, type, slug, title: label ?? slug, categories: [] };
+}
+
+function normalizeInlines(value: unknown, refs: DocumentRefs = EMPTY_REFS): BffInline[] {
   if (typeof value === "string") return value ? [{ kind: "text", text: value }] : [];
   if (!Array.isArray(value)) return [];
   const inlines: BffInline[] = [];
@@ -297,12 +322,16 @@ function normalizeInlines(value: unknown): BffInline[] {
     if (!isRecord(item)) continue;
     const kind = str(item.type) ?? str(item.kind) ?? "";
     if (kind === "entity_ref" || kind === "entityRef" || kind === "entity") {
-      const entity = normalizeEntity(item);
+      const label = firstStr(item, ["label", "text"]);
+      const entityId = str(item.entityId) ?? str(item.entity_id);
+      const entity =
+        normalizeEntity(item) ??
+        (entityId ? resolveEntityId(entityId, refs, label) : null);
       if (entity) {
         inlines.push({
           kind: "entity",
           entity,
-          label: firstStr(item, ["label", "text"]) ?? entity.title,
+          label: label ?? entity.title,
         });
         continue;
       }
@@ -324,32 +353,14 @@ function normalizeInlines(value: unknown): BffInline[] {
   return inlines;
 }
 
-function blockTextInlines(record: Record<string, unknown>): BffInline[] {
+function blockTextInlines(
+  record: Record<string, unknown>,
+  refs: DocumentRefs = EMPTY_REFS,
+): BffInline[] {
   const segments = record.segments ?? record.inlines ?? record.children;
-  const inlines = normalizeInlines(segments);
+  const inlines = normalizeInlines(segments, refs);
   if (inlines.length > 0) return inlines;
-  return normalizeInlines(record.text ?? record.body ?? record.value);
-}
-
-type DocumentRefs = {
-  entities: Map<string, BffEntityRef>;
-  sources: Map<string, BffSource>;
-};
-
-/** entityId（"skill:chogo" 形式）だけの参照を、関連実体一覧で解決する */
-function resolveEntityId(
-  id: string,
-  refs: DocumentRefs,
-  label?: string,
-): BffEntityRef | null {
-  const known = refs.entities.get(id);
-  if (known) return known;
-  const separator = id.indexOf(":");
-  if (separator <= 0) return null;
-  const type = id.slice(0, separator);
-  const slug = id.slice(separator + 1);
-  if (!slug) return null;
-  return { id, type, slug, title: label ?? slug, categories: [] };
+  return normalizeInlines(record.text ?? record.body ?? record.value, refs);
 }
 
 function blockSourceInlines(
@@ -385,7 +396,7 @@ function normalizeBlock(value: unknown, refs: DocumentRefs): BffBlock | null {
       const rawItems = Array.isArray(value.items) ? value.items : [];
       const items = rawItems
         .map((item) =>
-          isRecord(item) ? blockTextInlines(item) : normalizeInlines(item),
+          isRecord(item) ? blockTextInlines(item, refs) : normalizeInlines(item, refs),
         )
         .filter((item) => item.length > 0);
       if (items.length === 0) return null;
@@ -399,7 +410,7 @@ function normalizeBlock(value: unknown, refs: DocumentRefs): BffBlock | null {
       const rawHeaders = value.headers ?? value.columns ?? value.header;
       const headers = Array.isArray(rawHeaders)
         ? rawHeaders.map((cell) =>
-            isRecord(cell) ? blockTextInlines(cell) : normalizeInlines(cell),
+            isRecord(cell) ? blockTextInlines(cell, refs) : normalizeInlines(cell, refs),
           )
         : [];
       const rawRows = Array.isArray(value.rows) ? value.rows : [];
@@ -407,7 +418,7 @@ function normalizeBlock(value: unknown, refs: DocumentRefs): BffBlock | null {
         .filter((row): row is unknown[] => Array.isArray(row))
         .map((row) =>
           row.map((cell) =>
-            isRecord(cell) ? blockTextInlines(cell) : normalizeInlines(cell),
+            isRecord(cell) ? blockTextInlines(cell, refs) : normalizeInlines(cell, refs),
           ),
         )
         .filter((row) => row.length > 0);
@@ -462,7 +473,7 @@ function normalizeBlock(value: unknown, refs: DocumentRefs): BffBlock | null {
     case "note":
     case "callout": {
       const inlines = [
-        ...blockTextInlines(value),
+        ...blockTextInlines(value, refs),
         ...blockSourceInlines(value, refs),
       ];
       return inlines.length > 0 ? { kind: "note", inlines } : null;
@@ -471,7 +482,7 @@ function normalizeBlock(value: unknown, refs: DocumentRefs): BffBlock | null {
       // paragraph および未知のブロックは、本文テキストがあれば段落として出す。
       // テキストが無い未知ブロックは内部構造を晒さず落とす。
       const inlines = [
-        ...blockTextInlines(value),
+        ...blockTextInlines(value, refs),
         ...blockSourceInlines(value, refs),
       ];
       return inlines.length > 0 ? { kind: "paragraph", inlines } : null;
@@ -522,12 +533,62 @@ export function normalizeSections(
 
 // ---- レスポンス正規化 ----
 
+/**
+ * シミュレータ案内の正規化。ruleId があれば案内先が決まるため、
+ * simulatorId が無い計算機の規則も落とさない。入力値の引き継ぎが
+ * 付いていればリンクへ含める。案内だけから検索候補は作らない
+ * （表示名をクライアントで推測しないため）。
+ */
+export function normalizeSimulatorGuidance(value: unknown): BffSimulatorGuidance[] {
+  const raw = Array.isArray(value) ? value : isRecord(value) ? [value] : [];
+  const seen = new Set<string>();
+  const guidance: BffSimulatorGuidance[] = [];
+  for (const item of raw) {
+    if (!isRecord(item)) continue;
+    const ruleId = str(item.ruleId) ?? str(item.rule_id);
+    if (!ruleId || seen.has(ruleId)) continue;
+    seen.add(ruleId);
+    const inputs: Record<string, string | number | string[]> = {};
+    if (isRecord(item.inputs)) {
+      for (const [name, input] of Object.entries(item.inputs)) {
+        if (typeof input === "string" || typeof input === "number") {
+          inputs[name] = input;
+        } else if (Array.isArray(input)) {
+          const list = input.filter((v): v is string => typeof v === "string");
+          if (list.length > 0) inputs[name] = list;
+        }
+      }
+    }
+    guidance.push({
+      ruleId,
+      ruleName: str(item.ruleName) ?? str(item.rule_name),
+      inputs,
+      simulatorId: str(item.simulatorId) ?? str(item.simulator_id),
+      href: simulatorHref(ruleId, inputs),
+      failureBehavior: str(item.failureBehavior),
+      failureBasis: str(item.failureBasis),
+      failureStatement: str(item.failureStatement),
+    });
+  }
+  return guidance;
+}
+
 export function normalizeSearchResponse(body: unknown, query: string): BffSearchResponse {
   if (!isRecord(body)) throw new BffError("INVALID_RESPONSE");
   const rawResults = Array.isArray(body.results) ? body.results : [];
-  const results = rawResults
-    .map(normalizeEntity)
-    .filter((entity): entity is BffEntityRef => entity !== null);
+  const results = rawResults.flatMap((raw) => {
+    const entity = normalizeEntity(raw);
+    if (!entity) return [];
+    const record = isRecord(raw) ? raw : {};
+    const guidance = normalizeSimulatorGuidance(
+      record.simulatorGuidance ??
+        record.simulator_guidance ??
+        (str(record.ruleId) || str(record.rule_id)
+          ? [{ ruleId: str(record.ruleId) ?? str(record.rule_id), simulatorId: record.simulatorId ?? record.simulator_id, inputs: record.inputs }]
+          : []),
+    );
+    return [{ ...entity, ...(guidance.length > 0 ? { simulatorGuidance: guidance } : {}) }];
+  });
   const categories: BffCategoryCount[] = (Array.isArray(body.categories)
     ? body.categories
     : []
@@ -538,11 +599,15 @@ export function normalizeSearchResponse(body: unknown, query: string): BffSearch
       count: num(category.count) ?? 0,
     }))
     .filter((category) => category.path.length > 0);
+  const simulatorGuidance = normalizeSimulatorGuidance(
+    body.simulatorGuidance ?? body.simulator_guidance ?? body.simulators,
+  );
   return {
     datasetVersion: str(body.datasetVersion),
     query: str(body.query) ?? query,
     results,
     categories,
+    ...(simulatorGuidance.length > 0 ? { simulatorGuidance } : {}),
   };
 }
 
@@ -556,11 +621,20 @@ export function normalizeViewResponse(body: unknown): BffViewResponse {
   const sources = (Array.isArray(body.sources) ? body.sources : [])
     .map(normalizeSource)
     .filter((source): source is BffSource => source !== null);
+  const simulatorGuidance = normalizeSimulatorGuidance(body.simulatorGuidance);
+  // 本文の entity_ref 解決先は、実体自身・関連実体・サーバーが解決した
+  // 本文参照（references）の和集合。題名とアイコンはここから付く。
+  const references = (Array.isArray(body.references) ? body.references : [])
+    .map(normalizeEntity)
+    .filter((item): item is BffEntityRef => item !== null);
   return {
     datasetVersion: str(body.datasetVersion),
     entity,
+    simulatorGuidance,
     sections: normalizeSections(body.document, {
-      entities: new Map(related.map((item) => [item.id, item])),
+      entities: new Map(
+        [entity, ...related, ...references].map((item) => [item.id, item]),
+      ),
       sources: new Map(sources.map((source) => [source.id, source])),
     }),
     related,
@@ -616,7 +690,8 @@ export function normalizeMissingInputs(value: unknown): BffMissingInput[] {
               : ("text" as const),
         unit: str(field.unit),
         options: options && options.length > 0 ? options : undefined,
-        required: field.required === true,
+        required: field.required !== false,
+        repeated: field.repeated === true,
         placeholder: str(field.placeholder),
       },
     ];
@@ -887,7 +962,7 @@ export async function postTalewikiFeedback(
 export type AskRequest = Pick<TalewikiAskRequest,"continuationToken"> & {
   question: string;
   history: BffHistoryMessage[];
-  inputs?: Record<string, string | number>;
+  inputs?: Record<string, string | number | string[]>;
 };
 
 /**

@@ -13,9 +13,14 @@ export type BffEntityRef = {
   /** 実用度コード（mainstream 等）または日本語ラベルそのもの */
   reach?: string;
   categories: string[];
+  /** アイコンの配布パス（talewiki-data相対）。無い実体はアイコンなし */
+  image?: string;
 };
 
-export type BffSearchResult = BffEntityRef;
+export type BffSearchResult = BffEntityRef & {
+  /** この実体に関連するシミュレータ案内（サーバーが返した場合のみ） */
+  simulatorGuidance?: BffSimulatorGuidance[];
+};
 
 export type BffCategoryCount = {
   path: string;
@@ -27,6 +32,11 @@ export type BffSearchResponse = {
   query: string;
   results: BffSearchResult[];
   categories: BffCategoryCount[];
+  /**
+   * 検索語に関連するシミュレータ案内。サーバーが検索応答に含めた場合だけ
+   * 正規化して保持する。クライアント側で規則を推測して候補は作らない。
+   */
+  simulatorGuidance?: BffSimulatorGuidance[];
 };
 
 export type BffRelated = BffEntityRef & {
@@ -65,12 +75,102 @@ export type BffSection = {
   blocks: BffBlock[];
 };
 
+export type BffSimulatorGuidance = Omit<NonNullable<TalewikiViewData["simulatorGuidance"]>[number], "simulatorId" | "inputs"> & {
+  simulatorId?: string;
+  /** シミュレータ画面へ引き継ぐ初期入力値 */
+  inputs: Record<string, string | number | string[]>;
+  /** Derived local link, including collected inputs. */
+  href: string;
+};
+
+/**
+ * シミュレータ画面へのリンク。規則IDと入力名のクエリで初期値を引き継ぐ
+ * 形式はシミュレータ画面が読む形に合わせる。繰り返し入力は読点区切り。
+ */
+export function simulatorHref(
+  ruleId: string,
+  inputs?: Record<string, string | number | string[]>,
+): string {
+  const params = new URLSearchParams({ rule: ruleId });
+  for (const [name, value] of Object.entries(inputs ?? {})) {
+    params.set(name, Array.isArray(value) ? value.join("、") : String(value));
+  }
+  return `/talewiki/simulator/?${params.toString()}`;
+}
+
+/** TalesNoteの装備条件・強化計画（equipment-planner）へのリンク。 */
+export const PLANNER_HREF = "/talewiki/planner/";
+
+/**
+ * 装備一式・予算・期間・在庫の計画へつながる規則。
+ * 知識ビュー・検索では、サーバーが付けたシミュレータ案内の規則IDから
+ * planner案内の要否を決める。実体の題名などからクライアントで推測しない。
+ */
+const PLANNER_GUIDANCE_RULE_IDS = new Set([
+  "calculator:equipment",
+  "calculator:encrypt",
+  "simulator:encrypt",
+  "simulator:enhance",
+  "simulator:core",
+]);
+
+export function hasPlannerGuidance(
+  guidance?: readonly { ruleId: string }[] | null,
+): boolean {
+  return Boolean(guidance?.some((item) => PLANNER_GUIDANCE_RULE_IDS.has(item.ruleId)));
+}
+
+/** plannerへ引き継げる入力名。planner画面が読むクエリに合わせる。 */
+const PLANNER_HANDOFF_KEYS = new Set([
+  "slot",
+  "stat",
+  "second_stat",
+  "mode",
+  "current_successes",
+  "mix_count",
+  "current_value",
+  "target_value",
+  "cap_value",
+  "second_current_value",
+  "second_target_value",
+  "second_cap_value",
+  "scroll_stat",
+  "second_scroll_stat",
+  "eta_eligible",
+  "bianu_fee",
+  "eta_fee",
+  "discount",
+]);
+
+/**
+ * plannerへのリンク。案内に入力があれば、引き継げる項目だけをクエリで
+ * 渡す。入力が無ければ素のリンクを返す。
+ */
+export function plannerHref(
+  guidance?: readonly {
+    ruleId: string;
+    inputs?: Record<string, string | number | string[]>;
+  }[] | null,
+): string {
+  const item = guidance?.find((g) => PLANNER_GUIDANCE_RULE_IDS.has(g.ruleId));
+  if (!item?.inputs) return PLANNER_HREF;
+  const params = new URLSearchParams();
+  for (const [name, value] of Object.entries(item.inputs)) {
+    if (PLANNER_HANDOFF_KEYS.has(name) && !Array.isArray(value)) {
+      params.set(name, String(value));
+    }
+  }
+  const query = params.toString();
+  return query ? `${PLANNER_HREF}?${query}` : PLANNER_HREF;
+}
+
 export type BffViewResponse = {
   datasetVersion?: string;
   entity: BffEntityRef;
   sections: BffSection[];
   related: BffRelated[];
   sources: BffSource[];
+  simulatorGuidance: BffSimulatorGuidance[];
 };
 
 export type BffMissingInput = {
@@ -80,6 +180,7 @@ export type BffMissingInput = {
   unit?: string;
   options?: string[];
   required: boolean;
+  repeated?: boolean;
   placeholder?: string;
 };
 
@@ -94,7 +195,7 @@ export type BffUsage = {
 
 export type BffHistoryMessage = { role: "user" | "assistant"; text: string };
 
-import type { TalewikiAskEvent } from "@udm/contracts/talewiki";
+import type { TalewikiAskEvent, TalewikiViewData } from "@udm/contracts/talewiki";
 export type BffCalculation = NonNullable<TalewikiAskEvent["calculation"]>;
 export type BffAskEvent = (
   | { type: "status"; stage?: string; message?: string }

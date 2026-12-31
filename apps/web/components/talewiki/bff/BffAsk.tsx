@@ -23,6 +23,7 @@ import {
   trimHistory,
 } from "../../../lib/talewiki/bff/client";
 import { EntityBadges } from "./DocumentRenderer";
+import EntityIcon from "../EntityIcon";
 import type {
   BffFeedbackCategory,
   BffUsage,
@@ -56,13 +57,20 @@ function renderAnswer(text: string): ReactNode {
     if (!trimmed) return null;
     const isBullet = /^[-・*]\s+/.test(trimmed);
     const content = isBullet ? trimmed.replace(/^[-・*]\s+/, "") : trimmed;
-    const parts = content.split(/(\[S?\d+\]|\*\*[^*]+\*\*)/g).filter(Boolean);
+    const parts = content.split(/(\[S?\d+\]|\*\*[^*]+\*\*|\/talewiki\/(?:simulator|planner)\/(?:\?[^\s]*)?)/g).filter(Boolean);
     const nodes = parts.map((part, partIndex) => {
       if (/^\[S?\d+\]$/.test(part)) {
         return null;
       }
       if (part.startsWith("**") && part.endsWith("**")) {
         return <strong key={partIndex}>{part.slice(2, -2)}</strong>;
+      }
+      if (part.startsWith("/talewiki/simulator/") || part.startsWith("/talewiki/planner/")) {
+        return (
+          <Link key={partIndex} href={part} className={styles.ragSourceLink}>
+            {part.startsWith("/talewiki/planner/") ? "装備条件・強化計画を開く" : "シミュレータ画面を開く"}
+          </Link>
+        );
       }
       return <span key={partIndex}>{part}</span>;
     });
@@ -144,7 +152,7 @@ export default function BffAsk({ initialTurns = [], onTurnsChange, visible = tru
     async (
       q: string,
       options: {
-        inputs?: Record<string, string | number>;
+        inputs?: Record<string, string | number | string[]>;
         replaceIndex?: number;
         continuationToken?: string;
       } = {},
@@ -301,18 +309,24 @@ export default function BffAsk({ initialTurns = [], onTurnsChange, visible = tru
   const missingInputs =
     !busy && latestTurn?.done ? latestTurn.missingInputs : [];
   const requiredFilled = missingInputs
-    .filter((field) => field.required)
+    .filter((field) => field.required && !field.repeated)
     .every((field) => (formValues[field.id] ?? "").trim().length > 0);
   const anyFilled = missingInputs.some(
-    (field) => (formValues[field.id] ?? "").trim().length > 0,
+    (field) => field.repeated || (formValues[field.id] ?? "").trim().length > 0,
   );
 
   const onSubmitMissingInputs = async (event: FormEvent) => {
     event.preventDefault();
     if (!latestTurn) return;
-    const inputs: Record<string, string | number> = {};
+    const inputs: Record<string, string | number | string[]> = {};
     for (const field of missingInputs) {
       const value = (formValues[field.id] ?? "").trim();
+      if (field.repeated) {
+        inputs[field.id] = value
+          ? value.split(/[、,\n]/).map((part) => part.trim()).filter(Boolean)
+          : [];
+        continue;
+      }
       if (!value) continue;
       inputs[field.id] =
         field.type === "number" && Number.isFinite(Number(value))
@@ -379,7 +393,7 @@ export default function BffAsk({ initialTurns = [], onTurnsChange, visible = tru
               <div className={styles.chatAssistant}><span className={styles.chatRole}>TaleWiki</span>
                 {turn.degraded && turn.sources.length > 0 ? (
                   <p className={styles.notice}>
-                    回答文を作れなかったため、関連する知識ビューだけを表示しています。下のリンクから確認してください。
+                    回答を作れませんでした。関連ページを確認してください。
                   </p>
                 ) : null}
                 {turn.answerText ? <div>{renderAnswer(turn.answerText)}</div> : null}
@@ -394,6 +408,7 @@ export default function BffAsk({ initialTurns = [], onTurnsChange, visible = tru
                     <ol className={styles.ragSourceList}>
                       {turn.sources.map((source) => (
                         <li key={source.id} className={styles.ragSourceItem}>
+                          <EntityIcon image={source.image} />
                           {source.type && source.slug ? (
                             <Link
                               href={viewHref(source.type, source.slug)}
@@ -542,7 +557,31 @@ export default function BffAsk({ initialTurns = [], onTurnsChange, visible = tru
                 {field.label}
                 {field.unit ? `（${field.unit}）` : ""}
                 {field.required ? "（必須）" : ""}
-                {field.type === "select" && field.options ? (
+                {field.type === "select" && field.options && field.repeated ? (
+                  <span className={styles.ragMissingChoices}>
+                    {field.options.map((option) => {
+                      const selected = (formValues[field.id] ?? "")
+                        .split(/[、,\n]/).map((part) => part.trim()).includes(option);
+                      return (
+                        <label key={option} className={styles.ragMissingChoice}>
+                          <input
+                            type="checkbox"
+                            checked={selected}
+                            onChange={(event) => {
+                              const current = (formValues[field.id] ?? "")
+                                .split(/[、,\n]/).map((part) => part.trim()).filter(Boolean);
+                              const next = event.target.checked
+                                ? [...new Set([...current, option])]
+                                : current.filter((part) => part !== option);
+                              setFormValues((prev) => ({ ...prev, [field.id]: next.join("、") }));
+                            }}
+                          />
+                          {option}
+                        </label>
+                      );
+                    })}
+                  </span>
+                ) : field.type === "select" && field.options ? (
                   <select
                     id={`talewiki-bff-missing-${field.id}`}
                     className={styles.ragMissingInput}
@@ -632,7 +671,7 @@ export default function BffAsk({ initialTurns = [], onTurnsChange, visible = tru
             ) : null}
           </div>
           <p className={styles.ragNote}>
-            Enterで送信 · Shift + Enterで改行。関連する記事をもとに回答します。
+            Enterで送信 · Shift + Enterで改行。
           </p>
         </form>
 
@@ -663,7 +702,7 @@ export default function BffAsk({ initialTurns = [], onTurnsChange, visible = tru
             </>
           ) : (
             <>
-              <span>質問にはGoogleログインが必要です。検索と閲覧はログインなしで使えます。</span>
+              <span>質問にはGoogleログインが必要です。</span>
               <button
                 type="button"
                 className={styles.categoryToggle}

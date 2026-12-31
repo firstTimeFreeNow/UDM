@@ -61,8 +61,9 @@ class CalcRegistryTest(unittest.TestCase):
         self.assertEqual(by_key["simulator:avatar"]["status"], "deferred")
         self.assertEqual(by_key["simulator:simstats"]["status"], "excluded")
         self.assertEqual(by_key["term:cumulative-probability"]["status"], "pending")
-        self.assertIsNone(by_key["term:inherit-item"]["jp_name"])
-        self.assertIsNone(by_key["term:inherit-item"]["confidence"])
+        # All 39 names are confirmed now; none remain unconfirmed.
+        self.assertEqual(by_key["term:inherit-item"]["jp_name"], "継承書アイテム名")
+        self.assertEqual(counts["unconfirmed_names"], 0)
         self.assertEqual(by_key["simulator:sienaaura"]["kr_name"], "시에나 기운")
         self.assertIn("継承書", by_key["term:inherit"]["vocabulary_refs"])
         self.assertEqual(sum(bool(r["calc_rule_ids"]) for r in entries), 20)
@@ -75,7 +76,7 @@ class CalcRegistryTest(unittest.TestCase):
                      lambda d: d["entries"][0].pop("source"),
                      lambda d: d["entries"][0].update(extra="unsupported"),
                      lambda d: d["entries"][0].update(confidence="unknown"),
-                     lambda d: d["entries"][0].update(jp_name="unverified"),
+                     lambda d: d["entries"][0].update(jp_name="unverified", confidence=None),
                      lambda d: d["entries"][0].update(calc_rule_ids=["engine"]),
                      lambda d: d["entries"][0].update(source=[]),
                      lambda d: d["entries"][0].update(simulator_id="missing"),

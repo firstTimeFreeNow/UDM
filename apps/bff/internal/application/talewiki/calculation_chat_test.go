@@ -332,14 +332,14 @@ func TestChatVersionChangeAndRejectedExtractionNeverProduceNumbers(t *testing.T)
 		t.Fatal("invented value calculated", done)
 	}
 }
-func TestChatNumericExplanationIsDiscardedBeforeStreaming(t *testing.T) {
+func TestChatAnswerDoesNotGenerateExplanation(t *testing.T) {
 	s, _, _, extractor := chatFixture(t)
 	extractor.result.Inputs["trial_count"] = 2
 	extractor.result.Evidence["trial_count"] = "2"
 	gen := &explanationStub{text: "成功率は9999です"}
 	s.gen = gen
 	done, answer := runChat(t, s, "u", AskRequest{Question: "10%で2回の累積確率を計算"})
-	if done.Calculation.Status != "ok" || strings.Contains(answer, "9999") || !strings.Contains(answer, "0.190000") || gen.calls != 1 {
+	if done.Calculation.Status != "ok" || strings.Contains(answer, "9999") || !strings.Contains(answer, "0.190000") || gen.calls != 0 {
 		t.Fatal(answer)
 	}
 }
@@ -353,7 +353,7 @@ func TestChatZeroProbabilityAndDeclaredScopeRemainVisible(t *testing.T) {
 	}
 	extractor.result = CalculationExtraction{RuleID: "simulator:enhance", Inputs: map[string]float64{"current_stage": 12, "target_stage": 13}, Evidence: map[string]string{"current_stage": "＋12", "target_stage": "＋13"}}
 	_, answer = runChat(t, s, "u", AskRequest{Question: "アビスアーマーを＋12から＋13にする期待費用を計算"})
-	if !strings.Contains(answer, "Lv310") || !strings.Contains(answer, "出典:") {
+	if !strings.Contains(answer, "韓国版で確認した仕様") || !strings.Contains(answer, "出典:") {
 		t.Fatal(answer)
 	}
 }
@@ -413,6 +413,59 @@ func TestExtractionRequiresWholeLiteralCorrectUnitsAndSupportedInput(t *testing.
 		_, _, ok := verifiedExtraction(example.q, rules, CalculationExtraction{RuleID: rules[0].ID, Inputs: map[string]float64{"probability": example.value}, Evidence: map[string]string{"probability": example.evidence}})
 		if ok != example.valid {
 			t.Fatal(example, ok)
+		}
+	}
+}
+
+func TestCalculationResultNotesFailureBehaviour(t *testing.T) {
+	enhanceNote := "+12〜+15は失敗しても段階を維持し、+7〜+11は失敗で段階が下がる場合があります。"
+	encryptNote := "通常方式は失敗で装備が破壊される場合があります（保護呪文書で軽減できます）。"
+	for _, example := range []struct {
+		ruleID string
+		inputs map[string]any
+		want   string
+		absent string
+	}{
+		{"simulator:enhance", nil, enhanceNote, ""},
+		{"simulator:encrypt", map[string]any{"mode": float64(2)}, encryptNote, ""},
+		{"simulator:encrypt", map[string]any{"mode": float64(5)}, encryptNote, ""},
+		{"simulator:encrypt", map[string]any{"mode": float64(0)}, "", encryptNote},
+		{"simulator:encrypt", map[string]any{"mode": float64(1)}, "", encryptNote},
+		{"simulator:core", nil, "失敗時は段階維持です。", ""},
+		{"simulator:siena", nil, "失敗時は段階維持です。", ""},
+	} {
+		notes := strings.Join(calculationResultNotes(CalculationCandidate{ID: example.ruleID}, example.inputs, true), "\n")
+		if example.want != "" && !strings.Contains(notes, example.want) {
+			t.Fatal(example.ruleID, example.inputs, notes)
+		}
+		if example.absent != "" && strings.Contains(notes, example.absent) {
+			t.Fatal(example.ruleID, example.inputs, notes)
+		}
+	}
+	// Incomplete results keep only the basis and assumption notes.
+	if notes := calculationResultNotes(CalculationCandidate{ID: "simulator:enhance"}, nil, false); len(notes) != 0 {
+		t.Fatal(notes)
+	}
+}
+
+func TestPlannerGuidanceCarriesHandoffInputsOnly(t *testing.T) {
+	inputs := map[string]any{
+		"mode": float64(0), "current_successes": float64(5),
+		"scroll_price": float64(100), "trial_count": float64(10),
+	}
+	applyPlannerHandoffInputs("武器のSTAB現在値358目標400合成回数3/4で装備一式の予算を計画したい", inputs)
+	result := plannerGuidanceCalculation("planner_plan_guidance", "", CalculationCandidate{ID: "simulator:encrypt"}, inputs)
+	for _, want := range []string{
+		"slot=weapon", "stat=STAB", "current_value=358",
+		"target_value=400", "mix_count=3", "current_successes=5", "mode=0",
+	} {
+		if !strings.Contains(result.answer, want) {
+			t.Fatal(want, result.answer)
+		}
+	}
+	for _, absent := range []string{"scroll_price", "trial_count"} {
+		if strings.Contains(result.answer, absent) {
+			t.Fatal(absent, result.answer)
 		}
 	}
 }

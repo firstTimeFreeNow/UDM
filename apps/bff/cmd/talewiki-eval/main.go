@@ -22,6 +22,7 @@ import (
 	app "github.com/firstTimeFreeNow/UDM/apps/bff/internal/application/talewiki"
 	"github.com/firstTimeFreeNow/UDM/apps/bff/internal/config"
 	knowledge "github.com/firstTimeFreeNow/UDM/apps/bff/internal/domain/talewiki"
+	"github.com/firstTimeFreeNow/UDM/apps/bff/internal/observability"
 )
 
 type question struct {
@@ -48,6 +49,20 @@ type result struct {
 	ElapsedSeconds  float64               `json:"elapsed_seconds"`
 	AskCount        int                   `json:"local_ask_count"`
 	Error           string                `json:"error,omitempty"`
+	// Diagnostics holds allowlisted failure metadata for this question
+	// (component, operation, code, SQLSTATE, context state, error
+	// class, stage elapsed time, deadline remainder, attempt). It
+	// never contains error messages, SQL, connection details or
+	// credentials. Entries with code OK or DEGRADED are stage timings
+	// and recovered failures, recorded so a shared budget's
+	// consumption can be accounted stage by stage.
+	Diagnostics []observability.Diagnostic `json:"diagnostics,omitempty"`
+	// ReferenceDiagnostics is the same metadata for the reference
+	// article fetch after generation. It is separate because that
+	// fetch reuses the same operation names (ranked, View) as the
+	// question path; merged, a reference failure would be
+	// indistinguishable from the failure that failed the question.
+	ReferenceDiagnostics []observability.Diagnostic `json:"reference_diagnostics,omitempty"`
 }
 type usage struct {
 	QuestionID      string `json:"question_id"`
@@ -67,6 +82,9 @@ type report struct {
 	EmbeddingModel   string                         `json:"embedding_model"`
 	Definition       *knowledge.CalculationIdentity `json:"definition,omitempty"`
 	DefinitionStatus string                         `json:"definition_status"`
+	// DefinitionDiagnostics is the same allowlisted metadata for the
+	// calculation-definition read, which is not tied to one question.
+	DefinitionDiagnostics []observability.Diagnostic `json:"definition_diagnostics,omitempty"`
 	Results          []result                       `json:"results"`
 	Requests         []usage                        `json:"requests"`
 	LimitReached     bool                           `json:"request_limit_reached"`
@@ -166,7 +184,8 @@ func evaluate(ctx context.Context, p plan, cfg config.TaleWiki, db *postgres.Rea
 		Limitations: []string{"Not a browser, Firebase authentication, Cloud Run deployment, production quota/session or load test.",
 			"Human review pending. Keyword presence is not an automatic correctness judgment.",
 			"Active Neon definitions are used as-is; no local definitions or missing data are injected."}}
-	if raw, err := db.CalculationDocument(ctx); err != nil {
+	definitionCtx, definitionDiagnostics := observability.WithDiagnostics(ctx)
+	if raw, err := db.CalculationDocument(definitionCtx); err != nil {
 		out.DefinitionStatus = "read_failed"
 	} else if len(raw) > 0 {
 		if engine, err := knowledge.NewCalculationEngine(raw); err == nil {
@@ -177,8 +196,11 @@ func evaluate(ctx context.Context, p plan, cfg config.TaleWiki, db *postgres.Rea
 			out.DefinitionStatus = "invalid"
 		}
 	}
+	out.DefinitionDiagnostics = definitionDiagnostics.Snapshot()
 	for _, q := range p.Questions {
 		ctx := context.WithValue(ctx, questionContextKey{}, q.ID)
+		ctx = observability.WithRequestID(ctx, q.ID)
+		ctx, diagnostics := observability.WithDiagnostics(ctx)
 		start := time.Now()
 		store := &evaluationStore{ReadOnlyPGStore: db, sessions: map[string]app.CalculationSessionRecord{}}
 		options := cfg.Options()
@@ -204,6 +226,11 @@ func evaluate(ctx context.Context, p plan, cfg config.TaleWiki, db *postgres.Rea
 		r.Retrievals = store.retrievals
 		r.ElapsedSeconds = time.Since(start).Seconds()
 		r.AskCount = store.asks
+		// Snapshot before the reference fetch, under a fresh
+		// collector, so question-path and reference-path entries
+		// stay attributable (see ReferenceDiagnostics).
+		r.Diagnostics = diagnostics.Snapshot()
+		ctx, referenceDiagnostics := observability.WithDiagnostics(ctx)
 		// Reference material is fetched AFTER generation and never added to the
 		// prompt. Missing references remain visible; expected facts aren't truth.
 		for _, title := range q.ReferenceTitles {
@@ -226,6 +253,7 @@ func evaluate(ctx context.Context, p plan, cfg config.TaleWiki, db *postgres.Rea
 				r.ReferenceErrors = append(r.ReferenceErrors, title)
 			}
 		}
+		r.ReferenceDiagnostics = referenceDiagnostics.Snapshot()
 		out.Results = append(out.Results, r)
 	}
 	return out

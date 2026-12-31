@@ -159,6 +159,18 @@ test("view normalization resolves entity_ref and sourceIds, drops empty sections
   assert.equal(view.sources[0].kindLabel, "公式");
 });
 
+test("view guidance preserves simulator and failure facts without adding document blocks", () => {
+  const body = {
+    entity: { id: "system:siena", type: "system", slug: "siena", title: "シエナのオーラ" },
+    document: { sections: [] }, related: [], sources: [],
+  };
+  assert.deepEqual(normalizeViewResponse(body).simulatorGuidance, []);
+  const guidance = { ruleId: "simulator:siena", ruleName: "シエナのオーラ増幅", inputs: { current_level: 3 }, simulatorId: "siena", failureBehavior: "retain_level", failureBasis: "user_confirmed", failureStatement: "失敗しても段階は維持されます。" };
+  const result = normalizeViewResponse({ ...body, simulatorGuidance: [null, {}, guidance] });
+  assert.deepEqual(result.simulatorGuidance, [{ ...guidance, href: "/talewiki/simulator/?rule=simulator%3Asiena&current_level=3" }]);
+  assert.deepEqual(result.sections, []);
+});
+
 test("SSE splitting handles chunk boundaries and payload type", () => {
   const first = splitSseEvents(
     'data: {"type":"status","status":"searching"}\n\ndata: {"type":"answer_delta","text":"こん',
@@ -194,10 +206,13 @@ test("missing inputs use inputType and keep unit/options", () => {
       label: "キャラクター",
       inputType: "select",
       options: ["ルシアン", "ボリス"],
+      required: false,
     },
   ]);
   assert.equal(inputs[0].type, "number");
-  assert.equal(inputs[0].required, false);
+  // 契約に required は無く、不足入力は明示的に false でない限り必須。
+  assert.equal(inputs[0].required, true);
+  assert.equal(inputs[1].required, false);
   assert.deepEqual(inputs[1].options, ["ルシアン", "ボリス"]);
 });
 

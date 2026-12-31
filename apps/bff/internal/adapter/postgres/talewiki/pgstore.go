@@ -7,6 +7,7 @@ import (
 	"github.com/firstTimeFreeNow/UDM/apps/bff/internal/observability"
 	"github.com/jackc/pgx/v5/pgconn"
 	"math"
+	"net"
 	"sort"
 	"strconv"
 	"strings"
@@ -61,9 +62,16 @@ func (s *PGStore) Close() { s.pool.Close() }
 // before the next ingest. A real database failure still surfaces from
 // the ranking query itself.
 func (s *PGStore) loadVocabulary(ctx context.Context) []knowledge.VocabularyEntry {
+	// This lookup shares the caller's budget (Candidates' 10s), so a
+	// slow or hanging vocabulary query can consume it before ranked
+	// starts. Record the stage into any diagnostics collector (never
+	// the log: a missing table is an expected degradation) so that
+	// time is attributable instead of surfacing as a ranked timeout.
+	started := time.Now()
 	rows, err := s.reads.Query(ctx,
 		`SELECT normalized_term, expansion FROM talewiki_active.search_vocabulary`)
 	if err != nil {
+		recordDegraded(ctx, "loadVocabulary", err, started, 0, "")
 		return nil
 	}
 	defer rows.Close()
@@ -71,13 +79,16 @@ func (s *PGStore) loadVocabulary(ctx context.Context) []knowledge.VocabularyEntr
 	for rows.Next() {
 		var entry knowledge.VocabularyEntry
 		if err := rows.Scan(&entry.Term, &entry.Expansion); err != nil {
+			recordDegraded(ctx, "loadVocabulary", err, started, 0, "")
 			return nil
 		}
 		out = append(out, entry)
 	}
 	if err := rows.Err(); err != nil {
+		recordDegraded(ctx, "loadVocabulary", err, started, 0, "")
 		return nil
 	}
+	recordStageOK(ctx, "loadVocabulary", started, 0, "")
 	return out
 }
 
@@ -99,6 +110,18 @@ func likePatterns(terms []string) []string {
 
 const visibleEntity = `e.visibility IN ('public','search_only')
 	AND ($5 OR (e.freshness NOT IN ('old','archive') AND e.reach <> 'archive'))`
+
+// imagePathSQL reads attributes.image for the given entity alias.
+// Generation may store either the distribution path itself or an
+// object carrying it as "path" (the registry record); both resolve
+// to the path string, anything else to ''. The value is still passed
+// through knowledge.SanitizeImagePath before it reaches clients.
+func imagePathSQL(alias string) string {
+	return `CASE jsonb_typeof(` + alias + `.attributes->'image')
+		WHEN 'string' THEN ` + alias + `.attributes->>'image'
+		WHEN 'object' THEN coalesce(` + alias + `.attributes->'image'->>'path', '')
+		ELSE '' END`
+}
 
 // rankingSQL is the single-CTE ranking query shared by search and ask
 // candidate selection. $1 terms (first term is the core mention), $2
@@ -208,7 +231,9 @@ WITH matched(id, score, matched_by) AS (
 	         + CASE e.freshness WHEN 'current' THEN 5 WHEN 'near_current' THEN 2 ELSE 0 END
 	         + CASE e.reach WHEN 'mainstream' THEN 3 WHEN 'top' THEN 2 ELSE 0 END AS score,
 	       coalesce((SELECT array_agg(category_path ORDER BY sort_order, category_path)
-	                 FROM talewiki_active.entity_categories WHERE entity_id = e.id), '{}') AS categories
+	                 FROM talewiki_active.entity_categories WHERE entity_id = e.id), '{}') AS categories,
+	       coalesce(e.attributes->'simulator_guidance', '[]'::jsonb) AS simulator_guidance,
+	       `+imagePathSQL("e")+` AS image
 	FROM agg a JOIN talewiki_active.entities e ON e.id = a.id
 	WHERE $3 = '' OR e.type = $3
 ), category_counts AS (
@@ -225,7 +250,8 @@ SELECT coalesce((SELECT version FROM talewiki_active.dataset_meta LIMIT 1), ''),
        (SELECT doc FROM category_counts),
        coalesce(r.id, 0), coalesce(r.stable_key,''), coalesce(r.type,''), coalesce(r.slug,''),
        coalesce(r.name,''), coalesce(r.summary,''), coalesce(r.freshness,''), coalesce(r.reach,''),
-       coalesce(r.matched_by, '{}'), coalesce(r.categories, '{}'), coalesce(r.score, 0)
+       coalesce(r.matched_by, '{}'), coalesce(r.categories, '{}'), coalesce(r.score, 0),
+       coalesce(r.simulator_guidance, '[]'::jsonb), coalesce(r.image, '')
 FROM (SELECT 1) AS one
 LEFT JOIN (SELECT * FROM ranked WHERE score >= $7 ORDER BY score DESC, name LIMIT $4) r ON true
 ORDER BY r.score DESC NULLS LAST, r.name`
@@ -257,27 +283,45 @@ func (s *PGStore) ranked(ctx context.Context, raw, typeFilter string, limit int,
 	// without those branches still serves keyword/relation results.
 	attempts := [][2]bool{{true, embArg != nil}, {false, false}}
 	var lastErr error
-	for _, a := range attempts {
+	var lastAttempt int
+	var lastVariant string
+	var lastStarted time.Time
+	var acquireBefore *pgxpool.Stat
+	if observability.HasDiagnostics(ctx) && s.pool != nil {
+		acquireBefore = s.pool.Stat()
+	}
+	for i, a := range attempts {
+		variant := observability.VariantFull
+		if i > 0 {
+			variant = observability.VariantKeywordFallback
+		}
 		queryArgs := args[:7]
 		if a[1] {
 			queryArgs = args
 		}
+		started := time.Now()
 		rows, err := s.reads.Query(ctx, rankingSQL(a[0], a[1]), queryArgs...)
 		if err == nil {
 			out, version, cats, scanErr := scanRanked(rows)
 			if scanErr == nil {
+				recordStageOK(ctx, "ranked", started, i+1, variant)
 				return out, version, cats, terms, nil
 			}
-			lastErr = scanErr
-		} else {
-			lastErr = err
+			err = scanErr
 		}
+		lastErr, lastAttempt, lastVariant, lastStarted = err, i+1, variant, started
 		if ctx.Err() != nil {
 			break
 		}
+		if i+1 < len(attempts) {
+			// The fallback may still succeed; keep the first
+			// attempt's failure and elapsed time as a degraded
+			// collector entry so a recovered (or budget-eating)
+			// first attempt is not invisible. Not logged.
+			recordDegraded(ctx, "ranked", err, started, i+1, variant)
+		}
 	}
-	// Record only the final failure; extension fallbacks may succeed.
-	return nil, "", nil, terms, databaseError(ctx, "ranked", lastErr)
+	return nil, "", nil, terms, databaseErrorDetail(ctx, "ranked", lastErr, lastStarted, lastAttempt, lastVariant, s.poolAcquireDeltaMS(acquireBefore))
 }
 
 func scanRanked(rows pgx.Rows) ([]rankedRow, string, []knowledge.CategoryCount, error) {
@@ -287,10 +331,11 @@ func scanRanked(rows pgx.Rows) ([]rankedRow, string, []knowledge.CategoryCount, 
 	cats := []knowledge.CategoryCount{}
 	for rows.Next() {
 		var r rankedRow
-		var catsJSON []byte
+		var catsJSON, guidanceJSON []byte
 		if err := rows.Scan(&r.version, &catsJSON, &r.numericID, &r.result.ID, &r.result.Type,
 			&r.result.Slug, &r.result.Title, &r.result.Summary, &r.result.Freshness,
-			&r.result.Reach, &r.result.MatchedBy, &r.result.Categories, &r.score); err != nil {
+			&r.result.Reach, &r.result.MatchedBy, &r.result.Categories, &r.score, &guidanceJSON,
+			&r.result.Image); err != nil {
 			return nil, "", nil, err
 		}
 		version = r.version
@@ -300,9 +345,13 @@ func scanRanked(rows pgx.Rows) ([]rankedRow, string, []knowledge.CategoryCount, 
 		if r.result.ID == "" {
 			continue
 		}
+		if len(guidanceJSON) > 0 {
+			_ = json.Unmarshal(guidanceJSON, &r.result.SimulatorGuidance)
+		}
 		if r.result.Categories == nil {
 			r.result.Categories = []string{}
 		}
+		r.result.Image = knowledge.SanitizeImagePath(r.result.Image)
 		sort.SliceStable(r.result.MatchedBy, func(i, j int) bool {
 			return matchedPriority[r.result.MatchedBy[i]] < matchedPriority[r.result.MatchedBy[j]]
 		})
@@ -344,20 +393,24 @@ func (s *PGStore) Search(ctx context.Context, rawQuery, typeFilter string, limit
 func (s *PGStore) View(ctx context.Context, entityType, slug string) (*knowledge.ViewData, error) {
 	ctx, cancel := context.WithTimeout(ctx, 8*time.Second)
 	defer cancel()
-	const q = `
+	started := time.Now()
+	q := `
 SELECT coalesce((SELECT version FROM talewiki_active.dataset_meta LIMIT 1), ''),
        e.stable_key, e.type, e.slug, e.name, coalesce(e.summary,''), e.freshness, e.reach,
        coalesce(e.description,''),
        coalesce((SELECT array_agg(category_path ORDER BY sort_order, category_path)
                  FROM talewiki_active.entity_categories WHERE entity_id = e.id), '{}'),
        vp.document,
+       coalesce(e.attributes->'simulator_guidance', '[]'::jsonb),
+       ` + imagePathSQL("e") + `,
        coalesce((SELECT json_agg(rel ORDER BY rel->>'title') FROM (
            SELECT jsonb_build_object(
                'id', other.stable_key, 'type', other.type, 'slug', other.slug,
                'title', other.name, 'summary', coalesce(other.summary,''),
                'freshness', other.freshness, 'reach', other.reach,
                'categories', coalesce((SELECT json_agg(category_path ORDER BY sort_order, category_path)
-                   FROM talewiki_active.entity_categories WHERE entity_id = other.id), '[]'::json)
+                   FROM talewiki_active.entity_categories WHERE entity_id = other.id), '[]'::json),
+               'image', ` + imagePathSQL("other") + `
            ) AS rel
            FROM talewiki_active.relations r
            JOIN talewiki_active.entities other
@@ -385,16 +438,16 @@ WHERE e.type = $1 AND e.slug = $2 AND e.visibility IN ('public','search_only')`
 	var v knowledge.ViewData
 	var description string
 	var document []byte
-	var relatedJSON, sourcesJSON []byte
+	var relatedJSON, sourcesJSON, guidanceJSON []byte
 	err := s.reads.QueryRow(ctx, q, entityType, slug).Scan(
 		&v.DatasetVersion, &v.Entity.ID, &v.Entity.Type, &v.Entity.Slug, &v.Entity.Title,
 		&v.Entity.Summary, &v.Entity.Freshness, &v.Entity.Reach, &description,
-		&v.Entity.Categories, &document, &relatedJSON, &sourcesJSON)
+		&v.Entity.Categories, &document, &guidanceJSON, &v.Entity.Image, &relatedJSON, &sourcesJSON)
 	if err == pgx.ErrNoRows {
 		return nil, nil
 	}
 	if err != nil {
-		return nil, databaseError(ctx, "View", err)
+		return nil, databaseErrorDetail(ctx, "View", err, started, 0, "", nil)
 	}
 	if v.Entity.Categories == nil {
 		v.Entity.Categories = []string{}
@@ -403,13 +456,38 @@ WHERE e.type = $1 AND e.slug = $2 AND e.visibility IN ('public','search_only')`
 	v.Sources = []knowledge.Source{}
 	_ = json.Unmarshal(relatedJSON, &v.Related)
 	_ = json.Unmarshal(sourcesJSON, &v.Sources)
+	v.SimulatorGuidance = []knowledge.SimulatorGuidance{}
+	_ = json.Unmarshal(guidanceJSON, &v.SimulatorGuidance)
+	v.Entity.Image = knowledge.SanitizeImagePath(v.Entity.Image)
 	for i := range v.Related {
 		if v.Related[i].Categories == nil {
 			v.Related[i].Categories = []string{}
 		}
+		v.Related[i].Image = knowledge.SanitizeImagePath(v.Related[i].Image)
 	}
 	if len(document) > 0 && string(document) != "null" {
 		v.Document = document
+		// Body entity_ref ids that neither the entity itself nor the
+		// related list resolves still need a title and icon; fetch
+		// just those. A failure here only loses icons, so degrade to
+		// no references instead of failing the view.
+		known := map[string]bool{v.Entity.ID: true}
+		for _, rel := range v.Related {
+			known[rel.ID] = true
+		}
+		var missing []string
+		for _, id := range knowledge.DocumentEntityIDs(document) {
+			if !known[id] {
+				missing = append(missing, id)
+			}
+		}
+		if len(missing) > 0 {
+			if refs, err := s.entityRefsByKey(ctx, missing); err == nil {
+				v.References = refs
+			} else {
+				recordDegraded(ctx, "ViewReferences", err, started, 0, "")
+			}
+		}
 	} else {
 		sections := []any{}
 		if strings.TrimSpace(description) != "" {
@@ -421,6 +499,40 @@ WHERE e.type = $1 AND e.slug = $2 AND e.visibility IN ('public','search_only')`
 		v.Document, _ = json.Marshal(map[string]any{"schemaVersion": 1, "sections": sections})
 	}
 	return &v, nil
+}
+
+// entityRefsByKey resolves document entity_ref stable keys to refs
+// (title, icon) for the view's References. Visibility matches the
+// related list; freshness does not filter, because the document
+// itself already decided to reference the entity.
+func (s *PGStore) entityRefsByKey(ctx context.Context, keys []string) ([]knowledge.EntityRef, error) {
+	q := `
+SELECT e.stable_key, e.type, e.slug, e.name, coalesce(e.summary,''),
+       e.freshness, e.reach,
+       coalesce((SELECT array_agg(category_path ORDER BY sort_order, category_path)
+                 FROM talewiki_active.entity_categories WHERE entity_id = e.id), '{}'),
+       ` + imagePathSQL("e") + `
+FROM talewiki_active.entities e
+WHERE e.stable_key = ANY($1) AND e.visibility IN ('public','search_only')`
+	rows, err := s.reads.Query(ctx, q, keys)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	var refs []knowledge.EntityRef
+	for rows.Next() {
+		var ref knowledge.EntityRef
+		if err := rows.Scan(&ref.ID, &ref.Type, &ref.Slug, &ref.Title, &ref.Summary,
+			&ref.Freshness, &ref.Reach, &ref.Categories, &ref.Image); err != nil {
+			return nil, err
+		}
+		if ref.Categories == nil {
+			ref.Categories = []string{}
+		}
+		ref.Image = knowledge.SanitizeImagePath(ref.Image)
+		refs = append(refs, ref)
+	}
+	return refs, rows.Err()
 }
 
 func (s *PGStore) Candidates(ctx context.Context, rawQuestion string, embedding []float32, embeddingModel string, includeOld bool, limit int) ([]knowledge.Candidate, string, error) {
@@ -456,6 +568,7 @@ func (s *PGStore) Candidates(ctx context.Context, rawQuestion string, embedding 
 }
 
 func (s *PGStore) loadChunks(ctx context.Context, ids []int64, includeOld bool, patterns []string, byID map[int64]*knowledge.Candidate) error {
+	started := time.Now()
 	const q = `
 SELECT entity_id, coalesce(section_path,''), kind, coalesce(title,''), body, freshness, reach
 FROM (
@@ -470,26 +583,28 @@ FROM (
 ) ranked WHERE rn <= 8 ORDER BY entity_id, rn`
 	rows, err := s.reads.Query(ctx, q, ids, includeOld, patterns)
 	if err != nil {
-		return databaseError(ctx, "loadChunks", err)
+		return databaseErrorDetail(ctx, "loadChunks", err, started, 0, "", nil)
 	}
 	defer rows.Close()
 	for rows.Next() {
 		var id int64
 		var c knowledge.Chunk
 		if err := rows.Scan(&id, &c.SectionPath, &c.Kind, &c.Title, &c.Body, &c.Freshness, &c.Reach); err != nil {
-			return databaseError(ctx, "loadChunks", err)
+			return databaseErrorDetail(ctx, "loadChunks", err, started, 0, "", nil)
 		}
 		if cand := byID[id]; cand != nil {
 			cand.Chunks = append(cand.Chunks, c)
 		}
 	}
 	if err := rows.Err(); err != nil {
-		return databaseError(ctx, "loadChunks", err)
+		return databaseErrorDetail(ctx, "loadChunks", err, started, 0, "", nil)
 	}
+	recordStageOK(ctx, "loadChunks", started, 0, "")
 	return nil
 }
 
 func (s *PGStore) loadRelations(ctx context.Context, ids []int64, includeOld bool, byID map[int64]*knowledge.Candidate) error {
+	started := time.Now()
 	const q = `
 SELECT entity_id, kind, direction, other_key, other_type, other_slug, other_name,
        coalesce(quantity_text,''), conditions, freshness
@@ -518,7 +633,7 @@ FROM (
 ) ranked WHERE rn <= 20 ORDER BY entity_id, rn`
 	rows, err := s.reads.Query(ctx, q, ids, includeOld)
 	if err != nil {
-		return databaseError(ctx, "loadRelations", err)
+		return databaseErrorDetail(ctx, "loadRelations", err, started, 0, "", nil)
 	}
 	defer rows.Close()
 	for rows.Next() {
@@ -527,7 +642,7 @@ FROM (
 		var conditions []byte
 		if err := rows.Scan(&id, &rel.Kind, &rel.Direction, &rel.OtherID, &rel.OtherType,
 			&rel.OtherSlug, &rel.OtherTitle, &rel.QuantityText, &conditions, &rel.Freshness); err != nil {
-			return databaseError(ctx, "loadRelations", err)
+			return databaseErrorDetail(ctx, "loadRelations", err, started, 0, "", nil)
 		}
 		if len(conditions) > 0 && string(conditions) != "null" && string(conditions) != "{}" {
 			rel.Conditions = conditions
@@ -537,12 +652,14 @@ FROM (
 		}
 	}
 	if err := rows.Err(); err != nil {
-		return databaseError(ctx, "loadRelations", err)
+		return databaseErrorDetail(ctx, "loadRelations", err, started, 0, "", nil)
 	}
+	recordStageOK(ctx, "loadRelations", started, 0, "")
 	return nil
 }
 
 func (s *PGStore) loadSources(ctx context.Context, ids []int64, byID map[int64]*knowledge.Candidate) error {
+	started := time.Now()
 	const q = `
 SELECT entity_id, source_key, source_type, title, url FROM (
 	SELECT e.id AS entity_id, s.source_key, s.source_type, s.title, s.url
@@ -567,22 +684,23 @@ SELECT entity_id, source_key, source_type, title, url FROM (
 ) all_sources ORDER BY entity_id, title`
 	rows, err := s.reads.Query(ctx, q, ids)
 	if err != nil {
-		return databaseError(ctx, "loadSources", err)
+		return databaseErrorDetail(ctx, "loadSources", err, started, 0, "", nil)
 	}
 	defer rows.Close()
 	for rows.Next() {
 		var id int64
 		var src knowledge.Source
 		if err := rows.Scan(&id, &src.ID, &src.SourceType, &src.Title, &src.URL); err != nil {
-			return databaseError(ctx, "loadSources", err)
+			return databaseErrorDetail(ctx, "loadSources", err, started, 0, "", nil)
 		}
 		if cand := byID[id]; cand != nil && len(cand.Sources) < 10 {
 			cand.Sources = append(cand.Sources, src)
 		}
 	}
 	if err := rows.Err(); err != nil {
-		return databaseError(ctx, "loadSources", err)
+		return databaseErrorDetail(ctx, "loadSources", err, started, 0, "", nil)
 	}
+	recordStageOK(ctx, "loadSources", started, 0, "")
 	return nil
 }
 
@@ -829,11 +947,124 @@ var _ usecase.Store = (*PGStore)(nil)
 // databaseError deliberately discards driver messages: they may contain SQL,
 // credentials or user input. SQLSTATE and the captured stack remain searchable.
 func databaseError(ctx context.Context, operation string, err error) error {
+	return databaseErrorDetail(ctx, operation, err, time.Time{}, 0, "", nil)
+}
+
+// databaseErrorDetail is databaseError with the stage measurements the
+// Candidates path records: how long the attempt ran, which attempt and
+// variant it was, and (collector only) the pool acquire-wait delta.
+// A zero started means elapsed was not measured.
+func databaseErrorDetail(ctx context.Context, operation string, err error, started time.Time, attempt int, variant string, poolAcquireMS *int64) error {
+	entry := databaseDiagnostic(ctx, operation, "DATABASE_ERROR", err, started, attempt, variant)
+	entry.PoolAcquireMS = poolAcquireMS
+	observability.FailureDetailed(ctx, entry)
+	return knowledge.Fail("DATABASE_ERROR")
+}
+
+// recordDegraded keeps a recovered failure (fallback attempt, skipped
+// vocabulary lookup) in the diagnostics collector without logging it:
+// in production these are expected degradations, in evaluation they
+// are the evidence that separates a slow first stage from a slow
+// ranking query.
+func recordDegraded(ctx context.Context, operation string, err error, started time.Time, attempt int, variant string) {
+	observability.RecordDiagnostic(ctx,
+		databaseDiagnostic(ctx, operation, observability.CodeDegraded, err, started, attempt, variant))
+}
+
+// recordStageOK keeps a successful stage's elapsed time in the
+// collector only, so the shared Candidates budget can be accounted
+// stage by stage when a later stage hits the deadline.
+func recordStageOK(ctx context.Context, operation string, started time.Time, attempt int, variant string) {
+	observability.RecordDiagnostic(ctx, observability.Diagnostic{
+		Component: "database",
+		Operation: operation,
+		Code:      observability.CodeOK,
+		ElapsedMS: time.Since(started).Milliseconds(),
+		Attempt:   attempt,
+		Variant:   variant,
+	})
+}
+
+func databaseDiagnostic(ctx context.Context, operation, code string, err error, started time.Time, attempt int, variant string) observability.Diagnostic {
 	state := ""
 	var pgErr *pgconn.PgError
 	if errors.As(err, &pgErr) {
 		state = pgErr.Code
 	}
-	observability.Failure(ctx, "database", operation, "DATABASE_ERROR", state)
-	return knowledge.Fail("DATABASE_ERROR")
+	// Classify from the error first: pgx may surface the deadline before
+	// ctx.Err observes it. The error itself is never recorded.
+	contextState := observability.ContextState(ctx)
+	switch {
+	case errors.Is(err, context.DeadlineExceeded):
+		contextState = observability.ContextDeadlineExceeded
+	case errors.Is(err, context.Canceled):
+		contextState = observability.ContextCanceled
+	}
+	entry := observability.Diagnostic{
+		Component:    "database",
+		Operation:    operation,
+		Code:         code,
+		SQLState:     state,
+		ContextState: contextState,
+		ErrorClass:   classifyDatabaseError(err),
+		Attempt:      attempt,
+		Variant:      variant,
+	}
+	if !started.IsZero() {
+		entry.ElapsedMS = time.Since(started).Milliseconds()
+	}
+	return entry
+}
+
+// classifyDatabaseError separates failures that carry no SQLSTATE by
+// error type only. Order matters: a connection failure that also
+// wrapped the context deadline stays a connect_error (with
+// context_state=deadline_exceeded), because that is the actionable
+// distinction; likewise DNS and network timeouts inside a connect
+// attempt report as connect_error. The context checks must precede
+// the net.Error check: context.DeadlineExceeded itself implements
+// net.Error with Timeout() == true, so testing net.Error first would
+// misreport every local deadline as a network timeout.
+func classifyDatabaseError(err error) string {
+	var pgErr *pgconn.PgError
+	if errors.As(err, &pgErr) {
+		return observability.ErrorClassSQLError
+	}
+	var connectErr *pgconn.ConnectError
+	if errors.As(err, &connectErr) {
+		return observability.ErrorClassConnectError
+	}
+	var dnsErr *net.DNSError
+	if errors.As(err, &dnsErr) {
+		return observability.ErrorClassDNSError
+	}
+	switch {
+	case errors.Is(err, context.DeadlineExceeded):
+		return observability.ErrorClassContextDeadline
+	case errors.Is(err, context.Canceled):
+		return observability.ErrorClassContextCanceled
+	}
+	var netErr net.Error
+	if errors.As(err, &netErr) && netErr.Timeout() {
+		return observability.ErrorClassNetworkTimeout
+	}
+	if errors.Is(err, pgx.ErrNoRows) {
+		return observability.ErrorClassNoRows
+	}
+	return observability.ErrorClassOther
+}
+
+// poolAcquireDeltaMS returns the pool's acquire-wait growth since the
+// snapshot, or nil when no snapshot was taken (no collector, or no
+// pool). It separates connection acquisition/establishment time from
+// query execution time inside one ranked attempt.
+func (s *PGStore) poolAcquireDeltaMS(before *pgxpool.Stat) *int64 {
+	if before == nil || s.pool == nil {
+		return nil
+	}
+	delta := (s.pool.Stat().AcquireDuration() - before.AcquireDuration()).Milliseconds()
+	if delta < 0 {
+		delta = 0
+	}
+	return &delta
 }

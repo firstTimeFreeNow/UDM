@@ -32,7 +32,22 @@
       "expected_status": "ok",
       "expected_outputs": {
         "cumulative_probability": "0.633968",
-        "expected_trials": "100.00"
+        "expected_trials": "100.00",
+        "expected_successes": "1.00",
+        "trials_for_50": "69",
+        "trials_for_90": "230",
+        "trials_for_99": "459",
+        "affordable_trials": "0",
+        "budget_cumulative_probability": "0.000000",
+        "trials_variance": "9900.00",
+        "trials_stddev": "99.50",
+        "successes_variance": "0.99",
+        "successes_stddev": "0.99",
+        "cost_variance": "0.00",
+        "cost_stddev": "0.00",
+        "cost_for_50": "0",
+        "cost_for_90": "0",
+        "cost_for_99": "0"
       }
     },
     {
@@ -66,6 +81,10 @@
         "seed_cost": "300000000",
         "materials": {
           "経験の聖水": "100"
+        },
+        "shortage_seed": "300000000",
+        "shortage_materials": {
+          "経験の聖水": "100"
         }
       }
     },
@@ -87,29 +106,42 @@
       "expected_outputs": {
         "expected_trials": "10000.00",
         "expected_seed_cost": "93000000000.00",
-        "expected_stones": "10000.00"
+        "expected_stones": "10000.00",
+        "shortage_seed": "93000000000",
+        "stage_count": "1",
+        "next_stage_probability_percent": "0.0100",
+        "trials_variance": "99990000.00",
+        "trials_stddev": "9999.50",
+        "cost_variance": "8648135099999999995412.48",
+        "cost_stddev": "92995349883.74",
+        "cost_for_50": "64467600000",
+        "cost_for_90": "214132500000",
+        "cost_for_99": "428265000000",
+        "trials_for_50": "6932",
+        "trials_for_90": "23025",
+        "trials_for_99": "46050"
       }
     },
     {
-      "id": "blocked-options",
+      "id": "missing-options",
       "question": "シエナのオーラ追加オプションの必要回数を計算",
       "extraction": {
         "rule_id": "simulator:sienaaura",
         "inputs": {},
         "evidence": {}
       },
-      "expected_status": "blocked",
+      "expected_status": "invalid_input",
       "expected_outputs": {}
     },
     {
-      "id": "blocked-core",
+      "id": "missing-core",
       "question": "テシスコアの必要材料を計算",
       "extraction": {
         "rule_id": "simulator:core",
         "inputs": {},
         "evidence": {}
       },
-      "expected_status": "blocked",
+      "expected_status": "invalid_input",
       "expected_outputs": {}
     },
     {
@@ -151,19 +183,58 @@
       "expected_status": "ok",
       "expected_outputs": {
         "cumulative_probability": "0.190000",
-        "expected_trials": "10.00"
+        "expected_trials": "10.00",
+        "expected_successes": "0.20",
+        "trials_for_50": "7",
+        "trials_for_90": "22",
+        "trials_for_99": "44",
+        "affordable_trials": "0",
+        "budget_cumulative_probability": "0.000000",
+        "trials_variance": "90.00",
+        "trials_stddev": "9.49",
+        "successes_variance": "0.18",
+        "successes_stddev": "0.42",
+        "cost_variance": "0.00",
+        "cost_stddev": "0.00",
+        "cost_for_50": "0",
+        "cost_for_90": "0",
+        "cost_for_99": "0"
       }
     },
     {
-      "id": "random-unavailable",
+      "id": "random-summary",
       "question": "成功率10%で2回の乱数試行を計算",
       "extraction": {
         "rule_id": "term:cumulative-probability",
-        "inputs": {},
-        "evidence": {}
+        "inputs": {
+          "probability": 0.1,
+          "trial_count": 2
+        },
+        "evidence": {
+          "probability": "10%",
+          "trial_count": "2"
+        }
       },
-      "expected_status": "unavailable",
-      "expected_outputs": {}
+      "expected_status": "ok",
+      "expected_outputs": {
+        "cumulative_probability": "0.190000",
+        "expected_trials": "10.00",
+        "expected_successes": "0.20",
+        "trials_for_50": "7",
+        "trials_for_90": "22",
+        "trials_for_99": "44",
+        "affordable_trials": "0",
+        "budget_cumulative_probability": "0.000000",
+        "trials_variance": "90.00",
+        "trials_stddev": "9.49",
+        "successes_variance": "0.18",
+        "successes_stddev": "0.42",
+        "cost_variance": "0.00",
+        "cost_stddev": "0.00",
+        "cost_for_50": "0",
+        "cost_for_90": "0",
+        "cost_for_99": "0"
+      }
     },
     {
       "id": "invented-value",

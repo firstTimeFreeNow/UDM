@@ -46,10 +46,12 @@ class CalcParametersTest(unittest.TestCase):
 
     def test_reviewed_catalog_boundaries_and_japanese_values(self):
         sets = self.original["parameter_sets"]
-        self.assertEqual(sum(s["region"] == "jp" for s in sets), 8)
+        self.assertEqual(sum(s["region"] == "jp" for s in sets), 18)
         self.assertEqual(sum(s["region"] == "kr_reference" for s in sets), 3)
         self.assertEqual({s["values"]["type"] for s in sets if s["region"] == "jp"},
-                         {*parameters.PRIORITY_TYPES, "equipment_stats", "skill_stats"})
+                         {*parameters.PRIORITY_TYPES, "equipment_stats", "skill_stats", "encrypt_probability",
+                          "buff_composition", "equipment_materials", "combat_buffs",
+                          "equipment_master", "skill_stats_table", "monster_agi"})
         options = self.by_id["jp:siena-options"]["values"]["rows"]
         self.assertEqual(len(options), 27)
         self.assertEqual(len({r["name"] for r in options}), 9)
@@ -75,23 +77,32 @@ class CalcParametersTest(unittest.TestCase):
         self.assertFalse(parameters.default_eligible(spec))
 
     def test_edited_source_values_and_region_mixing_are_rejected(self):
-        variants = []
-        data = copy.deepcopy(self.original)
-        data["parameter_sets"][3]["values"]["rows"][0]["seed_cost"] = 7440000
-        variants.append(data)
-        data = copy.deepcopy(self.original)
-        data["parameter_sets"][0]["source"][0].pop("jp_equivalence")
-        variants.append(data)
-        data = copy.deepcopy(self.original)
-        data["parameter_sets"][-3]["region"] = "jp"
-        variants.append(data)
-        data = copy.deepcopy(self.original)
-        data["parameter_sets"][1]["status"] = "ready"
-        data["parameter_sets"][1]["blocked_reasons"] = []
-        variants.append(data)
-        data = copy.deepcopy(self.original)
-        data["parameter_sets"][3]["values"]["rows"][0]["輝く強化の石"] = True
-        variants.append(data)
+        def variant(set_id, mutate):
+            data = copy.deepcopy(self.original)
+            mutate(next(s for s in data["parameter_sets"] if s["id"] == set_id))
+            return data
+        variants = [
+            # Korean seed cost copied into the JP table.
+            variant("jp:equipment-enhancement",
+                    lambda s: s["values"]["rows"][0].update(seed_cost=7440000)),
+            variant("jp:siena-options",
+                    lambda s: s["source"][0].pop("jp_equivalence")),
+            variant("kr_reference:siena-amplification",
+                    lambda s: s.update(region="jp")),
+            # Unknown failure behaviour cannot be promoted to ready.
+            variant("kr_reference:core-enhancement",
+                    lambda s: s.update(status="ready", blocked_reasons=[])),
+            variant("jp:equipment-enhancement",
+                    lambda s: s["values"]["rows"][0].update(輝く強化の石=True)),
+            # Buff percents feed exact rational arithmetic in both engines.
+            variant("jp:experience-buffs",
+                    lambda s: s["values"]["blocks"][0]["buffs"][0].update(add_percent=12.5)),
+            variant("jp:rare-buffs",
+                    lambda s: s["values"]["blocks"][0]["buffs"][0].update(add_percent=-100)),
+            variant("jp:experience-buffs",
+                    lambda s: s["values"]["blocks"][1]["buffs"][0].update(
+                        name=s["values"]["blocks"][0]["buffs"][0]["name"])),
+        ]
         for data in variants:
             self.write(data)
             with mock.patch.object(parameters, "extract_values", side_effect=self.extracted):
@@ -154,7 +165,15 @@ class CalcParametersTest(unittest.TestCase):
         self.assertEqual(values["rows"], [{"from": 0, "to": 1, "ヒンデンの粉": 10,
                                           "職人の魂": 0, "seed_cost": 100000000,
                                           "probability": "1"}])
-        self.assertEqual(values["failure_behavior"], "unknown")
+        # The user-confirmed failure behaviour recorded on the source is
+        # carried through; without that confirmation it stays unknown and
+        # is never inferred from the source table.
+        self.assertEqual(values["failure_behavior"], "retain_level")
+        unconfirmed = copy.deepcopy(spec)
+        del unconfirmed["source"][0]["confirmations"]
+        with mock.patch.object(parameters, "source_text", return_value=text):
+            self.assertEqual(parameters.extract_values(
+                unconfirmed, self.data, self.root)["failure_behavior"], "unknown")
         with mock.patch.object(parameters, "source_text", return_value=text.replace("100%", "-")):
             with self.assertRaisesRegex(ValueError, "explicit percent"):
                 parameters.extract_values(spec, self.data, self.root)
@@ -226,13 +245,13 @@ class CalcParametersTest(unittest.TestCase):
     def test_entity_attachments_are_idempotent_verified_and_reach_snapshot(self):
         with mock.patch.object(parameters, "extract_values", side_effect=self.extracted):
             result = parameters.apply_parameters(self.data, self.knowledge, self.root)
-            self.assertEqual(result["entities_matched"], 7)
+            self.assertEqual(result["entities_matched"], 9)
             before = {p: p.read_bytes() for p in self.knowledge.rglob("*.json")}
             parameters.apply_parameters(self.data, self.knowledge, self.root)
             self.assertEqual(before, {p: p.read_bytes() for p in before})
             result = parameters.verify_parameters(self.data, self.knowledge, self.root)
             self.assertTrue(result["ok"])
-            self.assertEqual(result["bindings_by_type"], {"character": 1, "item": 1, "system": 5})
+            self.assertEqual(result["bindings_by_type"], {"character": 1, "item": 1, "system": 7})
             from snapshot_from_entities import build_snapshot
             from talewiki_snapshot import load_snapshot
             snapshot = self.root / "snapshot"
@@ -240,7 +259,7 @@ class CalcParametersTest(unittest.TestCase):
             self.assertTrue(report["valid"])
             _, records = load_snapshot(snapshot)
             attrs = [r["attributes"]["calc_parameters"] for r in records["entities.jsonl"]]
-            self.assertEqual(sum(len(a) for a in attrs), 8)
+            self.assertEqual(sum(len(a) for a in attrs), 13)
             self.assertTrue(all(p["region"] == "jp" for a in attrs for p in a))
             path = self.knowledge / "views/system/装備強化.json"
             doc = json.loads(path.read_text())
@@ -251,6 +270,78 @@ class CalcParametersTest(unittest.TestCase):
                 parameters.verify_parameters(self.data, self.knowledge, self.root)
             with mock.patch("calc_registry.verify_registry", return_value={"ok": True}):
                 self.assertFalse(verify(self.knowledge, {}, self.data, self.root)["ok"])
+
+    def test_buff_percent_validation_is_exact_integer_only(self):
+        for set_id, value in (("jp:experience-buffs", 12.5), ("jp:experience-buffs", True),
+                              ("jp:rare-buffs", -1), ("jp:rare-buffs", "100")):
+            spec = copy.deepcopy(self.by_id[set_id])
+            spec["values"]["blocks"][0]["buffs"][0]["add_percent"] = value
+            with self.subTest(set_id=set_id, value=value), self.assertRaisesRegex(ValueError, "add_percent"):
+                parameters.validate_values(spec)
+        # Reviewed catalog: every add_percent is a non-negative integer, so
+        # (100 + total) / 100 is exact in both engines.
+        for set_id in ("jp:experience-buffs", "jp:rare-buffs"):
+            for block in self.by_id[set_id]["values"]["blocks"]:
+                for buff in block["buffs"]:
+                    self.assertIs(type(buff["add_percent"]), int)
+                    self.assertGreaterEqual(buff["add_percent"], 0)
+
+    def test_user_confirmed_failure_reaches_body_and_guidance_basis(self):
+        # Sections are the chunk/RAG source; attributes alone do not reach it.
+        for name in ("シエナのオーラ", "テシスコア", "装備強化"):
+            path = self.knowledge / "views/system" / f"{name}.json"
+            doc = json.loads(path.read_text())
+            doc["sections"] = {"概要": [{"sub": "", "text": "fixture body"}]}
+            path.write_text(json.dumps(doc, ensure_ascii=False))
+        with mock.patch.object(parameters, "extract_values", side_effect=self.extracted):
+            parameters.apply_parameters(self.data, self.knowledge, self.root)
+            self.assertTrue(parameters.verify_parameters(self.data, self.knowledge, self.root)["ok"])
+            before = {p: p.read_bytes() for p in self.knowledge.rglob("*.json")}
+            parameters.apply_parameters(self.data, self.knowledge, self.root)
+            self.assertEqual(before, {p: p.read_bytes() for p in before})
+        for name, statement in (
+                ("シエナのオーラ", "シエナのオーラの増幅に失敗しても、増幅段階は維持されます。"),
+                ("テシスコア", "テシスコアのコア強化に失敗しても、強化段階は維持されます。")):
+            doc = json.loads((self.knowledge / "views/system" / f"{name}.json").read_text())
+            blocks = doc["sections"][parameters.FAILURE_SECTION]
+            self.assertEqual(len(blocks), 1)
+            self.assertIn(statement, blocks[0]["text"])
+            # User confirmation is labelled as such, not as a source-table fact.
+            self.assertIn("ユーザー確認済み", blocks[0]["text"])
+            guidance = [g for g in doc["entity"]["attributes"]["simulator_guidance"]
+                        if g.get("failureBehavior") == "retain_level"]
+            self.assertTrue(guidance)
+            self.assertTrue(all(g["failureBasis"] == "user_confirmed" for g in guidance))
+        # Source-observed retain_level gets no body claim and no upgraded basis.
+        doc = json.loads((self.knowledge / "views/system/装備強化.json").read_text())
+        self.assertNotIn(parameters.FAILURE_SECTION, doc["sections"])
+        guidance = [g for g in doc["entity"]["attributes"]["simulator_guidance"]
+                    if g.get("failureBehavior") == "retain_level"]
+        self.assertTrue(guidance)
+        self.assertTrue(all(g["failureBasis"] == "source_observed" for g in guidance))
+
+    def test_ready_calculator_rules_guide_without_simulator_id(self):
+        # Calculator rules (eta/hit/exp/rare) have no simulator_id; guidance
+        # is keyed by ruleId. Blocked rules get no entity guidance.
+        with mock.patch.object(parameters, "extract_values", side_effect=self.extracted):
+            specs = parameters.read_parameters(self.data, self.root)
+        guidance = parameters.simulator_guidance(self.data, specs)
+        flat = [item for items in guidance.values() for item in items]
+        rule_ids = {item["ruleId"] for item in flat}
+        self.assertTrue({"calculator:eta", "calculator:hit",
+                         "calculator:exp", "calculator:rare"} <= rule_ids)
+        for item in flat:
+            if item["ruleId"].startswith("calculator:"):
+                self.assertNotIn("simulatorId", item)
+        # Guidance carries the confirmed display name and handoff inputs so
+        # search/view can tell several guidances on one entity apart.
+        self.assertTrue(all(item.get("ruleName") and isinstance(item.get("inputs"), dict)
+                            for item in flat))
+        # Equipment/damage are ready now and guide like the others; the
+        # only blocked rule (kit) has no entity guidance.
+        self.assertIn("calculator:equipment", rule_ids)
+        self.assertIn("calculator:damage", rule_ids)
+        self.assertNotIn("simulator:kit", rule_ids)
 
     def test_stale_bindings_are_removed_and_missing_targets_fail_before_writes(self):
         with mock.patch.object(parameters, "extract_values", side_effect=self.extracted):
@@ -272,3 +363,4 @@ class CalcParametersTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+

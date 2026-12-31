@@ -13,10 +13,11 @@ import (
 
 func TestCalculationExtractionRequiresOneStrictJSONObject(t *testing.T) {
 	valid := `{"rule_id":"rule","inputs":{"probability":0.1},"evidence":{"probability":"10%"}}`
+	validStrings := `{"rule_id":"rule","string_inputs":{"target_option":"攻撃力増加"},"repeated_string_inputs":{"buffs":["バフA","バフB"]},"evidence":{"target_option":"攻撃力増加"},"repeated_evidence":{"buffs":["バフA","バフB"]}}`
 	for _, test := range []struct {
 		text  string
 		valid bool
-	}{{valid, true}, {"null", false}, {valid + " {}", false}, {"```json\n" + valid + "\n```", false}, {`{"rule_id":"rule","inputs":{"probability":"0.1"}}`, false}, {`{"rule_id":"rule","extra":"ignore"}`, false}} {
+	}{{valid, true}, {validStrings, true}, {"null", false}, {valid + " {}", false}, {"```json\n" + valid + "\n```", false}, {`{"rule_id":"rule","inputs":{"probability":"0.1"}}`, false}, {`{"rule_id":"rule","extra":"ignore"}`, false}} {
 		t.Run(test.text, func(t *testing.T) {
 			server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 				chunk := map[string]any{"candidates": []any{map[string]any{"content": map[string]any{"parts": []any{map[string]any{"text": test.text}}}}}, "usageMetadata": map[string]any{"promptTokenCount": 10, "candidatesTokenCount": 5}}

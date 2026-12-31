@@ -7,6 +7,31 @@ import { loadCalculationDocument, verifyCalculationDocument, sameCalculationVers
 
 const document = JSON.parse(execFileSync("python3", ["tests/talewiki/calculation_fixture.py"], { encoding: "utf8" }));
 const vectors = JSON.parse(readFileSync("tools/talewiki/data/calc/vectors/engine.json", "utf8"));
+const randomVectors = JSON.parse(readFileSync("tools/talewiki/data/calc/vectors/random-trials.json", "utf8"));
+for (const c of randomVectors.cases) test("random vector with distributed definitions: " + c.id, () => {
+  const calculate = createCalculationEngine(document);
+  let ruleId = "term:cumulative-probability";
+  let inputs: Record<string, unknown> = { probability: Number(c.probability), trial_count: c.trials };
+  if (c.id.includes("encrypt-eta")) {
+    ruleId = "simulator:encrypt"; inputs = { mode: 1, current_successes: 5, trial_count: c.trials };
+  } else if (c.id.includes("siena-option")) {
+    ruleId = "simulator:sienaaura"; inputs = { target_option: "攻撃力増加", existing_options: [], trial_count: c.trials };
+  } else if (c.id.startsWith("transition-siena-")) {
+    ruleId = "simulator:siena"; inputs = { current_stage: 0, target_stage: 3 };
+  } else if (c.id.startsWith("transition-enhance-")) {
+    ruleId = "simulator:enhance"; inputs = { current_stage: 12, target_stage: 15 };
+  } else if (c.id.startsWith("transition-core-")) {
+    ruleId = "simulator:core"; inputs = { current_stage: 0, target_stage: 5, dungeon_category: 0, core_class: 0 };
+  }
+  for (const surface of ["chat", "simulator"] as const) {
+    const result = calculate.runRandomTrials(ruleId, inputs, { surface, trials: c.trials, seed: c.seed, equipment: { slot: "武器", level: 310 } });
+    assert.equal(result.status, "ok");
+    assert.equal(result.successes, c.successes);
+    assert.equal(result.trials, c.executed_trials);
+    assert.equal(result.completed, c.completed);
+    assert.deepEqual(result.theoretical, c.theoretical);
+  }
+});
 assert.ok(vectors.cases.length > 0, "shared vectors must not be empty");
 for (const c of vectors.cases) test("calculation vector: " + c.id, async () => {
   const verified = await verifyCalculationDocument(document);
@@ -16,7 +41,14 @@ for (const c of vectors.cases) test("calculation vector: " + c.id, async () => {
   assert.equal(result.status,c.status);
   assert.deepEqual(result.outputs,c.outputs);
   if (c.status !== "ok") assert.ok(result.reasons.length > 0);
-  if (c.status === "blocked") assert.deepEqual(result.reasons,JSON.parse(document.payload).rules.find((r:any)=>r.id===c.rule_id).blocked_reasons);
+  if (c.status === "blocked") {
+    // A blocked rule reports its declared reasons; a ready rule blocked by
+    // an unsupported input combination (e.g. enhance +11->+13, an unknown
+    // recipe) has no declared reasons and reports the generic code, as in
+    // the Go engine.
+    const rule=JSON.parse(document.payload).rules.find((r:any)=>r.id===c.rule_id);
+    assert.deepEqual(result.reasons,rule.status==="blocked" ? rule.blocked_reasons : ["unsupported_or_unverified_definition"]);
+  }
   assert.equal(result.version,document.version);
   assert.equal(result.sha256,document.sha256);
   assert.equal(JSON.stringify(c.inputs),original);
@@ -54,15 +86,19 @@ test("exact binary fractions round correctly at every supported precision, inclu
 test("eta totals are additive across material boundaries without losing material keys", () => {
   const calculate=createCalculationEngine(document);
   const cuts=[1,20,21,40,41,60,61,80,81,90,91,100];
-  const totals={experience:BigInt(0),seed_cost:BigInt(0)}, materials:Record<string,bigint>={};
+  const totals={experience:BigInt(0),seed_cost:BigInt(0),shortage_seed:BigInt(0)}, materials:Record<string,bigint>={}, shortageMaterials:Record<string,bigint>={};
   for (let i=1;i<cuts.length;i++) {
     const result=calculate("calculator:eta",{current_level:cuts[i-1],target_level:cuts[i]});
     assert.equal(result.status,"ok");
-    for (const key of ["experience","seed_cost"] as const) totals[key]+=BigInt(String(result.outputs[key]));
+    for (const key of ["experience","seed_cost","shortage_seed"] as const) totals[key]+=BigInt(String(result.outputs[key]));
     for (const [key,value] of Object.entries(result.outputs.materials as Record<string,string>)) materials[key]=(materials[key]||BigInt(0))+BigInt(value);
+    for (const [key,value] of Object.entries(result.outputs.shortage_materials as Record<string,string>)) shortageMaterials[key]=(shortageMaterials[key]||BigInt(0))+BigInt(value);
   }
   const entire=calculate("calculator:eta",{current_level:1,target_level:100});
-  assert.deepEqual(entire.outputs,{experience:String(totals.experience),seed_cost:String(totals.seed_cost),materials:Object.fromEntries(Object.entries(materials).map(([k,v])=>[k,String(v)]))});
+  // shortage_* are declared outputs; with nothing owned they equal the totals.
+  assert.deepEqual(entire.outputs,{experience:String(totals.experience),seed_cost:String(totals.seed_cost),materials:Object.fromEntries(Object.entries(materials).map(([k,v])=>[k,String(v)])),shortage_seed:String(totals.shortage_seed),shortage_materials:Object.fromEntries(Object.entries(shortageMaterials).map(([k,v])=>[k,String(v)]))});
+  assert.equal(entire.outputs.shortage_seed,entire.outputs.seed_cost);
+  assert.deepEqual(entire.outputs.shortage_materials,entire.outputs.materials);
 });
 test("definition hash, region and version checks reject invalid data", async () => {
   await assert.rejects(verifyCalculationDocument({...document,payload:document.payload+" "}));
@@ -105,4 +141,21 @@ test("enhancement requires a resolved weapon or armor and the table's equipment 
     const result=calculate("simulator:enhance",inputs,{slot,level:310});
     assert.equal(result.status,"ok"); assert.equal(result.outputs.expected_seed_cost,"93000000000.00");
   }
+});
+
+test("distribution outputs and repeated random trials", () => {
+  const calculate=createCalculationEngine(document);
+  const result=calculate("term:cumulative-probability",{probability:0.5,trial_count:100,cost_per_trial:100});
+  assert.equal(result.outputs.trials_variance,"2.00");
+  assert.equal(result.outputs.cost_for_50,"100");
+  assert.equal(result.outputs.cost_for_90,"400");
+  assert.equal(result.outputs.cost_for_99,"700");
+  const repeated=calculate.runRandomTrialsRepeated("term:cumulative-probability",{probability:0.5,trial_count:100},{surface:"simulator",trials:10000,seed:"1"});
+  assert.equal(repeated.status,"ok");
+  assert.equal(repeated.sample_count,5164);
+  assert.equal(repeated.histogram.reduce((sum,b)=>sum+b.count,0),5164);
+  assert.equal(repeated.low_sample,false);
+  assert.equal(repeated.theoretical.trials_variance,"2.00");
+  const overLimit=calculate.runRandomTrialsRepeated("term:cumulative-probability",{probability:0.5,trial_count:100},{surface:"chat",trials:10001,seed:"1"});
+  assert.equal(overLimit.status,"invalid_input");
 });

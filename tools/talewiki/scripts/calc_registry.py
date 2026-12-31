@@ -107,7 +107,14 @@ def validate_registry(data_dir, knowledge_dir):
         key = row["stable_key"]
         if row["entity_ref"] and row["entity_ref"] not in keys:
             raise ValueError(f"calc registry {key}: unresolved entity_ref {row['entity_ref']}")
-        if set(row["vocabulary_refs"]) - terms:
+        # vocabulary_refs are chat candidate words. Abbreviations resolve
+        # in the search vocabulary; general words (エタ, 経験値, ...) are
+        # not abbreviation entries and must not be forced into it, so they
+        # are admitted only when the note documents them as candidate
+        # words for this entry's context.
+        if any(ref not in terms and not ("候補語彙" in row["note"]
+               and f"「{ref}」" in row["note"])
+               for ref in row["vocabulary_refs"]):
             raise ValueError(f"calc registry {key}: unresolved vocabulary_refs")
         if set(row["formula_refs"]) - formula_ids:
             raise ValueError(f"calc registry {key}: unresolved formula_refs")

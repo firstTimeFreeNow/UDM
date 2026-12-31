@@ -9,8 +9,9 @@ import { useCallback, useEffect, useState } from "react";
 import styles from "../talewiki.module.css";
 import { BffError, fetchTalewikiView } from "../../../lib/talewiki/bff/client";
 import DocumentRenderer, { EntityBadges, EntityLink } from "./DocumentRenderer";
+import EntityIcon from "../EntityIcon";
 import type { BffViewResponse } from "../../../lib/talewiki/bff/types";
-import { categoryLabel, typeLabel } from "../../../lib/talewiki/bff/types";
+import { categoryLabel, hasPlannerGuidance, plannerHref, typeLabel } from "../../../lib/talewiki/bff/types";
 
 type State =
   | { status: "loading" }
@@ -96,7 +97,7 @@ export function BffArticle({ type, slug }: { type: string | null; slug: string |
     );
   }
 
-  const { entity, sections, related, sources } = state.view;
+  const { entity, sections, related, sources, simulatorGuidance } = state.view;
   const categoryLabels = entity.categories
     .map(categoryLabel)
     .filter((label): label is string => Boolean(label));
@@ -115,7 +116,7 @@ export function BffArticle({ type, slug }: { type: string | null; slug: string |
         <span>{entity.title}</span>
       </nav>
 
-      <h1 className={styles.pageTitle}>{entity.title}</h1>
+      <h1 className={styles.pageTitle}><EntityIcon image={entity.image} />{entity.title}</h1>
 
       <p className={styles.badges}>
         <EntityBadges entity={entity} />
@@ -127,6 +128,28 @@ export function BffArticle({ type, slug }: { type: string | null; slug: string |
       </p>
 
       {entity.summary ? <p className={styles.docSummary}>{entity.summary}</p> : null}
+
+      {simulatorGuidance.length > 0 ? (
+        <section className={styles.related} aria-label="シミュレータ">
+          <h2 className={styles.relatedTitle}>シミュレータ</h2>
+          <ul className={styles.relatedList}>
+            {simulatorGuidance.map((item) => (
+              <li key={item.ruleId}>
+                <Link href={item.href}>
+                  {item.ruleName ? `${item.ruleName}を条件を変えて試す` : "条件を変えて試す"}
+                </Link>
+                {item.failureStatement ? <span>（{item.failureStatement}）</span> : null}
+              </li>
+            ))}
+          </ul>
+        </section>
+      ) : null}
+
+      {hasPlannerGuidance(simulatorGuidance) ? (
+        <p className={styles.related}>
+          <Link href={plannerHref(simulatorGuidance)}>装備条件・強化計画</Link>
+        </p>
+      ) : null}
 
       <DocumentRenderer sections={sections} />
 

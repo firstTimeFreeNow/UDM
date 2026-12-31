@@ -1,0 +1,159 @@
+{
+  "note": "Seeded random-trial summaries. Expected values are computed independently of both engines (splitmix64 + exact fractions); Go and TypeScript must reproduce them for the same definition, inputs and seed. Theoretical values are half_up: probabilities 6 digits, expected trials 2 digits.",
+  "prng": "splitmix64",
+  "success_test": "draw/2^64 < probability (exact integer comparison)",
+  "cases": [
+    {
+      "id": "bernoulli-half-seed1-10000",
+      "kind": "bernoulli",
+      "probability": "0.5",
+      "seed": "1",
+      "trials": 10000,
+      "successes": 5164,
+      "executed_trials": 10000,
+      "completed": true,
+      "theoretical": {
+        "probability": "0.500000",
+        "expected_successes": "5000.000000",
+        "cumulative_probability": "1.000000",
+        "expected_trials": "2.00"
+      }
+    },
+    {
+      "id": "bernoulli-encrypt-eta-seed42-1000",
+      "kind": "bernoulli",
+      "probability": "0.01",
+      "seed": "42",
+      "trials": 1000,
+      "successes": 10,
+      "executed_trials": 1000,
+      "completed": true,
+      "theoretical": {
+        "probability": "0.010000",
+        "expected_successes": "10.000000",
+        "cumulative_probability": "0.999957",
+        "expected_trials": "100.00"
+      }
+    },
+    {
+      "id": "bernoulli-siena-option-seed1-10000",
+      "kind": "bernoulli",
+      "probability": "0.0137",
+      "seed": "1",
+      "trials": 10000,
+      "successes": 139,
+      "executed_trials": 10000,
+      "completed": true,
+      "theoretical": {
+        "probability": "0.013700",
+        "expected_successes": "137.000000",
+        "cumulative_probability": "1.000000",
+        "expected_trials": "72.99"
+      }
+    },
+    {
+      "id": "bernoulli-zero-seed0-100",
+      "kind": "bernoulli",
+      "probability": "0",
+      "seed": "0",
+      "trials": 100,
+      "successes": 0,
+      "executed_trials": 100,
+      "completed": true,
+      "theoretical": {
+        "probability": "0.000000",
+        "expected_successes": "0.000000",
+        "cumulative_probability": "0.000000",
+        "expected_trials": {
+          "kind": "infinity"
+        }
+      }
+    },
+    {
+      "id": "bernoulli-one-seed999-100",
+      "kind": "bernoulli",
+      "probability": "1",
+      "seed": "999",
+      "trials": 100,
+      "successes": 100,
+      "executed_trials": 100,
+      "completed": true,
+      "theoretical": {
+        "probability": "1.000000",
+        "expected_successes": "100.000000",
+        "cumulative_probability": "1.000000",
+        "expected_trials": "1.00"
+      }
+    },
+    {
+      "id": "transition-siena-0-3-seed1-100",
+      "kind": "level_transition",
+      "stage_probabilities": [
+        "1",
+        "0.8",
+        "0.6"
+      ],
+      "seed": "1",
+      "trials": 100,
+      "successes": 3,
+      "executed_trials": 4,
+      "completed": true,
+      "theoretical": {
+        "expected_trials": "3.92",
+        "stage_probabilities": [
+          "1.000000",
+          "0.800000",
+          "0.600000"
+        ]
+      }
+    },
+    {
+      "id": "transition-enhance-12-15-seed1-10000",
+      "kind": "level_transition",
+      "stage_probabilities": [
+        "0.0001",
+        "0.00009",
+        "0.00008"
+      ],
+      "seed": "1",
+      "trials": 10000,
+      "successes": 0,
+      "executed_trials": 10000,
+      "completed": false,
+      "theoretical": {
+        "expected_trials": "33611.11",
+        "stage_probabilities": [
+          "0.000100",
+          "0.000090",
+          "0.000080"
+        ]
+      }
+    },
+    {
+      "id": "transition-core-0-5-seed7-100",
+      "kind": "level_transition",
+      "stage_probabilities": [
+        "1",
+        "0.8",
+        "0.6",
+        "0.35",
+        "0.25"
+      ],
+      "seed": "7",
+      "trials": 100,
+      "successes": 5,
+      "executed_trials": 9,
+      "completed": true,
+      "theoretical": {
+        "expected_trials": "10.77",
+        "stage_probabilities": [
+          "1.000000",
+          "0.800000",
+          "0.600000",
+          "0.350000",
+          "0.250000"
+        ]
+      }
+    }
+  ]
+}
