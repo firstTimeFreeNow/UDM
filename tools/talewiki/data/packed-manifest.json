@@ -1,11 +1,11 @@
 {
   "bucket": "udm-talewiki-snapshots",
-  "key": "snapshots/0.3.0/packed.tar.gz",
-  "version": "32beb531d92b34417d21cb9224795dc77cf27356",
-  "bytes": 4159431,
-  "sha256": "6d207961a7f6e0bdd2912db270632d6db3b5d049a198afb461c01ac243ad7918",
+  "key": "snapshots/0.4.0-hotfix.1/packed.tar.gz",
+  "version": "6dd0a8950b5d043c37e7dc113006dcbbd9f100e1",
+  "bytes": 4225313,
+  "sha256": "7c7c75d6671ddd89febc8543942e72902a968c9cb6ad121545c11d51a78a3bc4",
   "calculations": {
-    "sha256": "56278f8617a08558259670a3c29893911db4d8e244ab0c4c7989e999b126da1b",
-    "version": "2026-12-23"
+    "sha256": "e182d479f71f6a2d47b49859fdd3bfe33c55839cdfa4faebe71aaf2e941573ce",
+    "version": "2026-12-25"
   }
 }
